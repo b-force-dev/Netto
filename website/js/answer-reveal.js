@@ -140,8 +140,9 @@
         strong.append(small);
       };
       const guess = document.createElement('div');
+      guess.className = 'answer-reveal-guess';
       const guessLabel = document.createElement('span');
-      guessLabel.textContent = copy('Jouw antwoord', 'Your answer');
+      guessLabel.textContent = copy('Jij', 'You');
       const guessValue = document.createElement('strong');
       guessValue.append(element('span', 'answer-reveal-number', formatValue(guesses[index], question)));
       withUnit(guessValue);
@@ -149,7 +150,7 @@
       const actual = document.createElement('div');
       actual.className = 'answer-reveal-actual';
       const actualLabel = document.createElement('span');
-      actualLabel.textContent = copy('Juiste antwoord', 'Actual answer');
+      actualLabel.textContent = copy('Juist', 'Actual');
       const actualValue = document.createElement('strong');
       actualValue.setAttribute('aria-hidden', 'true');
       const number = element('span', 'answer-reveal-number', '?');
@@ -161,7 +162,15 @@
       announcement.className = 'answer-reveal-announcement';
       announcement.setAttribute('aria-live', 'polite');
       actual.append(actualLabel, actualValue, announcement);
-      values.append(guess, actual);
+      // Derde kolom: hoe ver je ernaast zat, op dezelfde regel als de getallen.
+      const miss = document.createElement('div');
+      miss.className = 'answer-reveal-miss';
+      const missLabel = document.createElement('span');
+      missLabel.textContent = copy('Ernaast', 'Miss');
+      const verdict = document.createElement('p');
+      verdict.className = 'answer-reveal-verdict';
+      miss.append(missLabel, verdict);
+      values.append(guess, actual, miss);
 
       // Closeness scale: middle = the real answer, the dot = the player's.
       const meter = element('div', 'answer-reveal-meter');
@@ -177,10 +186,8 @@
       track.append(fill, element('i', 'answer-reveal-centre'), dot);
       meter.append(element('span', 'answer-reveal-end', '÷8'), track, element('span', 'answer-reveal-end', '×8'));
 
+      // Alleen de linkerknop blijft over; hij verschijnt na de reveal.
       const foot = element('div', 'answer-reveal-foot');
-      const verdict = document.createElement('p');
-      verdict.className = 'answer-reveal-verdict';
-      foot.append(verdict);
       card.append(head, values, meter, foot);
       list.append(card);
       numbers.push({ card, number, announcement, verdict, fill, dot, question });

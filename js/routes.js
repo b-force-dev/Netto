@@ -136,6 +136,15 @@
     showDaily(TODAY_STR);
   }
 
+  // Open een Daily uit het archief (bv. de tegel "Daily van gisteren").
+  function openDate(date) {
+    if (!validDate(date)) return false;
+    const route = 'daily/' + shortDate(date);
+    if (pathname() !== route) history.pushState(null, '', new URL(route + '/', base));
+    showDaily(date);
+    return true;
+  }
+
   function showRoute(route) {
     if (!route) { goHome(); return true; }
     if (route === 'daily') {
@@ -258,6 +267,6 @@
     restore();
   }
 
-  window.NettoRoutes = { base, start, schedule, dailyReady, dayChanged, openToday };
+  window.NettoRoutes = { base, start, schedule, dailyReady, dayChanged, openToday, openDate };
   window.openNavigationDestination = start;
 })();

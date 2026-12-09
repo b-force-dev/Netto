@@ -9,11 +9,13 @@
 .answer-reveal-question:nth-of-type(3) { background:#eeeffa; }
 .answer-reveal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; }
 .answer-reveal-question h2 { flex:1; min-width:0; font-size:15px; font-weight:550; line-height:1.4; margin:0; }
-.answer-reveal-values { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.answer-reveal-values { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr); gap:14px; align-items:start; }
 .answer-reveal-values > div { min-width:0; }
 .answer-reveal-values > div > span { display:block; font-size:11px; color:#656b7d; margin-bottom:3px; }
-.answer-reveal-values strong { display:block; font-size:clamp(22px,3.5vw,32px); font-weight:700; font-variant-numeric:tabular-nums; line-height:1.2; overflow-wrap:anywhere; }
-.answer-reveal-actual { border-left:1px solid #14163b18; padding-left:20px; }
+.answer-reveal-values strong { display:block; font-size:clamp(19px,2.7vw,28px); font-weight:700; font-variant-numeric:tabular-nums; line-height:1.2; overflow-wrap:anywhere; }
+.answer-reveal-actual { border-left:1px solid #14163b18; padding-left:14px; }
+.answer-reveal-miss { border-left:1px solid #14163b18; padding-left:14px; }
+.answer-reveal-miss .answer-reveal-verdict { margin:0; min-height:2.6em; font-size:13px; line-height:1.35; font-weight:600; }
 .answer-reveal-actual strong { color:#252fb6; }
 .answer-reveal-question:not(.is-revealed):not(.is-revealing) .answer-reveal-actual strong { color:#a3a4ba; }
 .answer-reveal-question.is-revealing .answer-reveal-actual strong { animation:reveal-tick .13s infinite; }
@@ -43,7 +45,7 @@
 .answer-reveal-inline .answer-reveal-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:14px; }
 .answer-reveal-inline .answer-reveal-question { padding:12px 18px; }
 .answer-reveal-inline .answer-reveal-head { margin-bottom:8px; }
-.answer-reveal-inline .answer-reveal-values strong { font-size:clamp(22px,3vw,28px); }
+.answer-reveal-inline .answer-reveal-values strong { font-size:clamp(18px,2.4vw,26px); }
 .answer-reveal-inline .answer-reveal-connector { height:26px; }
 .answer-reveal-inline .answer-reveal-connector span { width:24px; height:24px; border-radius:7px; font-size:13px; }
 .answer-reveal-verdict { margin:0; min-height:1.4em; font:600 12px/1.4 'JetBrains Mono',ui-monospace,monospace; color:var(--tone-ink,#656b7d); opacity:0; transition:opacity .3s ease; }
@@ -79,6 +81,13 @@
 @keyframes answer-reveal-rest { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 /* Telefoon: compact genoeg dat drie kaarten en de som samen in beeld passen. De hele kaart is tikbaar, dus de knop mag 40px zijn. */
 @media(max-width:649px) { .answer-reveal-inline .answer-reveal-header { margin-bottom:10px; } .answer-reveal-inline .answer-reveal-question { padding:11px 12px; } .answer-reveal-inline .answer-reveal-connector { height:22px; } .answer-reveal-inline .answer-reveal-foot { min-height:40px; margin-top:4px; } .answer-reveal-toggle { min-height:40px; padding:8px 12px; } .answer-reveal-inline .answer-reveal-payoff { margin-top:10px; } }
+/* Telefoon: drie kolommen blijven naast elkaar, alleen compacter. */
+@media(max-width:649px) {
+  .answer-reveal-values, .answer-reveal-inline .answer-reveal-values { grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr); gap:9px; }
+  .answer-reveal-values strong, .answer-reveal-inline .answer-reveal-values strong { font-size:clamp(15px,4.3vw,20px); }
+  .answer-reveal-actual, .answer-reveal-miss { padding-left:9px; }
+  .answer-reveal-miss .answer-reveal-verdict { min-height:3.9em; font-size:10.5px; line-height:1.3; }
+}
 @media(prefers-reduced-motion:reduce) { #results > .answer-reveal-inline ~ *, #results .daily-score-bar i { animation:none !important; } .answer-reveal-verdict, .answer-reveal-chevron { transition:none; } }
 
 /* Eenheid achter het getal, klein en rustig. */
@@ -288,7 +297,7 @@ body:has(#screen-puzzle.active.is-review) .calculator-toggle { display:none; }
 @media(max-width:649px) { .answer-reveal-payoff, .answer-reveal-sheet .answer-reveal-payoff { padding:14px 4px 4px; } }
 
 /* Daily: één donker blok met score, som en delen; daaronder een rustige lijst. */
-#results .daily-score-breakdown, #results .daily-result-summary #scoreBadgeMsg, #results .daily-result-streak, #results .answer-reveal-inline .answer-reveal-score-pill { display:none !important; }
+#results .daily-result-summary #scoreBadgeMsg, #results .daily-result-streak, #results .answer-reveal-inline .answer-reveal-score-pill { display:none !important; }
 #results .daily-result-summary { display:flex; flex-direction:column; padding:0; border:0; background:none; }
 #results .daily-result-hero { padding:22px 20px 20px; border-radius:14px; background:#14163b; color:#fff; }
 [data-theme="dark"] #results .daily-result-hero { background:#0c0e2a; border:1px solid #ffffff1f; }
@@ -308,15 +317,15 @@ body:has(#screen-puzzle.active.is-review) .calculator-toggle { display:none; }
 #results .daily-result-summary #dailyResultStatus { order:1; padding:0 4px; }
 #results .daily-result-summary .cloud-sync-banner { order:1; }
 #results .daily-result-summary .daily-result-footer { display:contents; }
-#results .daily-result-summary .daily-result-navigation { order:2; display:block; width:100%; margin:14px 0 0; }
+#results .daily-result-summary .daily-result-navigation { order:3; display:block; width:100%; margin:14px 0 0; }
 #results .daily-result-summary .daily-result-navigation > button,
 #screen-puzzle #results .daily-result-summary .daily-result-navigation .btn-leaderboard-open,
 #results .daily-result-summary .daily-result-navigation .daily-archive-link { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:52px; margin:0; padding:8px 4px; border:0; border-top:1px solid var(--surface-border); border-radius:0; background:none; color:var(--ink); font:600 16px 'Space Grotesk',sans-serif; text-decoration:none; text-align:left; cursor:pointer; }
 #results .daily-result-summary .daily-result-navigation > button::after { content:'→'; color:var(--text-muted); font-weight:400; }
 #results .daily-result-summary .daily-result-navigation > button:hover { background:none; color:#252fb6; }
 #results .daily-result-summary .daily-result-navigation svg { display:none; }
-#results .daily-result-summary #dailyResultCountdown { order:3; margin:0; padding:14px 4px 0; border-top:1px solid var(--surface-border); }
-#results .daily-result-summary .pwa-return { order:4; margin-top:10px; }
+#results .daily-result-summary #dailyResultCountdown { order:4; margin:0; padding:14px 4px 0; border-top:1px solid var(--surface-border); }
+#results .daily-result-summary .pwa-return { order:5; margin-top:10px; }
 /* De herinnering is in rust één tekstlink, rechts op de regel van de afteller. */
 #results .daily-result-summary .pwa-return:has(> .pwa-reminder.is-compact) { margin-top:-26px; justify-items:end; pointer-events:none; }
 #results .pwa-reminder.is-compact { padding:0; border:0; background:none; pointer-events:auto; }
@@ -344,3 +353,39 @@ body:has(#screen-puzzle.active.is-review) .calculator-toggle { display:none; }
 #results .daily-result-summary .daily-result-hero .daily-result-actions .btn-share:hover { background:#ffe27a; opacity:1; }
 #results .daily-result-summary .daily-result-hero .daily-result-actions .btn-share:active { transform:translateY(1px); }
 #results .daily-result-summary .daily-result-hero .daily-result-actions .btn-share:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+
+/* ===== Miss-rij in het donkere uitkomstblok ===== */
+/* Per vraag hoe ver je ernaast zat, direct onder de som. */
+#results .daily-result-hero #dailyScoreBreakdown { margin-top:16px; padding:14px 0 0; border-top:1px solid #ffffff24; }
+#results .daily-result-hero .daily-score-breakdown-title { margin:0 0 10px; color:#b9bfe0; font:500 11px/1.4 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; }
+#results .daily-result-hero .daily-score-breakdown ol { display:grid; gap:9px; margin:0; padding:0; list-style:none; }
+#results .daily-result-hero .daily-score-line { display:grid; grid-template-columns:64px minmax(0,1fr) 44px; align-items:center; gap:10px; color:#e7e9ff; font:500 12px/1.3 'Space Grotesk',sans-serif; }
+#results .daily-result-hero .daily-score-line strong { text-align:right; color:#fff; font:600 12px/1.3 'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+#results .daily-result-hero .daily-score-bar { position:relative; height:5px; border-radius:999px; background:#ffffff26; overflow:hidden; }
+#results .daily-result-hero .daily-score-line[data-tone="exact"] .daily-score-bar i,
+#results .daily-result-hero .daily-score-line[data-tone="great"] .daily-score-bar i { background:#34d399; }
+#results .daily-result-hero .daily-score-line[data-tone="good"] .daily-score-bar i { background:#f5c044; }
+#results .daily-result-hero .daily-score-line[data-tone="fair"] .daily-score-bar i { background:#fb923c; }
+#results .daily-result-hero .daily-score-line[data-tone="far"] .daily-score-bar i { background:#f87171; }
+#results .daily-result-hero .daily-score-line.is-exact strong { color:#34d399; }
+/* De inlogregel hoort bij het blok, niet los eronder. */
+#results .daily-result-hero #dailyResultStatus { margin:16px 0 0; padding:14px 0 0; border-top:1px solid #ffffff24; color:#b9bfe0; font:400 13px/1.5 'Space Grotesk',sans-serif; }
+#results .daily-result-hero #dailyResultStatus:empty { display:none; }
+#results .daily-result-hero #dailyResultStatus #dailyScoreSyncStatus { margin:0; color:#b9bfe0; }
+#results .daily-result-hero #dailyResultStatus .daily-status-login,
+#results .daily-result-hero #dailyResultStatus #dailyScoreSyncStatus .daily-status-login,
+#results #dailyResultStatus .daily-status-login { color:#ffd84a; }
+
+/* ===== Speel verder: twee tegels in een gekleurd paneel ===== */
+#results .daily-play-next { order:2; margin:18px 0 0; padding:15px 15px 16px; border:1px solid color-mix(in srgb, var(--accent,#ffd84a) 55%, transparent); border-radius:14px; background:color-mix(in srgb, var(--accent,#ffd84a) 20%, var(--surface)); }
+#results .daily-play-next-title { margin:0 0 10px; color:color-mix(in srgb, var(--ink) 70%, transparent); font:600 11px/1.4 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; }
+#results .daily-play-next-tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+#results .daily-play-tile { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:2px 8px; margin:0; padding:12px 13px; border:1px solid color-mix(in srgb, var(--ink) 14%, transparent); border-radius:10px; background:var(--surface); color:var(--ink); font-family:inherit; text-align:left; cursor:pointer; }
+#results .daily-play-tile strong { grid-column:1; font:600 15px/1.3 'Space Grotesk',sans-serif; letter-spacing:-.01em; }
+#results .daily-play-tile span { grid-column:1; color:var(--text-muted); font:400 12px/1.35 'Space Grotesk',sans-serif; }
+#results .daily-play-tile .daily-play-arrow { grid-column:2; grid-row:1 / span 2; color:var(--text-muted); font-style:normal; }
+#results .daily-play-tile:hover { border-color:var(--ink); }
+#results .daily-play-tile:hover .daily-play-arrow { color:var(--ink); }
+#results .daily-play-tile:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+[data-theme="dark"] #results .daily-play-tile { background:var(--surface-2); }
+@media(max-width:649px) { #results .daily-play-next-tiles { grid-template-columns:1fr; } #results .daily-result-hero .daily-score-line { grid-template-columns:54px minmax(0,1fr) 40px; } }

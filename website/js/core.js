@@ -2596,6 +2596,9 @@
       hero.querySelectorAll('.answer-reveal-payoff').forEach(old => old.remove());
       hero.querySelector('.daily-score-row')?.after(payoff);
     }
+    // Daaronder, nog in hetzelfde donkere blok: per vraag hoe ver je ernaast zat.
+    const breakdown = document.getElementById('dailyScoreBreakdown');
+    if (hero && payoff && breakdown && breakdown.parentElement !== hero) payoff.after(breakdown);
   }
 
   // Eén regel onder de score. Goed geschat voelt als een beloning; ver ernaast
@@ -2641,6 +2644,71 @@
     return { index, src, open: () => document.getElementById('dailyPhotoDialog')?.showModal() };
   }
 
+  // Eén dag terug of vooruit, zonder tijdzone-verrassingen.
+  function isoDagVerschuiving(date, dagen) {
+    const [jaar, maand, dag] = String(date || '').split('-').map(Number);
+    if (!jaar || !maand || !dag) return null;
+    return new Date(Date.UTC(jaar, maand - 1, dag + dagen)).toISOString().slice(0, 10);
+  }
+
+  // Twee tegels om meteen door te spelen, in een gekleurd paneel boven de
+  // rustige lijst met Meer puzzels, Leaderboard en Daily Archive.
+  function renderDailyPlayNext(navigation, today) {
+    let panel = document.getElementById('dailyPlayNext');
+    if (!panel) {
+      panel = document.createElement('section');
+      panel.id = 'dailyPlayNext';
+      panel.className = 'daily-play-next';
+      panel.setAttribute('data-i18n-skip', '');
+      const title = document.createElement('p');
+      title.className = 'daily-play-next-title';
+      title.textContent = statsCopy('Speel verder', 'Play next');
+      const tiles = document.createElement('div');
+      tiles.className = 'daily-play-next-tiles';
+      panel.append(title, tiles);
+    }
+    if (panel.parentElement !== navigation.parentElement || panel.nextElementSibling !== navigation) {
+      navigation.before(panel);
+    }
+    const tiles = panel.querySelector('.daily-play-next-tiles');
+    tiles.replaceChildren();
+    const tegel = (label, sub, actie) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'daily-play-tile';
+      const strong = document.createElement('strong');
+      strong.textContent = label;
+      const span = document.createElement('span');
+      span.textContent = sub;
+      const arrow = document.createElement('i');
+      arrow.className = 'daily-play-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+      button.append(strong, span, arrow);
+      button.onclick = actie;
+      return button;
+    };
+    // Vanuit de Daily van vandaag wijst de eerste tegel naar gisteren; vanuit
+    // een archief-daily naar de Daily van vandaag.
+    const targetDate = today ? isoDagVerschuiving(TODAY_STR, -1) : TODAY_STR;
+    const target = DAILY_PUZZLES.find(puzzle => puzzle.date === targetDate);
+    const played = target ? Boolean(getLocalPlays()[target.date]) : false;
+    tiles.append(tegel(
+      today ? statsCopy('Daily van gisteren', 'Yesterday’s Daily') : statsCopy('Daily van vandaag', 'Today’s Daily'),
+      !target ? statsCopy('Open het archief', 'Open the archive')
+        : played ? statsCopy('Bekijk je uitslag', 'Review your result')
+        : statsCopy('Nog niet gespeeld', 'Not played yet'),
+      () => (target && window.NettoRoutes?.openDate
+        ? window.NettoRoutes.openDate(target.date)
+        : openDailyPuzzles())
+    ));
+    tiles.append(tegel(
+      statsCopy('Find the Connection', 'Find the Connection'),
+      statsCopy('Zoek de link tussen de antwoorden', 'Find the link between the answers'),
+      () => openConnection()
+    ));
+  }
+
   // Onder de score: je reeks (alleen bij de daily van vandaag) en één
   // duidelijke vervolgstap vooraan in de voetregel.
   function renderDailyResultExtras() {
@@ -2672,8 +2740,19 @@
       ? statsCopy('🔥 Reeks gestart. Morgen dag 2.', '🔥 Streak started. Day 2 tomorrow.')
       : statsCopy(`🔥 ${streak} dagen op rij`, `🔥 ${streak} days in a row`);
 
+    // De inlogregel hoort in het donkere blok, vlak onder de miss-rij en boven
+    // de deelknop: eerst wat je scoorde, dan of het bewaard is, dan delen.
+    const status = document.getElementById('dailyResultStatus');
+    const actions = hero.querySelector('.daily-result-actions');
+    if (status && status.parentElement !== hero) {
+      if (actions) hero.insertBefore(status, actions);
+      else hero.append(status);
+    }
+
     const navigation = summary.querySelector('.daily-result-navigation');
     if (!navigation) return;
+    // Speel verder: twee tegels in een gekleurd paneel, boven de rustige lijst.
+    renderDailyPlayNext(navigation, today);
     let next = document.getElementById('dailyNextStep');
     if (!next) {
       next = document.createElement('button');
@@ -2683,12 +2762,8 @@
       next.setAttribute('data-i18n-skip', '');
       navigation.prepend(next);
     }
-    // Archief gespeeld terwijl de daily van vandaag nog openstaat: die eerst.
-    const todayOpen = !today && !getLocalPlays()[TODAY_STR]
-      && DAILY_PUZZLES.some(puzzle => puzzle.date === TODAY_STR) && window.NettoRoutes?.openToday;
-    next.textContent = todayOpen ? statsCopy('Speel de Daily van vandaag', 'Play today’s Daily')
-      : statsCopy('Meer puzzels', 'More puzzles');
-    next.onclick = () => (todayOpen ? window.NettoRoutes.openToday() : openPuzzles());
+    next.textContent = statsCopy('Meer puzzels', 'More puzzles');
+    next.onclick = () => openPuzzles();
     // Eén rij met twee rustige knoppen in plaats van een stapel: verder spelen
     // en de ranglijst. Het archief wordt een tekstlink naast de afteller.
     const ranglijst = summary.querySelector('.btn-leaderboard-open');
