@@ -2533,12 +2533,13 @@
     // Bij een verse inzending loopt de score pas op als de reveal klaar is.
     if (!animate) revealDailyScore(accuracy, false);
     else {
-      // Tot die tijd mag het grote getal niet de 100% uit de HTML tonen: de
-      // score komt ná de antwoorden. De teller begint straks toch bij 0.
+      // Tot die tijd mag het grote getal niet de 100% uit de HTML tonen, en
+      // ook geen 0%: de score komt pas ná de antwoorden. Een streepje is
+      // eerlijk en houdt de regel op zijn plek.
       const badge = document.getElementById('scoreBadge');
       if (badge) {
-        badge.textContent = '0%';
-        badge.setAttribute('aria-label', '0%');
+        badge.textContent = '—';
+        badge.setAttribute('aria-label', statsCopy('Nog niet onthuld', 'Not revealed yet'));
       }
     }
     document.getElementById('scoreBadgeTitle').textContent = statsCopy('Nauwkeurigheid', 'Accuracy');
