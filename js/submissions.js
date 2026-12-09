@@ -82,33 +82,172 @@
   }
 
   // Meldingen: is een eerdere inzending geaccepteerd/geweigerd? Dan toast.
-  let submissionNotificationsChecked = false;
+  // Realtime is de hoofdroute: keurt een admin goed terwijl de speler al is
+  // ingelogd, dan komt de rij meteen binnen zonder verversen. De poll (60 s) en
+  // de check bij terugkeer naar het tabblad zijn het vangnet voor als Realtime
+  // voor deze tabel niet aanstaat. `read` blijft de bron van waarheid, zodat
+  // dezelfde rij nooit twee keer als toast verschijnt.
+  let submissionNotificationsRunning = false;
+  let submissionNotificationsAgain = false;
+  let submissionNotificationsUserId = null;
+  let submissionNotificationsChannel = null;
+  let submissionNotificationsPollTimer = null;
+  let submissionNotificationsAuthBound = false;
+  let submissionNotificationsVisibilityBound = false;
+  const submissionNotificationsSeen = new Set();
+
   async function checkSubmissionNotifications() {
-    if (!supabaseClient || !currentUser || submissionNotificationsChecked) return;
-    submissionNotificationsChecked = true;
+    if (!supabaseClient || !currentUser) return;
+    // Loopt er al een check? Dan na afloop nog één keer, zodat een rij die
+    // tijdens de query binnenkwam niet tussen wal en schip valt.
+    if (submissionNotificationsRunning) { submissionNotificationsAgain = true; return; }
+    submissionNotificationsRunning = true;
     try {
       const { data, error } = await supabaseClient
         .from('user_notifications')
         .select('id, type, message, created_at')
         .eq('read', false)
         .order('created_at', { ascending: true })
-        .limit(5);
+        .limit(20);
       if (error || !data || !data.length) return;
+      let getoond = 0;
       for (const n of data) {
+        const key = String(n.id);
+        const isNieuw = !submissionNotificationsSeen.has(key);
         const accepted = n.type === 'submission_accepted';
         const denied = n.type === 'submission_denied';
-        showNoticeToast(
-          n.message,
-          accepted ? '🎉' : denied ? '📮' : '💡',
-          accepted
-            ? statsCopy('Inzending geaccepteerd', 'Submission approved')
-            : denied
-              ? statsCopy('Inzending beoordeeld', 'Submission reviewed')
-              : statsCopy('Nieuwe melding', 'New notification'));
+        // Nooit een berg toasts stapelen: maximaal vijf per ronde tonen, de
+        // rest wordt stil als gelezen gemarkeerd.
+        if (isNieuw && getoond < 5) {
+          showNoticeToast(
+            n.message,
+            accepted ? '🎉' : denied ? '📮' : '💡',
+            accepted
+              ? statsCopy('Inzending geaccepteerd', 'Submission approved')
+              : denied
+                ? statsCopy('Inzending beoordeeld', 'Submission reviewed')
+                : statsCopy('Nieuwe melding', 'New notification'));
+          getoond++;
+        }
+        submissionNotificationsSeen.add(key);
         await supabaseClient.from('user_notifications').update({ read: true }).eq('id', n.id);
       }
     } catch (e) { /* meldingen zijn niet-kritiek */ }
+    finally {
+      submissionNotificationsRunning = false;
+      if (submissionNotificationsAgain) {
+        submissionNotificationsAgain = false;
+        checkSubmissionNotifications();
+      }
+    }
   }
+
+  function submissionNotificationsVisible() {
+    return document.visibilityState !== 'hidden';
+  }
+
+  // Realtime-kanaal: luistert alleen naar nieuwe meldingen van deze speler.
+  // De RLS-policy op user_notifications bepaalt wat Realtime mag doorgeven.
+  function ensureSubmissionNotificationChannel() {
+    if (!supabaseClient || !submissionNotificationsUserId || submissionNotificationsChannel) return;
+    const userId = submissionNotificationsUserId;
+    let channel = null;
+    try {
+      channel = supabaseClient
+        .channel('netto-submission-notifications-' + userId)
+        .on('postgres_changes', {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'user_notifications',
+          filter: `user_id=eq.${userId}`
+        }, () => { checkSubmissionNotifications(); })
+        .subscribe(status => {
+          if (submissionNotificationsChannel !== channel) return;
+          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+            // Realtime is hier (nog) niet beschikbaar. De poll neemt het over en
+            // de volgende poll-ronde probeert het kanaal rustig opnieuw.
+            const kapot = channel;
+            submissionNotificationsChannel = null;
+            Promise.resolve(supabaseClient.removeChannel(kapot)).catch(() => {});
+          }
+        });
+    } catch (e) {
+      channel = null;
+    }
+    if (channel) submissionNotificationsChannel = channel;
+  }
+
+  function stopSubmissionNotificationWatch() {
+    if (submissionNotificationsChannel && supabaseClient) {
+      const channel = submissionNotificationsChannel;
+      submissionNotificationsChannel = null;
+      Promise.resolve(supabaseClient.removeChannel(channel)).catch(() => {});
+    }
+    submissionNotificationsChannel = null;
+    if (submissionNotificationsPollTimer) {
+      clearInterval(submissionNotificationsPollTimer);
+      submissionNotificationsPollTimer = null;
+    }
+    submissionNotificationsUserId = null;
+    submissionNotificationsRunning = false;
+    submissionNotificationsAgain = false;
+    submissionNotificationsSeen.clear();
+  }
+
+  // Bij uitloggen of wisselen van account: netjes stoppen en de staat leegmaken,
+  // zodat de volgende speler alleen zijn eigen meldingen ziet.
+  function syncSubmissionNotificationWatch() {
+    const userId = currentUser && currentUser.id;
+    if (!supabaseClient || !userId) { stopSubmissionNotificationWatch(); return; }
+    if (submissionNotificationsUserId === userId) return;
+    stopSubmissionNotificationWatch();
+    submissionNotificationsUserId = userId;
+    if (!submissionNotificationsVisibilityBound) {
+      submissionNotificationsVisibilityBound = true;
+      document.addEventListener('visibilitychange', () => {
+        if (submissionNotificationsVisible()) checkSubmissionNotifications();
+      });
+    }
+    submissionNotificationsPollTimer = setInterval(submissionNotificationsPoll, 60000);
+    ensureSubmissionNotificationChannel();
+    checkSubmissionNotifications();
+  }
+
+  function submissionNotificationsPoll() {
+    if (!submissionNotificationsUserId) return;
+    // In een ander tabblad uitgelogd of gewisseld? Volg die sessie.
+    const huidige = currentUser && currentUser.id;
+    if (huidige !== submissionNotificationsUserId) { syncSubmissionNotificationWatch(); return; }
+    if (!submissionNotificationsVisible()) return;
+    ensureSubmissionNotificationChannel();
+    checkSubmissionNotifications();
+  }
+
+  function initSubmissionNotificationAuth() {
+    if (!supabaseClient || submissionNotificationsAuthBound) return;
+    submissionNotificationsAuthBound = true;
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      // Auth-callbacks mogen niet direct op een nieuwe Supabase-call wachten.
+      setTimeout(() => {
+        if (event === 'SIGNED_OUT' || !session) { stopSubmissionNotificationWatch(); return; }
+        syncSubmissionNotificationWatch();
+      }, 0);
+    });
+  }
+
+  function startSubmissionNotifications() {
+    initSubmissionNotificationAuth();
+    syncSubmissionNotificationWatch();
+  }
+
+  // De Supabase-bibliotheek laadt met defer, dus bij het uitvoeren van dit
+  // bestand bestaat de client nog niet. Daarom ook op DOMContentLoaded en load.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startSubmissionNotifications, { once: true });
+  } else {
+    startSubmissionNotifications();
+  }
+  window.addEventListener('load', startSubmissionNotifications);
 
   async function submitQuestion(event) {
     event.preventDefault();
@@ -182,3 +321,5 @@
   window.updateSubmitPreview = updateSubmitPreview;
   window.switchSubmitMode = switchSubmitMode;
   window.checkSubmissionNotifications = checkSubmissionNotifications;
+  window.startSubmissionNotifications = startSubmissionNotifications;
+  window.stopSubmissionNotifications = stopSubmissionNotificationWatch;
