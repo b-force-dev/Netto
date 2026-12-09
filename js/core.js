@@ -2532,6 +2532,15 @@
     const accuracy = Math.round(100 / avgFactor);
     // Bij een verse inzending loopt de score pas op als de reveal klaar is.
     if (!animate) revealDailyScore(accuracy, false);
+    else {
+      // Tot die tijd mag het grote getal niet de 100% uit de HTML tonen: de
+      // score komt ná de antwoorden. De teller begint straks toch bij 0.
+      const badge = document.getElementById('scoreBadge');
+      if (badge) {
+        badge.textContent = '0%';
+        badge.setAttribute('aria-label', '0%');
+      }
+    }
     document.getElementById('scoreBadgeTitle').textContent = statsCopy('Nauwkeurigheid', 'Accuracy');
     const exactCount = [isSpotOn1, isSpotOn2, isSpotOn3].filter(Boolean).length;
     const factorEl = document.getElementById('scoreBadgeFactor');
@@ -2594,7 +2603,10 @@
     const payoff = document.querySelector('#results .answer-reveal-inline .answer-reveal-payoff');
     if (hero && payoff) {
       hero.querySelectorAll('.answer-reveal-payoff').forEach(old => old.remove());
-      hero.querySelector('.daily-score-row')?.after(payoff);
+      // Na de score, en na de reeks als die er staat.
+      const anchor = hero.querySelector('.daily-result-streak:not([hidden])')
+        || hero.querySelector('.daily-score-row');
+      anchor?.after(payoff);
     }
     // Daaronder, nog in hetzelfde donkere blok: per vraag hoe ver je ernaast zat.
     const breakdown = document.getElementById('dailyScoreBreakdown');
@@ -2715,16 +2727,6 @@
     const summary = document.querySelector('#results .daily-result-summary');
     if (!summary) return;
     const today = PUZZLE_DATA?.date === TODAY_STR;
-    let streakEl = document.getElementById('dailyResultStreak');
-    if (!streakEl) {
-      streakEl = document.createElement('div');
-      streakEl.id = 'dailyResultStreak';
-      streakEl.className = 'daily-result-streak';
-      streakEl.setAttribute('data-i18n-skip', '');
-      summary.querySelector('.daily-score-row')?.after(streakEl);
-    }
-    const streak = today ? getLocalStreak() : 0;
-    streakEl.hidden = streak < 1;
     // Eén donker blok als uitkomst: score, som en delen horen bij elkaar.
     let hero = summary.querySelector('.daily-result-hero');
     if (!hero) {
@@ -2735,6 +2737,21 @@
       const actions = summary.querySelector('.daily-result-actions');
       if (row) hero.append(row);
       if (actions) hero.append(actions);
+    }
+    // Je reeks hoort bij de score, direct eronder: de reden om morgen terug te
+    // komen. Alleen bij de daily van vandaag; bij het archief is hij 0.
+    let streakEl = document.getElementById('dailyResultStreak');
+    if (!streakEl) {
+      streakEl = document.createElement('div');
+      streakEl.id = 'dailyResultStreak';
+      streakEl.className = 'daily-result-streak';
+      streakEl.setAttribute('data-i18n-skip', '');
+    }
+    const streak = today ? getLocalStreak() : 0;
+    streakEl.hidden = streak < 1;
+    if (streakEl.parentElement !== hero) {
+      const row = hero.querySelector('.daily-score-row');
+      if (row) row.after(streakEl); else hero.prepend(streakEl);
     }
     streakEl.textContent = streak === 1
       ? statsCopy('🔥 Reeks gestart. Morgen dag 2.', '🔥 Streak started. Day 2 tomorrow.')

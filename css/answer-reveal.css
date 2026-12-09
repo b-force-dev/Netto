@@ -297,7 +297,7 @@ body:has(#screen-puzzle.active.is-review) .calculator-toggle { display:none; }
 @media(max-width:649px) { .answer-reveal-payoff, .answer-reveal-sheet .answer-reveal-payoff { padding:14px 4px 4px; } }
 
 /* Daily: één donker blok met score, som en delen; daaronder een rustige lijst. */
-#results .daily-result-summary #scoreBadgeMsg, #results .daily-result-streak, #results .answer-reveal-inline .answer-reveal-score-pill { display:none !important; }
+#results .daily-result-summary #scoreBadgeMsg, #results .answer-reveal-inline .answer-reveal-score-pill { display:none !important; }
 #results .daily-result-summary { display:flex; flex-direction:column; padding:0; border:0; background:none; }
 #results .daily-result-hero { padding:22px 20px 20px; border-radius:14px; background:#14163b; color:#fff; }
 [data-theme="dark"] #results .daily-result-hero { background:#0c0e2a; border:1px solid #ffffff1f; }
@@ -389,3 +389,8 @@ body:has(#screen-puzzle.active.is-review) .calculator-toggle { display:none; }
 #results .daily-play-tile:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 [data-theme="dark"] #results .daily-play-tile { background:var(--surface-2); }
 @media(max-width:649px) { #results .daily-play-next-tiles { grid-template-columns:1fr; } #results .daily-result-hero .daily-score-line { grid-template-columns:54px minmax(0,1fr) 40px; } }
+
+/* ===== Reeks in het donkere uitkomstblok ===== */
+/* De reden om morgen terug te komen, direct onder de score. */
+#results .daily-result-hero .daily-result-streak { margin:10px 0 0; padding:0; border-radius:0; background:none; color:#ffd84a; font:600 13px/1.4 'Space Grotesk',sans-serif; letter-spacing:-.01em; }
+#results .daily-result-hero .daily-result-streak[hidden] { display:none; }
