@@ -138,7 +138,13 @@
     } else progress.textContent = progressLabel;
     document.getElementById(prefix + 'Equation').style.display = 'none';
     const autoCalcNote = localStorage.getItem('netto_auto_calc_note_seen') === 'true' ? '' : `<div class="auto-calc-note" role="status" aria-live="polite">↳ ${statsCopy('Antwoorden worden automatisch berekend als de berekening klopt.', 'Answers are calculated automatically when the equation matches.')}</div>`;
-    listEl.innerHTML = [[p.q1_label,p.q1_answer],[p.q2_label,p.q2_answer],[p.q3_label,p.q3_answer]].map((q,i) => `<div class="q-block"><label class="q-label" for="${prefix}Answer${i}">${q[0] || statsCopy('Vraag niet beschikbaar', 'Question unavailable')}</label><div class="input-wrapper"><input type="text" class="library-answer-input daily-style-input" id="${prefix}Answer${i}" name="netto-schatting-${i}" inputmode="numeric" pattern="[0-9]*" enterkeyhint="${i < 2 ? 'next' : 'done'}" placeholder="${statsCopy('Jouw schatting', 'Your estimate')}" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"></div></div>${i < 2 ? `<div class="connector"><div class="connector-line"></div><div class="connector-badge ${i === 1 ? 'eq' : ''}">${i === 0 ? (p.operator || '×') : '='}</div><div class="connector-line"></div></div>` : ''}`).join('') + autoCalcNote;
+    listEl.innerHTML = [[p.q1_label,p.q1_label_nl,p.q1_answer],[p.q2_label,p.q2_label_nl,p.q2_answer],[p.q3_label,p.q3_label_nl,p.q3_answer]].map((q,i) => `<div class="q-block"><label class="q-label" for="${prefix}Answer${i}">${statsCopy(q[1] || q[0] || 'Vraag niet beschikbaar', q[0] || 'Question unavailable')}</label><div class="input-wrapper"><input type="text" class="library-answer-input daily-style-input" id="${prefix}Answer${i}" name="netto-schatting-${i}" inputmode="numeric" pattern="[0-9]*" enterkeyhint="${i < 2 ? 'next' : 'done'}" placeholder="${statsCopy('Jouw schatting', 'Your estimate')}" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"></div></div>${i < 2 ? `<div class="connector"><div class="connector-line"></div><div class="connector-badge ${i === 1 ? 'eq' : ''}">${i === 0 ? (p.operator || '×') : '='}</div><div class="connector-line"></div></div>` : ''}`).join('') + autoCalcNote;
+    if ((p.categories || []).includes('Practice')) {
+      const hint = document.createElement('p');
+      hint.className = 'practice-hint';
+      hint.textContent = statsCopy('De som helpt je het moeilijke antwoord te vinden.', 'Use the equation to work out the harder answer.');
+      listEl.prepend(hint);
+    }
     if (autoCalcNote) localStorage.setItem('netto_auto_calc_note_seen', 'true');
     if (prefix === 'library') libraryActivePuzzle = p; else catalogusActivePuzzle = p;
     renderPuzzelfoto(listEl, p);
@@ -183,7 +189,7 @@
     if (isEquationRequired() && !validWholeEquation(guesses, active.operator || '×')) { showEquationNotice(); return; }
     const answers = [active.q1_answer,active.q2_answer,active.q3_answer];
     const factor = answers.reduce((sum,a,i) => sum + scoreVraag(guesses[i],a),0) / 3;
-    if (guesses.every((guess, i) => isSpotOnAnswer(guess, answers[i]))) launchConfetti();
+    if (guesses.every((guess, i) => isSpotOnAnswer(guess, answers[i])) && !(active.categories || []).includes('Practice')) launchConfetti();
     const eerder = prefix === 'library' ? libraryEerdereScore(active) : null;
     if (!eerder) {
       const plays = getSavedLibraryPlays(); plays[active.id] = { factor, guesses, completedAt:new Date().toISOString() }; localStorage.setItem('netto_library_plays',JSON.stringify(plays));
@@ -226,7 +232,9 @@
       mountAnswerReveal(list, {
         questions: labels, guesses, answers, operator: puzzle.operator || '×',
         units: labels.map(label => (typeof eenheidUit === 'function' ? eenheidUit(label) : '')),
-        details: labels.map(label => (typeof maakBronBlok === 'function' ? maakBronBlok(label) : null)),
+        details: labels.map(label => (typeof maakBronBlok === 'function'
+          ? maakBronBlok(label, puzzle.categories?.includes('Practice') ? window.NETTO_BRONNEN?.[label] : null)
+          : null)),
         fast: true
       });
       return;

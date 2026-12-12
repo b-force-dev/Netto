@@ -65,6 +65,7 @@ function libraryLevelSummary(level, plays = getSavedLibraryPlays()) {
 }
 
 function libraryLevelName(level) { return window.NettoI18n?.locale() === 'nl' ? ({easy:'Makkelijk', intermediate:'Gemiddeld', hard:'Moeilijk', 'extremely-hard':'Zeer moeilijk'}[level] || 'Makkelijk') : (LIBRARY_DIFFICULTY_LABEL[level] || LIBRARY_DIFFICULTY_LABEL.easy); }
+function libraryCategoryName(category) { return category === 'Practice' ? statsCopy('Oefenen', 'Practice') : (window.NettoI18n?.t(category) || category); }
 
 // Volgende ongespeelde puzzel ná de huidige: eerst verder in hetzelfde niveau,
 // dan de niveaus erna, en pas daarna wat eerder in de lijst is overgeslagen.
@@ -110,6 +111,13 @@ function openLibraryPuzzle(puzzle) {
 
 function playRandomLibraryPuzzle() { openLibraryPuzzle(randomUnplayedLibraryPuzzle()); }
 function continueLibrary() { openLibraryPuzzle(libraryContinueTarget()?.puzzle); }
+
+function openPractice() {
+  selectedDifficulty = 'easy';
+  openPuzzles();
+  saveLibraryView({ difficulty: 'easy', category: 'Practice', status: 'all', operator: '' });
+  renderLibraryCards();
+}
 
 function renderLibraryStats() {
   const stats = document.getElementById('libraryStats');
@@ -269,7 +277,7 @@ function ensureLibraryBrowse() {
   const categories = [...new Set(libraryPuzzles.flatMap(p => p.categories || []).filter(Boolean))].sort();
   ['', ...categories].forEach(value => {
     const option = document.createElement('option'); option.value = value;
-    option.textContent = value ? (window.NettoI18n?.t(value) || value) : statsCopy('Alle onderwerpen', 'All topics');
+      option.textContent = value ? libraryCategoryName(value) : statsCopy('Alle onderwerpen', 'All topics');
     category.append(option);
   });
   category.addEventListener('change', () => { saveLibraryView({category: category.value}); renderLibraryCards(); });
@@ -353,7 +361,7 @@ function libraryCardFor(p, plays) {
   const topic = document.createElement('span');
   topic.className = 'library-card-topic';
   const firstCategory = (p.categories || []).find(Boolean) || '';
-  topic.textContent = firstCategory ? (window.NettoI18n?.t(firstCategory) || firstCategory) : '';
+  topic.textContent = firstCategory ? libraryCategoryName(firstCategory) : '';
   const status = document.createElement('span');
   status.className = 'library-card-status';
   status.textContent = factor !== null
@@ -551,7 +559,7 @@ function renderDailyArchive() {
   function loadLibraryFromSupabase() {
     // De lokaal ingebedde, nieuw gegenereerde set is de volledige bron.
     // Geen merge met de oude Supabase-tabel: zo komen oude puzzels niet terug.
-    const localPuzzles = [...(REBUILT_DATA.library || []), ...(REBUILT_DATA.reserve || [])].map((p, i) => ({ ...normalizeLibraryPuzzle(p), id: p.id || `local-${i + 1}`, difficulty: p.difficulty || getPuzzleDifficulty(p) }));
+    const localPuzzles = [...(REBUILT_DATA.library || []), ...(REBUILT_DATA.reserve || []), ...(window.NETTO_PRACTICE_PUZZLES || [])].map((p, i) => ({ ...normalizeLibraryPuzzle(p), id: p.id || `local-${i + 1}`, difficulty: p.difficulty || getPuzzleDifficulty(p) }));
     const uniquePuzzles = new Map(localPuzzles.map(p => [p.id, p]));
     libraryPuzzles = [...uniquePuzzles.values()];
     renderLibraryCards();
@@ -608,7 +616,10 @@ function renderDailyArchive() {
         'This puzzle is no longer available. Go back to the overview and pick another.'));
       return;
     }
-    renderPuzzleView('library', p, `Puzzel ${libraryPuzzleNumber(selectedDifficulty, libraryIndex)}`);
+    const progressLabel = (p.categories || []).includes('Practice')
+      ? statsCopy('Oefenen · ', 'Practice · ') + (libraryIndex + 1)
+      : `Puzzel ${libraryPuzzleNumber(selectedDifficulty, libraryIndex)}`;
+    renderPuzzleView('library', p, progressLabel);
   }
 
   function renderCatalogusPuzzleView() {
@@ -797,6 +808,7 @@ function renderDailyArchive() {
   window.startNextPuzzle = startNextPuzzle;
   window.openDailyPuzzles = openDailyPuzzles;
   window.openPuzzles = openPuzzles;
+  window.openPractice = openPractice;
   window.openCatalogusLibrary = openCatalogusLibrary;
   window.closeCatalogusScreen = closeCatalogusScreen;
   window.setCatalogusView = setCatalogusView;

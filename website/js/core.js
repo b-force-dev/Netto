@@ -2094,8 +2094,8 @@
   }
 
   // Bronblok voor een vraagkaart in de Daily-reveal (geen geneste uitklapper).
-  function maakBronBlok(vraag) {
-    const reviewed = REBUILT_DATA.daily_review?.[vraag] || REBUILT_DATA.library_review?.[vraag] || REBUILT_DATA.connection_review?.[vraag];
+  function maakBronBlok(vraag, preferredSource = null) {
+    const reviewed = preferredSource || REBUILT_DATA.daily_review?.[vraag] || REBUILT_DATA.library_review?.[vraag] || REBUILT_DATA.connection_review?.[vraag];
     const vermelding = reviewed || window.NETTO_BRONNEN?.[vraag];
     if (!vermelding?.bron || !vermelding?.uitleg) return null;
     let url;
@@ -3614,6 +3614,6 @@
 
   let selectedDifficulty = 'easy';
   let libraryIndex = 0;
-  let libraryPuzzles = (REBUILT_DATA.library || []).map((p, i) => ({ ...normalizeLibraryPuzzle(p), id: p.id || `local-${i + 1}`, difficulty: p.difficulty || getPuzzleDifficulty(p) }));
+  let libraryPuzzles = [...(REBUILT_DATA.library || []), ...(window.NETTO_PRACTICE_PUZZLES || [])].map((p, i) => ({ ...normalizeLibraryPuzzle(p), id: p.id || `local-${i + 1}`, difficulty: p.difficulty || getPuzzleDifficulty(p) }));
   let libraryMode = 'daily';
   let libraryActivePuzzle = null;
