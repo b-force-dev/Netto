@@ -2013,25 +2013,24 @@
           "known_anchor": false
         },
         {
-          "id": "r2-159",
-          "question_en": "How long can a whale shark grow, in metres?",
-          "question_nl": "Hoeveel meter lang kan een walvishaai worden?",
+          "id": "r2-159b",
+          "question_en": "How many black pentagons are on a classic black-and-white football?",
+          "question_nl": "Hoeveel zwarte vijfhoeken zitten er op een klassieke zwart-witte voetbal?",
           "answer": 12,
-          "category": "Dieren",
-          "source_url": "https://en.wikipedia.org/wiki/Whale_shark",
-          "evidence_nl": "Wikipedia: gemeten exemplaar van 12,1 m; op hele meters 12.",
-          "source_status": "verified_rounded",
+          "category": "Sport",
+          "source_url": "https://en.wikipedia.org/wiki/Adidas_Telstar",
+          "evidence_nl": "Wikipedia (Adidas Telstar): 32 panelen, waarvan 12 zwarte vijfhoeken en 20 witte zeshoeken.",
+          "source_status": "verified",
           "source_review": {
-            "source_status": "verified_rounded",
+            "source_status": "verified",
             "checked_on": "2026-12-12",
-            "source_url": "https://en.wikipedia.org/wiki/Whale_shark",
-            "evidence_nl": "Wikipedia: gemeten exemplaar van 12,1 m; op hele meters 12.",
-            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+            "source_url": "https://en.wikipedia.org/wiki/Adidas_Telstar",
+            "evidence_nl": "Wikipedia (Adidas Telstar): 32 panelen, waarvan 12 zwarte vijfhoeken en 20 witte zeshoeken."
           },
           "quality": "normal",
-          "topic": "whale-shark",
+          "topic": "football-pentagons",
           "semantic_keys": [
-            "whale-shark:how long can a whale shark grow, in metres?"
+            "football-pentagons:how many black pentagons are on a classic black-and-white football?"
           ],
           "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
           "known_anchor": false
@@ -3217,12 +3216,11 @@
         "evidence_nl": "Guinness registreert Bluey met 29 jaar en 5 maanden (1910–1939); gevraagd zijn volledige jaren.",
         "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
       },
-      "r2-159": {
-        "source_status": "verified_rounded",
+      "r2-159b": {
+        "source_status": "verified",
         "checked_on": "2026-12-12",
-        "source_url": "https://en.wikipedia.org/wiki/Whale_shark",
-        "evidence_nl": "Wikipedia: gemeten exemplaar van 12,1 m; op hele meters 12.",
-        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+        "source_url": "https://en.wikipedia.org/wiki/Adidas_Telstar",
+        "evidence_nl": "Wikipedia (Adidas Telstar): 32 panelen, waarvan 12 zwarte vijfhoeken en 20 witte zeshoeken."
       },
       "r2-160": {
         "source_status": "verified",
