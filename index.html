@@ -102,7 +102,7 @@
 <script src="data/netto_translations_en.js?v=59"></script>
 <script src="js/i18n.js?v=89"></script>
 <link rel="stylesheet" href="css/styles.css?v=63">
-<link rel="stylesheet" href="css/refinement.css?v=175">
+<link rel="stylesheet" href="css/refinement.css?v=179">
 <link rel="stylesheet" href="css/home.css?v=5">
 <link rel="stylesheet" href="css/answer-reveal.css?v=17">
 <link rel="stylesheet" href="css/live-rounds.css?v=13">
@@ -238,17 +238,17 @@
           </div>
         </section>
 
-        <aside class="home-quick-actions" aria-label="Snel verder">
+        <aside class="home-quick-actions" aria-label="Daily-vervolgstap">
+          <button class="home-quick-card home-quick-archive" type="button" onclick="openDailyPuzzles()">
+            <span class="home-section-label" data-nl="Na de Daily">After the Daily</span>
+            <strong>Daily Archive</strong>
+            <span class="home-quick-detail" data-nl="Speel eerdere Dailies opnieuw">Replay earlier Dailies</span>
+            <span class="home-quick-arrow" aria-hidden="true">→</span>
+          </button>
           <button class="home-quick-card home-quick-continue" data-home-mode="puzzles" id="btnContinuePuzzle" type="button" onclick="startNextPuzzle()">
             <span class="home-section-label" data-nl="Spelen">Play</span>
             <strong data-nl="Puzzels">Puzzles</strong>
             <span class="home-quick-detail" data-nl="Ga verder waar je gebleven was">Pick up where you left off</span>
-            <span class="home-quick-arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="home-quick-card home-quick-library" data-home-mode="live" id="btnHomeMultiplayer" type="button" onclick="openLiveRounds()">
-            <span class="home-section-label">Multiplayer</span>
-            <strong data-nl="Live Rondes">Live Rounds</strong>
-            <span class="home-quick-detail" data-nl="Dezelfde puzzel. Dezelfde klok. Wie schat het best?">Same puzzle. Same clock. Who gets closest?</span>
             <span class="home-quick-arrow" aria-hidden="true">↗</span>
           </button>
         </aside>
@@ -268,19 +268,19 @@
             <span class="home-mode-body"><b data-nl="Puzzels">Puzzles</b><small data-nl="Vier niveaus, van makkelijk tot extreem">Four levels, from easy to extreme</small></span>
             <span class="home-mode-arrow" aria-hidden="true">→</span>
           </a>
-          <a class="home-mode-card" data-home-mode="race" href="race/">
-            <span class="home-mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 5V2"/></svg></span>
-            <span class="home-mode-body"><b data-nl="Puzzel Race">Puzzle Race</b><small data-nl="Solo, online of met vrienden">Solo, online or with friends</small></span>
-            <span class="home-mode-arrow" aria-hidden="true">→</span>
-          </a>
           <a class="home-mode-card" data-home-mode="connection" id="homeModeConnection" href="connections/">
             <span class="home-mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l4-4M8 16l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0M16 8l1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0"/></svg></span>
             <span class="home-mode-body"><b>Find the Connection</b><small data-nl="Zoek de som achter drie vragen">Find the equation behind three questions</small></span>
             <span class="home-mode-arrow" aria-hidden="true">→</span>
           </a>
+          <a class="home-mode-card" data-home-mode="race" href="race/">
+            <span class="home-mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 5V2"/></svg></span>
+            <span class="home-mode-body"><b data-nl="Puzzel Race">Puzzle Race</b><small data-nl="Ook solo te spelen">Also playable solo</small></span>
+            <span class="home-mode-arrow" aria-hidden="true">→</span>
+          </a>
           <a class="home-mode-card" data-home-mode="live" href="live-rounds/">
             <span class="home-mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M17 4a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-4-5.65"/></svg></span>
-            <span class="home-mode-body"><b data-nl="Live Rondes">Live Rounds</b><small data-nl="Dezelfde puzzel. Dezelfde klok.">Same puzzle. Same clock.</small></span>
+            <span class="home-mode-body"><b data-nl="Live Rondes">Live Rounds</b><small data-nl="Vanaf twee spelers. Account nodig.">At least two players. Account required.</small></span>
             <span class="home-mode-arrow" aria-hidden="true">→</span>
           </a>
         </div>
@@ -501,7 +501,7 @@
       <p id="liveMessage" class="live-notice" role="alert" hidden></p>
       <p id="liveConnection" class="live-notice" role="status" hidden>Verbinding herstellen… Je antwoorden blijven staan.</p>
       <section id="liveSetup" class="live-card">
-        <div class="live-setup-heading"><div><h1>Live Rondes</h1><p class="live-intro">Dezelfde puzzel. Dezelfde klok. Wie zit er het dichtst bij?</p></div><span class="live-player-count">2–8 spelers</span></div>
+        <div class="live-setup-heading"><div><h1>Live Rondes</h1><p class="live-intro" data-nl="Speel met minstens twee spelers. Je hebt een account nodig.">Play with at least two players. You need an account.</p></div><span class="live-player-count">2–8 spelers</span></div>
         <div class="live-setup-grid">
           <aside class="live-join-panel">
             <div class="live-section-heading"><h2>Open rooms</h2><button id="liveRefresh" type="button" class="live-refresh-button" aria-label="Rooms vernieuwen" title="Rooms vernieuwen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 6.1A8 8 0 0 1 20 12M4 12a8 8 0 0 0 13.9 5.9"/></svg></button></div>
@@ -1201,9 +1201,9 @@
 <script src="js/puzzle-modes.js?v=75"></script>
 <script src="js/find-connection.js?v=18"></script>
 <script src="js/race.js?v=71"></script>
-<script src="js/live-rounds.js?v=10"></script>
+<script src="js/live-rounds.js?v=11"></script>
 <script src="js/submissions.js?v=45"></script>
-<script src="js/library.js?v=66"></script>
+<script src="js/library.js?v=67"></script>
 <script src="js/home.js?v=4"></script>
 <script src="js/keyboard.js?v=3"></script>
 <script src="js/site-navigation.js?v=9"></script>
