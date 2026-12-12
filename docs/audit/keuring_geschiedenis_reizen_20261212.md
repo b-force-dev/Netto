@@ -14,7 +14,9 @@ vorm van het veld `keuring` zijn gelijk. Er is niets naar `main` gegaan en niets
   in de vraag, antwoord gelijk aan het brongetal (alleen decimalen afgerond), geen heelal van miljoenen jaren,
   geen duplicaat.
 - Duplicaten zijn gezocht in `data/`, `puzzels/`, `puzzels/legendary/`, `feiten/feitenbank.json` en de andere
-  bestanden in `feiten/kandidaten/` (bijna 26.000 unieke teksten doorzocht op naam en onderwerp).
+  bestanden in `feiten/kandidaten/` (bijna 27.000 unieke teksten doorzocht op naam en onderwerp). Tijdens de
+  keuring kwamen er op `develop` twee kandidaatbestanden bij (`dagelijks_leven.json` en `nieuws_2025_2026.json`)
+  en het puzzelvoorstel `puzzels/legendary/voorstel_ronde3.json`; die zijn daarna ook doorzocht.
 - Plezier is 1 tot 5: voorstelbaar, onzekere schaal, geen weggever, geen saaie statistiek. 5 is legendary-waardig.
 - Bij een aangepaste vraag staat de oude tekst in `keuring.oud`.
 
@@ -107,7 +109,7 @@ Ook sterk (plezier 4): `montgolfier-flight-minutes`, `mallard-record-mph`, `endu
 |---|---|---:|---|---|
 | `wright-first-flight-seconds` | Hoeveel seconden duurde de eerste vlucht van de gebroeders Wright? | 12 | of 120 feet (37 m) in 12 seconds | Duplicaat: 'How many seconds did the first successful powered flight last?' (N38, antwoord 12) staat al in `data/netto_frontend_puzzles.js` en in `puzzels/connection_selectie_20260927.json`. |
 | `a380-max-passengers` | Hoeveel passagiers mag de Airbus A380 maximaal vervoeren? | 853 | a maximum certified capacity for 853 passengers | Duplicaat: 'Hoeveel zitplaatsen heeft een Airbus A380 in de dichtste indeling (alleen economyklasse)?' met antwoord 853 staat al in de vragenbank (`data/netto_breinkrakers.js`, `data/netto_frontend_puzzles.js`). |
-| `tour-de-france-1903-km` | Hoe lang was de route van de eerste Tour de France in 1903, in kilometer? | 2.428 | in six stages over 2,428 km (1,509 mi) | Duplicaat: dezelfde vraag met hetzelfde antwoord staat al in `feiten/kandidaten/sport.json` (`tour1903-km`). Daar hoort hij thuis. |
+| `tour-de-france-1903-km` | Hoe lang was de route van de eerste Tour de France in 1903, in kilometer? | 2.428 | in six stages over 2,428 km (1,509 mi) | Duplicaat: dezelfde vraag met hetzelfde antwoord staat al in `feiten/kandidaten/sport.json` (`tour1903-km`) en is daar goedgekeurd. Daar hoort hij thuis. |
 | `grand-canal-china-km` | Hoe lang is het hoofdtraject van het Chinese Grote Kanaal tussen Peking en Hangzhou, in kilometer? | 1.776 | is thought to extend for 1,776 km; verderop: a total length of 1,794 km | De bron noemt twee lengtes voor hetzelfde traject: 1.776 km in de inleiding en 1.794 km verderop. 'Hoofdtraject' is bovendien een telwijze in de vraag. |
 | `trans-canada-highway-km` | Hoe lang is de hoofdroute van de Trans-Canada Highway tussen Victoria en St. John's, in kilometer? | 7.821 | tekst: the main route travels 7,821 kilometres; infobox: Length 7,476 km, Main route | De bron spreekt zichzelf tegen: 7.821 km in de tekst en 7.476 km in de infobox, allebei voor de hoofdroute. 'Hoofdroute' is bovendien een telwijze in de vraag. |
 | `antonine-wall-forts` | Hoeveel forten beschermden de Antoninusmuur? | 16 | protected by 16 forts; verderop: a total of nineteen forts along the wall | De bron spreekt zichzelf tegen: 16 forten in de inleiding en 19 verderop. Ook weinig plezier: bijna niemand kent deze muur. |
@@ -187,7 +189,12 @@ toegevoegd; dat is aan de puzzelmaker.
 Let op bij het kiezen: de eerste en de laatste som gebruiken allebei de olifanten, de derde en de vierde
 allebei Brasília, en de derde en de laatste allebei de Sfinx. Kies er dus één per vraag. De laatste som
 bestaat helemaal uit vragen van dit bestand, maar gebruikt de honden van Amundsen uit puzzel 03.
-`londoneye-capsules` en `louvre-panes` zitten ook al in een advies of puzzel van `wereld_techniek.json`.
+
+De vijf geleende vragen (`spearfish_rise`, `hadrian-length`, `londoneye-capsules`, `hail_diameter` en
+`louvre-panes`) zitten elk al in één puzzel van `puzzels/legendary/voorstel_ronde3.json`. Dat voorstel kwam
+tijdens deze keuring op `develop`. Gebruik zo'n vraag dus niet twee keer. Het makkelijkst is om
+`tools/stel_puzzels_samen.py` opnieuw te draaien nu dit bestand gekeurd is: dan doen de 52 bruikbare vragen
+van hier vanzelf mee. De som 52 + 21 = 73 heeft geen geleende vraag nodig.
 
 ## Controles
 
@@ -231,5 +238,9 @@ bestaat helemaal uit vragen van dit bestand, maar gebruikt de honden van Amundse
    Nauru, Trollstigen, metro van Moskou). Ze kloppen, maar zijn niet geschikt als sterke vraag in een puzzel.
 8. **Eén soort bron:** alle 60 vragen leunen op de Engelse Wikipedia. De getallen zijn gezien, maar niet tegen een
    tweede bron gelegd.
-9. **Kandidaatbestand sport:** `tour1903-km` staat daar ook. Hij is hier afgekeurd, zodat hij maar op één plek
-   bestaat. De keuring van `sport.json` loopt apart (PR #47).
+9. **Kandidaatbestand sport:** `tour1903-km` staat daar ook en is daar goedgekeurd (PR #47). Hij is hier
+   afgekeurd, zodat hij maar op één plek bestaat.
+10. **Toetanchamon staat twee keer bij de kandidaten:** `tutankhamun-tomb-items` (hier, 5.398 voorwerpen in het
+    graf) en `gem-tutankhamun` in `nieuws_2025_2026.json` (5.398 stukken in het Grand Egyptian Museum). Het is
+    hetzelfde getal. Het nieuwsbestand is nog niet gekeurd. Houd er één; de vraag van dit bestand is tijdloos
+    en is hier goedgekeurd met plezier 5.
