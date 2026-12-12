@@ -1,39 +1,83 @@
 [
   {
     "id": "hs-001",
-    "question_en": "At most how many revolutions per minute does the motor of a Dyson V15 Detect cordless vacuum cleaner spin, according to Dyson?",
-    "question_nl": "Hoeveel toeren per minuut draait de motor van een Dyson V15 Detect snoerloze stofzuiger maximaal, volgens Dyson?",
+    "question_en": "How many revolutions per minute does the motor of a Dyson V15 Detect cordless vacuum cleaner reach at top speed?",
+    "question_nl": "Hoeveel toeren per minuut haalt de motor van een Dyson V15 Detect snoerloze stofzuiger op topsnelheid?",
     "answer": 125000,
     "unit": "rpm",
     "category": "appliances",
     "why_uncertain": "A household vacuum motor sounds like a few thousand rpm; Dyson's digital motor is spun far faster than people expect.",
     "source_url": "https://www.dyson.com/vacuum-cleaners/cordless/v15/detect/yellow-iron",
     "checked_on": "2026-12-12",
-    "source_note": "Dyson product page ('up to 125,000rpm'); confirmed via search result snippet, page not opened directly."
+    "source_note": "Dyson product page ('up to 125,000rpm'); confirmed via search result snippet, page not opened directly.",
+    "explanation_en": "Dyson states that the Hyperdymium motor spins at up to 125,000 rpm.",
+    "explanation_nl": "Dyson geeft voor de Hyperdymium-motor een toerental tot 125.000 per minuut op.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "up to 125,000rpm",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat letterlijk op de Dyson-pagina. 'Volgens Dyson' uit de vraag gehaald.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "At most how many revolutions per minute does the motor of a Dyson V15 Detect cordless vacuum cleaner spin, according to Dyson?",
+        "question_nl": "Hoeveel toeren per minuut draait de motor van een Dyson V15 Detect snoerloze stofzuiger maximaal, volgens Dyson?"
+      }
+    }
   },
   {
     "id": "hs-002",
-    "question_en": "At most how many revolutions per minute does the motor of the Dyson Supersonic hair dryer (HD07) spin, according to Dyson's US tech spec?",
-    "question_nl": "Hoeveel toeren per minuut draait de motor van de Dyson Supersonic haardroger (HD07) maximaal, volgens het Amerikaanse Dyson-spec-blad?",
+    "question_en": "How many revolutions per minute does the motor of the Dyson Supersonic hair dryer (HD07) spin?",
+    "question_nl": "Hoeveel toeren per minuut draait de motor van de Dyson Supersonic haardroger (HD07)?",
     "answer": 110000,
     "unit": "rpm",
     "category": "appliances",
     "why_uncertain": "Hair-dryer motors feel small and light; people could guess anything from 10,000 to 300,000 rpm.",
     "source_url": "https://www.DYSON.com/content/dam/dyson/for-business/business-refresh/docs/us/hair-care/US_Supersonic_HD07_Tech_Spec_2024.pdf",
     "checked_on": "2026-12-12",
-    "source_note": "Dyson US tech spec lists 'Speed: 110,000 rpm' (other models, e.g. r PRO, list 115,000); confirmed via search snippet."
+    "source_note": "Dyson US tech spec lists 'Speed: 110,000 rpm' (other models, e.g. r PRO, list 115,000); confirmed via search snippet.",
+    "explanation_en": "Dyson's US spec sheet for the HD07 lists a motor speed of 110,000 rpm.",
+    "explanation_nl": "Het Amerikaanse specificatieblad van Dyson noemt voor de HD07 een toerental van 110.000 per minuut.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "Speed: 110,000 rpm",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "Getal staat in de pdf. Bron uit de vraag gehaald. Lijkt sterk op hs-001: niet samen in één puzzel.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "At most how many revolutions per minute does the motor of the Dyson Supersonic hair dryer (HD07) spin, according to Dyson's US tech spec?",
+        "question_nl": "Hoeveel toeren per minuut draait de motor van de Dyson Supersonic haardroger (HD07) maximaal, volgens het Amerikaanse Dyson-spec-blad?"
+      }
+    }
   },
   {
     "id": "hs-003",
-    "question_en": "About how many lumens of light does a traditional 60-watt incandescent bulb give?",
-    "question_nl": "Ongeveer hoeveel lumen licht geeft een traditionele gloeilamp van 60 watt?",
+    "question_en": "How many lumens of light does a traditional 60-watt incandescent bulb give?",
+    "question_nl": "Hoeveel lumen licht geeft een traditionele gloeilamp van 60 watt?",
     "answer": 800,
     "unit": "lumens",
     "category": "light bulbs",
     "why_uncertain": "Most people know watts, not lumens, so the scale is a pure guess between a few hundred and several thousand.",
-    "source_url": "https://www.consumer.ftc.gov/articles/0164-shopping-light-bulbs",
+    "source_url": "https://web.archive.org/web/20231231063015/https://consumer.ftc.gov/articles/shopping-light-bulbs",
     "checked_on": "2026-12-12",
-    "source_note": "US FTC consumer guidance (60 W incandescent = about 800 lumens); NYSERDA and Australian energy rating site agree; confirmed via search snippet."
+    "source_note": "US FTC consumer guidance (60 W incandescent = about 800 lumens); NYSERDA and Australian energy rating site agree; confirmed via search snippet.",
+    "explanation_en": "The US FTC puts a traditional 60-watt bulb at about 800 lumens; individual bulbs differ a little.",
+    "explanation_nl": "De Amerikaanse FTC noemt ongeveer 800 lumen voor een gloeilamp van 60 watt; per lamp verschilt het iets.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "about 800 lumens",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "Opgegeven FTC-adres geeft 404. Getal gezien in de archiefkopie van dezelfde pagina. 'Ongeveer' uit de vraag gehaald; bron-URL vervangen.",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://web.archive.org/web/20231231063015/https://consumer.ftc.gov/articles/shopping-light-bulbs",
+      "oud": {
+        "question_en": "About how many lumens of light does a traditional 60-watt incandescent bulb give?",
+        "question_nl": "Ongeveer hoeveel lumen licht geeft een traditionele gloeilamp van 60 watt?",
+        "source_url": "https://www.consumer.ftc.gov/articles/0164-shopping-light-bulbs"
+      }
+    }
   },
   {
     "id": "hs-004",
@@ -45,31 +89,67 @@
     "why_uncertain": "Prices from 1974 are hard to place: a pack of gum could be 10 cents or a dollar.",
     "source_url": "https://www.gs1.org/articles/marsh-holds-place-honor-history-gs1-barcode",
     "checked_on": "2026-12-12",
-    "source_note": "GS1 article says the pack cost 67 cents; confirmed via search snippet, page text not retrievable by direct fetch."
+    "source_note": "GS1 article says the pack cost 67 cents; confirmed via search snippet, page text not retrievable by direct fetch.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "cost 67 cents",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat letterlijk op de GS1-pagina. Bestaande vraag gaat over het jaartal, niet over de prijs.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "hs-005",
-    "question_en": "How many transistors does Apple's A17 Pro chip (iPhone 15 Pro, 2023) contain, according to Apple?",
-    "question_nl": "Hoeveel transistors bevat de A17 Pro-chip van Apple (iPhone 15 Pro, 2023), volgens Apple?",
+    "question_en": "How many transistors does Apple's A17 Pro chip (iPhone 15 Pro, 2023) contain?",
+    "question_nl": "Hoeveel transistors bevat de A17 Pro-chip van Apple (iPhone 15 Pro, 2023)?",
     "answer": 19000000000,
     "unit": "transistors",
     "category": "everyday technology",
     "why_uncertain": "A fingernail-sized phone chip: millions? billions? Hard to feel the scale.",
     "source_url": "https://en.wikipedia.org/wiki/Apple_A17_Pro",
     "checked_on": "2026-12-12",
-    "source_note": "Wikipedia cites Apple's press release of 12 Sep 2023 (19 billion); Tom's Hardware, 9to5Mac and TechRadar agree. Apple page itself not retrieved."
+    "source_note": "Wikipedia cites Apple's press release of 12 Sep 2023 (19 billion); Tom's Hardware, 9to5Mac and TechRadar agree. Apple page itself not retrieved.",
+    "explanation_en": "The A17 Pro contains 19 billion transistors, 19% more than the A16.",
+    "explanation_nl": "De A17 Pro bevat 19 miljard transistors, 19 procent meer dan de A16.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "19 billion transistors",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat op de Wikipedia-pagina (infobox en tekst). 'Volgens Apple' uit de vraag gehaald.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "How many transistors does Apple's A17 Pro chip (iPhone 15 Pro, 2023) contain, according to Apple?",
+        "question_nl": "Hoeveel transistors bevat de A17 Pro-chip van Apple (iPhone 15 Pro, 2023), volgens Apple?"
+      }
+    }
   },
   {
     "id": "hs-006",
-    "question_en": "How many grams does a standard Apple iPhone 16 (6.1 inch) weigh, according to Apple's specifications?",
-    "question_nl": "Hoeveel gram weegt een gewone Apple iPhone 16 (6,1 inch), volgens de specificaties van Apple?",
+    "question_en": "How many grams does a standard Apple iPhone 16 (6.1 inch) weigh?",
+    "question_nl": "Hoeveel gram weegt een gewone Apple iPhone 16 (6,1 inch)?",
     "answer": 170,
     "unit": "grams",
     "category": "everyday technology",
     "why_uncertain": "People hold a phone every day but rarely guess its weight within 20%.",
     "source_url": "https://www.apple.com/kz/iphone-16/",
     "checked_on": "2026-12-12",
-    "source_note": "Apple tech spec page lists Weight 170 grams (iPhone 16) and 199 grams (iPhone 16 Plus); opened directly."
+    "source_note": "Apple tech spec page lists Weight 170 grams (iPhone 16) and 199 grams (iPhone 16 Plus); opened directly.",
+    "explanation_en": "Apple's specifications list 170 grams for the iPhone 16; the Plus weighs 199 grams.",
+    "explanation_nl": "De specificaties van Apple noemen 170 gram voor de iPhone 16; de Plus weegt 199 gram.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "Weight: 170 grams",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "Getal staat op de Apple-pagina. Bron uit de vraag gehaald.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "How many grams does a standard Apple iPhone 16 (6.1 inch) weigh, according to Apple's specifications?",
+        "question_nl": "Hoeveel gram weegt een gewone Apple iPhone 16 (6,1 inch), volgens de specificaties van Apple?"
+      }
+    }
   },
   {
     "id": "hs-007",
@@ -81,7 +161,15 @@
     "why_uncertain": "A 1984 home computer could plausibly cost $500 or $5,000; inflation makes the scale hard to guess.",
     "source_url": "https://web.stanford.edu/dept/SUL/sites/mac/primary/docs/pr1.html",
     "checked_on": "2026-12-12",
-    "source_note": "Original Apple press release of 24 Jan 1984 (Stanford archive): 'suggested retail price for Macintosh is $2,495'; opened directly."
+    "source_note": "Original Apple press release of 24 Jan 1984 (Stanford archive): 'suggested retail price for Macintosh is $2,495'; opened directly.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "$2,495",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat letterlijk in het persbericht van Apple uit 1984.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "hs-008",
@@ -93,7 +181,15 @@
     "why_uncertain": "Consoles today cost 400-600 dollars; in 1995 money the price is not obvious.",
     "source_url": "https://en.wikipedia.org/wiki/PlayStation_(console)",
     "checked_on": "2026-12-12",
-    "source_note": "Heise, Game Informer, Neowin and Wikipedia agree on $299 (Giant Bomb says $299.99). Wikipedia page not opened directly; check wording before use."
+    "source_note": "Heise, Game Informer, Neowin and Wikipedia agree on $299 (Giant Bomb says $299.99). Wikipedia page not opened directly; check wording before use.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "US$299",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Introductieprijs US$299 staat in de infobox van de Wikipedia-pagina.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "hs-009",
@@ -105,7 +201,15 @@
     "why_uncertain": "A new technology in 1967: a few hundred dollars (like a TV) or a few thousand (like a car)?",
     "source_url": "https://spectrum.ieee.org/a-history-of-the-microwave-oven",
     "checked_on": "2026-12-12",
-    "source_note": "IEEE Spectrum: 'a 110-volt countertop model, sold for $495'; opened directly."
+    "source_note": "IEEE Spectrum: 'a 110-volt countertop model, sold for $495'; opened directly.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "$495",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat letterlijk in het IEEE Spectrum-artikel.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "hs-010",
@@ -117,7 +221,15 @@
     "why_uncertain": "A new gadget of 2001: could be 99 or 999 dollars to most people.",
     "source_url": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/",
     "checked_on": "2026-12-12",
-    "source_note": "Apple press release 23 Oct 2001: 'suggested retail price of $399 (US)'; opened directly."
+    "source_note": "Apple press release 23 Oct 2001: 'suggested retail price of $399 (US)'; opened directly.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "$399 (US)",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat letterlijk in het persbericht van Apple. Zelfde antwoord als hs-012.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "hs-011",
@@ -129,7 +241,15 @@
     "why_uncertain": "Today's phones cost 800-1,200 dollars; the 2007 price (with contract) is easy to misjudge.",
     "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
     "checked_on": "2026-12-12",
-    "source_note": "Apple press release 9 Jan 2007: 4GB $499, 8GB $599 (with two-year contract); confirmed via search snippet."
+    "source_note": "Apple press release 9 Jan 2007: 4GB $499, 8GB $599 (with two-year contract); confirmed via search snippet.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "$499 (US)",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat letterlijk in het persbericht van Apple. Let op: de bronnotitie noemt een tweejarig contract, dat staat niet op deze pagina.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "hs-012",
@@ -141,7 +261,15 @@
     "why_uncertain": "Modern e-readers cost 100-200 dollars; the original was priced far higher than most remember.",
     "source_url": "https://press.aboutamazon.com/2007/11/introducing-amazon-kindle",
     "checked_on": "2026-12-12",
-    "source_note": "Amazon press release 19 Nov 2007 ($399); AP/Computerworld agree; confirmed via search snippet. Same answer as hs-010: do not pair them."
+    "source_note": "Amazon press release 19 Nov 2007 ($399); AP/Computerworld agree; confirmed via search snippet. Same answer as hs-010: do not pair them.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "$399",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "Getal staat letterlijk in het persbericht van Amazon. Zelfde antwoord als hs-010: niet samen gebruiken.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "hs-013",
@@ -153,19 +281,41 @@
     "why_uncertain": "Phone batteries range from 1,000 to 6,000 mAh; the unit is unfamiliar to many people.",
     "source_url": "https://shop.fairphone.com/theme_fairphone/static/src/pdf/energy/fp5/en.pdf",
     "checked_on": "2026-12-12",
-    "source_note": "EU energy label from Fairphone lists rated capacity 4,200 mAh; GSMArena agrees; confirmed via search snippet."
+    "source_note": "EU energy label from Fairphone lists rated capacity 4,200 mAh; GSMArena agrees; confirmed via search snippet.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "Rated battery capacity 4 200 mAh",
+      "bron_geopend": true,
+      "plezier": 2,
+      "opmerking": "Getal staat in het EU-energielabel (pdf). Weinig plezier: nichetoestel en een eenheid die weinig mensen kennen.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "hs-014",
-    "question_en": "Guinness World Records lists the Nokia 1100 (2003) as the best-selling mobile phone ever, with more than how many units sold (round to millions)?",
-    "question_nl": "Guinness World Records noemt de Nokia 1100 (2003) de best verkochte mobiele telefoon ooit, met meer dan hoeveel verkochte toestellen (afgerond op miljoenen)?",
+    "question_en": "How many units of the Nokia 1100 (2003), the best-selling mobile phone ever, were sold?",
+    "question_nl": "Hoeveel exemplaren zijn er verkocht van de Nokia 1100 (2003), de best verkochte mobiele telefoon ooit?",
     "answer": 250000000,
     "unit": "phones",
     "category": "everyday technology",
     "why_uncertain": "Best-selling phone ever could be 50 million or a billion; most people guess an iPhone, not a basic Nokia.",
     "source_url": "https://www.guinnessworldrecords.com/world-records/106742-biggest-selling-mobile-phone",
     "checked_on": "2026-12-12",
-    "source_note": "Guinness World Records: 'more than 250 million units'; confirmed via search snippet. Answer is a floor ('more than')."
+    "source_note": "Guinness World Records: 'more than 250 million units'; confirmed via search snippet. Answer is a floor ('more than').",
+    "explanation_en": "Guinness World Records lists 250 million units; an exact final count does not exist.",
+    "explanation_nl": "Guinness World Records noemt 250 miljoen toestellen; een exacte eindtelling bestaat niet.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "more than 250 million units; recordwaarde 250000000 unit(s) sold",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat op de Guinness-pagina. 'Guinness World Records', 'meer dan' en 'afgerond op miljoenen' uit de vraag gehaald.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "Guinness World Records lists the Nokia 1100 (2003) as the best-selling mobile phone ever, with more than how many units sold (round to millions)?",
+        "question_nl": "Guinness World Records noemt de Nokia 1100 (2003) de best verkochte mobiele telefoon ooit, met meer dan hoeveel verkochte toestellen (afgerond op miljoenen)?"
+      }
+    }
   },
   {
     "id": "hs-015",
@@ -177,79 +327,177 @@
     "why_uncertain": "Old phones felt 'solid' but people guess anywhere between 80 and 250 grams.",
     "source_url": "https://www.gsmarena.com/nokia_3310-192.php",
     "checked_on": "2026-12-12",
-    "source_note": "GSMArena lists 133 g; Mobile-review and Softpedia agree. Secondary source: medium reliability."
+    "source_note": "GSMArena lists 133 g; Mobile-review and Softpedia agree. Secondary source: medium reliability.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "133 g",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat op GSMArena.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "hs-016",
-    "question_en": "How much does a typical Energizer E91 AA alkaline battery weigh, in grams, according to Energizer's datasheet?",
-    "question_nl": "Hoeveel weegt een gewone Energizer E91 AA-alkalinebatterij, in gram, volgens het datablad van Energizer?",
+    "question_en": "How many grams does an Energizer E91 AA alkaline battery weigh?",
+    "question_nl": "Hoeveel gram weegt een Energizer E91 AA-alkalinebatterij?",
     "answer": 23,
     "unit": "grams",
     "category": "batteries",
     "why_uncertain": "Anyone can hold one, but most would guess 10 or 40 grams.",
-    "source_url": "https://data.energizer.com/pdfs/E91_Max_NA.pdf",
+    "source_url": "https://web.archive.org/web/20251114093551/https://data.energizer.com/pdfs/E91_Max_NA.pdf",
     "checked_on": "2026-12-12",
-    "source_note": "Energizer datasheet lists 'Typical Weight: 23.0 grams'; confirmed via search snippet, PDF text not extracted locally."
+    "source_note": "Energizer datasheet lists 'Typical Weight: 23.0 grams'; confirmed via search snippet, PDF text not extracted locally.",
+    "explanation_en": "Energizer's datasheet lists a typical weight of 23.0 grams.",
+    "explanation_nl": "Het datablad van Energizer noemt een gewicht van 23,0 gram.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "Typical Weight: 23.0 grams",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "Opgegeven pdf-adres geeft 404. Getal gezien in de archiefkopie van dezelfde pdf. Bron uit de vraag gehaald; bron-URL vervangen.",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://web.archive.org/web/20251114093551/https://data.energizer.com/pdfs/E91_Max_NA.pdf",
+      "oud": {
+        "question_en": "How much does a typical Energizer E91 AA alkaline battery weigh, in grams, according to Energizer's datasheet?",
+        "question_nl": "Hoeveel weegt een gewone Energizer E91 AA-alkalinebatterij, in gram, volgens het datablad van Energizer?",
+        "source_url": "https://data.energizer.com/pdfs/E91_Max_NA.pdf"
+      }
+    }
   },
   {
     "id": "hs-017",
-    "question_en": "How many packages (cartons) did Tetra Pak deliver worldwide in 2023, according to the Tetra Laval annual report?",
-    "question_nl": "Hoeveel verpakkingen (pakken) leverde Tetra Pak in 2023 wereldwijd, volgens het jaarverslag van Tetra Laval?",
+    "question_en": "How many packages did Tetra Pak deliver worldwide in 2023?",
+    "question_nl": "Hoeveel verpakkingen leverde Tetra Pak in 2023 wereldwijd?",
     "answer": 179000000000,
     "unit": "packages",
     "category": "packaging",
     "why_uncertain": "Milk and juice cartons are everywhere, but a global total could be millions or hundreds of billions.",
-    "source_url": "https://tetralaval.com/annual-report/tetra-pak/comments-by-the-ceo",
+    "source_url": "https://web.archive.org/web/20241209140104/https://www.tetralaval.com/annual-report/tetra-pak/comments-by-the-ceo",
     "checked_on": "2026-12-12",
-    "source_note": "Tetra Laval annual report 2023/2024: 179 billion packages delivered in 2023 (Tetra Pak FY24 report gives 178 billion for 2024); confirmed via search snippet."
+    "source_note": "Tetra Laval annual report 2023/2024: 179 billion packages delivered in 2023 (Tetra Pak FY24 report gives 178 billion for 2024); confirmed via search snippet.",
+    "explanation_en": "Tetra Laval's annual report gives 179 billion packs for 2023; for 2025 it reports 174 billion.",
+    "explanation_nl": "Het jaarverslag van Tetra Laval noemt 179 miljard pakken over 2023; over 2025 is dat 174 miljard.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "179 billion packs",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "De live pagina toont inmiddels het jaar 2025 (174 billion). Het getal 179 billion voor 2023 gezien in de archiefkopie van december 2024. Bron uit de vraag gehaald; bron-URL vervangen door de archiefkopie.",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://web.archive.org/web/20241209140104/https://www.tetralaval.com/annual-report/tetra-pak/comments-by-the-ceo",
+      "oud": {
+        "question_en": "How many packages (cartons) did Tetra Pak deliver worldwide in 2023, according to the Tetra Laval annual report?",
+        "question_nl": "Hoeveel verpakkingen (pakken) leverde Tetra Pak in 2023 wereldwijd, volgens het jaarverslag van Tetra Laval?",
+        "source_url": "https://tetralaval.com/annual-report/tetra-pak/comments-by-the-ceo"
+      }
+    }
   },
   {
     "id": "hs-018",
-    "question_en": "According to the European Commission, how many litres of fresh water does it take to make one cotton T-shirt (estimate)?",
-    "question_nl": "Volgens de Europese Commissie, hoeveel liter zoet water is er nodig om één katoenen T-shirt te maken (schatting)?",
+    "question_en": "How many litres of fresh water does it take to make one cotton T-shirt?",
+    "question_nl": "Hoeveel liter zoet water is er nodig om één katoenen T-shirt te maken?",
     "answer": 2700,
     "unit": "litres",
     "category": "clothes",
     "why_uncertain": "People guess a bucket or a bath; the real figure is far larger.",
     "source_url": "https://ec.europa.eu/newsroom/clima/items/809173/",
     "checked_on": "2026-12-12",
-    "source_note": "European Commission newsroom: 'an estimated 2,700 litres of fresh water'; opened directly. Estimate; other studies use different methods."
+    "source_note": "European Commission newsroom: 'an estimated 2,700 litres of fresh water'; opened directly. Estimate; other studies use different methods.",
+    "explanation_en": "The European Commission puts it at an estimated 2,700 litres; other studies use different methods.",
+    "explanation_nl": "De Europese Commissie schat het op 2.700 liter; andere onderzoeken rekenen anders.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "an estimated 2,700 litres",
+      "bron_geopend": true,
+      "plezier": 5,
+      "opmerking": "Getal staat letterlijk op de pagina van de Europese Commissie. Bron en '(schatting)' uit de vraag gehaald.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "According to the European Commission, how many litres of fresh water does it take to make one cotton T-shirt (estimate)?",
+        "question_nl": "Volgens de Europese Commissie, hoeveel liter zoet water is er nodig om één katoenen T-shirt te maken (schatting)?"
+      }
+    }
   },
   {
     "id": "hs-019",
-    "question_en": "At what frequency does a household microwave oven operate, in megahertz (the centre of the ITU's ISM band)?",
-    "question_nl": "Op welke frequentie werkt een magnetron in huis, in megahertz (het midden van de ISM-band van de ITU)?",
+    "question_en": "At how many megahertz does a household microwave oven heat food?",
+    "question_nl": "Op hoeveel megahertz verwarmt een magnetron in huis het eten?",
     "answer": 2450,
     "unit": "MHz",
     "category": "appliances",
     "why_uncertain": "Radio frequencies are unfamiliar: kHz, MHz or GHz? Most people have no feeling for it.",
     "source_url": "https://en.wikipedia.org/wiki/ISM_radio_band",
     "checked_on": "2026-12-12",
-    "source_note": "ITU designates 2450 +/- 50 MHz for ISM equipment incl. domestic microwave ovens (FCC Part 18 names domestic microwave ovens as examples). Wikipedia page not opened directly; check wording."
+    "source_note": "ITU designates 2450 +/- 50 MHz for ISM equipment incl. domestic microwave ovens (FCC Part 18 names domestic microwave ovens as examples). Wikipedia page not opened directly; check wording.",
+    "explanation_en": "A home microwave oven operates at 2.45 gigahertz, which is 2,450 megahertz.",
+    "explanation_nl": "Een magnetron in huis werkt op 2,45 gigahertz, dat is 2450 megahertz.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "home microwave oven operating at 2.45 GHz",
+      "bron_geopend": true,
+      "plezier": 2,
+      "opmerking": "Op de pagina staat 2,45 GHz, dat is eenduidig 2450 MHz. Telwijze uit de vraag gehaald. Weinig plezier: technische kennisvraag.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "At what frequency does a household microwave oven operate, in megahertz (the centre of the ITU's ISM band)?",
+        "question_nl": "Op welke frequentie werkt een magnetron in huis, in megahertz (het midden van de ISM-band van de ITU)?"
+      }
+    }
   },
   {
     "id": "hs-020",
-    "question_en": "How many grams does the Samsung Galaxy S25 Ultra weigh, according to Samsung's specifications?",
-    "question_nl": "Hoeveel gram weegt de Samsung Galaxy S25 Ultra, volgens de specificaties van Samsung?",
+    "question_en": "How many grams does the Samsung Galaxy S25 Ultra weigh?",
+    "question_nl": "Hoeveel gram weegt de Samsung Galaxy S25 Ultra?",
     "answer": 218,
     "unit": "grams",
     "category": "everyday technology",
     "why_uncertain": "A large phone: 150 or 300 grams are both plausible guesses.",
     "source_url": "https://www.samsung.com/nz/smartphones/galaxy-s25-ultra/specs/",
     "checked_on": "2026-12-12",
-    "source_note": "Samsung NZ spec page: 'The Galaxy S25 Ultra weighs 218 g'; opened directly."
+    "source_note": "Samsung NZ spec page: 'The Galaxy S25 Ultra weighs 218 g'; opened directly.",
+    "explanation_en": "Samsung's specifications list 218 grams.",
+    "explanation_nl": "De specificaties van Samsung noemen 218 gram.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "The Galaxy S25 Ultra weighs 218 g",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "Getal staat op de Samsung-pagina. Bron uit de vraag gehaald.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "How many grams does the Samsung Galaxy S25 Ultra weigh, according to Samsung's specifications?",
+        "question_nl": "Hoeveel gram weegt de Samsung Galaxy S25 Ultra, volgens de specificaties van Samsung?"
+      }
+    }
   },
   {
     "id": "hs-021",
-    "question_en": "According to the Food Industry Association (FMI), how many items did the average US supermarket carry in 2024?",
-    "question_nl": "Hoeveel artikelen had de gemiddelde Amerikaanse supermarkt in 2024 in het assortiment, volgens de Food Industry Association (FMI)?",
+    "question_en": "How many items did the average US supermarket carry in 2024?",
+    "question_nl": "Hoeveel artikelen had de gemiddelde Amerikaanse supermarkt in 2024 in het assortiment?",
     "answer": 31795,
     "unit": "items",
     "category": "shops and products",
     "why_uncertain": "A shop feels like thousands of products; it could be 5,000 or 100,000.",
-    "source_url": "https://fmi.org/our-research/food-industry-facts",
+    "source_url": "https://web.archive.org/web/20260108165500/https://www.fmi.org/our-research/food-industry-facts",
     "checked_on": "2026-12-12",
-    "source_note": "FMI lists 31,795 items in 2024 (31,704 in 2023); confirmed via search snippet. Dutch supermarkets differ."
+    "source_note": "FMI lists 31,795 items in 2024 (31,704 in 2023); confirmed via search snippet. Dutch supermarkets differ.",
+    "explanation_en": "Trade association FMI counted 31,795 items on average in 2024; for 2025 it reports 33,248.",
+    "explanation_nl": "Brancheorganisatie FMI telde in 2024 gemiddeld 31.795 artikelen; over 2025 is dat 33.248.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "31,795 items in the store in 2024",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "De live pagina toont inmiddels 2025 (33,248 items). Het getal 31,795 voor 2024 gezien in de archiefkopie van januari 2026. Bron uit de vraag gehaald; bron-URL vervangen door de archiefkopie.",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://web.archive.org/web/20260108165500/https://www.fmi.org/our-research/food-industry-facts",
+      "oud": {
+        "question_en": "According to the Food Industry Association (FMI), how many items did the average US supermarket carry in 2024?",
+        "question_nl": "Hoeveel artikelen had de gemiddelde Amerikaanse supermarkt in 2024 in het assortiment, volgens de Food Industry Association (FMI)?",
+        "source_url": "https://fmi.org/our-research/food-industry-facts"
+      }
+    }
   },
   {
     "id": "hs-022",
@@ -261,42 +509,92 @@
     "why_uncertain": "People know 'a ream is heavy' but guess 1 to 5 kilograms.",
     "source_url": "https://en.wikipedia.org/wiki/Paper_size",
     "checked_on": "2026-12-12",
-    "source_note": "Derived value: 0.21 x 0.297 m = 0.06237 m2 x 80 g/m2 = 4.99 g per sheet x 500 = 2,494.8 g (ISO 216 size + definition of g/m2). Not a measured weight; real reams vary. Same answer as hs-007: do not pair them."
+    "source_note": "Derived value: 0.21 x 0.297 m = 0.06237 m2 x 80 g/m2 = 4.99 g per sheet x 500 = 2,494.8 g (ISO 216 size + definition of g/m2). Not a measured weight; real reams vary. Same answer as hs-007: do not pair them.",
+    "keuring": {
+      "oordeel": "afgekeurd",
+      "brongetal": "geen brongetal: de pagina geeft alleen 210 × 297 mm",
+      "bron_geopend": true,
+      "plezier": 2,
+      "opmerking": "Het antwoord is een eigen berekening (2494,8 afgerond tot 2495) en geen brongetal. De telwijze en 'afgerond' staan in de vraag. Met de nominale maat van A4 (1/16 m²) kom je op 2500 gram, dus het antwoord is ook nog betwistbaar.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "hs-023",
-    "question_en": "According to the World Footwear Yearbook 2024, how many pairs of shoes were made worldwide in 2023 (rounded to 0.1 billion)?",
-    "question_nl": "Volgens het World Footwear Yearbook 2024, hoeveel paar schoenen zijn er in 2023 wereldwijd gemaakt (afgerond op 0,1 miljard)?",
+    "question_en": "How many pairs of shoes were made worldwide in 2023?",
+    "question_nl": "Hoeveel paar schoenen zijn er in 2023 wereldwijd gemaakt?",
     "answer": 22400000000,
     "unit": "pairs of shoes",
     "category": "clothes",
     "why_uncertain": "With 8 billion people it could be 5 billion or 50 billion pairs.",
     "source_url": "https://www.worldfootwear.com/news/global-footwear-production-down-by-15-billion-pairs-in-2023/9968.html",
     "checked_on": "2026-12-12",
-    "source_note": "World Footwear/APICCAPS: 'decreased by 6% to 22.4 billion pairs'; opened directly. A later edition reports 23.9 billion for 2024."
+    "source_note": "World Footwear/APICCAPS: 'decreased by 6% to 22.4 billion pairs'; opened directly. A later edition reports 23.9 billion for 2024.",
+    "explanation_en": "The World Footwear Yearbook reports 22.4 billion pairs for 2023, 6% fewer than the year before.",
+    "explanation_nl": "Het World Footwear Yearbook noemt 22,4 miljard paar over 2023, 6 procent minder dan een jaar eerder.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "22.4 billion pairs",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat letterlijk op de pagina. Bron en 'afgerond op 0,1 miljard' uit de vraag gehaald.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "According to the World Footwear Yearbook 2024, how many pairs of shoes were made worldwide in 2023 (rounded to 0.1 billion)?",
+        "question_nl": "Volgens het World Footwear Yearbook 2024, hoeveel paar schoenen zijn er in 2023 wereldwijd gemaakt (afgerond op 0,1 miljard)?"
+      }
+    }
   },
   {
     "id": "hs-024",
-    "question_en": "About how many grams does an empty 330 ml aluminium drinks can weigh, according to the International Aluminium Institute?",
-    "question_nl": "Ongeveer hoeveel gram weegt een leeg aluminium drankblikje van 330 ml, volgens het International Aluminium Institute?",
+    "question_en": "How many grams does an empty 330 ml aluminium drinks can weigh?",
+    "question_nl": "Hoeveel gram weegt een leeg aluminium drankblikje van 330 ml?",
     "answer": 13,
     "unit": "grams",
     "category": "packaging",
     "why_uncertain": "A can feels weightless; guesses range from 5 to 30 grams.",
     "source_url": "https://alustory.international-aluminium.org/packaging/lightweight/",
     "checked_on": "2026-12-12",
-    "source_note": "International Aluminium Institute: 'Today a 330 ml aluminium can only weighs about 13 grams'; opened directly. Ball makes lighter ~9.5 g variants."
+    "source_note": "International Aluminium Institute: 'Today a 330 ml aluminium can only weighs about 13 grams'; opened directly. Ball makes lighter ~9.5 g variants.",
+    "explanation_en": "The International Aluminium Institute gives about 13 grams; the first cans weighed more than 80 grams.",
+    "explanation_nl": "Het International Aluminium Institute noemt ongeveer 13 gram; de eerste blikjes wogen meer dan 80 gram.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "about 13 grams",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat letterlijk op de pagina. 'Ongeveer' en de bron uit de vraag gehaald.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "About how many grams does an empty 330 ml aluminium drinks can weigh, according to the International Aluminium Institute?",
+        "question_nl": "Ongeveer hoeveel gram weegt een leeg aluminium drankblikje van 330 ml, volgens het International Aluminium Institute?"
+      }
+    }
   },
   {
     "id": "hs-025",
-    "question_en": "How much does a Nintendo Switch OLED model weigh with both Joy-Con controllers attached, in grams, according to Nintendo?",
-    "question_nl": "Hoeveel weegt een Nintendo Switch OLED-model met beide Joy-Con-controllers eraan, in gram, volgens Nintendo?",
+    "question_en": "How many grams does a Nintendo Switch OLED model weigh with both Joy-Con controllers attached?",
+    "question_nl": "Hoeveel gram weegt een Nintendo Switch OLED-model met beide Joy-Con-controllers eraan?",
     "answer": 420,
     "unit": "grams",
     "category": "toys and games",
     "why_uncertain": "Hand-held consoles: 200 g or 700 g are both believable.",
     "source_url": "https://www.nintendo.com/my/hardware/switch/modal/specs/body_oled.html",
     "checked_on": "2026-12-12",
-    "source_note": "Nintendo spec page: 'Approx. 320 g (Approx. 420 g with Joy-Con controllers attached)'; opened directly."
+    "source_note": "Nintendo spec page: 'Approx. 320 g (Approx. 420 g with Joy-Con controllers attached)'; opened directly.",
+    "explanation_en": "Nintendo lists approximately 420 grams with the Joy-Con attached and 320 grams without.",
+    "explanation_nl": "Nintendo noemt ongeveer 420 gram met Joy-Con-controllers en 320 gram zonder.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "Approx. 420 g with Joy-Con controllers attached",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "Getal staat op de Nintendo-pagina. Bron uit de vraag gehaald.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "How much does a Nintendo Switch OLED model weigh with both Joy-Con controllers attached, in grams, according to Nintendo?",
+        "question_nl": "Hoeveel weegt een Nintendo Switch OLED-model met beide Joy-Con-controllers eraan, in gram, volgens Nintendo?"
+      }
+    }
   }
 ]

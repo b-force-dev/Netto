@@ -9,7 +9,16 @@
     "why_uncertain": "Most people guess 300-400; the real value is closer to pure oil than to a sauce.",
     "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171009/nutrients",
     "checked_on": "2026-12-12",
-    "source_note": "USDA FoodData Central (SR Legacy 171009, 'Salad dressing, mayonnaise, regular'): 680 kcal per 100 g."
+    "source_note": "USDA FoodData Central (SR Legacy 171009, 'Salad dressing, mayonnaise, regular'): 680 kcal per 100 g.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "Energy 680 kcal per 100 g",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "De opgegeven pagina is een JavaScript-app en toont zonder browser geen inhoud. Getal gezien in de gegevens van hetzelfde USDA-record (zelfde site).",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/171009"
+    }
   },
   {
     "id": "eld-002",
@@ -21,7 +30,16 @@
     "why_uncertain": "Guesses range from 50 (like a vegetable) to 300; it is a fatty fruit.",
     "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171705/nutrients",
     "checked_on": "2026-12-12",
-    "source_note": "USDA FoodData Central (SR Legacy 171705, 'Avocados, raw, all commercial varieties'): 160 kcal per 100 g."
+    "source_note": "USDA FoodData Central (SR Legacy 171705, 'Avocados, raw, all commercial varieties'): 160 kcal per 100 g.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "Energy 160 kcal per 100 g",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "De opgegeven pagina is een JavaScript-app en toont zonder browser geen inhoud. Getal gezien in de gegevens van hetzelfde USDA-record (zelfde site).",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/171705"
+    }
   },
   {
     "id": "eld-003",
@@ -33,7 +51,16 @@
     "why_uncertain": "Many assume dark chocolate is lighter than milk chocolate; guesses run from 300 to 800.",
     "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170273/nutrients",
     "checked_on": "2026-12-12",
-    "source_note": "USDA FoodData Central (SR Legacy 170273, 'Chocolate, dark, 70-85% cacao solids'): 598 kcal per 100 g."
+    "source_note": "USDA FoodData Central (SR Legacy 170273, 'Chocolate, dark, 70-85% cacao solids'): 598 kcal per 100 g.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "Energy 598 kcal per 100 g",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "De opgegeven pagina is een JavaScript-app en toont zonder browser geen inhoud. Getal gezien in de gegevens van hetzelfde USDA-record (zelfde site).",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/170273"
+    }
   },
   {
     "id": "eld-004",
@@ -45,7 +72,16 @@
     "why_uncertain": "Guesses range from 200 to 600 depending on how fatty people think cheese is.",
     "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170848/nutrients",
     "checked_on": "2026-12-12",
-    "source_note": "USDA FoodData Central (SR Legacy 170848, 'Cheese, parmesan, hard'): 392 kcal per 100 g."
+    "source_note": "USDA FoodData Central (SR Legacy 170848, 'Cheese, parmesan, hard'): 392 kcal per 100 g.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "Energy 392 kcal per 100 g",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "De opgegeven pagina is een JavaScript-app en toont zonder browser geen inhoud. Getal gezien in de gegevens van hetzelfde USDA-record (zelfde site).",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/170848"
+    }
   },
   {
     "id": "eld-005",
@@ -57,7 +93,15 @@
     "why_uncertain": "Tomatoes feel like a small crop; guesses range from 40 to 500 million tonnes.",
     "source_url": "https://en.wikipedia.org/wiki/Tomato",
     "checked_on": "2026-12-12",
-    "source_note": "FAOSTAT (via Wikipedia 'Tomato'): world production 2023 = 192 million tonnes (192.3)."
+    "source_note": "FAOSTAT (via Wikipedia 'Tomato'): world production 2023 = 192 million tonnes (192.3).",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "192 million tonnes (tabel: 192.3)",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "Getal staat in tekst en tabel van de Wikipedia-pagina (FAOSTAT).",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-006",
@@ -69,7 +113,15 @@
     "why_uncertain": "For a niche product the gut feeling could easily be 100,000 or 10 million tonnes.",
     "source_url": "https://en.wikipedia.org/wiki/Honey",
     "checked_on": "2026-12-12",
-    "source_note": "FAOSTAT (via Wikipedia 'Honey'): world honey production 2023 = 1,893,805 tonnes. Round to about 1.9 million if exactness is not wanted."
+    "source_note": "FAOSTAT (via Wikipedia 'Honey'): world honey production 2023 = 1,893,805 tonnes. Round to about 1.9 million if exactness is not wanted.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "1,893,805",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "Exact getal staat in de tabel van de Wikipedia-pagina (FAOSTAT).",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-007",
@@ -81,19 +133,43 @@
     "why_uncertain": "A trendy fruit with few big producers; guesses range from 1 to 50 million tonnes.",
     "source_url": "https://en.wikipedia.org/wiki/Avocado",
     "checked_on": "2026-12-12",
-    "source_note": "FAOSTAT (via Wikipedia 'Avocado'): world production 2024 = 11.2 million tonnes (table: 11.22)."
+    "source_note": "FAOSTAT (via Wikipedia 'Avocado'): world production 2024 = 11.2 million tonnes (table: 11.22).",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "11.2 million tonnes (tabel: 11.22)",
+      "bron_geopend": true,
+      "plezier": 2,
+      "opmerking": "Getal staat op de pagina; decimaal naar heel getal is toegestaan. Weinig plezier: klein antwoord en droge statistiek.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-008",
-    "question_en": "How many thousand tonnes of cocoa beans were produced worldwide in 2022?",
-    "question_nl": "Hoeveel duizend ton cacaobonen werd er in 2022 wereldwijd geoogst?",
-    "answer": 5870,
-    "unit": "thousand tonnes",
+    "question_en": "How many tonnes of cocoa beans were produced worldwide in 2022?",
+    "question_nl": "Hoeveel ton cacaobonen werd er in 2022 wereldwijd geoogst?",
+    "answer": 5870000,
+    "unit": "tonnes",
     "category": "food_drink",
     "why_uncertain": "Chocolate is everywhere, but the harvest in tonnes is hard to imagine: 500,000 or 50 million tonnes would not feel absurd.",
     "source_url": "https://en.wikipedia.org/wiki/Cocoa_bean",
     "checked_on": "2026-12-12",
-    "source_note": "FAOSTAT (via Wikipedia 'Cocoa bean'): world production 2022 = 5.87 million tonnes."
+    "source_note": "FAOSTAT (via Wikipedia 'Cocoa bean'): world production 2022 = 5.87 million tonnes.",
+    "explanation_en": "FAOSTAT gives 5.87 million tonnes for 2022; Ivory Coast grew 38% of it.",
+    "explanation_nl": "FAOSTAT noemt 5,87 miljoen ton over 2022; Ivoorkust oogstte daarvan 38 procent.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "5.87 million tonnes",
+      "bron_geopend": true,
+      "plezier": 2,
+      "opmerking": "De zin over 2022 noemt 5.87 million tonnes. De tabel ernaast toont 5.2 als wereldtotaal en spreekt dat tegen; 5,87 past wel bij het genoemde aandeel van 38 procent. Eenheid 'duizend ton' vervangen door ton.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "How many thousand tonnes of cocoa beans were produced worldwide in 2022?",
+        "question_nl": "Hoeveel duizend ton cacaobonen werd er in 2022 wereldwijd geoogst?",
+        "answer": 5870,
+        "unit": "thousand tonnes"
+      }
+    }
   },
   {
     "id": "eld-009",
@@ -105,7 +181,15 @@
     "why_uncertain": "One egg weighs about 60 grams, so the world total is hard to estimate; plausible guesses run from 10 to 500 million tonnes.",
     "source_url": "https://en.wikipedia.org/wiki/Egg_as_food",
     "checked_on": "2026-12-12",
-    "source_note": "FAOSTAT (via Wikipedia 'Egg as food'): world hen egg production 2023 = 91 million tonnes."
+    "source_note": "FAOSTAT (via Wikipedia 'Egg as food'): world hen egg production 2023 = 91 million tonnes.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "91 million tonnes",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-010",
@@ -117,7 +201,15 @@
     "why_uncertain": "Cheese is a daily product, but the global total is far outside daily experience (2 to 200 million tonnes seems plausible).",
     "source_url": "https://en.wikipedia.org/wiki/Cheese",
     "checked_on": "2026-12-12",
-    "source_note": "FAOSTAT (via Wikipedia 'Cheese'): world production of cheese from whole cow milk 2022 = 22.6 million tonnes."
+    "source_note": "FAOSTAT (via Wikipedia 'Cheese'): world production of cheese from whole cow milk 2022 = 22.6 million tonnes.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "22.6 million tonnes",
+      "bron_geopend": true,
+      "plezier": 2,
+      "opmerking": "Getal staat op de pagina; 22,6 wordt 23. Weinig plezier: technische afbakening en droge statistiek.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-011",
@@ -129,7 +221,16 @@
     "why_uncertain": "People know their own plate, but carcass weight includes bones; guesses vary from 30 to 150 kg.",
     "source_url": "https://edepot.wur.nl/672943",
     "checked_on": "2026-12-12",
-    "source_note": "Wageningen Economic Research (based on CBS): 75.3 kg per head in 2023, carcass weight."
+    "source_note": "Wageningen Economic Research (based on CBS): 75.3 kg per head in 2023, carcass weight.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "75,3 kg (op basis van karkasgewicht)",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "De WUR-bibliotheek blokkeert automatisch ophalen (403). Getal gezien in de archiefkopie van dezelfde pdf.",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://web.archive.org/web/20260101011212/https://edepot.wur.nl/672943"
+    }
   },
   {
     "id": "eld-012",
@@ -141,7 +242,16 @@
     "why_uncertain": "Cheese is a personal habit; guesses range from 8 to 60 kg a year.",
     "source_url": "https://edepot.wur.nl/632307",
     "checked_on": "2026-12-12",
-    "source_note": "Wageningen Economic Research Nota 2023-090 (ZuivelNL, CBS), table 3.1: 25.0 kg per head in 2022 (provisional figure)."
+    "source_note": "Wageningen Economic Research Nota 2023-090 (ZuivelNL, CBS), table 3.1: 25.0 kg per head in 2022 (provisional figure).",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "Kaas (inclusief kwark) 25,0",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "De WUR-bibliotheek blokkeert automatisch ophalen (403). Getal gezien in tabel 3.1 van de archiefkopie van dezelfde pdf.",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://web.archive.org/web/20251226034251/https://edepot.wur.nl/632307"
+    }
   },
   {
     "id": "eld-013",
@@ -153,19 +263,42 @@
     "why_uncertain": "Milk drinking differs a lot between people; a guess of 15 to 100 kg is easy to make.",
     "source_url": "https://edepot.wur.nl/632307",
     "checked_on": "2026-12-12",
-    "source_note": "Wageningen Economic Research Nota 2023-090 (ZuivelNL, CBS), table 3.1: 42.2 kg per head in 2022 (provisional figure)."
+    "source_note": "Wageningen Economic Research Nota 2023-090 (ZuivelNL, CBS), table 3.1: 42.2 kg per head in 2022 (provisional figure).",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "Consumptiemelk 42,2",
+      "bron_geopend": true,
+      "plezier": 3,
+      "opmerking": "De WUR-bibliotheek blokkeert automatisch ophalen (403). Getal gezien in tabel 3.1 van de archiefkopie. Overlapt met de bestaande vraag 'Hoeveel liter melk drinkt een Nederlander per jaar?' (antwoord 50): niet samen plannen.",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://web.archive.org/web/20251226034251/https://edepot.wur.nl/632307"
+    }
   },
   {
     "id": "eld-014",
-    "question_en": "What was the average heat of the hottest chilli pepper ever certified by Guinness World Records (Pepper X), in Scoville heat units?",
-    "question_nl": "Hoeveel Scoville-eenheden haalt de heetste peper ter wereld volgens Guinness World Records (Pepper X) gemiddeld?",
+    "question_en": "How many Scoville heat units does Pepper X, the world's hottest chilli pepper, average?",
+    "question_nl": "Hoeveel Scoville-eenheden haalt Pepper X, de heetste peper ter wereld, gemiddeld?",
     "answer": 2693000,
     "unit": "SHU",
     "category": "food_drink",
     "why_uncertain": "A jalapeno is 3,000-8,000; the record could be guessed anywhere from 100,000 to 10 million.",
     "source_url": "https://www.guinnessworldrecords.com/news/2023/10/pepper-x-dethrones-carolina-reaper-as-worlds-hottest-chilli-pepper-759706",
     "checked_on": "2026-12-12",
-    "source_note": "Guinness World Records, Oct 2023: Pepper X averages 2,693,000 SHU. The record can be beaten in future."
+    "source_note": "Guinness World Records, Oct 2023: Pepper X averages 2,693,000 SHU. The record can be beaten in future.",
+    "explanation_en": "Guinness World Records recognised Pepper X in 2023 at an average of 2,693,000 Scoville heat units.",
+    "explanation_nl": "Guinness World Records erkende Pepper X in 2023 met gemiddeld 2.693.000 Scoville-eenheden.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "an average of 2,693,000 Scoville Heat Units",
+      "bron_geopend": true,
+      "plezier": 5,
+      "opmerking": "Getal staat letterlijk op de Guinness-pagina. 'Guinness World Records' uit de vraag gehaald.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_en": "What was the average heat of the hottest chilli pepper ever certified by Guinness World Records (Pepper X), in Scoville heat units?",
+        "question_nl": "Hoeveel Scoville-eenheden haalt de heetste peper ter wereld volgens Guinness World Records (Pepper X) gemiddeld?"
+      }
+    }
   },
   {
     "id": "eld-015",
@@ -177,7 +310,15 @@
     "why_uncertain": "Most people can imagine 200 kg but not the extreme; guesses run from 300 to 900 kg.",
     "source_url": "https://en.wikipedia.org/wiki/Jon_Brower_Minnoch",
     "checked_on": "2026-12-12",
-    "source_note": "Wikipedia / Guinness World Records: about 1,400 lb = 635 kg at his peak (reported)."
+    "source_note": "Wikipedia / Guinness World Records: about 1,400 lb = 635 kg at his peak (reported).",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "approximately 1,400 lb (635 kilograms)",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat op de Wikipedia-pagina. Het is een schatting van een arts; hij kon niet gewogen worden.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-016",
@@ -189,7 +330,15 @@
     "why_uncertain": "Nobody has a feeling for this; 1 million and 10 billion are both believable.",
     "source_url": "https://en.wikipedia.org/wiki/Pulmonary_alveolus",
     "checked_on": "2026-12-12",
-    "source_note": "Wikipedia 'Pulmonary alveolus': a typical pair of human lungs contains about 480 million alveoli (Ochs et al. 2004, mean of a stereological study; individual counts vary)."
+    "source_note": "Wikipedia 'Pulmonary alveolus': a typical pair of human lungs contains about 480 million alveoli (Ochs et al. 2004, mean of a stereological study; individual counts vary).",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "about 480 million alveoli",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-017",
@@ -201,7 +350,15 @@
     "why_uncertain": "The scale is invisible: 1,000 per second or 100 million per second would both sound plausible.",
     "source_url": "https://en.wikipedia.org/wiki/Red_blood_cell",
     "checked_on": "2026-12-12",
-    "source_note": "Wikipedia 'Red blood cell': approximately 2.4 million new erythrocytes are produced per second in human adults (textbook value)."
+    "source_note": "Wikipedia 'Red blood cell': approximately 2.4 million new erythrocytes are produced per second in human adults (textbook value).",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "Approximately 2.4 million new erythrocytes per second",
+      "bron_geopend": true,
+      "plezier": 5,
+      "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-018",
@@ -213,7 +370,15 @@
     "why_uncertain": "Few people know a cow's output; guesses range from 2,000 to 30,000 kg per year.",
     "source_url": "https://www.cbs.nl/nl-nl/longread/aanvullende-statistische-diensten/2024/dierlijke-mest-en-mineralen-2023/6-resultaten",
     "checked_on": "2026-12-12",
-    "source_note": "CBS, 'Dierlijke mest en mineralen 2023': milk production per cow rose 1.4% to 9,095 kg (calendar year 2023). Other sources (CRV) use other periods."
+    "source_note": "CBS, 'Dierlijke mest en mineralen 2023': milk production per cow rose 1.4% to 9,095 kg (calendar year 2023). Other sources (CRV) use other periods.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "9095 kilogram",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat letterlijk op de CBS-pagina. Overlapt met de bestaande vraag 'Hoeveel liter melk geeft een gemiddelde Nederlandse koe per jaar?' (antwoord 9200): niet samen plannen.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-019",
@@ -225,7 +390,15 @@
     "why_uncertain": "A horse lives about 25 years; many people guess 35 or 45 for the record, few 62.",
     "source_url": "https://en.wikipedia.org/wiki/Old_Billy",
     "checked_on": "2026-12-12",
-    "source_note": "Wikipedia 'Old Billy': born 1760, died 27 November 1822, verified age 62."
+    "source_note": "Wikipedia 'Old Billy': born 1760, died 27 November 1822, verified age 62.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "verified to have lived 62 years",
+      "bron_geopend": true,
+      "plezier": 5,
+      "opmerking": "Getal staat op de Wikipedia-pagina.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-020",
@@ -237,19 +410,44 @@
     "why_uncertain": "A human heart does about 70; a hummingbird could be guessed at 300 or at 3,000.",
     "source_url": "https://en.wikipedia.org/wiki/Hummingbird",
     "checked_on": "2026-12-12",
-    "source_note": "Wikipedia 'Hummingbird': up to 1,260 bpm, measured in a blue-throated hummingbird. Single published maximum, not an average."
+    "source_note": "Wikipedia 'Hummingbird': up to 1,260 bpm, measured in a blue-throated hummingbird. Single published maximum, not an average.",
+    "keuring": {
+      "oordeel": "afgekeurd",
+      "brongetal": "1,260 beats per minute",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Het getal klopt, maar de vraag bestaat al: 'Hoeveel keer per minuut klopt het hart van een kolibrie tijdens het vliegen maximaal?' (antwoord 1200, zelfde bron). Advies: het antwoord van de bestaande vraag verbeteren naar 1260 in plaats van een tweede vraag toevoegen.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-021",
-    "question_en": "What is the record number of eggs laid by one hen in a year, according to Guinness World Records?",
-    "question_nl": "Hoeveel eieren legde de recordhouder onder de kippen in een jaar volgens Guinness World Records?",
+    "question_en": "How many eggs did the record-holding hen lay in 364 days?",
+    "question_nl": "Hoeveel eieren legde de recordkip in 364 dagen?",
     "answer": 371,
-    "unit": "eggs (in 364 days)",
+    "unit": "eggs",
     "category": "animals_pets",
     "why_uncertain": "A normal hen lays 250-300; the record could be guessed anywhere from 250 to 700.",
-    "source_url": "https://www.guinnessworldrecords.com/world-records/70773-most-eggs-laid-by-birds-in-a-year",
+    "source_url": "https://en.wikipedia.org/wiki/Chicken",
     "checked_on": "2026-12-12",
-    "source_note": "Guinness World Records, 'Most eggs laid by birds in a year': White Leghorn hen no. 2988, 371 eggs in 364 days (Univ. of Missouri, ended 29 Aug 1979)."
+    "source_note": "Guinness World Records, 'Most eggs laid by birds in a year': White Leghorn hen no. 2988, 371 eggs in 364 days (Univ. of Missouri, ended 29 Aug 1979).",
+    "explanation_en": "The highest authenticated rate of egg-laying is 371 eggs in 364 days; hens of some breeds lay over 300 eggs a year.",
+    "explanation_nl": "Het hoogste bevestigde aantal is 371 eieren in 364 dagen; kippen van sommige rassen leggen ruim 300 eieren per jaar.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "371 eggs in 364 days",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "De opgegeven Guinness-pagina opent, maar noemt alleen 322 eieren (gemiddelde van een koppel); 371 staat er niet. Het getal wel gezien op Wikipedia 'Chicken'. 'Guinness World Records' uit de vraag gehaald, 'in een jaar' is 'in 364 dagen' geworden, bron-URL vervangen.",
+      "gekeurd_op": "2026-12-12",
+      "bron_gezien_via": "https://en.wikipedia.org/wiki/Chicken",
+      "oud": {
+        "question_en": "What is the record number of eggs laid by one hen in a year, according to Guinness World Records?",
+        "question_nl": "Hoeveel eieren legde de recordhouder onder de kippen in een jaar volgens Guinness World Records?",
+        "unit": "eggs (in 364 days)",
+        "source_url": "https://www.guinnessworldrecords.com/world-records/70773-most-eggs-laid-by-birds-in-a-year"
+      }
+    }
   },
   {
     "id": "eld-022",
@@ -261,19 +459,40 @@
     "why_uncertain": "A dog knowing 'sit' is normal; people guess from 50 to 5,000 words.",
     "source_url": "https://en.wikipedia.org/wiki/Chaser_(dog)",
     "checked_on": "2026-12-12",
-    "source_note": "Wikipedia 'Chaser (dog)', citing Pilley (Behavioural Processes): 1,022 toys identified by name."
+    "source_note": "Wikipedia 'Chaser (dog)', citing Pilley (Behavioural Processes): 1,022 toys identified by name.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "1,022 toys",
+      "bron_geopend": true,
+      "plezier": 5,
+      "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-023",
     "question_en": "How deep, in metres, did the deepest recorded dive of a Cuvier's beaked whale go (the record among mammals)?",
-    "question_nl": "Hoe diep in meters reikte de diepste gemeten duik van een Cuvier-snaveldolfijn (het record onder zoogdieren)?",
+    "question_nl": "Hoe diep in meters reikte de diepste gemeten duik van een dolfijn van Cuvier (het record onder zoogdieren)?",
     "answer": 2992,
     "unit": "m",
     "category": "animals_pets",
     "why_uncertain": "The deep sea is hard to imagine: 500 m and 6,000 m both feel possible.",
     "source_url": "https://en.wikipedia.org/wiki/Cuvier%27s_beaked_whale",
     "checked_on": "2026-12-12",
-    "source_note": "Wikipedia 'Cuvier's beaked whale' (citing Schorr et al. 2014): recorded dives reached 2,992 m, the deepest among mammals."
+    "source_note": "Wikipedia 'Cuvier's beaked whale' (citing Schorr et al. 2014): recorded dives reached 2,992 m, the deepest among mammals.",
+    "explanation_en": "In 2014 researchers recorded a dive of 2,992 metres off California, the deepest known for any mammal.",
+    "explanation_nl": "In 2014 maten onderzoekers bij Californië een duik van 2.992 meter, de diepste die van een zoogdier bekend is.",
+    "keuring": {
+      "oordeel": "goedgekeurd_na_aanpassing",
+      "brongetal": "2,992 m",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat op de Wikipedia-pagina. Nederlandse naam verbeterd: het dier heet 'dolfijn van Cuvier', niet 'Cuvier-snaveldolfijn'.",
+      "gekeurd_op": "2026-12-12",
+      "oud": {
+        "question_nl": "Hoe diep in meters reikte de diepste gemeten duik van een Cuvier-snaveldolfijn (het record onder zoogdieren)?"
+      }
+    }
   },
   {
     "id": "eld-024",
@@ -285,7 +504,15 @@
     "why_uncertain": "A small wading bird: 2,000 km already sounds a lot, 25,000 km is not impossible.",
     "source_url": "https://en.wikipedia.org/wiki/Bar-tailed_godwit",
     "checked_on": "2026-12-12",
-    "source_note": "Wikipedia 'Bar-tailed godwit': juvenile 'B6' flew a minimum of 13,560 km in 11 days 1 hour (2022). A record that could be broken."
+    "source_note": "Wikipedia 'Bar-tailed godwit': juvenile 'B6' flew a minimum of 13,560 km in 11 days 1 hour (2022). A record that could be broken.",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "a minimum of 13,560 km",
+      "bron_geopend": true,
+      "plezier": 5,
+      "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
+      "gekeurd_op": "2026-12-12"
+    }
   },
   {
     "id": "eld-025",
@@ -297,6 +524,14 @@
     "why_uncertain": "It is a bird that swims; guesses range from 50 to 2,000 m.",
     "source_url": "https://en.wikipedia.org/wiki/Emperor_penguin",
     "checked_on": "2026-12-12",
-    "source_note": "Wikipedia 'Emperor penguin': a penguin from Auster rookery reached 564 m in 1994 (dive lasted 21.8 min)."
+    "source_note": "Wikipedia 'Emperor penguin': a penguin from Auster rookery reached 564 m in 1994 (dive lasted 21.8 min).",
+    "keuring": {
+      "oordeel": "goedgekeurd",
+      "brongetal": "564 m",
+      "bron_geopend": true,
+      "plezier": 4,
+      "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
+      "gekeurd_op": "2026-12-12"
+    }
   }
 ]
