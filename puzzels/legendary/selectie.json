@@ -2,7 +2,7 @@
   "edition": "legendary-spelersselectie-2026-11-15",
   "status": "editorial_candidates_not_published",
   "requested_count": 100,
-  "shortfall": 71,
+  "shortfall": 72,
   "selection_policy": "At most 100; quality and confirmed facts take precedence. Each question once; related facts with distinct answers allowed. No all-normal puzzles.",
   "source_policy": "Bank answers unchanged. Per-question web reviews distinguish confirmed, rounded, rejected and unresolved facts. Normal questions may still require external review.",
   "quality_policy": "Strong whitelist is a broad editorial scale filter, not independently reviewed legendary approval. Normal whitelist deliberately uses accessible knowledge; no zero-strong triples. Source-value and text aliases enforce conservative semantic uniqueness.",
@@ -20,7 +20,7 @@
   },
   "selection_input_sha256": "c2eed7af0d76d6aec35be3476aa2ced72a77f1805f102aac8131aa70a60ea2d1",
   "tier_counts": {
-    "near-legendary": 12,
+    "near-legendary": 11,
     "normal": 11,
     "legendary": 6
   },
@@ -984,108 +984,6 @@
         "a-tier": {
           "score": 5,
           "reason_nl": "3 sterke schaalvragen; overige vragen zijn normale ankers. Redactioneel herbeoordeeld."
-        }
-      },
-      "risks": [
-        "Bestaande bronnen zijn niet opnieuw extern geverifieerd in deze zoekronde.",
-        "Bronwaarde, afronding en vraagafbakening blijven inhoudelijke reviewpunten."
-      ],
-      "original_tier": "legendary"
-    },
-    {
-      "id": "legendary-8323f450059c",
-      "number": 24,
-      "tier": "near-legendary",
-      "status": "editorial_candidate",
-      "questions": [
-        {
-          "id": "nr84",
-          "question_nl": "Wat is de geschatte leeftijd van de planeet Aarde in miljoenen jaren?",
-          "question_en": "How many million years old is Earth?",
-          "answer": 4540,
-          "category": "Sterrenkunde & ruimte",
-          "source_url": "https://en.wikipedia.org/wiki/Age_of_the_Earth",
-          "evidence_nl": "De aarde is ongeveer 4,54 miljard jaar oud, oftewel 4540 miljoen.",
-          "source_status": "verified_rounded",
-          "recorded_bank_control": null,
-          "recorded_source_confidence": "handmatig",
-          "quality": "normal",
-          "quality_reason_nl": "Bekend anker: circa vijf maanden draagtijd of circa 4,5 miljard jaar aardleeftijd.",
-          "semantic_keys": [
-            "nr:84",
-            "text:wat is de geschatte leeftijd van de planeet aarde in miljoenen jaren?",
-            "sourcevalue:en.wikipedia.org/wiki/age_of_the_earth:4540",
-            "reviewfamily:question-2b3be17b007c3df7:4540"
-          ],
-          "bank_question_nl": "Wat is de geschatte leeftijd van de planeet Aarde in miljoenen jaren?",
-          "source_review": {
-            "source_status": "verified_rounded",
-            "checked_on": "2026-11-15",
-            "source_url": "https://en.wikipedia.org/wiki/Age_of_the_Earth",
-            "evidence_nl": "De geschatte aardleeftijd is 4,54 ± 0,05 miljard jaar, oftewel 4540 miljoen jaar."
-          }
-        },
-        {
-          "id": "nr237",
-          "question_nl": "Hoeveel meter lang is het Millauviaduct in Frankrijk?",
-          "question_en": "How long is the Millau Viaduct, in metres?",
-          "answer": 2460,
-          "category": "Gebouwen en infrastructuur",
-          "source_url": "https://en.wikipedia.org/wiki/Millau_Viaduct",
-          "evidence_nl": "Het viaduct is 2460 meter lang.",
-          "source_status": "verified",
-          "recorded_bank_control": "Wikidata: geen waarde",
-          "recorded_source_confidence": "handmatig",
-          "quality": "strong",
-          "quality_reason_nl": "Breed voorstelbare fysieke of astronomische schaal met plausibele grote onzekerheid; geef de bedoelde definitie en eenheid duidelijk.",
-          "semantic_keys": [
-            "nr:237",
-            "text:hoeveel meter lang is het millauviaduct in frankrijk?",
-            "sourcevalue:en.wikipedia.org/wiki/millau_viaduct:2460",
-            "reviewfamily:question-05cd5f3ae0520ea3:2460"
-          ],
-          "bank_question_nl": "Hoeveel meter lang is het Millauviaduct in Frankrijk?",
-          "source_review": {
-            "source_status": "verified",
-            "checked_on": "2026-11-15",
-            "source_url": "https://en.wikipedia.org/wiki/Millau_Viaduct",
-            "evidence_nl": "Het Millauviaduct heeft een totale deklengte van 2460 m."
-          }
-        },
-        {
-          "id": "nr852",
-          "question_nl": "Hoeveel kilometer lang is de Andes?",
-          "question_en": "How long are the Andes, in kilometres?",
-          "answer": 7000,
-          "category": "Geografie",
-          "source_url": "https://en.wikipedia.org/wiki/Andes",
-          "evidence_nl": "De Andes is ongeveer zevenduizend kilometer lang.",
-          "source_status": "verified_rounded",
-          "recorded_bank_control": "Wikidata: klopt",
-          "recorded_source_confidence": "handmatig",
-          "quality": "strong",
-          "quality_reason_nl": "Breed voorstelbare fysieke of astronomische schaal met plausibele grote onzekerheid; geef de bedoelde definitie en eenheid duidelijk.",
-          "semantic_keys": [
-            "nr:852",
-            "text:hoeveel kilometer lang is de andes ongeveer?",
-            "sourcevalue:en.wikipedia.org/wiki/andes:7000",
-            "reviewfamily:question-906d4d033e460c35:7000"
-          ],
-          "bank_question_nl": "Hoeveel kilometer lang is de Andes ongeveer?",
-          "source_review": {
-            "source_status": "verified_rounded",
-            "checked_on": "2026-11-15",
-            "source_url": "https://en.wikipedia.org/wiki/Andes",
-            "evidence_nl": "De Andes strekken zich over ongeveer 7000 km uit langs Zuid-Amerika."
-          }
-        }
-      ],
-      "operator": "+",
-      "calculation": "4540 + 2460 = 7000",
-      "agents": {
-        "a-tier": {
-          "score": 5,
-          "reason_nl": "2 sterke schaalvragen; overige vragen zijn normale ankers. Redactioneel herbeoordeeld."
         }
       },
       "risks": [
@@ -3071,7 +2969,8 @@
       "98": "Spelersselectie: minstens twee van drie onafhankelijke reviewers vinden deze combinatie niet leuk; op verzoek alleen de twintig positief beoordeelde en overtuigend herstelde twijfelgevallen behouden.",
       "99": "Spelersselectie: minstens twee van drie onafhankelijke reviewers vinden deze combinatie niet leuk; op verzoek alleen de twintig positief beoordeelde en overtuigend herstelde twijfelgevallen behouden.",
       "100": "Spelersselectie: minstens twee van drie onafhankelijke reviewers vinden deze combinatie niet leuk; op verzoek alleen de twintig positief beoordeelde en overtuigend herstelde twijfelgevallen behouden.",
-      "18": "Ingetrokken op 2026-11-16: NPS noemt 1829 m van rand tot rivier. Het eerdere 1857 m is niet bruikbaar met deze bron; 1225 + 632 is niet 1829. Supabase is niet gewijzigd."
+      "18": "Ingetrokken op 2026-11-16: NPS noemt 1829 m van rand tot rivier. Het eerdere 1857 m is niet bruikbaar met deze bron; 1225 + 632 is niet 1829. Supabase is niet gewijzigd.",
+      "24": "Bevat een vraag naar de leeftijd van de aarde; de hele puzzel is uit de selectie gehaald."
     },
     "fact_reviews": {
       "nr655": {
