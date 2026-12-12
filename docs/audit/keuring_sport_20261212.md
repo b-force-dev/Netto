@@ -204,3 +204,7 @@ passen nu in geen enkele som met drie sterke vragen. Daar zijn nieuwe partnervra
    tweede bron het meest gewenst.
 9. **Puzzel 8:** de vervangen shuttlevraag komt uit `wereld_techniek.json` en zit daar ook in
    `wereld-techniek-puzzel-10`. Wil je de vraag liever niet twee keer gebruiken, kies dan één van de twee puzzels.
+10. **Nieuw duplicaat in een later bestand:** tijdens deze keuring kwamen `cultuur.json` en
+    `geschiedenis_reizen.json` op `develop`. Die zijn hier niet gekeurd, maar bij een snelle vergelijking viel op
+    dat `tour-de-france-1903-km` in `geschiedenis_reizen.json` hetzelfde feit is als `tour1903-km` in dit bestand
+    (zelfde bron, antwoord 2.428). `tour1903-km` is hier goedgekeurd; keur de nieuwe af als duplicaat.
