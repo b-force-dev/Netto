@@ -11,7 +11,15 @@
       "category": "water",
       "why_uncertain": "Maximale gedocumenteerde diepte; metingen verschillen enkele meters.",
       "source_url": "https://en.wikipedia.org/wiki/Puerto_Rico_Trench",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "8,376 m ± 5 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (meting uit 2018). De pagina noemt ook een oudere waarde van 8.740 meter.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "ocean_water_share",
@@ -21,8 +29,22 @@
       "unit": "procent",
       "category": "water",
       "why_uncertain": "Afgerond; zoet water is maar een klein deel van al het water.",
-      "source_url": "https://oceanservice.noaa.gov/facts/how-much-water-ocean.html",
-      "checked_on": "2026-12-12"
+      "source_url": "https://oceanservice.noaa.gov/facts/oceanwater.html",
+      "checked_on": "2026-12-12",
+      "explanation_en": "NOAA puts it at about 97 percent; most of the rest is frozen in glaciers and ice caps.",
+      "explanation_nl": "NOAA noemt ongeveer 97 procent; het meeste overige water zit vast in gletsjers en ijskappen.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "About 97 percent",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De opgegeven NOAA-pagina bestaat niet (404). Getal gezien op een andere NOAA-pagina; bron-URL vervangen. Weinig plezier: bekend feit met weinig schatruimte.",
+        "gekeurd_op": "2026-12-12",
+        "bron_gezien_via": "https://oceanservice.noaa.gov/facts/oceanwater.html",
+        "oud": {
+          "source_url": "https://oceanservice.noaa.gov/facts/how-much-water-ocean.html"
+        }
+      }
     },
     {
       "id": "ocean_surface",
@@ -33,7 +55,15 @@
       "category": "water",
       "why_uncertain": "Afgerond; metingen noemen 70,8 procent en kustlijnen zijn niet scherp.",
       "source_url": "https://en.wikipedia.org/wiki/Ocean",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "70.8% (tekst ook: approximately 71%)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Duplicaat: de vraag 'Welk percentage van het aardoppervlak bestaat uit oceanen en zeeën?' bestaat al met antwoord 71.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "ocean_salinity",
@@ -44,7 +74,15 @@
       "category": "water",
       "why_uncertain": "Gemiddelde over alle oceanen; de ene zee is zouter dan de andere.",
       "source_url": "https://oceanservice.noaa.gov/facts/whysalty.html",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "about 35 parts per thousand",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk op de NOAA-pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "ocean_volume",
@@ -55,7 +93,15 @@
       "category": "water",
       "why_uncertain": "Schatting; de oceanen bevatten ongeveer 97 procent van al het water op aarde.",
       "source_url": "https://oceanservice.noaa.gov/facts/oceanwater.html",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1,335,000,000 cubic kilometers",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat letterlijk op de NOAA-pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "baikal_volume",
@@ -66,7 +112,15 @@
       "category": "water",
       "why_uncertain": "Afgerond; het Baikalmeer bevat ongeveer een vijfde van al het zoete oppervlaktewater.",
       "source_url": "https://en.wikipedia.org/wiki/Lake_Baikal",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "23,610 km3",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat in de infobox van de Wikipedia-pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "tanganyika_depth",
@@ -77,7 +131,15 @@
       "category": "water",
       "why_uncertain": "Diepste punt; metingen verschillen enkele meters.",
       "source_url": "https://en.wikipedia.org/wiki/Lake_Tanganyika",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1,470 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: 'Hoeveel meter diep is het Tanganyikameer op het diepste punt?' bestaat al met antwoord 1470.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "fundy_tide",
@@ -88,29 +150,65 @@
       "category": "water",
       "why_uncertain": "Gemiddeld springtijbereik; het ene getij is hoger dan het andere.",
       "source_url": "https://en.wikipedia.org/wiki/Bay_of_Fundy",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "averaging about 16 metres",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Het getal klopt, maar de vraag bestaat sinds legendary ronde 2 al: r2-136 'Hoeveel meter bedraagt het gemiddelde verschil tussen eb en vloed in de Fundybaai?' met antwoord 16. De kandidaat zei bovendien 'bij springtij'; daar zegt de bron niets over.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "tsunami_speed",
-      "question_en": "How fast can a tsunami travel in the open ocean?",
-      "question_nl": "Hoe snel kan een tsunami zich in de open oceaan voortbewegen?",
+      "question_en": "How many kilometers per hour can a tsunami travel in the open ocean?",
+      "question_nl": "Hoeveel kilometer per uur kan een tsunami op open oceaan halen?",
       "answer": 800,
       "unit": "kilometer per uur",
       "category": "water",
       "why_uncertain": "De snelheid hangt af van de waterdiepte; in diep water is een tsunami het snelst.",
       "source_url": "https://sos.noaa.gov/catalog/datasets/tsunami-historical-series-kamchatka-russia-2025/",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "NOAA: in the open ocean tsunami waves can travel at up to 800 km per hour, as fast as a jet plane.",
+      "explanation_nl": "NOAA: op open oceaan haalt een tsunami tot 800 kilometer per uur, zo snel als een straalvliegtuig.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "up to 800 km per hour",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk op de NOAA-pagina. Eenheid ontbrak in de vraag en is toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How fast can a tsunami travel in the open ocean?",
+          "question_nl": "Hoe snel kan een tsunami zich in de open oceaan voortbewegen?"
+        }
+      }
     },
     {
       "id": "mariana_length",
-      "question_en": "How long is the Mariana Trench?",
-      "question_nl": "Hoe lang is de Marianentrog?",
+      "question_en": "How many kilometers long is the Mariana Trench?",
+      "question_nl": "Hoeveel kilometer lang is de Marianentrog?",
       "answer": 2550,
       "unit": "kilometer",
       "category": "water",
       "why_uncertain": "Lengte van de trog; de exacte begrenzing is niet scherp.",
       "source_url": "https://en.wikipedia.org/wiki/Mariana_Trench",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The crescent-shaped trench measures about 2,550 km in length and 69 km in width.",
+      "explanation_nl": "De halvemaanvormige trog is ongeveer 2.550 kilometer lang en 69 kilometer breed.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "2,550 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Eenheid ontbrak in de vraag en is toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How long is the Mariana Trench?",
+          "question_nl": "Hoe lang is de Marianentrog?"
+        }
+      }
     },
     {
       "id": "caspian_area",
@@ -121,7 +219,15 @@
       "category": "water",
       "why_uncertain": "Afgerond; het waterpeil en de kustlijn veranderen.",
       "source_url": "https://en.wikipedia.org/wiki/Caspian_Sea",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "389,000 km2 (infobox)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat in de infobox. De lopende tekst noemt 371.000 km² zonder de lagune Garabogazköl; dat hoort in de uitleg.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "superior_area",
@@ -132,7 +238,15 @@
       "category": "water",
       "why_uncertain": "Afgerond; de oeverlijn is grillig.",
       "source_url": "https://en.wikipedia.org/wiki/Lake_Superior",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "82,103 km2",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat in de infobox van de Wikipedia-pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "deadsea_salinity",
@@ -143,7 +257,15 @@
       "category": "water",
       "why_uncertain": "Gemeten in 2011; het zoutgehalte varieert met de diepte en het seizoen.",
       "source_url": "https://en.wikipedia.org/wiki/Dead_Sea",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "342 g/kg (in 2011)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk op de pagina. Mooi te combineren met ocean_salinity (35).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "antarctic_thickness",
@@ -154,18 +276,42 @@
       "category": "water",
       "why_uncertain": "Gemiddelde dikte; onder het ijs liggen bergen en dalen.",
       "source_url": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "2.2 km on average (tekst: over 2 kilometres)",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Antwoord 2 is te grof om te schatten en de eenheid ontbreekt in de vraag. De bron geeft geen exact getal in meters om er een betere vraag van te maken.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "antarctic_volume",
-      "question_en": "How many thousand cubic kilometers of ice does the Antarctic ice sheet contain?",
-      "question_nl": "Hoeveel duizend kubieke kilometer ijs bevat de Antarctische ijskap?",
-      "answer": 26500,
-      "unit": "duizend kubieke kilometer",
+      "question_en": "How many cubic kilometers of ice does the Antarctic ice sheet contain?",
+      "question_nl": "Hoeveel kubieke kilometer ijs bevat de Antarctische ijskap?",
+      "answer": 26500000,
+      "unit": "kubieke kilometer",
       "category": "water",
       "why_uncertain": "Schatting; het ijsvolume verandert langzaam.",
       "source_url": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The ice sheet contains 26.5 million cubic kilometres of ice, 61% of all fresh water on Earth.",
+      "explanation_nl": "De ijskap bevat 26,5 miljoen kubieke kilometer ijs, 61 procent van al het zoete water op aarde.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "26.5 million cubic kilometres",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. De eenheid 'duizend kubieke kilometer' is gekunsteld; nu gewoon in kubieke kilometer.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many thousand cubic kilometers of ice does the Antarctic ice sheet contain?",
+          "question_nl": "Hoeveel duizend kubieke kilometer ijs bevat de Antarctische ijskap?",
+          "answer": 26500,
+          "unit": "duizend kubieke kilometer"
+        }
+      }
     },
     {
       "id": "greenland_area",
@@ -176,7 +322,15 @@
       "category": "water",
       "why_uncertain": "Afgerond; de rand van de ijskap beweegt.",
       "source_url": "https://en.wikipedia.org/wiki/Greenland_ice_sheet",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1,710,000 km2",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat in de infobox van de Wikipedia-pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "niagara_height",
@@ -187,106 +341,241 @@
       "category": "berg en rivier",
       "why_uncertain": "Hoogte van de Horseshoe-waterval; de Amerikaanse val is lager.",
       "source_url": "https://en.wikipedia.org/wiki/Niagara_Falls",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "infobox: 167 ft (51 m); tekst: Horseshoe Falls about 57 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron spreekt zichzelf tegen: 51 meter in de infobox, 57 meter voor de Horseshoe Falls in de tekst. De uitleg bij de kandidaat ('hoogte van de Horseshoe-waterval') klopt daardoor niet. Ook ontbreekt de eenheid en is niet duidelijk welke van de drie watervallen bedoeld is.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "iguazu_height",
-      "question_en": "How high is Iguazu Falls?",
-      "question_nl": "Hoe hoog is de Iguazu Falls?",
+      "question_en": "How many meters is the longest drop of Iguazu Falls?",
+      "question_nl": "Hoeveel meter is de hoogste val van de Iguaçuwatervallen?",
       "answer": 82,
       "unit": "meter",
       "category": "berg en rivier",
       "why_uncertain": "Hoogte van de hoogste val; het bestaat uit honderden aparte watervallen.",
       "source_url": "https://en.wikipedia.org/wiki/Iguazu_Falls",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The falls vary between 60 and 82 metres in height; the longest drop is 82 metres.",
+      "explanation_nl": "De watervallen zijn 60 tot 82 meter hoog; de hoogste val is 82 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Longest drop 82 metres",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina als hoogste val. Vraag verduidelijkt en eenheid toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How high is Iguazu Falls?",
+          "question_nl": "Hoe hoog is de Iguazu Falls?"
+        }
+      }
     },
     {
       "id": "matterhorn",
-      "question_en": "How high is the Matterhorn?",
-      "question_nl": "Hoe hoog is de Matterhorn?",
+      "question_en": "How many meters high is the Matterhorn?",
+      "question_nl": "Hoeveel meter hoog is de Matterhorn?",
       "answer": 4478,
       "unit": "meter",
       "category": "berg en rivier",
       "why_uncertain": "Afgerond; metingen verschillen enkele meters.",
       "source_url": "https://en.wikipedia.org/wiki/Matterhorn",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The summit is 4,478 metres above sea level; measurements differ by a few metres.",
+      "explanation_nl": "De top ligt 4.478 meter boven zeeniveau; metingen verschillen enkele meters.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "4,478 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Eenheid ontbrak in de vraag en is toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How high is the Matterhorn?",
+          "question_nl": "Hoe hoog is de Matterhorn?"
+        }
+      }
     },
     {
       "id": "fuji",
-      "question_en": "How high is Mount Fuji?",
-      "question_nl": "Hoe hoog is de Mount Fuji?",
+      "question_en": "How many meters high is Mount Fuji?",
+      "question_nl": "Hoeveel meter hoog is de berg Fuji?",
       "answer": 3776,
       "unit": "meter",
       "category": "berg en rivier",
       "why_uncertain": "Afgerond; de top is een kraterrand.",
       "source_url": "https://en.wikipedia.org/wiki/Mount_Fuji",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "Japan's highest mountain has a summit elevation of 3,776 metres.",
+      "explanation_nl": "De hoogste berg van Japan is 3.776 meter hoog.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "3,776 m (tekst: 3,776.24 m)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Eenheid ontbrak in de vraag; 'de Mount Fuji' is geen goed Nederlands.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How high is Mount Fuji?",
+          "question_nl": "Hoe hoog is de Mount Fuji?"
+        }
+      }
     },
     {
       "id": "denali",
-      "question_en": "How high is Denali?",
-      "question_nl": "Hoe hoog is de Denali?",
+      "question_en": "How many meters high is Denali, the highest mountain in North America?",
+      "question_nl": "Hoeveel meter hoog is Denali, de hoogste berg van Noord-Amerika?",
       "answer": 6190,
       "unit": "meter",
       "category": "berg en rivier",
       "why_uncertain": "Afgerond; de officiële hoogte werd in 2015 opnieuw gemeten.",
       "source_url": "https://en.wikipedia.org/wiki/Denali",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "A 2015 survey measured 20,310 feet, which is 6,190 metres; the 1952 figure was 6,194 metres.",
+      "explanation_nl": "Een meting uit 2015 kwam op 20.310 voet, dat is 6.190 meter; in 1952 was het 6.194 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "20,310 ft (6,190 m)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Eenheid ontbrak in de vraag en is toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How high is Denali?",
+          "question_nl": "Hoe hoog is de Denali?"
+        }
+      }
     },
     {
       "id": "crater_lake",
-      "question_en": "How deep is Crater Lake?",
-      "question_nl": "Hoe diep is Crater Lake?",
+      "question_en": "How many meters deep is Crater Lake in Oregon at its deepest point?",
+      "question_nl": "Hoeveel meter diep is Crater Lake in Oregon op het diepste punt?",
       "answer": 594,
       "unit": "meter",
       "category": "berg en rivier",
       "why_uncertain": "Maximale diepte; het meer is uitzonderlijk diep voor een kratermeer.",
       "source_url": "https://en.wikipedia.org/wiki/Crater_Lake",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The deepest lake in the United States has been measured at 1,949 feet, or 594 metres.",
+      "explanation_nl": "Het diepste meer van de Verenigde Staten is op het diepste punt 1.949 voet, dat is 594 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,949 ft (594 m)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Eenheid en plaats ontbraken in de vraag.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How deep is Crater Lake?",
+          "question_nl": "Hoe diep is Crater Lake?"
+        }
+      }
     },
     {
       "id": "alps_length",
-      "question_en": "How long are the Alps?",
-      "question_nl": "Hoe lang zijn de Alpen?",
+      "question_en": "How many kilometers long is the Alps mountain range?",
+      "question_nl": "Hoeveel kilometer lang is het Alpengebergte?",
       "answer": 1200,
       "unit": "kilometer",
       "category": "berg en rivier",
       "why_uncertain": "Lengte van de hoofdketen; de buitengrenzen zijn ruim.",
       "source_url": "https://en.wikipedia.org/wiki/Alps",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The Alps stretch approximately 1,200 km from Monaco to Slovenia.",
+      "explanation_nl": "De Alpen strekken zich ongeveer 1.200 kilometer uit, van Monaco tot Slovenië.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "approximately 1,200 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Eenheid ontbrak in de vraag en is toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How long are the Alps?",
+          "question_nl": "Hoe lang zijn de Alpen?"
+        }
+      }
     },
     {
       "id": "colorado_length",
-      "question_en": "How long is the Colorado River?",
-      "question_nl": "Hoe lang is de Colorado?",
-      "answer": 2334,
+      "question_en": "How many kilometers long is the Colorado River?",
+      "question_nl": "Hoeveel kilometer lang is de rivier de Colorado?",
+      "answer": 2330,
       "unit": "kilometer",
       "category": "berg en rivier",
       "why_uncertain": "Afgerond; de rivier meandert en de bron is niet scherp.",
       "source_url": "https://en.wikipedia.org/wiki/Colorado_River",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The river is 1,450 miles long, which the source gives as 2,330 km.",
+      "explanation_nl": "De rivier is 1.450 mijl lang; de bron rekent dat om naar 2.330 kilometer.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,450 mi (2,330 km)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Het antwoord 2334 staat niet op de pagina; de bron noemt 1.450 mijl (2.330 km). Antwoord aangepast naar het brongetal; eenheid toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How long is the Colorado River?",
+          "question_nl": "Hoe lang is de Colorado?",
+          "answer": 2334
+        }
+      }
     },
     {
       "id": "yosemite_falls",
-      "question_en": "How high is Yosemite Falls?",
-      "question_nl": "Hoe hoog is de Yosemite Falls?",
+      "question_en": "How many meters is the total drop of Yosemite Falls?",
+      "question_nl": "Hoeveel meter valt het water van de Yosemite Falls in totaal naar beneden?",
       "answer": 739,
       "unit": "meter",
       "category": "berg en rivier",
       "why_uncertain": "Totale hoogte van alle trappen; in droge zomers valt er minder water.",
       "source_url": "https://en.wikipedia.org/wiki/Yosemite_Falls",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "From the top of the upper fall to the base of the lower fall the water drops 2,425 feet, or 739 metres.",
+      "explanation_nl": "Van de top van de bovenste val tot de voet van de onderste valt het water 2.425 voet, dat is 739 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "2,425 ft (739 m)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Vraag verduidelijkt (totale val) en eenheid toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How high is Yosemite Falls?",
+          "question_nl": "Hoe hoog is de Yosemite Falls?"
+        }
+      }
     },
     {
       "id": "iguazu_width",
-      "question_en": "How wide is Iguazu Falls?",
-      "question_nl": "Hoe breed is de Iguazu Falls?",
+      "question_en": "How many meters wide is Iguazu Falls?",
+      "question_nl": "Hoeveel meter breed zijn de Iguaçuwatervallen?",
       "answer": 2700,
       "unit": "meter",
       "category": "berg en rivier",
       "why_uncertain": "Breedte van de hele watervalrand; het waterpeil varieert.",
       "source_url": "https://en.wikipedia.org/wiki/Iguazu_Falls",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The edge of the falls is 2,700 metres long and splits the water into 150 to 300 separate falls, depending on the water level.",
+      "explanation_nl": "De rand van de watervallen is 2.700 meter lang en verdeelt het water over 150 tot 300 losse vallen, afhankelijk van de waterstand.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "2,700 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Eenheid ontbrak in de vraag; Nederlandse naam verbeterd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How wide is Iguazu Falls?",
+          "question_nl": "Hoe breed is de Iguazu Falls?"
+        }
+      }
     },
     {
       "id": "geneva_area",
@@ -297,7 +586,15 @@
       "category": "berg en rivier",
       "why_uncertain": "Afgerond; de oeverlijn is grillig.",
       "source_url": "https://en.wikipedia.org/wiki/Lake_Geneva",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "580.03 km2",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Weinig plezier: weinig schatruimte voor wie het meer kent.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hottest",
@@ -308,29 +605,68 @@
       "category": "weer",
       "why_uncertain": "Officieel record is 56,7 graden; afgerond op een heel getal.",
       "source_url": "https://en.wikipedia.org/wiki/List_of_weather_records",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "56.7 °C (10 juli 1913, Furnace Creek)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina; 56,7 wordt 57. De pagina meldt dat dit record betwist wordt; dat hoort in de uitleg.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "coldest",
-      "question_en": "How many degrees Celsius is the lowest temperature ever recorded on Earth?",
-      "question_nl": "Hoeveel graden Celsius is de laagste temperatuur ooit op aarde gemeten?",
-      "answer": -89,
-      "unit": "graden Celsius",
+      "question_en": "How many degrees Celsius below zero is the lowest temperature ever recorded on Earth?",
+      "question_nl": "Hoeveel graden Celsius onder nul is de laagste temperatuur ooit op aarde gemeten?",
+      "answer": 89,
+      "unit": "graden Celsius onder nul",
       "category": "weer",
-      "why_uncertain": "Officieel record is min 89,2 graden; afgerond.",
+      "why_uncertain": "Het record is min 89,2 graden.",
       "source_url": "https://en.wikipedia.org/wiki/List_of_weather_records",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The record is −89.2 °C, measured at Vostok Station in Antarctica on 21 July 1983.",
+      "explanation_nl": "Het record is −89,2 graden, gemeten op station Vostok op Antarctica op 21 juli 1983.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "−89.2 °C (21 juli 1983, Vostok)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina; 89,2 wordt 89. De vragenbank heeft nergens een negatief antwoord, daarom is de vraag omgezet naar 'graden onder nul' met antwoord 89.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many degrees Celsius is the lowest temperature ever recorded on Earth?",
+          "question_nl": "Hoeveel graden Celsius is de laagste temperatuur ooit op aarde gemeten?",
+          "answer": -89,
+          "unit": "graden Celsius",
+          "why_uncertain": "Officieel record is min 89,2 graden; afgerond."
+        }
+      }
     },
     {
       "id": "wind_gust",
-      "question_en": "How many kilometers per hour was the strongest wind gust ever measured?",
-      "question_nl": "Hoeveel kilometer per uur was de sterkste windstoot ooit gemeten?",
+      "question_en": "How many kilometers per hour was the strongest wind gust ever measured outside a tornado?",
+      "question_nl": "Hoeveel kilometer per uur was de sterkste windstoot ooit gemeten buiten een tornado?",
       "answer": 408,
       "unit": "kilometer per uur",
       "category": "weer",
       "why_uncertain": "Windstoot van 3 seconden; op andere plekken kan het lokaal harder waaien.",
       "source_url": "https://en.wikipedia.org/wiki/List_of_weather_records",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "An anemometer on Barrow Island, Western Australia, recorded a 3-second gust of 408 km/h during Cyclone Olivia on 10 April 1996.",
+      "explanation_nl": "Een windmeter op Barrow Island (West-Australië) mat op 10 april 1996 een windstoot van 408 kilometer per uur tijdens cycloon Olivia.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "408 km/h (3-second gust), fastest non-tornadic winds",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina. In tornado's zijn hogere snelheden gemeten, dus 'buiten een tornado' toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many kilometers per hour was the strongest wind gust ever measured?",
+          "question_nl": "Hoeveel kilometer per uur was de sterkste windstoot ooit gemeten?"
+        }
+      }
     },
     {
       "id": "hail_weight",
@@ -341,7 +677,15 @@
       "category": "weer",
       "why_uncertain": "1,02 kilogram; de officiële meting is afgerond.",
       "source_url": "https://en.wikipedia.org/wiki/Hail",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1.02 kg",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat letterlijk op de pagina (Bangladesh, 1986).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hail_diameter",
@@ -352,29 +696,65 @@
       "category": "weer",
       "why_uncertain": "7,9 inch; afgerond op een heel aantal centimeters.",
       "source_url": "https://en.wikipedia.org/wiki/Hail",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "7.9 in (20 cm)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk op de pagina (Vivian, South Dakota, 2010).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "rain_24h",
-      "question_en": "How many millimeters of rain fell in 24 hours at the wettest place ever recorded?",
-      "question_nl": "Hoeveel millimeter regen viel er in 24 uur op de natste plek ooit?",
+      "question_en": "How many millimeters of rain fell in the wettest 24 hours ever recorded?",
+      "question_nl": "Hoeveel millimeter regen viel er in de natste 24 uur ooit gemeten?",
       "answer": 1825,
       "unit": "millimeter",
       "category": "weer",
       "why_uncertain": "Record op Réunion; elders kan het lokaal harder regenen.",
       "source_url": "https://en.wikipedia.org/wiki/List_of_weather_records",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The record is 1,825 mm at Cilaos on Réunion, 7–8 January 1966, during Cyclone Denise.",
+      "explanation_nl": "Het record is 1.825 millimeter in Cilaos op Réunion, op 7 en 8 januari 1966 tijdens cycloon Denise.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,825 mm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. 'De natste plek ooit' was onduidelijk; vraag scherper gemaakt.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many millimeters of rain fell in 24 hours at the wettest place ever recorded?",
+          "question_nl": "Hoeveel millimeter regen viel er in 24 uur op de natste plek ooit?"
+        }
+      }
     },
     {
       "id": "rain_year",
-      "question_en": "How many millimeters of rain fell in one year at the wettest place ever recorded?",
-      "question_nl": "Hoeveel millimeter regen viel er in een jaar op de natste plek ooit?",
+      "question_en": "How many millimeters of rain fell in the wettest year ever recorded at one place?",
+      "question_nl": "Hoeveel millimeter regen viel er in het natste jaar ooit op één plek gemeten?",
       "answer": 26470,
       "unit": "millimeter",
       "category": "weer",
       "why_uncertain": "Jaarrecord in Cherrapunji; het gaat om één specifiek meetstation.",
       "source_url": "https://en.wikipedia.org/wiki/List_of_weather_records",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The record is 26,470 mm at Cherrapunji, India, in 1860–1861.",
+      "explanation_nl": "Het record is 26.470 millimeter in Cherrapunji (India), in 1860–1861.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "26,470 mm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. 'De natste plek ooit' was onduidelijk; vraag scherper gemaakt.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many millimeters of rain fell in one year at the wettest place ever recorded?",
+          "question_nl": "Hoeveel millimeter regen viel er in een jaar op de natste plek ooit?"
+        }
+      }
     },
     {
       "id": "air_pressure",
@@ -385,7 +765,15 @@
       "category": "weer",
       "why_uncertain": "Standaardwaarde; het weer laat de druk schommelen.",
       "source_url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "101325 pascals",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De pagina noemt 101.325 pascal, dat is 1013,25 hectopascal. Weinig plezier: kennisvraag, je weet het of je weet het niet.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "venus_temp",
@@ -396,7 +784,15 @@
       "category": "weer",
       "why_uncertain": "Gemiddelde oppervlaktetemperatuur; het is er vrijwel overal even heet.",
       "source_url": "https://en.wikipedia.org/wiki/Venus",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "737 K (464 °C)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "earth_temp",
@@ -407,18 +803,40 @@
       "category": "weer",
       "why_uncertain": "Wereldwijd gemiddelde; regionaal zijn er grote verschillen.",
       "source_url": "https://en.wikipedia.org/wiki/Earth",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "14.76 °C (tekst ook: +15 °C)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina; 14,76 wordt 15. Weinig plezier: weinig schatruimte.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "rain_global",
-      "question_en": "How many millimeters of rain fall on Earth on average per year?",
-      "question_nl": "Hoeveel millimeter regen valt er gemiddeld per jaar op aarde?",
+      "question_en": "How many millimeters of precipitation fall on Earth on average per year?",
+      "question_nl": "Hoeveel millimeter neerslag valt er gemiddeld per jaar op aarde?",
       "answer": 990,
       "unit": "millimeter",
       "category": "weer",
       "why_uncertain": "Gemiddelde over land en zee; woestijnen en regenwouden verschillen enorm.",
       "source_url": "https://en.wikipedia.org/wiki/Rain",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "Averaged over land and sea it is 990 mm a year; over land alone it is 715 mm.",
+      "explanation_nl": "Gemiddeld over land en zee is het 990 millimeter per jaar; boven land alleen 715 millimeter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "990 mm",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina, maar de bron spreekt van neerslag (ook sneeuw), niet alleen regen. Woord aangepast.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many millimeters of rain fall on Earth on average per year?",
+          "question_nl": "Hoeveel millimeter regen valt er gemiddeld per jaar op aarde?"
+        }
+      }
     },
     {
       "id": "tornado_speed",
@@ -429,18 +847,40 @@
       "category": "weer",
       "why_uncertain": "Gemeten met radar; de exacte windsnelheid blijft een schatting.",
       "source_url": "https://en.wikipedia.org/wiki/Tornado",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "486 ± 32 km/h",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de opgegeven pagina. Let op: de Wikipedia-lijst met weerrecords noemt voor dezelfde tornado 484 km/h en een latere bijstelling naar 516,6 km/h. Het antwoord is dus betwistbaar; dat moet in de uitleg staan.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "spearfish_rise",
-      "question_en": "How many degrees Celsius did the temperature rise in two minutes in Spearfish on 22 January 1943?",
-      "question_nl": "Hoeveel graden Celsius steeg de temperatuur in twee minuten in Spearfish op 22 januari 1943?",
+      "question_en": "How many degrees Celsius did the temperature rise in two minutes in Spearfish, South Dakota, on 22 January 1943?",
+      "question_nl": "Hoeveel graden Celsius steeg de temperatuur in twee minuten in Spearfish (South Dakota) op 22 januari 1943?",
       "answer": 27,
       "unit": "graden Celsius",
       "category": "weer",
       "why_uncertain": "49 graden Fahrenheit in twee minuten; de meting is een beroemd record.",
       "source_url": "https://en.wikipedia.org/wiki/Spearfish,_South_Dakota",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "A chinook wind raised the temperature from −4 °F to 45 °F: 49 °F, or 27 °C, in two minutes.",
+      "explanation_nl": "Een warme valwind bracht de temperatuur van −20 naar 7 graden Celsius: 27 graden in twee minuten.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The 49 °F or 27 °C rise in two minutes",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat letterlijk op de pagina. Alleen de plaats verduidelijkt (South Dakota).",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many degrees Celsius did the temperature rise in two minutes in Spearfish on 22 January 1943?",
+          "question_nl": "Hoeveel graden Celsius steeg de temperatuur in twee minuten in Spearfish op 22 januari 1943?"
+        }
+      }
     },
     {
       "id": "lightning_rate",
@@ -451,7 +891,15 @@
       "category": "weer",
       "why_uncertain": "Schatting; het aantal verschilt sterk per seizoen en regio.",
       "source_url": "https://en.wikipedia.org/wiki/Lightning",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "approximately 44 (± 5) times per second",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat letterlijk op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "cloud_weight",
@@ -462,7 +910,15 @@
       "category": "weer",
       "why_uncertain": "Rekenvoorbeeld van de USGS met 0,5 gram water per kubieke meter; echte wolken verschillen.",
       "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-does-cloud-weigh",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "about 500,000 kilograms",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat letterlijk op de USGS-pagina (rekenvoorbeeld).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sun_mass",
@@ -473,7 +929,15 @@
       "category": "ruimte",
       "why_uncertain": "Afgerond; de zon bevat bijna alle massa van het zonnestelsel.",
       "source_url": "https://en.wikipedia.org/wiki/Sun",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "around 330,000 times (infobox: 332,950)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: 'Hoeveel aardmassa's zijn ongeveer nodig om de massa van de zon te evenaren?' bestaat al met antwoord 330000.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "jupiter_mass",
@@ -484,7 +948,15 @@
       "category": "ruimte",
       "why_uncertain": "Afgerond; Jupiter is zwaarder dan alle andere planeten samen.",
       "source_url": "https://en.wikipedia.org/wiki/Jupiter",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "318 times that of Earth (infobox: 317.8)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat letterlijk op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "iss_altitude",
@@ -495,7 +967,15 @@
       "category": "ruimte",
       "why_uncertain": "Gemiddelde hoogte; de baan zakt langzaam en wordt af en toe opgetild.",
       "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "about 400 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: 'Op hoeveel kilometer hoogte boven de aarde draait het ISS gemiddeld?' bestaat al met antwoord 400.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "mars_gravity",
@@ -506,7 +986,15 @@
       "category": "ruimte",
       "why_uncertain": "3,72 meter per seconde kwadraat; afgerond.",
       "source_url": "https://en.wikipedia.org/wiki/Mars",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "3.72076 m/s2",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Gekunstelde eenheid (centimeter per seconde kwadraat) om een heel getal te krijgen; niemand kan zich daar iets bij voorstellen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "moon_gravity",
@@ -517,7 +1005,15 @@
       "category": "ruimte",
       "why_uncertain": "1,62 meter per seconde kwadraat; afgerond.",
       "source_url": "https://en.wikipedia.org/wiki/Moon",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1.622 m/s2",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Gekunstelde eenheid (centimeter per seconde kwadraat) om een heel getal te krijgen; niemand kan zich daar iets bij voorstellen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "geostationary",
@@ -528,7 +1024,15 @@
       "category": "ruimte",
       "why_uncertain": "Exacte hoogte voor een vaste positie boven de evenaar.",
       "source_url": "https://en.wikipedia.org/wiki/Geostationary_orbit",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "35,786 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "escape_velocity",
@@ -539,7 +1043,15 @@
       "category": "ruimte",
       "why_uncertain": "11,2 kilometer per seconde; afgerond.",
       "source_url": "https://en.wikipedia.org/wiki/Escape_velocity",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "11.186 km/s",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Zelfde feit als de bestaande vraag over de ontsnappingssnelheid van de aarde in meter per seconde (antwoord 11200). Met antwoord 11 valt er ook weinig te schatten.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "proxima",
@@ -550,7 +1062,15 @@
       "category": "ruimte",
       "why_uncertain": "4,24 lichtjaar; afgerond op hele biljoenen kilometers.",
       "source_url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "4.25 light-years (ook 4.24647)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het antwoord 40 staat niet op de bronpagina; het is een eigen omrekening van lichtjaren naar kilometers. Bovendien betekent 'trillion' in het Engels iets anders dan 'triljoen' in het Nederlands, wat verwarring geeft.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "andromeda",
@@ -561,18 +1081,40 @@
       "category": "ruimte",
       "why_uncertain": "Ongeveer 2,5 miljoen lichtjaar; de afstand is niet tot op de kilometer bekend.",
       "source_url": "https://en.wikipedia.org/wiki/Andromeda_Galaxy",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "2.5 million light-years",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina, maar een afstand van miljoenen lichtjaren houdt in dat het licht miljoenen jaren onderweg is. Dat botst met de regel van de eigenaar over een heelal van miljoenen jaren. De uitleg bevat ook 'ongeveer'.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "earth_rotation",
-      "question_en": "How many kilometers per hour does Earth's surface move at the equator?",
-      "question_nl": "Hoeveel kilometer per uur draait het aardoppervlak bij de evenaar?",
+      "question_en": "How many kilometers per hour does Earth's surface move at the equator because of Earth's rotation?",
+      "question_nl": "Hoeveel kilometer per uur beweegt het aardoppervlak bij de evenaar door de draaiing van de aarde?",
       "answer": 1674,
       "unit": "kilometer per uur",
       "category": "ruimte",
       "why_uncertain": "Afgerond; de snelheid hangt af van de breedtegraad.",
       "source_url": "https://en.wikipedia.org/wiki/Earth",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The equatorial rotation velocity is 1,674.4 km/h; nearer the poles the surface moves more slowly.",
+      "explanation_nl": "De draaisnelheid bij de evenaar is 1.674,4 kilometer per uur; dichter bij de polen gaat het langzamer.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1674.4 km/h",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina; 1674,4 wordt 1674. Vraag verduidelijkt: het gaat om de draaiing om de as, niet om de baan rond de zon.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many kilometers per hour does Earth's surface move at the equator?",
+          "question_nl": "Hoeveel kilometer per uur draait het aardoppervlak bij de evenaar?"
+        }
+      }
     },
     {
       "id": "earth_tilt",
@@ -583,7 +1125,15 @@
       "category": "ruimte",
       "why_uncertain": "23,4 graden; afgerond.",
       "source_url": "https://en.wikipedia.org/wiki/Earth",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "23.4392811°",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina; 23,44 wordt 23. Weinig plezier: kennisvraag.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "venus_diameter",
@@ -594,7 +1144,15 @@
       "category": "ruimte",
       "why_uncertain": "Afgerond; de planeet is bijna bolrond.",
       "source_url": "https://en.wikipedia.org/wiki/Venus",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12,103.6 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: staat al in puzzels/legendary/nieuwe_feiten_b.json met antwoord 12104.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "mercury_diameter",
@@ -605,7 +1163,15 @@
       "category": "ruimte",
       "why_uncertain": "Afgerond; Mercurius is de kleinste planeet.",
       "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "mean diameter 4,878.8 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: staat al in puzzels/legendary/nieuwe_feiten_b.json met antwoord 4879.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "pluto_diameter",
@@ -616,7 +1182,15 @@
       "category": "ruimte",
       "why_uncertain": "Afgerond; Pluto is kleiner dan de maan.",
       "source_url": "https://en.wikipedia.org/wiki/Pluto",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "2,376.6 ± 1.6 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: staat al in puzzels/legendary/nieuwe_feiten_b.json met antwoord 2376 (NASA). Twee versies van dezelfde vraag met 2376 en 2377 geeft alleen verwarring.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hubble_altitude",
@@ -627,7 +1201,15 @@
       "category": "ruimte",
       "why_uncertain": "Ongeveer 540 kilometer; de baan verandert licht.",
       "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "approximately 540 kilometers",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat letterlijk op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "gps_altitude",
@@ -638,7 +1220,15 @@
       "category": "ruimte",
       "why_uncertain": "Afgerond; de banen liggen op ongeveer 20.200 kilometer.",
       "source_url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "approximately 20,200 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "kidney_filtration",
@@ -649,7 +1239,15 @@
       "category": "lichaam",
       "why_uncertain": "Schatting voor een volwassene; het meeste vocht wordt daarna weer teruggewonnen.",
       "source_url": "https://en.wikipedia.org/wiki/Kidney",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "approximately 180 liters of filtrate a day",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat letterlijk op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "dna_length",
@@ -660,7 +1258,15 @@
       "category": "lichaam",
       "why_uncertain": "Afgerond; het gaat om de opgetelde lengte van alle chromosomen.",
       "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391780/",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "around 2 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (totale lengte van het DNA in één cel). Het artikel rekent zelf preciezer: ruim 205 centimeter.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "brain_weight",
@@ -671,7 +1277,15 @@
       "category": "lichaam",
       "why_uncertain": "1,2 tot 1,4 kilogram; 1300 gram is het midden.",
       "source_url": "https://en.wikipedia.org/wiki/Human_brain",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "about 1.2–1.4 kg",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Het antwoord 1300 staat niet in de bron; het is het zelfgekozen midden van een bereik (1,2–1,4 kilogram).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "body_temp",
@@ -682,7 +1296,15 @@
       "category": "lichaam",
       "why_uncertain": "Gemiddelde; per persoon en per moment verschilt het enkele tienden.",
       "source_url": "https://en.wikipedia.org/wiki/Human_body_temperature",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "widely cited as 37 °C",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Weggeefantwoord: vrijwel iedereen weet dit.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "liver_weight",
@@ -693,7 +1315,15 @@
       "category": "lichaam",
       "why_uncertain": "1,5 kilogram; het gewicht verschilt met de lichaamsgrootte.",
       "source_url": "https://en.wikipedia.org/wiki/Liver",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "approximately 1.5 kilograms",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina; 1,5 kilogram is 1500 gram.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "heart_weight",
@@ -704,7 +1334,15 @@
       "category": "lichaam",
       "why_uncertain": "250 tot 350 gram; 300 gram is het midden.",
       "source_url": "https://en.wikipedia.org/wiki/Heart",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "250–350 grams",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Het antwoord 300 staat niet in de bron; het is het zelfgekozen midden van een bereik (250–350 gram).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "giraffe_height",
@@ -715,62 +1353,144 @@
       "category": "plant en dier",
       "why_uncertain": "Mannetjes worden tot 5,7 meter; vrouwtjes blijven lager.",
       "source_url": "https://en.wikipedia.org/wiki/Giraffe",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "4.3–5.7 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bovengrens 5,7 meter staat op de pagina; dat is 570 centimeter.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "peregrine_speed",
-      "question_en": "How many kilometers per hour does a peregrine falcon reach in a dive?",
-      "question_nl": "Hoeveel kilometer per uur haalt een slechtvalk in duikvlucht?",
+      "question_en": "How many kilometers per hour was the highest speed ever measured for a diving peregrine falcon?",
+      "question_nl": "Hoeveel kilometer per uur was de hoogste snelheid die ooit bij een duikende slechtvalk is gemeten?",
       "answer": 389,
       "unit": "kilometer per uur",
       "category": "plant en dier",
       "why_uncertain": "Gemeten in een duikvlucht; de snelheid is moeilijk te meten.",
       "source_url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "In 2005 Ken Franklin recorded a falcon stooping at 389 km/h; radar tracks have never confirmed such speeds.",
+      "explanation_nl": "In 2005 mat Ken Franklin een slechtvalk in duikvlucht op 389 kilometer per uur; radarmetingen hebben zulke snelheden nooit bevestigd.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "389 km/h (242 mph)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina als één gemeten topsnelheid (2005). De pagina zegt ook dat radarmetingen dit nooit bevestigd hebben. Vraag aangepast naar 'hoogste ooit gemeten'.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many kilometers per hour does a peregrine falcon reach in a dive?",
+          "question_nl": "Hoeveel kilometer per uur haalt een slechtvalk in duikvlucht?"
+        }
+      }
     },
     {
       "id": "trees",
-      "question_en": "How many trillion trees are there on Earth?",
-      "question_nl": "Hoeveel biljoen bomen staan er op aarde?",
-      "answer": 3,
-      "unit": "biljoen",
+      "question_en": "How many billion trees are there on Earth?",
+      "question_nl": "Hoeveel miljard bomen staan er op aarde?",
+      "answer": 3040,
+      "unit": "miljard",
       "category": "plant en dier",
       "why_uncertain": "Schatting; het aantal verandert door ontbossing en aanplant.",
       "source_url": "https://en.wikipedia.org/wiki/Tree",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "A 2015 estimate puts the number at 3.04 trillion trees, which is 3,040 billion.",
+      "explanation_nl": "Een schatting uit 2015 komt op 3,04 biljoen bomen, dat is 3.040 miljard.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "3.04 trillion",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "De bron noemt 3,04 biljoen. Met antwoord 3 valt er niets te schatten en 'trillion'/'biljoen' geeft verwarring. Vraag omgezet naar miljarden: 3040.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many trillion trees are there on Earth?",
+          "question_nl": "Hoeveel biljoen bomen staan er op aarde?",
+          "answer": 3,
+          "unit": "biljoen"
+        }
+      }
     },
     {
       "id": "hyperion",
-      "question_en": "How tall is the world's tallest tree, Hyperion?",
-      "question_nl": "Hoe hoog is de hoogste boom ter wereld, Hyperion?",
+      "question_en": "How many meters tall is Hyperion, the world's tallest tree?",
+      "question_nl": "Hoeveel meter hoog is Hyperion, de hoogste boom ter wereld?",
       "answer": 116,
       "unit": "meter",
       "category": "plant en dier",
       "why_uncertain": "116,2 meter in 2026; de boom groeit nog.",
       "source_url": "https://en.wikipedia.org/wiki/Hyperion_(tree)",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The coast redwood in California was measured at 116.22 metres in 2026; in 2006 it was 115.55 metres.",
+      "explanation_nl": "De kustsequoia in Californië is in 2026 gemeten op 116,22 meter; in 2006 was dat 115,55 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "116.22 metres (2026)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina; 116,22 wordt 116. Eenheid ontbrak in de vraag en is toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How tall is the world's tallest tree, Hyperion?",
+          "question_nl": "Hoe hoog is de hoogste boom ter wereld, Hyperion?"
+        }
+      }
     },
     {
       "id": "whale_shark",
-      "question_en": "How long can a whale shark get?",
-      "question_nl": "Hoe lang wordt een walvishaai maximaal?",
+      "question_en": "How many meters long was the largest reliably recorded whale shark?",
+      "question_nl": "Hoeveel meter lang was de grootste betrouwbaar gemeten walvishaai?",
       "answer": 19,
       "unit": "meter",
       "category": "plant en dier",
       "why_uncertain": "Ongeveer 18,8 meter; grote exemplaren zijn zeldzaam.",
       "source_url": "https://en.wikipedia.org/wiki/Whale_shark",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "An individual of 18.8 metres is considered the largest reliably recorded.",
+      "explanation_nl": "Een dier van 18,8 meter geldt als het grootste dat betrouwbaar is gemeten.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "18.8 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina; 18,8 wordt 19. Eenheid ontbrak; vraag gaat nu over het grootste betrouwbaar gemeten dier. Let op: legendary ronde 2 heeft r2-159 'Hoeveel meter lang kan een walvishaai worden?' met antwoord 12. Dat is op dezelfde pagina alleen een voorbeelddier van 12,1 meter; de twee vragen spreken elkaar tegen, dus niet allebei gebruiken.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How long can a whale shark get?",
+          "question_nl": "Hoe lang wordt een walvishaai maximaal?"
+        }
+      }
     },
     {
       "id": "great_white",
-      "question_en": "How long can a great white shark get?",
-      "question_nl": "Hoe lang wordt een witte haai maximaal?",
-      "answer": 6,
-      "unit": "meter",
+      "question_en": "How many centimeters long was the longest reliably measured great white shark?",
+      "question_nl": "Hoeveel centimeter lang was de langste betrouwbaar gemeten witte haai?",
+      "answer": 602,
+      "unit": "centimeter",
       "category": "plant en dier",
       "why_uncertain": "Ongeveer 6 meter; de meeste zijn kleiner.",
       "source_url": "https://en.wikipedia.org/wiki/Great_white_shark",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "A 2014 study found the longest reliably measured white shark to be 6.02 metres; older claims of 11 metres are discredited.",
+      "explanation_nl": "Een onderzoek uit 2014 vond 6,02 meter als langste betrouwbaar gemeten witte haai; oude verhalen over 11 meter zijn ontkracht.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "6.02 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De pagina noemt 6,02 meter als langste betrouwbaar gemeten dier. Met antwoord 6 valt er weinig te schatten; vraag omgezet naar centimeters (602) en eenheid toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How long can a great white shark get?",
+          "question_nl": "Hoe lang wordt een witte haai maximaal?",
+          "answer": 6,
+          "unit": "meter"
+        }
+      }
     },
     {
       "id": "king_cobra",
@@ -781,7 +1501,15 @@
       "category": "plant en dier",
       "why_uncertain": "5,85 meter; de meeste blijven korter.",
       "source_url": "https://en.wikipedia.org/wiki/King_cobra",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "record length of 5.85 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk op de pagina; 5,85 meter is 585 centimeter.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "oak_transpiration",
@@ -792,7 +1520,15 @@
       "category": "plant en dier",
       "why_uncertain": "VS-schatting; het werkelijke verbruik hangt af van grootte, weer en bodem.",
       "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/evapotranspiration-and-water-cycle",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "40,000 gallons (151,000 liters) per year",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk op de USGS-pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "kola_depth",
@@ -803,7 +1539,15 @@
       "category": "aarde",
       "why_uncertain": "Diepste boring ooit; de diepte is tot op de meter gerapporteerd.",
       "source_url": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "12,262 metres",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat letterlijk op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "veryovkina_depth",
@@ -814,18 +1558,40 @@
       "category": "aarde",
       "why_uncertain": "Diepte tot het diepste bekende punt; expedities vinden nog nieuwe gangen.",
       "source_url": "https://en.wikipedia.org/wiki/Veryovkina_Cave",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "known depth of 2,209 meters as of 2025; in de tijdlijn ook 2,212 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron spreekt de vraag tegen: volgens de pagina is de grot 2.209 meter diep en de op één na diepste ter wereld, na de Krubera-grot. De pagina noemt elders ook 2.212 meter. Eerst opnieuw uitzoeken.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "ojos_height",
-      "question_en": "How high is the world's highest volcano, Ojos del Salado?",
-      "question_nl": "Hoe hoog is de hoogste vulkaan ter wereld, Ojos del Salado?",
+      "question_en": "How many meters high is Ojos del Salado, the world's highest volcano?",
+      "question_nl": "Hoeveel meter hoog is Ojos del Salado, de hoogste vulkaan ter wereld?",
       "answer": 6893,
       "unit": "meter",
       "category": "berg en rivier",
       "why_uncertain": "Hoogte boven zeeniveau; de top ligt op de grens van Chili en Argentinië.",
       "source_url": "https://en.wikipedia.org/wiki/Ojos_del_Salado",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "The summit on the border of Chile and Argentina reaches 6,893 metres; other measurements give 6,879 or 6,887 metres.",
+      "explanation_nl": "De top op de grens van Chili en Argentinië is 6.893 meter hoog; andere metingen komen op 6.879 of 6.887 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "6,893 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (die ook 6.879 en 6.887 meter noemt). Eenheid ontbrak in de vraag en is toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How high is the world's highest volcano, Ojos del Salado?",
+          "question_nl": "Hoe hoog is de hoogste vulkaan ter wereld, Ojos del Salado?"
+        }
+      }
     },
     {
       "id": "uyuni_area",
@@ -836,18 +1602,40 @@
       "category": "aarde",
       "why_uncertain": "Afgerond; in het natte seizoen staat er een dunne laag water op de vlakte.",
       "source_url": "https://en.wikipedia.org/wiki/Salar_de_Uyuni",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "10,582 square kilometres",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat letterlijk op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sound_air",
-      "question_en": "How many meters per second is the speed of sound in air at 20 degrees?",
-      "question_nl": "Hoeveel meter per seconde is de geluidssnelheid in lucht bij 20 graden?",
+      "question_en": "How many meters per second is the speed of sound in air at 20 degrees Celsius?",
+      "question_nl": "Hoeveel meter per seconde is de geluidssnelheid in lucht bij 20 graden Celsius?",
       "answer": 343,
       "unit": "meter per seconde",
       "category": "natuurkunde",
       "why_uncertain": "Afgerond; de snelheid stijgt met de temperatuur.",
       "source_url": "https://en.wikipedia.org/wiki/Speed_of_sound",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "explanation_en": "At 20 °C sound travels through air at about 343 metres per second; it is faster in warmer air.",
+      "explanation_nl": "Bij 20 graden Celsius gaat geluid met ongeveer 343 meter per seconde door lucht; in warmere lucht gaat het sneller.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "about 343 m/s at 20 °C",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. 'Bij 20 graden' verduidelijkt tot graden Celsius. De bestaande vragen over de geluidssnelheid zijn in kilometer per uur; dit is een variant met een ander antwoord.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many meters per second is the speed of sound in air at 20 degrees?",
+          "question_nl": "Hoeveel meter per seconde is de geluidssnelheid in lucht bij 20 graden?"
+        }
+      }
     },
     {
       "id": "sound_water",
@@ -858,7 +1646,15 @@
       "category": "natuurkunde",
       "why_uncertain": "Afgerond; zoutgehalte en temperatuur beïnvloeden de snelheid.",
       "source_url": "https://en.wikipedia.org/wiki/Speed_of_sound",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "about 1500 m/s",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat letterlijk op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "water_density",
@@ -869,7 +1665,15 @@
       "category": "natuurkunde",
       "why_uncertain": "Bij 4 graden is water het zwaarst; warmer water is iets lichter.",
       "source_url": "https://en.wikipedia.org/wiki/Properties_of_water",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "0.99997495 g/mL bij 3,98 °C",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Weggeefantwoord: dat een kubieke meter water 1000 kilogram weegt is basiskennis. Het exacte brongetal is bovendien 999,97.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "air_density",
@@ -880,7 +1684,15 @@
       "category": "natuurkunde",
       "why_uncertain": "Standaardlucht op zeeniveau; temperatuur en vocht veranderen de dichtheid.",
       "source_url": "https://en.wikipedia.org/wiki/Density_of_air",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1.225 kg/m3 (zeeniveau, 15 °C)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina; 1,225 kilogram is 1225 gram. Geldt voor standaardlucht van 15 graden; dat hoort in de uitleg.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "earth_gravity",
@@ -891,7 +1703,15 @@
       "category": "natuurkunde",
       "why_uncertain": "Standaardwaarde 9,81 meter per seconde kwadraat; afgerond.",
       "source_url": "https://en.wikipedia.org/wiki/Standard_gravity",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "9.80665 m/s2 (980.665 cm/s2)",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Gekunstelde eenheid (centimeter per seconde kwadraat) en schoolkennis (9,81).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "absolute_zero",
@@ -902,13 +1722,21 @@
       "category": "natuurkunde",
       "why_uncertain": "Min 273,15 graden; afgerond.",
       "source_url": "https://en.wikipedia.org/wiki/Absolute_zero",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-12",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "−273.15 °C",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Kennisvraag zonder schatruimte: je weet het of je weet het niet. Het antwoord is ook negatief, en dat komt in de vragenbank nergens voor.",
+        "gekeurd_op": "2026-12-12"
+      }
     }
   ],
   "puzzles": [
     {
       "id": "puzzle_temp",
-      "operator": "−",
+      "operator": "+",
       "questions": [
         {
           "question_en": "How many degrees Celsius is the highest temperature ever recorded on Earth?",
@@ -917,10 +1745,10 @@
           "unit": "graden Celsius"
         },
         {
-          "question_en": "How many degrees Celsius is the lowest temperature ever recorded on Earth?",
-          "question_nl": "Hoeveel graden Celsius is de laagste temperatuur ooit op aarde gemeten?",
-          "answer": -89,
-          "unit": "graden Celsius"
+          "question_en": "How many degrees Celsius below zero is the lowest temperature ever recorded on Earth?",
+          "question_nl": "Hoeveel graden Celsius onder nul is de laagste temperatuur ooit op aarde gemeten?",
+          "answer": 89,
+          "unit": "graden Celsius onder nul"
         },
         {
           "question_en": "How many degrees Celsius separate the highest and lowest temperature ever recorded on Earth?",
@@ -929,8 +1757,29 @@
           "unit": "graden Celsius"
         }
       ],
-      "equation": "57 − (-89) = 146",
-      "explanation_nl": "Het temperatuurverschil tussen het hoogste en laagste officiële record is 146 graden."
+      "equation": "57 + 89 = 146",
+      "explanation_nl": "Het temperatuurverschil tussen het hoogste en laagste officiële record is 146 graden.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt ook met de brongetallen (56,7 + 89,2 = 145,9). Omdat de vragenbank geen negatieve antwoorden kent, is de koudste temperatuur nu 'graden onder nul' (89) en is de som 57 + 89 = 146 geworden. Twee sterke vragen; de derde is afgeleid.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 2,
+              "question_en": "How many degrees Celsius is the lowest temperature ever recorded on Earth?",
+              "question_nl": "Hoeveel graden Celsius is de laagste temperatuur ooit op aarde gemeten?",
+              "answer": -89,
+              "unit": "graden Celsius"
+            }
+          ],
+          "operator": "−",
+          "equation": "57 − (-89) = 146"
+        }
+      }
     },
     {
       "id": "puzzle_wind",
@@ -943,8 +1792,8 @@
           "unit": "kilometer per uur"
         },
         {
-          "question_en": "How many kilometers per hour was the strongest wind gust ever measured?",
-          "question_nl": "Hoeveel kilometer per uur was de sterkste windstoot ooit gemeten?",
+          "question_en": "How many kilometers per hour was the strongest wind gust ever measured outside a tornado?",
+          "question_nl": "Hoeveel kilometer per uur was de sterkste windstoot ooit gemeten buiten een tornado?",
           "answer": 408,
           "unit": "kilometer per uur"
         },
@@ -956,7 +1805,24 @@
         }
       ],
       "equation": "486 − 408 = 78",
-      "explanation_nl": "De sterkste tornado was 78 kilometer per uur sneller dan de sterkste gemeten windstoot."
+      "explanation_nl": "De sterkste tornado was 78 kilometer per uur sneller dan de sterkste gemeten windstoot.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Twee sterke vragen; de derde is afgeleid. Kwetsbaar: voor de tornado noemen bronnen ook 484 en 516,6 km/h, dan klopt 78 niet meer. Tekst van de windstootvraag bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 2,
+              "question_en": "How many kilometers per hour was the strongest wind gust ever measured?",
+              "question_nl": "Hoeveel kilometer per uur was de sterkste windstoot ooit gemeten?"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "puzzle_altitude",
@@ -982,7 +1848,15 @@
         }
       ],
       "equation": "400 + 540 = 940",
-      "explanation_nl": "De twee banen liggen samen 940 kilometer boven het aardoppervlak."
+      "explanation_nl": "De twee banen liggen samen 940 kilometer boven het aardoppervlak.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 0,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar de ISS-vraag is een duplicaat, geen van de vragen is sterk en 'samen 940 kilometer' betekent niets.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "puzzle_orbit",
@@ -1008,7 +1882,15 @@
         }
       ],
       "equation": "35786 − 20200 = 15586",
-      "explanation_nl": "Een geostationaire satelliet hangt 15.586 kilometer hoger dan een GPS-satelliet."
+      "explanation_nl": "Een geostationaire satelliet hangt 15.586 kilometer hoger dan een GPS-satelliet.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Twee sterke vragen; de derde is afgeleid.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "puzzle_sound",
@@ -1021,8 +1903,8 @@
           "unit": "meter per seconde"
         },
         {
-          "question_en": "How many meters per second is the speed of sound in air at 20 degrees?",
-          "question_nl": "Hoeveel meter per seconde is de geluidssnelheid in lucht bij 20 graden?",
+          "question_en": "How many meters per second is the speed of sound in air at 20 degrees Celsius?",
+          "question_nl": "Hoeveel meter per seconde is de geluidssnelheid in lucht bij 20 graden Celsius?",
           "answer": 343,
           "unit": "meter per seconde"
         },
@@ -1034,7 +1916,24 @@
         }
       ],
       "equation": "1500 − 343 = 1157",
-      "explanation_nl": "Geluid gaat 1157 meter per seconde sneller door zeewater dan door lucht."
+      "explanation_nl": "Geluid gaat 1157 meter per seconde sneller door zeewater dan door lucht.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 0,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar geen enkele sterke vraag (drie keer normaal mag nooit). Tekst van de luchtvraag bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 2,
+              "question_en": "How many meters per second is the speed of sound in air at 20 degrees?",
+              "question_nl": "Hoeveel meter per seconde is de geluidssnelheid in lucht bij 20 graden?"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "puzzle_gravity",
@@ -1060,7 +1959,15 @@
         }
       ],
       "equation": "372 + 609 = 981",
-      "explanation_nl": "De zwaartekracht op Mars plus het verschil met de aarde is de zwaartekracht op aarde."
+      "explanation_nl": "De zwaartekracht op Mars plus het verschil met de aarde is de zwaartekracht op aarde.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 0,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar alle drie de vragen zijn afgekeurd (gekunstelde eenheid).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "puzzle_liver_heart",
@@ -1086,21 +1993,29 @@
         }
       ],
       "equation": "1500 ÷ 300 = 5",
-      "explanation_nl": "Een lever van 1,5 kilogram is vijf keer zo zwaar als een hart van 300 gram."
+      "explanation_nl": "Een lever van 1,5 kilogram is vijf keer zo zwaar als een hart van 300 gram.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 0,
+        "tier": "geen",
+        "opmerking": "Som klopt rekenkundig, maar het hartgewicht van 300 gram staat niet in de bron (die noemt 250–350 gram). De vraag is afgekeurd en daarmee de puzzel.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "puzzle_mountain",
       "operator": "−",
       "questions": [
         {
-          "question_en": "How high is Denali?",
-          "question_nl": "Hoe hoog is de Denali?",
+          "question_en": "How many meters high is Denali, the highest mountain in North America?",
+          "question_nl": "Hoeveel meter hoog is Denali, de hoogste berg van Noord-Amerika?",
           "answer": 6190,
           "unit": "meter"
         },
         {
-          "question_en": "How high is the Matterhorn?",
-          "question_nl": "Hoe hoog is de Matterhorn?",
+          "question_en": "How many meters high is the Matterhorn?",
+          "question_nl": "Hoeveel meter hoog is de Matterhorn?",
           "answer": 4478,
           "unit": "meter"
         },
@@ -1112,7 +2027,29 @@
         }
       ],
       "equation": "6190 − 4478 = 1712",
-      "explanation_nl": "De Denali is 1712 meter hoger dan de Matterhorn."
+      "explanation_nl": "De Denali is 1712 meter hoger dan de Matterhorn.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Twee sterke vragen; de derde is afgeleid. Teksten bijgewerkt (eenheid toegevoegd).",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 1,
+              "question_en": "How high is Denali?",
+              "question_nl": "Hoe hoog is de Denali?"
+            },
+            {
+              "vraag": 2,
+              "question_en": "How high is the Matterhorn?",
+              "question_nl": "Hoe hoog is de Matterhorn?"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "puzzle_lightning",
@@ -1138,15 +2075,23 @@
         }
       ],
       "equation": "44 × 60 = 2640",
-      "explanation_nl": "Bij 44 flitsen per seconde zijn dat 2640 flitsen per minuut."
+      "explanation_nl": "Bij 44 flitsen per seconde zijn dat 2640 flitsen per minuut.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "normaal",
+        "opmerking": "Som klopt. Eén sterke vraag, maar 'Hoeveel seconden zitten er in één minuut?' is een weggeefvraag en de derde vraag is alleen een vermenigvuldiging.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "puzzle_rain",
       "operator": "+",
       "questions": [
         {
-          "question_en": "How many millimeters of rain fell in 24 hours at the wettest place ever recorded?",
-          "question_nl": "Hoeveel millimeter regen viel er in 24 uur op de natste plek ooit?",
+          "question_en": "How many millimeters of rain fell in the wettest 24 hours ever recorded?",
+          "question_nl": "Hoeveel millimeter regen viel er in de natste 24 uur ooit gemeten?",
           "answer": 1825,
           "unit": "millimeter"
         },
@@ -1157,14 +2102,36 @@
           "unit": "millimeter"
         },
         {
-          "question_en": "How many millimeters of rain fell in one year at the wettest place ever recorded?",
-          "question_nl": "Hoeveel millimeter regen viel er in een jaar op de natste plek ooit?",
+          "question_en": "How many millimeters of rain fell in the wettest year ever recorded at one place?",
+          "question_nl": "Hoeveel millimeter regen viel er in het natste jaar ooit op één plek gemeten?",
           "answer": 26470,
           "unit": "millimeter"
         }
       ],
       "equation": "1825 + 24645 = 26470",
-      "explanation_nl": "Het 24-uursrecord plus het extra water in het jaarrecord is het jaarrecord."
+      "explanation_nl": "Het 24-uursrecord plus het extra water in het jaarrecord is het jaarrecord.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Twee sterke vragen; de middelste is afgeleid. Teksten van de twee recordvragen bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 1,
+              "question_en": "How many millimeters of rain fell in 24 hours at the wettest place ever recorded?",
+              "question_nl": "Hoeveel millimeter regen viel er in 24 uur op de natste plek ooit?"
+            },
+            {
+              "vraag": 3,
+              "question_en": "How many millimeters of rain fell in one year at the wettest place ever recorded?",
+              "question_nl": "Hoeveel millimeter regen viel er in een jaar op de natste plek ooit?"
+            }
+          ]
+        }
+      }
     }
   ]
 }
