@@ -96,14 +96,14 @@
 
   // Builds the question cards and drives the sequential reveal. Calls
   // onComplete once every answer is shown (immediately when instant).
-  function buildReveal({ questions, guesses, answers, operator, units = [], photo = null, fast = false }, list, { instant, onComplete, onStep }) {
+  function buildReveal({ questions, guesses, answers, operator, guessOperator = operator, connectorOperator = operator, truthOrder = null, suppressComputed = false, units = [], photo = null, fast = false }, list, { instant, onComplete, onStep }) {
     const numbers = [];
     questions.forEach((question, index) => {
       if (index) {
         const connector = document.createElement('div');
         connector.className = 'answer-reveal-connector';
         const badge = document.createElement('span');
-        badge.textContent = index === questions.length - 1 ? '=' : operator;
+        badge.textContent = index === questions.length - 1 ? '=' : connectorOperator;
         connector.append(badge);
         list.append(connector);
       }
@@ -203,21 +203,23 @@
       payoff.append(element('span', 'answer-reveal-payoff-label', copy('De som', 'The equation')));
       const truth = element('p', 'answer-reveal-equation');
       truth.setAttribute('aria-hidden', 'true');
-      truth.append(element('span', '', copy('Juist', 'Actual')), ...equationParts(['?', '?', '?'], operator));
+      const truthValues = truthOrder ? truthOrder.map(index => '?') : ['?', '?', '?'];
+      truth.append(element('span', '', copy('Juist', 'Actual')), ...equationParts(truthValues, operator));
       slots.push(...truth.querySelectorAll('b'));
       slots.forEach((slot, index) => {
-        slot.style.minWidth = 'min(' + (formatValue(answers[index], questions[index]).length * .64) + 'em, 100%)';
+        const answerIndex = truthOrder ? truthOrder[index] : index;
+        slot.style.minWidth = 'min(' + (formatValue(answers[answerIndex], questions[answerIndex]).length * .64) + 'em, 100%)';
       });
       const yours = element('p', 'answer-reveal-yours');
-      const validEquation = sameNumber(calculate(guesses[0], guesses[1], operator), guesses[2]);
+      const validEquation = sameNumber(calculate(guesses[0], guesses[1], guessOperator), guesses[2]);
       const allExact = guesses.every((guess, index) => exactMatch(guess, answers[index]));
       yours.append(element('span', '', copy('Jij', 'You')),
-        ...equationParts(guesses.map((guess, index) => formatValue(guess, questions[index])), operator));
+        ...equationParts(guesses.map((guess, index) => formatValue(guess, questions[index])), guessOperator));
       // Zonder kloppende som (instelling uit) staat er eerlijk een ≠.
       if (!validEquation) {
         yours.querySelector('.is-equals').textContent = '≠';
-        const computed = calculate(guesses[0], guesses[1], operator);
-        if (Number.isFinite(computed)) yours.append(element('span', 'answer-reveal-computed',
+        const computed = calculate(guesses[0], guesses[1], guessOperator);
+        if (!suppressComputed && Number.isFinite(computed)) yours.append(element('span', 'answer-reveal-computed',
           copy('Berekend: ', 'Calculated: ') + format(computed)));
       }
       if (allExact) yours.append(element('em', '', '✓'));
@@ -230,7 +232,8 @@
       if (!payoff) return;
       payoff.classList.add('is-landed');
       if (!announce) return;
-      const shown = answers.map((answer, index) => formatValue(answer, questions[index]));
+      const order = truthOrder || answers.map((_, index) => index);
+      const shown = order.map(index => formatValue(answers[index], questions[index]));
       spoken.textContent = copy('De som: ', 'The equation: ') + shown[0] + ' ' + operator + ' ' + shown[1] + ' = ' + shown[2];
     };
 
@@ -257,7 +260,8 @@
       if (point.clipped) card.classList.add(point.high ? 'is-off-high' : 'is-off-low');
       if (exactMatch(guesses[index], answers[index])) card.classList.add('is-exact');
       verdict.textContent = verdictText(guesses[index], answers[index]);
-      if (slots[index]) { slots[index].textContent = shown; slots[index].classList.add('is-known'); }
+      const truthIndex = truthOrder ? truthOrder.indexOf(index) : index;
+      if (truthIndex >= 0 && slots[truthIndex]) { slots[truthIndex].textContent = shown; slots[truthIndex].classList.add('is-known'); }
       if (announce) announcement.textContent = copy('Vraag ', 'Question ') + (index + 1) + ': '
         + copy('juiste antwoord ', 'actual answer ') + shown + '. ' + verdict.textContent + '.';
     };
