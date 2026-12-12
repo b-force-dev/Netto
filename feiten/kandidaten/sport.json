@@ -1,7 +1,7 @@
 {
   "theme": "Sport en spel",
   "checked_on": "2026-12-12",
-  "source_note": "Alle antwoorden zijn op 12 december 2026 gecontroleerd op de genoemde bronpagina (Wikipedia). In evidence_nl staat de bronzin of het brongetal. Bij omrekeningen (meter naar centimeter, kilogram naar gram) noemt de vraag de eenheid waarin het hele getal wordt gevraagd. Dit bestand bevat nog geen keuring.",
+  "source_note": "Alle antwoorden zijn op 12 december 2026 gecontroleerd op de genoemde bronpagina (Wikipedia). In evidence_nl staat de bronzin of het brongetal. Bij omrekeningen (meter naar centimeter, kilogram naar gram) noemt de vraag de eenheid waarin het hele getal wordt gevraagd. De keuring van 12 december 2026 staat per vraag en puzzel in het veld keuring; zie docs/audit/keuring_sport_20261212.md.",
   "questions": [
     {
       "id": "monopoly-houses",
@@ -15,7 +15,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"A standard Monopoly set contains 32 houses and 12 hotels\".",
       "explanation_en": "The supply is limited on purpose: when the 32 houses run out, nobody can build more.",
-      "explanation_nl": "De voorraad is met opzet beperkt: als de 32 huisjes op zijn, kan niemand meer bouwen."
+      "explanation_nl": "De voorraad is met opzet beperkt: als de 32 huisjes op zijn, kan niemand meer bouwen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "A standard Monopoly set contains 32 houses and 12 hotels",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Iedereen kent de huisjes, bijna niemand telt ze. De bank heeft al Monopoly-vragen over vakken, kaarten en pionnen, maar niet over de huisjes. Zelfde bronzin als monopoly-hotels: niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "monopoly-hotels",
@@ -27,7 +35,15 @@
       "why_uncertain": "Een klein getal dat je makkelijk onderschat of overschat; je telt het zelden na.",
       "source_url": "https://en.wikipedia.org/wiki/Monopoly_(game)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"A standard Monopoly set contains 32 houses and 12 hotels\"."
+      "evidence_nl": "Wikipedia: \"A standard Monopoly set contains 32 houses and 12 hotels\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "A standard Monopoly set contains 32 houses and 12 hotels",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (zelfde zin als de huisjes). Klein getal met weinig spreiding; de huisjesvraag is de sterkste van de twee.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "uno-cards",
@@ -39,7 +55,15 @@
       "why_uncertain": "Het spel is overal bekend, maar het aantal kaarten (meer dan een gewoon kaartspel) weet bijna niemand.",
       "source_url": "https://en.wikipedia.org/wiki/Uno_(card_game)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"Uno includes 108 cards: 25 in each of four color suits ...\"."
+      "evidence_nl": "Wikipedia: \"Uno includes 108 cards: 25 in each of four color suits ...\".",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Uno includes 108 cards: 25 in each of four color suits; Sets manufactured since 2015 include 112 cards; infobox: Cards 112",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: 'How many cards are in a standard Uno deck?' staat al in data/netto_practice_puzzles.js (practice-01, antwoord 108), en 'Hoeveel kaarten bevat een standaard UNO-deck?' staat in de vragenbank met 112 als bronfeit. De bron noemt bovendien twee getallen: 108 en, voor sets vanaf 2015, 112 (ook in de infobox).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "yahtzee-max",
@@ -53,7 +77,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The highest possible score is 1,575 and involves throwing 13 Yahtzees, scoring 12 Yahtzee bonuses of 100 points each\".",
       "explanation_en": "You need 13 Yahtzees: the 12 Yahtzee bonuses of 100 points each make up most of the score.",
-      "explanation_nl": "Je hebt 13 Yahtzees nodig: de 12 Yahtzee-bonussen van 100 punten vormen het grootste deel van de score."
+      "explanation_nl": "Je hebt 13 Yahtzees nodig: de 12 Yahtzee-bonussen van 100 punten vormen het grootste deel van de score.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The highest possible score is 1,575 and involves throwing 13 Yahtzees, scoring 12 Yahtzee bonuses of 100 points each",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. De pagina noemt ook 1.480 (zonder jokerregels) en 1.275 (alles echt gegooid), maar noemt 1.575 zonder voorbehoud de hoogst mogelijke score. Voorstelbaar en de schaal is onzeker.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "dobble-cards",
@@ -65,7 +97,15 @@
       "why_uncertain": "Elke twee kaarten hebben precies één gelijk plaatje; hoeveel kaarten het spel daarvoor nodig heeft, is niet te raden.",
       "source_url": "https://en.wikipedia.org/wiki/Dobble",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"The game is played with a deck of 55 cards, each featuring eight different symbols.\""
+      "evidence_nl": "Wikipedia: \"The game is played with a deck of 55 cards, each featuring eight different symbols.\"",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The game is played with a deck of 55 cards, each featuring eight different symbols; infobox: Cards 55",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. De pagina noemt ook 57 (het wiskundige maximum) en 30 (de juniorversie); de vraag gaat over het gewone spel.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "rummikub-tiles",
@@ -79,7 +119,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"There are 106 tiles in the game, including 104 numbered tiles (valued 1 to 13 in four different colors, two copies of each)\".",
       "explanation_en": "That is 104 numbered tiles (1 to 13 in four colours, two copies of each) plus two jokers.",
-      "explanation_nl": "Dat zijn 104 genummerde stenen (1 tot 13 in vier kleuren, elk twee keer) plus twee jokers."
+      "explanation_nl": "Dat zijn 104 genummerde stenen (1 tot 13 in vier kleuren, elk twee keer) plus twee jokers.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "There are 106 tiles in the game, including 104 numbered tiles (valued 1 to 13 in four different colors, two copies of each) and two jokers",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (twee keer). Goed te beredeneren voor wie het spel kent.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "carcassonne-tiles",
@@ -93,7 +141,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The original board game has 72 tiles with city, field, and road features\".",
       "explanation_en": "The River mini-expansion adds another 12 tiles; the question is about the original base game.",
-      "explanation_nl": "De miniuitbreiding River voegt nog 12 tegels toe; de vraag gaat over het oorspronkelijke basisspel."
+      "explanation_nl": "De miniuitbreiding River voegt nog 12 tegels toe; de vraag gaat over het oorspronkelijke basisspel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The original board game has 72 tiles with city, field, and road features; the River mini-expansion adds 12 tiles with river features",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (ook: de starttegel plus 71 andere). De huidige doos bevat daarnaast 12 riviertegels; die tellen niet als landschapstegel. Dat staat in de uitleg.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "mastermind-codes",
@@ -107,7 +163,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"With four holes and six colors, there are 6^4 = 1,296 different patterns (allowing duplicate colors but not blanks).\"",
       "explanation_en": "Colours may repeat in the code; that is why it is 6 × 6 × 6 × 6.",
-      "explanation_nl": "Kleuren mogen in de code herhaald worden; daarom is het 6 × 6 × 6 × 6."
+      "explanation_nl": "Kleuren mogen in de code herhaald worden; daarom is het 6 × 6 × 6 × 6.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "With four holes and six colors, there are 6^4 = 1,296 different patterns (allowing duplicate colors but not blanks)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Het is een rekensom (6 × 6 × 6 × 6) waarvan de gegevens in de vraag staan: wie rekent, heeft het exact. Niet gebruiken als uitkomst van een puzzel en niet voor legendary.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "poker-hands",
@@ -121,7 +185,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"there are 4 different ways to draw a royal flush ... the probability is 4/2,598,960\"; er zijn dus 2.598.960 verschillende handen.",
       "explanation_en": "The order in which the cards are dealt does not matter, only which five cards you hold.",
-      "explanation_nl": "De volgorde waarin de kaarten komen maakt niet uit, alleen welke vijf kaarten je vasthoudt."
+      "explanation_nl": "De volgorde waarin de kaarten komen maakt niet uit, alleen welke vijf kaarten je vasthoudt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the total number of 5-card hands (the sample space; (52 over 5) = 2,598,960)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (meerdere keren). Ook een telsom, maar niet uit het hoofd te doen; de schaal is echt onzeker.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sudoku-clues",
@@ -135,7 +207,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The fewest clues possible for a proper sudoku is 17.\"",
       "explanation_en": "A proper sudoku has exactly one solution; none with 16 given digits exists.",
-      "explanation_nl": "Een echte sudoku heeft precies één oplossing; met 16 gegeven cijfers bestaat die niet."
+      "explanation_nl": "Een echte sudoku heeft precies één oplossing; met 16 gegeven cijfers bestaat die niet.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The fewest clues possible for a proper sudoku is 17.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Leuk voor puzzelaars; de vraagzin is wel lang en de spreiding is klein.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "rubik-god",
@@ -149,7 +229,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"God's number for Rubik's Cube is 20. This means that all initial configurations can be solved in 20 moves or less, and some (in fact millions) require 20.\"",
       "explanation_en": "A half turn counts as one move. Some positions really need all 20.",
-      "explanation_nl": "Een halve draai telt als één zet. Sommige standen hebben echt alle 20 zetten nodig."
+      "explanation_nl": "Een halve draai telt als één zet. Sommige standen hebben echt alle 20 zetten nodig.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "proved that the so-called \"God's number\" for Rubik's Cube is 20. This means that all initial configurations can be solved in 20 moves or less",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Geldt als een halve draai als één zet telt; dat staat in de uitleg. De bank heeft al vragen over de kleuren en de vierkantjes van de kubus, niet over dit getal.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "dominoday-2009",
@@ -163,7 +251,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (tabel): 13 november 2009, Leeuwarden, 4,491,863 gevallen stenen van een doel van 4,800,000.",
       "explanation_en": "The target for that edition was 4,800,000 dominoes; 4,491,863 fell.",
-      "explanation_nl": "Het doel van die editie was 4.800.000 stenen; er vielen er 4.491.863."
+      "explanation_nl": "Het doel van die editie was 4.800.000 stenen; er vielen er 4.491.863.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "13 November | 2009 | Leeuwarden, Netherlands | Success | 4,491,863 | 4,800,000 | 93.6 (tabel)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat in de tabel op de pagina. Geen duplicaat: de bank heeft alleen vragen over een gewoon dominospel (28 stenen, 168 stippen), niet over Domino Day. Het jaartal staat in de vraag. Buiten Nederland en Duitsland is Domino Day minder bekend, maar het beeld is voor iedereen voorstelbaar.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "risk-territories",
@@ -175,7 +271,15 @@
       "why_uncertain": "Je weet dat het de wereldkaart is, maar het aantal gebieden is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Risk_(game)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"divided into 42 territories, which are grouped into six continents\"."
+      "evidence_nl": "Wikipedia: \"divided into 42 territories, which are grouped into six continents\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "divided into 42 territories, which are grouped into six continents",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (twee keer). Geen duplicaat gevonden.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "scrabble-tiles",
@@ -189,7 +293,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"An English-language set contains 100 tiles, 98 of which are marked with a letter and a point value\".",
       "explanation_en": "Two of the 100 tiles are blank.",
-      "explanation_nl": "Twee van de 100 tegels zijn blanco."
+      "explanation_nl": "Twee van de 100 tegels zijn blanco.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "An English-language set contains 100 tiles, 98 of which are marked with a letter and a point value",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Duplicaat: 'How many tiles are in an English Scrabble set?' staat letterlijk al in data/netto_practice_puzzles.js (antwoord 100). Het is daar een makkelijke oefenvraag; rond getal.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "pacman-level",
@@ -203,7 +315,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"An integer overflow causes the 256th level to load improperly, rendering it impossible to complete.\"",
       "explanation_en": "Level 256 is known as the 'kill screen': half of the screen is scrambled.",
-      "explanation_nl": "Level 256 staat bekend als het 'kill screen': de helft van het scherm is vervormd."
+      "explanation_nl": "Level 256 staat bekend als het 'kill screen': de helft van het scherm is vervormd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "An integer overflow causes the 256th level to load improperly, rendering it impossible to complete.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Voor gamers en programmeurs een bekend getal (2 tot de macht 8), voor anderen een leuke gok. De bank heeft al vragen over de stippen in het doolhof, niet over dit level.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sjoelen-pucks",
@@ -215,7 +335,15 @@
       "why_uncertain": "Je schuift ze in drie beurten; hoeveel schijven er in totaal zijn, weet je niet zomaar.",
       "source_url": "https://nl.wikipedia.org/wiki/Sjoelen",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (nl): \"Het spel heeft 30 schijven.\" (drie beurten van 10 schijven)."
+      "evidence_nl": "Wikipedia (nl): \"Het spel heeft 30 schijven.\" (drie beurten van 10 schijven).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Het spel heeft 30 schijven.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de Nederlandse pagina. Alleen bruikbaar voor Nederlandse spelers: internationale spelers kennen sjoelen niet, en Engels is de hoofdtaal. Voor veel Nederlanders bijna een weggever.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "isner-games",
@@ -229,7 +357,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"6–4, 3–6, 6–7, 7–6, 70–68, in 11 hours and 5 minutes ... 183 games were played\".",
       "explanation_en": "The fifth set alone had 138 games (70–68) and the match took 11 hours and 5 minutes.",
-      "explanation_nl": "De vijfde set alleen telde al 138 games (70–68) en de wedstrijd duurde 11 uur en 5 minuten."
+      "explanation_nl": "De vijfde set alleen telde al 138 games (70–68) en de wedstrijd duurde 11 uur en 5 minuten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "183 games were played, which were also the most in a single match",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina (twee keer). Voorstelbaar, verrassend en de schaal is onzeker. Legendary-waardig.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "ripken-streak",
@@ -243,7 +379,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Ripken voluntarily ended his 17-year streak at 2,632 games\".",
       "explanation_en": "He passed Lou Gehrig's earlier record of 2,130 games.",
-      "explanation_nl": "Hij verbeterde het oude record van Lou Gehrig (2.130 wedstrijden)."
+      "explanation_nl": "Hij verbeterde het oude record van Lou Gehrig (2.130 wedstrijden).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Ripken holds the record for consecutive games played (2,632)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (drie keer). Ook zonder honkbalkennis voorstelbaar: jarenlang geen enkele wedstrijd missen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "cyyoung-wins",
@@ -255,7 +399,15 @@
       "why_uncertain": "Een moderne topwerper wint er misschien 200; Young haalde meer dan het dubbele.",
       "source_url": "https://en.wikipedia.org/wiki/Cy_Young",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"He holds MLB records for the most career wins, with 511\"."
+      "evidence_nl": "Wikipedia: \"He holds MLB records for the most career wins, with 511\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "He holds MLB records for the most career wins, with 511",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Honkbalstatistiek: buiten de Verenigde Staten weet bijna niemand wat een 'win' voor een werper is of hoeveel wedstrijden een seizoen telt.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sotomayor-cm",
@@ -269,7 +421,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Javier Sotomayor (Cuba) is the world record holder with a jump of 2.45 m set in 1993\".",
       "explanation_en": "The source gives 2.45 metres; it is the longest-standing record in the men's high jump.",
-      "explanation_nl": "De bron noemt 2,45 meter; het is het langst staande record bij het hoogspringen voor mannen."
+      "explanation_nl": "De bron noemt 2,45 meter; het is het langst staande record bij het hoogspringen voor mannen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Javier Sotomayor (Cuba) is the world record holder with a jump of 2.45 m (8 ft 1⁄4 in) set in 1993",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina; 2,45 meter is exact 245 centimeter. Voorstelbaar, maar de spreiding is klein.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "powell-cm",
@@ -283,7 +443,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Powell's record of 8.95 m\" (1991).",
       "explanation_en": "The source gives 8.95 metres. It beat Bob Beamon's 8.90 metres from 1968.",
-      "explanation_nl": "De bron noemt 8,95 meter. Het verbeterde de 8,90 meter van Bob Beamon uit 1968."
+      "explanation_nl": "De bron noemt 8,95 meter. Het verbeterde de 8,90 meter van Bob Beamon uit 1968.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Powell's record of 8.95 m (29 ft 4+1⁄4 in)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina; 8,95 meter is exact 895 centimeter. Voorstelbaar, maar de spreiding is klein.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "phelps-medals",
@@ -297,7 +465,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"a total of 28 medals across four Olympic Games\".",
       "explanation_en": "Of the 28 medals, 23 are gold.",
-      "explanation_nl": "Van de 28 medailles zijn er 23 van goud."
+      "explanation_nl": "Van de 28 medailles zijn er 23 van goud.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "He won more Olympic medals than any other athlete, a total of 28 medals across four Olympic Games.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Bekend record; het precieze aantal weten weinig mensen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "bjorgen-medals",
@@ -311,7 +487,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Olympic Games: 15 medals – (8 gold, 4 silver, 3 bronze)\".",
       "explanation_en": "Of the 15 medals, 8 are gold, 4 silver and 3 bronze.",
-      "explanation_nl": "Van de 15 medailles zijn er 8 van goud, 4 van zilver en 3 van brons."
+      "explanation_nl": "Van de 15 medailles zijn er 8 van goud, 4 van zilver en 3 van brons.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "brought her total number of medals up to a record 15, making her the most decorated Winter Olympian of all time; 15 medals – (8 gold, 4 silver, 3 bronze)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (twee keer). Buiten Noorwegen is de naam weinig bekend, maar het soort vraag is duidelijk.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "wust-medals",
@@ -325,7 +509,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"she has won a record thirteen Olympic medals, more than any other speed skater\".",
       "explanation_en": "She won gold at five Games in a row.",
-      "explanation_nl": "Ze won goud op vijf Spelen achter elkaar."
+      "explanation_nl": "Ze won goud op vijf Spelen achter elkaar.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "she has won a record thirteen Olympic medals, more than any other speed skater",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina, in letters ('thirteen'). Vooral leuk voor Nederlandse spelers. Zelfde antwoord als fontaine-goals en wc1930-teams (13).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "fontaine-goals",
@@ -339,7 +531,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"In the 1958 FIFA World Cup, he scored 13 goals in just six matches\".",
       "explanation_en": "He scored them in just six matches; it is still the most goals by one player at a single World Cup.",
-      "explanation_nl": "Hij maakte ze in slechts zes wedstrijden; het is nog steeds het meeste aantal doelpunten van één speler op één WK."
+      "explanation_nl": "Hij maakte ze in slechts zes wedstrijden; het is nog steeds het meeste aantal doelpunten van één speler op één WK.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "In the 1958 FIFA World Cup, he scored 13 goals in just six matches",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Voetbal kent iedereen en de schaal is onzeker.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "gretzky-92",
@@ -351,7 +551,15 @@
       "why_uncertain": "Een topscorer haalt in de NHL vaak 50 doelpunten; dat iemand er bijna het dubbele maakt, is moeilijk voor te stellen.",
       "source_url": "https://en.wikipedia.org/wiki/Wayne_Gretzky",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"his all-time single-season record of 92 goals with just 369 shots\" (seizoen 1981–82)."
+      "evidence_nl": "Wikipedia: \"his all-time single-season record of 92 goals with just 369 shots\" (seizoen 1981–82).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "He ended the 1981–82 season with records of 92 goals, 120 assists, and 212 points in 80 games",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (drie keer). Voorstelbaar; buiten Noord-Amerika is het lastig schatten.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "murali-800",
@@ -363,7 +571,15 @@
       "why_uncertain": "Een topspeler haalt er enkele honderden; dat de beste er 800 nam, is een grote stap daarboven.",
       "source_url": "https://en.wikipedia.org/wiki/Muttiah_Muralitharan",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"He is the only bowler to take 800 Test wickets\"."
+      "evidence_nl": "Wikipedia: \"He is the only bowler to take 800 Test wickets\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "He is the only bowler to take 800 Test wickets",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Cricketstatistiek met een rond getal: liefhebbers weten het, de rest kan zich bij een wicket weinig voorstellen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "cavendish-35",
@@ -377,7 +593,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"From 2008 until 2024, Cavendish won 35 Tour de France stages, putting him first on the all-time list\".",
       "explanation_en": "His 35th stage win broke the record he had shared with Eddy Merckx (34).",
-      "explanation_nl": "Zijn 35e etappezege verbeterde het record dat hij deelde met Eddy Merckx (34)."
+      "explanation_nl": "Zijn 35e etappezege verbeterde het record dat hij deelde met Eddy Merckx (34).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "From 2008 until 2024, Cavendish won 35 Tour de France stages, putting him first on the all-time list",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Cavendish is in 2024 gestopt; het getal ligt vast.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "arbroath-36",
@@ -391,7 +615,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"set on 12 September 1885 when they beat Bon Accord 36–0 in a Scottish Cup match, with a further five to seven goals disallowed for offside\".",
       "explanation_en": "Another five to seven goals were disallowed for offside.",
-      "explanation_nl": "Nog vijf tot zeven doelpunten werden afgekeurd wegens buitenspel."
+      "explanation_nl": "Nog vijf tot zeven doelpunten werden afgekeurd wegens buitenspel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "set on 12 September 1885 when they beat Bon Accord 36–0 in a Scottish Cup match, with a further five to seven goals disallowed for offside",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina. Voetbal kent iedereen, de uitslag is onwaarschijnlijk en de schaal is onzeker. Legendary-waardig. Niet samen plannen met australia-31 (zelfde soort vraag).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "australia-31",
@@ -405,12 +637,20 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Australia set a world record for the largest victory in an international football match, winning the game 31–0.\"",
       "explanation_en": "Archie Thompson alone scored 13 goals.",
-      "explanation_nl": "Archie Thompson maakte er alleen al 13."
+      "explanation_nl": "Archie Thompson maakte er alleen al 13.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Australia set a world record for the largest victory in an international football match, winning the game 31–0",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Niet samen plannen met arbroath-36.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "lara-400",
-      "question_en": "How many runs did Brian Lara score in his famous Test innings against England in 2004?",
-      "question_nl": "Hoeveel runs maakte Brian Lara in zijn beroemde Test-innings tegen Engeland in 2004?",
+      "question_en": "How many runs did Brian Lara score in his record Test innings against England in 2004?",
+      "question_nl": "Hoeveel runs maakte Brian Lara in 2004 in zijn recordinnings in de Testwedstrijd tegen Engeland?",
       "answer": 400,
       "unit": "runs",
       "category": "Sport",
@@ -419,7 +659,19 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"the highest individual score in an international Test innings, after scoring 400 not out at Antigua\".",
       "explanation_en": "He stayed 'not out', so the innings ended on 400 without him being dismissed.",
-      "explanation_nl": "Hij bleef 'not out': zijn innings eindigde op 400 zonder dat hij werd uitgemaakt."
+      "explanation_nl": "Hij bleef 'not out': zijn innings eindigde op 400 zonder dat hij werd uitgemaakt.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "the record for the highest individual score in an international Test innings, after scoring 400 not out at Antigua during the 4th test against England in 2004",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. 'Famous/beroemde' is vaag: Lara speelde in 2004 meer innings tegen Engeland. Vraag toegespitst op zijn recordinnings. Cricketstatistiek met een rond getal; weinig plezier buiten cricketlanden.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many runs did Brian Lara score in his famous Test innings against England in 2004?",
+          "question_nl": "Hoeveel runs maakte Brian Lara in zijn beroemde Test-innings tegen Engeland in 2004?"
+        }
+      }
     },
     {
       "id": "rice-yards",
@@ -431,19 +683,38 @@
       "why_uncertain": "Een seizoen met 1.000 yards geldt al als uitstekend; zijn loopbaantotaal is dus een enorme schaal.",
       "source_url": "https://en.wikipedia.org/wiki/Jerry_Rice",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"Career receiving yards: 22,895\"."
+      "evidence_nl": "Wikipedia: \"Career receiving yards: 22,895\".",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Career receiving yards: 22,895; Career all-purpose yards: 23,546",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat in de infobox, maar de vraag is voor bijna niemand voorstelbaar: een loopbaantotaal in yards uit het American football. Buiten de Verenigde Staten is het een pure gok. De pagina noemt daarnaast 23.546 'all-purpose yards'; de vraag kan dus niet zonder de telwijze 'met vangballen'.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "ryan-strikeouts",
       "question_en": "How many batters did pitcher Nolan Ryan strike out in his Major League Baseball career?",
-      "question_nl": "Hoeveel slagmensen strikete werper Nolan Ryan in zijn loopbaan in de Major League Baseball?",
+      "question_nl": "Hoeveel slagmensen gooide werper Nolan Ryan met drie slag uit in zijn loopbaan in de Major League Baseball?",
       "answer": 5714,
       "unit": "strikeouts",
       "category": "Sport",
       "why_uncertain": "Een goed seizoen is 200 strikeouts; zijn loopbaantotaal is dus een grote schaal.",
       "source_url": "https://en.wikipedia.org/wiki/Nolan_Ryan",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"MLB records: 5,714 career strikeouts\"."
+      "evidence_nl": "Wikipedia: \"MLB records: 5,714 career strikeouts\".",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "He has 5,714 career strikeouts, an MLB record that is 839 more than runner-up Randy Johnson",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina (vier keer). 'Strikete' is geen goed Nederlands; de Nederlandse vraag is herschreven. Honkbalstatistiek: weinig plezier buiten de Verenigde Staten.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_nl": "Hoeveel slagmensen strikete werper Nolan Ryan in zijn loopbaan in de Major League Baseball?"
+        }
+      }
     },
     {
       "id": "comaneci-tens",
@@ -457,7 +728,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"first gymnast to be awarded a perfect score of 10.0 at the Olympic Games ... she earned six more perfect 10s\" (dus zeven in totaal).",
       "explanation_en": "Her first perfect 10 appeared as '1.00' on the scoreboard, which could not display a 10.",
-      "explanation_nl": "Haar eerste perfecte 10 verscheen als '1.00' op het scorebord, dat geen 10 kon laten zien."
+      "explanation_nl": "Haar eerste perfecte 10 verscheen als '1.00' op het scorebord, dat geen 10 kon laten zien.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "she was awarded the first perfect 10 in Olympic gymnastics; she earned six more perfect 10s; 'four of her seven 10s on the uneven bars'",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (één plus zes, en letterlijk zeven in een citaat). Klein getal met weinig spreiding.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hakuho-45",
@@ -469,11 +748,19 @@
       "why_uncertain": "Er zijn zes toernooien per jaar; een loopbaan van 45 winsten is lastig te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Hakuhō_Shō",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"With a record 45 total championships (yūshō) at the top makuuchi division\"."
+      "evidence_nl": "Wikipedia: \"With a record 45 total championships (yūshō) at the top makuuchi division\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "With a record 45 total championships (yūshō) at the top makuuchi division",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (ook in de infobox en bij de Guinness-records). Hakuhō is in 2021 gestopt; het getal ligt vast.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "bonds-73",
-      "question_en": "How many home runs did baseball player Barry Bonds hit in a single season in 2001?",
+      "question_en": "How many home runs did baseball player Barry Bonds hit in the 2001 season?",
       "question_nl": "Hoeveel homeruns sloeg honkballer Barry Bonds in het seizoen 2001?",
       "answer": 73,
       "unit": "homeruns",
@@ -481,7 +768,18 @@
       "why_uncertain": "Een goed seizoen is 40 homeruns; 73 is een grote stap daarboven.",
       "source_url": "https://en.wikipedia.org/wiki/Barry_Bonds",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"MLB records: 73 home runs, single season\" (2001)."
+      "evidence_nl": "Wikipedia: \"MLB records: 73 home runs, single season\" (2001).",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "most home runs in a single season (73, set in 2001)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Alleen de Engelse zin verbeterd ('in a single season in 2001' was dubbelop).",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many home runs did baseball player Barry Bonds hit in a single season in 2001?"
+        }
+      }
     },
     {
       "id": "laker-19",
@@ -493,7 +791,15 @@
       "why_uncertain": "In een wedstrijd kunnen er 20 wickets van de tegenstander vallen; bijna alle door één speler is ongelooflijk.",
       "source_url": "https://en.wikipedia.org/wiki/Jim_Laker",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"he took nineteen (of a maximum twenty) wickets in a Test match at Old Trafford\"."
+      "evidence_nl": "Wikipedia: \"he took nineteen (of a maximum twenty) wickets in a Test match at Old Trafford\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "he took nineteen (of a maximum twenty) wickets in a Test match at Old Trafford",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina, in letters ('nineteen'). Alleen leuk voor wie weet dat er in een wedstrijd hooguit twintig wickets te halen zijn; voor anderen niet voorstelbaar.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "beam-width",
@@ -507,7 +813,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Width: 10 cm\" (hoogte 125 cm, lengte 500 cm).",
       "explanation_en": "The beam is 125 cm high and 500 cm long.",
-      "explanation_nl": "De balk is 125 cm hoog en 500 cm lang."
+      "explanation_nl": "De balk is 125 cm hoog en 500 cm lang.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Width: 10 centimetres (3.9 in)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. De inleiding zegt ook 'only four inches wide' (10,16 centimeter); de officiële maat is 10 centimeter. Voorstelbaar, maar een klein rond getal dat veel mensen meteen goed gokken.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "shuttle-feathers",
@@ -519,19 +833,42 @@
       "why_uncertain": "Het ding weegt vijf gram en vliegt snel; het aantal veren zie je niet zo gauw.",
       "source_url": "https://en.wikipedia.org/wiki/Shuttlecock",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"It has 16 feathers with each feather 62 to 70 mm in length\"."
+      "evidence_nl": "Wikipedia: \"It has 16 feathers with each feather 62 to 70 mm in length\".",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "It has 16 feathers with each feather 62 to 70 mm in length",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duplicaat: hetzelfde feit staat al als badminton-feathers in feiten/kandidaten/wereld_techniek.json en is daar goedgekeurd (antwoord 16). Eén van de twee is genoeg.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "baseball-stitches",
-      "question_en": "How many stitches are on a regulation baseball?",
-      "question_nl": "Hoeveel steken zitten er op een honkbal?",
+      "question_en": "How many double stitches hold a regulation baseball together?",
+      "question_nl": "Hoeveel dubbele steken houden een honkbal bij elkaar?",
       "answer": 108,
-      "unit": "steken",
+      "unit": "dubbele steken",
       "category": "Sport",
       "why_uncertain": "De rode hechtingen zijn goed te zien, maar niemand telt ze.",
       "source_url": "https://en.wikipedia.org/wiki/Baseball_(ball)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"There are 108 stitches on a regulation baseball.\""
+      "evidence_nl": "Wikipedia: \"There are 108 stitches on a regulation baseball.\"",
+      "explanation_en": "The source counts 108 double stitches, which is 216 individual stitches.",
+      "explanation_nl": "De bron telt 108 dubbele steken; dat zijn 216 losse steken.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "There are 108 stitches on a regulation baseball; verderop: There are 108 double stitches on a baseball, or 216 individual stitches",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron noemt twee getallen voor de steken: 108 dubbele steken, of 216 losse steken. De vraag is daarom toegespitst op dubbele steken en de uitleg noemt beide getallen. Zelfde antwoord als de bestaande vraag over de breedte van een golfhole (108): niet samen plannen.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many stitches are on a regulation baseball?",
+          "question_nl": "Hoeveel steken zitten er op een honkbal?",
+          "unit": "steken"
+        }
+      }
     },
     {
       "id": "wc-trophy-g",
@@ -545,7 +882,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"made of 18 karat gold ... it stands 36.8 cm high and weighs 6.175 kg\", omgerekend 6.175 gram.",
       "explanation_en": "The source gives 6.175 kilograms.",
-      "explanation_nl": "De bron noemt 6,175 kilogram."
+      "explanation_nl": "De bron noemt 6,175 kilogram.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "it stands 36.8 centimetres (14.5 in) high and weighs 6.175 kilograms (13.61 lb)",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina (twee keer); 6,175 kilogram is exact 6.175 gram. Bekend voorwerp, verrassend zwaar, schaal onzeker. Legendary-waardig.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "pool-litres",
@@ -557,7 +902,15 @@
       "why_uncertain": "Je weet hoe lang het bad is, maar het volume is een schaal die je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"Volume: 2,500,000 L, assuming a nominal depth of 2 m.\""
+      "evidence_nl": "Wikipedia: \"Volume: 2,500,000 L, assuming a nominal depth of 2 m.\"",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Volume: 2,500,000 L (2,500 m3; 660,000 US gal), assuming a nominal depth of 2 m; Depth: 2 m minimum, 3 m recommended",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De vraag kan niet zonder de aanname 'als het 2 meter diep is'; dat is een telwijze in de vraag. Met die aanname is het een rekensom (50 × 25 × 2 meter), en de bank vraagt al hoe lang een olympisch zwembad is (50). Volgens dezelfde bron is 2 meter het minimum en wordt 3 meter aanbevolen; een echt olympisch bad bevat dus vaak meer.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "barbell-cm",
@@ -571,7 +924,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"A men's Olympic bar is a metal bar that is 2.2 m long and weighs 20 kg.\"",
       "explanation_en": "The source gives 2.2 metres; the bar weighs 20 kg.",
-      "explanation_nl": "De bron noemt 2,2 meter; de stang weegt 20 kg."
+      "explanation_nl": "De bron noemt 2,2 meter; de stang weegt 20 kg.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "A men's Olympic bar is a metal bar that is 2.2 metres (7.2 ft) long and weighs 20 kilograms (44 lb)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina; 2,2 meter is exact 220 centimeter. Voorstelbaar, weinig spreiding.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "oldcourse-bunkers",
@@ -583,7 +944,15 @@
       "why_uncertain": "Het is een van de bekendste golfbanen ter wereld, maar het aantal bunkers is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Old_Course_at_St_Andrews",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"its 112 bunkers and endless hills and hollows have been cursed for centuries\"."
+      "evidence_nl": "Wikipedia: \"its 112 bunkers and endless hills and hollows have been cursed for centuries\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "its 112 bunkers and endless hills and hollows have been cursed for centuries",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina, in een citaat van ESPN; het is het enige aantal dat de pagina noemt. Voorstelbaar en de schaal is onzeker.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "grandnational-fences",
@@ -597,7 +966,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"with horses jumping 30 fences over two laps\".",
       "explanation_en": "The horses run two laps, so most fences are jumped twice.",
-      "explanation_nl": "De paarden lopen twee ronden, dus de meeste hindernissen worden twee keer genomen."
+      "explanation_nl": "De paarden lopen twee ronden, dus de meeste hindernissen worden twee keer genomen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "with horses jumping 30 fences over two laps; two laps of 16 fences, the first 14 of which are jumped twice",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. De baan heeft 16 hindernissen; in twee ronden springen de paarden 30 keer. De vraag past bij 30 en de uitleg legt het verschil uit.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "lemans-km",
@@ -611,7 +988,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The record is 2010's 5410 km\".",
       "explanation_en": "The source gives the 2010 record as 5,410 kilometres.",
-      "explanation_nl": "De bron noemt het record van 2010 als 5410 kilometer."
+      "explanation_nl": "De bron noemt het record van 2010 als 5410 kilometer.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The record is 2010's 5,410 km (3,360 mi)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina; er staat geen andere afstand voor 2010. Voorstelbaar (24 uur rijden) en goed te beredeneren.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "centrecourt-seats",
@@ -623,7 +1008,15 @@
       "why_uncertain": "De baan ziet er op televisie klein uit; de tribune is groter dan je denkt.",
       "source_url": "https://en.wikipedia.org/wiki/Centre_Court",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"capacity = 14,979 seats\"."
+      "evidence_nl": "Wikipedia: \"capacity = 14,979 seats\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Capacity: 14,979 seats (infobox); tekst: capacity increased to 15,000 (2009)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Het exacte getal staat alleen in de infobox; de tekst spreekt van 15.000 na de verbouwing van 2009. Kan veranderen bij een verbouwing.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "mcg-capacity",
@@ -637,7 +1030,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"capacity = 100,024 (95,000 seats + 5,000 standing room)\".",
       "explanation_en": "The capacity counts 95,000 seats and 5,000 standing places.",
-      "explanation_nl": "De capaciteit telt 95.000 zitplaatsen en 5.000 staanplaatsen."
+      "explanation_nl": "De capaciteit telt 95.000 zitplaatsen en 5.000 staanplaatsen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "bringing the total capacity to 100,024; infobox: 100,024 (95,000 seats + 5,000 standing room)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Wie weet dat er ruim 100.000 mensen in passen, zit er meteen bij. Kan veranderen bij een verbouwing.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "alpe-bends",
@@ -649,7 +1050,15 @@
       "why_uncertain": "De klim is beroemd uit de Tour de France; het aantal bochten is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Alpe_d'Huez",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"13.8 km, with an average gradient of 8.1%, with 21 hairpin bends\"."
+      "evidence_nl": "Wikipedia: \"13.8 km, with an average gradient of 8.1%, with 21 hairpin bends\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "13.8 km (8.6 mi), with an average gradient of 8.1%, with 21 hairpin bends",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (twee keer). Voor Nederlandse wielerliefhebbers bijna een weggever ('de 21 bochten'); internationaal een redelijke schatvraag.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "monaco-laps",
@@ -661,7 +1070,15 @@
       "why_uncertain": "Het circuit is maar 3 kilometer lang; het aantal ronden voor een hele race is moeilijk te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Monaco_Grand_Prix",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (infobox): \"Laps: 78\" (circuitlengte 3,337 km)."
+      "evidence_nl": "Wikipedia (infobox): \"Laps: 78\" (circuitlengte 3,337 km).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Laps: 78 (infobox)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat alleen in de infobox. In wereld_techniek.json staan al het aantal bochten en de lengte van het circuit: niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "tour1903-km",
@@ -675,7 +1092,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"It ran from 1 to 19 July in six stages over 2428 km\".",
       "explanation_en": "The six stages averaged more than 400 kilometres each.",
-      "explanation_nl": "De zes etappes waren gemiddeld meer dan 400 kilometer lang."
+      "explanation_nl": "De zes etappes waren gemiddeld meer dan 400 kilometer lang.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It ran from 1 to 19 July in six stages over 2,428 km (1,509 mi)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (drie keer). Voorstelbaar en de schaal is onzeker. De drie vragen over de Tour van 1903 komen van dezelfde pagina: niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "tour1903-start",
@@ -689,7 +1114,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"79 cyclists signed up for the race, of whom 60 actually started the race\".",
       "explanation_en": "79 riders had signed up, but only 60 came to the start.",
-      "explanation_nl": "Er hadden zich 79 renners ingeschreven, maar slechts 60 kwamen aan de start."
+      "explanation_nl": "Er hadden zich 79 renners ingeschreven, maar slechts 60 kwamen aan de start.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "79 cyclists signed up for the race, of whom 60 actually started the race",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Niet samen plannen met tour1903-finish.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "tour1903-finish",
@@ -701,7 +1134,15 @@
       "why_uncertain": "De etappes waren meer dan 400 kilometer lang; hoeveel renners het volhielden, is moeilijk te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/1903_Tour_de_France",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"There were 21 cyclists who had completed all six stages.\""
+      "evidence_nl": "Wikipedia: \"There were 21 cyclists who had completed all six stages.\"",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "There were 21 cyclists who had completed all six stages.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Zelfde antwoord als alpe-bends (21).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "wimbledon1877",
@@ -713,7 +1154,15 @@
       "why_uncertain": "Nu spelen er 128 spelers in het hoofdtoernooi; de eerste keer was het veel kleiner.",
       "source_url": "https://en.wikipedia.org/wiki/1877_Wimbledon_Championship",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"contested on grass courts by 22 players who each paid one guinea to participate\"."
+      "evidence_nl": "Wikipedia: \"contested on grass courts by 22 players who each paid one guinea to participate\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "contested on grass courts by 22 players who each paid one guinea to participate",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (twee keer). Voorstelbaar en de schaal is onzeker.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "wc1930-teams",
@@ -727,7 +1176,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The following 16 teams planned to compete ... However, only 13 teams participated\".",
       "explanation_en": "Sixteen teams had planned to come, but only 13 made the trip to Uruguay.",
-      "explanation_nl": "Zestien landen waren van plan te komen, maar slechts 13 maakten de reis naar Uruguay."
+      "explanation_nl": "Zestien landen waren van plan te komen, maar slechts 13 maakten de reis naar Uruguay.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "However, only 13 teams participated because Egypt, Japan, and Siam withdrew",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (meerdere keren). Voetballiefhebbers weten dit vaak.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "wc1930-goals",
@@ -739,7 +1196,15 @@
       "why_uncertain": "Het toernooi had maar 18 wedstrijden; het totaal aan doelpunten is lastig te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (infobox): \"matches = 18, goals = 70\"."
+      "evidence_nl": "Wikipedia (infobox): \"matches = 18, goals = 70\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Goals scored: 70 (3.89 per match) (infobox)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat alleen in de infobox. Niet samen plannen met wc2022-goals.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "wc2022-goals",
@@ -751,19 +1216,38 @@
       "why_uncertain": "Het zijn 64 wedstrijden; het totaal aan doelpunten is lastig te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (infobox): \"matches = 64, goals = 172\"."
+      "evidence_nl": "Wikipedia (infobox): \"matches = 64, goals = 172\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "With 172 goals, the tournament set a record for the highest number of goals scored in the 32-team format",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (tekst en infobox). Het toernooi is afgelopen; het getal ligt vast.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "paris-events",
       "question_en": "How many medal events were held at the 2024 Summer Olympics in Paris?",
-      "question_nl": "Hoeveel onderdelen waren er bij de Olympische Zomerspelen van 2024 in Parijs?",
+      "question_nl": "Op hoeveel onderdelen waren er medailles te winnen bij de Olympische Zomerspelen van 2024 in Parijs?",
       "answer": 329,
       "unit": "onderdelen",
       "category": "Sport",
       "why_uncertain": "Je weet het aantal sporten niet precies, laat staan het aantal onderdelen waarin medailles te winnen zijn.",
       "source_url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (infobox): \"events = 329 in 32 sports (48 disciplines)\"."
+      "evidence_nl": "Wikipedia (infobox): \"events = 329 in 32 sports (48 disciplines)\".",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The programme of the 2024 Summer Olympics featured 329 medal events in 32 sports, encompassing a total of 48 disciplines",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (tekst, infobox en tabel). In het Nederlands was 'onderdelen' niet eenduidig: de pagina noemt ook 32 sporten en 48 disciplines. Nederlandse vraag aangepast aan de Engelse ('medal events').",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_nl": "Hoeveel onderdelen waren er bij de Olympische Zomerspelen van 2024 in Parijs?"
+        }
+      }
     },
     {
       "id": "basketball-year",
@@ -775,7 +1259,15 @@
       "why_uncertain": "Het spel voelt als een moderne sport; het is toch ruim een eeuw geleden bedacht.",
       "source_url": "https://en.wikipedia.org/wiki/Basketball",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"Invented in 1891 by Canadian-American gym teacher James Naismith in Springfield, Massachusetts\"."
+      "evidence_nl": "Wikipedia: \"Invented in 1891 by Canadian-American gym teacher James Naismith in Springfield, Massachusetts\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Invented in 1891 by Canadian-American gym teacher James Naismith in Springfield, Massachusetts",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Jaartalvraag: de bank heeft er meer, maar bij een jaartal zit bijna iedereen binnen 5 procent; de schaal is niet onzeker. Niet samen plannen met volleyball-year.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "volleyball-year",
@@ -787,7 +1279,15 @@
       "why_uncertain": "Het is net iets jonger dan basketbal; het jaartal weet bijna niemand.",
       "source_url": "https://en.wikipedia.org/wiki/Volleyball",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"Volleyball was invented in 1895 by the American educator William G. Morgan\"."
+      "evidence_nl": "Wikipedia: \"Volleyball was invented in 1895 by the American educator William G. Morgan\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Volleyball was invented in 1895 by the American educator William G. Morgan",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina (twee keer). Jaartalvraag met dezelfde zwakte als basketball-year, en bijna hetzelfde antwoord.",
+        "gekeurd_op": "2026-12-12"
+      }
     }
   ],
   "puzzles": [
@@ -835,7 +1335,15 @@
           "explanation_en": "A half turn counts as one move. Some positions really need all 20.",
           "explanation_nl": "Een halve draai telt als één zet. Sommige standen hebben echt alle 20 zetten nodig."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Twee sterke vragen (bunkers van de Old Course en de Rubiks kubus); Gretzky is gewoon.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sport-puzzel-02",
@@ -845,7 +1353,7 @@
       "questions": [
         {
           "id": "bonds-73",
-          "question_en": "How many home runs did baseball player Barry Bonds hit in a single season in 2001?",
+          "question_en": "How many home runs did baseball player Barry Bonds hit in the 2001 season?",
           "question_nl": "Hoeveel homeruns sloeg honkballer Barry Bonds in het seizoen 2001?",
           "answer": 73,
           "unit": "homeruns",
@@ -881,7 +1389,23 @@
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: \"He holds MLB records for the most career wins, with 511\"."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 0,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar geen enkele sterke vraag, en twee van de drie zijn honkbalstatistieken. De uitkomst (overwinningen van Cy Young) is voor de meeste spelers niet voorstelbaar. Engelse tekst van de Bonds-vraag bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 1,
+              "question_en": "How many home runs did baseball player Barry Bonds hit in a single season in 2001?"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "sport-puzzel-03",
@@ -929,7 +1453,15 @@
           "explanation_en": "The source gives 2.2 metres; the bar weighs 20 kg.",
           "explanation_nl": "De bron noemt 2,2 meter; de stang weegt 20 kg."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "normaal",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Eén sterke vraag (eerste Wimbledon); turnbalk en halterstang zijn gewoon.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sport-puzzel-04",
@@ -967,17 +1499,37 @@
         },
         {
           "id": "baseball-stitches",
-          "question_en": "How many stitches are on a regulation baseball?",
-          "question_nl": "Hoeveel steken zitten er op een honkbal?",
+          "question_en": "How many double stitches hold a regulation baseball together?",
+          "question_nl": "Hoeveel dubbele steken houden een honkbal bij elkaar?",
           "answer": 108,
-          "unit": "steken",
+          "unit": "dubbele steken",
           "category": "Sport",
           "why_uncertain": "De rode hechtingen zijn goed te zien, maar niemand telt ze.",
           "source_url": "https://en.wikipedia.org/wiki/Baseball_(ball)",
           "checked_on": "2026-12-12",
-          "evidence_nl": "Wikipedia: \"There are 108 stitches on a regulation baseball.\""
+          "evidence_nl": "Wikipedia: \"There are 108 stitches on a regulation baseball.\"",
+          "explanation_en": "The source counts 108 double stitches, which is 216 individual stitches.",
+          "explanation_nl": "De bron telt 108 dubbele steken; dat zijn 216 losse steken."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Twee sterke vragen (Arbroath en de steken van de honkbal); Carcassonne is gewoon. Tekst van de honkbalvraag bijgewerkt (dubbele steken).",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 3,
+              "question_en": "How many stitches are on a regulation baseball?",
+              "question_nl": "Hoeveel steken zitten er op een honkbal?",
+              "unit": "steken"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "sport-puzzel-05",
@@ -1025,7 +1577,15 @@
           "explanation_en": "She won gold at five Games in a row.",
           "explanation_nl": "Ze won goud op vijf Spelen achter elkaar."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "normaal",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Eén sterke vraag (huisjes van Monopoly); Wüst is gewoon en de cricketvraag over Laker scoort laag.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sport-puzzel-06",
@@ -1075,7 +1635,15 @@
           "explanation_en": "A proper sudoku has exactly one solution; none with 16 given digits exists.",
           "explanation_nl": "Een echte sudoku heeft precies één oplossing; met 16 gegeven cijfers bestaat die niet."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "normaal",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Eén sterke vraag (Fontaine); Grand National en sudoku zijn gewoon.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sport-puzzel-07",
@@ -1123,7 +1691,15 @@
           "explanation_en": "His 35th stage win broke the record he had shared with Eddy Merckx (34).",
           "explanation_nl": "Zijn 35e etappezege verbeterde het record dat hij deelde met Eddy Merckx (34)."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "normaal",
+        "opmerking": "Som klopt (1575 ÷ 45 = 35). Drie losse feiten met elk een eigen bron. Eén sterke vraag (Yahtzee); Hakuhō en Cavendish zijn gewoon.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sport-puzzel-08",
@@ -1146,16 +1722,16 @@
           "explanation_nl": "Van de 15 medailles zijn er 8 van goud, 4 van zilver en 3 van brons."
         },
         {
-          "id": "shuttle-feathers",
-          "question_en": "How many feathers does a regulation badminton shuttlecock have?",
-          "question_nl": "Hoeveel veren heeft een badmintonshuttle voor wedstrijden?",
+          "id": "badminton-feathers",
+          "question_en": "How many feathers are on a standard badminton shuttlecock?",
+          "question_nl": "Hoeveel veren zitten er op een standaard badmintonpluimbal?",
           "answer": 16,
           "unit": "veren",
           "category": "Sport",
-          "why_uncertain": "Het ding weegt vijf gram en vliegt snel; het aantal veren zie je niet zo gauw.",
+          "why_uncertain": "De pluimbal is klein, maar het exacte aantal veren is een verrassend detail.",
           "source_url": "https://en.wikipedia.org/wiki/Shuttlecock",
           "checked_on": "2026-12-12",
-          "evidence_nl": "Wikipedia: \"It has 16 feathers with each feather 62 to 70 mm in length\"."
+          "evidence_nl": "Wikipedia: 16 veren."
         },
         {
           "id": "australia-31",
@@ -1171,7 +1747,27 @@
           "explanation_en": "Archie Thompson alone scored 13 goals.",
           "explanation_nl": "Archie Thompson maakte er alleen al 13."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. De shuttlevraag was een duplicaat van badminton-feathers in wereld_techniek.json; ze is vervangen door die goedgekeurde vraag (zelfde feit, zelfde antwoord). Twee sterke vragen (shuttle en Australië); Bjørgen is gewoon. Let op: badminton-feathers zit ook in wereld-techniek-puzzel-10; gebruik maar één van de twee puzzels.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 2,
+              "id": "shuttle-feathers",
+              "question_en": "How many feathers does a regulation badminton shuttlecock have?",
+              "question_nl": "Hoeveel veren heeft een badmintonshuttle voor wedstrijden?",
+              "unit": "veren",
+              "source_url": "https://en.wikipedia.org/wiki/Shuttlecock"
+            }
+          ]
+        }
+      }
     }
   ]
 }
