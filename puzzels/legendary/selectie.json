@@ -626,7 +626,7 @@
             "text:hoeveel treden heeft de trap van de cn tower ongeveer?",
             "sourcevalue:en.wikipedia.org/wiki/cn_tower:1776"
           ],
-          "bank_question_nl": "Hoeveel treden heeft de trap van de CN Tower ongeveer?",
+          "bank_question_nl": "Hoeveel treden telt de trap van de CN Tower tot het hoofddek?",
           "source_review": {
             "source_status": "verified",
             "checked_on": "2026-11-15",
@@ -680,7 +680,7 @@
             "sourcevalue:science.nasa.gov/sun/facts:5500",
             "reviewfamily:question-df70c30f05ef89a8:5500"
           ],
-          "bank_question_nl": "Hoeveel graden Celsius is het aan het oppervlak van de zon ongeveer?",
+          "bank_question_nl": "Hoeveel graden Celsius is het aan het oppervlak van de zon (de fotosfeer)?",
           "source_review": {
             "source_status": "verified_rounded",
             "checked_on": "2026-11-15",
@@ -1712,7 +1712,7 @@
             "sourcevalue:science.nasa.gov/jupiter/facts:4333",
             "reviewfamily:question-ce220f2285c15aed:4333"
           ],
-          "bank_question_nl": "Hoeveel aardse dagen duurt een jaar op Jupiter ongeveer?",
+          "bank_question_nl": "Hoeveel aardse dagen duurt een jaar op Jupiter?",
           "source_review": {
             "source_status": "verified_rounded",
             "checked_on": "2026-11-15",
@@ -2594,7 +2594,7 @@
             "sourcevalue:en.wikipedia.org/wiki/elephant:660",
             "reviewfamily:question-607142a619eaf9b7:660"
           ],
-          "bank_question_nl": "Hoeveel dagen duurt de draagtijd van een olifant ongeveer?",
+          "bank_question_nl": "Hoeveel dagen duurt de draagtijd van een olifant?",
           "source_review": {
             "source_status": "verified_rounded",
             "checked_on": "2026-11-15",
@@ -2604,8 +2604,8 @@
         },
         {
           "id": "nr1489",
-          "question_nl": "Hoeveel passagiers kan een Airbus A380 maximaal vervoeren?",
-          "question_en": "How many passengers can an Airbus A380 carry at most?",
+          "question_nl": "Hoeveel zitplaatsen heeft een Airbus A380 in de dichtste indeling (alleen economyklasse)?",
+          "question_en": "How many seats does an Airbus A380 have in its all-economy layout?",
           "answer": 853,
           "category": "Vervoer",
           "source_url": "https://nl.wikipedia.org/wiki/Airbus_A380",
@@ -2621,7 +2621,7 @@
             "sourcevalue:nl.wikipedia.org/wiki/airbus_a380:853",
             "reviewfamily:question-e98eed26c1686118:853"
           ],
-          "bank_question_nl": "Hoeveel passagiers kan een Airbus A380 maximaal vervoeren?",
+          "bank_question_nl": "Hoeveel zitplaatsen heeft een Airbus A380 in de dichtste indeling (alleen economyklasse)?",
           "source_review": {
             "source_status": "verified",
             "checked_on": "2026-11-15",
