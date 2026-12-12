@@ -1,0 +1,41 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1480" viewBox="0 0 1600 1480" role="img" aria-labelledby="title desc">
+<title id="title">Netto: plan, bouw, plan, bouw</title>
+<desc id="desc">Vier duidelijke rondes voor Netto, telkens eerst plannen en dan bouwen: de Daily, inhoud en spelmodi, domein en lancering, daarna spelersfeedback en inkomsten.</desc>
+<defs>
+ <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f8f6ef"/><stop offset="1" stop-color="#eff3ff"/></linearGradient>
+ <filter id="shadow" x="-12%" y="-15%" width="125%" height="135%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#1b2450" flood-opacity=".12"/></filter>
+ <style>.s{font-family:Inter,Segoe UI,Arial,sans-serif}.navy{fill:#172044}.muted{fill:#5a6381}.panel{fill:#fff}.kicker{font-size:14px;font-weight:800;letter-spacing:1.6px}.head{font-size:26px;font-weight:850;fill:#172044}.copy{font-size:19px;fill:#4b5574}</style>
+</defs>
+<rect width="1600" height="1480" rx="34" fill="url(#paper)"/><circle cx="1510" cy="40" r="180" fill="#ddd8ff" opacity=".55"/><circle cx="55" cy="1440" r="160" fill="#c6eee6" opacity=".55"/>
+<text x="80" y="72" class="s muted kicker">NETTO  /  DE ROUTE</text>
+<text x="80" y="139" class="s navy" font-size="50" font-weight="850">Plan. Bouw. Kijk wat er nu nodig is.</text>
+<text x="82" y="180" class="s muted" font-size="21">Vier rondes, steeds met een afgebakende bouwstap.</text>
+<rect x="1230" y="56" width="285" height="54" rx="27" fill="#ffe17b"/><text x="1372" y="90" text-anchor="middle" class="s" font-size="15" font-weight="850" fill="#6b5510">NU: 0 BEZOEKERS</text>
+<!-- cycle 1 -->
+<g filter="url(#shadow)"><rect x="72" y="230" width="690" height="235" rx="24" class="panel"/><rect x="838" y="230" width="690" height="235" rx="24" fill="#e8ecff"/></g>
+<rect x="72" y="230" width="10" height="235" rx="5" fill="#e8b83f"/><rect x="838" y="230" width="10" height="235" rx="5" fill="#687cdd"/>
+<g class="s"><text x="112" y="272" class="kicker" fill="#9a741b">RONDE 1  /  PLAN</text><text x="112" y="316" class="head">De Daily moet meteen kloppen</text><text x="112" y="356" class="copy">Scherp spelbelofte en vraagregels aan.</text><text x="112" y="386" class="copy">Kies een eerste goedgekeurde groep puzzels.</text><text x="112" y="416" class="copy">Teken de route tot en met onthulling en bronnen.</text>
+<text x="878" y="272" class="kicker" fill="#4658b2">RONDE 1  /  BOUW</text><text x="878" y="316" class="head">Maak de kern tot een geheel</text><text x="878" y="356" class="copy">Daily, invoer, rekensom, onthulling en bronnen.</text><text x="878" y="386" class="copy">Eenzelfde breedte en bediening op mobiel/desktop.</text><text x="878" y="416" class="copy">Voeg de eerste goedgekeurde puzzels toe.</text></g>
+<circle cx="800" cy="348" r="22" fill="#ffe17b"/><text x="800" y="356" text-anchor="middle" class="s" font-size="24" font-weight="900" fill="#5f4b10">&#8594;</text>
+<!-- cycle 2 -->
+<g filter="url(#shadow)"><rect x="72" y="490" width="690" height="235" rx="24" class="panel"/><rect x="838" y="490" width="690" height="235" rx="24" fill="#fff0eb"/></g>
+<rect x="72" y="490" width="10" height="235" rx="5" fill="#f08e81"/><rect x="838" y="490" width="10" height="235" rx="5" fill="#f08e81"/>
+<g class="s"><text x="112" y="532" class="kicker" fill="#a24e49">RONDE 2  /  PLAN</text><text x="112" y="576" class="head">Orden de inhoud en de spelmodi</text><text x="112" y="616" class="copy">Beoordeel de bestaande vragen en puzzels.</text><text x="112" y="646" class="copy">Kies een rol voor Daily, archief, niveaus,</text><text x="112" y="676" class="copy">Connection, Race en Live Rounds.</text>
+<text x="878" y="532" class="kicker" fill="#a24e49">RONDE 2  /  BOUW</text><text x="878" y="576" class="head">Voeg toe wat is goedgekeurd</text><text x="878" y="616" class="copy">Herstel fouten en laad goedgekeurde puzzels in.</text><text x="878" y="646" class="copy">Pas startpagina en navigatie aan op de gekozen</text><text x="878" y="676" class="copy">rol van elke modus.</text></g>
+<circle cx="800" cy="608" r="22" fill="#ffd7d0"/><text x="800" y="616" text-anchor="middle" class="s" font-size="24" font-weight="900" fill="#803e39">&#8594;</text>
+<!-- cycle 3 -->
+<g filter="url(#shadow)"><rect x="72" y="750" width="690" height="235" rx="24" class="panel"/><rect x="838" y="750" width="690" height="235" rx="24" fill="#e8f6f2"/></g>
+<rect x="72" y="750" width="10" height="235" rx="5" fill="#57b9a7"/><rect x="838" y="750" width="10" height="235" rx="5" fill="#57b9a7"/>
+<g class="s"><text x="112" y="792" class="kicker" fill="#287d72">RONDE 3  /  PLAN</text><text x="112" y="836" class="head">Plan de livegang</text><text x="112" y="876" class="copy">Vergelijk domein en hosting op prijs en beheer.</text><text x="112" y="906" class="copy">Kies hoe we eerste spelers bereiken en wat we</text><text x="112" y="936" class="copy">privacyvriendelijk meten.</text>
+<text x="878" y="792" class="kicker" fill="#287d72">RONDE 3  /  BOUW</text><text x="878" y="836" class="head">Zet Netto veilig online</text><text x="878" y="876" class="copy">Configureer de gekozen domeinnaam, hosting en HTTPS.</text><text x="878" y="906" class="copy">Controleer de live versie en terugdraaien.</text><text x="878" y="936" class="copy">Publiceer en nodig eerste bezoekers uit.</text></g>
+<circle cx="800" cy="868" r="22" fill="#bce9df"/><text x="800" y="876" text-anchor="middle" class="s" font-size="24" font-weight="900" fill="#246d63">&#8594;</text>
+<!-- cycle 4 -->
+<g filter="url(#shadow)"><rect x="72" y="1010" width="690" height="235" rx="24" class="panel"/><rect x="838" y="1010" width="690" height="235" rx="24" fill="#fff3d9"/></g>
+<rect x="72" y="1010" width="10" height="235" rx="5" fill="#e8b83f"/><rect x="838" y="1010" width="10" height="235" rx="5" fill="#e8b83f"/>
+<g class="s"><text x="112" y="1052" class="kicker" fill="#9a741b">RONDE 4  /  PLAN</text><text x="112" y="1096" class="head">Leer en reken inkomsten door</text><text x="112" y="1136" class="copy">Bekijk echte feedback en waar spelers afhaken.</text><text x="112" y="1166" class="copy">Vergelijk advertentie-opbrengst en kosten met</text><text x="112" y="1196" class="copy">het eurodoel en de privacyvoorwaarden.</text>
+<text x="878" y="1052" class="kicker" fill="#9a741b">RONDE 4  /  BOUW</text><text x="878" y="1096" class="head">Verbeter; voeg ads alleen toe als het loont</text><text x="878" y="1136" class="copy">Los het grootste probleem uit feedback op.</text><text x="878" y="1166" class="copy">Voeg advertenties toe als bereik en voorwaarden</text><text x="878" y="1196" class="copy">kloppen; meet opbrengst en kosten.</text></g>
+<circle cx="800" cy="1128" r="22" fill="#ffe17b"/><text x="800" y="1136" text-anchor="middle" class="s" font-size="24" font-weight="900" fill="#5f4b10">&#8594;</text>
+<rect x="72" y="1300" width="1456" height="2" fill="#c9cde0"/>
+<text x="800" y="1350" text-anchor="middle" class="s navy" font-size="22" font-weight="850">Eerst de volgende duidelijke stap. Dan pas de volgende ronde.</text>
+<text x="800" y="1386" text-anchor="middle" class="s muted" font-size="16">We hebben geen testers nodig om te plannen; echte feedback halen we op zodra er spelers zijn.</text>
+</svg>
