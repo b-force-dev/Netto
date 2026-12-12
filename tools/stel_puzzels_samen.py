@@ -3,13 +3,18 @@
 
 Draaien:  python tools/stel_puzzels_samen.py            (schrijft het voorstel)
           python tools/stel_puzzels_samen.py --droog    (alleen tellingen)
+          python tools/stel_puzzels_samen.py --beste    (hoogste score eerst)
           python tools/stel_puzzels_samen.py --zelftest
 
 WAT HET DOET
 Het leest alle vragen in feiten/kandidaten/ met een goedgekeurde keuring en
 zoekt drietallen waarvan de antwoorden een exacte som vormen: A op B = C. C is
 zelf een vraag, geen rekenuitkomst. Daaruit kiest het een set puzzels waarin
-elke vraag hoogstens één keer voorkomt, de beste eerst.
+elke vraag hoogstens één keer voorkomt.
+
+Standaard kiest het zo veel mogelijk puzzels: vragen die in weinig sommen
+passen gaan eerst. Met --beste kiest het op hoogste score; dat geeft minder
+puzzels, maar meer met drie sterke vragen.
 
 WAT EEN GOEDE PUZZEL IS
 Eén sterke vraag (plezier 4 of 5) is genoeg; de andere twee mogen gewoon goed
@@ -236,6 +241,27 @@ def kies(sommen, maximum=60, per_vraag=1):
     return gekozen, per_operator
 
 
+def kies_veel(sommen, maximum=60):
+    """Zo veel mogelijk puzzels: neem steeds de som die de minste andere sommen
+    in de weg zit (vragen die in weinig sommen passen eerst). Eén sterke vraag
+    per puzzel is genoeg; de sterke vragen worden zo beter verdeeld."""
+    def vragen_van(som):
+        return list(som['delen']) + [som['geheel']]
+    rest, gekozen, per_operator = list(sommen), [], Counter()
+    while rest and len(gekozen) < maximum:
+        keren = Counter(id(v) for som in rest for v in vragen_van(som))
+        volgorde = {id(som): n for n, som in enumerate(rest)}   # vaste volgorde bij gelijkstand
+        beste = min(rest, key=lambda som: (sum(keren[id(v)] for v in vragen_van(som)),
+                                           -som['score'], volgorde[id(som)]))
+        operator = sorted(OPERATOREN[beste['familie']], key=lambda o: per_operator[o])[0]
+        gekozen.append(maak_puzzel(beste, operator))
+        per_operator[operator] += 1
+        bezet = {id(v) for v in vragen_van(beste)}
+        rest = [som for som in rest if not bezet & {id(v) for v in vragen_van(som)}]
+    gekozen.sort(key=lambda x: -x['score'])
+    return gekozen, per_operator
+
+
 def zelftest():
     def v(i, antwoord, plezier, categorie, tekst=None, eenheid=''):
         return {'id': f't{i}', 'answer': antwoord, 'plezier': plezier, 'category': categorie,
@@ -253,13 +279,14 @@ def zelftest():
         assert all(q['id'] != 't4' for q in alle), 'vraag met plezier 1 gebruikt'
     assert any(s['familie'] == 'plus' and s['geheel']['answer'] == 12 for s in sommen), '7 + 5 = 12 gemist'
     assert any(s['familie'] == 'keer' and s['geheel']['answer'] == 35 for s in sommen), '7 × 5 = 35 gemist'
-    gekozen, _ = kies(sommen, maximum=10)
-    ids = [q['id'] for p in gekozen for q in p['questions']]
-    assert len(ids) == len(set(ids)), 'vraag dubbel gebruikt'
-    for p in gekozen:
-        a, b, c = (q['answer'] for q in p['questions'])
-        uitkomst = {'+': a + b, '−': a - b, '×': a * b, '÷': a // b}[p['operator']]
-        assert uitkomst == c and p['calculation'] == f"{a} {p['operator']} {b} = {c}", 'vorm klopt niet'
+    for gekozen in (kies_veel(sommen, maximum=10)[0], kies(sommen, maximum=10)[0]):
+        assert gekozen, 'geen puzzel gekozen'
+        ids = [q['id'] for p in gekozen for q in p['questions']]
+        assert len(ids) == len(set(ids)), 'vraag dubbel gebruikt'
+        for p in gekozen:
+            a, b, c = (q['answer'] for q in p['questions'])
+            uitkomst = {'+': a + b, '−': a - b, '×': a * b, '÷': a // b}[p['operator']]
+            assert uitkomst == c and p['calculation'] == f"{a} {p['operator']} {b} = {c}", 'vorm klopt niet'
     # Zelfde eenheid of gedeeld kernwoord: geen puzzel.
     zelfde = [v(0, 7, 5, 'a', 'How tall is the tower?', 'm'), v(1, 5, 5, 'b', 'How deep is the lake?', 'm'),
               v(2, 12, 5, 'c', 'How many apples?')]
@@ -272,8 +299,11 @@ def zelftest():
 
 def main():
     p = argparse.ArgumentParser(description='Stel puzzels samen uit goedgekeurde kandidaatvragen.')
-    p.add_argument('--max', type=int, default=60, help='hoogste aantal puzzels (standaard 60)')
-    p.add_argument('--per-vraag', type=int, default=1, help='hoe vaak een vraag gebruikt mag worden')
+    p.add_argument('--max', type=int, default=120, help='hoogste aantal puzzels (standaard 120)')
+    p.add_argument('--beste', action='store_true',
+                   help='kies op hoogste score (minder puzzels, meer met drie sterke vragen)')
+    p.add_argument('--per-vraag', type=int, default=1,
+                   help='hoe vaak een vraag gebruikt mag worden (alleen met --beste)')
     p.add_argument('--kernwoord', type=int, default=KERNWOORD_LENGTE,
                    help='lengte van een gedeeld woord dat als zelfde onderwerp telt')
     p.add_argument('--droog', action='store_true', help='alleen tellingen, niets schrijven')
@@ -284,7 +314,10 @@ def main():
 
     vragen, tel = lees_kandidaten(lees_speelbank())
     sommen = zoek_sommen(vragen, args.kernwoord)
-    gekozen, per_operator = kies(sommen, args.max, args.per_vraag)
+    if args.beste:
+        gekozen, per_operator = kies(sommen, args.max, args.per_vraag)
+    else:
+        gekozen, per_operator = kies_veel(sommen, args.max)
     sterk = sum(v['plezier'] >= STERK_VANAF for v in vragen)
     regels = [
         f'Bruikbare vragen: {len(vragen)} (waarvan sterk: {sterk})',
