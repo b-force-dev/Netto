@@ -1,10 +1,10 @@
 # Legendary — redactionele selectie
 
-29 concrete puzzels; doel 100; tekort 71; 29614 unieke voorgestelde combinaties.
+28 concrete puzzels; doel 100; tekort 72; 29614 unieke voorgestelde combinaties.
 
 Alle 300 oorspronkelijke Engelse teksten zijn geredigeerd, inclusief 14 ontbrekende teksten. Ook Nederlandse vragen zijn ingekort en verduidelijkt.
 Elke vraag maximaal eenmaal; varianten van hetzelfde onderwerp (bijvoorbeeld chromosomen en chromosomenparen) mogen naast elkaar bestaan.
-Speelantwoorden en sommen zijn ongewijzigd. Vervangvragen behouden hun eigen bankherkomst. De website laadt deze bronselectie niet rechtstreeks. Ronde 1 is als Daily ingepland van 16-11-2026 t/m 15-12-2026; ronde 2 loopt van 16-12-2026 t/m 14-01-2027.
+Speelantwoorden en sommen zijn ongewijzigd. Vervangvragen behouden hun eigen bankherkomst. De website laadt deze reeks niet; niets is gepubliceerd.
 
 | Nr. | Vragen | Som | Agents | Waarom |
 |---|---|---|---|---|
@@ -18,7 +18,6 @@ Speelantwoorden en sommen zijn ongewijzigd. Vervangvragen behouden hun eigen ban
 | 11 (normal) | [Hoeveel kilometer lang is het Baikalmeer?](https://en.wikipedia.org/wiki/Lake_Baikal)<br>[Hoeveel centimeter breed is de Mona Lisa?](https://nl.wikipedia.org/wiki/Mona_Lisa)<br>[Hoeveel halve tonen telt een gelijkzwevend octaaf?](https://nl.wikipedia.org/wiki/Octaaf_%28muziek%29) | 636 ÷ 53 = 12 | a-tier | 1 sterke schaalvraag; overige vragen zijn normale ankers. Redactioneel herbeoordeeld. |
 | 15 (near-legendary) | [Wat is de hoogte van de Burj Khalifa in Dubai in meters?](https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf)<br>[Hoeveel miljoen inwoners had Argentinië in 2025?](https://data.un.org/legacy/en/iso/ar.html)<br>[Hoeveel meter hoog was de mobiele Gundam-robot in Yokohama in 2020?](https://www.guinnessworldrecords.jp/world-records/635613-largest-humanoid-robot) | 828 ÷ 46 = 18 | a-tier | Chromosomen vervangen door de bevolking van Argentinië (46 miljoen); toren, bevolking en robot geven twee brede schalen naast een kleine fysieke maat. |
 | 23 (legendary) | [Hoeveel aardse dagen duurt één volledige draai van Venus?](https://nl.wikipedia.org/wiki/Venus_%28planeet%29)<br>[Hoeveel kilogram kan een emoe wegen?](https://perthzoo.wa.gov.au/animal/emu)<br>[Hoeveel meter diep is de Challengerdiepte in de Marianentrog?](https://en.wikipedia.org/wiki/Challenger_Deep) | 243 × 45 = 10935 | a-tier | 3 sterke schaalvragen; overige vragen zijn normale ankers. Redactioneel herbeoordeeld. |
-| 24 (near-legendary) | [Wat is de geschatte leeftijd van de planeet Aarde in miljoenen jaren?](https://en.wikipedia.org/wiki/Age_of_the_Earth)<br>[Hoeveel meter lang is het Millauviaduct in Frankrijk?](https://en.wikipedia.org/wiki/Millau_Viaduct)<br>[Hoeveel kilometer lang is de Andes?](https://en.wikipedia.org/wiki/Andes) | 4540 + 2460 = 7000 | a-tier | 2 sterke schaalvragen; overige vragen zijn normale ankers. Redactioneel herbeoordeeld. |
 | 26 (normal) | [Hoeveel meter hoog sprong Felix Baumgartner in 2012?](https://www.fai.org/news/baumgartner%E2%80%99s-records-ratified-fai)<br>[Hoeveel bloedgroepen kent het ABO-systeem?](https://www.nhs.uk/conditions/blood-groups/)<br>[Hoeveel soldaten namen deel aan de landing in Normandië op D-Day?](https://en.wikipedia.org/wiki/Normandy_landings) | 39000 × 4 = 156000 | a-tier | 1 sterke schaalvraag; overige vragen zijn normale ankers. Redactioneel herbeoordeeld. |
 | 27 (normal) | [Hoeveel botten bevat één menselijke hand inclusief de pols?](https://en.wikipedia.org/wiki/Hand)<br>[Hoeveel meter hoog is de Taj Mahal?](https://en.wikipedia.org/wiki/Taj_Mahal)<br>[Hoeveel kilometer boven zeeniveau ligt de Kármánlijn?](https://www.fai.org/news/statement-about-karman-line) | 27 + 73 = 100 | a-tier | Kookpunt vervangen door de hoogte van de Kármánlijn (100 km). De standaardtelling van handbotten blijft het telanker naast gebouw- en hoogteschaal. |
 | 33 (near-legendary) | [Hoeveel kilometer lang is het Great Barrier Reef?](https://en.wikipedia.org/wiki/Great_Barrier_Reef)<br>[Hoeveel paar ribben heeft een mens normaal?](https://en.wikipedia.org/wiki/Rib_cage)<br>[Hoeveel kilometer per uur is de baansnelheid van het ISS?](https://en.wikipedia.org/wiki/International_Space_Station) | 2300 × 12 = 27600 | a-tier | 2 sterke schaalvragen; overige vragen zijn normale ankers. Redactioneel herbeoordeeld. |
@@ -43,14 +42,14 @@ Speelantwoorden en sommen zijn ongewijzigd. Vervangvragen behouden hun eigen ban
 | Tier | Voor | Na |
 |---|---:|---:|
 | legendary | 37 | 6 |
-| near-legendary | 9 | 12 |
+| near-legendary | 9 | 11 |
 | normal | 54 | 11 |
 
-71 oorspronkelijke combinaties geschrapt; 8 vragen vervangen door bankvragen met hetzelfde antwoord. Oorspronkelijke teksten blijven in `puzzels/legendary/redactie.json`.
+72 oorspronkelijke combinaties geschrapt; 8 vragen vervangen door bankvragen met hetzelfde antwoord. Oorspronkelijke teksten blijven in `puzzels/legendary/redactie.json`.
 162 vragen extern onderzocht; 109 bevestigd (inclusief expliciet beschreven afrondingen); 14 afgewezen; 39 niet voldoende bevestigd.
 Alle vragen uit de oorspronkelijke legendary- en bijna-legendary-puzzels zijn onderzocht, ook wanneer de puzzel afviel. Een bronopvraag zonder passende bewijszin telt niet als bevestiging.
 Normale vragen zonder nieuwe controle behouden requires_external_review. De banknotities zijn geen nieuwe feitencontrole.
-In de overgebleven reeks: 62 bevestigde vragen en 25 normale vragen zonder nieuwe externe bevestiging.
+In de overgebleven reeks: 59 bevestigde vragen en 25 normale vragen zonder nieuwe externe bevestiging.
 Een schatting blijft een schatting: de bewijszin vermeldt de bronwaarde, omrekening en afronding. De rekensom met de bestaande speelgetallen is wel exact.
 Sterkte is opnieuw beoordeeld: eenvoudige telvragen, bekende ankers en historische telweetjes zijn normaal. Daardoor zijn ook bevestigde puzzels naar een lagere tier verplaatst.
 
@@ -129,6 +128,7 @@ Sterkte is opnieuw beoordeeld: eenvoudige telvragen, bekende ankers en historisc
 | 99 | Spelersselectie: minstens twee van drie onafhankelijke reviewers vinden deze combinatie niet leuk; op verzoek alleen de twintig positief beoordeelde en overtuigend herstelde twijfelgevallen behouden. |
 | 100 | Spelersselectie: minstens twee van drie onafhankelijke reviewers vinden deze combinatie niet leuk; op verzoek alleen de twintig positief beoordeelde en overtuigend herstelde twijfelgevallen behouden. |
 | 18 | Ingetrokken op 2026-11-16: NPS noemt 1829 m van rand tot rivier. Het eerdere 1857 m is niet bruikbaar met deze bron; 1225 + 632 is niet 1829. Supabase is niet gewijzigd. |
+| 24 | Bevat een vraag naar de leeftijd van de aarde; de hele puzzel is uit de selectie gehaald. |
 
 ### Feitencontrole per vraag
 
