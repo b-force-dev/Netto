@@ -94,14 +94,13 @@
 <!-- Supabase Client CDN (defer om te voorkomen dat de pagina blokkeert) -->
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="data/netto_fotos.js?v=21"></script>
-<script src="data/netto_bronnen.js?v=13"></script>
-<script src="data/netto_bronnen_en.js?v=9"></script>
+<script src="data/netto_bronnen.js?v=14"></script>
+<script src="data/netto_bronnen_en.js?v=10"></script>
 <script src="data/netto_frontend_puzzles.js?v=69"></script>
-<script src="data/netto_practice_puzzles.js?v=4"></script>
 <script src="data/netto_race_pool.js?v=49"></script>
 <script src="data/netto_translations_en.js?v=59"></script>
-<script src="js/i18n.js?v=88"></script>
-<link rel="stylesheet" href="css/styles.css?v=62">
+<script src="js/i18n.js?v=89"></script>
+<link rel="stylesheet" href="css/styles.css?v=63">
 <link rel="stylesheet" href="css/refinement.css?v=175">
 <link rel="stylesheet" href="css/home.css?v=5">
 <link rel="stylesheet" href="css/answer-reveal.css?v=17">
@@ -194,7 +193,6 @@
       </div>
       <div class="sidebar-group">
         <div class="sidebar-group-title">Spelen</div>
-        <button class="sidebar-item" onclick="openPractice()"><span class="sidebar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></span><span class="label" data-nl="Oefenen">Practice</span><span class="arrow">→</span></button>
         <button class="sidebar-item" onclick="openPuzzles()"><span class="sidebar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg></span><span class="label">Puzzels</span><span class="arrow">→</span></button>
         <button class="sidebar-item" onclick="openConnection()"><span class="sidebar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M8 16l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0M16 8l1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0"/></svg></span><span class="label">Find the Connection</span><span class="arrow">→</span></button>
         <button class="sidebar-item" onclick="openPuzzleRace()"><span class="sidebar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 5V2"/></svg></span><span class="label">Puzzel Race</span><span class="arrow">→</span></button>
@@ -1095,6 +1093,11 @@
           <div style="font-size:20px; font-weight:700; color:var(--bg-dark);" id="profileUsername">Speler</div>
           <div style="margin-top:12px; font-size:14px; color:#D97706; font-weight:600;" id="profileStreak">🔥 Huidige streak: 0 dagen</div>
         </div>
+        <section class="profile-notifications" aria-labelledby="profileNotificationsTitle">
+          <h3 id="profileNotificationsTitle">Meldingen</h3>
+          <p id="profileNotificationsStatus" class="profile-notifications-status" role="status"></p>
+          <ul id="profileNotificationsList" class="profile-notifications-list"></ul>
+        </section>
         <button class="btn-check" style="background:var(--red); margin-top:0;" onclick="handleLogout()">Uitloggen</button>
       </div>
 
@@ -1148,6 +1151,16 @@
           <button type="button" class="auth-link" onclick="backToAuthForm()">← Terug naar inloggen</button>
         </div>
       </div>
+      <div id="authRecoveryView" style="display:none;">
+        <h2 class="modal-title">Nieuw wachtwoord</h2>
+        <div class="modal-subtitle">Kies een nieuw wachtwoord voor je account.</div>
+        <div id="authRecoveryErrorBox" style="display:none; background:#FEF2F2; border:1px solid #FECACA; color:#B91C1C; border-radius:10px; padding:12px 14px; font-size:13px; margin-bottom:14px;"></div>
+        <form onsubmit="handlePasswordRecovery(event)">
+          <div class="form-group"><label for="recoveryPassword">Nieuw wachtwoord</label><input id="recoveryPassword" type="password" minlength="6" autocomplete="new-password" required></div>
+          <div class="form-group"><label for="recoveryPasswordConfirm">Herhaal wachtwoord</label><input id="recoveryPasswordConfirm" type="password" minlength="6" autocomplete="new-password" required></div>
+          <button type="submit" class="btn-check">Wachtwoord opslaan</button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -1181,14 +1194,14 @@
 <script src="js/question-context.js?v=4"></script>
 <script src="js/answer-reveal.js?v=12"></script>
 <script src="js/usage.js?v=2"></script>
-<script src="js/core.js?v=164"></script>
+<script src="js/core.js?v=163"></script>
 <script src="js/share.js?v=2"></script>
-<script src="js/puzzle-modes.js?v=76"></script>
+<script src="js/puzzle-modes.js?v=74"></script>
 <script src="js/find-connection.js?v=18"></script>
 <script src="js/race.js?v=71"></script>
 <script src="js/live-rounds.js?v=10"></script>
-<script src="js/submissions.js?v=42"></script>
-<script src="js/library.js?v=66"></script>
+<script src="js/submissions.js?v=45"></script>
+<script src="js/library.js?v=64"></script>
 <script src="js/home.js?v=4"></script>
 <script src="js/keyboard.js?v=3"></script>
 <script src="js/site-navigation.js?v=8"></script>

@@ -753,9 +753,13 @@ function renderDailyArchive() {
     if (currentUser) {
       document.getElementById('authLoggedInView').style.display = 'block';
       document.getElementById('authFormView').style.display = 'none';
+      document.getElementById('authForgotView').style.display = 'none';
+      document.getElementById('authRecoveryView').style.display = 'none';
+      window.loadUserNotifications?.();
     } else {
       document.getElementById('authLoggedInView').style.display = 'none';
       document.getElementById('authForgotView').style.display = 'none';
+      document.getElementById('authRecoveryView').style.display = 'none';
       document.getElementById('authFormView').style.display = 'block';
     }
     clearAuthError();
@@ -780,6 +784,7 @@ function renderDailyArchive() {
   window.showForgotPassword = showForgotPassword;
   window.backToAuthForm = backToAuthForm;
   window.handleForgotPassword = handleForgotPassword;
+  window.handlePasswordRecovery = handlePasswordRecovery;
   window.closeMenu = closeMenu;
   window.showScreen = showScreen;
   window.goHome = goHome;

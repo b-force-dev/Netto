@@ -94,10 +94,56 @@
   let submissionNotificationsPollTimer = null;
   let submissionNotificationsAuthBound = false;
   let submissionNotificationsVisibilityBound = false;
+  let submissionNotificationsGeneration = 0;
   const submissionNotificationsSeen = new Set();
+
+  function submissionNotificationText(notification) {
+    const english = window.NettoI18n?.locale() !== 'nl';
+    const message = String(notification.message || '').trim();
+    const details = message.match(/^Je (vraag|puzzel) "([\s\S]*)" is (geaccepteerd|deze keer niet geaccepteerd)\./i);
+    if (details) {
+      const item = details[1].toLowerCase() === 'puzzel' ? (english ? 'puzzle' : 'puzzel') : (english ? 'question' : 'vraag');
+      const accepted = details[3].toLowerCase() === 'geaccepteerd';
+      if (english) return `Your ${item} “${details[2]}” was ${accepted ? 'accepted' : 'not accepted this time'}. ${accepted ? 'It may appear in a future Daily or puzzle.' : 'Thanks for your submission. You can send another one any time.'}`;
+      return message.replace(/\p{Extended_Pictographic}/gu, '').replace(/\s+/g, ' ').trim();
+    }
+    if (notification.type === 'submission_accepted') return english ? 'Your submission was accepted.' : (message || 'Je inzending is geaccepteerd.');
+    if (notification.type === 'submission_denied') return english ? 'Your submission was reviewed.' : (message || 'Je inzending is beoordeeld.');
+    return message || (english ? 'You have a new notification.' : 'Je hebt een nieuwe melding.');
+  }
+
+  async function loadUserNotifications() {
+    const list = document.getElementById('profileNotificationsList');
+    const status = document.getElementById('profileNotificationsStatus');
+    if (!list || !status) return;
+    const userId = currentUser?.id;
+    if (!supabaseClient || !userId) {
+      list.replaceChildren();
+      status.textContent = statsCopy('Log in om je meldingen te bekijken.', 'Sign in to view your notifications.');
+      return;
+    }
+    const generation = submissionNotificationsGeneration;
+    status.textContent = statsCopy('Meldingen laden…', 'Loading notifications…');
+    const { data, error } = await supabaseClient.from('user_notifications')
+      .select('id, type, message, created_at, read')
+      .eq('user_id', userId).order('created_at', { ascending: false }).limit(50);
+    if (generation !== submissionNotificationsGeneration || currentUser?.id !== userId) return;
+    if (error) {
+      status.textContent = statsCopy('Meldingen konden niet worden geladen.', 'Notifications could not be loaded.');
+      list.replaceChildren();
+      return;
+    }
+    list.innerHTML = (data || []).map(item => {
+      const date = item.created_at ? new Date(item.created_at).toLocaleString(window.NettoI18n?.locale() === 'nl' ? 'nl-NL' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+      return `<li class="profile-notification${item.read ? '' : ' is-unread'}"><span>${escapeHtml(submissionNotificationText(item))}</span><time>${escapeHtml(date)}</time></li>`;
+    }).join('');
+    status.textContent = data?.length ? '' : statsCopy('Je hebt nog geen meldingen.', 'You have no notifications yet.');
+  }
 
   async function checkSubmissionNotifications() {
     if (!supabaseClient || !currentUser) return;
+    const userId = currentUser.id;
+    const generation = submissionNotificationsGeneration;
     // Loopt er al een check? Dan na afloop nog één keer, zodat een rij die
     // tijdens de query binnenkwam niet tussen wal en schip valt.
     if (submissionNotificationsRunning) { submissionNotificationsAgain = true; return; }
@@ -106,34 +152,37 @@
       const { data, error } = await supabaseClient
         .from('user_notifications')
         .select('id, type, message, created_at')
+        .eq('user_id', userId)
         .eq('read', false)
         .order('created_at', { ascending: true })
         .limit(20);
-      if (error || !data || !data.length) return;
+      if (generation !== submissionNotificationsGeneration || currentUser?.id !== userId || error || !data || !data.length) return;
       let getoond = 0;
       for (const n of data) {
         const key = String(n.id);
         const isNieuw = !submissionNotificationsSeen.has(key);
         const accepted = n.type === 'submission_accepted';
         const denied = n.type === 'submission_denied';
-        // Nooit een berg toasts stapelen: maximaal vijf per ronde tonen, de
-        // rest wordt stil als gelezen gemarkeerd.
-        if (isNieuw && getoond < 5) {
+        // Beperk stapelen tot vijf, maar laat de rest ongelezen voor de volgende ronde.
+        if (isNieuw && getoond >= 5) break;
+        if (isNieuw) {
           showNoticeToast(
-            n.message,
-            accepted ? '🎉' : denied ? '📮' : '💡',
+            submissionNotificationText(n),
+            '',
             accepted
               ? statsCopy('Inzending geaccepteerd', 'Submission approved')
               : denied
                 ? statsCopy('Inzending beoordeeld', 'Submission reviewed')
                 : statsCopy('Nieuwe melding', 'New notification'));
           getoond++;
+          submissionNotificationsSeen.add(key);
         }
-        submissionNotificationsSeen.add(key);
-        await supabaseClient.from('user_notifications').update({ read: true }).eq('id', n.id);
+        if (generation !== submissionNotificationsGeneration || currentUser?.id !== userId) return;
+        await supabaseClient.from('user_notifications').update({ read: true }).eq('id', n.id).eq('user_id', userId);
       }
     } catch (e) { /* meldingen zijn niet-kritiek */ }
     finally {
+      if (generation !== submissionNotificationsGeneration) return;
       submissionNotificationsRunning = false;
       if (submissionNotificationsAgain) {
         submissionNotificationsAgain = false;
@@ -178,6 +227,7 @@
   }
 
   function stopSubmissionNotificationWatch() {
+    submissionNotificationsGeneration++;
     if (submissionNotificationsChannel && supabaseClient) {
       const channel = submissionNotificationsChannel;
       submissionNotificationsChannel = null;
@@ -323,3 +373,4 @@
   window.checkSubmissionNotifications = checkSubmissionNotifications;
   window.startSubmissionNotifications = startSubmissionNotifications;
   window.stopSubmissionNotifications = stopSubmissionNotificationWatch;
+  window.loadUserNotifications = loadUserNotifications;

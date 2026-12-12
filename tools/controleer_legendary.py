@@ -16,6 +16,16 @@ BAD_ENGLISH = re.compile(
     r'blue finfish|toughest pumpkin|finished in thousands|'
     r'rounded to|according to|approximately\s*\(|'
     r'how many kilometres is (?:lake baikal|lake victoria|the grand canyon)', re.I)
+TIJDGEVOELIGE_INHOUD = re.compile(
+    r'\b(?:age of (?:the )?(?:earth|sun|moon|stars?|universe)|how old (?:is|was) '
+    r'(?:the )?(?:earth|sun|moon|stars?|universe)|big bang|ice ages?|'
+    r'dinosaurs?|evolution(?:ary)?|fossils?|geology)\b|'
+    r'\b(?:million|billion|thousand)(?:s)?(?:\s+of)?\s+years?\b|'
+    r'\b(?:miljoen|miljard|duizend)(?:en)?\s+(?:van\s+)?jaar\b|'
+    r'\b(?:oerknal|ijstijden?|dinosaurussen?|evolutie|fossielen?|geologie)\b|'
+    r'\b(?:mya|myr|gya|gyr)\b|'
+    r'(?:leeftijd|ouderdom)\s+van\s+(?:de\s+)?(?:aarde|zon|maan|sterren?|heelal|universum)|'
+    r'(?:hoe\s+oud\s+is\s+(?:de\s+)?(?:aarde|zon|maan|het\s+heelal|het\s+universum))', re.I)
 
 
 def validate(data):
@@ -41,6 +51,12 @@ def validate(data):
         assert not BAD_ENGLISH.search(en), f'Known translation error: {en}'
         assert isinstance(edit.get('question_nl'), str) and edit['question_nl'].strip()
     puzzles = data['puzzles']
+    for puzzle in puzzles:
+        for question in puzzle['questions']:
+            text = ' '.join(str(question.get(field, '')) for field in
+                            ('question_nl', 'question_en', 'evidence_nl', 'evidence_en', 'source_url'))
+            if TIJDGEVOELIGE_INHOUD.search(text):
+                print(f"WAARSCHUWING tijdgevoelige inhoud controleren: {puzzle['id']} / {question['id']} / {question['question_nl']}")
     assert 0 < len(puzzles) <= data['requested_count'] == 100
     assert data['shortfall'] == 100 - len(puzzles)
     ids, qids, labels, english, facts, semantics = set(), set(), set(), set(), set(), set()
@@ -134,7 +150,8 @@ def validate(data):
             assert str(correction['withdrawn_puzzle_number']) in editorial['excluded_puzzles']
         accepted = {int(number) for number, decision in review['reconsidered'].items()
                     if decision['decision'] in ('behouden', 'verbeterd')}
-        assert {p['number'] for p in puzzles} == fixed | accepted
+        intentionally_excluded = {int(number) for number in editorial['excluded_puzzles']}
+        assert {p['number'] for p in puzzles} == (fixed | accepted) - intentionally_excluded
         original_puzzles = {p['number']: p for p in original['puzzles']}
         for puzzle in puzzles:
             baseline = original_puzzles[puzzle['number']]

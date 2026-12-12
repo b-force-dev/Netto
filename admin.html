@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/admin.css?v=2">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="data/netto_translations_en.js?v=59"></script>
-  <script src="js/i18n.js?v=88"></script>
+  <script src="js/i18n.js?v=89"></script>
   <script src="js/daily-photos.js?v=5"></script>
 </head>
 <body>
@@ -48,12 +48,9 @@
       </header>
       <p id="dashboardMessage" class="message" role="alert"></p>
       <section class="metric-grid">
-        <article class="metric"><span>Daily puzzles</span><strong id="dailyCount">—</strong></article>
-        <article class="metric"><span>Library puzzles</span><strong id="libraryCount">—</strong></article>
-        <article class="metric"><span>Users</span><strong id="userCount">—</strong></article>
-        <article class="metric"><span>User plays</span><strong id="playCount">—</strong></article>
-        <article class="metric"><span>Nieuwe reviews</span><strong id="reviewCount">—</strong></article>
-        <article class="metric"><span>Login events</span><strong id="loginCount">—</strong></article>
+        <article class="metric"><span>Spelers (geen telling)</span><strong id="userCount">—</strong></article>
+        <article class="metric"><span>Inzendingen</span><strong id="reviewCount">—</strong></article>
+        <article class="metric"><span>Dailies gepland tot</span><strong id="plannedThrough">—</strong></article>
       </section>
 
       <section class="panel" id="composerPanel">
@@ -121,7 +118,7 @@
         <div id="reviewList" class="review-list"><p class="muted-dark">Laden…</p></div>
       </section>
 
-      <section class="panel"><h2>Status</h2><p class="muted-dark">Dit dashboard leest alleen gegevens waarvoor jouw Supabase-tabellen en RLS-policies toegang geven. Een ontbrekende optionele tabel wordt als een streepje getoond.</p></section>
+      <section class="panel"><h2>Status</h2><p class="muted-dark">Het huidige toegangsbeleid laat alleen de eigen profielrij zien; daarom toont dit dashboard geen misleidend spelersaantal. Dit dashboard leest alleen overige gegevens waarvoor jouw Supabase-rechten toegang geven.</p></section>
     </section>
   </main>
 <script src="js/usage-admin.js?v=1"></script>
@@ -379,6 +376,7 @@
       const waarschuwing = dagenOver < 14
         ? ` ⚠ Nog ${dagenOver} aaneengesloten Daily-dag(en) vanaf vandaag. Eerste ontbrekende dag: ${cursor.toISOString().slice(0, 10)}. Vul de planning aan tot minstens 14 dagen.`
         : '';
+      $('plannedThrough').textContent = laatste || '—';
       $('composerIntro').textContent =
         `${(data || []).length} dailies in de database, ingepland tot ${laatste || '—'}. `
         + `Eerstvolgende vrije datum: ${nextFreeDate()}.${waarschuwing}`;
@@ -387,7 +385,8 @@
       renderScheduled(data || []);
       await loadComposerSource();
     } catch (err) {
-      $('composerIntro').innerHTML = `Kon de puzzels-tabel niet lezen: ${esc(err.message)}. Draai eerst <code>supabase/fix_daily_admin_schema.sql</code>.`;
+      $('plannedThrough').textContent = '—';
+      $('composerIntro').textContent = `Kon de planning niet laden: ${err.message}`;
       $('composerList').innerHTML = '';
       $('composerScheduled').innerHTML = '';
     }
@@ -472,11 +471,10 @@
     showDashboard(); $('identity').textContent = user.email || user.id;
     window.NettoUsageAdmin.load(client);
     window.NettoAdminDailyPractice.init(client);
-    if (!client) { ['dailyCount','libraryCount','userCount','playCount','reviewCount','loginCount'].forEach(id => $(id).textContent = '—'); return; }
-    const [daily, library, users, plays, reviews, logins] = await Promise.all(['puzzles','library_puzzles','profiles','user_plays','question_submissions','login_events'].map(tableCount));
-    const { data: playerRows, error } = await client.from('user_plays').select('user_id');
-    const unique = error ? null : new Set((playerRows || []).map(row => row.user_id)).size;
-    [$('dailyCount'),$('libraryCount'),$('userCount'),$('playCount'),$('reviewCount'),$('loginCount')].forEach((el,i) => el.textContent = [daily,library,users,plays,reviews,logins][i] ?? '—');
+    if (!client) { ['userCount','reviewCount','plannedThrough'].forEach(id => $(id).textContent = '—'); return; }
+    const reviews = await tableCount('question_submissions');
+    $('userCount').textContent = '—';
+    $('reviewCount').textContent = reviews ?? '—';
     loadSubmissions();
     initComposer();
     loadComposer();

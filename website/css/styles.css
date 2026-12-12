@@ -1255,3 +1255,11 @@
   .vraag-bron p { margin:8px 0; overflow-wrap:anywhere; }
   .vraag-bron a { display:inline-block; color:var(--ink); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
   .vraag-bron summary:focus-visible, .vraag-bron a:focus-visible { outline:2px solid currentColor; outline-offset:4px; border-radius:2px; }
+/* Meldingen in het profiel */
+.profile-notifications{margin:18px 0 20px;text-align:left}
+.profile-notifications h3{margin:0 0 8px;color:var(--bg-dark)}
+.profile-notifications-status{min-height:18px;margin:0 0 8px;color:#687080;font-size:13px}
+.profile-notifications-list{display:grid;gap:8px;max-height:240px;overflow:auto;margin:0;padding:0;list-style:none}
+.profile-notification{display:grid;gap:4px;padding:10px 12px;border:1px solid #e5e7ef;border-radius:8px;background:#fff;color:#25283a;font-size:13px}
+.profile-notification.is-unread{border-left:3px solid #252fb6;background:#f8f9fe}
+.profile-notification time{color:#687080;font-size:11px}
