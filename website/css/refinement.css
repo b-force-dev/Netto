@@ -496,6 +496,16 @@ textarea:focus-visible,
 
 .home-quick-card { min-height: 190px; }
 
+.home-quick-actions { grid-template-rows: auto; align-content: start; }
+.home-quick-archive {
+  min-height: 190px;
+  background: linear-gradient(145deg, #E8EAF6, #D8DCEE);
+  border-color: #D8DCEE;
+  color: #242747;
+}
+.home-quick-archive .home-section-label { color: #656B8F; }
+.home-quick-archive .home-quick-detail { opacity: .78; }
+
 .home-quick-card strong {
   margin-top: 38px;
   max-width: 250px;
@@ -1145,9 +1155,9 @@ body:has(#screen-puzzle.active, #libraryScreen.active, #breinkrakersScreen.activ
 }
 
 @media (max-width: 560px) {
-  .home-quick-actions { grid-auto-rows: 150px; }
-  .home-quick-card { min-height: 150px; }
-  .home-quick-card strong { margin-top: 28px; }
+  .home-quick-actions { grid-template-columns: 1fr; grid-auto-rows: 120px; }
+  .home-quick-card { min-height: 120px; }
+  .home-quick-card strong { margin-top: 18px; }
   .home-more { margin-top: 38px; }
   .home-more-card { grid-template-columns: 34px minmax(0, 1fr) auto; padding: 15px; }
   .home-more-icon { width: 34px; height: 34px; }
@@ -1243,6 +1253,10 @@ body:has(#screen-puzzle.active, #libraryScreen.active, #breinkrakersScreen.activ
 
 .home-modes { margin-top: 46px; }
 .home-modes-grid { gap: 14px; }
+.home-modes-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 860px) {
+  .home-modes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 .home-mode-card {
   min-height: 126px;

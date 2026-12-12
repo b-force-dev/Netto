@@ -465,7 +465,7 @@ function renderDailyArchive() {
       ? statsCopy('Het archief wordt geladen…', 'Loading the archive…')
       : DAILY_PUZZLES.length
         ? statsCopy('Geen dagpuzzels in deze maand.', 'No dailies in this month.')
-        : statsCopy('Het archief is nu niet bereikbaar. Speel intussen de Puzzels; die werken ook offline.', 'The archive is unavailable right now. Play the Puzzles meanwhile; they work offline too.');
+        : statsCopy('Het Daily Archive is tijdelijk niet bereikbaar. Speel intussen de Puzzels; die werken ook offline.', 'The Daily Archive is temporarily unavailable. Play the Puzzles meanwhile; they work offline too.');
     list.append(empty);
     if (!DAILY_PUZZLES.length && !loading) {
       const fallback = document.createElement('button');
