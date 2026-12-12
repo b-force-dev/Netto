@@ -496,7 +496,6 @@ textarea:focus-visible,
 
 .home-quick-card { min-height: 190px; }
 
-.home-quick-actions { grid-template-rows: auto; align-content: start; }
 .home-quick-archive {
   min-height: 190px;
   background: linear-gradient(145deg, #E8EAF6, #D8DCEE);
