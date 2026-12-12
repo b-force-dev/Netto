@@ -4,7 +4,7 @@
 
 Alle 300 oorspronkelijke Engelse teksten zijn geredigeerd, inclusief 14 ontbrekende teksten. Ook Nederlandse vragen zijn ingekort en verduidelijkt.
 Elke vraag maximaal eenmaal; varianten van hetzelfde onderwerp (bijvoorbeeld chromosomen en chromosomenparen) mogen naast elkaar bestaan.
-Speelantwoorden en sommen zijn ongewijzigd. Vervangvragen behouden hun eigen bankherkomst. De website laadt deze reeks niet; niets is gepubliceerd.
+Speelantwoorden en sommen zijn ongewijzigd. Vervangvragen behouden hun eigen bankherkomst. De website laadt deze bronselectie niet rechtstreeks. Ronde 1 is als Daily ingepland van 16-11-2026 t/m 15-12-2026; ronde 2 loopt van 16-12-2026 t/m 14-01-2027.
 
 | Nr. | Vragen | Som | Agents | Waarom |
 |---|---|---|---|---|
