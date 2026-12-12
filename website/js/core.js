@@ -150,6 +150,15 @@
     if (!supabaseClient || supabaseClient._authListenerSet) return;
     supabaseClient._authListenerSet = true;
     supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        document.getElementById('authLoggedInView').style.display = 'none';
+        document.getElementById('authFormView').style.display = 'none';
+        document.getElementById('authForgotView').style.display = 'none';
+        document.getElementById('authRecoveryErrorBox').style.display = 'none';
+        document.getElementById('authRecoveryView').style.display = 'block';
+        document.getElementById('modalAuth').classList.add('active');
+        return;
+      }
       if (event === 'SIGNED_OUT' || !session) {
         if (currentUser) {
           currentUser = null;
@@ -3143,8 +3152,49 @@
     btn.textContent = 'Verstuur resetlink';
   }
 
-  function handleLogout() {
-    if (supabaseClient) supabaseClient.auth.signOut();
+  async function handlePasswordRecovery(e) {
+    e.preventDefault();
+    const box = document.getElementById('authRecoveryErrorBox');
+    const password = document.getElementById('recoveryPassword').value;
+    if (password !== document.getElementById('recoveryPasswordConfirm').value) {
+      box.textContent = statsCopy('De wachtwoorden komen niet overeen.', 'The passwords do not match.');
+      box.style.display = 'block';
+      return;
+    }
+    if (!supabaseClient) {
+      box.textContent = statsCopy('De server is momenteel niet beschikbaar. Probeer het later opnieuw.', 'The server is unavailable. Please try again later.');
+      box.style.display = 'block';
+      return;
+    }
+    const button = e.submitter;
+    if (button) button.disabled = true;
+    box.style.display = 'none';
+    try {
+      const { error } = await supabaseClient.auth.updateUser({ password });
+      if (error) throw error;
+      document.getElementById('recoveryPassword').value = '';
+      document.getElementById('recoveryPasswordConfirm').value = '';
+      document.getElementById('authRecoveryView').style.display = 'none';
+      if (currentUser) document.getElementById('authLoggedInView').style.display = 'block';
+      else document.getElementById('authFormView').style.display = 'block';
+      closeAuthModal();
+      showNoticeToast(statsCopy('Je wachtwoord is gewijzigd.', 'Your password has been changed.'), '', statsCopy('Wachtwoord gewijzigd', 'Password changed'));
+    } catch (error) {
+      box.textContent = mapAuthError(error.message);
+      box.style.display = 'block';
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+
+  async function handleLogout() {
+    if (supabaseClient) {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) {
+        showNoticeToast(mapAuthError(error.message), '', statsCopy('Uitloggen mislukt', 'Sign out failed'));
+        return;
+      }
+    }
     currentUser = null;
     localStorage.removeItem('netto_user');
     leaderboardZichtbaar = true;   // standaard terug voor de volgende speler
