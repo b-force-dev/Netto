@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "octobass-length-cm",
-      "question_en": "How long is the Vuillaume octobass kept in the Musée de la Musique in Paris, in centimetres?",
-      "question_nl": "Hoe lang is de octobas van Vuillaume in het Musée de la Musique in Parijs, in centimeter?",
+      "question_en": "How long is the octobass, the giant double bass in the Musée de la Musique in Paris, in centimetres?",
+      "question_nl": "Hoe lang is de octobas, de reuzencontrabas in het Musée de la Musique in Parijs, in centimeter?",
       "answer": 348,
       "unit": "cm",
       "category": "Muziek",
@@ -15,7 +15,19 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: het exemplaar in het Musée de la Musique in Parijs, het enige overgebleven origineel van Vuillaume, 'measures 3.48 metres (11 ft 5 in) in length'; omgerekend 348 cm.",
       "explanation_en": "The only surviving original octobass by Jean-Baptiste Vuillaume is 3.48 metres long; a full-size double bass is much shorter.",
-      "explanation_nl": "De enige overgebleven originele octobas van Jean-Baptiste Vuillaume is 3,48 meter lang; een gewone contrabas is veel korter."
+      "explanation_nl": "De enige overgebleven originele octobas van Jean-Baptiste Vuillaume is 3,48 meter lang; een gewone contrabas is veel korter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "measures 3.48 metres (11 ft 5 in) in length",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (3,48 meter; centimeters zijn hier een gewone eenheid). Weinig spelers weten wat een octobas is. Daarom staat nu in de vraag dat het een reuzencontrabas is; 'van Vuillaume' staat in de uitleg.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How long is the Vuillaume octobass kept in the Musée de la Musique in Paris, in centimetres?",
+          "question_nl": "Hoe lang is de octobas van Vuillaume in het Musée de la Musique in Parijs, in centimeter?"
+        }
+      }
     },
     {
       "id": "albert-hall-organ-pipes",
@@ -29,19 +41,42 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: na de herbouw van 2002-2004 'the second-largest pipe organ in the British Isles with 9,997 pipes in 147 stops'.",
       "explanation_en": "After the rebuild of 2002 to 2004 the organ, known as the Voice of Jupiter, has 9,997 pipes in 147 stops.",
-      "explanation_nl": "Na de herbouw van 2002 tot 2004 heeft het orgel, bekend als de Voice of Jupiter, 9.997 pijpen in 147 registers."
+      "explanation_nl": "Na de herbouw van 2002 tot 2004 heeft het orgel, bekend als de Voice of Jupiter, 9.997 pijpen in 147 registers.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the second-largest pipe organ in the British Isles with 9,997 pipes in 147 stops",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Voorstelbaar en de schaal is onzeker; het antwoord ligt net onder de 10.000.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "albert-hall-seats",
-      "question_en": "How many seats does the Royal Albert Hall in London have?",
-      "question_nl": "Hoeveel zitplaatsen heeft de Royal Albert Hall in Londen?",
+      "question_en": "How many people is the Royal Albert Hall in London allowed to hold?",
+      "question_nl": "Hoeveel mensen mogen er tegelijk in de Royal Albert Hall in Londen?",
       "answer": 5272,
-      "unit": "zitplaatsen",
+      "unit": "mensen",
       "category": "Muziek",
       "why_uncertain": "Een beroemde concertzaal, maar de capaciteit van een ronde zaal met rangen en loges is lastig in te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Royal_Albert_Hall",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'It has a seating capacity of 5,272.'"
+      "evidence_nl": "Wikipedia: 'It has a seating capacity of 5,272.'",
+      "explanation_en": "The hall was designed for 8,000 people and has held as many as 12,000; safety rules now cap it at 5,272, including standing room in the Gallery.",
+      "explanation_nl": "De zaal is ontworpen voor 8.000 mensen en heeft er ooit 12.000 gehad; door veiligheidsregels is het maximum nu 5.272, met de staanplaatsen op de galerij erbij.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "It has a seating capacity of 5,272; verderop: the maximum permitted capacity is now 5,272 including standing in the Gallery",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina, maar die noemt het op de ene plek 'seating capacity' en op de andere 'maximum permitted capacity ... including standing in the Gallery'. Het zijn dus niet alleen zitplaatsen. Vraag omgezet naar het aantal mensen dat erin mag; uitleg toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many seats does the Royal Albert Hall in London have?",
+          "question_nl": "Hoeveel zitplaatsen heeft de Royal Albert Hall in Londen?",
+          "unit": "zitplaatsen"
+        }
+      }
     },
     {
       "id": "stalacpipe-stalactites",
@@ -55,12 +90,20 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'the selected thirty-seven naturally formed stalactites'.",
       "explanation_en": "Rubber mallets tap 37 selected stalactites, spread over about 3.5 acres of the caverns.",
-      "explanation_nl": "Rubberen hamertjes tikken op 37 uitgekozen druipstenen, verspreid over een deel van de grotten."
+      "explanation_nl": "Rubberen hamertjes tikken op 37 uitgekozen druipstenen, verspreid over een deel van de grotten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the selected thirty-seven naturally formed stalactites",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (één keer, voluit geschreven). Onbekend onderwerp, maar de vraag legt zichzelf uit en de schaal is echt onzeker.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "cage-aslsp-years",
       "question_en": "For how many years is John Cage's organ piece Organ²/ASLSP planned to be performed in Halberstadt, Germany?",
-      "question_nl": "Hoeveel jaar is de uitvoering van John Cages orgelstuk Organ²/ASLSP in Halberstadt in Duitsland gepland?",
+      "question_nl": "Hoeveel jaar moet de uitvoering van John Cages orgelstuk Organ²/ASLSP in Halberstadt in Duitsland duren?",
       "answer": 639,
       "unit": "jaar",
       "category": "Muziek",
@@ -69,7 +112,18 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The John Cage Organ Foundation Halberstadt decided to play the piece for 639 years'.",
       "explanation_en": "The performance started in 2001 and is planned to last 639 years, matching the time since the first documented organ in Halberstadt Cathedral.",
-      "explanation_nl": "De uitvoering begon in 2001 en is gepland voor 639 jaar, de tijd sinds het eerste vermelde orgel in de dom van Halberstadt."
+      "explanation_nl": "De uitvoering begon in 2001 en is gepland voor 639 jaar, de tijd sinds het eerste vermelde orgel in de dom van Halberstadt.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The John Cage Organ Foundation Halberstadt decided to play the piece for 639 years",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina; de uitvoering begon in 2001 en eindigt in 2640. Alleen de Nederlandse zin verbeterd ('is ... gepland' liep niet). Beste vraag van het bestand.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_nl": "Hoeveel jaar is de uitvoering van John Cages orgelstuk Organ²/ASLSP in Halberstadt in Duitsland gepland?"
+        }
+      }
     },
     {
       "id": "satie-vexations-repeats",
@@ -83,7 +137,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: opschrift 'In order to play the motif 840 times in succession...'; sinds de jaren 1960 meestal zo uitgelegd.",
       "explanation_en": "The inscription on the score is mostly read as an instruction to repeat the motif 840 times; the first marathon performance took place in New York in 1963.",
-      "explanation_nl": "Het opschrift in de partituur wordt meestal gelezen als de opdracht het motief 840 keer te herhalen; de eerste marathonuitvoering was in 1963 in New York."
+      "explanation_nl": "Het opschrift in de partituur wordt meestal gelezen als de opdracht het motief 840 keer te herhalen; de eerste marathonuitvoering was in 1963 in New York.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "In order to play the motif 840 times in succession (opschrift in de partituur); mostly interpreted as an instruction that the page of music should be played 840 times, although this may not have been Satie's intention",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. De bron zegt erbij dat het misschien niet Saties bedoeling was; dat staat al in de uitleg. Het getal zelf staat letterlijk in de partituur, dus de vraag is eerlijk.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "spem-in-alium-parts",
@@ -95,7 +157,15 @@
       "why_uncertain": "Een koorwerk met veel meer stemmen dan een gewoon koor; je weet niet hoe ver dat gaat.",
       "source_url": "https://en.wikipedia.org/wiki/Spem_in_alium",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'a 40-part Renaissance motet ... composed for eight choirs of five voices each'."
+      "evidence_nl": "Wikipedia: 'a 40-part Renaissance motet ... composed for eight choirs of five voices each'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "a 40-part Renaissance motet ... composed for eight choirs of five voices each; infobox: Scoring 40 voices a cappella",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Kennisvraag: wie het stuk kent, weet het antwoord, en wie het niet kent, heeft weinig houvast. Niet voor legendary.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "bosendorfer-imperial-keys",
@@ -109,7 +179,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'the Imperial Grand (Model 290), which has 97 keys (eight octaves)'.",
       "explanation_en": "The extra low keys were added after a commission by Ferruccio Busoni in 1909, to play an organ piece that reached below the standard keyboard.",
-      "explanation_nl": "De extra lage toetsen kwamen er in 1909 op verzoek van Ferruccio Busoni, die een orgelstuk wilde bewerken dat lager ging dan het gewone klavier."
+      "explanation_nl": "De extra lage toetsen kwamen er in 1909 op verzoek van Ferruccio Busoni, die een orgelstuk wilde bewerken dat lager ging dan het gewone klavier.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the Imperial Grand (Model 290), which has 97 keys (eight octaves)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Wie weet dat een piano 88 toetsen heeft, zit er snel dichtbij; de schaal is dus smal. Niet samen plannen met de bestaande vraag over de 88 toetsen van een gewone piano.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "stradivari-instruments",
@@ -123,7 +201,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'It is estimated that Stradivari produced 1,116 instruments, of which 960 were violins.'",
       "explanation_en": "The number is an estimate by researchers; 960 of the instruments were violins.",
-      "explanation_nl": "Het aantal is een schatting van onderzoekers; 960 van de instrumenten waren violen."
+      "explanation_nl": "Het aantal is een schatting van onderzoekers; 960 van de instrumenten waren violen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is estimated that Stradivari produced 1,116 instruments, of which 960 were violins; The Hills Violin Shop estimates that Stradivari produced 1,116 instruments",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat twee keer op de pagina, maar het is een schatting (van de vioolhandel Hill). De pagina noemt geen ander totaal en de uitleg zegt al dat het een schatting is; de vraag is daarmee eerlijk. Wel het zwakste punt van puzzel 1.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "tsar-bell-kg",
@@ -137,7 +223,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'weighing 201,924 kilograms (445,166 lb)'.",
       "explanation_en": "The bell cracked in a fire after it was cast and has never been rung.",
-      "explanation_nl": "De klok barstte bij een brand na het gieten en is nooit geluid."
+      "explanation_nl": "De klok barstte bij een brand na het gieten en is nooit geluid.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "weighing 201,924 kilograms (445,166 lb)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina, in kilogram; geen omrekening nodig. Voorstelbaar en moeilijk te schatten.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "musikverein-seats",
@@ -149,7 +243,15 @@
       "why_uncertain": "De Gouden Zaal is een van de beroemdste concertzalen, maar kleiner dan veel mensen denken.",
       "source_url": "https://en.wikipedia.org/wiki/Musikverein",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'It is 49 m long, 19 m wide, and 18 m high, and has 1,744 seats and standing room for 300.'"
+      "evidence_nl": "Wikipedia: 'It is 49 m long, 19 m wide, and 18 m high, and has 1,744 seats and standing room for 300.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "has 1,744 seats and standing room for 300; tabel: 1744 seats and c. 300 standing",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat twee keer op de pagina. Vierde vraag over zitplaatsen in een zaal; saaie statistiek met een smalle schaal.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "concertgebouw-main-hall-seats",
@@ -161,7 +263,15 @@
       "why_uncertain": "Veel mensen kennen de zaal van tv, maar het aantal plaatsen is lastig te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Royal_Concertgebouw",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'The Main Hall (Grote Zaal) seats 1,974.'"
+      "evidence_nl": "Wikipedia: 'The Main Hall (Grote Zaal) seats 1,974.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Main Hall (Grote Zaal) seats 1,974; infobox: 1,974 (Main Hall)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat twee keer op de pagina. Voor Nederlandse spelers herkenbaar. Het aantal stoelen kan bij een verbouwing veranderen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hollywood-bowl-capacity",
@@ -175,21 +285,44 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): 'Capacity 17,500'.",
       "explanation_en": "It is an outdoor amphitheatre; the figure is the capacity given for concerts.",
-      "explanation_nl": "Het is een openluchttheater; het getal is de capaciteit bij concerten."
+      "explanation_nl": "Het is een openluchttheater; het getal is de capaciteit bij concerten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "infobox: Capacity 17,500",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat alleen in de infobox, niet in de lopende tekst. De pagina noemt geen ander getal.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "bohemian-rhapsody-overdubs",
-      "question_en": "How many overdubs did some sections of Queen's Bohemian Rhapsody feature?",
-      "question_nl": "Uit hoeveel overdubs bestonden sommige delen van Bohemian Rhapsody van Queen?",
+      "question_en": "How many separate vocal recordings were layered to create the choir effect in Queen's Bohemian Rhapsody?",
+      "question_nl": "Hoeveel losse zangopnames zijn over elkaar gelegd voor het kooreffect in Bohemian Rhapsody van Queen?",
       "answer": 180,
-      "unit": "overdubs",
+      "unit": "zangopnames (overdubs)",
       "category": "Muziek",
       "why_uncertain": "Het operagedeelte klinkt als een heel koor, maar het is één klein viertal dat steeds opnieuw inzong.",
       "source_url": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The entire piece took three weeks to record, and in some sections featured 180 overdubs.'",
-      "explanation_en": "Brian May, Freddie Mercury and Roger Taylor reportedly sang their vocal parts for 10 to 12 hours a day; the tracks were bounced across eight generations of 24-track tape.",
-      "explanation_nl": "Brian May, Freddie Mercury en Roger Taylor zongen hun zangpartijen volgens verhalen 10 tot 12 uur per dag; de sporen werden over acht generaties 24-sporenband gekopieerd."
+      "explanation_en": "Brian May, Freddie Mercury and Roger Taylor sang their parts over and over; the result was 180 separate overdubs layered on top of each other.",
+      "explanation_nl": "Brian May, Freddie Mercury en Roger Taylor zongen hun partijen steeds opnieuw in; zo ontstonden 180 losse opnames (overdubs) die over elkaar zijn gelegd.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "in some sections featured 180 overdubs; The choir effect was created by having May, Mercury, and Taylor repeatedly sing their vocal parts, resulting in 180 separate overdubs",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat twee keer op de pagina. 'Overdubs in sommige delen' is vaktaal en vaag. De pagina zegt ook dat het kooreffect uit 180 losse zangopnames bestaat; daar is de vraag op omgezet.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many overdubs did some sections of Queen's Bohemian Rhapsody feature?",
+          "question_nl": "Uit hoeveel overdubs bestonden sommige delen van Bohemian Rhapsody van Queen?",
+          "unit": "overdubs",
+          "explanation_en": "Brian May, Freddie Mercury and Roger Taylor reportedly sang their vocal parts for 10 to 12 hours a day; the tracks were bounced across eight generations of 24-track tape.",
+          "explanation_nl": "Brian May, Freddie Mercury en Roger Taylor zongen hun zangpartijen volgens verhalen 10 tot 12 uur per dag; de sporen werden over acht generaties 24-sporenband gekopieerd."
+        }
+      }
     },
     {
       "id": "sydney-concert-hall-seats",
@@ -201,7 +334,15 @@
       "why_uncertain": "Je kent het gebouw van buiten, maar hoeveel mensen er in de grote zaal passen is niet te raden.",
       "source_url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'Concert Hall: With 2,679 seats, the home of the Sydney Symphony Orchestra'."
+      "evidence_nl": "Wikipedia: 'Concert Hall: With 2,679 seats, the home of the Sydney Symphony Orchestra'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Concert Hall: With 2,679 seats; infobox: Concert Hall 2,679",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat twee keer op de pagina. Geen duplicaat: de vragenbank heeft over dit gebouw alleen de dakpanelen en de hoogte (65 meter). Niet samen plannen met die vragen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "first-oscars-attendees",
@@ -213,7 +354,15 @@
       "why_uncertain": "De Oscars zijn nu wereldberoemd, maar de eerste uitreiking was een klein privédiner.",
       "source_url": "https://en.wikipedia.org/wiki/1st_Academy_Awards",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'a private dinner with 36 banquet tables, where 270 people attended, and tickets cost $5'."
+      "evidence_nl": "Wikipedia: 'a private dinner with 36 banquet tables, where 270 people attended, and tickets cost $5'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "270 people attended the event, which lasted 15 minutes; a private dinner with 36 banquet tables, where 270 people attended",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat twee keer op de pagina. Leuk contrast met de Oscaruitreiking van nu.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "russian-ark-take-minutes",
@@ -227,7 +376,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'using a one-take single 87-minute Steadicam sequence shot'.",
       "explanation_en": "The film was shot on 23 December 2001 in the Winter Palace of the Hermitage in one single take.",
-      "explanation_nl": "De film werd op 23 december 2001 in het Winterpaleis van de Hermitage in één opname gedraaid."
+      "explanation_nl": "De film werd op 23 december 2001 in het Winterpaleis van de Hermitage in één opname gedraaid.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a one-take single 87-minute Steadicam sequence shot; verderop: the film was completed at 90 minutes; infobox: Running time 96 minutes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt drie getallen voor bijna hetzelfde: een opname van 87 minuten, een film die na 90 minuten klaar was en een speelduur van 96 minuten. Niet eenduidig. Het is bovendien gewoon de lengte van een film die weinig spelers kennen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "russian-ark-rooms",
@@ -239,7 +396,15 @@
       "why_uncertain": "Je ziet een rondgang door een enorm museum, maar niemand weet hoeveel zalen er in één film passen.",
       "source_url": "https://en.wikipedia.org/wiki/Russian_Ark",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'The film displays 33 rooms of the museum, which are filled with a cast of over 2,000 actors and three orchestras.'"
+      "evidence_nl": "Wikipedia: 'The film displays 33 rooms of the museum, which are filled with a cast of over 2,000 actors and three orchestras.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The film displays 33 rooms of the museum, which are filled with a cast of over 2,000 actors and three orchestras",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Nichefilm; weinig spelers kennen hem. Weinig plezier.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "toy-story-frames",
@@ -253,7 +418,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The film required 800,000 machine hours and 114,240 frames of animation in total'.",
       "explanation_en": "The film had 1,561 shots and needed 800,000 machine hours; Pixar could render less than 30 seconds of film per day.",
-      "explanation_nl": "De film had 1.561 shots en vroeg 800.000 machine-uren; Pixar kon minder dan 30 seconden film per dag renderen."
+      "explanation_nl": "De film had 1.561 shots en vroeg 800.000 machine-uren; Pixar kon minder dan 30 seconden film per dag renderen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The film required 800,000 machine hours and 114,240 frames of animation in total",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Een slimme speler kan het uitrekenen (77 minuten keer 24 beeldjes per seconde); dat maakt de vraag juist leuk.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "titanic-film-budget",
@@ -265,7 +438,15 @@
       "why_uncertain": "Het was jarenlang de duurste film ooit, maar het precieze bedrag is een schaal waar je makkelijk naast zit.",
       "source_url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (infobox): 'Budget $200 million'."
+      "evidence_nl": "Wikipedia (infobox): 'Budget $200 million'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "infobox: Budget $200 million; tekst: with a production budget of $200 million; The filming costs reached $200 million",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat drie keer op de pagina. 'In miljoenen dollars' is hier de eenheid, geen telwijze. Rond getal en voor filmliefhebbers bekend; daarom niet hoger dan 3.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "titanic-film-tank-gallons",
@@ -279,7 +460,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'A horizon tank of 17 million US gallons (64 million litres) was built.'",
       "explanation_en": "The tank was built at a new studio near Rosarito, Mexico.",
-      "explanation_nl": "De tank werd gebouwd bij een nieuwe studio bij Rosarito in Mexico."
+      "explanation_nl": "De tank werd gebouwd bij een nieuwe studio bij Rosarito in Mexico.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "A horizon tank of 17 million US gallons (64 million litres) was built",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina, maar niet voorstelbaar: bijna geen speler buiten de Verenigde Staten heeft een beeld bij Amerikaanse gallons, en ook in liters (64 miljoen) kan niemand zo'n tank schatten. Het is bovendien een rond getal.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "star-wars-1977-budget",
@@ -291,24 +480,46 @@
       "why_uncertain": "Een van de grootste filmreeksen ooit begon met een verrassend klein budget.",
       "source_url": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (infobox): 'Budget $11 million'."
+      "evidence_nl": "Wikipedia (infobox): 'Budget $11 million'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the total budget eventually reached $11 million; infobox: Budget $11 million",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat in de infobox en in de tekst. De film begon met 8,3 miljoen; het eindbedrag is 11 miljoen. Verrassend laag, dus leuk.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "psycho-1960-budget",
       "question_en": "What was the budget of Alfred Hitchcock's Psycho (1960), in US dollars?",
       "question_nl": "Wat was het budget van Psycho (1960) van Alfred Hitchcock, in Amerikaanse dollars?",
-      "answer": 807000,
+      "answer": 806947,
       "unit": "dollar",
       "category": "Film",
       "why_uncertain": "Hitchcock maakte de film bewust goedkoop; het bedrag is toch lastig te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Psycho_(1960_film)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'shot ... on a tight budget of $807,000, from November 11, 1959, to February 1, 1960'."
+      "evidence_nl": "Wikipedia (inleiding): 'with a budget of US$806,947'; verderop afgerond: 'on a tight budget of $807,000'.",
+      "explanation_en": "The exact budget was $806,947; further down, the source rounds it to $807,000.",
+      "explanation_nl": "Het exacte budget was 806.947 dollar; verderop rondt de bron dat af op 807.000 dollar.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "with a budget of US$806,947 (inleiding); on a tight budget of $807,000 (verderop)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De pagina noemt twee getallen: 806.947 dollar in de inleiding en het afgeronde 807.000 dollar verderop. Het antwoord moet het exacte brongetal zijn. Antwoord gewijzigd van 807.000 naar 806.947; uitleg toegevoegd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "answer": 807000,
+          "evidence_nl": "Wikipedia: 'shot ... on a tight budget of $807,000, from November 11, 1959, to February 1, 1960'."
+        }
+      }
     },
     {
       "id": "logistics-film-hours",
-      "question_en": "How many hours long is the Swedish film Logistics (2012)?",
-      "question_nl": "Hoeveel uur duurt de Zweedse film Logistics (2012)?",
+      "question_en": "How many hours long is Logistics (2012), the longest film ever made?",
+      "question_nl": "Hoeveel uur duurt Logistics (2012), de langste film ooit gemaakt?",
       "answer": 857,
       "unit": "uur",
       "category": "Film",
@@ -316,8 +527,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Logistics_(film)",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'At 51,420 minutes (857 hours or 35 days and 17 hours), it is the longest film ever made.'",
-      "explanation_en": "It was first screened in Uppsala from 1 December 2012 to 6 January 2013.",
-      "explanation_nl": "De film werd voor het eerst vertoond in Uppsala, van 1 december 2012 tot 6 januari 2013."
+      "explanation_en": "The Swedish film runs for 51,420 minutes, more than 35 days; it was first shown in Uppsala from 1 December 2012 to 6 January 2013.",
+      "explanation_nl": "De Zweedse film duurt 51.420 minuten, ruim 35 dagen; hij werd voor het eerst vertoond in Uppsala, van 1 december 2012 tot 6 januari 2013.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "At 51,420 minutes (857 hours or 35 days and 17 hours), it is the longest film ever made",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Zonder hint denkt een speler aan een gewone film van twee uur. Daarom staat nu in de vraag dat het de langste film ooit is; 'Zweedse' staat in de uitleg.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many hours long is the Swedish film Logistics (2012)?",
+          "question_nl": "Hoeveel uur duurt de Zweedse film Logistics (2012)?",
+          "explanation_en": "It was first screened in Uppsala from 1 December 2012 to 6 January 2013.",
+          "explanation_nl": "De film werd voor het eerst vertoond in Uppsala, van 1 december 2012 tot 6 januari 2013."
+        }
+      }
     },
     {
       "id": "hollywood-sign-length-feet",
@@ -329,7 +554,15 @@
       "why_uncertain": "Het is overal te zien op foto's, maar de lengte van de hele tekst is lastig in te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Hollywood_Sign",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'Size 45 ft (13.7 m) tall, 450 ft (137.2 m) long'."
+      "evidence_nl": "Wikipedia: 'Size 45 ft (13.7 m) tall, 450 ft (137.2 m) long'.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "infobox: Size 45 ft (13.7 m) tall, 450 ft (137.2 m) long; tekst: spelled out \"HOLLYWOODLAND\" in 50-foot-tall (15.2 m) white uppercase letters in a word 450 feet (137.2 m) long",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Het antwoord past niet bij de vraag: in de tekst hoort 450 voet bij het oude bord HOLLYWOODLAND van dertien letters uit 1923. Het bord van nu heeft negen letters; de infobox noemt toch 450 voet, en de tekst bevestigt dat nergens voor het huidige bord. Niet eenduidig, en de eenheid voet zegt de meeste spelers weinig.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "peanuts-strips",
@@ -341,7 +574,15 @@
       "why_uncertain": "Hij tekende bijna vijftig jaar lang bijna elke dag, maar het totaal is een schaal die je moeilijk raadt.",
       "source_url": "https://en.wikipedia.org/wiki/Charles_M._Schulz",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'Over nearly 50 years, Schulz drew 17,897 published Peanuts strips.'"
+      "evidence_nl": "Wikipedia: 'Over nearly 50 years, Schulz drew 17,897 published Peanuts strips.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Over nearly 50 years, Schulz drew 17,897 published Peanuts strips",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina. Iedereen kent Snoopy, de schaal is onzeker en je kunt het beredeneren (bijna 50 jaar, elke dag één strip). Legendary-waardig.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "christie-detective-novels",
@@ -353,7 +594,15 @@
       "why_uncertain": "Ze schreef enorm veel, maar de meeste mensen noemen een veel lager of hoger aantal.",
       "source_url": "https://en.wikipedia.org/wiki/Agatha_Christie",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'known for her 66 detective novels and 14 short-story collections'."
+      "evidence_nl": "Wikipedia: 'known for her 66 detective novels and 14 short-story collections'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "known for her 66 detective novels and 14 short-story collections",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Bekende schrijfster; de schaal is redelijk smal.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "holmes-short-stories",
@@ -365,7 +614,15 @@
       "why_uncertain": "Iedereen kent Holmes, maar het aantal verhalen is een detail dat weinig mensen paraat hebben.",
       "source_url": "https://en.wikipedia.org/wiki/Arthur_Conan_Doyle",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'his four novels and fifty-six short stories about the fictional consulting detective Sherlock Holmes'; ook op de pagina Sherlock Holmes: 'four novels and 56 short stories'."
+      "evidence_nl": "Wikipedia: 'his four novels and fifty-six short stories about the fictional consulting detective Sherlock Holmes'; ook op de pagina Sherlock Holmes: 'four novels and 56 short stories'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "his four novels and fifty-six short stories about the fictional consulting detective Sherlock Holmes; Holmes was ultimately featured in a total of 56 short stories",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat twee keer op de pagina. Voor liefhebbers een kennisvraag, voor anderen goed te schatten.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "green-eggs-and-ham-words",
@@ -379,7 +636,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: Seuss schreef het boek na een weddenschap van $50 'using a vocabulary of 50 words'; 'the challenge of writing a book in 50 words is regarded as a success'.",
       "explanation_en": "Editor Bennett Cerf bet $50 that Seuss could not write an engaging book with only 50 different words.",
-      "explanation_nl": "Uitgever Bennett Cerf wedde om $50 dat Seuss geen boeiend boek kon schrijven met maar 50 verschillende woorden."
+      "explanation_nl": "Uitgever Bennett Cerf wedde om $50 dat Seuss geen boeiend boek kon schrijven met maar 50 verschillende woorden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "using a vocabulary of only 50 distinct words; the book was written using only 50 distinct words",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat vaak op de pagina. In Amerika een bekend weetje, daarbuiten is het boek weinig bekend. De weddenschap in de uitleg maakt het leuk.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "iliad-lines",
@@ -391,7 +656,15 @@
       "why_uncertain": "Je weet dat het een lang verhaalgedicht is, maar het aantal regels is niet te raden.",
       "source_url": "https://en.wikipedia.org/wiki/Iliad",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (infobox): 'Lines 15,693'."
+      "evidence_nl": "Wikipedia (infobox): 'Lines 15,693'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It contains 15,693 lines in its standard edition; infobox: Lines 15,693",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina, met de toevoeging \"in its standard edition\". Versregels tellen is weinig voorstelbaar; alleen omdat bijna iedereen de Ilias van naam kent, is de vraag bruikbaar. Niet voor legendary en niet samen plannen met de Odyssee, Dante of de bestaande vraag over de 24 boeken van de Ilias.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "odyssey-lines",
@@ -403,7 +676,15 @@
       "why_uncertain": "Je weet dat het een lang verhaalgedicht is, maar het aantal regels is niet te raden.",
       "source_url": "https://en.wikipedia.org/wiki/Odyssey",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (infobox): 'Lines 12109'."
+      "evidence_nl": "Wikipedia (infobox): 'Lines 12109'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The epic has 12 109 lines composed in dactylic hexameter; infobox: Lines 12 109",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina (geschreven als \"12 109\"). Zelfde soort vraag als de Ilias: bruikbaar omdat het werk bekend is, maar weinig plezier. Niet samen plannen met de Ilias of met de bestaande Odyssee-vragen (24 boeken, 10 jaar).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "aeneid-lines",
@@ -415,7 +696,15 @@
       "why_uncertain": "Het Romeinse epos is lang, maar het precieze aantal regels weet bijna niemand.",
       "source_url": "https://en.wikipedia.org/wiki/Aeneid",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (infobox): 'Lines 9,896'."
+      "evidence_nl": "Wikipedia (infobox): 'Lines 9,896'.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the Aeneid comprises 9,896 lines in dactylic hexameter; infobox: Lines 9,896",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Getal staat op de pagina, maar niet voorstelbaar: de meeste spelers kennen de Aeneis niet en hebben geen houvast voor een aantal versregels. Het is bovendien de vierde vraag van precies dit soort.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "divine-comedy-lines",
@@ -427,7 +716,15 @@
       "why_uncertain": "Je weet dat het uit drie delen bestaat, maar het aantal regels is moeilijk te raden.",
       "source_url": "https://en.wikipedia.org/wiki/Divine_Comedy",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'The Divine Comedy is composed of 14,233 lines that are divided into three cantiche'."
+      "evidence_nl": "Wikipedia: 'The Divine Comedy is composed of 14,233 lines that are divided into three cantiche'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Divine Comedy is composed of 14,233 lines that are divided into three cantiche",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Bekend werk, maar versregels tellen geeft weinig plezier. Niet samen plannen met de Ilias, de Odyssee of de bestaande vraag over de 34 zangen van de Inferno.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "kalevala-verses",
@@ -441,7 +738,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The version most commonly known today was first published in 1849 and consists of 22,795 verses'.",
       "explanation_en": "The first version of 1835, the Old Kalevala, had 12,078 verses.",
-      "explanation_nl": "De eerste versie uit 1835, de Oude Kalevala, had 12.078 verzen."
+      "explanation_nl": "De eerste versie uit 1835, de Oude Kalevala, had 12.078 verzen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The version most commonly known today was first published in 1849 and consists of 22,795 verses; Old Kalevala (1835): 12,078 verses; verkorte uitgave (1862): 9,732 verses",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Niet voorstelbaar: bijna geen speler buiten Finland kent de Kalevala. De vraag kan ook niet zonder 'de versie uit 1849', want de pagina noemt drie versies met elk een ander aantal verzen (12.078, 22.795 en 9.732).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "beowulf-lines",
@@ -453,19 +758,42 @@
       "why_uncertain": "Het is een kort epos vergeleken met Homerus, maar het aantal regels weet niemand zomaar.",
       "source_url": "https://en.wikipedia.org/wiki/Beowulf",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'an epic ... consisting of 3,182 alliterative lines'."
+      "evidence_nl": "Wikipedia: 'an epic ... consisting of 3,182 alliterative lines'.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "consisting of 3,182 alliterative lines; infobox: Length c. 3182 lines",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Niet voorstelbaar: weinig spelers kennen Beowulf en een aantal versregels zegt hun niets. De infobox zet er zelf \"c.\" (ongeveer) voor.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "johnson-dictionary-words",
-      "question_en": "How many words are in the word list of the first edition of Samuel Johnson's Dictionary of the English Language?",
-      "question_nl": "Hoeveel woorden telt de woordenlijst van de eerste uitgave van Samuel Johnsons Dictionary of the English Language?",
+      "question_en": "How many words are listed in Samuel Johnson's Dictionary of the English Language of 1755?",
+      "question_nl": "Hoeveel trefwoorden telt het Engelse woordenboek van Samuel Johnson uit 1755?",
       "answer": 42773,
-      "unit": "woorden",
+      "unit": "trefwoorden",
       "category": "Boeken",
       "why_uncertain": "Het eerste grote Engelse woordenboek is verrassend klein vergeleken met woordenboeken van nu.",
       "source_url": "https://en.wikipedia.org/wiki/A_Dictionary_of_the_English_Language",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'This first edition of the dictionary contained a 42,773-word list'."
+      "evidence_nl": "Wikipedia: 'This first edition of the dictionary contained a 42,773-word list'.",
+      "explanation_en": "The first edition of A Dictionary of the English Language (1755) contained a list of 42,773 words; later editions added only a few more.",
+      "explanation_nl": "De eerste uitgave van A Dictionary of the English Language (1755) had een lijst van 42.773 woorden; in latere uitgaven kwamen er maar een paar bij.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "This first edition of the dictionary contained a 42,773-word list, to which only a few more were added in subsequent editions",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. 'Word list of the first edition' is een telwijze in de vraag. De uitgave is nu aangeduid met het jaartal 1755; de rest staat in de uitleg. Samuel Johnson is buiten Engeland weinig bekend, maar woorden in een woordenboek zijn goed voorstelbaar.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many words are in the word list of the first edition of Samuel Johnson's Dictionary of the English Language?",
+          "question_nl": "Hoeveel woorden telt de woordenlijst van de eerste uitgave van Samuel Johnsons Dictionary of the English Language?",
+          "unit": "woorden"
+        }
+      }
     },
     {
       "id": "artamene-words",
@@ -477,7 +805,15 @@
       "why_uncertain": "Een roman die zo lang is dat bijna niemand hem leest; de omvang is nauwelijks voor te stellen.",
       "source_url": "https://en.wikipedia.org/wiki/Artam%C3%A8ne",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'At 1,954,300 words, it is considered one of the longest novels ever written.'"
+      "evidence_nl": "Wikipedia: 'At 1,954,300 words, it is considered one of the longest novels ever written.'",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "At 1,954,300 words, it is considered one of the longest novels ever published; infobox: Pages 13,095",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Niet voorstelbaar: niemand kent deze roman en bijna niemand heeft een beeld bij een aantal woorden. Het getal is één telling uit één bron en ziet er nauwkeuriger uit dan het is. Het aantal bladzijden uit de infobox (13.095) zou een betere vraag zijn, maar dat is een nieuwe vraag.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "kangxi-characters",
@@ -491,7 +827,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The supplemented dictionary contains 47,035 distinct character entries, in addition to 1,995 graphical variants'.",
       "explanation_en": "This is the supplemented edition of the dictionary published in 1716; with 1,995 graphical variants the total is 49,030 different characters.",
-      "explanation_nl": "Dit is de aangevulde uitgave van het woordenboek uit 1716; met 1.995 grafische varianten komt het totaal op 49.030 verschillende tekens."
+      "explanation_nl": "Dit is de aangevulde uitgave van het woordenboek uit 1716; met 1.995 grafische varianten komt het totaal op 49.030 verschillende tekens.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The supplemented dictionary contains 47,035 distinct character entries, in addition to 1,995 graphical variants, giving a total of 49,030 different characters; inleiding: containing 47,043 character entries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt drie getallen: 47.043 in de inleiding, 47.035 'distinct character entries' verderop en 49.030 tekens in totaal. De vraag kan niet zonder de telwijze 'verschillende tekenvermeldingen'. Niet eenduidig.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "yongle-volumes",
@@ -505,7 +849,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'It comprised 22,937 manuscript rolls or chapters, in 11,095 volumes'.",
       "explanation_en": "Besides 11,095 volumes the work had 22,937 manuscript rolls and used 370 million Chinese characters.",
-      "explanation_nl": "Naast 11.095 delen telde het werk 22.937 handschriftrollen en gebruikte het 370 miljoen Chinese tekens."
+      "explanation_nl": "Naast 11.095 delen telde het werk 22.937 handschriftrollen en gebruikte het 370 miljoen Chinese tekens.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It comprised 22,937 manuscript rolls in 11,095 volumes",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat twee keer op de pagina. Onbekend onderwerp, maar een encyclopedie in duizenden delen is goed voorstelbaar.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "oed-second-edition-entries",
@@ -519,12 +871,20 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'second edition, 1989 ... printed in 20 volumes, comprising 291,500 entries in 21,730 pages'.",
       "explanation_en": "The online dictionary has since grown to more than half a million entries; the question concerns the printed second edition.",
-      "explanation_nl": "Het online woordenboek is intussen gegroeid tot meer dan een half miljoen vermeldingen; de vraag gaat over de gedrukte tweede uitgave."
+      "explanation_nl": "Het online woordenboek is intussen gegroeid tot meer dan een half miljoen vermeldingen; de vraag gaat over de gedrukte tweede uitgave.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "printed in 20 volumes, comprising 291,500 entries in 21,730 pages; verderop: with 21,730 pages, 290,500 entries, and 59 million words of text",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron spreekt zichzelf tegen: 291.500 trefwoorden in de inleiding en 290.500 trefwoorden verderop, voor dezelfde uitgave. De vraag heeft ook veel uitleg nodig (gedrukt, tweede uitgave, 1989).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "codex-gigas-length-cm",
-      "question_en": "How long is the Codex Gigas, the 'Devil's Bible', in centimetres?",
-      "question_nl": "Hoe lang is de Codex Gigas, de 'duivelsbijbel', in centimeter?",
+      "question_en": "How long is the Codex Gigas ('Devil's Bible'), the largest medieval manuscript in the world, in centimetres?",
+      "question_nl": "Hoe lang is de Codex Gigas ('duivelsbijbel'), het grootste middeleeuwse handschrift ter wereld, in centimeter?",
       "answer": 92,
       "unit": "cm",
       "category": "Boeken",
@@ -533,7 +893,19 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'the largest extant medieval illuminated manuscript in the world, at a length of 92 cm (36 in)'.",
       "explanation_en": "The book is 92 cm long, 50 cm wide and 22 cm thick and weighs 74.8 kg.",
-      "explanation_nl": "Het boek is 92 cm lang, 50 cm breed en 22 cm dik en weegt 74,8 kg."
+      "explanation_nl": "Het boek is 92 cm lang, 50 cm breed en 22 cm dik en weegt 74,8 kg.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "the largest extant medieval illuminated manuscript in the world, at a length of 92 cm (36 in); At 92 cm (36 in) long, 50 cm (20 in) wide and 22 cm (8.7 in) thick",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat twee keer op de pagina. Wie het boek niet kent, schat de maat van een gewoon boek. Daarom staat nu in de vraag dat het het grootste middeleeuwse handschrift ter wereld is.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How long is the Codex Gigas, the 'Devil's Bible', in centimetres?",
+          "question_nl": "Hoe lang is de Codex Gigas, de 'duivelsbijbel', in centimeter?"
+        }
+      }
     },
     {
       "id": "book-of-kells-pages",
@@ -547,7 +919,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): 'Length 340 folios, 680 pages'.",
       "explanation_en": "The manuscript has 340 folios (leaves); each leaf has two sides, so 680 pages.",
-      "explanation_nl": "Het handschrift heeft 340 folio's (bladen); elk blad heeft twee zijden, dus 680 bladzijden."
+      "explanation_nl": "Het handschrift heeft 340 folio's (bladen); elk blad heeft twee zijden, dus 680 bladzijden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The manuscript today comprises 340 leaves or folios; the recto and verso of each leaf total 680 pages; infobox: 340 folios, 680 pages",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat drie keer op de pagina. Beroemd boek, maar een aantal bladzijden is een gewone vraag.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "klencke-atlas-height-cm",
@@ -561,7 +941,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'it is 1.75 metres (5 ft 9 in) tall by 1.9 metres (6 ft 3 in) wide when open'; omgerekend 175 cm.",
       "explanation_en": "The atlas is 1.75 metres tall and 1.9 metres wide when open; the British Library needed six people to carry it.",
-      "explanation_nl": "De atlas is 1,75 meter hoog en 1,9 meter breed als hij openligt; de British Library had zes mensen nodig om hem te dragen."
+      "explanation_nl": "De atlas is 1,75 meter hoog en 1,9 meter breed als hij openligt; de British Library had zes mensen nodig om hem te dragen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "it is 1.75 metres (5 ft 9 in) tall by 1.9 metres (6 ft 3 in) wide when open",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (1,75 meter; centimeters zijn hier een gewone eenheid, zoals bij een lichaamslengte). Een boek zo groot als een mens: sterk beeld.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "long-room-oldest-books",
@@ -573,7 +961,15 @@
       "why_uncertain": "Een beroemde bibliotheekzaal met boekenwanden tot aan het plafond; het aantal boeken is een schaal die je moeilijk raadt.",
       "source_url": "https://en.wikipedia.org/wiki/Library_of_Trinity_College_Dublin",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'The 65-metre-long (213 ft) main chamber of the Old Library, the Long Room ... houses 200,000 of the Library's oldest books.'"
+      "evidence_nl": "Wikipedia: 'The 65-metre-long (213 ft) main chamber of the Old Library, the Long Room ... houses 200,000 of the Library's oldest books.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "houses 200,000 of the Library's oldest books",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Rond getal. Niet samen plannen met de lengte van dezelfde zaal (zelfde zin in de bron).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "long-room-length-m",
@@ -585,7 +981,15 @@
       "why_uncertain": "Je kent de foto's van de eindeloze zaal, maar niemand weet hoe lang hij echt is.",
       "source_url": "https://en.wikipedia.org/wiki/Library_of_Trinity_College_Dublin",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'The 65-metre-long (213 ft) main chamber of the Old Library, the Long Room'."
+      "evidence_nl": "Wikipedia: 'The 65-metre-long (213 ft) main chamber of the Old Library, the Long Room'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The 65-metre-long (213 ft) main chamber of the Old Library, the Long Room",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. De naam 'Long Room' helpt de speler al een beetje. Niet samen plannen met de boeken in dezelfde zaal.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "admont-library-length-m",
@@ -597,7 +1001,15 @@
       "why_uncertain": "Een barokke zaal die bekendstaat als de grootste kloosterbibliotheek ter wereld; je weet niet hoe groot.",
       "source_url": "https://en.wikipedia.org/wiki/Admont_Abbey",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'It is 70 metres long, 14 metres wide and 13 metres high.'"
+      "evidence_nl": "Wikipedia: 'It is 70 metres long, 14 metres wide and 13 metres high.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is 70 metres long, 14 metres wide and 13 metres high",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Bijna dezelfde vraag als de Long Room (65 meter) en een minder bekende plek. Weinig plezier.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hobbit-first-print-run",
@@ -609,7 +1021,15 @@
       "why_uncertain": "Het is een wereldberoemd boek, maar de eerste oplage was veel kleiner dan je zou denken.",
       "source_url": "https://en.wikipedia.org/wiki/The_Hobbit",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'published the first edition of The Hobbit on 21 September 1937 with a print run of 1,500 copies, which sold out by December'."
+      "evidence_nl": "Wikipedia: 'published the first edition of The Hobbit on 21 September 1937 with a print run of 1,500 copies, which sold out by December'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "published the first edition of The Hobbit on 21 September 1937 with a print run of 1,500 copies, which sold out by December",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Mooi contrast met de 100 miljoen exemplaren van nu.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "harry-potter-first-print-run",
@@ -623,7 +1043,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'Bloomsbury published Philosopher's Stone with an initial print run of 500 copies in hardback, three hundred of which were distributed to libraries.'",
       "explanation_en": "Of the 500 hardback copies, 300 went to libraries.",
-      "explanation_nl": "Van de 500 gebonden exemplaren gingen er 300 naar bibliotheken."
+      "explanation_nl": "Van de 500 gebonden exemplaren gingen er 300 naar bibliotheken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "an initial print run of 500 copies in hardback, three hundred of which were distributed to libraries",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Voor fans een bekend weetje, voor de rest een grote verrassing.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "alice-1865-first-printing",
@@ -637,7 +1065,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: '2,000 copies were printed by July, but Tenniel objected to their quality, and Carroll instructed Macmillan to halt publication'.",
       "explanation_en": "The first printing was withdrawn because illustrator Tenniel objected to the print quality; the book was reprinted later in 1865.",
-      "explanation_nl": "De eerste drukgang werd teruggehaald omdat illustrator Tenniel bezwaar had tegen de drukkwaliteit; het boek werd later in 1865 opnieuw gedrukt."
+      "explanation_nl": "De eerste drukgang werd teruggehaald omdat illustrator Tenniel bezwaar had tegen de drukkwaliteit; het boek werd later in 1865 opnieuw gedrukt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "2,000 copies were printed by July, but Tenniel objected to their quality",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. De tweede drukgang was ook 2.000 exemplaren, dus er is geen verwarring mogelijk. Derde vraag over een eerste oplage; rond getal.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "tintin-albums",
@@ -649,7 +1085,17 @@
       "why_uncertain": "Je kent de reeks, maar het exacte aantal albums is minder bekend dan je denkt.",
       "source_url": "https://en.wikipedia.org/wiki/The_Adventures_of_Tintin",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'The Adventures of Tintin ... is a series of 24 comic albums written and illustrated by Belgian cartoonist Hergé'."
+      "evidence_nl": "Wikipedia: 'The Adventures of Tintin ... is a series of 24 comic albums written and illustrated by Belgian cartoonist Hergé'.",
+      "explanation_en": "The series has 24 albums; the last one, Tintin and Alph-Art, was left unfinished and published in 1986, after Hergé's death.",
+      "explanation_nl": "De reeks telt 24 albums; het laatste, Kuifje en de Alfa-kunst, bleef onvoltooid en verscheen in 1986, na de dood van Hergé.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "a series of 24 comic albums; the twenty-four canonical Tintin comic albums; elders: the twenty-three completed Tintin albums",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Die noemt ook 23 voltooide albums: het 24e is onvoltooid en verscheen na de dood van Hergé. Daarom een uitleg toegevoegd; de vraag zelf is niet gewijzigd. Kennisvraag voor stripliefhebbers, weinig plezier.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "gutenberg-bible-pages",
@@ -661,7 +1107,15 @@
       "why_uncertain": "Het was het eerste grote gedrukte boek; je weet niet hoe omvangrijk het was.",
       "source_url": "https://en.wikipedia.org/wiki/Gutenberg_Bible",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'A single complete copy of the Gutenberg Bible has 1,288 pages (4×322 = 1288)'."
+      "evidence_nl": "Wikipedia: 'A single complete copy of the Gutenberg Bible has 1,288 pages (4×322 = 1288)'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "A single complete copy of the Gutenberg Bible has 1,288 pages (4×322 = 1288)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina, met de som erbij (322 vellen van vier bladzijden). Niet tegen een tweede bron gelegd.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "last-supper-width-cm",
@@ -675,7 +1129,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The Last Supper measures 460 cm × 880 cm (15 ft 1 in × 28 ft 10 in)'.",
       "explanation_en": "The painting is 460 cm tall and 880 cm wide.",
-      "explanation_nl": "De schildering is 460 cm hoog en 880 cm breed."
+      "explanation_nl": "De schildering is 460 cm hoog en 880 cm breed.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Last Supper measures 460 cm × 880 cm (15 ft 1 in × 28 ft 10 in); infobox: 460 cm × 880 cm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat twee keer op de pagina. Wereldberoemd werk en veel groter dan de meeste mensen denken. Past bij de bestaande vragen over de maten van de Mona Lisa.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "school-of-athens-width-cm",
@@ -689,7 +1151,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): 'Dimensions 500 cm × 770 cm (200 in × 300 in)'.",
       "explanation_en": "The fresco is 500 cm tall and 770 cm wide.",
-      "explanation_nl": "De fresco is 500 cm hoog en 770 cm breed."
+      "explanation_nl": "De fresco is 500 cm hoog en 770 cm breed.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "infobox: Dimensions 500 cm × 770 cm (200 in × 300 in)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat alleen in de infobox, niet in de lopende tekst. Tweede vraag over de breedte van een schildering.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "las-meninas-width-cm",
@@ -703,7 +1173,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): 'Dimensions 318 cm × 276 cm (125.2 in × 108.7 in)' (hoogte × breedte).",
       "explanation_en": "The canvas is 318 cm tall and 276 cm wide.",
-      "explanation_nl": "Het doek is 318 cm hoog en 276 cm breed."
+      "explanation_nl": "Het doek is 318 cm hoog en 276 cm breed.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "infobox: Dimensions 318 cm × 276 cm (125.2 in × 108.7 in)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat alleen in de infobox, niet in de lopende tekst. Derde vraag over de breedte van een schilderij; niet samen plannen met de andere twee.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "rijksmuseum-objects-on-display",
@@ -717,7 +1195,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The museum has on display 8,000 objects of art and history, from their total collection of one million objects'.",
       "explanation_en": "The museum shows 8,000 objects; its total collection is one million objects from the years 1200 to 2000.",
-      "explanation_nl": "Het museum toont 8.000 voorwerpen; de hele collectie telt een miljoen voorwerpen uit de jaren 1200 tot 2000."
+      "explanation_nl": "Het museum toont 8.000 voorwerpen; de hele collectie telt een miljoen voorwerpen uit de jaren 1200 tot 2000.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The museum has on display 8,000 objects of art and history; verderop: Around 8,000 objects are currently on display in the museum",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat twee keer op de pagina, de tweede keer met \"around\" ervoor. Het is een rond getal dat het museum zelf gebruikt en de pagina noemt geen ander getal; de vraag is daarmee eerlijk. Het aantal kan bij een herinrichting veranderen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "british-museum-collection",
@@ -731,7 +1217,15 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'Its permanent collection of eight million artefacts is the largest in the world.' (infobox: 'Approx. 8 million objects').",
       "explanation_en": "The collection is counted as eight million artefacts; only a small part is on display.",
-      "explanation_nl": "De collectie wordt geteld als acht miljoen voorwerpen; slechts een klein deel is te zien."
+      "explanation_nl": "De collectie wordt geteld als acht miljoen voorwerpen; slechts een klein deel is te zien.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Its permanent collection of eight million artefacts; infobox: Approx. 8 million objects; verderop: has grown to over 13 million objects at the British Museum; the eight million objects ... were further expanded by the addition of six million objects",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron spreekt zichzelf tegen: acht miljoen in de inleiding, \"ongeveer 8 miljoen\" in de infobox, maar verderop meer dan 13 miljoen en acht plus zes miljoen. Een collectie van miljoenen voorwerpen is ook niet voorstelbaar.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "rosetta-stone-kg",
@@ -744,13 +1238,25 @@
       "source_url": "https://en.wikipedia.org/wiki/Rosetta_Stone",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'It weighs approximately 760 kilograms (1,680 lb).'",
-      "explanation_en": "The stone is 112.3 cm high, 75.7 cm wide and 28.4 cm thick.",
-      "explanation_nl": "De steen is 112,3 cm hoog, 75,7 cm breed en 28,4 cm dik."
+      "explanation_en": "The weight is not an exact measurement: the source gives approximately 760 kilograms. The stone is 112.3 cm high, 75.7 cm wide and 28.4 cm thick.",
+      "explanation_nl": "Het gewicht is niet precies gemeten: de bron noemt ongeveer 760 kilogram. De steen is 112,3 cm hoog, 75,7 cm breed en 28,4 cm dik.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "It weighs approximately 760 kilograms (1,680 lb)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina, met \"approximately\" ervoor. Toch eerlijk: 760 is het enige gewicht dat de bron noemt en een speler schat hier in honderden kilo's. De vraag is niet gewijzigd; in de uitleg staat nu dat het een benadering is.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "explanation_en": "The stone is 112.3 cm high, 75.7 cm wide and 28.4 cm thick.",
+          "explanation_nl": "De steen is 112,3 cm hoog, 75,7 cm breed en 28,4 cm dik."
+        }
+      }
     },
     {
       "id": "faberge-imperial-eggs",
-      "question_en": "How many Imperial Easter eggs did Fabergé make for the Russian tsars?",
-      "question_nl": "Hoeveel keizerlijke paaseieren maakte Fabergé voor de Russische tsaren?",
+      "question_en": "How many Imperial Easter eggs did Fabergé deliver to the Russian tsars?",
+      "question_nl": "Hoeveel keizerlijke paaseieren leverde Fabergé aan de Russische tsaren?",
       "answer": 50,
       "unit": "eieren",
       "category": "Kunst",
@@ -758,8 +1264,22 @@
       "source_url": "https://en.wikipedia.org/wiki/Faberg%C3%A9_egg",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'of the 50 Imperial Easter eggs, 20 were given to the former and 30 to the latter'; tsaar Alexander III (10 eieren) en Nicolaas II (40 eieren).",
-      "explanation_en": "Alexander III ordered 10 of the Imperial Easter eggs and Nicholas II ordered 40; the firm made as many as 69 eggs in total.",
-      "explanation_nl": "Alexander III bestelde 10 van de keizerlijke paaseieren en Nicolaas II 40; het bedrijf maakte er in totaal maar liefst 69."
+      "explanation_en": "Fabergé delivered 50 Imperial Easter eggs: 10 to Alexander III and 40 to Nicholas II. Two more were designed but never delivered because of the revolution of 1917.",
+      "explanation_nl": "Fabergé leverde 50 keizerlijke paaseieren: 10 aan Alexander III en 40 aan Nicolaas II. Twee eieren zijn door de revolutie van 1917 nooit afgeleverd.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "the 50 Imperial Easter eggs; Of the 50 delivered imperial eggs, 44 have survived; elders: Two more Fabergé Easter Imperial eggs (bringing the total to 52) were designed but were not delivered",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De pagina noemt 50 geleverde keizerlijke eieren, maar ook 52 eieren 'made for the imperial family' (twee zijn nooit afgeleverd) en 69 eieren in totaal. 'Maakte' is dus niet eenduidig; vraag omgezet naar 'leverde'.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many Imperial Easter eggs did Fabergé make for the Russian tsars?",
+          "question_nl": "Hoeveel keizerlijke paaseieren maakte Fabergé voor de Russische tsaren?",
+          "explanation_en": "Alexander III ordered 10 of the Imperial Easter eggs and Nicholas II ordered 40; the firm made as many as 69 eggs in total.",
+          "explanation_nl": "Alexander III bestelde 10 van de keizerlijke paaseieren en Nicolaas II 40; het bedrijf maakte er in totaal maar liefst 69."
+        }
+      }
     },
     {
       "id": "faberge-eggs-alexander-iii",
@@ -771,7 +1291,15 @@
       "why_uncertain": "Hij begon de traditie; hoeveel eieren hij kreeg voor zijn dood is onbekend.",
       "source_url": "https://en.wikipedia.org/wiki/Faberg%C3%A9_egg",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'The eggs were commissioned for the Russian tsar Alexander III (10 eggs) and tsar Nicholas II (40 eggs) as Easter gifts'."
+      "evidence_nl": "Wikipedia: 'The eggs were commissioned for the Russian tsar Alexander III (10 eggs) and tsar Nicholas II (40 eggs) as Easter gifts'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The eggs were commissioned for the Russian tsar Alexander III (10 eggs) and tsar Nicholas II (40 eggs)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Het is een deel van de andere Fabergé-vraag en een klein getal; weinig plezier. Niet samen plannen met die vraag.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hermitage-buildings",
@@ -783,7 +1311,15 @@
       "why_uncertain": "Je denkt aan het Winterpaleis, maar het museum beslaat meer dan één gebouw.",
       "source_url": "https://en.wikipedia.org/wiki/Hermitage_Museum",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'The collections occupy a large complex of six historic buildings along Palace Embankment'."
+      "evidence_nl": "Wikipedia: 'The collections occupy a large complex of six historic buildings along Palace Embankment'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The collections occupy a large complex of six historic buildings along Palace Embankment; Of the six buildings in the main museum complex",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat drie keer op de pagina. Klein getal en een droge vraag; weinig plezier.",
+        "gekeurd_op": "2026-12-12"
+      }
     }
   ],
   "puzzles": [
@@ -835,7 +1371,15 @@
           "explanation_en": "The number is an estimate by researchers; 960 of the instruments were violins.",
           "explanation_nl": "Het aantal is een schatting van onderzoekers; 960 van de instrumenten waren violen."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Twee sterke vragen (Satie en Stradivari); Las Meninas is gewoon. Let op: de uitkomst 1.116 is een schatting van onderzoekers.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "cultuur-puzzel-02",
@@ -885,7 +1429,18 @@
           "explanation_en": "The film was shot on 23 December 2001 in the Winter Palace of the Hermitage in one single take.",
           "explanation_nl": "De film werd op 23 december 2001 in het Winterpaleis van de Hermitage in één opname gedraaid."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar de uitkomst is afgekeurd: de bron noemt voor Russian Ark 87, 90 en 96 minuten. Eén sterke vraag (druipstenen).",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "russian-ark-take-minutes"
+        ]
+      }
     },
     {
       "id": "cultuur-puzzel-03",
@@ -907,17 +1462,17 @@
         },
         {
           "id": "bohemian-rhapsody-overdubs",
-          "question_en": "How many overdubs did some sections of Queen's Bohemian Rhapsody feature?",
-          "question_nl": "Uit hoeveel overdubs bestonden sommige delen van Bohemian Rhapsody van Queen?",
+          "question_en": "How many separate vocal recordings were layered to create the choir effect in Queen's Bohemian Rhapsody?",
+          "question_nl": "Hoeveel losse zangopnames zijn over elkaar gelegd voor het kooreffect in Bohemian Rhapsody van Queen?",
           "answer": 180,
-          "unit": "overdubs",
+          "unit": "zangopnames (overdubs)",
           "category": "Muziek",
           "why_uncertain": "Het operagedeelte klinkt als een heel koor, maar het is één klein viertal dat steeds opnieuw inzong.",
           "source_url": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 'The entire piece took three weeks to record, and in some sections featured 180 overdubs.'",
-          "explanation_en": "Brian May, Freddie Mercury and Roger Taylor reportedly sang their vocal parts for 10 to 12 hours a day; the tracks were bounced across eight generations of 24-track tape.",
-          "explanation_nl": "Brian May, Freddie Mercury en Roger Taylor zongen hun zangpartijen volgens verhalen 10 tot 12 uur per dag; de sporen werden over acht generaties 24-sporenband gekopieerd."
+          "explanation_en": "Brian May, Freddie Mercury and Roger Taylor sang their parts over and over; the result was 180 separate overdubs layered on top of each other.",
+          "explanation_nl": "Brian May, Freddie Mercury en Roger Taylor zongen hun partijen steeds opnieuw in; zo ontstonden 180 losse opnames (overdubs) die over elkaar zijn gelegd."
         },
         {
           "id": "hollywood-sign-length-feet",
@@ -931,7 +1486,28 @@
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 'Size 45 ft (13.7 m) tall, 450 ft (137.2 m) long'."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar de uitkomst is afgekeurd: 450 voet hoort in de bron bij het oude bord HOLLYWOODLAND. Jammer, want de twee andere vragen zijn sterk (eerste Oscardiner en Bohemian Rhapsody). Tekst van de Queen-vraag bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "hollywood-sign-length-feet"
+        ],
+        "oud": {
+          "questions": [
+            {
+              "vraag": 2,
+              "question_en": "How many overdubs did some sections of Queen's Bohemian Rhapsody feature?",
+              "question_nl": "Uit hoeveel overdubs bestonden sommige delen van Bohemian Rhapsody van Queen?",
+              "unit": "overdubs"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "cultuur-puzzel-04",
@@ -979,7 +1555,15 @@
           "explanation_en": "The first printing was withdrawn because illustrator Tenniel objected to the print quality; the book was reprinted later in 1865.",
           "explanation_nl": "De eerste drukgang werd teruggehaald omdat illustrator Tenniel bezwaar had tegen de drukkwaliteit; het boek werd later in 1865 opnieuw gedrukt."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Drie eerste oplages, elk met een eigen bron: een mooi thema. Twee sterke vragen (The Hobbit en Harry Potter); Alice is gewoon. Wel drie ronde getallen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "cultuur-puzzel-05",
@@ -1012,13 +1596,13 @@
           "source_url": "https://en.wikipedia.org/wiki/Rosetta_Stone",
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 'It weighs approximately 760 kilograms (1,680 lb).'",
-          "explanation_en": "The stone is 112.3 cm high, 75.7 cm wide and 28.4 cm thick.",
-          "explanation_nl": "De steen is 112,3 cm hoog, 75,7 cm breed en 28,4 cm dik."
+          "explanation_en": "The weight is not an exact measurement: the source gives approximately 760 kilograms. The stone is 112.3 cm high, 75.7 cm wide and 28.4 cm thick.",
+          "explanation_nl": "Het gewicht is niet precies gemeten: de bron noemt ongeveer 760 kilogram. De steen is 112,3 cm hoog, 75,7 cm breed en 28,4 cm dik."
         },
         {
           "id": "logistics-film-hours",
-          "question_en": "How many hours long is the Swedish film Logistics (2012)?",
-          "question_nl": "Hoeveel uur duurt de Zweedse film Logistics (2012)?",
+          "question_en": "How many hours long is Logistics (2012), the longest film ever made?",
+          "question_nl": "Hoeveel uur duurt Logistics (2012), de langste film ooit gemaakt?",
           "answer": 857,
           "unit": "uur",
           "category": "Film",
@@ -1026,10 +1610,27 @@
           "source_url": "https://en.wikipedia.org/wiki/Logistics_(film)",
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 'At 51,420 minutes (857 hours or 35 days and 17 hours), it is the longest film ever made.'",
-          "explanation_en": "It was first screened in Uppsala from 1 December 2012 to 6 January 2013.",
-          "explanation_nl": "De film werd voor het eerst vertoond in Uppsala, van 1 december 2012 tot 6 januari 2013."
+          "explanation_en": "The Swedish film runs for 51,420 minutes, more than 35 days; it was first shown in Uppsala from 1 December 2012 to 6 January 2013.",
+          "explanation_nl": "De Zweedse film duurt 51.420 minuten, ruim 35 dagen; hij werd voor het eerst vertoond in Uppsala, van 1 december 2012 tot 6 januari 2013."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Twee sterke vragen (Steen van Rosetta en Logistics); de vleugel is gewoon. Kwetsbaar: de bron noemt het gewicht van de steen 'approximately 760'. Tekst van de Logistics-vraag bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 3,
+              "question_en": "How many hours long is the Swedish film Logistics (2012)?",
+              "question_nl": "Hoeveel uur duurt de Zweedse film Logistics (2012)?"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "cultuur-puzzel-06",
@@ -1075,7 +1676,18 @@
           "explanation_en": "The collection is counted as eight million artefacts; only a small part is on display.",
           "explanation_nl": "De collectie wordt geteld als acht miljoen voorwerpen; slechts een klein deel is te zien."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 0,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar de uitkomst is afgekeurd: de bron noemt voor het British Museum 8 miljoen, meer dan 13 miljoen en 8 plus 6 miljoen. Ook geen enkele sterke vraag.",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "british-museum-collection"
+        ]
+      }
     },
     {
       "id": "cultuur-puzzel-07",
@@ -1123,7 +1735,15 @@
           "explanation_en": "The painting is 460 cm tall and 880 cm wide.",
           "explanation_nl": "De schildering is 460 cm hoog en 880 cm breed."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "normaal",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Eén sterke vraag (Het Laatste Avondmaal); het Book of Kells en het budget van Titanic zijn gewoon.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "cultuur-puzzel-08",
@@ -1167,7 +1787,15 @@
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 'The eggs were commissioned for the Russian tsar Alexander III (10 eggs) and tsar Nicholas II (40 eggs) as Easter gifts'."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 0,
+        "tier": "geen",
+        "opmerking": "Som klopt en alle drie de vragen zijn bruikbaar, maar er is geen enkele sterke vraag (drie keer normaal mag nooit). De uitkomst is bovendien een klein getal dat een onderdeel is van de andere Fabergé-vraag.",
+        "gekeurd_op": "2026-12-12"
+      }
     }
   ]
 }
