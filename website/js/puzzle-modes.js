@@ -200,7 +200,7 @@
     document.querySelector('#' + prefix + 'PuzzleView .puzzel-hoofdactie')?.focus({ preventScroll: true });
   }
 
-  function renderPuzzleReview(prefix, puzzle, guesses, answers, factor, eerder = null) {
+  function renderPuzzleReview(prefix, puzzle, guesses, answers, factor, eerder = null, answerReveal = null) {
     const list = document.getElementById(prefix + 'QuestionList');
     list.replaceChildren();
     const summary = document.createElement('section');
@@ -219,7 +219,7 @@
       : libraryRating(factor);
     summary.append(label, score, detail);
     list.appendChild(summary);
-    if (prefix === 'library' && typeof mountAnswerReveal === 'function') {
+    if ((prefix === 'library' || answerReveal) && typeof mountAnswerReveal === 'function') {
       // Eén nabespreking: korte onthulling per vraag in de pagina zelf, met
       // uitleg en bron in de kaart. Terug en Volgende blijven gewoon staan.
       const labels = [1, 2, 3].map(i => puzzle['q' + i + '_label']);
@@ -227,7 +227,8 @@
         questions: labels, guesses, answers, operator: puzzle.operator || '×',
         units: labels.map(label => (typeof eenheidUit === 'function' ? eenheidUit(label) : '')),
         details: labels.map(label => (typeof maakBronBlok === 'function' ? maakBronBlok(label) : null)),
-        fast: true
+        fast: true,
+        ...(answerReveal || {})
       });
       return;
     }
