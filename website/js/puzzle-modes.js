@@ -11,7 +11,7 @@
       hoofdactie.type = 'button';
       hoofdactie.className = 'puzzel-hoofdactie' + (ingeleverd ? ' puzzel-verder' : '');
       hoofdactie.textContent = ingeleverd ? 'Speel meer puzzels →' : 'Controleer mijn score';
-      hoofdactie.onclick = ingeleverd ? () => openPuzzles() : () => submitPuzzleView(prefix);
+      hoofdactie.onclick = ingeleverd ? () => openLibraryScreen('library') : () => submitPuzzleView(prefix);
       navigatie.replaceChildren(hoofdactie);
       if (ingeleverd) navigatie.append(NettoShare.libraryButton());
       return;
@@ -28,7 +28,7 @@
       ? laatste ? statsCopy('Afronden →', 'Finish →') : statsCopy('Volgende puzzel →', 'Next puzzle →')
       : statsCopy('Controleer mijn score', 'Check my score');
     hoofdactie.onclick = ingeleverd
-      ? laatste ? () => bibliotheek ? openPuzzles() : openCatalogusLibrary() : () => verplaats(1)
+      ? laatste ? () => bibliotheek ? openLibraryScreen('library') : openCatalogusLibrary() : () => verplaats(1)
       : () => submitPuzzleView(prefix);
     navigatie.replaceChildren(hoofdactie);
     if (ingeleverd) navigatie.append(NettoShare.libraryButton());
@@ -37,7 +37,7 @@
       overslaan.type = 'button';
       overslaan.textContent = statsCopy('Overslaan →', 'Skip puzzle →');
       // Overslaan navigeert alleen: het levert geen antwoord of score in.
-      overslaan.onclick = laatste ? () => bibliotheek ? openPuzzles() : openCatalogusLibrary() : () => verplaats(1);
+      overslaan.onclick = laatste ? () => bibliotheek ? openLibraryScreen('library') : openCatalogusLibrary() : () => verplaats(1);
       navigatie.append(overslaan);
     }
   }
@@ -55,7 +55,7 @@
       button.onclick = actie;
       return button;
     };
-    const naarOverzicht = () => openPuzzles();
+    const naarOverzicht = () => openLibraryScreen('library');
     const naarVolgende = () => openLibraryPuzzle(volgende);
     const volgendeTekst = volgende
       ? statsCopy('Volgende puzzel', 'Next puzzle') + ' · #' + volgende.number + (volgende.difficulty !== huidige?.difficulty ? ' ' + libraryLevelName(volgende.difficulty) : '') + ' →'
@@ -139,12 +139,6 @@
     document.getElementById(prefix + 'Equation').style.display = 'none';
     const autoCalcNote = localStorage.getItem('netto_auto_calc_note_seen') === 'true' ? '' : `<div class="auto-calc-note" role="status" aria-live="polite">↳ ${statsCopy('Antwoorden worden automatisch berekend als de berekening klopt.', 'Answers are calculated automatically when the equation matches.')}</div>`;
     listEl.innerHTML = [[p.q1_label,p.q1_label_nl,p.q1_answer],[p.q2_label,p.q2_label_nl,p.q2_answer],[p.q3_label,p.q3_label_nl,p.q3_answer]].map((q,i) => `<div class="q-block"><label class="q-label" for="${prefix}Answer${i}">${statsCopy(q[1] || q[0] || 'Vraag niet beschikbaar', q[0] || 'Question unavailable')}</label><div class="input-wrapper"><input type="text" class="library-answer-input daily-style-input" id="${prefix}Answer${i}" name="netto-schatting-${i}" inputmode="numeric" pattern="[0-9]*" enterkeyhint="${i < 2 ? 'next' : 'done'}" placeholder="${statsCopy('Jouw schatting', 'Your estimate')}" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"></div></div>${i < 2 ? `<div class="connector"><div class="connector-line"></div><div class="connector-badge ${i === 1 ? 'eq' : ''}">${i === 0 ? (p.operator || '×') : '='}</div><div class="connector-line"></div></div>` : ''}`).join('') + autoCalcNote;
-    if ((p.categories || []).includes('Practice')) {
-      const hint = document.createElement('p');
-      hint.className = 'practice-hint';
-      hint.textContent = statsCopy('De som helpt je het moeilijke antwoord te vinden.', 'Use the equation to work out the harder answer.');
-      listEl.prepend(hint);
-    }
     if (autoCalcNote) localStorage.setItem('netto_auto_calc_note_seen', 'true');
     if (prefix === 'library') libraryActivePuzzle = p; else catalogusActivePuzzle = p;
     renderPuzzelfoto(listEl, p);
@@ -281,6 +275,8 @@
   }
 
   function openPuzzles() {
+    // Vanuit menu, startpagina of route: altijd de gewone bibliotheek, niet Practice.
+    if (selectedDifficulty === 'practice') selectedDifficulty = libraryView.difficulty;
     closeMenu(); openLibraryScreen('library');
   }
 
@@ -450,7 +446,7 @@
   function buildCatalogusData() {
     // Alle puzzels: 100 library + alle daily's, elk met bron-label en stabiele id.
     allCatalogusPuzzles = [
-      ...libraryPuzzles.map(p => ({ ...p, source: 'Puzzels' })),
+      ...libraryPuzzles.filter(p => p.difficulty !== 'practice').map(p => ({ ...p, source: 'Puzzels' })),
     ];
     // Alle losse vragen (3 per puzzel).
     allCatalogusVragen = [];
@@ -553,6 +549,12 @@
     document.getElementById('libraryPageKicker').textContent = isLibrary ? 'NETTO · PUZZELS' : 'NETTO · DAILY ARCHIVE';
     document.getElementById('libraryTitle').textContent = isLibrary ? 'Puzzels' : 'Daily Archive';
     document.getElementById('librarySubtitle').textContent = isLibrary ? 'Kies een moeilijkheid en speel alle puzzels.' : 'Elke dagpuzzel sinds dag één. Speel ze opnieuw.';
+    if (isLibrary && selectedDifficulty === 'practice') {
+      document.getElementById('libraryDifficulties').style.display = 'none';
+      document.getElementById('libraryPageKicker').textContent = statsCopy('NETTO · OEFENEN', 'NETTO · PRACTICE');
+      document.getElementById('libraryTitle').textContent = statsCopy('Oefenen', 'Practice');
+      document.getElementById('librarySubtitle').textContent = statsCopy('Twee makkelijke vragen helpen je de moeilijke te vinden.', 'Two easy questions help you find the hard one.');
+    }
     renderLibraryStats();
     if (mode === 'daily') renderDailyArchive();
     else {

@@ -884,7 +884,7 @@
     let results = [];
     if (statsMode === 'puzzles') {
       const plays = readStatsStorage('netto_library_plays', {});
-      results = libraryPuzzles.map(p => plays[p.id]).filter(Boolean);
+      results = libraryPuzzles.filter(p => p.difficulty !== 'practice').map(p => plays[p.id]).filter(Boolean);
     } else if (statsMode === 'brain') {
       const connectionKey = REBUILT_DATA.connection_edition ? 'netto_connection_progress_' + REBUILT_DATA.connection_edition : 'netto_connection_progress';
       const saved = readStatsStorage(connectionKey, {});
