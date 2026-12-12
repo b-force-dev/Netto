@@ -33,6 +33,9 @@ function saveLibraryView(patch) {
 }
 
 function getLibrarySet(level) { return libraryPuzzles.filter(p => p.difficulty === level); }
+// Practice staat los van de bibliotheek: eigen lijst, telt niet mee in de niveaus.
+function isPracticeView() { return selectedDifficulty === 'practice'; }
+function mainLibraryPuzzles() { return libraryPuzzles.filter(p => p.difficulty !== 'practice'); }
 function libraryPlayOf(plays, p) { return [plays[p.id], plays['library_' + p.id]].find(play => libraryFactorOf(play) !== null) || null; }
 function libraryPlayFor(p) { return libraryPlayOf(getSavedLibraryPlays(), p); }
 function libraryFactorOf(play) {
@@ -64,12 +67,14 @@ function libraryLevelSummary(level, plays = getSavedLibraryPlays()) {
   };
 }
 
-function libraryLevelName(level) { return window.NettoI18n?.locale() === 'nl' ? ({easy:'Makkelijk', intermediate:'Gemiddeld', hard:'Moeilijk', 'extremely-hard':'Zeer moeilijk'}[level] || 'Makkelijk') : (LIBRARY_DIFFICULTY_LABEL[level] || LIBRARY_DIFFICULTY_LABEL.easy); }
+function libraryLevelName(level) { if (level === 'practice') return statsCopy('Oefenen', 'Practice'); return window.NettoI18n?.locale() === 'nl' ? ({easy:'Makkelijk', intermediate:'Gemiddeld', hard:'Moeilijk', 'extremely-hard':'Zeer moeilijk'}[level] || 'Makkelijk') : (LIBRARY_DIFFICULTY_LABEL[level] || LIBRARY_DIFFICULTY_LABEL.easy); }
+function libraryCategoryName(category) { return category === 'Practice' ? statsCopy('Oefenen', 'Practice') : (window.NettoI18n?.t(category) || category); }
 
 // Volgende ongespeelde puzzel ná de huidige: eerst verder in hetzelfde niveau,
 // dan de niveaus erna, en pas daarna wat eerder in de lijst is overgeslagen.
 function nextUnplayedLibraryPuzzle(fromId = null, plays = getSavedLibraryPlays()) {
-  const ordered = LIBRARY_LEVELS.flatMap(level => getLibrarySet(level));
+  const fromPractice = libraryPuzzles.find(p => p.id === fromId)?.difficulty === 'practice' || isPracticeView();
+  const ordered = fromPractice ? getLibrarySet('practice') : LIBRARY_LEVELS.flatMap(level => getLibrarySet(level));
   if (!ordered.length) return null;
   const start = Math.max(0, ordered.findIndex(p => p.id === fromId) + 1);
   for (let step = 0; step < ordered.length; step++) {
@@ -85,7 +90,7 @@ function libraryContinueTarget(plays = getSavedLibraryPlays()) {
   let lastId = null;
   try { lastId = localStorage.getItem(LIBRARY_LAST_KEY); } catch (_) {}
   const last = libraryPuzzles.find(p => p.id === lastId);
-  if (last && !libraryPlayOf(plays, last)) return { puzzle: last, resume: true };
+  if (last && (last.difficulty === 'practice') === isPracticeView() && !libraryPlayOf(plays, last)) return { puzzle: last, resume: true };
   const inLevel = getLibrarySet(selectedDifficulty).find(p => !libraryPlayOf(plays, p));
   if (inLevel) return { puzzle: inLevel, resume: false };
   const elsewhere = nextUnplayedLibraryPuzzle(null, plays);
@@ -94,7 +99,7 @@ function libraryContinueTarget(plays = getSavedLibraryPlays()) {
 
 function randomUnplayedLibraryPuzzle(plays = getSavedLibraryPlays()) {
   const inLevel = getLibrarySet(selectedDifficulty).filter(p => !libraryPlayOf(plays, p));
-  const pool = inLevel.length ? inLevel : libraryPuzzles.filter(p => !libraryPlayOf(plays, p));
+  const pool = inLevel.length || isPracticeView() ? inLevel : mainLibraryPuzzles().filter(p => !libraryPlayOf(plays, p));
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
 }
 
@@ -102,14 +107,21 @@ function openLibraryPuzzle(puzzle) {
   if (!puzzle) return;
   if (puzzle.difficulty !== selectedDifficulty) {
     selectedDifficulty = puzzle.difficulty;
-    saveLibraryView({ difficulty: puzzle.difficulty });
+    if (LIBRARY_LEVELS.includes(puzzle.difficulty)) saveLibraryView({ difficulty: puzzle.difficulty });
   }
-  if (!document.getElementById('libraryScreen')?.classList.contains('active') || libraryMode !== 'library') openPuzzles();
+  if (!document.getElementById('libraryScreen')?.classList.contains('active') || libraryMode !== 'library') openLibraryScreen('library');
   playLibraryCard(puzzle.id);
 }
 
 function playRandomLibraryPuzzle() { openLibraryPuzzle(randomUnplayedLibraryPuzzle()); }
 function continueLibrary() { openLibraryPuzzle(libraryContinueTarget()?.puzzle); }
+
+function openPractice() {
+  closeMenu();
+  selectedDifficulty = 'practice';
+  saveLibraryView({ category: '', status: 'all', operator: '' });
+  openLibraryScreen('library');
+}
 
 function renderLibraryStats() {
   const stats = document.getElementById('libraryStats');
@@ -136,10 +148,12 @@ function renderLibraryStats() {
   }
   const plays = getSavedLibraryPlays();
   const level = libraryLevelSummary(selectedDifficulty, plays);
-  const allPlayed = libraryPuzzles.filter(p => libraryFactorOf(libraryPlayOf(plays, p)) !== null).length;
+  const main = mainLibraryPuzzles();
+  const allPlayed = main.filter(p => libraryFactorOf(libraryPlayOf(plays, p)) !== null).length;
   add(level.played + '/' + level.total, libraryLevelName(selectedDifficulty) + ' · ' + statsCopy('gespeeld', 'played'));
   add(level.accuracy === null ? '—' : level.accuracy + '% · ' + formatLibraryFactor(level.average), statsCopy('Gemiddelde nauwkeurigheid', 'Average accuracy'));
-  add(allPlayed + '/' + libraryPuzzles.length, statsCopy('Alle niveaus', 'All levels'));
+  if (isPracticeView()) { stats.style.gridTemplateColumns = 'repeat(2,1fr)'; return; }
+  add(allPlayed + '/' + main.length, statsCopy('Alle niveaus', 'All levels'));
   stats.style.gridTemplateColumns = 'repeat(3,1fr)';
 }
 
@@ -269,7 +283,7 @@ function ensureLibraryBrowse() {
   const categories = [...new Set(libraryPuzzles.flatMap(p => p.categories || []).filter(Boolean))].sort();
   ['', ...categories].forEach(value => {
     const option = document.createElement('option'); option.value = value;
-    option.textContent = value ? (window.NettoI18n?.t(value) || value) : statsCopy('Alle onderwerpen', 'All topics');
+      option.textContent = value ? libraryCategoryName(value) : statsCopy('Alle onderwerpen', 'All topics');
     category.append(option);
   });
   category.addEventListener('change', () => { saveLibraryView({category: category.value}); renderLibraryCards(); });
@@ -320,9 +334,10 @@ function updateLibraryBrowse(shown, total) {
     randomDetail.textContent = statsCopy('Willekeurige ongespeelde puzzel', 'Random unplayed puzzle');
     random.append(randomTitle, randomDetail);
   }
-  const all = libraryPuzzles.length && libraryPuzzles.every(p => libraryPlayOf(plays, p));
+  const main = isPracticeView() ? getLibrarySet('practice') : mainLibraryPuzzles();
+  const all = main.length && main.every(p => libraryPlayOf(plays, p));
   browse.querySelector('#libraryResultCount').textContent = all
-    ? statsCopy('Je hebt alle ' + libraryPuzzles.length + ' puzzels gespeeld. Speel ze gerust opnieuw als oefening.', 'You played all ' + libraryPuzzles.length + ' puzzles. Replay any of them for practice.')
+    ? statsCopy('Je hebt alle ' + main.length + ' puzzels gespeeld. Speel ze gerust opnieuw.', 'You played all ' + main.length + ' puzzles. Replay any of them.')
     : shown === total
       ? statsCopy(total + ' puzzels in ' + libraryLevelName(selectedDifficulty), total + ' puzzles in ' + libraryLevelName(selectedDifficulty))
       : statsCopy(shown + ' van ' + total + ' puzzels', shown + ' of ' + total + ' puzzles');
@@ -353,7 +368,7 @@ function libraryCardFor(p, plays) {
   const topic = document.createElement('span');
   topic.className = 'library-card-topic';
   const firstCategory = (p.categories || []).find(Boolean) || '';
-  topic.textContent = firstCategory ? (window.NettoI18n?.t(firstCategory) || firstCategory) : '';
+  topic.textContent = firstCategory ? libraryCategoryName(firstCategory) : '';
   const status = document.createElement('span');
   status.className = 'library-card-status';
   status.textContent = factor !== null
@@ -425,7 +440,7 @@ function playLibraryCard(id) {
   if (index < 0) return;
   libraryIndex = index;
   try { localStorage.setItem(LIBRARY_LAST_KEY, id); } catch (_) {}
-  if (libraryView.difficulty !== selectedDifficulty) saveLibraryView({ difficulty: selectedDifficulty });
+  if (libraryView.difficulty !== selectedDifficulty && LIBRARY_LEVELS.includes(selectedDifficulty)) saveLibraryView({ difficulty: selectedDifficulty });
   document.getElementById('libraryCardGrid').style.display = 'none';
   document.getElementById('libraryDifficulties').style.display = 'none';
   setLibraryBrowseVisible(false);
@@ -465,14 +480,14 @@ function renderDailyArchive() {
       ? statsCopy('Het archief wordt geladen…', 'Loading the archive…')
       : DAILY_PUZZLES.length
         ? statsCopy('Geen dagpuzzels in deze maand.', 'No dailies in this month.')
-        : statsCopy('Het archief is nu niet bereikbaar. Speel intussen de Puzzels; die werken ook offline.', 'The archive is unavailable right now. Play the Puzzles meanwhile; they work offline too.');
+        : statsCopy('Het Daily Archive is tijdelijk niet bereikbaar. Speel intussen de Puzzels; die werken ook offline.', 'The Daily Archive is temporarily unavailable. Play the Puzzles meanwhile; they work offline too.');
     list.append(empty);
     if (!DAILY_PUZZLES.length && !loading) {
       const fallback = document.createElement('button');
       fallback.type = 'button';
       fallback.className = 'daily-archive-fallback';
       fallback.textContent = statsCopy('Naar de Puzzels →', 'Go to Puzzles →');
-      fallback.addEventListener('click', () => openPuzzles());
+      fallback.addEventListener('click', () => openLibraryScreen('library'));
       list.append(fallback);
     }
     if (loading && !dailyArchiveWait) {
@@ -551,7 +566,7 @@ function renderDailyArchive() {
   function loadLibraryFromSupabase() {
     // De lokaal ingebedde, nieuw gegenereerde set is de volledige bron.
     // Geen merge met de oude Supabase-tabel: zo komen oude puzzels niet terug.
-    const localPuzzles = [...(REBUILT_DATA.library || []), ...(REBUILT_DATA.reserve || [])].map((p, i) => ({ ...normalizeLibraryPuzzle(p), id: p.id || `local-${i + 1}`, difficulty: p.difficulty || getPuzzleDifficulty(p) }));
+    const localPuzzles = [...(REBUILT_DATA.library || []), ...(REBUILT_DATA.reserve || []), ...(window.NETTO_PRACTICE_PUZZLES || [])].map((p, i) => ({ ...normalizeLibraryPuzzle(p), id: p.id || `local-${i + 1}`, difficulty: p.difficulty || getPuzzleDifficulty(p) }));
     const uniquePuzzles = new Map(localPuzzles.map(p => [p.id, p]));
     libraryPuzzles = [...uniquePuzzles.values()];
     renderLibraryCards();
@@ -608,7 +623,10 @@ function renderDailyArchive() {
         'This puzzle is no longer available. Go back to the overview and pick another.'));
       return;
     }
-    renderPuzzleView('library', p, `Puzzel ${libraryPuzzleNumber(selectedDifficulty, libraryIndex)}`);
+    const progressLabel = p.difficulty === 'practice'
+      ? statsCopy('Oefenen · ', 'Practice · ') + (p.number || libraryIndex + 1)
+      : `Puzzel ${libraryPuzzleNumber(selectedDifficulty, libraryIndex)}`;
+    renderPuzzleView('library', p, progressLabel);
   }
 
   function renderCatalogusPuzzleView() {
@@ -802,6 +820,7 @@ function renderDailyArchive() {
   window.startNextPuzzle = startNextPuzzle;
   window.openDailyPuzzles = openDailyPuzzles;
   window.openPuzzles = openPuzzles;
+  window.openPractice = openPractice;
   window.openCatalogusLibrary = openCatalogusLibrary;
   window.closeCatalogusScreen = closeCatalogusScreen;
   window.setCatalogusView = setCatalogusView;

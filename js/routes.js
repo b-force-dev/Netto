@@ -156,7 +156,7 @@
     if (route === 'puzzles') { openPuzzles(); return true; }
     if (route.startsWith('puzzles/')) {
       const number = Number(route.slice(8));
-      const puzzle = libraryPuzzles.find(item => item.number === number);
+      const puzzle = libraryPuzzles.find(item => item.number === number && item.difficulty !== 'practice');
       if (!puzzle) return false;
       selectedDifficulty = puzzle.difficulty;
       openPuzzles();
