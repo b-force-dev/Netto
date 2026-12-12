@@ -13,7 +13,15 @@
       "why_uncertain": "De toren is wereldberoemd, maar de exacte hoogte in centimeters is een detail dat weinig mensen paraat hebben.",
       "source_url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 55,86 m, omgerekend 5.586 cm."
+      "evidence_nl": "Wikipedia: 55,86 m, omgerekend 5.586 cm.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "55.86 metres (183 feet 3 inches) on the low side and 56.67 m on the high side",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: in puzzels/legendary/selectie_ronde2.json staat al 'Hoeveel meter hoog is de Scheve Toren van Pisa?' met antwoord 56. Dit is hetzelfde feit in een andere eenheid. De bron noemt bovendien twee hoogtes (55,86 meter aan de lage en 56,67 meter aan de hoge kant), dus zonder 'aan de lage kant' is de vraag niet eenduidig.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "pisa-bells",
@@ -25,7 +33,15 @@
       "why_uncertain": "Bezoekers zien de toren vooral van buiten; het aantal klokken in de klokkenkamer is een verborgen detail.",
       "source_url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: zeven klokken."
+      "evidence_nl": "Wikipedia: zeven klokken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "There are seven bells; Total number of bells: 7",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat twee keer op de pagina. Klein getal, maar een aardig weetje: één klok per toon van de toonladder.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "burj-concrete",
@@ -37,7 +53,15 @@
       "why_uncertain": "De toren is bekend, maar de hoeveelheid beton in de constructie is een schaal die je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 330.000 m³ beton."
+      "evidence_nl": "Wikipedia: 330.000 m³ beton.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "330,000 m3 (431,600 cu yd) of concrete",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "burj-steel",
@@ -49,7 +73,15 @@
       "why_uncertain": "Staal is onzichtbaar achter de gevel; de totale hoeveelheid is nauwelijks te raden.",
       "source_url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 55.000 t staal (rebar)."
+      "evidence_nl": "Wikipedia: 55.000 t staal (rebar).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "55,000 tonnes (61,000 short tons; 54,000 long tons) of steel rebar",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "burj-manhours",
@@ -61,7 +93,15 @@
       "why_uncertain": "De bouwtijd in jaren is bekend, maar het totale aantal gewerkte uren is een veel minder voorstelbare schaal.",
       "source_url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 22 miljoen manuren."
+      "evidence_nl": "Wikipedia: 22 miljoen manuren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "construction took 22 million man-hours",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "skytree-height",
@@ -73,7 +113,15 @@
       "why_uncertain": "De toren is hoger dan de meeste bekende wolkenkrabbers; de exacte hoogte blijft lastig te raden.",
       "source_url": "https://en.wikipedia.org/wiki/Tokyo_Skytree",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 634 m."
+      "evidence_nl": "Wikipedia: 634 m.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "634 m (2,080 ft)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Leuk voor de uitleg: de hoogte is expres gekozen, 6-3-4 klinkt in het Japans als Musashi, de oude naam van de streek.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "willis-height",
@@ -85,7 +133,15 @@
       "why_uncertain": "Het gebouw heeft een lange geschiedenis en meerdere namen; de hoogte wordt vaak verward met die van andere Chicago-torens.",
       "source_url": "https://en.wikipedia.org/wiki/Willis_Tower",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 442,3 m, afgerond 442 m."
+      "evidence_nl": "Wikipedia: 442,3 m, afgerond 442 m.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1,451 ft (442 m); tekst: 1,451-foot (442.3 m)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: in puzzels/legendary/selectie_ronde2.json staat al 'Hoeveel meter hoog is de Willis Tower in Chicago tot aan het dak?' met antwoord 442. De vraag bevatte ook het hulpwoord 'about/ongeveer'.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "flatiron-floors",
@@ -97,7 +153,15 @@
       "why_uncertain": "Het driehoekige silhouet is beroemd, maar het aantal verdiepingen is een detail dat je niet ziet vanaf straat.",
       "source_url": "https://en.wikipedia.org/wiki/Flatiron_Building",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 22 verdiepingen."
+      "evidence_nl": "Wikipedia: 22 verdiepingen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "22-story; Floor count: 22",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. De pagina zegt ook: 21 verdiepingen als je de zolder niet meetelt, en 20 bij de opening in 1902. Zet dat in de uitleg als de vraag gebruikt wordt.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "cologne-steps",
@@ -109,7 +173,15 @@
       "why_uncertain": "De klim is beroemd, maar het exacte aantal treden kent bijna niemand.",
       "source_url": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 533 stenen treden naar het uitzichtplatform."
+      "evidence_nl": "Wikipedia: 533 stenen treden naar het uitzichtplatform.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Visitors can climb 533 stone steps of the spiral staircase to a viewing platform",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. De treden leiden naar het uitzichtplatform op ongeveer 100 meter, niet naar de torenspits.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "cologne-height",
@@ -121,7 +193,15 @@
       "why_uncertain": "De Dom is een van de hoogste kerken ter wereld; de precieze hoogte is minder bekend dan het silhouet.",
       "source_url": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 157 m."
+      "evidence_nl": "Wikipedia: 157 m.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "157 m (515 ft); infobox 157.4 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: in puzzels/legendary/selectie_ronde2.json staat al 'How tall is Cologne Cathedral, in metres?' met antwoord 157.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "ulm-steps",
@@ -133,7 +213,15 @@
       "why_uncertain": "Ulm is minder beroemd dan Keulen, maar de klim is juist langer; het aantal treden is een echte schatvraag.",
       "source_url": "https://en.wikipedia.org/wiki/Ulm_Minster",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 768 treden."
+      "evidence_nl": "Wikipedia: 768 treden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Visitors can climb the 768 steps that lead to the top of the minster's spire",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "eiffel-parts",
@@ -145,19 +233,42 @@
       "why_uncertain": "Iedereen kent de toren, maar niemand ziet de duizenden losse onderdelen waaruit hij is opgebouwd.",
       "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 18.038 verschillende onderdelen."
+      "evidence_nl": "Wikipedia: 18.038 verschillende onderdelen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "18,038 different parts; In all, 18,038 pieces were joined using 2.5 million rivets",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat twee keer op de pagina. Past goed naast de bestaande vraag over de 2,5 miljoen klinknagels, maar plan ze niet in dezelfde puzzel.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "eiffel-bulbs",
-      "question_en": "How many light bulbs illuminate the Eiffel Tower at night?",
-      "question_nl": "Hoeveel gloeilampen verlichten de Eiffeltoren 's nachts?",
+      "question_en": "How many flashing bulbs make the Eiffel Tower sparkle at night?",
+      "question_nl": "Hoeveel flitslampen laten de Eiffeltoren 's nachts fonkelen?",
       "answer": 20000,
-      "unit": "lampen",
+      "unit": "flitslampen",
       "category": "Bouwwerken",
       "why_uncertain": "De fonkeling is bekend, maar de hoeveelheid lampen erachter is een onverwachte schaal.",
       "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 20.000 flitslampen."
+      "evidence_nl": "Wikipedia: 20.000 flitslampen.",
+      "explanation_en": "The sparkle comes from 20,000 flashing bulbs, first switched on for the millennium celebrations; they flash for five minutes every hour on the hour.",
+      "explanation_nl": "Het fonkelen komt van 20.000 flitslampen, voor het eerst aangezet bij de millenniumviering; ze flitsen elk heel uur vijf minuten.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "20,000 flashing bulbs gave the tower a sparkly appearance for five minutes every hour on the hour",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina, maar het gaat om de flitslampen van het fonkeleffect, niet om de gewone verlichting. 'Gloeilampen die de toren verlichten' klopte dus niet; vraag aangepast.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many light bulbs illuminate the Eiffel Tower at night?",
+          "question_nl": "Hoeveel gloeilampen verlichten de Eiffeltoren 's nachts?",
+          "unit": "lampen"
+        }
+      }
     },
     {
       "id": "eiffel-elevators",
@@ -169,7 +280,15 @@
       "why_uncertain": "De toren is groot, maar het aantal liften is klein en daardoor verrassend moeilijk te raden.",
       "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 8 liften."
+      "evidence_nl": "Wikipedia: 8 liften.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Lifts/elevators: 8 (infobox)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat alleen in de infobox, niet in de tekst. Klein getal met weinig schatruimte.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "versailles-rooms",
@@ -181,7 +300,15 @@
       "why_uncertain": "Het paleis is enorm, maar het exacte aantal kamers is een klassieke schatvraag.",
       "source_url": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 700 kamers."
+      "evidence_nl": "Wikipedia: 700 kamers.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "contains roughly 2,300 rooms; 700 staat alleen in een voetnoot (Ayers 2004, also includes 700 rooms)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Het antwoord klopt niet met de bron: de pagina noemt in de tekst ongeveer 2.300 kamers. Het getal 700 komt alleen voor in een voetnoot. Twee zo verschillende tellingen maken de vraag onbruikbaar.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "versailles-windows",
@@ -193,7 +320,15 @@
       "why_uncertain": "De gevel is lang, maar het aantal ramen is een detail dat je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 2.143 ramen."
+      "evidence_nl": "Wikipedia: 2.143 ramen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the palace has 2,143 windows, 1,252 chimneys, and 67 staircases",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina. Voorstelbaar en moeilijk te raden. Komt uit dezelfde zin als de schoorstenen en de trappen: plan die drie niet samen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "versailles-chimneys",
@@ -205,7 +340,15 @@
       "why_uncertain": "Schoorstenen vallen op het dak nauwelijks op, waardoor de schaal verrassend onzeker is.",
       "source_url": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 1.252 schoorstenen."
+      "evidence_nl": "Wikipedia: 1.252 schoorstenen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the palace has 2,143 windows, 1,252 chimneys, and 67 staircases",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Zelfde zin als de ramen en de trappen: niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "versailles-staircases",
@@ -217,19 +360,40 @@
       "why_uncertain": "Het paleis heeft honderden kamers, maar het aantal afzonderlijke trappenhuizen is veel kleiner en lastig te raden.",
       "source_url": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 67 trappenhuizen."
+      "evidence_nl": "Wikipedia: 67 trappenhuizen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the palace has 2,143 windows, 1,252 chimneys, and 67 staircases",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Zelfde zin als de ramen en de schoorstenen: niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "louvre-panes",
       "question_en": "How many glass panes make up the Louvre Pyramid?",
-      "question_nl": "Uit hoeveel glaspanelen bestaat de glaspyramide van het Louvre?",
+      "question_nl": "Uit hoeveel glaspanelen bestaat de glazen piramide van het Louvre?",
       "answer": 673,
       "unit": "glaspanelen",
       "category": "Bouwwerken",
       "why_uncertain": "De piramide lijkt uit een regelmatig raster te bestaan, maar het exacte aantal panelen is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 673 panelen (603 ruiten en 70 driehoeken)."
+      "evidence_nl": "Wikipedia: 673 panelen (603 ruiten en 70 driehoeken).",
+      "explanation_en": "The Louvre confirms 673 panes: 603 diamond-shaped and 70 triangular.",
+      "explanation_nl": "Het Louvre bevestigt 673 panelen: 603 ruiten en 70 driehoeken.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The pyramid has a total of 673 panes, as confirmed by the Louvre, 603 rhombi and 70 triangles",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina (twee keer: 603 + 70). De pagina noemt ook het hardnekkige gerucht van 666 panelen en een telling van 689 door het bureau van de architect; het Louvre zelf bevestigt 673. Alleen de Nederlandse spelfout 'glaspyramide' verbeterd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_nl": "Uit hoeveel glaspanelen bestaat de glaspyramide van het Louvre?"
+        }
+      }
     },
     {
       "id": "louvre-works",
@@ -241,7 +405,15 @@
       "why_uncertain": "Het Louvre is enorm, maar het verschil tussen de totale collectie en het deel dat tentoongesteld is, maakt de schatting lastig.",
       "source_url": "https://en.wikipedia.org/wiki/Louvre",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 35.000 werken tentoongesteld."
+      "evidence_nl": "Wikipedia: 35.000 werken tentoongesteld.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "displays 35,000 works of art (twee keer); elders: approximately 38,000 objects ... are being exhibited",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron spreekt zichzelf tegen: 35.000 tentoongestelde kunstwerken in de ene alinea en ongeveer 38.000 tentoongestelde objecten in de andere. Het aantal wisselt bovendien per jaar.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "christ-weight",
@@ -253,7 +425,15 @@
       "why_uncertain": "Het beeld is bekend van foto's, maar het gewicht van beton en speksteen is een onverwachte schaal.",
       "source_url": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 635 t."
+      "evidence_nl": "Wikipedia: 635 t.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The statue weighs 635 metric tons (625 long, 700 short tons)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "rushmore-face-ft",
@@ -265,7 +445,15 @@
       "why_uncertain": "De gezichten lijken enorm, maar de precieze hoogte in voet is een detail dat je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Mount_Rushmore",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 60 ft (18 m) hoge gezichten."
+      "evidence_nl": "Wikipedia: 60 ft (18 m) hoge gezichten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "60-foot-tall (18 m) depictions of the heads",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: in puzzels/legendary/selectie_ronde2.json staat al 'Hoeveel meter hoog is elk presidentenhoofd op Mount Rushmore?' met antwoord 18. Dit is hetzelfde feit in voet.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "spaceneedle-topfloor",
@@ -277,19 +465,45 @@
       "why_uncertain": "De toren is een bekend symbool, maar de hoogte van het uitkijkplatform is minder bekend dan de totale hoogte.",
       "source_url": "https://en.wikipedia.org/wiki/Space_Needle",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: top floor 158 m."
+      "evidence_nl": "Wikipedia: top floor 158 m.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "infobox: Top floor 518 ft (158 m); tekst: observation deck 520 ft (160 m) above ground",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Het antwoord past niet bij de vraag: 158 meter is in de bron de 'top floor', terwijl de pagina voor het uitkijkplatform 520 voet (160 meter) noemt. Twee getallen voor bijna hetzelfde; niet eenduidig.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "pyramid-base-cm",
-      "question_en": "How long is each side of the Great Pyramid of Giza's base, in centimetres?",
-      "question_nl": "Hoe lang is elke zijde van de basis van de Grote Piramide van Gizeh, in centimeter?",
-      "answer": 23033,
-      "unit": "cm",
+      "question_en": "How long is each side of the Great Pyramid of Giza's base, in metres?",
+      "question_nl": "Hoe lang is elke zijde van de voet van de Grote Piramide van Gizeh, in meter?",
+      "answer": 230,
+      "unit": "m",
       "category": "Bouwwerken",
-      "why_uncertain": "De piramide is duizenden jaren oud; de exacte basislengte in centimeters is een verrassend precies getal.",
+      "why_uncertain": "De piramide is wereldberoemd, maar de lengte van de voet is lastig te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: basis 230,33 m, omgerekend 23.033 cm."
+      "evidence_nl": "Wikipedia: basis 230,33 m (tekst: ongeveer 230,3 m); in hele meters 230.",
+      "explanation_en": "Each side measures 230.3 metres; the four sides differ by no more than 20 centimetres.",
+      "explanation_nl": "Elke zijde is 230,3 meter; de vier zijden verschillen onderling hooguit 20 centimeter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Base: 230.33 m (756 ft); tekst: about 230.3 metres; zijden 230.252 m, 230.454 m, 230.391 m, 230.357 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De vier zijden verschillen onderling 20 centimeter en de bron zegt zelf \"about 230.3 metres\". Een antwoord van 23.033 centimeter suggereert een precisie die er niet is. Vraag omgezet naar meters; antwoord 230.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How long is each side of the Great Pyramid of Giza's base, in centimetres?",
+          "question_nl": "Hoe lang is elke zijde van de basis van de Grote Piramide van Gizeh, in centimeter?",
+          "answer": 23033,
+          "unit": "cm",
+          "why_uncertain": "De piramide is duizenden jaren oud; de exacte basislengte in centimeters is een verrassend precies getal.",
+          "evidence_nl": "Wikipedia: basis 230,33 m, omgerekend 23.033 cm."
+        }
+      }
     },
     {
       "id": "chrysler-height-ft",
@@ -301,7 +515,15 @@
       "why_uncertain": "De art-deco-spits is beroemd, maar de hoogte in voet is een detail dat weinig mensen kennen.",
       "source_url": "https://en.wikipedia.org/wiki/Chrysler_Building",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 1.046 ft."
+      "evidence_nl": "Wikipedia: 1.046 ft.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1,046 ft (319 m)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Duplicaat: in puzzels/legendary/selectie_ronde2.json staat al 'Hoeveel meter hoog is het Chrysler Building inclusief spits?' met antwoord 319. Dit is hetzelfde feit in voet.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "stpauls-steps",
@@ -313,7 +535,15 @@
       "why_uncertain": "De galerij is beroemd om zijn akoestiek, maar het aantal treden ernaartoe is een verborgen detail.",
       "source_url": "https://en.wikipedia.org/wiki/St_Paul%27s_Cathedral",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 259 treden."
+      "evidence_nl": "Wikipedia: 259 treden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is reached by 259 steps from ground level",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "empire-windows",
@@ -325,7 +555,15 @@
       "why_uncertain": "Het gebouw heeft tientallen verdiepingen; het totale aantal ramen is een schaal die je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Empire_State_Building",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 6.514 ramen."
+      "evidence_nl": "Wikipedia: 6.514 ramen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The building also contains 6,514 windows",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina. Voorstelbaar en moeilijk te raden.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sagrada-capacity",
@@ -337,7 +575,15 @@
       "why_uncertain": "De basiliek is hoog en smal; de capaciteit is daardoor minder voorstelbaar dan bij een vol stadion.",
       "source_url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: capaciteit 9.000."
+      "evidence_nl": "Wikipedia: capaciteit 9.000.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Capacity: 9,000 (infobox)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat alleen in de infobox, niet in de tekst.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hindenburg-length",
@@ -349,7 +595,15 @@
       "why_uncertain": "Luchtschepen zijn een verdwenen techniek; de lengte is lastig te vergelijken met iets uit het dagelijks leven.",
       "source_url": "https://en.wikipedia.org/wiki/LZ_129_Hindenburg",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 245 m."
+      "evidence_nl": "Wikipedia: 245 m.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Length: 245 m (803 ft 10 in)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat in de specificaties op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hindenburg-gas",
@@ -361,7 +615,15 @@
       "why_uncertain": "De omvang van een luchtschip is bekend, maar het gasvolume is een enorme schaal die je zelden tegenkomt.",
       "source_url": "https://en.wikipedia.org/wiki/LZ_129_Hindenburg",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 200.000 m³."
+      "evidence_nl": "Wikipedia: 200.000 m³.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Volume: 200,000 m3 (7,062,000 cu ft)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat in de specificaties op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "titanic-lifeboats",
@@ -373,7 +635,15 @@
       "why_uncertain": "De ramp is bekend, maar het exacte aantal reddingsboten is een detail dat vaak wordt vergeten.",
       "source_url": "https://en.wikipedia.org/wiki/Titanic",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 20 reddingsboten."
+      "evidence_nl": "Wikipedia: 20 reddingsboten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the ship was equipped with twenty lifeboats; infobox: Lifeboats: 20",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duplicaat: 'How many lifeboats did the Titanic carry?' met antwoord 20 staat al in puzzels/daily_selectie_20260927.json.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "titanic-people",
@@ -385,31 +655,68 @@
       "why_uncertain": "Iedereen kent het drama, maar het totale aantal mensen aan boord is een precies getal dat je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Titanic",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 2.207 passagiers en bemanning."
+      "evidence_nl": "Wikipedia: 2.207 passagiers en bemanning.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Of the 2,207 passengers and crew aboard; 2,207 people on board, 1,316 passengers and 891 crew",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat meerdere keren op de pagina (telling bij vertrek uit Queenstown). Andere bronnen noemen iets andere totalen; zet in de uitleg dat het om de telling van 1.316 passagiers en 891 bemanningsleden gaat.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "qm2-length",
-      "question_en": "About how long is the Queen Mary 2, in metres?",
-      "question_nl": "Hoe lang is de Queen Mary 2 ongeveer, in meter?",
+      "question_en": "How long is the Queen Mary 2, in metres?",
+      "question_nl": "Hoe lang is de Queen Mary 2, in meter?",
       "answer": 345,
       "unit": "m",
       "category": "Transport",
       "why_uncertain": "Cruiseschepen lijken op foto's groot, maar de lengte in meters is moeilijk in te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Queen_Mary_2",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 345,03 m, afgerond 345 m."
+      "evidence_nl": "Wikipedia: 345,03 m, afgerond 345 m.",
+      "explanation_en": "The ship is 345.03 metres long.",
+      "explanation_nl": "Het schip is 345,03 meter lang.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Length: 1,132 ft 0 in (345.03 m)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Hulpwoord 'about/ongeveer' uit de vraag gehaald.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "About how long is the Queen Mary 2, in metres?",
+          "question_nl": "Hoe lang is de Queen Mary 2 ongeveer, in meter?"
+        }
+      }
     },
     {
       "id": "qm2-passengers",
-      "question_en": "How many passengers could the Queen Mary 2 carry in its original design?",
-      "question_nl": "Hoeveel passagiers kon de Queen Mary 2 volgens het oorspronkelijke ontwerp vervoeren?",
+      "question_en": "How many passengers did the Queen Mary 2 carry on her maiden voyage?",
+      "question_nl": "Hoeveel passagiers had de Queen Mary 2 aan boord op haar eerste reis?",
       "answer": 2620,
       "unit": "passagiers",
       "category": "Transport",
       "why_uncertain": "De omvang van een oceaanstomer is bekend, maar het aantal passagiers is een detail dat verandert na verbouwingen.",
       "source_url": "https://en.wikipedia.org/wiki/Queen_Mary_2",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 2.620 passagiers in het oorspronkelijke ontwerp."
+      "evidence_nl": "Wikipedia: eerste reis op 12 januari 2004 met 2.620 passagiers.",
+      "explanation_en": "On 12 January 2004 she left Southampton for Fort Lauderdale with 2,620 passengers; since a refit in 2016 there is room for 2,695.",
+      "explanation_nl": "Op 12 januari 2004 vertrok ze uit Southampton naar Fort Lauderdale met 2.620 passagiers; sinds een verbouwing in 2016 is er plaats voor 2.695.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "maiden voyage ... carrying 2,620 passengers; infobox: 2,695 passengers (after 2016 refit), 2,620 passengers (original design)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. 'Volgens het oorspronkelijke ontwerp' is een telwijze in de vraag. De pagina noemt hetzelfde getal ook als het aantal passagiers op de eerste reis; daar is de vraag op omgezet.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many passengers could the Queen Mary 2 carry in its original design?",
+          "question_nl": "Hoeveel passagiers kon de Queen Mary 2 volgens het oorspronkelijke ontwerp vervoeren?",
+          "evidence_nl": "Wikipedia: 2.620 passagiers in het oorspronkelijke ontwerp."
+        }
+      }
     },
     {
       "id": "oasis-gt",
@@ -421,7 +728,15 @@
       "why_uncertain": "Cruiseschepen worden in tonnage uitgedrukt, een maat die niets met gewicht te maken heeft; de schaal is daardoor lastig.",
       "source_url": "https://en.wikipedia.org/wiki/Oasis_of_the_Seas",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 226.838 GT."
+      "evidence_nl": "Wikipedia: 226.838 GT.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Tonnage: 226,838 GT; at launch 225,282",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Getal staat op de pagina, maar bruto tonnage is een rekenmaat voor de inhoud van een schip en geen gewicht. Geen speler kan zich er iets bij voorstellen; de eenheid staat ook niet in de vraag. Het getal is in 2019 nog veranderd (was 225.282).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "oasis-passengers",
@@ -433,7 +748,15 @@
       "why_uncertain": "Het schip is een drijvende stad, maar het exacte aantal passagiers bij dubbele bezetting is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Oasis_of_the_Seas",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 5.606 passagiers bij dubbele bezetting."
+      "evidence_nl": "Wikipedia: 5.606 passagiers bij dubbele bezetting.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Capacity: 5,606 passengers at double occupancy, 6,699 maximum; tekst: capacity record of carrying 6,669 passengers",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De vraag kan niet zonder de telwijze 'bij dubbele bezetting'. De bron geeft drie verschillende aantallen (5.606, 6.699 en 6.669).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "evergiven-gt",
@@ -445,19 +768,42 @@
       "why_uncertain": "Het schip is bekend van de blokkade van het Suezkanaal, maar de tonnage is een technisch detail.",
       "source_url": "https://en.wikipedia.org/wiki/Ever_Given",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 220.940 GT."
+      "evidence_nl": "Wikipedia: 220.940 GT.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "gross tonnage of 220,940",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Getal staat op de pagina, maar bruto tonnage is een rekenmaat en geen gewicht. Niet voorstelbaar; de eenheid staat ook niet in de vraag.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "evergiven-teu",
-      "question_en": "How many containers can the Ever Given carry, in TEU?",
-      "question_nl": "Hoeveel containers kan de Ever Given vervoeren, in TEU?",
+      "question_en": "How many twenty-foot containers can the Ever Given carry?",
+      "question_nl": "Hoeveel containers van twintig voet kan de Ever Given vervoeren?",
       "answer": 20124,
-      "unit": "TEU",
+      "unit": "containers (TEU)",
       "category": "Transport",
       "why_uncertain": "Containerschepen worden in TEU gemeten; zonder die eenheid is de capaciteit moeilijk voor te stellen.",
       "source_url": "https://en.wikipedia.org/wiki/Ever_Given",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 20.124 TEU."
+      "evidence_nl": "Wikipedia: 20.124 TEU.",
+      "explanation_en": "The capacity is 20,124 TEU; one TEU is a standard container twenty feet long.",
+      "explanation_nl": "De capaciteit is 20.124 TEU; één TEU is een standaardcontainer van twintig voet lang.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The ship's container capacity is 20,124 TEU",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. 'TEU' zegt de meeste spelers niets; vraag omgezet naar containers van twintig voet (dat is wat TEU betekent).",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many containers can the Ever Given carry, in TEU?",
+          "question_nl": "Hoeveel containers kan de Ever Given vervoeren, in TEU?",
+          "unit": "TEU"
+        }
+      }
     },
     {
       "id": "emma-length",
@@ -469,31 +815,71 @@
       "why_uncertain": "Het schip is een van de langste containerschepen; de lengte is alleen op zee echt voorstelbaar.",
       "source_url": "https://en.wikipedia.org/wiki/Emma_M%C3%A6rsk",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 397 m."
+      "evidence_nl": "Wikipedia: 397 m.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Length: 397 m (1,302 ft 6 in)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "an225-mtow",
-      "question_en": "What is the maximum take-off weight of the Antonov An-225, in tonnes?",
-      "question_nl": "Wat is het maximale startgewicht van de Antonov An-225, in ton?",
+      "question_en": "What was the maximum take-off weight of the Antonov An-225, in tonnes?",
+      "question_nl": "Wat was het maximale startgewicht van de Antonov An-225, in ton?",
       "answer": 640,
       "unit": "t",
       "category": "Transport",
       "why_uncertain": "Het grootste vliegtuig ooit is bekend, maar het maximale startgewicht is een schaal die je zelden tegenkomt.",
       "source_url": "https://en.wikipedia.org/wiki/Antonov_An-225",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 640 t."
+      "evidence_nl": "Wikipedia: 640 t.",
+      "explanation_en": "The only completed An-225 could take off at 640 tonnes; it was destroyed in 2022 during the Battle of Antonov Airport.",
+      "explanation_nl": "De enige voltooide An-225 mocht met 640 ton opstijgen; het toestel is in 2022 vernield bij de slag om het vliegveld Antonov.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "maximum takeoff weight of 640 tonnes; Max takeoff weight: 640,000 kg",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Het enige toestel is in 2022 vernield; de vraag staat nu in de verleden tijd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "What is the maximum take-off weight of the Antonov An-225, in tonnes?",
+          "question_nl": "Wat is het maximale startgewicht van de Antonov An-225, in ton?"
+        }
+      }
     },
     {
       "id": "a380-wingspan-cm",
-      "question_en": "What is the wingspan of the Airbus A380, in centimetres?",
-      "question_nl": "Hoe groot is de spanwijdte van de Airbus A380, in centimeter?",
-      "answer": 7975,
-      "unit": "cm",
+      "question_en": "What is the wingspan of the Airbus A380, in metres?",
+      "question_nl": "Hoe groot is de spanwijdte van de Airbus A380, in meter?",
+      "answer": 80,
+      "unit": "m",
       "category": "Transport",
-      "why_uncertain": "De A380 is bekend, maar de spanwijdte in centimeters is een precies detail dat je alleen kunt schatten.",
+      "why_uncertain": "De A380 is bekend, maar de spanwijdte is een maat die je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Airbus_A380",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 79,75 m, omgerekend 7.975 cm."
+      "evidence_nl": "Wikipedia: spanwijdte 79,75 m; in hele meters 80.",
+      "explanation_en": "The wingspan is 79.75 metres, just inside the 80-metre box that airports allow.",
+      "explanation_nl": "De spanwijdte is 79,75 meter, net binnen het vak van 80 meter dat vliegvelden toestaan.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Wing: 79.75 m (261.8 ft) span",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Een spanwijdte in centimeters is gekunsteld; vraag omgezet naar meters, antwoord 80 (79,75). Dat past bij de bestaande vraag over de lengte van de A380 (72,72 wordt 73).",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "What is the wingspan of the Airbus A380, in centimetres?",
+          "question_nl": "Hoe groot is de spanwijdte van de Airbus A380, in centimeter?",
+          "answer": 7975,
+          "unit": "cm",
+          "why_uncertain": "De A380 is bekend, maar de spanwijdte in centimeters is een precies detail dat je alleen kunt schatten.",
+          "evidence_nl": "Wikipedia: 79,75 m, omgerekend 7.975 cm."
+        }
+      }
     },
     {
       "id": "concorde-speed",
@@ -505,19 +891,45 @@
       "why_uncertain": "Iedereen weet dat de Concorde supersoon was, maar de exacte snelheid in km/u is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Concorde",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 2.179 km/h."
+      "evidence_nl": "Wikipedia: 2.179 km/h.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Maximum speed: 1,177 kn (2,179 km/h); Cruise speed: 1,165 kn (2,158 km/h)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duplicaat: 'Hoeveel kilometer per uur kon de Concorde halen?' met antwoord 2179 staat al in puzzels/library_selectie_20260927.json. De kandidaat noemde 2.179 bovendien 'maximale kruissnelheid', terwijl de bron dat de maximumsnelheid noemt (kruissnelheid 2.158).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "concorde-length-cm",
-      "question_en": "How long was Concorde, in centimetres?",
-      "question_nl": "Hoe lang was de Concorde, in centimeter?",
-      "answer": 6166,
-      "unit": "cm",
+      "question_en": "How long was Concorde, in metres?",
+      "question_nl": "Hoe lang was de Concorde, in meter?",
+      "answer": 62,
+      "unit": "m",
       "category": "Transport",
-      "why_uncertain": "Het toestel oogt slank, maar de lengte in centimeters is een onverwachte schaal.",
+      "why_uncertain": "Het toestel oogt slank, maar is langer dan veel mensen denken.",
       "source_url": "https://en.wikipedia.org/wiki/Concorde",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 61,66 m, omgerekend 6.166 cm."
+      "evidence_nl": "Wikipedia: 61,66 m; in hele meters 62.",
+      "explanation_en": "Concorde was 61.66 metres long.",
+      "explanation_nl": "De Concorde was 61,66 meter lang.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Length: 202 ft 4 in (61.66 m)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Een vliegtuiglengte in centimeters is gekunsteld; vraag omgezet naar meters, antwoord 62 (61,66).",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How long was Concorde, in centimetres?",
+          "question_nl": "Hoe lang was de Concorde, in centimeter?",
+          "answer": 6166,
+          "unit": "cm",
+          "why_uncertain": "Het toestel oogt slank, maar de lengte in centimeters is een onverwachte schaal.",
+          "evidence_nl": "Wikipedia: 61,66 m, omgerekend 6.166 cm."
+        }
+      }
     },
     {
       "id": "hubble-mirror-cm",
@@ -529,7 +941,15 @@
       "why_uncertain": "De telescoop is beroemd, maar de spiegel is veel kleiner dan de beelden suggereren.",
       "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 2,4 m, omgerekend 240 cm."
+      "evidence_nl": "Wikipedia: 2,4 m, omgerekend 240 cm.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Diameter: 2.4 m (7 ft 10 in)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina; 2,4 meter is precies 240 centimeter.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hubble-length-cm",
@@ -541,7 +961,15 @@
       "why_uncertain": "De telescoop wordt meestal als geheel getoond; de lengte in centimeters is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 13,2 m, omgerekend 1.320 cm."
+      "evidence_nl": "Wikipedia: 13,2 m, omgerekend 1.320 cm.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Dimensions: 13.2 m × 4.2 m (43 ft × 14 ft)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Duplicaat: in puzzels/legendary/selectie_ronde2.json staat al 'Hoeveel meter lang is de Hubble-ruimtetelescoop?' met antwoord 13. Dit is hetzelfde feit in centimeters.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "jwst-mirror-cm",
@@ -553,7 +981,15 @@
       "why_uncertain": "De Webb-telescoop is enorm in de ruimte, maar de spiegel is kleiner dan veel mensen verwachten.",
       "source_url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 6,5 m, omgerekend 650 cm."
+      "evidence_nl": "Wikipedia: 6,5 m, omgerekend 650 cm.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Diameter: 6.5 m (21 ft); 6.5-meter-diameter mirror",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina; 6,5 meter is precies 650 centimeter.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "curiosity-mass",
@@ -565,7 +1001,15 @@
       "why_uncertain": "Een Marsrover voelt als een klein karretje, maar het gewicht is verrassend hoog.",
       "source_url": "https://en.wikipedia.org/wiki/Curiosity_(rover)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 899 kg."
+      "evidence_nl": "Wikipedia: 899 kg.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Curiosity has a mass of 899 kg (1,982 lb)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "curiosity-length-cm",
@@ -577,7 +1021,15 @@
       "why_uncertain": "De rover lijkt klein op foto's, maar is bijna zo lang als een kleine auto.",
       "source_url": "https://en.wikipedia.org/wiki/Curiosity_(rover)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 2,9 m, omgerekend 290 cm."
+      "evidence_nl": "Wikipedia: 2,9 m, omgerekend 290 cm.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The rover is 2.9 m (9 ft 6 in) long",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina; een fotobijschrift op dezelfde pagina zegt afgerond 3 meter.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "ingenuity-mass-g",
@@ -589,19 +1041,44 @@
       "why_uncertain": "De eerste helikopter op Mars klinkt groot, maar is juist opvallend licht.",
       "source_url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 1,8 kg, omgerekend 1.800 g."
+      "evidence_nl": "Wikipedia: 1,8 kg, omgerekend 1.800 g.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Dry mass: 1.8 kilograms (4.0 lb)",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina; 1,8 kilogram is precies 1.800 gram. Verrassend licht, goed te schatten.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "sputnik-mass-g",
-      "question_en": "How much did Sputnik 1 weigh, in grams?",
-      "question_nl": "Hoeveel gram woog de Spoetnik 1?",
-      "answer": 83600,
-      "unit": "g",
+      "question_en": "How much did Sputnik 1 weigh, in kilograms?",
+      "question_nl": "Hoeveel kilogram woog de Spoetnik 1?",
+      "answer": 84,
+      "unit": "kg",
       "category": "Technologie",
       "why_uncertain": "De eerste satelliet was een historisch object, maar het gewicht is een detail dat je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Sputnik_1",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 83,6 kg, omgerekend 83.600 g."
+      "evidence_nl": "Wikipedia: 83,6 kg; in hele kilogrammen 84.",
+      "explanation_en": "Sputnik 1 had a mass of 83.6 kilograms and a diameter of 58 centimetres.",
+      "explanation_nl": "De Spoetnik 1 had een massa van 83,6 kilogram en een doorsnede van 58 centimeter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Launch mass: 83.6 kg (184 lb); It had a mass of 83.6 kilograms",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Een satelliet van ruim 80 kilo in grammen vragen is gekunsteld; vraag omgezet naar kilogram, antwoord 84 (83,6).",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How much did Sputnik 1 weigh, in grams?",
+          "question_nl": "Hoeveel gram woog de Spoetnik 1?",
+          "answer": 83600,
+          "unit": "g",
+          "evidence_nl": "Wikipedia: 83,6 kg, omgerekend 83.600 g."
+        }
+      }
     },
     {
       "id": "iss-mass",
@@ -613,7 +1090,15 @@
       "why_uncertain": "Het station is een groot bouwwerk in de ruimte; de massa is een schaal die ver buiten de dagelijkse ervaring ligt.",
       "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 419.725 kg leeg."
+      "evidence_nl": "Wikipedia: 419.725 kg leeg.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Mass: 419,725 kg (925,335 lb) empty; 450,000 kg with docked spacecraft and propellant",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: in puzzels/legendary/selectie_ronde2.json staat al 'Hoeveel ton weegt het internationale ruimtestation?' met antwoord 420. Dit is hetzelfde feit in kilogram. 'Lege massa' is bovendien een telwijze en het getal verandert als er modules bij komen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "gps-satellites",
@@ -625,43 +1110,94 @@
       "why_uncertain": "Gps werkt met een constellation, maar het exacte aantal actieve satellieten verandert en is weinig bekend.",
       "source_url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 31 operationele satellieten."
+      "evidence_nl": "Wikipedia: 31 operationele satellieten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "infobox: Current usable satellites: 31 operational (last update April 25, 2026); tekst: As of February 2019, there are 31 satellites; nominal 24",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Snel veranderende waarde: het aantal werkende gps-satellieten wisselt bij elke lancering en buitengebruikstelling. De pagina noemt zelf drie peildata en ook het ontwerpaantal 24. Niet geschikt als vaste vraag.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "iridium-satellites",
-      "question_en": "How many satellites were in the original Iridium constellation?",
-      "question_nl": "Hoeveel satellieten telde de oorspronkelijke Iridium-constellatie?",
+      "question_en": "How many active satellites does the Iridium network need to cover the whole Earth?",
+      "question_nl": "Hoeveel actieve satellieten heeft het Iridium-netwerk nodig om de hele aarde te dekken?",
       "answer": 66,
       "unit": "satellieten",
       "category": "Technologie",
       "why_uncertain": "Iridium is een minder bekend netwerk; het aantal satellieten is een technisch detail.",
       "source_url": "https://en.wikipedia.org/wiki/Iridium_satellite_constellation",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 66 actieve satellieten."
+      "evidence_nl": "Wikipedia: 66 actieve satellieten.",
+      "explanation_en": "It takes 66 active satellites, eleven in each of six orbits. The first plan called for 77, the atomic number of iridium, which gave the network its name.",
+      "explanation_nl": "Er zijn 66 actieve satellieten nodig, elf in elk van zes banen. Het eerste plan ging uit van 77, het atoomnummer van iridium; daar komt de naam vandaan.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The constellation consists of 66 active satellites in orbit, required for global coverage; original concept was to have 77 satellites",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina, maar 'de oorspronkelijke constellatie' klopt niet: het oorspronkelijke plan was 77 satellieten (vandaar de naam Iridium). Vraag omgezet naar het aantal dat nodig is voor wereldwijde dekking; dat ligt vast door het ontwerp.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many satellites were in the original Iridium constellation?",
+          "question_nl": "Hoeveel satellieten telde de oorspronkelijke Iridium-constellatie?"
+        }
+      }
     },
     {
       "id": "ascii-characters",
-      "question_en": "How many characters are defined in the original ASCII character set?",
-      "question_nl": "Hoeveel tekens telt de oorspronkelijke ASCII-tekenset?",
+      "question_en": "How many characters does the ASCII character set contain?",
+      "question_nl": "Hoeveel tekens telt de ASCII-tekenset?",
       "answer": 128,
       "unit": "tekens",
       "category": "Technologie",
       "why_uncertain": "ASCII is overal, maar het aantal tekens is een detail dat programmeurs wel en anderen meestal niet kennen.",
       "source_url": "https://en.wikipedia.org/wiki/ASCII",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 128 codepunten."
+      "evidence_nl": "Wikipedia: 128 codepunten.",
+      "explanation_en": "ASCII is a seven-bit code: 2 to the power 7 gives 128 characters, of which 95 are printable.",
+      "explanation_nl": "ASCII is een code van zeven bits: 2 tot de macht 7 geeft 128 tekens, waarvan 95 afdrukbaar.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "ASCII is limited to 128 characters; the first 128 code points of Unicode are the same as ASCII",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. 'Oorspronkelijke' uit de vraag gehaald. Weinig plezier: kennisvraag (2 tot de macht 7); wie het niet weet, kan nauwelijks schatten.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many characters are defined in the original ASCII character set?",
+          "question_nl": "Hoeveel tekens telt de oorspronkelijke ASCII-tekenset?"
+        }
+      }
     },
     {
       "id": "qr-modules",
-      "question_en": "How many modules are on each side of the largest standard QR code (version 40)?",
-      "question_nl": "Hoeveel modules staan er aan elke zijde van de grootste standaard-QR-code (versie 40)?",
+      "question_en": "How many small squares wide is the largest QR code?",
+      "question_nl": "Hoeveel blokjes breed is de grootste QR-code?",
       "answer": 177,
-      "unit": "modules",
+      "unit": "blokjes (modules)",
       "category": "Technologie",
       "why_uncertain": "QR-codes worden dagelijks gescand, maar de maximale maat is een verborgen technisch detail.",
       "source_url": "https://en.wikipedia.org/wiki/QR_code",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: versie 40 is 177 × 177 modules."
+      "evidence_nl": "Wikipedia: versie 40 is 177 × 177 modules.",
+      "explanation_en": "The largest version (version 40) measures 177 by 177 modules.",
+      "explanation_nl": "De grootste versie (versie 40) is 177 bij 177 blokjes.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Version 40 (177×177)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. 'Modules' en '(versie 40)' zijn vaktaal; vraag omgezet naar blokjes, de versie staat nu in de uitleg.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many modules are on each side of the largest standard QR code (version 40)?",
+          "question_nl": "Hoeveel modules staan er aan elke zijde van de grootste standaard-QR-code (versie 40)?",
+          "unit": "modules"
+        }
+      }
     },
     {
       "id": "threegorges-capacity",
@@ -673,7 +1209,15 @@
       "why_uncertain": "De dam is enorm, maar het vermogen in megawatt is een schaal die je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Three_Gorges_Dam",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 22.500 MW."
+      "evidence_nl": "Wikipedia: 22.500 MW.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Installed capacity: 22,500 MW",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat vier keer op de pagina. Weinig plezier: megawatt is voor de meeste spelers geen voorstelbare maat.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "panama-length",
@@ -685,7 +1229,15 @@
       "why_uncertain": "De route is beroemd, maar de lengte in kilometers is minder bekend dan de sluizen.",
       "source_url": "https://en.wikipedia.org/wiki/Panama_Canal",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 82 km."
+      "evidence_nl": "Wikipedia: 82 km.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "artificial 82-kilometer (51-mile) waterway; verderop: the total length of the canal is 80 km (50 mi)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: 'How many kilometres long is the Panama Canal?' met antwoord 82 staat al in puzzels/daily_selectie_20260927.json. De bron noemt bovendien twee lengtes: 82 kilometer in de inleiding en 80 kilometer verderop.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hadrian-length",
@@ -697,7 +1249,15 @@
       "why_uncertain": "De muur is een archeologische plek, maar de oorspronkelijke lengte is een detail dat je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Hadrian%27s_Wall",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 117 km."
+      "evidence_nl": "Wikipedia: 117 km.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Length: 73 miles (117 km); 80 Roman miles, equivalent to 73 modern miles or 117 kilometres",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (de inleiding zegt 117,5 kilometer).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "nurburgring-length",
@@ -709,7 +1269,15 @@
       "why_uncertain": "De baan is beroemd onder autoliefhebbers, maar de exacte lengte in meters is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/N%C3%BCrburgring",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 20,832 km, omgerekend 20.832 m."
+      "evidence_nl": "Wikipedia: 20,832 km, omgerekend 20.832 m.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Nordschleife (1983–present): Length 20.832 km (12.944 mi)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat meerdere keren op de pagina; 20,832 kilometer is precies 20.832 meter. De inleiding van de pagina zegt één keer 20,830 kilometer.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "monaco-length",
@@ -721,7 +1289,15 @@
       "why_uncertain": "De stratenrace is beroemd, maar de ronde is kort en het exacte aantal meters is weinig bekend.",
       "source_url": "https://en.wikipedia.org/wiki/Circuit_de_Monaco",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 3,337 km, omgerekend 3.337 m."
+      "evidence_nl": "Wikipedia: 3,337 km, omgerekend 3.337 m.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Length: 3.337 km (2.074 mi)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (lengte sinds 2015; daarvoor 3,340 kilometer).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "monaco-turns",
@@ -733,31 +1309,69 @@
       "why_uncertain": "De race is beroemd om zijn krappe bochten, maar het exacte aantal is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Circuit_de_Monaco",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 19 bochten."
+      "evidence_nl": "Wikipedia: 19 bochten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Turns: 19",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "indy-seats",
-      "question_en": "How many seats does the Indianapolis Motor Speedway have?",
-      "question_nl": "Hoeveel zitplaatsen heeft de Indianapolis Motor Speedway?",
+      "question_en": "How many seats did a journalist count at the Indianapolis Motor Speedway in 2004?",
+      "question_nl": "Hoeveel zitplaatsen telde een journalist in 2004 op de Indianapolis Motor Speedway?",
       "answer": 257325,
       "unit": "zitplaatsen",
       "category": "Sport",
       "why_uncertain": "Het circuit is enorm, maar het aantal vaste zitplaatsen is een schaal die je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Indianapolis_Motor_Speedway",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 257.325 vaste zitplaatsen."
+      "evidence_nl": "Wikipedia: journalist Curt Cavin telde in 2004 257.325 zitplaatsen.",
+      "explanation_en": "Curt Cavin of The Indianapolis Star counted 257,325 seats in 2004, a world record; by 2013 an estimated 235,000 were left.",
+      "explanation_nl": "Curt Cavin van The Indianapolis Star telde in 2004 257.325 zitplaatsen, een wereldrecord; in 2013 waren er naar schatting nog 235.000 over.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "In 2004, The Indianapolis Star journalist Curt Cavin counted 257,325 seats, a world record. The number of seats was reduced to an estimated 235,000 in 2013.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina, maar volgens dezelfde pagina zijn er sinds 2013 nog naar schatting 235.000 zitplaatsen. 'Hoeveel zitplaatsen heeft' klopt dus niet meer. Vraag omgezet naar de telling van 2004; dat getal ligt vast en het verhaal is leuker.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many seats does the Indianapolis Motor Speedway have?",
+          "question_nl": "Hoeveel zitplaatsen heeft de Indianapolis Motor Speedway?",
+          "evidence_nl": "Wikipedia: 257.325 vaste zitplaatsen."
+        }
+      }
     },
     {
       "id": "birdsnest-capacity",
-      "question_en": "How many spectators can the Beijing National Stadium (Bird's Nest) hold?",
-      "question_nl": "Hoeveel toeschouwers kan het Nationaal Stadion van Peking (Vogelnest) herbergen?",
+      "question_en": "How many spectators could the Beijing National Stadium (Bird's Nest) hold during the 2008 Olympics?",
+      "question_nl": "Hoeveel toeschouwers konden er tijdens de Olympische Spelen van 2008 in het Nationaal Stadion van Peking (Vogelnest)?",
       "answer": 91000,
       "unit": "toeschouwers",
       "category": "Sport",
       "why_uncertain": "Het stadion is bekend van de Spelen, maar de capaciteit is een detail dat je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 91.000 plaatsen."
+      "evidence_nl": "Wikipedia: 91.000 plaatsen met tijdelijke stoelen (Spelen van 2008); nu 80.000.",
+      "explanation_en": "For the 2008 Games the stadium held 91,000 with temporary seats; afterwards 11,000 seats were removed, leaving 80,000.",
+      "explanation_nl": "Tijdens de Spelen van 2008 konden er met tijdelijke stoelen 91.000 mensen in; daarna zijn 11.000 stoelen weggehaald en bleven er 80.000 over.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "80,000 person capacity (91,000 with temporary seating); capacity to current 80,000",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Het antwoord 91.000 geldt alleen met de tijdelijke stoelen van de Spelen van 2008; nu is de capaciteit 80.000. Vraag omgezet naar de Spelen van 2008.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many spectators can the Beijing National Stadium (Bird's Nest) hold?",
+          "question_nl": "Hoeveel toeschouwers kan het Nationaal Stadion van Peking (Vogelnest) herbergen?",
+          "evidence_nl": "Wikipedia: 91.000 plaatsen."
+        }
+      }
     },
     {
       "id": "berlubahn-stations",
@@ -769,19 +1383,43 @@
       "why_uncertain": "De metro van Berlijn is groot, maar het aantal stations is een detail dat je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Berlin_U-Bahn",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 175 stations."
+      "evidence_nl": "Wikipedia: 175 stations.",
+      "explanation_en": "Count on 12 December 2026: 175 stations on nine lines.",
+      "explanation_nl": "Stand op 12 december 2026: 175 stations op negen lijnen.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Number of stations: 175; the U-Bahn serves 175 stations spread across nine lines",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina. Het aantal kan veranderen als het net wordt uitgebreid; daarom een uitleg met peildatum toegevoegd. De vraag zelf is niet gewijzigd.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "basketball-court-length",
-      "question_en": "How long is a standard basketball court, in metres?",
-      "question_nl": "Hoe lang is een standaard basketbalveld, in meter?",
+      "question_en": "How long is a basketball court in international competition, in metres?",
+      "question_nl": "Hoe lang is een basketbalveld bij internationale wedstrijden, in meter?",
       "answer": 28,
       "unit": "m",
       "category": "Sport",
       "why_uncertain": "Bijna iedereen heeft wel eens op een basketbalveld gestaan, maar de exacte lengte is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Basketball_court",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (FIBA): 28 m."
+      "evidence_nl": "Wikipedia (FIBA): 28 m.",
+      "explanation_en": "Under the international (FIBA) rules a court is 28 by 15 metres; an NBA court is slightly longer at 28.65 metres.",
+      "explanation_nl": "Onder de internationale regels (FIBA) is een veld 28 bij 15 meter; een NBA-veld is iets langer: 28,65 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "FIBA: 28 by 15 meters (91.9 by 49.2 ft); NBA: 94 ft (28.65 m)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "'Standaard basketbalveld' is niet eenduidig: internationaal is het veld 28 meter, in de NBA 28,65 meter (afgerond 29). Vraag toegespitst op internationale wedstrijden.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How long is a standard basketball court, in metres?",
+          "question_nl": "Hoe lang is een standaard basketbalveld, in meter?"
+        }
+      }
     },
     {
       "id": "tabletennis-ball",
@@ -793,7 +1431,15 @@
       "why_uncertain": "De bal is klein en vertrouwd, maar de exacte diameter is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Table_tennis",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 40 mm."
+      "evidence_nl": "Wikipedia: 40 mm.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "a sphere having a mass of 2.7 grams and a diameter of 40 millimetres",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (tot 2000 was de bal 38 millimeter).",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "shotput-weight",
@@ -805,7 +1451,15 @@
       "why_uncertain": "De kogel lijkt zwaar, maar het exacte gewicht in grammen is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Shot_put",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 7,26 kg, omgerekend 7.260 g."
+      "evidence_nl": "Wikipedia: 7,26 kg, omgerekend 7.260 g.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the men's shot weighs 7.26 kilograms (16 lb)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina; 7,26 kilogram is precies 7.260 gram. Zelfde antwoord als de vraag over kogelslingeren: niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "discus-weight",
@@ -817,7 +1471,15 @@
       "why_uncertain": "De discus is plat en lijkt licht, maar het gewicht is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Discus_throw",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 2 kg, omgerekend 2.000 g."
+      "evidence_nl": "Wikipedia: 2 kg, omgerekend 2.000 g.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "International weights, men 20–49: 2 kg; Discus (2 kg), World Athletics certified",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina; 2 kilogram is precies 2.000 gram.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "javelin-weight",
@@ -829,7 +1491,15 @@
       "why_uncertain": "De speer oogt slank, maar het gewicht is een detail dat je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Javelin_throw",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 800 g."
+      "evidence_nl": "Wikipedia: 800 g.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "men throw a javelin ... 800 g (28 oz) in weight",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "hammer-weight",
@@ -841,7 +1511,15 @@
       "why_uncertain": "Het onderdeel is minder bekend; het gewicht lijkt op dat van de kogel bij het stoten, maar is een eigen feit.",
       "source_url": "https://en.wikipedia.org/wiki/Hammer_throw",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 7,26 kg, omgerekend 7.260 g."
+      "evidence_nl": "Wikipedia: 7,26 kg, omgerekend 7.260 g.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The men's hammer weighs 7.26 kilograms (16 lb)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Zelfde antwoord (7.260) als de vraag over kogelstoten; wie de ene kent, weet de andere. Niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "badminton-feathers",
@@ -853,7 +1531,15 @@
       "why_uncertain": "De pluimbal is klein, maar het exacte aantal veren is een verrassend detail.",
       "source_url": "https://en.wikipedia.org/wiki/Shuttlecock",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 16 veren."
+      "evidence_nl": "Wikipedia: 16 veren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It has 16 feathers with each feather 62 to 70 mm in length",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Voorstelbaar en goed te schatten.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "paris-arrondissements",
@@ -865,19 +1551,42 @@
       "why_uncertain": "De indeling is bekend bij inwoners, maar het exacte aantal is voor anderen een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Arrondissements_of_Paris",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 20 arrondissementen."
+      "evidence_nl": "Wikipedia: 20 arrondissementen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The City of Paris is divided into twenty arrondissements municipaux",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Weinig plezier: voor veel spelers bekende kennis, geen schatvraag.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "berlin-districts",
-      "question_en": "How many boroughs (districts) does Berlin have?",
-      "question_nl": "Hoeveel stadsdelen (districten) heeft Berlijn?",
+      "question_en": "How many boroughs does Berlin have?",
+      "question_nl": "Hoeveel stadsdelen heeft Berlijn?",
       "answer": 12,
-      "unit": "districten",
+      "unit": "stadsdelen",
       "category": "Geografie",
       "why_uncertain": "Berlijn is groot, maar het aantal bestuurlijke districten is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Berlin",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 12 districten."
+      "evidence_nl": "Wikipedia: 12 districten.",
+      "explanation_en": "Berlin is divided into 12 boroughs (Bezirke) with 96 neighbourhoods.",
+      "explanation_nl": "Berlijn is verdeeld in 12 stadsdelen (Bezirke) met 96 wijken.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Berlin is subdivided into 12 boroughs or districts (Bezirke)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Het dubbele 'stadsdelen (districten)' uit de vraag gehaald. Weinig plezier: bestuurlijke indeling, kennisvraag.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many boroughs (districts) does Berlin have?",
+          "question_nl": "Hoeveel stadsdelen (districten) heeft Berlijn?",
+          "unit": "districten"
+        }
+      }
     },
     {
       "id": "vienna-districts",
@@ -889,19 +1598,42 @@
       "why_uncertain": "Wenen is een grote stad, maar het aantal districten is een detail dat je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Districts_of_Vienna",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 23 districten."
+      "evidence_nl": "Wikipedia: 23 districten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the 23 named city sections of Vienna",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Weinig plezier: bestuurlijke indeling, kennisvraag.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "london-boroughs",
-      "question_en": "How many London boroughs are there?",
-      "question_nl": "Hoeveel London boroughs zijn er?",
+      "question_en": "How many boroughs does London have, not counting the City of London?",
+      "question_nl": "Hoeveel stadsdelen (boroughs) telt Londen, de City of London niet meegerekend?",
       "answer": 32,
-      "unit": "boroughs",
+      "unit": "stadsdelen",
       "category": "Geografie",
       "why_uncertain": "Londen is groot, maar het aantal bestuurlijke boroughs is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/London_boroughs",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 32 boroughs."
+      "evidence_nl": "Wikipedia: 32 boroughs.",
+      "explanation_en": "Greater London has 32 boroughs; the City of London is a separate, 33rd area.",
+      "explanation_nl": "Groot-Londen telt 32 boroughs; de City of London is een apart, 33e gebied.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The London boroughs are 32 of the districts ...; The City of London ... is the 33rd area ... and is not a London borough",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. 'Hoeveel London boroughs zijn er?' was geen Nederlands, en zonder de City of London te noemen kan 33 ook goed zijn. Vraag aangepast. Weinig plezier: bestuurlijke indeling. Zelfde antwoord als de capsules van het London Eye.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many London boroughs are there?",
+          "question_nl": "Hoeveel London boroughs zijn er?",
+          "unit": "boroughs"
+        }
+      }
     },
     {
       "id": "corolla-sales",
@@ -913,7 +1645,15 @@
       "why_uncertain": "De Corolla is een bekend model, maar de totale verkoop sinds 1966 is een enorme schaal.",
       "source_url": "https://en.wikipedia.org/wiki/Toyota_Corolla",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 50 miljoen in 2021."
+      "evidence_nl": "Wikipedia: 50 miljoen in 2021.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Toyota reached the milestone of 50 million Corollas sold ... in 2021, and has sold over 54 million units as of early 2026",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Snel veranderende waarde: 50 miljoen was de mijlpaal van 2021; dezelfde pagina noemt al meer dan 54 miljoen begin 2026. Het antwoord is dus verouderd en er is geen vast brongetal.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "modelt-production",
@@ -925,7 +1665,15 @@
       "why_uncertain": "De auto is iconisch, maar het totale productieaantal is een schaal die je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Ford_Model_T",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 15 miljoen."
+      "evidence_nl": "Wikipedia: 15 miljoen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "over 15 million sold; More than 15 million Model Ts were manufactured; The above tally includes a total of 14,689,525 vehicles",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Geen exact brongetal: de pagina zegt 'meer dan 15 miljoen', maar telt in de eigen tabel 14.689.525 auto's. Het ronde antwoord 15.000.000 staat zo nergens als totaal.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "londoneye-height",
@@ -937,7 +1685,15 @@
       "why_uncertain": "Het reuzenrad is bekend, maar de hoogte in meters is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/London_Eye",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 135 m."
+      "evidence_nl": "Wikipedia: 135 m.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Height: 135 metres (443 ft)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "londoneye-diameter",
@@ -949,7 +1705,15 @@
       "why_uncertain": "De hoogte en de wieldiameter liggen dicht bij elkaar; het verschil is een echte schatvraag.",
       "source_url": "https://en.wikipedia.org/wiki/London_Eye",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 120 m."
+      "evidence_nl": "Wikipedia: 120 m.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Diameter: 120 metres (394 ft)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Weinig plezier: bijna dezelfde vraag als de hoogte (135); niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
     },
     {
       "id": "londoneye-capsules",
@@ -961,7 +1725,15 @@
       "why_uncertain": "Het rad draait langzaam en de capsules zijn groot; het exacte aantal is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/London_Eye",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 32 capsules."
+      "evidence_nl": "Wikipedia: 32 capsules.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Each of the 32 ovoidal capsules weighs 10 tonnes and can carry 25 people",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Zelfde antwoord als de boroughs van Londen: niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
     }
   ],
   "puzzles": [
@@ -973,15 +1745,17 @@
       "questions": [
         {
           "id": "qr-modules",
-          "question_en": "How many modules are on each side of the largest standard QR code (version 40)?",
-          "question_nl": "Hoeveel modules staan er aan elke zijde van de grootste standaard-QR-code (versie 40)?",
+          "question_en": "How many small squares wide is the largest QR code?",
+          "question_nl": "Hoeveel blokjes breed is de grootste QR-code?",
           "answer": 177,
-          "unit": "modules",
+          "unit": "blokjes (modules)",
           "category": "Technologie",
           "why_uncertain": "QR-codes worden dagelijks gescand, maar de maximale maat is een verborgen technisch detail.",
           "source_url": "https://en.wikipedia.org/wiki/QR_code",
           "checked_on": "2026-12-12",
-          "evidence_nl": "Wikipedia: versie 40 is 177 × 177 modules."
+          "evidence_nl": "Wikipedia: versie 40 is 177 × 177 modules.",
+          "explanation_en": "The largest version (version 40) measures 177 by 177 modules.",
+          "explanation_nl": "De grootste versie (versie 40) is 177 bij 177 blokjes."
         },
         {
           "id": "panama-length",
@@ -1007,7 +1781,28 @@
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 259 treden."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar de vraag over het Panamakanaal bestaat al in de vragenbank (antwoord 82) en de bron noemt ook 80 kilometer. Eén sterke vraag (St Paul's). Tekst van de QR-vraag bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "panama-length"
+        ],
+        "oud": {
+          "questions": [
+            {
+              "vraag": 1,
+              "question_en": "How many modules are on each side of the largest standard QR code (version 40)?",
+              "question_nl": "Hoeveel modules staan er aan elke zijde van de grootste standaard-QR-code (versie 40)?",
+              "unit": "modules"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "wereld-techniek-puzzel-02",
@@ -1029,15 +1824,17 @@
         },
         {
           "id": "basketball-court-length",
-          "question_en": "How long is a standard basketball court, in metres?",
-          "question_nl": "Hoe lang is een standaard basketbalveld, in meter?",
+          "question_en": "How long is a basketball court in international competition, in metres?",
+          "question_nl": "Hoe lang is een basketbalveld bij internationale wedstrijden, in meter?",
           "answer": 28,
           "unit": "m",
           "category": "Sport",
           "why_uncertain": "Bijna iedereen heeft wel eens op een basketbalveld gestaan, maar de exacte lengte is een detail.",
           "source_url": "https://en.wikipedia.org/wiki/Basketball_court",
           "checked_on": "2026-12-12",
-          "evidence_nl": "Wikipedia (FIBA): 28 m."
+          "evidence_nl": "Wikipedia (FIBA): 28 m.",
+          "explanation_en": "Under the international (FIBA) rules a court is 28 by 15 metres; an NBA court is slightly longer at 28.65 metres.",
+          "explanation_nl": "Onder de internationale regels (FIBA) is een veld 28 bij 15 meter; een NBA-veld is iets langer: 28,65 meter."
         },
         {
           "id": "rushmore-face-ft",
@@ -1051,7 +1848,27 @@
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 60 ft (18 m) hoge gezichten."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar de Mount Rushmore-vraag is een duplicaat in voet van een bestaande vraag in meters (18). Eén sterke vraag (capsules van het London Eye). Tekst van de basketbalvraag bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "rushmore-face-ft"
+        ],
+        "oud": {
+          "questions": [
+            {
+              "vraag": 2,
+              "question_en": "How long is a standard basketball court, in metres?",
+              "question_nl": "Hoe lang is een standaard basketbalveld, in meter?"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "wereld-techniek-puzzel-03",
@@ -1073,15 +1890,17 @@
         },
         {
           "id": "iridium-satellites",
-          "question_en": "How many satellites were in the original Iridium constellation?",
-          "question_nl": "Hoeveel satellieten telde de oorspronkelijke Iridium-constellatie?",
+          "question_en": "How many active satellites does the Iridium network need to cover the whole Earth?",
+          "question_nl": "Hoeveel actieve satellieten heeft het Iridium-netwerk nodig om de hele aarde te dekken?",
           "answer": 66,
           "unit": "satellieten",
           "category": "Technologie",
           "why_uncertain": "Iridium is een minder bekend netwerk; het aantal satellieten is een technisch detail.",
           "source_url": "https://en.wikipedia.org/wiki/Iridium_satellite_constellation",
           "checked_on": "2026-12-12",
-          "evidence_nl": "Wikipedia: 66 actieve satellieten."
+          "evidence_nl": "Wikipedia: 66 actieve satellieten.",
+          "explanation_en": "It takes 66 active satellites, eleven in each of six orbits. The first plan called for 77, the atomic number of iridium, which gave the network its name.",
+          "explanation_nl": "Er zijn 66 actieve satellieten nodig, elf in elk van zes banen. Het eerste plan ging uit van 77, het atoomnummer van iridium; daar komt de naam vandaan."
         },
         {
           "id": "versailles-rooms",
@@ -1095,7 +1914,27 @@
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 700 kamers."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 0,
+        "tier": "geen",
+        "opmerking": "Som klopt alleen met 700 kamers, en dat getal klopt niet met de bron (ongeveer 2.300 kamers). Ook geen enkele sterke vraag. Tekst van de Iridium-vraag bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "versailles-rooms"
+        ],
+        "oud": {
+          "questions": [
+            {
+              "vraag": 2,
+              "question_en": "How many satellites were in the original Iridium constellation?",
+              "question_nl": "Hoeveel satellieten telde de oorspronkelijke Iridium-constellatie?"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "wereld-techniek-puzzel-04",
@@ -1117,15 +1956,17 @@
         },
         {
           "id": "london-boroughs",
-          "question_en": "How many London boroughs are there?",
-          "question_nl": "Hoeveel London boroughs zijn er?",
+          "question_en": "How many boroughs does London have, not counting the City of London?",
+          "question_nl": "Hoeveel stadsdelen (boroughs) telt Londen, de City of London niet meegerekend?",
           "answer": 32,
-          "unit": "boroughs",
+          "unit": "stadsdelen",
           "category": "Geografie",
           "why_uncertain": "Londen is groot, maar het aantal bestuurlijke boroughs is een detail.",
           "source_url": "https://en.wikipedia.org/wiki/London_boroughs",
           "checked_on": "2026-12-12",
-          "evidence_nl": "Wikipedia: 32 boroughs."
+          "evidence_nl": "Wikipedia: 32 boroughs.",
+          "explanation_en": "Greater London has 32 boroughs; the City of London is a separate, 33rd area.",
+          "explanation_nl": "Groot-Londen telt 32 boroughs; de City of London is een apart, 33e gebied."
         },
         {
           "id": "javelin-weight",
@@ -1139,7 +1980,25 @@
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 800 g."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "normaal",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Eén sterke vraag (treden in Ulm); de boroughs van Londen en de speer zijn gewoon. Tekst van de borough-vraag bijgewerkt. Tip: met de capsules van het London Eye (ook 32, plezier 4) in plaats van de boroughs wordt dit tier bijna.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 2,
+              "question_en": "How many London boroughs are there?",
+              "question_nl": "Hoeveel London boroughs zijn er?",
+              "unit": "boroughs"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "wereld-techniek-puzzel-05",
@@ -1183,7 +2042,19 @@
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 5.606 passagiers bij dubbele bezetting."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 0,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar twee van de drie vragen zijn afgekeurd: de hoogte van Pisa is een duplicaat en de passagiersvraag kan niet zonder telwijze. Geen sterke vraag.",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "pisa-height-cm",
+          "oasis-passengers"
+        ]
+      }
     },
     {
       "id": "wereld-techniek-puzzel-06",
@@ -1227,7 +2098,18 @@
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 157 m."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar de hoogte van de Dom van Keulen bestaat al in legendary ronde 2 (157). Eén sterke vraag (Muur van Hadrianus).",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "cologne-height"
+        ]
+      }
     },
     {
       "id": "wereld-techniek-puzzel-07",
@@ -1237,15 +2119,17 @@
       "questions": [
         {
           "id": "qm2-length",
-          "question_en": "About how long is the Queen Mary 2, in metres?",
-          "question_nl": "Hoe lang is de Queen Mary 2 ongeveer, in meter?",
+          "question_en": "How long is the Queen Mary 2, in metres?",
+          "question_nl": "Hoe lang is de Queen Mary 2, in meter?",
           "answer": 345,
           "unit": "m",
           "category": "Transport",
           "why_uncertain": "Cruiseschepen lijken op foto's groot, maar de lengte in meters is moeilijk in te schatten.",
           "source_url": "https://en.wikipedia.org/wiki/Queen_Mary_2",
           "checked_on": "2026-12-12",
-          "evidence_nl": "Wikipedia: 345,03 m, afgerond 345 m."
+          "evidence_nl": "Wikipedia: 345,03 m, afgerond 345 m.",
+          "explanation_en": "The ship is 345.03 metres long.",
+          "explanation_nl": "Het schip is 345,03 meter lang."
         },
         {
           "id": "curiosity-length-cm",
@@ -1271,7 +2155,24 @@
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 635 t."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "normaal",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Eén sterke vraag (Christusbeeld). 'Ongeveer' uit de Queen Mary-vraag gehaald.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 1,
+              "question_en": "About how long is the Queen Mary 2, in metres?",
+              "question_nl": "Hoe lang is de Queen Mary 2 ongeveer, in meter?"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "wereld-techniek-puzzel-08",
@@ -1306,16 +2207,34 @@
         {
           "id": "louvre-panes",
           "question_en": "How many glass panes make up the Louvre Pyramid?",
-          "question_nl": "Uit hoeveel glaspanelen bestaat de glaspyramide van het Louvre?",
+          "question_nl": "Uit hoeveel glaspanelen bestaat de glazen piramide van het Louvre?",
           "answer": 673,
           "unit": "glaspanelen",
           "category": "Bouwwerken",
           "why_uncertain": "De piramide lijkt uit een regelmatig raster te bestaan, maar het exacte aantal panelen is een detail.",
           "source_url": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
           "checked_on": "2026-12-12",
-          "evidence_nl": "Wikipedia: 673 panelen (603 ruiten en 70 driehoeken)."
+          "evidence_nl": "Wikipedia: 673 panelen (603 ruiten en 70 driehoeken).",
+          "explanation_en": "The Louvre confirms 673 panes: 603 diamond-shaped and 70 triangular.",
+          "explanation_nl": "Het Louvre bevestigt 673 panelen: 603 ruiten en 70 driehoeken."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Twee sterke vragen (Webb-spiegel en glaspanelen); de districten van Wenen zijn gewoon. Alleen de spelling van de Louvre-vraag verbeterd.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 3,
+              "question_nl": "Uit hoeveel glaspanelen bestaat de glaspyramide van het Louvre?"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "wereld-techniek-puzzel-09",
@@ -1325,15 +2244,17 @@
       "questions": [
         {
           "id": "berlin-districts",
-          "question_en": "How many boroughs (districts) does Berlin have?",
-          "question_nl": "Hoeveel stadsdelen (districten) heeft Berlijn?",
+          "question_en": "How many boroughs does Berlin have?",
+          "question_nl": "Hoeveel stadsdelen heeft Berlijn?",
           "answer": 12,
-          "unit": "districten",
+          "unit": "stadsdelen",
           "category": "Geografie",
           "why_uncertain": "Berlijn is groot, maar het aantal bestuurlijke districten is een detail.",
           "source_url": "https://en.wikipedia.org/wiki/Berlin",
           "checked_on": "2026-12-12",
-          "evidence_nl": "Wikipedia: 12 districten."
+          "evidence_nl": "Wikipedia: 12 districten.",
+          "explanation_en": "Berlin is divided into 12 boroughs (Bezirke) with 96 neighbourhoods.",
+          "explanation_nl": "Berlijn is verdeeld in 12 stadsdelen (Bezirke) met 96 wijken."
         },
         {
           "id": "titanic-lifeboats",
@@ -1359,7 +2280,28 @@
           "checked_on": "2026-12-12",
           "evidence_nl": "Wikipedia: 2,4 m, omgerekend 240 cm."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 0,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar de vraag over de reddingsboten van de Titanic bestaat al in de vragenbank (antwoord 20). Geen sterke vraag. Tekst van de Berlijn-vraag bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "titanic-lifeboats"
+        ],
+        "oud": {
+          "questions": [
+            {
+              "vraag": 1,
+              "question_en": "How many boroughs (districts) does Berlin have?",
+              "question_nl": "Hoeveel stadsdelen (districten) heeft Berlijn?",
+              "unit": "districten"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "wereld-techniek-puzzel-10",
@@ -1393,17 +2335,36 @@
         },
         {
           "id": "ascii-characters",
-          "question_en": "How many characters are defined in the original ASCII character set?",
-          "question_nl": "Hoeveel tekens telt de oorspronkelijke ASCII-tekenset?",
+          "question_en": "How many characters does the ASCII character set contain?",
+          "question_nl": "Hoeveel tekens telt de ASCII-tekenset?",
           "answer": 128,
           "unit": "tekens",
           "category": "Technologie",
           "why_uncertain": "ASCII is overal, maar het aantal tekens is een detail dat programmeurs wel en anderen meestal niet kennen.",
           "source_url": "https://en.wikipedia.org/wiki/ASCII",
           "checked_on": "2026-12-12",
-          "evidence_nl": "Wikipedia: 128 codepunten."
+          "evidence_nl": "Wikipedia: 128 codepunten.",
+          "explanation_en": "ASCII is a seven-bit code: 2 to the power 7 gives 128 characters, of which 95 are printable.",
+          "explanation_nl": "ASCII is een code van zeven bits: 2 tot de macht 7 geeft 128 tekens, waarvan 95 afdrukbaar."
         }
-      ]
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "normaal",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Eén sterke vraag (veren van de shuttle); liften en ASCII scoren laag. 'Oorspronkelijke' uit de ASCII-vraag gehaald.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 3,
+              "question_en": "How many characters are defined in the original ASCII character set?",
+              "question_nl": "Hoeveel tekens telt de oorspronkelijke ASCII-tekenset?"
+            }
+          ]
+        }
+      }
     }
   ]
 }
