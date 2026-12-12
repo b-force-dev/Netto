@@ -176,7 +176,7 @@ def main():
     if args.zelftest:
         selftest()
         return 0
-    paths = [KANDIDATEN / p for p in args.bestanden] if args.bestanden else sorted(KANDIDATEN.glob("*.json"))
+    paths = [Path(p).resolve() if Path(p).is_absolute() else ((ROOT / p).resolve() if (ROOT / p).exists() else (KANDIDATEN / p).resolve()) for p in args.bestanden] if args.bestanden else sorted(KANDIDATEN.glob("*.json"))
     all_questions = []
     records = []
     failed = False
