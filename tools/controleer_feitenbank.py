@@ -17,8 +17,8 @@ FORBIDDEN = re.compile(
     r"\b(?:age of (?:the )?(?:earth|sun|universe)|(?:leeftijd|ouderdom) van "
     r"(?:de )?(?:aarde|zon|het heelal|het universum)|dinosaurs?|dinosaurussen?|"
     r"dinosaurus(?:sen)?|evolution(?:ary)? timeline|evolutietijdlijn|"
-    r"\d[\d,. ]*\s*(?:million|billion|miljoen|miljard)\s+years?|"
-    r"\d[\d,. ]*\s*(?:miljoen|miljard)\s+jaar)\b",
+    r"(?:\d[\d,. ]*|millions?|billions?|miljoenen?|miljarden?)\s*"
+    r"(?:of\s+)?(?:years?|jaar))\b",
     re.IGNORECASE,
 )
 
@@ -81,7 +81,11 @@ def main():
             date.fromisoformat(checked)
         except (TypeError, ValueError):
             errors.append(f"{label}: peildatum moet ISO-datum YYYY-MM-DD zijn")
-        if any(FORBIDDEN.search(fact.get(field, "")) for field in ("vraag_en", "vraag_nl", "notitie")):
+        if any(
+            FORBIDDEN.search(fact.get(field, ""))
+            for field in ("vraag_en", "vraag_nl", "notitie")
+            if isinstance(fact.get(field, ""), str)
+        ):
             errors.append(f"{label}: onderwerp valt onder het geloofsfilter")
 
     # Exacte vraagoverlap met gepubliceerde en gekozen legendary-rondes.
