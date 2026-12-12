@@ -1,0 +1,4070 @@
+{
+  "title": "Library-puzzelbank status ronde 2",
+  "selection_file": "puzzels/library_selectie_20260927.json",
+  "selection_date": "2026-09-27",
+  "review_scope": "112 Library-puzzels; elk record bevat het puzzelnummer, blijvend puzzel-ID en alle vraag-ID’s. Een puzzel is alleen goedgekeurd als alle drie de vragen een vastgelegde bronsteekproef hebben.",
+  "source_sampling": {
+    "newly_checked_this_round": 3,
+    "previously_documented_checked": 12,
+    "new_checks": [
+      {
+        "claim": "Grand Canyon 277 miles / 446 km volgens riviermijl-afbakening",
+        "source": "https://www.nps.gov/grca/faqs.htm",
+        "result": "Bevestigd op NPS FAQ; actuele 2025 NPS-statistieken geven daarnaast 278 mijl / 447 km. Definieer welke afbakening de vraag gebruikt.",
+        "checked": "2026-12-12"
+      },
+      {
+        "claim": "De IAU erkent 88 sterrenbeelden",
+        "source": "https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx",
+        "result": "Bevestigd: IAU somt 88 officieel erkende sterrenbeelden op.",
+        "checked": "2026-12-12"
+      },
+      {
+        "claim": "Een jaar op Neptunus duurt ongeveer 165 aardse jaren",
+        "source": "https://science.nasa.gov/neptune/neptune-facts/",
+        "result": "Bevestigd door NASA: circa 165 aardse jaren.",
+        "checked": "2026-12-12"
+      }
+    ]
+  },
+  "counts": {
+    "goedgekeurd": 4,
+    "herstellen": 0,
+    "reserve": 108,
+    "afwijzen (geloof)": 0
+  },
+  "items": [
+    {
+      "library_number": 1,
+      "puzzle_id": "b0954bdb-42b0-597f-ab1d-3e08f5fe039c",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "q106",
+          "nl": "Hoeveel bloedgroepen kent het ABO-systeem?",
+          "en": "How many blood groups are there in the ABO system?",
+          "answer": 4,
+          "source": "https://www.nhs.uk/conditions/blood-groups/",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1401",
+          "nl": "Hoeveel minuten duurt een voetbalwedstrijd zonder verlenging?",
+          "en": "How many minutes does a football match last without extra time?",
+          "answer": 90,
+          "source": "https://en.wikipedia.org/wiki/Association_football",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q350",
+          "nl": "Hoeveel graden heeft een volledige cirkel?",
+          "en": "How many degrees does a full circle have?",
+          "answer": 360,
+          "source": "https://en.wikipedia.org/wiki/Degree_(angle)",
+          "category": "Wiskunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 2,
+      "puzzle_id": "fb490c30-99ff-5a1f-ab5a-865366a60f5a",
+      "status": "goedgekeurd",
+      "reason": "Alle drie vraag-ID’s hebben een gedocumenteerde bronsteekproef; selectie-inhoudelijke toets blijft nodig voor taal, schatbaarheid en onderlinge variatie.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q911",
+          "nl": "Hoeveel landen grenzen aan Zuid-Afrika?",
+          "en": "How many countries border on South Africa?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/South_Africa",
+          "category": "Geografie",
+          "source_check": "Zuid-Afrikaanse overheid; zes buurlanden afzonderlijk opgesomd."
+        },
+        {
+          "id": "q190",
+          "nl": "Hoeveel shotjes espresso zitten er klassiek in een cappuccino?",
+          "en": "How many shots of espresso are traditionally used in a cappuccino?",
+          "answer": 1,
+          "source": "https://iei.coffee/en/espresso-italiano-certificato/",
+          "category": "Eten & drinken",
+          "source_check": "Italiaanse cappuccinotraditie; afbakening expliciet maken."
+        },
+        {
+          "id": "q148",
+          "nl": "Hoeveel armen heeft een gewone zeester?",
+          "en": "How many arms does a common starfish have?",
+          "answer": 5,
+          "source": "https://www.marlin.ac.uk/species/detail/1194/common_starfish_asterias_rubens",
+          "category": "Dieren",
+          "source_check": "MarLIN: normaal vijf armen bij Asterias rubens; zeldzame afwijkingen."
+        }
+      ]
+    },
+    {
+      "library_number": 3,
+      "puzzle_id": "3a94b13e-8992-5f9d-8d2b-b8e88c490ad4",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "q149",
+          "nl": "Hoeveel bulten heeft een dromedaris?",
+          "en": "How many humps does a dromedary have?",
+          "answer": 1,
+          "source": "https://animals.sandiegozoo.org/animals/camel",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1335",
+          "nl": "Hoeveel kleuren heeft een standaard Rubiks kubus?",
+          "en": "How many colours does a standard Rubiks cube have?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Rubik%27s_Cube",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q131",
+          "nl": "Hoeveel boeken bevat de Harry Potter-hoofdserie?",
+          "en": "How many books does the Harry Potter main series contain?",
+          "answer": 7,
+          "source": "http://web.archive.org/web/20260616143131/https://www.britannica.com/topic/Harry-Potter",
+          "category": "Boeken en literatuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 4,
+      "puzzle_id": "3be90b3b-101d-5474-b394-b9c98cef8097",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q885",
+          "nl": "Hoeveel landen grenzen aan het Franse vasteland?",
+          "en": "How many countries border mainland France?",
+          "answer": 8,
+          "source": "https://nl.wikipedia.org/wiki/Frankrijk",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q601",
+          "nl": "Hoeveel basissmaken kunnen we onderscheiden?",
+          "en": "How many basic tastes can we recognise?",
+          "answer": 5,
+          "source": "https://nl.wikipedia.org/wiki/Smaak_(zintuig)",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q151",
+          "nl": "Hoeveel harten heeft een octopus?",
+          "en": "How many hearts does an octopus have?",
+          "answer": 3,
+          "source": "https://en.wikipedia.org/wiki/Octopus",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 5,
+      "puzzle_id": "a840fb76-e126-5f40-897d-c6f0cde6fa47",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q162",
+          "nl": "Hoeveel poten heeft een kreeftachtige van de orde Isopoda?",
+          "en": "How many legs does a crustacean of the order Isopoda have?",
+          "answer": 14,
+          "source": "http://web.archive.org/web/20251122114109/https://www.britannica.com/animal/isopod",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q517",
+          "nl": "Hoeveel bemanningsleden had Apollo 11?",
+          "en": "How many crew members did Apollo 11 have?",
+          "answer": 3,
+          "source": "https://en.wikipedia.org/wiki/Apollo_11",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q503",
+          "nl": "Hoeveel spelers staan er per voetbalteam op het veld?",
+          "en": "How many players per football team are on the field?",
+          "answer": 11,
+          "source": "https://www.theifab.com/laws/latest/the-players/",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 6,
+      "puzzle_id": "94d4c02a-97e4-59df-b772-4bf6b159f8bf",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "q145",
+          "nl": "Hoeveel kleuren heeft de vlag van België?",
+          "en": "How many colours does the flag of Belgium have?",
+          "answer": 3,
+          "source": "https://nl.wikipedia.org/wiki/Vlag_van_Belgi%C3%AB",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1337",
+          "nl": "Hoeveel pionnen heeft iedere speler bij de start van schaken?",
+          "en": "How many pawns does each player have at the start of chess?",
+          "answer": 8,
+          "source": "https://en.wikipedia.org/wiki/Rules_of_chess",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1447",
+          "nl": "Hoeveel letters heeft het Griekse alfabet?",
+          "en": "How many letters does the Greek alphabet have?",
+          "answer": 24,
+          "source": "https://nl.wikipedia.org/wiki/Grieks_alfabet",
+          "category": "Taal",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 7,
+      "puzzle_id": "c5cd2af3-baec-57b1-8687-efe25ec55d77",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "q116",
+          "nl": "Hoeveel kamers heeft het menselijk hart?",
+          "en": "How many chambers does the human heart have?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Heart",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q757",
+          "nl": "Hoeveel apostelen koos Jezus?",
+          "en": "How many apostles did Jesus choose?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Apostles_in_the_New_Testament",
+          "category": "Filosofie, psychologie en religie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1377",
+          "nl": "Hoeveel landen deden mee aan het WK voetbal van 2026?",
+          "en": "How many countries took part in the 2026 FIFA World Cup?",
+          "answer": 48,
+          "source": "https://www.fifa.com/en/articles/final-tournament-standings",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 8,
+      "puzzle_id": "3519f698-9d7a-5d7e-ae5c-b8ed4ba84c5b",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q1381",
+          "nl": "Hoeveel meter lang is een olympisch zwembad?",
+          "en": "How many metres long is an Olympic pool?",
+          "answer": 50,
+          "source": "https://nl.wikipedia.org/wiki/Zwembad_met_olympische_afmetingen",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1126",
+          "nl": "Hoeveel snaren heeft een standaard basgitaar?",
+          "en": "How many strings does a standard bass guitar have?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Bass_guitar",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q945",
+          "nl": "Hoeveel miljoen inwoners had Argentinië in 2025?",
+          "en": "How many million people lived in Argentina in 2025?",
+          "answer": 46,
+          "source": "https://data.un.org/en/iso/AR.html",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 9,
+      "puzzle_id": "682fe651-6940-5a7d-a329-b2775eafbd6e",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "q120",
+          "nl": "Hoeveel paar ribben heeft een mens normaal?",
+          "en": "How many pairs of ribs does a person normally have?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Rib_cage",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q398",
+          "nl": "Hoeveel toetsen heeft een standaard piano?",
+          "en": "How many keys does a standard piano have?",
+          "answer": 88,
+          "source": "https://www.yamaha.com/en/musical_instrument_guide/piano/structure/",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1288",
+          "nl": "Hoeveel senatoren zitten er in de Amerikaanse Senaat?",
+          "en": "How many senators are in the U.S. Senate?",
+          "answer": 100,
+          "source": "https://nl.wikipedia.org/wiki/Senaat_%28Verenigde_Staten%29",
+          "category": "Politiek en recht",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 10,
+      "puzzle_id": "b74a81c1-a288-599b-ad43-50dce3640b84",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q534",
+          "nl": "Op hoeveel kilometer hoogte boven de aarde draait het ISS gemiddeld?",
+          "en": "How many kilometres above Earth does the ISS orbit on average?",
+          "answer": 400,
+          "source": "https://en.wikipedia.org/wiki/International_Space_Station",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1379",
+          "nl": "Hoeveel meter is de klassieke sprintafstand in de atletiek?",
+          "en": "How many metres is the classic sprint distance in athletics?",
+          "answer": 100,
+          "source": "https://worldathletics.org/",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q393",
+          "nl": "Hoeveel snaren heeft een standaard viool?",
+          "en": "How many strings does a standard violin have?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Violin",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 11,
+      "puzzle_id": "e7f38802-c8a4-5ed8-81af-c72d1eedd590",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q786",
+          "nl": "Hoeveel meter hoog is de toren van Big Ben?",
+          "en": "How many metres tall is Big Ben's tower?",
+          "answer": 96,
+          "source": "https://en.wikipedia.org/wiki/Big_Ben",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1101",
+          "nl": "Hoeveel karaat is puur goud?",
+          "en": "How many carats is pure gold?",
+          "answer": 24,
+          "source": "https://nl.wikipedia.org/wiki/Goud",
+          "category": "Mode en lifestyle",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q616",
+          "nl": "Uit hoeveel verschillende basen bestaat DNA?",
+          "en": "How many different bases make up DNA?",
+          "answer": 4,
+          "source": "https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 12,
+      "puzzle_id": "2b7c4268-d6db-5948-8184-46312680b919",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q645",
+          "nl": "Hoeveel kilogram weegt een mannelijke savanneolifant gemiddeld bij optimale groei?",
+          "en": "How many kilograms does a male bush elephant average under optimal growth?",
+          "answer": 6000,
+          "source": "https://en.wikipedia.org/wiki/African_bush_elephant",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1137",
+          "nl": "Hoeveel kilometer boven de aarde ligt de Kármánlijn?",
+          "en": "How many kilometres above Earth is the Kármán line?",
+          "answer": 100,
+          "source": "https://nl.wikipedia.org/wiki/K%C3%A1rm%C3%A1nlijn",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q960",
+          "nl": "Hoeveel procent van het Amazoneregenwoud ligt in Brazilië?",
+          "en": "What percentage of the Amazon rainforest is in Brazil?",
+          "answer": 60,
+          "source": "https://en.wikipedia.org/wiki/Amazon_rainforest",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 13,
+      "puzzle_id": "5563b1e8-1998-564a-af54-7acec1087e0e",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "N72",
+          "nl": "Hoeveel passagiers voeren met de Mayflower naar Amerika?",
+          "en": "How many passengers sailed to America on the Mayflower?",
+          "answer": 102,
+          "source": "https://plimoth.org/for-students/homework-help/mayflower-and-mayflower-compact",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q643",
+          "nl": "Hoeveel kilogram weegt een volwassen mannelijke rode reuzenkangoeroe maximaal?",
+          "en": "How many kilograms can an adult male red kangaroo weigh at most?",
+          "answer": 90,
+          "source": "https://en.wikipedia.org/wiki/Red_kangaroo",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q017",
+          "nl": "Hoeveel hoofdgoden wonen op de Olympus in de Griekse mythologie?",
+          "en": "How many principal gods live on Mount Olympus in Greek mythology?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Twelve_Olympians",
+          "category": "Filosofie, psychologie en religie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 14,
+      "puzzle_id": "8dd775da-caa0-5a68-8045-2f20e1424ea3",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "q579",
+          "nl": "Hoeveel start- en landingsbanen heeft Heathrow?",
+          "en": "How many runways does Heathrow have?",
+          "answer": 2,
+          "source": "https://nl.wikipedia.org/wiki/London_Heathrow_Airport",
+          "category": "Vervoer",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1331",
+          "nl": "Hoeveel gekleurde vierkantjes zitten er op een Rubiks kubus?",
+          "en": "How many coloured squares are on a Rubik's Cube?",
+          "answer": 54,
+          "source": "https://en.wikipedia.org/wiki/Rubik%27s_Cube",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q943",
+          "nl": "Hoeveel meter hoog zijn de Victoriawatervallen?",
+          "en": "How many metres high are Victoria Falls?",
+          "answer": 108,
+          "source": "https://whc.unesco.org/en/list/509/",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 15,
+      "puzzle_id": "249733dc-50e0-5377-baec-7e4eb6af2984",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q1075",
+          "nl": "Hoeveel dagen duurt de zwangerschap van een varken?",
+          "en": "How many days does a pig's pregnancy last?",
+          "answer": 114,
+          "source": "https://en.wikipedia.org/wiki/Domestic_pig",
+          "category": "Landbouw en industrie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1433",
+          "nl": "Hoeveel minuten duurt een volledige baan van het ISS rond de aarde?",
+          "en": "How many minutes does one full orbit of the ISS around the Earth take?",
+          "answer": 90,
+          "source": "https://nl.wikipedia.org/wiki/Baan_%28hemellichaam%29",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q955",
+          "nl": "Hoeveel officiële talen telt de Europese Unie?",
+          "en": "How many official languages does the European Union have?",
+          "answer": 24,
+          "source": "https://nl.wikipedia.org/wiki/Europese_Unie",
+          "category": "Taal",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 16,
+      "puzzle_id": "48a68edd-3eca-59d0-abe3-128b2256a9a6",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q328",
+          "nl": "Hoeveel schepen telde de Spaanse Armada?",
+          "en": "How many ships were in the Spanish Armada?",
+          "answer": 130,
+          "source": "https://en.wikipedia.org/wiki/Spanish_Armada",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1227",
+          "nl": "Hoeveel procent van Nederland ligt onder zeeniveau?",
+          "en": "What percentage of the Netherlands lies below sea level?",
+          "answer": 26,
+          "source": "https://www.rijkswaterstaat.nl/",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q740",
+          "nl": "Hoeveel afleveringen heeft de miniserie Chernobyl?",
+          "en": "How many episodes does the miniseries Chernobyl have?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Chernobyl_(miniseries)",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 17,
+      "puzzle_id": "4423e148-042d-5a1a-a5b1-36d464f1a2a5",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "q317",
+          "nl": "Hoeveel jaar duurde de Honderdjarige Oorlog daadwerkelijk?",
+          "en": "How many years did the Hundred Years War actually last?",
+          "answer": 116,
+          "source": "https://nl.wikipedia.org/wiki/Honderdjarige_Oorlog",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q952",
+          "nl": "Hoeveel miljoen inwoners telde Peru bij de volkstelling van 2025?",
+          "en": "How many million people did Peru's 2025 census count?",
+          "answer": 34,
+          "source": "https://en.wikipedia.org/wiki/Peru",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q691",
+          "nl": "Hoeveel ton weegt een volwassen blauwe vinvis?",
+          "en": "How many tonnes does an adult blue whale weigh?",
+          "answer": 150,
+          "source": "https://nl.wikipedia.org/wiki/Blauwe_vinvis",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 18,
+      "puzzle_id": "5a788f8b-bb7a-5298-8bae-2a27f94bd337",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "N35",
+          "nl": "Hoeveel kilometer lang was de Berlijnse Muur?",
+          "en": "How many kilometres long was the Berlin Wall?",
+          "answer": 155,
+          "source": "https://www.berlin.de/sehenswuerdigkeiten/3561866-3558930-berliner-mauer.html",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q792",
+          "nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh nu?",
+          "en": "How many metres high is the Great Pyramid of Giza today?",
+          "answer": 139,
+          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q260",
+          "nl": "Hoeveel deelstaten telt Duitsland?",
+          "en": "How many federal states does Germany have?",
+          "answer": 16,
+          "source": "https://nl.wikipedia.org/wiki/Duitsland",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 19,
+      "puzzle_id": "433f451b-b85e-5a65-b16a-700c5cb0af9e",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q455",
+          "nl": "Hoeveel punten scoorden de Pistons tegen de Nuggets op 13 december 1983?",
+          "en": "How many points did the Pistons score against the Nuggets on 13 December 1983?",
+          "answer": 186,
+          "source": "https://cdn.nba.com/teams/uploads/sites/1610612743/2024/01/DN_2324_MediaGuide.pdf",
+          "category": "Records en vergelijkingen",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q698",
+          "nl": "Hoeveel EU-lidstaten gebruiken de euro (2026)?",
+          "en": "How many EU member states used the euro in 2026?",
+          "answer": 21,
+          "source": "https://nl.wikipedia.org/wiki/Eurozone",
+          "category": "Economie & geld",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q511",
+          "nl": "Hoeveel aardse jaren duurt een jaar op Neptunus?",
+          "en": "How many Earth years does a year on Neptune last?",
+          "answer": 165,
+          "source": "https://science.nasa.gov/neptune/facts/",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 20,
+      "puzzle_id": "f9702261-b2e9-56bd-b372-aaabb1c4acbb",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q1436",
+          "nl": "In welk jaar landde de eerste ruimtesonde op Mars?",
+          "en": "In what year did the first space probe land on Mars?",
+          "answer": 1971,
+          "source": "https://www.nasa.gov/history/50-years-ago-mariner-9-launches-to-orbit-mars/",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q198",
+          "nl": "Hoeveel afleveringen telt de serie Game of Thrones?",
+          "en": "How many episodes does the Game of Thrones series have?",
+          "answer": 73,
+          "source": "https://nl.wikipedia.org/wiki/Game_of_Thrones",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q177",
+          "nl": "Hoeveel lidstaten telt de Europese Unie?",
+          "en": "How many member states does the European Union have?",
+          "answer": 27,
+          "source": "https://nl.wikipedia.org/wiki/Europese_Unie",
+          "category": "Politiek en recht",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 21,
+      "puzzle_id": "62eafff9-a80f-5eb2-ba35-bdd40fce2af7",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q1037",
+          "nl": "In welk jaar viel het West-Romeinse Rijk?",
+          "en": "In what year did the Western Roman Empire fall?",
+          "answer": 476,
+          "source": "https://nl.wikipedia.org/wiki/Romeinse_Rijk",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q580",
+          "nl": "Hoeveel stations heeft de New York City Subway?",
+          "en": "How many stations does the New York City Subway have?",
+          "answer": 472,
+          "source": "https://en.wikipedia.org/wiki/New_York_City_Subway",
+          "category": "Vervoer",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q527",
+          "nl": "Hoeveel planeten in ons zonnestelsel hebben ringen?",
+          "en": "How many planets in our solar system have rings?",
+          "answer": 4,
+          "source": "https://nl.wikipedia.org/wiki/Zonnestelsel",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 22,
+      "puzzle_id": "2e9c39b8-e0de-556b-be0c-6c5d86be8ae2",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q558",
+          "nl": "In welk jaar werd de eerste commerciële harde schijf geïntroduceerd?",
+          "en": "In what year was the first commercial hard drive introduced?",
+          "answer": 1956,
+          "source": "https://www.ibm.com/history/storage",
+          "category": "Technologie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q513",
+          "nl": "Hoeveel astronauten hebben op de maan gelopen?",
+          "en": "How many astronauts have walked on the Moon?",
+          "answer": 12,
+          "source": "https://nl.wikipedia.org/wiki/Lijst_van_astronauten_op_de_Maan",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q027",
+          "nl": "Hoeveel verdiepingen heeft de Burj Khalifa?",
+          "en": "How many floors does the Burj Khalifa have?",
+          "answer": 163,
+          "source": "https://nl.wikipedia.org/wiki/Burj_Khalifa",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 23,
+      "puzzle_id": "fe6ba2f6-b138-5c35-a445-365b015fd53a",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q547",
+          "nl": "Hoeveel pixels breed is een standaard 4K Ultra HD videoscherm?",
+          "en": "How many pixels wide is a standard 4K Ultra HD video screen?",
+          "answer": 3840,
+          "source": "https://en.wikipedia.org/wiki/4K_resolution",
+          "category": "Technologie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q682",
+          "nl": "Hoeveel tanden heeft een volwassen huiskat?",
+          "en": "How many teeth does an adult domestic cat have?",
+          "answer": 30,
+          "source": "https://en.wikipedia.org/wiki/Cat_anatomy",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q307",
+          "nl": "Op hoeveel meter boven zeeniveau ligt het Titicacameer?",
+          "en": "How many metres above sea level is Lake Titicaca?",
+          "answer": 3810,
+          "source": "http://web.archive.org/web/20260310132911/https://www.britannica.com/place/Lake-Titicaca",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 24,
+      "puzzle_id": "dd3e1e64-1103-5337-aea9-a1cb75b010aa",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "q773",
+          "nl": "Hoeveel genummerde publieksingangen had het Colosseum?",
+          "en": "How many numbered public entrances did the Colosseum have?",
+          "answer": 76,
+          "source": "https://en.wikipedia.org/wiki/Colosseum",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1249",
+          "nl": "Hoeveel miljoen inwoners had China in 2025?",
+          "en": "How many million people lived in China in 2025?",
+          "answer": 1416,
+          "source": "https://data.un.org/en/iso/CN.html",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q337",
+          "nl": "In welk jaar bereikte Columbus Amerika?",
+          "en": "In what year did Columbus reach America?",
+          "answer": 1492,
+          "source": "https://nl.wikipedia.org/wiki/Christoffel_Columbus",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 25,
+      "puzzle_id": "edc7d5d8-6ddc-549b-8bfa-bdf9e165a769",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q1437",
+          "nl": "In welk jaar werd de eerste ruimtestationmodule gelanceerd?",
+          "en": "In what year was the first space station module launched?",
+          "answer": 1971,
+          "source": "https://www.nasa.gov/missions/station/50-years-ago-launch-of-salyut-the-worlds-first-space-station/",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q946",
+          "nl": "Hoeveel miljoen inwoners had Australië in 2024?",
+          "en": "How many million people lived in Australia in 2024?",
+          "answer": 27,
+          "source": "https://www.abs.gov.au/media-centre/media-releases/australias-population-grows-21-cent",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q574",
+          "nl": "Hoeveel meter lang is een Airbus A380?",
+          "en": "How many metres long is an Airbus A380?",
+          "answer": 73,
+          "source": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380",
+          "category": "Vervoer",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 26,
+      "puzzle_id": "2ccc2280-2e6a-5201-a730-0dadd81c6293",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "q1054",
+          "nl": "In welk jaar werd de Amerikaanse Onafhankelijkheidsverklaring ondertekend?",
+          "en": "In what year was the United States Declaration of Independence signed?",
+          "answer": 1776,
+          "source": "https://nl.wikipedia.org/wiki/Amerikaanse_Onafhankelijkheidsverklaring",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1309",
+          "nl": "Hoeveel kilogram woog de lederschildpad uit Harlech in 1988?",
+          "en": "How many kilograms did the Harlech leatherback weigh in 1988?",
+          "answer": 961,
+          "source": "https://www.guinnessworldrecords.com/world-records/largest-chelonian",
+          "category": "Records en vergelijkingen",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q802",
+          "nl": "Hoeveel meter lang is de Golden Gate Bridge?",
+          "en": "How many metres long is the Golden Gate Bridge?",
+          "answer": 2737,
+          "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 27,
+      "puzzle_id": "1cd49ccd-8a68-5513-acfd-3c61961763bd",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "q134",
+          "nl": "Hoeveel boeken bevat het Nieuwe Testament?",
+          "en": "How many books does the New Testament contain?",
+          "answer": 27,
+          "source": "https://nl.wikipedia.org/wiki/Nieuwe_Testament",
+          "category": "Boeken en literatuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q229",
+          "nl": "Hoeveel liften heeft het Empire State Building?",
+          "en": "How many lifts does the Empire State Building have?",
+          "answer": 73,
+          "source": "https://nl.wikipedia.org/wiki/Empire_State_Building",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q604",
+          "nl": "Hoeveel duizend keer klopt een mensenhart per dag (bij rust)?",
+          "en": "How many thousand times does a human heart beat a day (at rest)?",
+          "answer": 100,
+          "source": "https://en.wikipedia.org/wiki/Heart_rate",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 28,
+      "puzzle_id": "ed5eee90-f5ae-57b7-82e4-260d6aa2cc42",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q342",
+          "nl": "In welk jaar werd de eerste Nobelprijs uitgereikt?",
+          "en": "In what year was the first Nobel Prize awarded?",
+          "answer": 1901,
+          "source": "https://nl.wikipedia.org/wiki/Nobelprijs",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q929",
+          "nl": "Hoeveel meter breed zijn de Victoriawatervallen?",
+          "en": "How many metres wide are Victoria Falls?",
+          "answer": 1708,
+          "source": "https://nl.wikipedia.org/wiki/Victoriawatervallen",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q256",
+          "nl": "Hoeveel kilometer lang is het Suezkanaal?",
+          "en": "How many kilometres long is the Suez Canal?",
+          "answer": 193,
+          "source": "https://nl.wikipedia.org/wiki/Suezkanaal",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 29,
+      "puzzle_id": "6551465a-7e7f-5d17-9807-a20e335aee9c",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "q340",
+          "nl": "In welk jaar vond de kernramp in Fukushima plaats?",
+          "en": "In what year did the Fukushima nuclear disaster occur?",
+          "answer": 2011,
+          "source": "https://nl.wikipedia.org/wiki/Kernramp_van_Fukushima",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q488",
+          "nl": "Hoeveel stippen staan er in totaal op een standaard set van 28 dominostenen?",
+          "en": "How many dots are there in total on a standard set of 28 dominoes?",
+          "answer": 168,
+          "source": "https://en.wikipedia.org/wiki/Dominoes",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "N53",
+          "nl": "Hoeveel kilometer per uur kon de Concorde halen?",
+          "en": "How many kilometres per hour could Concorde reach?",
+          "answer": 2179,
+          "source": "https://www.baesystems.com/heritage/page/bac-concorde",
+          "category": "Vervoer",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 30,
+      "puzzle_id": "7fba9913-d191-5436-b429-2a2011ac848e",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q508",
+          "nl": "Hoeveel Aardes passen er qua volume in de Zon?",
+          "en": "How many Earths could fit inside the Sun by volume?",
+          "answer": 1300000,
+          "source": "https://en.wikipedia.org/wiki/Sun",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q603",
+          "nl": "Hoeveel botten zitten er in één menselijke voet en enkel?",
+          "en": "How many bones are in one human foot and ankle?",
+          "answer": 26,
+          "source": "https://en.wikipedia.org/wiki/Foot",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q242",
+          "nl": "Hoeveel toeschouwers pasten er in het Colosseum?",
+          "en": "How many spectators could the Colosseum hold?",
+          "answer": 50000,
+          "source": "https://nl.wikipedia.org/wiki/Colosseum",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 31,
+      "puzzle_id": "8eed8b3a-20c1-5eb3-9ac8-ac92a66958b4",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "N67",
+          "nl": "Uit hoeveel eilanden bestaan de Malediven?",
+          "en": "How many islands make up the Maldives?",
+          "answer": 1192,
+          "source": "https://visitmaldives.com/en",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q467",
+          "nl": "Hoeveel graden Celsius is het smeltpunt van aluminium?",
+          "en": "How many degrees Celsius is the melting point of aluminium?",
+          "answer": 660,
+          "source": "https://en.wikipedia.org/wiki/Aluminium",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q405",
+          "nl": "Hoeveel meter is één internationale zeemijl exact?",
+          "en": "How many metres is one international nautical mile exactly?",
+          "answer": 1852,
+          "source": "https://nl.wikipedia.org/wiki/Zeemijl",
+          "category": "Natuurkunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 32,
+      "puzzle_id": "a09f0c33-1f65-55b5-be39-7056bbed31f2",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q690",
+          "nl": "Hoeveel kilogram kan een mannelijke Amerikaanse bizon wegen?",
+          "en": "How many kilograms can a male American bison weigh?",
+          "answer": 900,
+          "source": "https://www.nps.gov/articles/15-facts-about-bison.htm",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1074",
+          "nl": "Hoeveel dagen duurt de zwangerschap van een geit?",
+          "en": "How many days does a goat's pregnancy last?",
+          "answer": 150,
+          "source": "https://en.wikipedia.org/wiki/Goat",
+          "category": "Landbouw en industrie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q846",
+          "nl": "Hoeveel eilandstaten telt Afrika?",
+          "en": "How many island states does Africa have?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/List_of_island_countries",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 33,
+      "puzzle_id": "7ca5cfd9-363c-595d-a01a-f39f755340a8",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "q784",
+          "nl": "Hoeveel kilometer lang was Route 66?",
+          "en": "How many kilometres long was Route 66?",
+          "answer": 3945,
+          "source": "https://en.wikipedia.org/wiki/U.S._Route_66",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1027",
+          "nl": "In welk jaar begon de Koreaanse oorlog?",
+          "en": "In what year did the Korean War begin?",
+          "answer": 1950,
+          "source": "https://nl.wikipedia.org/wiki/Koreaanse_Oorlog",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q939",
+          "nl": "Hoeveel meter hoog is de Kilimanjaro?",
+          "en": "How many metres high is Mount Kilimanjaro?",
+          "answer": 5895,
+          "source": "https://nl.wikipedia.org/wiki/Kilimanjaro_%28berg%29",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 34,
+      "puzzle_id": "53570bca-80e7-5554-9711-1247ad5264cc",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q639",
+          "nl": "Hoeveel eitjes kan een koninginnenbij per dag leggen?",
+          "en": "How many eggs can a queen bee lay a day?",
+          "answer": 2000,
+          "source": "https://en.wikipedia.org/wiki/Queen_bee",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q768",
+          "nl": "Hoeveel soeras telt de Koran?",
+          "en": "How many suras does the Qur'an have?",
+          "answer": 114,
+          "source": "https://nl.wikipedia.org/wiki/Koran",
+          "category": "Filosofie, psychologie en religie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q589",
+          "nl": "In welk jaar vroeg Carl Benz patent aan op zijn Motorwagen?",
+          "en": "In what year did Carl Benz apply for a patent for his Motorwagen?",
+          "answer": 1886,
+          "source": "https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html",
+          "category": "Vervoer",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 35,
+      "puzzle_id": "c668d0e3-92d1-5d96-b1cd-baf6766aef04",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q273",
+          "nl": "Hoeveel kilometer lang is het Himalayagebergte?",
+          "en": "How many kilometres long is the Himalayan range?",
+          "answer": 2500,
+          "source": "http://web.archive.org/web/20260902043756/https://www.britannica.com/place/Himalayas",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q561",
+          "nl": "In welk jaar werd de eerste sms verstuurd?",
+          "en": "In what year was the first text message sent?",
+          "answer": 1992,
+          "source": "https://en.wikipedia.org/wiki/SMS",
+          "category": "Technologie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q231",
+          "nl": "Hoeveel meter hoog is Taipei 101?",
+          "en": "How many metres tall is Taipei 101?",
+          "answer": 508,
+          "source": "https://en.wikipedia.org/wiki/Taipei_101",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 36,
+      "puzzle_id": "c883a86b-b23a-53ff-84f8-d5a562c9b2c4",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "q1279",
+          "nl": "Hoeveel leden telt het Britse House of Commons?",
+          "en": "How many members does the British House of Commons have?",
+          "answer": 650,
+          "source": "https://en.wikipedia.org/wiki/House_of_Commons_of_the_United_Kingdom",
+          "category": "Politiek en recht",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q480",
+          "nl": "Hoeveel genummerde scorevakken heeft een dartbord?",
+          "en": "How many numbered scoring segments does a dartboard have?",
+          "answer": 20,
+          "source": "https://en.wikipedia.org/wiki/Darts",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1089",
+          "nl": "Hoeveel winkels had Lidl wereldwijd in september 2026?",
+          "en": "How many stores did Lidl have worldwide in September 2026?",
+          "answer": 13000,
+          "source": "https://unternehmen.lidl.de/pressemitteilungen/2026/260903_13.000-filiale-raunheim",
+          "category": "Merken en producten",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 37,
+      "puzzle_id": "24b45fad-4bd6-5fab-a70d-ee0a835df9f7",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q605",
+          "nl": "Hoeveel liter bloed pompt een mensenhart gemiddeld per dag rond?",
+          "en": "How many litres of blood does a human heart pump on average per day?",
+          "answer": 7200,
+          "source": "https://en.wikipedia.org/wiki/Cardiac_output",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1281",
+          "nl": "Hoeveel leden telt het Europees Parlement in de zittingsperiode 2024–2029?",
+          "en": "How many members does the European Parliament have in the 2024-2029 term?",
+          "answer": 720,
+          "source": "https://www.europarl.europa.eu/topics/en/article/20190705STO56305/facts-and-figures-the-european-parliament-s-2024-2029-term",
+          "category": "Politiek en recht",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q512",
+          "nl": "Hoeveel aardse uren duurt één volledige draai van Jupiter?",
+          "en": "How many Earth hours does one full rotation of Jupiter take?",
+          "answer": 10,
+          "source": "https://nl.wikipedia.org/wiki/Jupiter_%28planeet%29",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 38,
+      "puzzle_id": "20d8d058-83c1-5a32-afe6-76d517aa56df",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q1012",
+          "nl": "Hoeveel mensen stierven bij de uitbarsting van de Vesuvius in Pompeï?",
+          "en": "How many people died in the eruption of Vesuvius at Pompeii?",
+          "answer": 2000,
+          "source": "https://en.wikipedia.org/wiki/Mount_Vesuvius",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q290",
+          "nl": "Hoeveel meter onder zeeniveau ligt het diepste punt van de Noordzee?",
+          "en": "How many metres below sea level is the deepest point of the North Sea?",
+          "answer": 700,
+          "source": "https://nl.wikipedia.org/wiki/Noordzee",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q074",
+          "nl": "Hoeveel LEGO-steentjes werden er per seconde gemaakt in 2020?",
+          "en": "How many LEGO bricks were made per second in 2020?",
+          "answer": 1300,
+          "source": "https://www.derstandard.at/story/2000117920314/oefters-fast-pleite-jetzt-verkauft-lego-mehr-steine-als-je",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 39,
+      "puzzle_id": "96b8ffd7-a19a-5c17-a870-25a53ff0ac07",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "N40",
+          "nl": "Hoeveel huizen werden verwoest bij de Grote Brand van Londen?",
+          "en": "How many houses were destroyed in the Great Fire of London?",
+          "answer": 13200,
+          "source": "https://www.londonmuseum.org.uk/collections/london-stories/great-fire-of-london/",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q401",
+          "nl": "Hoeveel hertz is de toonhoogte van de standaard a in de muziek?",
+          "en": "How many hertz is the pitch of the standard A in music?",
+          "answer": 440,
+          "source": "https://www.iso.org/standard/3601.html",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q379",
+          "nl": "Welk percentage van het zoete water bevindt zich in grondwater?",
+          "en": "What percentage of fresh water is in groundwater?",
+          "answer": 30,
+          "source": "https://www.usgs.gov/special-topics/water-science-school/science/where-earths-water",
+          "category": "Milieu en duurzaamheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 40,
+      "puzzle_id": "4ebdf3e9-2727-59a3-81b7-33c797b6a9ba",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q225",
+          "nl": "Hoeveel kilogram weegt de klok van Big Ben?",
+          "en": "How many kilograms does Big Ben's bell weigh?",
+          "answer": 13700,
+          "source": "https://en.wikipedia.org/wiki/Big_Ben",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q686",
+          "nl": "Hoeveel uur per dag kan een koala slapen?",
+          "en": "How many hours a day can a koala sleep?",
+          "answer": 20,
+          "source": "https://animals.sandiegozoo.org/animals/koala",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q271",
+          "nl": "Hoeveel kilometer gekarteerde gangen had Mammoth Cave in 2024?",
+          "en": "How many kilometres of mapped passages did Mammoth Cave have in 2024?",
+          "answer": 685,
+          "source": "https://www.nps.gov/maca/learn/management/statistics.htm",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 41,
+      "puzzle_id": "e353b715-c48c-5677-92d4-5abc8ee902c4",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q345",
+          "nl": "Hoeveel centimeter hoog is Michelangelo’s David?",
+          "en": "How many centimetres tall is Michelangelo's David?",
+          "answer": 517,
+          "source": "https://en.wikipedia.org/wiki/David_(Michelangelo)",
+          "category": "Kunst en cultuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q404",
+          "nl": "Hoeveel kilometer per uur is de bovengrens van windkracht 8?",
+          "en": "What is the top speed of Beaufort force 8 in kilometres per hour?",
+          "answer": 74,
+          "source": "https://nl.wikipedia.org/wiki/Schaal_van_Beaufort",
+          "category": "Natuurkunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q232",
+          "nl": "Hoeveel meter hoog is het Empire State Building inclusief antenne?",
+          "en": "How many metres high is the Empire State Building including antenna?",
+          "answer": 443,
+          "source": "https://en.wikipedia.org/wiki/Empire_State_Building",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 42,
+      "puzzle_id": "eee48bb6-a36d-5d1c-b505-3dc5a726996b",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q935",
+          "nl": "Hoeveel meter hoog is Mount Kosciuszko?",
+          "en": "How many metres tall is Mount Kosciuszko?",
+          "answer": 2228,
+          "source": "https://nl.wikipedia.org/wiki/Mount_Kosciuszko",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q557",
+          "nl": "In welk jaar werd de eerste commerciële cd uitgebracht?",
+          "en": "In what year was the first commercial CD released?",
+          "answer": 1982,
+          "source": "https://en.wikipedia.org/wiki/Compact_disc",
+          "category": "Technologie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q069",
+          "nl": "Hoeveel centimeter lang was Zeng Jinlian in 1982?",
+          "en": "How many centimetres tall was Zeng Jinlian in 1982?",
+          "answer": 246,
+          "source": "https://www.guinnessworldrecords.com/world-records/tallest-woman",
+          "category": "Records en vergelijkingen",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 43,
+      "puzzle_id": "b6241295-da59-5818-9626-338c8f8dcedf",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "q665",
+          "nl": "Hoeveel meter per uur kruipen tuinslakken maximaal?",
+          "en": "How many metres per hour can garden snails crawl at most?",
+          "answer": 50,
+          "source": "https://en.wikipedia.org/wiki/Cornu_aspersum",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1001",
+          "nl": "Hoeveel jaar duurde de apartheid in Zuid-Afrika?",
+          "en": "How many years did apartheid last in South Africa?",
+          "answer": 46,
+          "source": "https://nl.wikipedia.org/wiki/Apartheid_in_Zuid-Afrika",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q272",
+          "nl": "Hoeveel kilometer lang is het Great Barrier Reef?",
+          "en": "How many kilometres long is the Great Barrier Reef?",
+          "answer": 2300,
+          "source": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 44,
+      "puzzle_id": "e3c17540-3be0-5394-8a09-dd62b4997a4e",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "q523",
+          "nl": "Hoeveel kilometer per uur kunnen de sterkste winden op Neptunus bereiken?",
+          "en": "How many kilometres per hour can the strongest winds on Neptune reach?",
+          "answer": 2100,
+          "source": "https://nl.wikipedia.org/wiki/Neptunus_%28planeet%29",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q828",
+          "nl": "Hoeveel zuilen had het oorspronkelijke Parthenon?",
+          "en": "How many columns did the original Parthenon have?",
+          "answer": 46,
+          "source": "https://nl.wikipedia.org/wiki/Parthenon",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q128",
+          "nl": "Hoeveel kilometer lang zijn alle bloedvaten van een volwassene samen?",
+          "en": "How many kilometres long are all an adult's blood vessels combined?",
+          "answer": 96600,
+          "source": "https://en.wikipedia.org/wiki/Circulatory_system",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 45,
+      "puzzle_id": "48f6a706-3b3a-50bd-b059-c0ed303f6816",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "q114",
+          "nl": "Hoeveel haren heeft een mens gemiddeld op zijn hoofd?",
+          "en": "How many hairs does a person have on their head on average?",
+          "answer": 100000,
+          "source": "https://en.wikipedia.org/wiki/Hair_follicle",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q081",
+          "nl": "Hoeveel aardse uren duurt één volledige draai van Mars?",
+          "en": "How many Earth hours does one full rotation of Mars take?",
+          "answer": 25,
+          "source": "https://science.nasa.gov/mars/facts/",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q226",
+          "nl": "Hoeveel klinknagels houden de metalen delen van de Eiffeltoren bij elkaar?",
+          "en": "How many rivets hold the metal parts of the Eiffel Tower together?",
+          "answer": 2500000,
+          "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 46,
+      "puzzle_id": "0092f24c-bca9-52ca-be46-266dede587d1",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "q1019",
+          "nl": "Hoeveel soldaten namen deel aan de landing in Normandië op D-Day?",
+          "en": "How many soldiers took part in the Normandy landings on D-Day?",
+          "answer": 156000,
+          "source": "https://en.wikipedia.org/wiki/Normandy_landings",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1439",
+          "nl": "Hoeveel kilometer per uur is de baansnelheid van het ISS?",
+          "en": "How many kilometres per hour is the ISS's orbital speed?",
+          "answer": 28000,
+          "source": "https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q783",
+          "nl": "Hoeveel kilometer staaldraad zit er in de hoofdkabels van de Golden Gate Bridge?",
+          "en": "How many kilometres of wire are in the Golden Gate Bridge's main cables?",
+          "answer": 128000,
+          "source": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 47,
+      "puzzle_id": "3481e430-ef95-5155-916e-06a266dd0b42",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "q991",
+          "nl": "Hoeveel dagen zaten er tussen D-Day en de bevrijding van Parijs?",
+          "en": "How many days elapsed between D-Day and the liberation of Paris?",
+          "answer": 80,
+          "source": "https://nl.wikipedia.org/wiki/Bevrijding_van_Parijs",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1135",
+          "nl": "Hoeveel graden Celsius kan een bliksemschicht bereiken?",
+          "en": "How many degrees Celsius can a lightning bolt reach?",
+          "answer": 30000,
+          "source": "https://en.wikipedia.org/wiki/Lightning",
+          "category": "Natuurkunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q288",
+          "nl": "Hoeveel liter water stroomt per seconde over de Niagarawatervallen?",
+          "en": "How many litres of water flow over Niagara Falls per second?",
+          "answer": 2400000,
+          "source": "https://en.wikipedia.org/wiki/Niagara_Falls",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 48,
+      "puzzle_id": "c5e45ed0-cdfa-5af6-a290-5c7ac45370fb",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "q299",
+          "nl": "Hoeveel vierkante kilometer is de Sahara groot?",
+          "en": "How many square kilometres is the Sahara in area?",
+          "answer": 9200000,
+          "source": "https://en.wikipedia.org/wiki/Sahara",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q529",
+          "nl": "Hoeveel planeten werden bezocht door het Voyager-programma?",
+          "en": "How many planets were visited by the Voyager programme?",
+          "answer": 4,
+          "source": "https://science.nasa.gov/mission/voyager/mission-overview/",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q251",
+          "nl": "Hoeveel kalksteenblokken zijn gebruikt voor de Grote Piramide van Gizeh?",
+          "en": "How many limestone blocks were used to build the Great Pyramid of Giza?",
+          "answer": 2300000,
+          "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 49,
+      "puzzle_id": "bce0db8f-718a-5781-bbd7-2998bc1c0f56",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "q308",
+          "nl": "Hoeveel kilometer lang is de Amazone?",
+          "en": "How many kilometres long is the Amazon River?",
+          "answer": 6400,
+          "source": "https://en.wikipedia.org/wiki/Amazon_River",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q450",
+          "nl": "Hoeveel kilogram weegt een blok van de Piramide van Cheops gemiddeld?",
+          "en": "How many kilograms does an average stone block of the Great Pyramid weigh?",
+          "answer": 2500,
+          "source": "https://nl.wikipedia.org/wiki/Piramide_van_Cheops",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "q1011",
+          "nl": "Hoeveel mensen dienden in de Amerikaanse strijdkrachten in WO II?",
+          "en": "How many people served in the US armed forces in World War II?",
+          "answer": 16000000,
+          "source": "https://www.nationalww2museum.org/war/wwii-veteran-statistics",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 50,
+      "puzzle_id": "365c13cd-b329-523c-8527-e4710b796815",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-203",
+          "nl": "Hoeveel Back to the Future-films zijn er gemaakt?",
+          "en": "How many Back to the Future films were made?",
+          "answer": 3,
+          "source": "https://nl.wikipedia.org/wiki/Back_to_the_Future_%28filmtrilogie%29",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-746",
+          "nl": "Hoeveel themaparken had Walt Disney World in Florida in 2025?",
+          "en": "How many theme parks did Walt Disney World in Florida have in 2025?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Walt_Disney_World",
+          "category": "Reizen en toerisme",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1342",
+          "nl": "Hoeveel Europacup I- en Champions League-titels had AC Milan eind 2024?",
+          "en": "How many European Cup/Champions League titles had AC Milan won by the end of 2024?",
+          "answer": 7,
+          "source": "https://en.wikipedia.org/wiki/AC_Milan",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 51,
+      "puzzle_id": "fcc0f68f-33c1-5aaa-aed4-cbcc1dbd1f81",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-204",
+          "nl": "Hoeveel Matrix-films verschenen er vóór The Matrix Resurrections (2021)?",
+          "en": "How many Matrix films were released before The Matrix Resurrections (2021)?",
+          "answer": 3,
+          "source": "https://en.wikipedia.org/wiki/The_Matrix_(franchise)",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-847",
+          "nl": "Hoeveel emiraten telt de Verenigde Arabische Emiraten?",
+          "en": "How many emirates make up the United Arab Emirates?",
+          "answer": 7,
+          "source": "https://nl.wikipedia.org/wiki/Verenigde_Arabische_Emiraten",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1341",
+          "nl": "Hoeveel Australian Open-titels in het enkelspel had Djokovic eind 2024?",
+          "en": "How many Australian Open singles titles had Djokovic won by 2024?",
+          "answer": 10,
+          "source": "https://en.wikipedia.org/wiki/Novak_Djokovic",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 52,
+      "puzzle_id": "7b83a0e1-f4f6-51f0-ad60-d708853871fd",
+      "status": "goedgekeurd",
+      "reason": "Alle drie vraag-ID’s hebben een gedocumenteerde bronsteekproef; selectie-inhoudelijke toets blijft nodig voor taal, schatbaarheid en onderlinge variatie.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-137",
+          "nl": "Hoeveel hoofdstukken bevat Animal Farm?",
+          "en": "How many chapters does George Orwell's Animal Farm have?",
+          "answer": 10,
+          "source": "https://www.gutenbergca.gutenbergcanada.ca/ebooks/orwellg-animalfarm/orwellg-animalfarm-00-e.html",
+          "category": "Boeken en literatuur",
+          "source_check": "Project Gutenberg: tien hoofdstukken in primaire tekst."
+        },
+        {
+          "id": "bank-206",
+          "nl": "Hoeveel seizoenen heeft The Sopranos?",
+          "en": "How many seasons does The Sopranos have?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/The_Sopranos",
+          "category": "Films en series",
+          "source_check": "Hulu: zes seizoenen; laatste seizoen in twee delen."
+        },
+        {
+          "id": "bank-913",
+          "nl": "Hoeveel landen grenzen aan het Tanganyikameer?",
+          "en": "How many countries have a shoreline on Lake Tanganyika?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Lake_Tanganyika",
+          "category": "Geografie",
+          "source_check": "Lake Tanganyika Authority: vier oeverlanden."
+        }
+      ]
+    },
+    {
+      "library_number": 53,
+      "puzzle_id": "bb906ca1-45e6-57e6-9475-d860bc6b7dfd",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-159",
+          "nl": "Hoeveel ogen heeft een volwassen honingbij?",
+          "en": "How many eyes does an adult honey bee have?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Bee",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-566",
+          "nl": "Hoeveel onafhankelijke landen vormen Centraal-Amerika?",
+          "en": "How many sovereign countries make up Central America?",
+          "answer": 7,
+          "source": "https://en.wikipedia.org/wiki/Central_America",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-14",
+          "nl": "Hoeveel afleveringen telt de oorspronkelijke serie Fawlty Towers?",
+          "en": "How many episodes are in the original Fawlty Towers series?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Fawlty_Towers",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 54,
+      "puzzle_id": "65e3db74-1e1c-5add-9045-e4d027379ca6",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-624",
+          "nl": "Hoeveel hoofdstukken bevat Alice’s Adventures in Wonderland?",
+          "en": "How many chapters are in Lewis Carroll's Alice's Adventures in Wonderland?",
+          "answer": 12,
+          "source": "https://exhibitions.lib.umd.edu/binaries/content/assets/exhibits/alice150/exhibit-resources/finalalicecatalog.pdf",
+          "category": "Boeken en literatuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1103",
+          "nl": "Hoeveel keer had Ierland eind 2024 het Eurovisie Songfestival gewonnen?",
+          "en": "How many times had Ireland won Eurovision by the end of 2024?",
+          "answer": 7,
+          "source": "https://en.wikipedia.org/wiki/Ireland_in_the_Eurovision_Song_Contest",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-211",
+          "nl": "Hoeveel verplichte dagelijkse gebeden schrijft de islam voor?",
+          "en": "How many obligatory daily prayers are prescribed in Islam?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Salah",
+          "category": "Filosofie, psychologie en religie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 55,
+      "puzzle_id": "499e8e0b-392e-5e25-a129-f47992c89b2e",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1343",
+          "nl": "Hoeveel Europacup I- en Champions League-titels had Real Madrid eind 2024?",
+          "en": "How many European Cup/Champions League titles had Real Madrid won by the end of 2024?",
+          "answer": 15,
+          "source": "https://en.wikipedia.org/wiki/Real_Madrid_CF",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-739",
+          "nl": "Hoeveel Star Wars-films telt de Skywalker Saga?",
+          "en": "How many Star Wars films are in the Skywalker Saga?",
+          "answer": 9,
+          "source": "https://en.wikipedia.org/wiki/Star_Wars",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-219",
+          "nl": "Hoeveel bogen heeft de Romeinse brug Pont du Gard in de onderste booglaag?",
+          "en": "How many arches are in the Pont du Gard's lowest tier?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 56,
+      "puzzle_id": "1a41aae5-6719-5a18-a99f-fb36f1a0ff71",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-78",
+          "nl": "Hoeveel punten heeft een try in rugby union?",
+          "en": "How many points is a try worth in rugby union?",
+          "answer": 5,
+          "source": "https://nl.wikipedia.org/wiki/Rugby_union",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-993",
+          "nl": "Hoeveel dagen duurde de Slag om Gettysburg?",
+          "en": "Over how many days was the Battle of Gettysburg fought?",
+          "answer": 3,
+          "source": "https://nl.wikipedia.org/wiki/Slag_bij_Gettysburg",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-89",
+          "nl": "Hoeveel naamvallen heeft het Fins?",
+          "en": "How many grammatical cases does Finnish traditionally have?",
+          "answer": 15,
+          "source": "https://en.wikipedia.org/wiki/Finnish_language",
+          "category": "Taal",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 57,
+      "puzzle_id": "26e9a5da-2291-576d-aeff-806a59d835fc",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-175",
+          "nl": "Hoeveel landen zijn lid van de G20?",
+          "en": "How many countries belong to the G20?",
+          "answer": 19,
+          "source": "https://en.wikipedia.org/wiki/G20",
+          "category": "Economie & geld",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-502",
+          "nl": "Hoeveel spelers staan per team op het veld bij zaalhandbal?",
+          "en": "How many players per team are on court in indoor handball?",
+          "answer": 7,
+          "source": "https://en.wikipedia.org/wiki/Handball",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-673",
+          "nl": "Hoeveel dierentekens telt de traditionele Chinese dierenriem?",
+          "en": "How many animal signs are in the traditional Chinese zodiac?",
+          "answer": 12,
+          "source": "https://nl.wikipedia.org/wiki/Chinese_astrologie",
+          "category": "Kunst en cultuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 58,
+      "puzzle_id": "43b8ea8c-c54d-5c97-b826-31a7a6f97d6f",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-161",
+          "nl": "Hoeveel chromosomenparen heeft een huiskat normaal?",
+          "en": "How many pairs of chromosomes does a domestic cat normally have?",
+          "answer": 19,
+          "source": "https://en.wikipedia.org/wiki/Cat",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-205",
+          "nl": "Hoeveel Jurassic Park-films verschenen er vóór Jurassic World (2015)?",
+          "en": "How many Jurassic Park films were released before Jurassic World (2015)?",
+          "answer": 3,
+          "source": "https://nl.wikipedia.org/wiki/Jurassic_Park_%28franchise%29",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-99",
+          "nl": "Hoeveel wielen heeft het landingsgestel van een Airbus A380?",
+          "en": "How many wheels are on an Airbus A380's landing gear?",
+          "answer": 22,
+          "source": "https://en.wikipedia.org/wiki/Airbus_A380",
+          "category": "Vervoer",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 59,
+      "puzzle_id": "fb4e832e-7e33-5c9a-9360-deb3bdb6e9ce",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1446",
+          "nl": "Hoeveel basisletters gebruikt het moderne Koreaanse Hangul-schrift?",
+          "en": "How many basic letters are in modern Korean Hangul?",
+          "answer": 24,
+          "source": "https://en.wikipedia.org/wiki/Hangul",
+          "category": "Taal",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-239",
+          "nl": "Hoeveel minaretten heeft de Blauwe Moskee in Istanbul?",
+          "en": "How many minarets does Istanbul's Blue Mosque have?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Sultan_Ahmed_Mosque",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-154",
+          "nl": "Hoeveel kamers heeft het hart van een krokodil?",
+          "en": "How many chambers does a crocodile's heart have?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Crocodilia",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 60,
+      "puzzle_id": "0aad8655-8d55-51dc-99b3-ff4e4581f8ab",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-111",
+          "nl": "Hoeveel chromosomen bevat een normale rijpe menselijke eicel?",
+          "en": "How many chromosomes does a typical mature human egg cell contain?",
+          "answer": 23,
+          "source": "https://en.wikipedia.org/wiki/Egg_cell",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-243",
+          "nl": "Hoeveel torens staan er aan de westgevel van de Notre-Dame van Parijs?",
+          "en": "How many towers stand on Notre-Dame de Paris's west façade?",
+          "answer": 2,
+          "source": "https://nl.wikipedia.org/wiki/Notre-Dame_van_Parijs",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1451",
+          "nl": "Hoeveel basiskarakters heeft het moderne Japanse hiragana?",
+          "en": "How many basic characters are in modern Japanese hiragana?",
+          "answer": 46,
+          "source": "https://nl.wikipedia.org/wiki/Hiragana",
+          "category": "Taal",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 61,
+      "puzzle_id": "a7b57392-7e34-5204-8d93-4242d115bbc0",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-208",
+          "nl": "In hoeveel James Bond-films van Eon speelde Sean Connery Bond?",
+          "en": "In how many Eon-produced James Bond films did Sean Connery play Bond?",
+          "answer": 6,
+          "source": "https://nl.wikipedia.org/wiki/Lijst_van_James_Bondfilms",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-620",
+          "nl": "Hoeveel boeken bevat de katholieke Bijbel?",
+          "en": "How many books are in the Catholic Bible?",
+          "answer": 73,
+          "source": "https://en.wikipedia.org/wiki/Biblical_canon",
+          "category": "Boeken en literatuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-73",
+          "nl": "Hoeveel protonen heeft een goudatoom?",
+          "en": "How many protons does a gold atom have?",
+          "answer": 79,
+          "source": "https://en.wikipedia.org/wiki/Gold",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 62,
+      "puzzle_id": "4197c12d-fb59-5849-be0d-7979e637cb79",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-210",
+          "nl": "Hoeveel delen bevat Plato’s De Staat?",
+          "en": "Into how many books is Plato's Republic traditionally divided?",
+          "answer": 10,
+          "source": "https://en.wikipedia.org/wiki/Republic_(Plato)",
+          "category": "Filosofie, psychologie en religie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-461",
+          "nl": "Hoeveel elementen telde het periodiek systeem eind 2025?",
+          "en": "How many elements were in the periodic table at the end of 2025?",
+          "answer": 118,
+          "source": "https://nl.wikipedia.org/wiki/Periodiek_systeem",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-248",
+          "nl": "Hoeveel verdiepingen boven de grond heeft de Shanghai Tower?",
+          "en": "How many above-ground storeys does the Shanghai Tower have?",
+          "answer": 128,
+          "source": "https://nl.wikipedia.org/wiki/Shanghai_Tower",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 63,
+      "puzzle_id": "cf4d28b4-2595-5ec9-943b-04ed764133c9",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-28",
+          "nl": "Hoeveel zuilen telt de Grote Zuilenzaal van Karnak?",
+          "en": "How many columns are in Karnak's Great Hypostyle Hall?",
+          "answer": 134,
+          "source": "https://nl.wikipedia.org/wiki/Tempel_van_Amon_%28Karnak%29",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1013",
+          "nl": "De hoeveelste president van de Verenigde Staten was Joe Biden?",
+          "en": "What number US president was Joe Biden?",
+          "answer": 46,
+          "source": "https://nl.wikipedia.org/wiki/Joe_Biden",
+          "category": "Geschiedenis",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-199",
+          "nl": "Hoeveel afleveringen telt de serie Seinfeld?",
+          "en": "How many episodes does Seinfeld have?",
+          "answer": 180,
+          "source": "https://nl.wikipedia.org/wiki/Seinfeld",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 64,
+      "puzzle_id": "c56fd471-9647-54e5-b15f-9c850bb0eeb7",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-195",
+          "nl": "Hoeveel afleveringen telt de Amerikaanse versie van The Office?",
+          "en": "How many episodes does the US version of The Office have?",
+          "answer": 201,
+          "source": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1111",
+          "nl": "Hoeveel lijnen heeft een notenbalk?",
+          "en": "How many lines are in a standard musical stave?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Staff_(music)",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-108",
+          "nl": "Hoeveel botten heeft een volwassen mens?",
+          "en": "How many bones does an adult human have?",
+          "answer": 206,
+          "source": "https://en.wikipedia.org/wiki/List_of_bones_of_the_human_skeleton",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 65,
+      "puzzle_id": "1661a4b1-d272-581b-8809-e9ede5b1a361",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1418",
+          "nl": "Wat is een perfecte score bij tienpinsbowling?",
+          "en": "What is a perfect score in ten-pin bowling?",
+          "answer": 300,
+          "source": "https://en.wikipedia.org/wiki/Ten-pin_bowling",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-75",
+          "nl": "Met hoeveel schijven begint elke speler bij internationaal dammen?",
+          "en": "How many pieces does each player start with in international draughts?",
+          "answer": 20,
+          "source": "https://nl.wikipedia.org/wiki/Dammen",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-65",
+          "nl": "Hoeveel rechters telt het Internationaal Gerechtshof?",
+          "en": "How many judges make up the International Court of Justice?",
+          "answer": 15,
+          "source": "https://www.icj-cij.org/court",
+          "category": "Politiek en recht",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 66,
+      "puzzle_id": "099d1b35-5cb1-51a1-aeec-1ad1a0ad135f",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-21",
+          "nl": "Hoeveel torens tellen de muren van het Kremlin in Moskou?",
+          "en": "How many towers are in the Moscow Kremlin's walls?",
+          "answer": 20,
+          "source": "https://nl.wikipedia.org/wiki/Kremlin_van_Moskou",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-483",
+          "nl": "Hoeveel ontwikkelingskaarten zitten er in het Catan-basisspel?",
+          "en": "How many development cards are in the Catan base game?",
+          "answer": 25,
+          "source": "https://nl.wikipedia.org/wiki/Catan",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1383",
+          "nl": "Hoeveel meter lang is de kortste individuele olympische langebaanschaatsafstand?",
+          "en": "How many metres long is the shortest individual Olympic long-track speed skating race?",
+          "answer": 500,
+          "source": "https://www.isu-skating.com/en/speed-skating/events/isu-championships/",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 67,
+      "puzzle_id": "34d194b9-06a5-5e5d-aa75-4ab719a3b2c5",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-180",
+          "nl": "In welk jaar werd de New York Stock Exchange opgericht?",
+          "en": "In what year was the New York Stock Exchange founded?",
+          "answer": 1792,
+          "source": "https://en.wikipedia.org/wiki/New_York_Stock_Exchange",
+          "category": "Economie & geld",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-542",
+          "nl": "Hoeveel letters gebruikt het moderne Georgische alfabet?",
+          "en": "How many letters are used in the modern Georgian alphabet?",
+          "answer": 33,
+          "source": "https://nl.wikipedia.org/wiki/Georgisch_alfabet",
+          "category": "Taal",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-236",
+          "nl": "Hoeveel meter lang is de Brooklyn Bridge van Centre Street tot Sands Street?",
+          "en": "How many metres is the Brooklyn Bridge from Centre Street to Sands Street?",
+          "answer": 1825,
+          "source": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 68,
+      "puzzle_id": "14de69f0-9894-5f63-b0f4-7f610af18309",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-876",
+          "nl": "Hoeveel landen grenzen aan Bolivia?",
+          "en": "How many countries share a land border with Bolivia?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Bolivia",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-830",
+          "nl": "Hoeveel zuilen heeft de zuidelijke portiek van het Witte Huis?",
+          "en": "How many columns support the White House's South Portico?",
+          "answer": 6,
+          "source": "https://www.whitehousehistory.org/in-a-white-house-passageway",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1408",
+          "nl": "Hoeveel spelers staan per team op het veld bij American football?",
+          "en": "How many players per team are on the field in American football?",
+          "answer": 11,
+          "source": "https://en.wikipedia.org/wiki/American_football",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 69,
+      "puzzle_id": "493ece07-4b3d-5333-83e8-b4fd8a301a22",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-693",
+          "nl": "Hoeveel bedrijven telde de Dow Jones Industrial Average bij de start in 1896?",
+          "en": "How many companies were in the Dow Jones Industrial Average when it began in 1896?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Dow_Jones_Industrial_Average",
+          "category": "Economie & geld",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-587",
+          "nl": "Hoeveel wielen heeft een gewone fiets?",
+          "en": "How many wheels does a regular bicycle have?",
+          "answer": 2,
+          "source": "https://en.wikipedia.org/wiki/Bicycle",
+          "category": "Vervoer",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-908",
+          "nl": "Hoeveel landen grenzen aan Tsjaad?",
+          "en": "How many countries share a land border with Chad?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Chad",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 70,
+      "puzzle_id": "f7037e8a-bdb9-586a-b1f2-a688f09653d3",
+      "status": "goedgekeurd",
+      "reason": "Alle drie vraag-ID’s hebben een gedocumenteerde bronsteekproef; selectie-inhoudelijke toets blijft nodig voor taal, schatbaarheid en onderlinge variatie.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-706",
+          "nl": "Hoeveel maanden rijpt Parmigiano Reggiano minimaal?",
+          "en": "For at least how many months must Parmigiano Reggiano cheese mature?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Parmigiano_Reggiano",
+          "category": "Eten & drinken",
+          "source_check": "Parmigiano Reggiano-consortium: minimum twaalf maanden."
+        },
+        {
+          "id": "bank-1482",
+          "nl": "Hoeveel landen zijn partij bij de Alpenconventie?",
+          "en": "How many countries are parties to the Alpine Convention?",
+          "answer": 8,
+          "source": "https://www.alpconv.org/en/home/convention/",
+          "category": "Geografie",
+          "source_check": "Alpine Convention: acht landen; EU is extra partij."
+        },
+        {
+          "id": "bank-758",
+          "nl": "Hoeveel edele waarheden staan centraal in de traditionele boeddhistische leer?",
+          "en": "How many Noble Truths are central to traditional Buddhist teaching?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Four_Noble_Truths",
+          "category": "Filosofie, psychologie en religie",
+          "source_check": "Dalai Lama Office: de benoemde leer telt vier waarheden."
+        }
+      ]
+    },
+    {
+      "library_number": 71,
+      "puzzle_id": "63edab7d-a52a-52d0-b8e5-9dd016ba7031",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-1456",
+          "nl": "Hoeveel primaire kleuren gebruikt het RGB-kleurenmodel?",
+          "en": "How many primary colours does the RGB colour model use?",
+          "answer": 3,
+          "source": "https://en.wikipedia.org/wiki/RGB_color_model",
+          "category": "Technologie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-166",
+          "nl": "Hoeveel vleugels heeft een typische volwassen kever, inclusief de dekschilden?",
+          "en": "How many wings does a typical adult beetle have, counting the wing cases?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Beetle",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1406",
+          "nl": "Hoeveel spelers staan er bij ijshockey in totaal op het ijs?",
+          "en": "How many players are on the ice in an ice hockey game?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Ice_hockey",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 72,
+      "puzzle_id": "40e41189-d842-503b-b160-a3a05355d3c6",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-598",
+          "nl": "Hoeveel verschillende sommen kun je gooien met twee gewone zeszijdige dobbelstenen?",
+          "en": "How many different totals can be rolled with two standard six-sided dice?",
+          "answer": 11,
+          "source": "https://en.wikipedia.org/wiki/Dice",
+          "category": "Wiskunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1578",
+          "nl": "Hoeveel tenen heeft een huiskat aan elke voorpoot?",
+          "en": "How many toes does a cat have on each front paw?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Cat",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1450",
+          "nl": "Hoeveel hoofdnaamvallen worden traditioneel bij Latijn onderwezen, zonder de locativus?",
+          "en": "How many principal cases are traditionally taught in Latin grammar, excluding the locative?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Latin_declension",
+          "category": "Taal",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 73,
+      "puzzle_id": "863f0da8-2baf-58d0-9179-67cb0e64c69c",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1404",
+          "nl": "Hoeveel spelers staan per team op het veld bij veldhockey?",
+          "en": "How many players per team are on the field in hockey?",
+          "answer": 11,
+          "source": "https://en.wikipedia.org/wiki/Field_hockey",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1556",
+          "nl": "Hoeveel zijvlakken heeft een regelmatige tetraëdrische dobbelsteen?",
+          "en": "How many faces does a regular tetrahedral die have?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Tetrahedron",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-871",
+          "nl": "Door hoeveel landen loopt het Andesgebergte?",
+          "en": "Through how many countries does the Andes mountain range extend?",
+          "answer": 7,
+          "source": "https://en.wikipedia.org/wiki/Andes",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 74,
+      "puzzle_id": "6a4eab42-4a76-59d5-ae8c-867881a9fde4",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-569",
+          "nl": "Hoeveel hoofddraagkabels heeft de Golden Gate Bridge?",
+          "en": "How many main suspension cables support the Golden Gate Bridge?",
+          "answer": 2,
+          "source": "https://www.goldengate.org/exhibits/cross-section-of-a-main-cable/",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-728",
+          "nl": "Hoeveel helden vormen het belangrijkste Avengers-team in The Avengers uit 2012?",
+          "en": "How many heroes form the main Avengers team in The Avengers (2012)?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1522",
+          "nl": "Wat is het atoomnummer van magnesium?",
+          "en": "What is the atomic number of magnesium?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Magnesium",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 75,
+      "puzzle_id": "e9f186f8-fc3a-508d-a310-2570a27524cf",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1067",
+          "nl": "Hoeveel panelen telt het Lam Gods, als elk scharnierend paneel één keer telt?",
+          "en": "How many panels make up the Ghent Altarpiece, counting hinged panels once?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Ghent_Altarpiece",
+          "category": "Kunst en cultuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-826",
+          "nl": "Hoeveel bovengrondse verdiepingen heeft de residentie van het Witte Huis?",
+          "en": "How many above-ground storeys does the White House residence have?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/White_House",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1576",
+          "nl": "Hoeveel armen heeft een pijlinktvis, zonder zijn twee tentakels?",
+          "en": "How many arms does a squid have, excluding its two tentacles?",
+          "answer": 8,
+          "source": "https://en.wikipedia.org/wiki/Squid",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 76,
+      "puzzle_id": "7d7a2a23-efa9-5900-b171-9635b928af46",
+      "status": "goedgekeurd",
+      "reason": "Alle drie vraag-ID’s hebben een gedocumenteerde bronsteekproef; selectie-inhoudelijke toets blijft nodig voor taal, schatbaarheid en onderlinge variatie.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1123",
+          "nl": "Hoeveel snaren heeft de klassieke Colombiaanse tiple?",
+          "en": "How many strings does a traditional Colombian tiple have?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Colombian_tiple",
+          "category": "Muziek",
+          "source_check": "Banco de la República: vier koren van drie snaren."
+        },
+        {
+          "id": "bank-893",
+          "nl": "Hoeveel landen grenzen aan Mali?",
+          "en": "How many countries share a land border with Mali?",
+          "answer": 7,
+          "source": "https://en.wikipedia.org/wiki/Mali",
+          "category": "Geografie",
+          "source_check": "Mali-bronnen: zeven landgrenzen; direct openen was geblokkeerd."
+        },
+        {
+          "id": "bank-1538",
+          "nl": "In hoeveel strofen is A Christmas Carol van Charles Dickens verdeeld?",
+          "en": "Into how many staves is Charles Dickens's A Christmas Carol divided?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/A_Christmas_Carol",
+          "category": "Boeken en literatuur",
+          "source_check": "Project Gutenberg: vijf staves in de primaire tekst."
+        }
+      ]
+    },
+    {
+      "library_number": 77,
+      "puzzle_id": "acf67ae6-bbdd-52c3-8043-af6390c2c92f",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1554",
+          "nl": "Hoeveel zijvlakken heeft een regelmatige dodecaëdrische dobbelsteen?",
+          "en": "How many faces does a regular dodecahedral die have?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Dodecahedron",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-701",
+          "nl": "Hoeveel coupures telde de eerste reeks eurobankbiljetten?",
+          "en": "How many denominations were in the first euro banknote series?",
+          "answer": 7,
+          "source": "https://en.wikipedia.org/wiki/Euro_banknotes",
+          "category": "Economie & geld",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-280",
+          "nl": "Hoeveel landen hebben een kust aan de Kaspische Zee?",
+          "en": "How many countries have a coastline on the Caspian Sea?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Caspian_Sea",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 78,
+      "puzzle_id": "e925f060-7dba-5799-a2a0-fff5045a33d3",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-433",
+          "nl": "Hoeveel landen zitten er in de VN-Veiligheidsraad?",
+          "en": "How many countries sit on the UN Security Council?",
+          "answer": 15,
+          "source": "https://main.un.org/securitycouncil/en/content/current-members",
+          "category": "Politiek en recht",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1571",
+          "nl": "Hoeveel liter bevat een salmanazar-wijnfles?",
+          "en": "How many litres does a Salmanazar wine bottle hold?",
+          "answer": 9,
+          "source": "https://en.wikipedia.org/wiki/Wine_bottle",
+          "category": "Eten & drinken",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1452",
+          "nl": "Hoeveel tonen onderscheidt het standaard-Noord-Vietnamees?",
+          "en": "How many tones does standard Northern Vietnamese distinguish?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Vietnamese_phonology",
+          "category": "Taal",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 79,
+      "puzzle_id": "6c044c87-8524-554d-a8bf-8d67b79af569",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-749",
+          "nl": "In hoeveel door Eon geproduceerde James Bond-films speelde Roger Moore Bond?",
+          "en": "In how many Eon-produced James Bond films did Roger Moore play Bond?",
+          "answer": 7,
+          "source": "https://en.wikipedia.org/wiki/Roger_Moore",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1329",
+          "nl": "Wat is het atoomnummer van zuurstof?",
+          "en": "What is the atomic number of oxygen?",
+          "answer": 8,
+          "source": "https://en.wikipedia.org/wiki/Oxygen",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1573",
+          "nl": "Hoeveel liter bevat een nebuchadnezzar-wijnfles?",
+          "en": "How many litres does a Nebuchadnezzar wine bottle hold?",
+          "answer": 15,
+          "source": "https://en.wikipedia.org/wiki/Wine_bottle",
+          "category": "Eten & drinken",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 80,
+      "puzzle_id": "a06751f3-e72a-5a38-a61c-7cad46485d28",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1533",
+          "nl": "Hoeveel korte verhalen staan in Dubliners van James Joyce?",
+          "en": "How many short stories are in James Joyce's Dubliners?",
+          "answer": 15,
+          "source": "https://en.wikipedia.org/wiki/Dubliners",
+          "category": "Boeken en literatuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-762",
+          "nl": "Hoeveel jaar duurde Odysseus' terugreis na de Trojaanse Oorlog?",
+          "en": "How many years did Odysseus' journey home after the Trojan War take?",
+          "answer": 10,
+          "source": "https://en.wikipedia.org/wiki/Odyssey",
+          "category": "Filosofie, psychologie en religie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-891",
+          "nl": "Hoeveel landen grenzen aan Kenia?",
+          "en": "How many countries share a land border with Kenya?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Kenya",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 81,
+      "puzzle_id": "eae04b19-be45-5cae-a55d-82bbd4e6dd8d",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1540",
+          "nl": "Hoeveel nummers staan op het oorspronkelijke Beatles-album Abbey Road?",
+          "en": "How many tracks are on the Beatles' original Abbey Road album?",
+          "answer": 17,
+          "source": "https://en.wikipedia.org/wiki/Abbey_Road",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-884",
+          "nl": "Hoeveel landen grenzen aan Ethiopië?",
+          "en": "How many countries share a land border with Ethiopia?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Ethiopia",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-573",
+          "nl": "Hoeveel lijnen had de London Underground in 2025?",
+          "en": "How many lines did the London Underground have in 2025?",
+          "answer": 11,
+          "source": "https://tfl.gov.uk/corporate/about-tfl/what-we-do",
+          "category": "Vervoer",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 82,
+      "puzzle_id": "989c84e9-8a85-530a-b339-1d2926b6b7f4",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-742",
+          "nl": "Hoeveel lange films telde de Toy Story-reeks eind 2019?",
+          "en": "How many feature films were in the Toy Story series by the end of 2019?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Toy_Story_(franchise)",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1328",
+          "nl": "Wat is het atoomnummer van koolstof?",
+          "en": "What is the atomic number of carbon?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Carbon",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1508",
+          "nl": "Hoeveel positieve delers heeft het getal driehonderdzestig?",
+          "en": "How many positive divisors does the number three hundred and sixty have?",
+          "answer": 24,
+          "source": "https://mathworld.wolfram.com/Divisor.html",
+          "category": "Wiskunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 83,
+      "puzzle_id": "982b8cb9-943e-56f8-a1e8-ea0c9d944655",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-896",
+          "nl": "Hoeveel landen grenzen aan Niger?",
+          "en": "How many countries share a land border with Niger?",
+          "answer": 7,
+          "source": "https://en.wikipedia.org/wiki/Niger",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-356",
+          "nl": "Uit hoeveel kuuroorden bestaat The Great Spa Towns of Europe?",
+          "en": "How many spa towns make up The Great Spa Towns of Europe?",
+          "answer": 11,
+          "source": "https://whc.unesco.org/en/list/1613/",
+          "category": "Kunst en cultuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1534",
+          "nl": "Hoeveel episodes telt de roman Ulysses van James Joyce?",
+          "en": "How many episodes make up James Joyce's novel Ulysses?",
+          "answer": 18,
+          "source": "https://en.wikipedia.org/wiki/Ulysses_(novel)",
+          "category": "Boeken en literatuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 84,
+      "puzzle_id": "676ee117-a86c-5e49-beee-964a2ed38ed6",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1584",
+          "nl": "Hoeveel borstwervels heeft een gewone volwassen mens?",
+          "en": "How many thoracic vertebrae does a typical adult human have?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Thoracic_vertebrae",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1569",
+          "nl": "Hoeveel Amerikaanse theelepels gaan er in één Amerikaanse eetlepel?",
+          "en": "How many US teaspoons are in one US tablespoon?",
+          "answer": 3,
+          "source": "https://en.wikipedia.org/wiki/Tablespoon",
+          "category": "Eten & drinken",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1327",
+          "nl": "Hoeveel zuurstofatomen bevat één molecuul zwavelzuur?",
+          "en": "How many oxygen atoms are in one molecule of sulphuric acid?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Sulfuric_acid",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 85,
+      "puzzle_id": "9986f148-9c57-528b-bffb-e9fe68a24578",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1520",
+          "nl": "Wat is het atoomnummer van silicium?",
+          "en": "What is the atomic number of silicon?",
+          "answer": 14,
+          "source": "https://en.wikipedia.org/wiki/Silicon",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1582",
+          "nl": "Hoeveel handwortelbeentjes heeft één pols van een gewone volwassen mens?",
+          "en": "How many carpal bones are in one typical adult human wrist?",
+          "answer": 8,
+          "source": "https://en.wikipedia.org/wiki/Carpal_bones",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1261",
+          "nl": "Hoeveel jaar duurt een volledige termijn van een Amerikaanse senator?",
+          "en": "How many years is a full term for a US senator?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/United_States_Senate",
+          "category": "Politiek en recht",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 86,
+      "puzzle_id": "de1ad063-4f12-5879-9bce-7bb3c05c953d",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-577",
+          "nl": "Hoeveel motoren heeft een Airbus A380?",
+          "en": "How many engines does an Airbus A380 have?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Airbus_A380",
+          "category": "Vervoer",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-892",
+          "nl": "Hoeveel landen grenzen aan Libië?",
+          "en": "How many countries share a land border with Libya?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Libya",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1560",
+          "nl": "Hoeveel driehoekige punten heeft een standaard backgammonbord?",
+          "en": "How many triangular points are on a standard backgammon board?",
+          "answer": 24,
+          "source": "https://en.wikipedia.org/wiki/Backgammon",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 87,
+      "puzzle_id": "25859376-71b4-519f-afd9-237b171c5c21",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1509",
+          "nl": "Hoeveel positieve delers heeft het getal zevenhonderdtwintig?",
+          "en": "How many positive divisors does the number seven hundred and twenty have?",
+          "answer": 30,
+          "source": "https://en.wikipedia.org/wiki/Divisor",
+          "category": "Wiskunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-759",
+          "nl": "Hoeveel geboden bevat de Bijbelse decaloog?",
+          "en": "How many commandments are in the biblical Decalogue?",
+          "answer": 10,
+          "source": "https://en.wikipedia.org/wiki/Ten_Commandments",
+          "category": "Filosofie, psychologie en religie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1581",
+          "nl": "Hoeveel oogleden heeft een gewone uil per oog?",
+          "en": "How many eyelids does a typical owl have on each eye?",
+          "answer": 3,
+          "source": "https://www.owlresearchinstitute.org/adaptations",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 88,
+      "puzzle_id": "b85038a2-f0e6-5cf9-aaf9-b2a4ee4451f9",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1518",
+          "nl": "Wat is het atoomnummer van zink?",
+          "en": "What is the atomic number of zinc?",
+          "answer": 30,
+          "source": "https://en.wikipedia.org/wiki/Zinc",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-396",
+          "nl": "Hoeveel studioalbums bracht Queen uit van 1973 tot en met 1995?",
+          "en": "How many studio albums did Queen release from 1973 through 1995?",
+          "answer": 15,
+          "source": "https://en.wikipedia.org/wiki/Queen_discography",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-519",
+          "nl": "Hoeveel ijsreuzen telt ons zonnestelsel?",
+          "en": "How many ice giants are in our solar system?",
+          "answer": 2,
+          "source": "https://en.wikipedia.org/wiki/Ice_giant",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 89,
+      "puzzle_id": "b0591053-1704-5b53-9341-d3065f3f0102",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1575",
+          "nl": "Hoeveel liter bevat een melchizedek-champagnefles?",
+          "en": "How many litres does a Melchizedek champagne bottle hold?",
+          "answer": 30,
+          "source": "https://en.wikipedia.org/wiki/Wine_bottle",
+          "category": "Eten & drinken",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-729",
+          "nl": "Hoeveel James Bond films met Daniel Craig verschenen er?",
+          "en": "In how many James Bond films did Daniel Craig play Bond?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Daniel_Craig",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-894",
+          "nl": "Hoeveel landen grenzen aan Mozambique?",
+          "en": "How many countries share a land border with Mozambique?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Mozambique",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 90,
+      "puzzle_id": "65c1a034-c0ff-59b3-a912-a77f147678f0",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1565",
+          "nl": "Hoeveel huwelijksjaren markeert een zilveren bruiloft?",
+          "en": "How many years of marriage mark a silver wedding anniversary?",
+          "answer": 25,
+          "source": "https://en.wikipedia.org/wiki/Wedding_anniversary",
+          "category": "Dagelijks leven",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-463",
+          "nl": "Hoeveel elektronen heeft een enkelvoudig positief geladen natriumion?",
+          "en": "How many electrons does a singly charged positive sodium ion have?",
+          "answer": 10,
+          "source": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1561",
+          "nl": "Met hoeveel schijven begint elke speler bij backgammon?",
+          "en": "How many checkers does each player start with in backgammon?",
+          "answer": 15,
+          "source": "https://en.wikipedia.org/wiki/Backgammon",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 91,
+      "puzzle_id": "84872707-2389-5c5c-be88-9b07b9669211",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-642",
+          "nl": "Hoeveel compartimenten heeft de maag van een geit?",
+          "en": "How many compartments does a goat's stomach have?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Ruminant",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1326",
+          "nl": "Hoeveel neutronen bevat een koolstof-veertienkern?",
+          "en": "How many neutrons does a carbon-fourteen nucleus contain?",
+          "answer": 8,
+          "source": "https://en.wikipedia.org/wiki/Carbon-14",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1528",
+          "nl": "Hoeveel bits bevat een IPv4-adres?",
+          "en": "How many bits are in an IPv4 address?",
+          "answer": 32,
+          "source": "https://www.rfc-editor.org/rfc/rfc791#section-3.1",
+          "category": "Technologie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 92,
+      "puzzle_id": "fa41be68-0d8a-54d7-b511-9a60931c5313",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1536",
+          "nl": "Hoeveel hoofdstukken telt de oorspronkelijke Franse editie van De kleine prins?",
+          "en": "How many chapters are in the original French edition of The Little Prince?",
+          "answer": 27,
+          "source": "https://gutenberg.net.au/ebooks03/0300771h.html",
+          "category": "Boeken en literatuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1549",
+          "nl": "In welke eeuw werd Neptunus ontdekt?",
+          "en": "In which century was Neptune discovered?",
+          "answer": 19,
+          "source": "https://en.wikipedia.org/wiki/Discovery_of_Neptune",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-829",
+          "nl": "Hoeveel zuilen staan aan elke korte kant van het Parthenon?",
+          "en": "How many columns stand at each short end of the Parthenon?",
+          "answer": 8,
+          "source": "https://en.wikipedia.org/wiki/Parthenon",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 93,
+      "puzzle_id": "ca9d9970-d86c-503a-9f60-8bd2b32a584f",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1559",
+          "nl": "Hoeveel stenen bevat een standaard dubbelzes-dominospel?",
+          "en": "How many tiles are in a standard double-six domino set?",
+          "answer": 28,
+          "source": "https://en.wikipedia.org/wiki/Dominoes",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-903",
+          "nl": "Hoeveel landen grenzen aan Polen?",
+          "en": "How many countries share a land border with Poland?",
+          "answer": 7,
+          "source": "https://en.wikipedia.org/wiki/Poland",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1579",
+          "nl": "Hoeveel tenen heeft een huiskat aan elke achterpoot?",
+          "en": "How many toes does a cat have on each hind paw?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Cat",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 94,
+      "puzzle_id": "486d1936-d837-59ca-a95a-171832040630",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-898",
+          "nl": "Hoeveel landen grenzen aan Oeganda?",
+          "en": "How many countries share a land border with Uganda?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Uganda",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-741",
+          "nl": "Hoeveel films zijn er van de oorspronkelijke Harry Potter-boeken?",
+          "en": "How many films adapt the original Harry Potter books?",
+          "answer": 8,
+          "source": "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1567",
+          "nl": "Hoeveel huwelijksjaren markeert een robijnen bruiloft?",
+          "en": "How many years of marriage mark a ruby wedding anniversary?",
+          "answer": 40,
+          "source": "https://en.wikipedia.org/wiki/Wedding_anniversary",
+          "category": "Dagelijks leven",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 95,
+      "puzzle_id": "d3b2fa6a-2ed3-5c4d-8e0d-28e09119f3cc",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-1577",
+          "nl": "Hoeveel harten heeft een pijlinktvis?",
+          "en": "How many hearts does a squid have?",
+          "answer": 3,
+          "source": "https://en.wikipedia.org/wiki/Squid",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-764",
+          "nl": "Hoeveel werken voltooide Herakles in de Griekse mythologie?",
+          "en": "How many labours did Heracles complete in Greek mythology?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Labours_of_Hercules",
+          "category": "Filosofie, psychologie en religie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1524",
+          "nl": "Wat is het atoomnummer van krypton?",
+          "en": "What is the atomic number of krypton?",
+          "answer": 36,
+          "source": "https://en.wikipedia.org/wiki/Krypton",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 96,
+      "puzzle_id": "1da0a90b-facc-551e-b9f9-1001dde47c16",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-1585",
+          "nl": "Hoeveel lendenwervels heeft een gewone volwassen mens?",
+          "en": "How many lumbar vertebrae does a typical adult human have?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Lumbar_vertebrae",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1330",
+          "nl": "Hoeveel noppen heeft een standaard LEGO-steen van twee bij vier aan de bovenkant?",
+          "en": "How many studs are on top of a standard two-by-four LEGO brick?",
+          "answer": 8,
+          "source": "https://en.wikipedia.org/wiki/Lego",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1544",
+          "nl": "Welk nummer heeft Mozarts bekende symfonie in g-klein, KV 550?",
+          "en": "What number is Mozart's famous G minor symphony, K. 550?",
+          "answer": 40,
+          "source": "https://en.wikipedia.org/wiki/Symphony_No._40_(Mozart)",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 97,
+      "puzzle_id": "69556094-0966-579d-8895-b870c1547fbc",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-743",
+          "nl": "Hoeveel seizoenen heeft Breaking Bad?",
+          "en": "How many seasons does Breaking Bad have?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Breaking_Bad",
+          "category": "Films en series",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1069",
+          "nl": "Hoeveel selectiecriteria gebruikt UNESCO in totaal voor werelderfgoed?",
+          "en": "How many selection criteria does UNESCO use for its World Heritage List?",
+          "answer": 10,
+          "source": "https://whc.unesco.org/en/criteria/",
+          "category": "Kunst en cultuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1514",
+          "nl": "Wat is het atoomnummer van tin?",
+          "en": "What is the atomic number of tin?",
+          "answer": 50,
+          "source": "https://en.wikipedia.org/wiki/Tin",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 98,
+      "puzzle_id": "7747ff43-9a65-58b4-a66d-a209b58badc0",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-879",
+          "nl": "Hoeveel landen grenzen aan Colombia?",
+          "en": "How many countries share a land border with Colombia?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Colombia",
+          "category": "Geografie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1507",
+          "nl": "Hoeveel millimeter is één centimeter?",
+          "en": "How many millimetres make up one centimetre?",
+          "answer": 10,
+          "source": "https://en.wikipedia.org/wiki/Centimetre",
+          "category": "Wiskunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1566",
+          "nl": "Hoeveel huwelijksjaren markeert een gouden bruiloft?",
+          "en": "How many years of marriage mark a golden wedding anniversary?",
+          "answer": 50,
+          "source": "https://en.wikipedia.org/wiki/Wedding_anniversary",
+          "category": "Dagelijks leven",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 99,
+      "puzzle_id": "1aaf5285-02bd-507c-b1b6-6b52e18082ac",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1523",
+          "nl": "Wat is het atoomnummer van xenon?",
+          "en": "What is the atomic number of xenon?",
+          "answer": 54,
+          "source": "https://en.wikipedia.org/wiki/Xenon",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-669",
+          "nl": "Hoeveel poten heeft een typisch volwassen insect?",
+          "en": "How many legs does a typical adult insect have?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Insect",
+          "category": "Dieren",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-389",
+          "nl": "Hoeveel nummers staan op de oorspronkelijke uitgave van Michael Jacksons Thriller uit 1982?",
+          "en": "How many tracks are on the original 1982 edition of Michael Jackson's Thriller?",
+          "answer": 9,
+          "source": "https://en.wikipedia.org/wiki/Thriller_(album)",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 100,
+      "puzzle_id": "632d98bf-9e4d-5b09-914e-ce77e69cf4d3",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1543",
+          "nl": "Welk nummer heeft Haydns Afscheidssymfonie?",
+          "en": "What number is Haydn's Farewell Symphony?",
+          "answer": 45,
+          "source": "https://en.wikipedia.org/wiki/Symphony_No._45_(Haydn)",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1568",
+          "nl": "Hoeveel Amerikaanse eetlepels vormen één Amerikaanse customary cup?",
+          "en": "How many United States tablespoons make up one United States customary cup?",
+          "answer": 16,
+          "source": "https://en.wikipedia.org/wiki/Cup_(unit)",
+          "category": "Eten & drinken",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1512",
+          "nl": "Wat is het atoomnummer van koper?",
+          "en": "What is the atomic number of copper?",
+          "answer": 29,
+          "source": "https://en.wikipedia.org/wiki/Copper",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 101,
+      "puzzle_id": "2dd8fa10-fb57-5f75-80b6-fac100fa7767",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1564",
+          "nl": "Hoeveel huwelijksjaren markeert een diamanten bruiloft in de Britse traditie?",
+          "en": "How many years are marked by a diamond wedding anniversary in British tradition?",
+          "answer": 60,
+          "source": "https://en.wikipedia.org/wiki/Wedding_anniversary",
+          "category": "Dagelijks leven",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1572",
+          "nl": "Hoeveel liter bevat een balthazar-wijnfles?",
+          "en": "How many litres does a Balthazar wine bottle hold?",
+          "answer": 12,
+          "source": "https://en.wikipedia.org/wiki/Wine_bottle",
+          "category": "Eten & drinken",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1318",
+          "nl": "Hoeveel atomen bevat één molecuul methaan?",
+          "en": "How many atoms are in one molecule of methane?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Methane",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 102,
+      "puzzle_id": "ae684205-8e02-54b3-a53e-4715f76b05da",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-1574",
+          "nl": "Hoeveel liter bevat een methusalem-champagnefles?",
+          "en": "How many litres does a Methuselah champagne bottle hold?",
+          "answer": 6,
+          "source": "https://en.wikipedia.org/wiki/Wine_bottle",
+          "category": "Eten & drinken",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-761",
+          "nl": "Hoeveel jaar duurde de Trojaanse Oorlog volgens de Griekse overlevering?",
+          "en": "How many years did the Trojan War last in Greek tradition?",
+          "answer": 10,
+          "source": "https://en.wikipedia.org/wiki/Trojan_War",
+          "category": "Filosofie, psychologie en religie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1525",
+          "nl": "Hoeveel hertz is de netfrequentie in de Verenigde Staten?",
+          "en": "How many hertz is the US mains electricity frequency?",
+          "answer": 60,
+          "source": "https://en.wikipedia.org/wiki/Utility_frequency",
+          "category": "Natuurkunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 103,
+      "puzzle_id": "fdf8b2c9-2ea1-53cb-92df-c3e819f4362d",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-1583",
+          "nl": "Hoeveel voetwortelbeentjes heeft één gewone menselijke voet?",
+          "en": "How many tarsal bones are in one typical human foot?",
+          "answer": 7,
+          "source": "https://en.wikipedia.org/wiki/Tarsus_(skeleton)",
+          "category": "Biologie & gezondheid",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1513",
+          "nl": "Wat is het atoomnummer van zilver?",
+          "en": "What is the atomic number of silver?",
+          "answer": 47,
+          "source": "https://en.wikipedia.org/wiki/Silver",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1563",
+          "nl": "Hoeveel houten blokken bevat een standaard Jenga-spel?",
+          "en": "How many wooden blocks are in a standard Jenga set?",
+          "answer": 54,
+          "source": "https://en.wikipedia.org/wiki/Jenga",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 104,
+      "puzzle_id": "ab789406-9c9b-569b-8073-1241c0b3830f",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1516",
+          "nl": "Wat is het atoomnummer van platina?",
+          "en": "What is the atomic number of platinum?",
+          "answer": 78,
+          "source": "https://en.wikipedia.org/wiki/Platinum",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1251",
+          "nl": "Hoeveel artikelen telt de Universele Verklaring van de Rechten van de Mens?",
+          "en": "How many articles are in the Universal Declaration of Human Rights?",
+          "answer": 30,
+          "source": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+          "category": "Politiek en recht",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1552",
+          "nl": "Hoeveel uur zijn twee dagen?",
+          "en": "How many hours are in two days?",
+          "answer": 48,
+          "source": "https://en.wikipedia.org/wiki/Day",
+          "category": "Wiskunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 105,
+      "puzzle_id": "50479f34-f304-5fd8-8d7a-975ddd5f381a",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-348",
+          "nl": "Hoeveel brede domeinen van immaterieel erfgoed noemt het UNESCO-verdrag uit 2003?",
+          "en": "How many broad domains of intangible heritage does UNESCO's 2003 Convention list?",
+          "answer": 5,
+          "source": "https://ich.unesco.org/en/intangible-heritage-domains-00052",
+          "category": "Kunst en cultuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1332",
+          "nl": "Hoeveel grondstoffenkaarten zitten er in het Catan-basisspel?",
+          "en": "How many resource cards are in the Catan base game?",
+          "answer": 95,
+          "source": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1325",
+          "nl": "Hoeveel keer groter is de waterstofionactiviteit bij pH drie dan bij pH vijf?",
+          "en": "How many times greater is the hydrogen ion activity at pH three than at pH five?",
+          "answer": 100,
+          "source": "https://www.usgs.gov/special-topics/water-science-school/science/ph-and-water",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 106,
+      "puzzle_id": "2a2f3fde-9302-5769-926c-093982dc0979",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "+",
+      "questions": [
+        {
+          "id": "bank-1491",
+          "nl": "Hoeveel rijstroken heeft de Golden Gate Bridge?",
+          "en": "How many road lanes cross the Golden Gate Bridge?",
+          "answer": 6,
+          "source": "https://www.goldengate.org/bridge/bridge-operations/",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1515",
+          "nl": "Wat is het atoomnummer van lood?",
+          "en": "What is the atomic number of lead?",
+          "answer": 82,
+          "source": "https://en.wikipedia.org/wiki/Lead",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1547",
+          "nl": "Hoeveel officiële sterrenbeelden zijn er?",
+          "en": "How many official constellations are there?",
+          "answer": 88,
+          "source": "https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 107,
+      "puzzle_id": "3fce7b0b-7372-5673-9da6-97901dd9a1dd",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-696",
+          "nl": "Hoeveel cent zit er in één euro?",
+          "en": "How many cents make up one euro?",
+          "answer": 100,
+          "source": "https://en.wikipedia.org/wiki/Euro",
+          "category": "Economie & geld",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1434",
+          "nl": "Hoeveel van de acht planeten draaien verder van de zon dan de aarde?",
+          "en": "How many of the eight planets orbit farther from the Sun than Earth does?",
+          "answer": 5,
+          "source": "https://en.wikipedia.org/wiki/Solar_System",
+          "category": "Sterrenkunde & ruimte",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1553",
+          "nl": "Hoeveel zijvlakken heeft een regelmatige icosaëdrische dobbelsteen?",
+          "en": "How many faces does a regular icosahedral die have?",
+          "answer": 20,
+          "source": "https://en.wikipedia.org/wiki/Icosahedron",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 108,
+      "puzzle_id": "309d550f-74b9-533c-add6-b8865348a7bb",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "−",
+      "questions": [
+        {
+          "id": "bank-1542",
+          "nl": "Welk nummer heeft Haydns Londense symfonie?",
+          "en": "What number is Haydn's London Symphony?",
+          "answer": 104,
+          "source": "https://en.wikipedia.org/wiki/Symphony_No._104_(Haydn)",
+          "category": "Muziek",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1339",
+          "nl": "Hoeveel velden telt een internationaal dambord?",
+          "en": "How many squares are on an international draughts board?",
+          "answer": 100,
+          "source": "https://en.wikipedia.org/wiki/International_draughts",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-585",
+          "nl": "Hoeveel wielen heeft een Formule 1-auto?",
+          "en": "How many wheels does a Formula One car have?",
+          "answer": 4,
+          "source": "https://en.wikipedia.org/wiki/Formula_One_car",
+          "category": "Vervoer",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 109,
+      "puzzle_id": "85988bb0-dd0d-536d-aa5a-ed7bfc1858b6",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1551",
+          "nl": "Hoeveel minuten zijn twee uur?",
+          "en": "How many minutes make up two hours?",
+          "answer": 120,
+          "source": "https://en.wikipedia.org/wiki/Hour",
+          "category": "Wiskunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1517",
+          "nl": "Wat is het atoomnummer van calcium?",
+          "en": "What is the atomic number of calcium?",
+          "answer": 20,
+          "source": "https://en.wikipedia.org/wiki/Calcium",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1398",
+          "nl": "Hoeveel punten levert een touchdown op bij American football?",
+          "en": "How many points is a touchdown worth in American football?",
+          "answer": 6,
+          "source": "https://operations.nfl.com/the-rules/nfl-rulebook/#rule11",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 110,
+      "puzzle_id": "e9d60c4e-0197-5c2d-b1dc-e344fd408f40",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "×",
+      "questions": [
+        {
+          "id": "bank-1555",
+          "nl": "Hoeveel zijvlakken heeft een regelmatige octaëdrische dobbelsteen?",
+          "en": "How many faces does a regular octahedral die have?",
+          "answer": 8,
+          "source": "https://en.wikipedia.org/wiki/Octahedron",
+          "category": "Spellen en speelgoed",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1521",
+          "nl": "Wat is het atoomnummer van zwavel?",
+          "en": "What is the atomic number of sulphur?",
+          "answer": 16,
+          "source": "https://en.wikipedia.org/wiki/Sulfur",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1527",
+          "nl": "Hoeveel bits bevat een IPv6-adres?",
+          "en": "How many bits are in an IPv6 address?",
+          "answer": 128,
+          "source": "https://www.rfc-editor.org/rfc/rfc8200#section-3",
+          "category": "Technologie",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 111,
+      "puzzle_id": "2a2519d9-957e-5553-a23f-25454489550e",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1530",
+          "nl": "Hoeveel stuks vormen één gros?",
+          "en": "How many items make up one gross?",
+          "answer": 144,
+          "source": "https://en.wikipedia.org/wiki/Gross_(unit)",
+          "category": "Dagelijks leven",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1362",
+          "nl": "Hoeveel Copa América-titels had Brazilië eind 2024 gewonnen?",
+          "en": "How many Copa América titles had Brazil won by the end of 2024?",
+          "answer": 9,
+          "source": "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica",
+          "category": "Sport",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1529",
+          "nl": "Hoeveel verschillende cijfers gebruikt het hexadecimale getallenstelsel?",
+          "en": "How many different digits are used in the hexadecimal numeral system?",
+          "answer": 16,
+          "source": "https://en.wikipedia.org/wiki/Hexadecimal",
+          "category": "Wiskunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    },
+    {
+      "library_number": 112,
+      "puzzle_id": "b2d40f6a-b276-500a-8007-e4c2a0c2998c",
+      "status": "reserve",
+      "reason": "Niet volledig opnieuw extern gecontroleerd; oude APPROVED-status of bronlink bewijst geen actuele juistheid. Eerst bronnen/definitie/antwoord checken.",
+      "operator": "÷",
+      "questions": [
+        {
+          "id": "bank-1550",
+          "nl": "Hoeveel kleine vakjes telt een vierkant raster van veertien bij veertien?",
+          "en": "How many small squares are in a fourteen-by-fourteen square grid?",
+          "answer": 196,
+          "source": "https://en.wikipedia.org/wiki/Square_number",
+          "category": "Wiskunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-1519",
+          "nl": "Wat is het atoomnummer van nikkel?",
+          "en": "What is the atomic number of nickel?",
+          "answer": 28,
+          "source": "https://en.wikipedia.org/wiki/Nickel",
+          "category": "Scheikunde",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        },
+        {
+          "id": "bank-831",
+          "nl": "Over hoeveel landen is het werelderfgoed van Le Corbusier verspreid?",
+          "en": "Across how many countries is Le Corbusier's World Heritage site spread?",
+          "answer": 7,
+          "source": "https://whc.unesco.org/en/list/1321/",
+          "category": "Gebouwen en infrastructuur",
+          "source_check": "niet opnieuw gecontroleerd in deze ronde"
+        }
+      ]
+    }
+  ]
+}
