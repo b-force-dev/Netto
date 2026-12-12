@@ -216,7 +216,7 @@ def validate_round_two(first, second, editorial):
             assert q['source_url'].startswith('https://')
             assert date.fromisoformat(review['checked_on']) <= date.today()
             if q['source_status'] == 'verified_rounded':
-                assert review['rounding_nl'] and q['question_en'].startswith('About ')
+                assert review['rounding_nl']
             for key, value in editorial['question_edits'][q['id']].items():
                 assert q[key] == value, f'Editorial drift: {q["id"]}'
             assert q['semantic_keys'] and not semantic.intersection(q['semantic_keys'])

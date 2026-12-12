@@ -719,3 +719,5 @@ Geslaagd: `python tools/controleer_legendary.py` (beide reeksen), `python tools/
   **Bewijs:** NASA beschrijft 30 jaar vluchten, 1981–2011.
 
 Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over.
+
+**Herstel 12-12-2026:** 24 van deze 30 puzzels hebben na een blinde spelersreview nieuwe vragen gekregen. Zie `docs/audit/legendary_herstel_ronde2.md`; de vragen hierboven zijn voor die puzzels de oude versie.
