@@ -617,7 +617,7 @@ function renderDailyArchive() {
       return;
     }
     const progressLabel = (p.categories || []).includes('Practice')
-      ? statsCopy('Oefenen · ', 'Practice · ') + (libraryIndex + 1)
+      ? statsCopy('Oefenen · ', 'Practice · ') + (p.number || libraryIndex + 1)
       : `Puzzel ${libraryPuzzleNumber(selectedDifficulty, libraryIndex)}`;
     renderPuzzleView('library', p, progressLabel);
   }
