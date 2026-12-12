@@ -1,0 +1,1170 @@
+{
+  "theme": "natuur en wetenschap",
+  "checked_on": "2026-12-12",
+  "questions": [
+    {
+      "id": "puerto_rico_depth",
+      "question_en": "How many meters deep is the deepest point of the Puerto Rico Trench?",
+      "question_nl": "Hoeveel meter diep is het diepste punt van de Puerto Rico-trog?",
+      "answer": 8376,
+      "unit": "meter",
+      "category": "water",
+      "why_uncertain": "Maximale gedocumenteerde diepte; metingen verschillen enkele meters.",
+      "source_url": "https://en.wikipedia.org/wiki/Puerto_Rico_Trench",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "ocean_water_share",
+      "question_en": "What percentage of all water on Earth is in the oceans?",
+      "question_nl": "Hoeveel procent van al het water op aarde zit in de oceanen?",
+      "answer": 97,
+      "unit": "procent",
+      "category": "water",
+      "why_uncertain": "Afgerond; zoet water is maar een klein deel van al het water.",
+      "source_url": "https://oceanservice.noaa.gov/facts/how-much-water-ocean.html",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "ocean_surface",
+      "question_en": "What percentage of Earth's surface is covered by oceans?",
+      "question_nl": "Hoeveel procent van het aardoppervlak is bedekt met oceanen?",
+      "answer": 71,
+      "unit": "procent",
+      "category": "water",
+      "why_uncertain": "Afgerond; metingen noemen 70,8 procent en kustlijnen zijn niet scherp.",
+      "source_url": "https://en.wikipedia.org/wiki/Ocean",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "ocean_salinity",
+      "question_en": "How many grams of salt are in a kilogram of seawater on average?",
+      "question_nl": "Hoeveel gram zout zit gemiddeld in een kilogram zeewater?",
+      "answer": 35,
+      "unit": "gram",
+      "category": "water",
+      "why_uncertain": "Gemiddelde over alle oceanen; de ene zee is zouter dan de andere.",
+      "source_url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "ocean_volume",
+      "question_en": "How many million cubic kilometers of water do the oceans hold?",
+      "question_nl": "Hoeveel miljoen kubieke kilometer water bevatten de oceanen?",
+      "answer": 1335,
+      "unit": "miljoen kubieke kilometer",
+      "category": "water",
+      "why_uncertain": "Schatting; de oceanen bevatten ongeveer 97 procent van al het water op aarde.",
+      "source_url": "https://oceanservice.noaa.gov/facts/oceanwater.html",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "baikal_volume",
+      "question_en": "How many cubic kilometers of water does Lake Baikal hold?",
+      "question_nl": "Hoeveel kubieke kilometer water bevat het Baikalmeer?",
+      "answer": 23610,
+      "unit": "kubieke kilometer",
+      "category": "water",
+      "why_uncertain": "Afgerond; het Baikalmeer bevat ongeveer een vijfde van al het zoete oppervlaktewater.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Baikal",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "tanganyika_depth",
+      "question_en": "What is the maximum depth of Lake Tanganyika?",
+      "question_nl": "Hoe diep is het Tanganyikameer maximaal?",
+      "answer": 1470,
+      "unit": "meter",
+      "category": "water",
+      "why_uncertain": "Diepste punt; metingen verschillen enkele meters.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Tanganyika",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "fundy_tide",
+      "question_en": "How many meters separate high and low tide in the Bay of Fundy at spring tide?",
+      "question_nl": "Hoeveel meter verschil zit er bij springtij tussen hoog- en laagwater in de Baai van Fundy?",
+      "answer": 16,
+      "unit": "meter",
+      "category": "water",
+      "why_uncertain": "Gemiddeld springtijbereik; het ene getij is hoger dan het andere.",
+      "source_url": "https://en.wikipedia.org/wiki/Bay_of_Fundy",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "tsunami_speed",
+      "question_en": "How fast can a tsunami travel in the open ocean?",
+      "question_nl": "Hoe snel kan een tsunami zich in de open oceaan voortbewegen?",
+      "answer": 800,
+      "unit": "kilometer per uur",
+      "category": "water",
+      "why_uncertain": "De snelheid hangt af van de waterdiepte; in diep water is een tsunami het snelst.",
+      "source_url": "https://sos.noaa.gov/catalog/datasets/tsunami-historical-series-kamchatka-russia-2025/",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "mariana_length",
+      "question_en": "How long is the Mariana Trench?",
+      "question_nl": "Hoe lang is de Marianentrog?",
+      "answer": 2550,
+      "unit": "kilometer",
+      "category": "water",
+      "why_uncertain": "Lengte van de trog; de exacte begrenzing is niet scherp.",
+      "source_url": "https://en.wikipedia.org/wiki/Mariana_Trench",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "caspian_area",
+      "question_en": "How many square kilometers is the surface area of the Caspian Sea?",
+      "question_nl": "Hoeveel vierkante kilometer is de oppervlakte van de Kaspische Zee?",
+      "answer": 389000,
+      "unit": "vierkante kilometer",
+      "category": "water",
+      "why_uncertain": "Afgerond; het waterpeil en de kustlijn veranderen.",
+      "source_url": "https://en.wikipedia.org/wiki/Caspian_Sea",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "superior_area",
+      "question_en": "How many square kilometers is the surface area of Lake Superior?",
+      "question_nl": "Hoeveel vierkante kilometer is de oppervlakte van het Bovenmeer?",
+      "answer": 82103,
+      "unit": "vierkante kilometer",
+      "category": "water",
+      "why_uncertain": "Afgerond; de oeverlijn is grillig.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Superior",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "deadsea_salinity",
+      "question_en": "How many grams of salt are in a kilogram of Dead Sea water?",
+      "question_nl": "Hoeveel gram zout zit er in een kilogram water van de Dode Zee?",
+      "answer": 342,
+      "unit": "gram",
+      "category": "water",
+      "why_uncertain": "Gemeten in 2011; het zoutgehalte varieert met de diepte en het seizoen.",
+      "source_url": "https://en.wikipedia.org/wiki/Dead_Sea",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "antarctic_thickness",
+      "question_en": "How thick is the Antarctic ice sheet on average?",
+      "question_nl": "Hoe dik is de Antarctische ijskap gemiddeld?",
+      "answer": 2,
+      "unit": "kilometer",
+      "category": "water",
+      "why_uncertain": "Gemiddelde dikte; onder het ijs liggen bergen en dalen.",
+      "source_url": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "antarctic_volume",
+      "question_en": "How many thousand cubic kilometers of ice does the Antarctic ice sheet contain?",
+      "question_nl": "Hoeveel duizend kubieke kilometer ijs bevat de Antarctische ijskap?",
+      "answer": 26500,
+      "unit": "duizend kubieke kilometer",
+      "category": "water",
+      "why_uncertain": "Schatting; het ijsvolume verandert langzaam.",
+      "source_url": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "greenland_area",
+      "question_en": "How many square kilometers does the Greenland ice sheet cover?",
+      "question_nl": "Hoeveel vierkante kilometer beslaat de Groenlandse ijskap?",
+      "answer": 1710000,
+      "unit": "vierkante kilometer",
+      "category": "water",
+      "why_uncertain": "Afgerond; de rand van de ijskap beweegt.",
+      "source_url": "https://en.wikipedia.org/wiki/Greenland_ice_sheet",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "niagara_height",
+      "question_en": "How high is Niagara Falls?",
+      "question_nl": "Hoe hoog is de Niagara Falls?",
+      "answer": 51,
+      "unit": "meter",
+      "category": "berg en rivier",
+      "why_uncertain": "Hoogte van de Horseshoe-waterval; de Amerikaanse val is lager.",
+      "source_url": "https://en.wikipedia.org/wiki/Niagara_Falls",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "iguazu_height",
+      "question_en": "How high is Iguazu Falls?",
+      "question_nl": "Hoe hoog is de Iguazu Falls?",
+      "answer": 82,
+      "unit": "meter",
+      "category": "berg en rivier",
+      "why_uncertain": "Hoogte van de hoogste val; het bestaat uit honderden aparte watervallen.",
+      "source_url": "https://en.wikipedia.org/wiki/Iguazu_Falls",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "matterhorn",
+      "question_en": "How high is the Matterhorn?",
+      "question_nl": "Hoe hoog is de Matterhorn?",
+      "answer": 4478,
+      "unit": "meter",
+      "category": "berg en rivier",
+      "why_uncertain": "Afgerond; metingen verschillen enkele meters.",
+      "source_url": "https://en.wikipedia.org/wiki/Matterhorn",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "fuji",
+      "question_en": "How high is Mount Fuji?",
+      "question_nl": "Hoe hoog is de Mount Fuji?",
+      "answer": 3776,
+      "unit": "meter",
+      "category": "berg en rivier",
+      "why_uncertain": "Afgerond; de top is een kraterrand.",
+      "source_url": "https://en.wikipedia.org/wiki/Mount_Fuji",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "denali",
+      "question_en": "How high is Denali?",
+      "question_nl": "Hoe hoog is de Denali?",
+      "answer": 6190,
+      "unit": "meter",
+      "category": "berg en rivier",
+      "why_uncertain": "Afgerond; de officiële hoogte werd in 2015 opnieuw gemeten.",
+      "source_url": "https://en.wikipedia.org/wiki/Denali",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "crater_lake",
+      "question_en": "How deep is Crater Lake?",
+      "question_nl": "Hoe diep is Crater Lake?",
+      "answer": 594,
+      "unit": "meter",
+      "category": "berg en rivier",
+      "why_uncertain": "Maximale diepte; het meer is uitzonderlijk diep voor een kratermeer.",
+      "source_url": "https://en.wikipedia.org/wiki/Crater_Lake",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "alps_length",
+      "question_en": "How long are the Alps?",
+      "question_nl": "Hoe lang zijn de Alpen?",
+      "answer": 1200,
+      "unit": "kilometer",
+      "category": "berg en rivier",
+      "why_uncertain": "Lengte van de hoofdketen; de buitengrenzen zijn ruim.",
+      "source_url": "https://en.wikipedia.org/wiki/Alps",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "colorado_length",
+      "question_en": "How long is the Colorado River?",
+      "question_nl": "Hoe lang is de Colorado?",
+      "answer": 2334,
+      "unit": "kilometer",
+      "category": "berg en rivier",
+      "why_uncertain": "Afgerond; de rivier meandert en de bron is niet scherp.",
+      "source_url": "https://en.wikipedia.org/wiki/Colorado_River",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "yosemite_falls",
+      "question_en": "How high is Yosemite Falls?",
+      "question_nl": "Hoe hoog is de Yosemite Falls?",
+      "answer": 739,
+      "unit": "meter",
+      "category": "berg en rivier",
+      "why_uncertain": "Totale hoogte van alle trappen; in droge zomers valt er minder water.",
+      "source_url": "https://en.wikipedia.org/wiki/Yosemite_Falls",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "iguazu_width",
+      "question_en": "How wide is Iguazu Falls?",
+      "question_nl": "Hoe breed is de Iguazu Falls?",
+      "answer": 2700,
+      "unit": "meter",
+      "category": "berg en rivier",
+      "why_uncertain": "Breedte van de hele watervalrand; het waterpeil varieert.",
+      "source_url": "https://en.wikipedia.org/wiki/Iguazu_Falls",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "geneva_area",
+      "question_en": "How many square kilometers is the surface area of Lake Geneva?",
+      "question_nl": "Hoeveel vierkante kilometer is de oppervlakte van het Meer van Genève?",
+      "answer": 580,
+      "unit": "vierkante kilometer",
+      "category": "berg en rivier",
+      "why_uncertain": "Afgerond; de oeverlijn is grillig.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Geneva",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "hottest",
+      "question_en": "How many degrees Celsius is the highest temperature ever recorded on Earth?",
+      "question_nl": "Hoeveel graden Celsius is de hoogste temperatuur ooit op aarde gemeten?",
+      "answer": 57,
+      "unit": "graden Celsius",
+      "category": "weer",
+      "why_uncertain": "Officieel record is 56,7 graden; afgerond op een heel getal.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_weather_records",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "coldest",
+      "question_en": "How many degrees Celsius is the lowest temperature ever recorded on Earth?",
+      "question_nl": "Hoeveel graden Celsius is de laagste temperatuur ooit op aarde gemeten?",
+      "answer": -89,
+      "unit": "graden Celsius",
+      "category": "weer",
+      "why_uncertain": "Officieel record is min 89,2 graden; afgerond.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_weather_records",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "wind_gust",
+      "question_en": "How many kilometers per hour was the strongest wind gust ever measured?",
+      "question_nl": "Hoeveel kilometer per uur was de sterkste windstoot ooit gemeten?",
+      "answer": 408,
+      "unit": "kilometer per uur",
+      "category": "weer",
+      "why_uncertain": "Windstoot van 3 seconden; op andere plekken kan het lokaal harder waaien.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_weather_records",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "hail_weight",
+      "question_en": "How many grams did the heaviest hailstone ever measured weigh?",
+      "question_nl": "Hoeveel gram woog de zwaarste hagelsteen ooit gemeten?",
+      "answer": 1020,
+      "unit": "gram",
+      "category": "weer",
+      "why_uncertain": "1,02 kilogram; de officiële meting is afgerond.",
+      "source_url": "https://en.wikipedia.org/wiki/Hail",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "hail_diameter",
+      "question_en": "How many centimeters was the diameter of the largest hailstone ever measured?",
+      "question_nl": "Hoeveel centimeter was de diameter van de grootste hagelsteen ooit gemeten?",
+      "answer": 20,
+      "unit": "centimeter",
+      "category": "weer",
+      "why_uncertain": "7,9 inch; afgerond op een heel aantal centimeters.",
+      "source_url": "https://en.wikipedia.org/wiki/Hail",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "rain_24h",
+      "question_en": "How many millimeters of rain fell in 24 hours at the wettest place ever recorded?",
+      "question_nl": "Hoeveel millimeter regen viel er in 24 uur op de natste plek ooit?",
+      "answer": 1825,
+      "unit": "millimeter",
+      "category": "weer",
+      "why_uncertain": "Record op Réunion; elders kan het lokaal harder regenen.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_weather_records",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "rain_year",
+      "question_en": "How many millimeters of rain fell in one year at the wettest place ever recorded?",
+      "question_nl": "Hoeveel millimeter regen viel er in een jaar op de natste plek ooit?",
+      "answer": 26470,
+      "unit": "millimeter",
+      "category": "weer",
+      "why_uncertain": "Jaarrecord in Cherrapunji; het gaat om één specifiek meetstation.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_weather_records",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "air_pressure",
+      "question_en": "How many hectopascals is the average air pressure at sea level?",
+      "question_nl": "Hoeveel hectopascal is de gemiddelde luchtdruk op zeeniveau?",
+      "answer": 1013,
+      "unit": "hectopascal",
+      "category": "weer",
+      "why_uncertain": "Standaardwaarde; het weer laat de druk schommelen.",
+      "source_url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "venus_temp",
+      "question_en": "How many degrees Celsius is it on average on the surface of Venus?",
+      "question_nl": "Hoeveel graden Celsius is het gemiddeld op het oppervlak van Venus?",
+      "answer": 464,
+      "unit": "graden Celsius",
+      "category": "weer",
+      "why_uncertain": "Gemiddelde oppervlaktetemperatuur; het is er vrijwel overal even heet.",
+      "source_url": "https://en.wikipedia.org/wiki/Venus",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "earth_temp",
+      "question_en": "How many degrees Celsius is the average temperature at Earth's surface?",
+      "question_nl": "Hoeveel graden Celsius is de gemiddelde temperatuur aan het aardoppervlak?",
+      "answer": 15,
+      "unit": "graden Celsius",
+      "category": "weer",
+      "why_uncertain": "Wereldwijd gemiddelde; regionaal zijn er grote verschillen.",
+      "source_url": "https://en.wikipedia.org/wiki/Earth",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "rain_global",
+      "question_en": "How many millimeters of rain fall on Earth on average per year?",
+      "question_nl": "Hoeveel millimeter regen valt er gemiddeld per jaar op aarde?",
+      "answer": 990,
+      "unit": "millimeter",
+      "category": "weer",
+      "why_uncertain": "Gemiddelde over land en zee; woestijnen en regenwouden verschillen enorm.",
+      "source_url": "https://en.wikipedia.org/wiki/Rain",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "tornado_speed",
+      "question_en": "How many kilometers per hour did the strongest tornado ever measured reach?",
+      "question_nl": "Hoeveel kilometer per uur haalde de sterkste tornado ooit gemeten?",
+      "answer": 486,
+      "unit": "kilometer per uur",
+      "category": "weer",
+      "why_uncertain": "Gemeten met radar; de exacte windsnelheid blijft een schatting.",
+      "source_url": "https://en.wikipedia.org/wiki/Tornado",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "spearfish_rise",
+      "question_en": "How many degrees Celsius did the temperature rise in two minutes in Spearfish on 22 January 1943?",
+      "question_nl": "Hoeveel graden Celsius steeg de temperatuur in twee minuten in Spearfish op 22 januari 1943?",
+      "answer": 27,
+      "unit": "graden Celsius",
+      "category": "weer",
+      "why_uncertain": "49 graden Fahrenheit in twee minuten; de meting is een beroemd record.",
+      "source_url": "https://en.wikipedia.org/wiki/Spearfish,_South_Dakota",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "lightning_rate",
+      "question_en": "How many lightning flashes occur on Earth on average per second?",
+      "question_nl": "Hoeveel bliksemflitsen zijn er gemiddeld per seconde op aarde?",
+      "answer": 44,
+      "unit": "per seconde",
+      "category": "weer",
+      "why_uncertain": "Schatting; het aantal verschilt sterk per seizoen en regio.",
+      "source_url": "https://en.wikipedia.org/wiki/Lightning",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "cloud_weight",
+      "question_en": "How many kilograms of water droplets does a typical one-cubic-kilometer cumulus cloud hold?",
+      "question_nl": "Hoeveel kilogram waterdruppels bevat een typische cumuluswolk van één kubieke kilometer?",
+      "answer": 500000,
+      "unit": "kilogram",
+      "category": "weer",
+      "why_uncertain": "Rekenvoorbeeld van de USGS met 0,5 gram water per kubieke meter; echte wolken verschillen.",
+      "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-does-cloud-weigh",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "sun_mass",
+      "question_en": "How many times heavier is the Sun than Earth?",
+      "question_nl": "Hoeveel keer zo zwaar is de zon als de aarde?",
+      "answer": 330000,
+      "unit": "keer",
+      "category": "ruimte",
+      "why_uncertain": "Afgerond; de zon bevat bijna alle massa van het zonnestelsel.",
+      "source_url": "https://en.wikipedia.org/wiki/Sun",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "jupiter_mass",
+      "question_en": "How many times heavier is Jupiter than Earth?",
+      "question_nl": "Hoeveel keer zo zwaar is Jupiter als de aarde?",
+      "answer": 318,
+      "unit": "keer",
+      "category": "ruimte",
+      "why_uncertain": "Afgerond; Jupiter is zwaarder dan alle andere planeten samen.",
+      "source_url": "https://en.wikipedia.org/wiki/Jupiter",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "iss_altitude",
+      "question_en": "How many kilometers above Earth's surface does the ISS orbit?",
+      "question_nl": "Hoeveel kilometer boven het aardoppervlak vliegt het ISS?",
+      "answer": 400,
+      "unit": "kilometer",
+      "category": "ruimte",
+      "why_uncertain": "Gemiddelde hoogte; de baan zakt langzaam en wordt af en toe opgetild.",
+      "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "mars_gravity",
+      "question_en": "How many centimeters per second squared is gravity on Mars?",
+      "question_nl": "Hoeveel centimeter per seconde kwadraat is de zwaartekracht op Mars?",
+      "answer": 372,
+      "unit": "centimeter per seconde kwadraat",
+      "category": "ruimte",
+      "why_uncertain": "3,72 meter per seconde kwadraat; afgerond.",
+      "source_url": "https://en.wikipedia.org/wiki/Mars",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "moon_gravity",
+      "question_en": "How many centimeters per second squared is gravity on the Moon?",
+      "question_nl": "Hoeveel centimeter per seconde kwadraat is de zwaartekracht op de maan?",
+      "answer": 162,
+      "unit": "centimeter per seconde kwadraat",
+      "category": "ruimte",
+      "why_uncertain": "1,62 meter per seconde kwadraat; afgerond.",
+      "source_url": "https://en.wikipedia.org/wiki/Moon",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "geostationary",
+      "question_en": "How many kilometers above the equator does a geostationary satellite orbit?",
+      "question_nl": "Hoeveel kilometer boven de evenaar hangt een geostationaire satelliet?",
+      "answer": 35786,
+      "unit": "kilometer",
+      "category": "ruimte",
+      "why_uncertain": "Exacte hoogte voor een vaste positie boven de evenaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Geostationary_orbit",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "escape_velocity",
+      "question_en": "How many kilometers per second must a rocket reach to escape Earth?",
+      "question_nl": "Hoeveel kilometer per seconde moet een raket halen om aan de aarde te ontsnappen?",
+      "answer": 11,
+      "unit": "kilometer per seconde",
+      "category": "ruimte",
+      "why_uncertain": "11,2 kilometer per seconde; afgerond.",
+      "source_url": "https://en.wikipedia.org/wiki/Escape_velocity",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "proxima",
+      "question_en": "How many trillion kilometers away is Proxima Centauri?",
+      "question_nl": "Hoeveel biljoen kilometer is Proxima Centauri van ons verwijderd?",
+      "answer": 40,
+      "unit": "biljoen kilometer",
+      "category": "ruimte",
+      "why_uncertain": "4,24 lichtjaar; afgerond op hele biljoenen kilometers.",
+      "source_url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "andromeda",
+      "question_en": "How many light-years away is the Andromeda Galaxy?",
+      "question_nl": "Hoeveel lichtjaar is het Andromedastelsel van ons verwijderd?",
+      "answer": 2500000,
+      "unit": "lichtjaar",
+      "category": "ruimte",
+      "why_uncertain": "Ongeveer 2,5 miljoen lichtjaar; de afstand is niet tot op de kilometer bekend.",
+      "source_url": "https://en.wikipedia.org/wiki/Andromeda_Galaxy",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "earth_rotation",
+      "question_en": "How many kilometers per hour does Earth's surface move at the equator?",
+      "question_nl": "Hoeveel kilometer per uur draait het aardoppervlak bij de evenaar?",
+      "answer": 1674,
+      "unit": "kilometer per uur",
+      "category": "ruimte",
+      "why_uncertain": "Afgerond; de snelheid hangt af van de breedtegraad.",
+      "source_url": "https://en.wikipedia.org/wiki/Earth",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "earth_tilt",
+      "question_en": "How many degrees is Earth's axis tilted?",
+      "question_nl": "Hoeveel graden staat de aardas schuin?",
+      "answer": 23,
+      "unit": "graden",
+      "category": "ruimte",
+      "why_uncertain": "23,4 graden; afgerond.",
+      "source_url": "https://en.wikipedia.org/wiki/Earth",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "venus_diameter",
+      "question_en": "How many kilometers is the diameter of Venus?",
+      "question_nl": "Hoeveel kilometer is de diameter van Venus?",
+      "answer": 12104,
+      "unit": "kilometer",
+      "category": "ruimte",
+      "why_uncertain": "Afgerond; de planeet is bijna bolrond.",
+      "source_url": "https://en.wikipedia.org/wiki/Venus",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "mercury_diameter",
+      "question_en": "How many kilometers is the diameter of Mercury?",
+      "question_nl": "Hoeveel kilometer is de diameter van Mercurius?",
+      "answer": 4879,
+      "unit": "kilometer",
+      "category": "ruimte",
+      "why_uncertain": "Afgerond; Mercurius is de kleinste planeet.",
+      "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "pluto_diameter",
+      "question_en": "How many kilometers is the diameter of Pluto?",
+      "question_nl": "Hoeveel kilometer is de diameter van Pluto?",
+      "answer": 2377,
+      "unit": "kilometer",
+      "category": "ruimte",
+      "why_uncertain": "Afgerond; Pluto is kleiner dan de maan.",
+      "source_url": "https://en.wikipedia.org/wiki/Pluto",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "hubble_altitude",
+      "question_en": "How many kilometers above Earth does the Hubble Space Telescope orbit?",
+      "question_nl": "Hoeveel kilometer boven de aarde vliegt de Hubble-ruimtetelescoop?",
+      "answer": 540,
+      "unit": "kilometer",
+      "category": "ruimte",
+      "why_uncertain": "Ongeveer 540 kilometer; de baan verandert licht.",
+      "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "gps_altitude",
+      "question_en": "How many kilometers above Earth do GPS satellites orbit?",
+      "question_nl": "Hoeveel kilometer boven de aarde vliegen GPS-satellieten?",
+      "answer": 20200,
+      "unit": "kilometer",
+      "category": "ruimte",
+      "why_uncertain": "Afgerond; de banen liggen op ongeveer 20.200 kilometer.",
+      "source_url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "kidney_filtration",
+      "question_en": "How many liters of fluid do the kidneys filter per day?",
+      "question_nl": "Hoeveel liter vocht filteren de nieren per dag?",
+      "answer": 180,
+      "unit": "liter",
+      "category": "lichaam",
+      "why_uncertain": "Schatting voor een volwassene; het meeste vocht wordt daarna weer teruggewonnen.",
+      "source_url": "https://en.wikipedia.org/wiki/Kidney",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "dna_length",
+      "question_en": "How many meters of DNA are in one human cell?",
+      "question_nl": "Hoeveel meter DNA zit er in één menselijke cel?",
+      "answer": 2,
+      "unit": "meter",
+      "category": "lichaam",
+      "why_uncertain": "Afgerond; het gaat om de opgetelde lengte van alle chromosomen.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391780/",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "brain_weight",
+      "question_en": "How many grams does a human brain weigh on average?",
+      "question_nl": "Hoeveel gram weegt een menselijk brein gemiddeld?",
+      "answer": 1300,
+      "unit": "gram",
+      "category": "lichaam",
+      "why_uncertain": "1,2 tot 1,4 kilogram; 1300 gram is het midden.",
+      "source_url": "https://en.wikipedia.org/wiki/Human_brain",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "body_temp",
+      "question_en": "How many degrees Celsius is normal body temperature?",
+      "question_nl": "Hoeveel graden Celsius is de normale lichaamstemperatuur?",
+      "answer": 37,
+      "unit": "graden Celsius",
+      "category": "lichaam",
+      "why_uncertain": "Gemiddelde; per persoon en per moment verschilt het enkele tienden.",
+      "source_url": "https://en.wikipedia.org/wiki/Human_body_temperature",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "liver_weight",
+      "question_en": "How many grams does a human liver weigh on average?",
+      "question_nl": "Hoeveel gram weegt een menselijke lever gemiddeld?",
+      "answer": 1500,
+      "unit": "gram",
+      "category": "lichaam",
+      "why_uncertain": "1,5 kilogram; het gewicht verschilt met de lichaamsgrootte.",
+      "source_url": "https://en.wikipedia.org/wiki/Liver",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "heart_weight",
+      "question_en": "How many grams does a human heart weigh on average?",
+      "question_nl": "Hoeveel gram weegt een menselijk hart gemiddeld?",
+      "answer": 300,
+      "unit": "gram",
+      "category": "lichaam",
+      "why_uncertain": "250 tot 350 gram; 300 gram is het midden.",
+      "source_url": "https://en.wikipedia.org/wiki/Heart",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "giraffe_height",
+      "question_en": "How many centimeters tall can an adult giraffe get?",
+      "question_nl": "Hoeveel centimeter wordt een volwassen giraffe maximaal?",
+      "answer": 570,
+      "unit": "centimeter",
+      "category": "plant en dier",
+      "why_uncertain": "Mannetjes worden tot 5,7 meter; vrouwtjes blijven lager.",
+      "source_url": "https://en.wikipedia.org/wiki/Giraffe",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "peregrine_speed",
+      "question_en": "How many kilometers per hour does a peregrine falcon reach in a dive?",
+      "question_nl": "Hoeveel kilometer per uur haalt een slechtvalk in duikvlucht?",
+      "answer": 389,
+      "unit": "kilometer per uur",
+      "category": "plant en dier",
+      "why_uncertain": "Gemeten in een duikvlucht; de snelheid is moeilijk te meten.",
+      "source_url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "trees",
+      "question_en": "How many trillion trees are there on Earth?",
+      "question_nl": "Hoeveel biljoen bomen staan er op aarde?",
+      "answer": 3,
+      "unit": "biljoen",
+      "category": "plant en dier",
+      "why_uncertain": "Schatting; het aantal verandert door ontbossing en aanplant.",
+      "source_url": "https://en.wikipedia.org/wiki/Tree",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "hyperion",
+      "question_en": "How tall is the world's tallest tree, Hyperion?",
+      "question_nl": "Hoe hoog is de hoogste boom ter wereld, Hyperion?",
+      "answer": 116,
+      "unit": "meter",
+      "category": "plant en dier",
+      "why_uncertain": "116,2 meter in 2026; de boom groeit nog.",
+      "source_url": "https://en.wikipedia.org/wiki/Hyperion_(tree)",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "whale_shark",
+      "question_en": "How long can a whale shark get?",
+      "question_nl": "Hoe lang wordt een walvishaai maximaal?",
+      "answer": 19,
+      "unit": "meter",
+      "category": "plant en dier",
+      "why_uncertain": "Ongeveer 18,8 meter; grote exemplaren zijn zeldzaam.",
+      "source_url": "https://en.wikipedia.org/wiki/Whale_shark",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "great_white",
+      "question_en": "How long can a great white shark get?",
+      "question_nl": "Hoe lang wordt een witte haai maximaal?",
+      "answer": 6,
+      "unit": "meter",
+      "category": "plant en dier",
+      "why_uncertain": "Ongeveer 6 meter; de meeste zijn kleiner.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_white_shark",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "king_cobra",
+      "question_en": "How many centimeters long can a king cobra get?",
+      "question_nl": "Hoeveel centimeter wordt een koningscobra maximaal?",
+      "answer": 585,
+      "unit": "centimeter",
+      "category": "plant en dier",
+      "why_uncertain": "5,85 meter; de meeste blijven korter.",
+      "source_url": "https://en.wikipedia.org/wiki/King_cobra",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "oak_transpiration",
+      "question_en": "How many liters of water does a large oak tree transpire in a year?",
+      "question_nl": "Hoeveel liter water verdampt een grote eik per jaar?",
+      "answer": 151000,
+      "unit": "liter",
+      "category": "plant en dier",
+      "why_uncertain": "VS-schatting; het werkelijke verbruik hangt af van grootte, weer en bodem.",
+      "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/evapotranspiration-and-water-cycle",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "kola_depth",
+      "question_en": "How many meters deep is the Kola Superdeep Borehole?",
+      "question_nl": "Hoeveel meter diep is de Kola-superdiepboring?",
+      "answer": 12262,
+      "unit": "meter",
+      "category": "aarde",
+      "why_uncertain": "Diepste boring ooit; de diepte is tot op de meter gerapporteerd.",
+      "source_url": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "veryovkina_depth",
+      "question_en": "How many meters deep is the deepest known cave, Veryovkina?",
+      "question_nl": "Hoeveel meter diep is de diepste bekende grot, Veryovkina?",
+      "answer": 2212,
+      "unit": "meter",
+      "category": "aarde",
+      "why_uncertain": "Diepte tot het diepste bekende punt; expedities vinden nog nieuwe gangen.",
+      "source_url": "https://en.wikipedia.org/wiki/Veryovkina_Cave",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "ojos_height",
+      "question_en": "How high is the world's highest volcano, Ojos del Salado?",
+      "question_nl": "Hoe hoog is de hoogste vulkaan ter wereld, Ojos del Salado?",
+      "answer": 6893,
+      "unit": "meter",
+      "category": "berg en rivier",
+      "why_uncertain": "Hoogte boven zeeniveau; de top ligt op de grens van Chili en Argentinië.",
+      "source_url": "https://en.wikipedia.org/wiki/Ojos_del_Salado",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "uyuni_area",
+      "question_en": "How many square kilometers is the world's largest salt flat, Salar de Uyuni?",
+      "question_nl": "Hoeveel vierkante kilometer is de grootste zoutvlakte ter wereld, Salar de Uyuni?",
+      "answer": 10582,
+      "unit": "vierkante kilometer",
+      "category": "aarde",
+      "why_uncertain": "Afgerond; in het natte seizoen staat er een dunne laag water op de vlakte.",
+      "source_url": "https://en.wikipedia.org/wiki/Salar_de_Uyuni",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "sound_air",
+      "question_en": "How many meters per second is the speed of sound in air at 20 degrees?",
+      "question_nl": "Hoeveel meter per seconde is de geluidssnelheid in lucht bij 20 graden?",
+      "answer": 343,
+      "unit": "meter per seconde",
+      "category": "natuurkunde",
+      "why_uncertain": "Afgerond; de snelheid stijgt met de temperatuur.",
+      "source_url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "sound_water",
+      "question_en": "How many meters per second is the speed of sound in seawater?",
+      "question_nl": "Hoeveel meter per seconde is de geluidssnelheid in zeewater?",
+      "answer": 1500,
+      "unit": "meter per seconde",
+      "category": "natuurkunde",
+      "why_uncertain": "Afgerond; zoutgehalte en temperatuur beïnvloeden de snelheid.",
+      "source_url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "water_density",
+      "question_en": "How many kilograms does a cubic meter of water weigh at 4 degrees?",
+      "question_nl": "Hoeveel kilogram weegt een kubieke meter water bij 4 graden?",
+      "answer": 1000,
+      "unit": "kilogram",
+      "category": "natuurkunde",
+      "why_uncertain": "Bij 4 graden is water het zwaarst; warmer water is iets lichter.",
+      "source_url": "https://en.wikipedia.org/wiki/Properties_of_water",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "air_density",
+      "question_en": "How many grams does a cubic meter of air weigh at sea level?",
+      "question_nl": "Hoeveel gram weegt een kubieke meter lucht op zeeniveau?",
+      "answer": 1225,
+      "unit": "gram",
+      "category": "natuurkunde",
+      "why_uncertain": "Standaardlucht op zeeniveau; temperatuur en vocht veranderen de dichtheid.",
+      "source_url": "https://en.wikipedia.org/wiki/Density_of_air",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "earth_gravity",
+      "question_en": "How many centimeters per second squared is gravity on Earth?",
+      "question_nl": "Hoeveel centimeter per seconde kwadraat is de zwaartekracht op aarde?",
+      "answer": 981,
+      "unit": "centimeter per seconde kwadraat",
+      "category": "natuurkunde",
+      "why_uncertain": "Standaardwaarde 9,81 meter per seconde kwadraat; afgerond.",
+      "source_url": "https://en.wikipedia.org/wiki/Standard_gravity",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "absolute_zero",
+      "question_en": "How many degrees Celsius is absolute zero?",
+      "question_nl": "Hoeveel graden Celsius is het absolute nulpunt?",
+      "answer": -273,
+      "unit": "graden Celsius",
+      "category": "natuurkunde",
+      "why_uncertain": "Min 273,15 graden; afgerond.",
+      "source_url": "https://en.wikipedia.org/wiki/Absolute_zero",
+      "checked_on": "2026-12-12"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "puzzle_temp",
+      "operator": "−",
+      "questions": [
+        {
+          "question_en": "How many degrees Celsius is the highest temperature ever recorded on Earth?",
+          "question_nl": "Hoeveel graden Celsius is de hoogste temperatuur ooit op aarde gemeten?",
+          "answer": 57,
+          "unit": "graden Celsius"
+        },
+        {
+          "question_en": "How many degrees Celsius is the lowest temperature ever recorded on Earth?",
+          "question_nl": "Hoeveel graden Celsius is de laagste temperatuur ooit op aarde gemeten?",
+          "answer": -89,
+          "unit": "graden Celsius"
+        },
+        {
+          "question_en": "How many degrees Celsius separate the highest and lowest temperature ever recorded on Earth?",
+          "question_nl": "Hoeveel graden Celsius scheelt het tussen de hoogste en laagste temperatuur ooit op aarde?",
+          "answer": 146,
+          "unit": "graden Celsius"
+        }
+      ],
+      "equation": "57 − (-89) = 146",
+      "explanation_nl": "Het temperatuurverschil tussen het hoogste en laagste officiële record is 146 graden."
+    },
+    {
+      "id": "puzzle_wind",
+      "operator": "−",
+      "questions": [
+        {
+          "question_en": "How many kilometers per hour did the strongest tornado ever measured reach?",
+          "question_nl": "Hoeveel kilometer per uur haalde de sterkste tornado ooit gemeten?",
+          "answer": 486,
+          "unit": "kilometer per uur"
+        },
+        {
+          "question_en": "How many kilometers per hour was the strongest wind gust ever measured?",
+          "question_nl": "Hoeveel kilometer per uur was de sterkste windstoot ooit gemeten?",
+          "answer": 408,
+          "unit": "kilometer per uur"
+        },
+        {
+          "question_en": "How many kilometers per hour was the tornado faster than the strongest wind gust?",
+          "question_nl": "Hoeveel kilometer per uur was de tornado sneller dan de sterkste windstoot?",
+          "answer": 78,
+          "unit": "kilometer per uur"
+        }
+      ],
+      "equation": "486 − 408 = 78",
+      "explanation_nl": "De sterkste tornado was 78 kilometer per uur sneller dan de sterkste gemeten windstoot."
+    },
+    {
+      "id": "puzzle_altitude",
+      "operator": "+",
+      "questions": [
+        {
+          "question_en": "How many kilometers above Earth's surface does the ISS orbit?",
+          "question_nl": "Hoeveel kilometer boven het aardoppervlak vliegt het ISS?",
+          "answer": 400,
+          "unit": "kilometer"
+        },
+        {
+          "question_en": "How many kilometers above Earth does the Hubble Space Telescope orbit?",
+          "question_nl": "Hoeveel kilometer boven de aarde vliegt de Hubble-ruimtetelescoop?",
+          "answer": 540,
+          "unit": "kilometer"
+        },
+        {
+          "question_en": "How many kilometers above Earth do the ISS and Hubble orbit together?",
+          "question_nl": "Hoeveel kilometer boven de aarde vliegen het ISS en de Hubble samen?",
+          "answer": 940,
+          "unit": "kilometer"
+        }
+      ],
+      "equation": "400 + 540 = 940",
+      "explanation_nl": "De twee banen liggen samen 940 kilometer boven het aardoppervlak."
+    },
+    {
+      "id": "puzzle_orbit",
+      "operator": "−",
+      "questions": [
+        {
+          "question_en": "How many kilometers above the equator does a geostationary satellite orbit?",
+          "question_nl": "Hoeveel kilometer boven de evenaar hangt een geostationaire satelliet?",
+          "answer": 35786,
+          "unit": "kilometer"
+        },
+        {
+          "question_en": "How many kilometers above Earth do GPS satellites orbit?",
+          "question_nl": "Hoeveel kilometer boven de aarde vliegen GPS-satellieten?",
+          "answer": 20200,
+          "unit": "kilometer"
+        },
+        {
+          "question_en": "How many kilometers higher does a geostationary satellite orbit than a GPS satellite?",
+          "question_nl": "Hoeveel kilometer hoger hangt een geostationaire satelliet dan een GPS-satelliet?",
+          "answer": 15586,
+          "unit": "kilometer"
+        }
+      ],
+      "equation": "35786 − 20200 = 15586",
+      "explanation_nl": "Een geostationaire satelliet hangt 15.586 kilometer hoger dan een GPS-satelliet."
+    },
+    {
+      "id": "puzzle_sound",
+      "operator": "−",
+      "questions": [
+        {
+          "question_en": "How many meters per second is the speed of sound in seawater?",
+          "question_nl": "Hoeveel meter per seconde is de geluidssnelheid in zeewater?",
+          "answer": 1500,
+          "unit": "meter per seconde"
+        },
+        {
+          "question_en": "How many meters per second is the speed of sound in air at 20 degrees?",
+          "question_nl": "Hoeveel meter per seconde is de geluidssnelheid in lucht bij 20 graden?",
+          "answer": 343,
+          "unit": "meter per seconde"
+        },
+        {
+          "question_en": "How many meters per second faster is sound in seawater than in air?",
+          "question_nl": "Hoeveel meter per seconde sneller is geluid in zeewater dan in lucht?",
+          "answer": 1157,
+          "unit": "meter per seconde"
+        }
+      ],
+      "equation": "1500 − 343 = 1157",
+      "explanation_nl": "Geluid gaat 1157 meter per seconde sneller door zeewater dan door lucht."
+    },
+    {
+      "id": "puzzle_gravity",
+      "operator": "+",
+      "questions": [
+        {
+          "question_en": "How many centimeters per second squared is gravity on Mars?",
+          "question_nl": "Hoeveel centimeter per seconde kwadraat is de zwaartekracht op Mars?",
+          "answer": 372,
+          "unit": "centimeter per seconde kwadraat"
+        },
+        {
+          "question_en": "How many centimeters per second squared weaker is gravity on Mars than on Earth?",
+          "question_nl": "Hoeveel centimeter per seconde kwadraat scheelt het tussen de zwaartekracht op Mars en op aarde?",
+          "answer": 609,
+          "unit": "centimeter per seconde kwadraat"
+        },
+        {
+          "question_en": "How many centimeters per second squared is gravity on Earth?",
+          "question_nl": "Hoeveel centimeter per seconde kwadraat is de zwaartekracht op aarde?",
+          "answer": 981,
+          "unit": "centimeter per seconde kwadraat"
+        }
+      ],
+      "equation": "372 + 609 = 981",
+      "explanation_nl": "De zwaartekracht op Mars plus het verschil met de aarde is de zwaartekracht op aarde."
+    },
+    {
+      "id": "puzzle_liver_heart",
+      "operator": "÷",
+      "questions": [
+        {
+          "question_en": "How many grams does a human liver weigh on average?",
+          "question_nl": "Hoeveel gram weegt een menselijke lever gemiddeld?",
+          "answer": 1500,
+          "unit": "gram"
+        },
+        {
+          "question_en": "How many grams does a human heart weigh on average?",
+          "question_nl": "Hoeveel gram weegt een menselijk hart gemiddeld?",
+          "answer": 300,
+          "unit": "gram"
+        },
+        {
+          "question_en": "How many times heavier is a human liver than a human heart?",
+          "question_nl": "Hoeveel keer zo zwaar is een menselijke lever als een menselijk hart?",
+          "answer": 5,
+          "unit": "keer"
+        }
+      ],
+      "equation": "1500 ÷ 300 = 5",
+      "explanation_nl": "Een lever van 1,5 kilogram is vijf keer zo zwaar als een hart van 300 gram."
+    },
+    {
+      "id": "puzzle_mountain",
+      "operator": "−",
+      "questions": [
+        {
+          "question_en": "How high is Denali?",
+          "question_nl": "Hoe hoog is de Denali?",
+          "answer": 6190,
+          "unit": "meter"
+        },
+        {
+          "question_en": "How high is the Matterhorn?",
+          "question_nl": "Hoe hoog is de Matterhorn?",
+          "answer": 4478,
+          "unit": "meter"
+        },
+        {
+          "question_en": "How many meters apart are the summits of Denali and the Matterhorn?",
+          "question_nl": "Hoeveel meter scheelt het tussen de Denali en de Matterhorn?",
+          "answer": 1712,
+          "unit": "meter"
+        }
+      ],
+      "equation": "6190 − 4478 = 1712",
+      "explanation_nl": "De Denali is 1712 meter hoger dan de Matterhorn."
+    },
+    {
+      "id": "puzzle_lightning",
+      "operator": "×",
+      "questions": [
+        {
+          "question_en": "How many lightning flashes occur on Earth on average per second?",
+          "question_nl": "Hoeveel bliksemflitsen zijn er gemiddeld per seconde op aarde?",
+          "answer": 44,
+          "unit": "per seconde"
+        },
+        {
+          "question_en": "How many seconds are in one minute?",
+          "question_nl": "Hoeveel seconden zitten er in één minuut?",
+          "answer": 60,
+          "unit": "seconde"
+        },
+        {
+          "question_en": "How many lightning flashes occur on Earth on average per minute?",
+          "question_nl": "Hoeveel bliksemflitsen zijn er gemiddeld per minuut op aarde?",
+          "answer": 2640,
+          "unit": "per minuut"
+        }
+      ],
+      "equation": "44 × 60 = 2640",
+      "explanation_nl": "Bij 44 flitsen per seconde zijn dat 2640 flitsen per minuut."
+    },
+    {
+      "id": "puzzle_rain",
+      "operator": "+",
+      "questions": [
+        {
+          "question_en": "How many millimeters of rain fell in 24 hours at the wettest place ever recorded?",
+          "question_nl": "Hoeveel millimeter regen viel er in 24 uur op de natste plek ooit?",
+          "answer": 1825,
+          "unit": "millimeter"
+        },
+        {
+          "question_en": "How many millimeters more fell in the wettest year than in the wettest 24 hours?",
+          "question_nl": "Hoeveel millimeter meer viel er in het natste jaar dan in de natste 24 uur?",
+          "answer": 24645,
+          "unit": "millimeter"
+        },
+        {
+          "question_en": "How many millimeters of rain fell in one year at the wettest place ever recorded?",
+          "question_nl": "Hoeveel millimeter regen viel er in een jaar op de natste plek ooit?",
+          "answer": 26470,
+          "unit": "millimeter"
+        }
+      ],
+      "equation": "1825 + 24645 = 26470",
+      "explanation_nl": "Het 24-uursrecord plus het extra water in het jaarrecord is het jaarrecord."
+    }
+  ]
+}
