@@ -182,7 +182,7 @@
     {
       "id": "winter26-events",
       "question_en": "How many medal events were held at the 2026 Winter Olympics in Milan and Cortina?",
-      "question_nl": "Hoeveel onderdelen waarop medailles te winnen waren, stonden er op het programma van de Olympische Winterspelen 2026 in Milaan en Cortina?",
+      "question_nl": "Hoeveel medailleonderdelen stonden er op de Winterspelen 2026 in Milaan en Cortina?",
       "answer": 116,
       "unit": "onderdelen",
       "category": "Sport",
@@ -199,6 +199,11 @@
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many medal events were held at the 2026 Winter Olympics in Milan and Cortina?",
+        "nl": "Hoeveel onderdelen waarop medailles te winnen waren, stonden er op het programma van de Olympische Winterspelen 2026 in Milaan en Cortina?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -291,8 +296,8 @@
     },
     {
       "id": "artemis2-farthest",
-      "question_en": "How far from Earth did the Artemis II crew travel at their farthest point during the Moon flyby in April 2026, in kilometres?",
-      "question_nl": "Hoe ver van de aarde waren de astronauten van Artemis II op het verste punt van hun vlucht om de maan in april 2026, in kilometer?",
+      "question_en": "How far from Earth was Artemis II at its farthest point in April 2026, in kilometres?",
+      "question_nl": "Hoe ver van de aarde was Artemis II op zijn verste punt in april 2026, in kilometer?",
       "answer": 406771,
       "unit": "km",
       "category": "Ruimtevaart",
@@ -309,12 +314,17 @@
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How far from Earth did the Artemis II crew travel at their farthest point during the Moon flyby in April 2026, in kilometres?",
+        "nl": "Hoe ver van de aarde waren de astronauten van Artemis II op het verste punt van hun vlucht om de maan in april 2026, in kilometer?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "duplantis-630",
-      "question_en": "How high did Armand Duplantis jump when he set a pole vault world record at the 2025 World Championships in Tokyo, in centimetres?",
-      "question_nl": "Hoe hoog sprong Armand Duplantis bij zijn wereldrecord polsstokhoogspringen op het WK van 2025 in Tokio, in centimeter?",
+      "question_en": "How high did Duplantis jump for his pole vault world record in Tokyo in 2025, in centimetres?",
+      "question_nl": "Hoe hoog sprong Duplantis in 2025 in Tokio voor het wereldrecord polsstokhoogspringen, in centimeter?",
       "answer": 630,
       "unit": "cm",
       "category": "Sport",
@@ -331,6 +341,11 @@
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Bronpagina kon niet worden geopend; evidence_nl gebruikt als hulp, dus bron_geopend=false. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How high did Armand Duplantis jump when he set a pole vault world record at the 2025 World Championships in Tokyo, in centimetres?",
+        "nl": "Hoe hoog sprong Armand Duplantis bij zijn wereldrecord polsstokhoogspringen op het WK van 2025 in Tokio, in centimeter?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -401,8 +416,8 @@
     },
     {
       "id": "rwc2025-opening-attendance",
-      "question_en": "How many spectators watched the opening match of the 2025 Women's Rugby World Cup between England and the United States at the Stadium of Light in Sunderland?",
-      "question_nl": "Hoeveel toeschouwers zagen de openingswedstrijd van het WK rugby voor vrouwen 2025 tussen Engeland en de Verenigde Staten in het Stadium of Light in Sunderland?",
+      "question_en": "How many spectators watched England play the US in the 2025 Women's Rugby World Cup opener?",
+      "question_nl": "Hoeveel toeschouwers zagen de openingswedstrijd Engeland–VS van het WK vrouwenrugby 2025?",
       "answer": 42723,
       "unit": "toeschouwers",
       "category": "Sport",
@@ -419,6 +434,11 @@
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many spectators watched the opening match of the 2025 Women's Rugby World Cup between England and the United States at the Stadium of Light in Sunderland?",
+        "nl": "Hoeveel toeschouwers zagen de openingswedstrijd van het WK rugby voor vrouwen 2025 tussen Engeland en de Verenigde Staten in het Stadium of Light in Sunderland?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -687,8 +707,8 @@
     },
     {
       "id": "crew9-days",
-      "question_en": "How many days did NASA astronauts Butch Wilmore and Suni Williams spend in space on their flight that ended in March 2025?",
-      "question_nl": "Hoeveel dagen verbleven de NASA-astronauten Butch Wilmore en Suni Williams in de ruimte tijdens hun vlucht die in maart 2025 eindigde?",
+      "question_en": "How many days did Butch Wilmore and Suni Williams spend in space before returning in March 2025?",
+      "question_nl": "Hoeveel dagen waren Butch Wilmore en Suni Williams in de ruimte voordat ze in maart 2025 terugkeerden?",
       "answer": 286,
       "unit": "dagen",
       "category": "Ruimtevaart",
@@ -705,12 +725,17 @@
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Bronpagina kon niet worden geopend; evidence_nl gebruikt als hulp, dus bron_geopend=false. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many days did NASA astronauts Butch Wilmore and Suni Williams spend in space on their flight that ended in March 2025?",
+        "nl": "Hoeveel dagen verbleven de NASA-astronauten Butch Wilmore en Suni Williams in de ruimte tijdens hun vlucht die in maart 2025 eindigde?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "ns31-seconds",
-      "question_en": "How many seconds did the New Shepard NS-31 spaceflight with an all-female crew last on 14 April 2025?",
-      "question_nl": "Hoeveel seconden duurde de ruimtevlucht NS-31 van New Shepard met een volledig vrouwelijke bemanning op 14 april 2025?",
+      "question_en": "How many seconds did the all-female New Shepard flight NS-31 last on 14 April 2025?",
+      "question_nl": "Hoeveel seconden duurde de ruimtevlucht NS-31 met alleen vrouwen aan boord op 14 april 2025?",
       "answer": 621,
       "unit": "seconden",
       "category": "Ruimtevaart",
@@ -727,6 +752,11 @@
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many seconds did the New Shepard NS-31 spaceflight with an all-female crew last on 14 April 2025?",
+        "nl": "Hoeveel seconden duurde de ruimtevlucht NS-31 van New Shepard met een volledig vrouwelijke bemanning op 14 april 2025?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -775,8 +805,8 @@
     },
     {
       "id": "huajiang-height",
-      "question_en": "How many metres above the bottom of the gorge is the deck of the Huajiang Canyon Bridge in China, which opened in 2025?",
-      "question_nl": "Hoeveel meter boven de bodem van de kloof ligt het brugdek van de Huajiang-kloofbrug in China, die in 2025 openging?",
+      "question_en": "How many metres above the gorge floor is the deck of the Huajiang Canyon Bridge in China?",
+      "question_nl": "Hoeveel meter boven de bodem van de kloof ligt het brugdek van de Huajiang-kloofbrug in China?",
       "answer": 625,
       "unit": "m",
       "category": "Bouwwerken",
@@ -793,6 +823,11 @@
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many metres above the bottom of the gorge is the deck of the Huajiang Canyon Bridge in China, which opened in 2025?",
+        "nl": "Hoeveel meter boven de bodem van de kloof ligt het brugdek van de Huajiang-kloofbrug in China, die in 2025 openging?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -863,8 +898,8 @@
     },
     {
       "id": "gem-tutankhamun",
-      "question_en": "How many pieces of the complete Tutankhamun collection are on display in the Grand Egyptian Museum, which opened in November 2025?",
-      "question_nl": "Hoeveel stukken van de complete Toetanchamon-collectie zijn te zien in het Grand Egyptian Museum, dat in november 2025 openging?",
+      "question_en": "How many pieces of the complete Tutankhamun collection are on display in the Grand Egyptian Museum?",
+      "question_nl": "Hoeveel stukken van de complete Toetanchamon-collectie zijn te zien in het Grand Egyptian Museum?",
       "answer": 5398,
       "unit": "stukken",
       "category": "Bouwwerken",
@@ -881,6 +916,11 @@
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many pieces of the complete Tutankhamun collection are on display in the Grand Egyptian Museum, which opened in November 2025?",
+        "nl": "Hoeveel stukken van de complete Toetanchamon-collectie zijn te zien in het Grand Egyptian Museum, dat in november 2025 openging?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -973,8 +1013,8 @@
     },
     {
       "id": "cattelan-america",
-      "question_en": "How many US dollars did the golden toilet 'America' by Maurizio Cattelan sell for at Sotheby's in New York in November 2025?",
-      "question_nl": "Voor hoeveel Amerikaanse dollars werd het gouden toilet 'America' van Maurizio Cattelan in november 2025 bij Sotheby's in New York verkocht?",
+      "question_en": "How many dollars did Cattelan's golden toilet 'America' fetch at Sotheby's in November 2025?",
+      "question_nl": "Voor hoeveel dollar werd Cattelans gouden toilet 'America' in november 2025 bij Sotheby's verkocht?",
       "answer": 12100000,
       "unit": "dollar",
       "category": "Veilingen",
@@ -991,6 +1031,11 @@
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many US dollars did the golden toilet 'America' by Maurizio Cattelan sell for at Sotheby's in New York in November 2025?",
+        "nl": "Voor hoeveel Amerikaanse dollars werd het gouden toilet 'America' van Maurizio Cattelan in november 2025 bij Sotheby's in New York verkocht?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1017,8 +1062,8 @@
     },
     {
       "id": "kakapo-chicks-2026",
-      "question_en": "How many chicks from the 2026 breeding season were added to the kākāpō population count on 1 September 2026?",
-      "question_nl": "Hoeveel kuikens van het broedseizoen 2026 werden op 1 september 2026 toegevoegd aan de telling van de kākāpō-populatie?",
+      "question_en": "How many kākāpō chicks were added to the population count on 1 September 2026?",
+      "question_nl": "Hoeveel kākāpō-kuikens werden op 1 september 2026 toegevoegd aan de populatietelling?",
       "answer": 90,
       "unit": "kuikens",
       "category": "Dieren",
@@ -1035,6 +1080,11 @@
         "plezier": 5,
         "opmerking": "DOC meldt 90 kuikens officieel toegevoegd op 1 september 2026; aantal staat vast. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many chicks from the 2026 breeding season were added to the kākāpō population count on 1 September 2026?",
+        "nl": "Hoeveel kuikens van het broedseizoen 2026 werden op 1 september 2026 toegevoegd aan de telling van de kākāpō-populatie?",
+        "herschreven_op": "2026-12-13"
       }
     }
   ],

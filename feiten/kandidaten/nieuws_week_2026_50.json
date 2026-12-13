@@ -29,8 +29,8 @@
     },
     {
       "id": "n50-dunk-d1-women",
-      "question_en": "As far as records show, how many players have dunked in a Division I women's college basketball game, as of 12 December 2026?",
-      "question_nl": "Voor zover bekend, hoeveel speelsters hebben ooit gedunkt in een wedstrijd van het vrouwenbasketbal in Division I van de Amerikaanse universiteiten, op 12 december 2026?",
+      "question_en": "By 12 December 2026, how many players had dunked in a Division I women's college basketball game?",
+      "question_nl": "Hoeveel speelsters hadden tot 12 december 2026 gedunkt in Division I van het collegebasketbal voor vrouwen?",
       "answer": 10,
       "unit": "speelsters",
       "category": "Sport",
@@ -48,12 +48,17 @@
         "plezier": 4,
         "opmerking": "10 staat in de aangeleverde ESPN-bronnotitie; de ESPN-pagina zelf kon niet worden geopend. Vraag is te lang en bevat hedge: “Voor zover bekend”. Nacontrole (Claude): \"As far as records show\" is een hedge; moet weg bij het inkorten.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "As far as records show, how many players have dunked in a Division I women's college basketball game, as of 12 December 2026?",
+        "nl": "Voor zover bekend, hoeveel speelsters hebben ooit gedunkt in een wedstrijd van het vrouwenbasketbal in Division I van de Amerikaanse universiteiten, op 12 december 2026?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-mbappe-cl-goals",
-      "question_en": "How many Champions League goals had Kylian Mbappé scored in his career after Real Madrid's 4-2 win at Arsenal on 9 December 2026?",
-      "question_nl": "Hoeveel Champions League-doelpunten had Kylian Mbappé in zijn loopbaan gemaakt na de 4-2-zege van Real Madrid bij Arsenal op 9 december 2026?",
+      "question_en": "How many Champions League goals had Mbappé scored after Real Madrid's 4-2 win at Arsenal in December 2026?",
+      "question_nl": "Hoeveel Champions League-doelpunten had Mbappé na de 4-2-zege van Real Madrid bij Arsenal in december 2026?",
       "answer": 78,
       "unit": "doelpunten",
       "category": "Sport",
@@ -72,12 +77,17 @@
         "plezier": 4,
         "opmerking": "78 staat letterlijk in Al Jazeera; wedstrijd op 9 december is afgesloten. Vraag is te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many Champions League goals had Kylian Mbappé scored in his career after Real Madrid's 4-2 win at Arsenal on 9 December 2026?",
+        "nl": "Hoeveel Champions League-doelpunten had Kylian Mbappé in zijn loopbaan gemaakt na de 4-2-zege van Real Madrid bij Arsenal op 9 december 2026?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-sugar-packets",
-      "question_en": "How many different sugar packets does Stefano Clerici of Italy own, in the collection that Guinness World Records recognised as the world's largest in December 2026?",
-      "question_nl": "Hoeveel verschillende suikerzakjes bezit de Italiaan Stefano Clerici in de collectie die Guinness World Records in december 2026 erkende als de grootste ter wereld?",
+      "question_en": "How many different sugar packets does Stefano Clerici of Italy own in his world-record collection?",
+      "question_nl": "Hoeveel verschillende suikerzakjes heeft de Italiaan Stefano Clerici in zijn wereldrecordcollectie?",
       "answer": 24776,
       "unit": "suikerzakjes",
       "category": "Records",
@@ -96,12 +106,17 @@
         "plezier": 5,
         "opmerking": "24.776 staat exact in de tekst; de registratiepeildatum staat erbij. Vraag is te lang en noemt Guinness als bron.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many different sugar packets does Stefano Clerici of Italy own, in the collection that Guinness World Records recognised as the world's largest in December 2026?",
+        "nl": "Hoeveel verschillende suikerzakjes bezit de Italiaan Stefano Clerici in de collectie die Guinness World Records in december 2026 erkende als de grootste ter wereld?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-vinyl-smash",
-      "question_en": "How many vinyl records did a team of eight smash in 30 seconds in Boise, Idaho, in February 2026, for a Guinness World Record?",
-      "question_nl": "Hoeveel vinylplaten sloeg een team van acht mensen in februari 2026 in Boise (Idaho) in 30 seconden kapot voor een Guinness-record?",
+      "question_en": "How many vinyl records did a team of eight smash in 30 seconds for a world record?",
+      "question_nl": "Hoeveel vinylplaten sloeg een team van acht mensen in 30 seconden kapot voor een wereldrecord?",
       "answer": 313,
       "unit": "platen",
       "category": "Records",
@@ -120,12 +135,17 @@
         "plezier": 4,
         "opmerking": "313 staat exact op de recordpagina; afgeronde recordpoging uit februari. Vraag is te lang en noemt Guinness als bron.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many vinyl records did a team of eight smash in 30 seconds in Boise, Idaho, in February 2026, for a Guinness World Record?",
+        "nl": "Hoeveel vinylplaten sloeg een team van acht mensen in februari 2026 in Boise (Idaho) in 30 seconden kapot voor een Guinness-record?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-library-book-43",
-      "question_en": "How many years overdue was the library book that was returned to the Burlington Public Library in Massachusetts in late 2026?",
-      "question_nl": "Hoeveel jaar te laat werd het boek teruggebracht dat eind 2026 weer opdook bij de openbare bibliotheek van Burlington in Massachusetts?",
+      "question_en": "How many years overdue was the library book returned in Burlington, Massachusetts, in 2026?",
+      "question_nl": "Hoeveel jaar te laat werd in 2026 een bibliotheekboek teruggebracht in Burlington, Massachusetts?",
       "answer": 43,
       "unit": "jaar",
       "category": "Offbeat",
@@ -144,6 +164,11 @@
         "plezier": 5,
         "opmerking": "43 jaar staat letterlijk in de bron; de teruggave is afgerond. Vraag is te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many years overdue was the library book that was returned to the Burlington Public Library in Massachusetts in late 2026?",
+        "nl": "Hoeveel jaar te laat werd het boek teruggebracht dat eind 2026 weer opdook bij de openbare bibliotheek van Burlington in Massachusetts?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -172,8 +197,8 @@
     },
     {
       "id": "n50-phillips-top-lot",
-      "question_en": "How many US dollars did the most expensive watch fetch at the Phillips New York Watch Auction XV on 5 and 6 December 2026, buyer's premium included?",
-      "question_nl": "Hoeveel dollar bracht het duurste horloge op tijdens de Phillips-veiling van horloges in New York op 5 en 6 december 2026, inclusief veilingkosten?",
+      "question_en": "For how many dollars, fees included, did the priciest watch sell at Phillips New York in December 2026?",
+      "question_nl": "Hoeveel dollar bracht het duurste horloge bij Phillips New York in december 2026 op, inclusief kosten?",
       "answer": 8832000,
       "unit": "dollar",
       "category": "Veilingen",
@@ -192,6 +217,11 @@
         "plezier": 5,
         "opmerking": "8.832.000 dollar staat exact op de geopende resultatenpagina en is inclusief koperspremie; veiling is afgerond. Vraag is te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many US dollars did the most expensive watch fetch at the Phillips New York Watch Auction XV on 5 and 6 December 2026, buyer's premium included?",
+        "nl": "Hoeveel dollar bracht het duurste horloge op tijdens de Phillips-veiling van horloges in New York op 5 en 6 december 2026, inclusief veilingkosten?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -220,8 +250,8 @@
     },
     {
       "id": "n50-turner-aventine",
-      "question_en": "For how many pounds (hammer price, without fees) did J.M.W. Turner's painting 'Rome, from Mount Aventine' sell at Sotheby's in London on 9 December 2026?",
-      "question_nl": "Voor hoeveel pond (hamerprijs, zonder veilingkosten) werd het schilderij 'Rome, from Mount Aventine' van J.M.W. Turner op 9 december 2026 bij Sotheby's in Londen verkocht?",
+      "question_en": "How many pounds, hammer price, did Turner's 'Rome, from Mount Aventine' fetch at Sotheby's?",
+      "question_nl": "Voor hoeveel pond (hamerprijs) werd Turners 'Rome, from Mount Aventine' bij Sotheby's verkocht?",
       "answer": 33000000,
       "unit": "pond",
       "category": "Kunst",
@@ -240,12 +270,17 @@
         "plezier": 4,
         "opmerking": "33 miljoen pond is de exacte hamerprijs; de bronpagina was niet bereikbaar, de tweede bronnotitie bevestigt het onderscheid met 35 miljoen inclusief kosten. Vraag is te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "For how many pounds (hammer price, without fees) did J.M.W. Turner's painting 'Rome, from Mount Aventine' sell at Sotheby's in London on 9 December 2026?",
+        "nl": "Voor hoeveel pond (hamerprijs, zonder veilingkosten) werd het schilderij 'Rome, from Mount Aventine' van J.M.W. Turner op 9 december 2026 bij Sotheby's in Londen verkocht?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-sothebys-london-total",
-      "question_en": "How many pounds, fees included, did Sotheby's London Old Master & 19th Century Paintings evening sale of 9 December 2026 bring in?",
-      "question_nl": "Hoeveel pond, inclusief kosten, bracht de avondveiling Old Master & 19th Century Paintings van Sotheby's in Londen op 9 december 2026 op?",
+      "question_en": "How many pounds, fees included, did Sotheby's London Old Masters evening sale raise on 9 December 2026?",
+      "question_nl": "Hoeveel pond, inclusief kosten, bracht de avondveiling oude meesters van Sotheby's Londen op 9 december 2026 op?",
       "answer": 77857202,
       "unit": "pond",
       "category": "Kunst",
@@ -264,6 +299,11 @@
         "plezier": 4,
         "opmerking": "77.857.202 pond inclusief commissie staat in de aangeleverde bronnotitie; de opgegeven resultatenpagina kon niet worden geopend. Vraag is te lang.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many pounds, fees included, did Sotheby's London Old Master & 19th Century Paintings evening sale of 9 December 2026 bring in?",
+        "nl": "Hoeveel pond, inclusief kosten, bracht de avondveiling Old Master & 19th Century Paintings van Sotheby's in Londen op 9 december 2026 op?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -292,8 +332,8 @@
     },
     {
       "id": "n50-beta-carinae",
-      "question_en": "How many light-years from Earth is the star Beta Carinae, which appears in one of the first images from NASA's Roman Space Telescope, released in December 2026?",
-      "question_nl": "Hoeveel lichtjaar van de aarde staat de ster Beta Carinae, die op een van de eerste beelden van NASA's Roman-ruimtetelescoop uit december 2026 staat?",
+      "question_en": "How many light-years from Earth is Beta Carinae, a star in the Roman telescope's first images?",
+      "question_nl": "Hoeveel lichtjaar van de aarde staat Beta Carinae, een ster op de eerste beelden van de Roman-telescoop?",
       "answer": 113,
       "unit": "lichtjaar",
       "category": "Ruimte",
@@ -312,12 +352,17 @@
         "plezier": 3,
         "opmerking": "NASA noemt exact 113 lichtjaar voor Beta Carinae. Vraag is te lang en noemt NASA als bron; feit is minder verrassend.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many light-years from Earth is the star Beta Carinae, which appears in one of the first images from NASA's Roman Space Telescope, released in December 2026?",
+        "nl": "Hoeveel lichtjaar van de aarde staat de ster Beta Carinae, die op een van de eerste beelden van NASA's Roman-ruimtetelescoop uit december 2026 staat?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-roman-carina-hours",
-      "question_en": "How many hours did NASA's Roman Space Telescope need to assemble its mini mosaic of the Carina Nebula region, one of its first images released in December 2026?",
-      "question_nl": "Hoeveel uur had NASA's Roman-ruimtetelescoop nodig voor de kleine mozaïek van het Carinanevel-gebied, een van de eerste beelden uit december 2026?",
+      "question_en": "How many hours did the Roman telescope need to build its mini mosaic of the Carina Nebula?",
+      "question_nl": "Hoeveel uur had de Roman-telescoop nodig voor de kleine mozaïek van de Carinanevel?",
       "answer": 9,
       "unit": "uur",
       "category": "Ruimte",
@@ -336,12 +381,17 @@
         "plezier": 4,
         "opmerking": "De geopende NASA-pagina zegt expliciet dat de Carinanevel-mozaïek 9 uur kostte. De waarschuwing over Fornax A en Orion past niet bij de huidige tekst. Vraag is te lang en noemt NASA als bron.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many hours did NASA's Roman Space Telescope need to assemble its mini mosaic of the Carina Nebula region, one of its first images released in December 2026?",
+        "nl": "Hoeveel uur had NASA's Roman-ruimtetelescoop nodig voor de kleine mozaïek van het Carinanevel-gebied, een van de eerste beelden uit december 2026?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-roman-l2-burn",
-      "question_en": "How many seconds did the engine burn last with which NASA's Roman Space Telescope entered its orbit at the L2 point on 8 December 2026?",
-      "question_nl": "Hoeveel seconden duurde de motorstoot waarmee NASA's Roman-ruimtetelescoop op 8 december 2026 in zijn baan rond punt L2 kwam?",
+      "question_en": "How long, in seconds, was the engine burn that put the Roman telescope into orbit at L2?",
+      "question_nl": "Hoeveel seconden duurde de motorstoot waarmee de Roman-telescoop in zijn baan rond L2 kwam?",
       "answer": 6,
       "unit": "seconden",
       "category": "Ruimte",
@@ -359,12 +409,17 @@
         "plezier": 5,
         "opmerking": "6 seconden staat exact in NASA’s bericht; de aankomst op 8 december is afgerond. Vraag is te lang en noemt NASA als bron.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many seconds did the engine burn last with which NASA's Roman Space Telescope entered its orbit at the L2 point on 8 December 2026?",
+        "nl": "Hoeveel seconden duurde de motorstoot waarmee NASA's Roman-ruimtetelescoop op 8 december 2026 in zijn baan rond punt L2 kwam?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-pullups-24h",
-      "question_en": "How many pull-ups did Enrique Zapata of Mexico do in 24 hours on 31 January 2026, a Guinness World Record?",
-      "question_nl": "Hoeveel pull-ups deed Enrique Zapata uit Mexico op 31 januari 2026 in 24 uur voor een Guinness-record?",
+      "question_en": "How many pull-ups did Enrique Zapata of Mexico do in 24 hours for a world record?",
+      "question_nl": "Hoeveel pull-ups deed Enrique Zapata uit Mexico in 24 uur voor een wereldrecord?",
       "answer": 12345,
       "unit": "pull-ups",
       "category": "Records",
@@ -383,12 +438,17 @@
         "plezier": 5,
         "opmerking": "12.345 staat exact in Guinness’ bron; recordpoging is op 31 januari voltooid. Vraag is kort genoeg en noemt Guinness als bron.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many pull-ups did Enrique Zapata of Mexico do in 24 hours on 31 January 2026, a Guinness World Record?",
+        "nl": "Hoeveel pull-ups deed Enrique Zapata uit Mexico op 31 januari 2026 in 24 uur voor een Guinness-record?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-longest-hair-mm",
-      "question_en": "How long is the hair of Renu Dhariyal of India, whom Guinness World Records measured in April 2026 as the woman with the longest hair, in millimetres?",
-      "question_nl": "Hoe lang is het haar van Renu Dhariyal uit India, die Guinness World Records in april 2026 mat als vrouw met het langste haar, in millimeter?",
+      "question_en": "How long was Renu Dhariyal's record hair when measured in April 2026, in millimetres?",
+      "question_nl": "Hoe lang was het recordhaar van Renu Dhariyal bij de meting in april 2026, in millimeter?",
       "answer": 2715,
       "unit": "mm",
       "category": "Records",
@@ -407,12 +467,17 @@
         "plezier": 4,
         "opmerking": "271,50 cm is exact op de pagina; 2.715 mm is de correcte omrekening naar de gevraagde eenheid. Vraag is te lang en noemt Guinness als bron.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How long is the hair of Renu Dhariyal of India, whom Guinness World Records measured in April 2026 as the woman with the longest hair, in millimetres?",
+        "nl": "Hoe lang is het haar van Renu Dhariyal uit India, die Guinness World Records in april 2026 mat als vrouw met het langste haar, in millimeter?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-strawberries-1min",
-      "question_en": "How many grams of strawberries did Leah Shutkever of the UK eat in one minute on 4 August 2026, a Guinness World Record for women?",
-      "question_nl": "Hoeveel gram aardbeien at Leah Shutkever uit het Verenigd Koninkrijk op 4 augustus 2026 in één minuut voor een Guinness-record bij de vrouwen?",
+      "question_en": "How many grams of strawberries did Leah Shutkever eat in one minute for a women's world record?",
+      "question_nl": "Hoeveel gram aardbeien at Leah Shutkever in één minuut voor een wereldrecord bij de vrouwen?",
       "answer": 613,
       "unit": "gram",
       "category": "Records",
@@ -431,12 +496,17 @@
         "plezier": 4,
         "opmerking": "613 gram staat exact in Guinness’ tekst; poging op 4 augustus is afgerond. Vraag is te lang en noemt Guinness als bron.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many grams of strawberries did Leah Shutkever of the UK eat in one minute on 4 August 2026, a Guinness World Record for women?",
+        "nl": "Hoeveel gram aardbeien at Leah Shutkever uit het Verenigd Koninkrijk op 4 augustus 2026 in één minuut voor een Guinness-record bij de vrouwen?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-chocolate-train-cm",
-      "question_en": "How long is the chocolate train that Guinness World Records recognised in 2026 as the longest chocolate sculpture, in centimetres?",
-      "question_nl": "Hoe lang is de chocoladetrein die Guinness World Records in 2026 erkende als het langste chocoladebeeld, in centimeter?",
+      "question_en": "How long is the world's longest chocolate sculpture, a chocolate train, in centimetres?",
+      "question_nl": "Hoe lang is het langste chocoladebeeld ter wereld, een chocoladetrein, in centimeter?",
       "answer": 5527,
       "unit": "cm",
       "category": "Records",
@@ -455,12 +525,17 @@
         "plezier": 4,
         "opmerking": "55,27 meter staat exact in Guinness’ artikel; dat is 5.527 cm. Vraag is te lang (119 tekens) en noemt Guinness als bron.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How long is the chocolate train that Guinness World Records recognised in 2026 as the longest chocolate sculpture, in centimetres?",
+        "nl": "Hoe lang is de chocoladetrein die Guinness World Records in 2026 erkende als het langste chocoladebeeld, in centimeter?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-prince-tattoos",
-      "question_en": "How many different Prince designs has Lisa Marshall of Canada had tattooed on her body, a Guinness World Record verified on 21 January 2026?",
-      "question_nl": "Hoeveel verschillende Prince-tatoeages heeft de Canadese Lisa Marshall op haar lichaam, een Guinness-record dat op 21 januari 2026 werd bevestigd?",
+      "question_en": "How many different Prince tattoos did Lisa Marshall have for her world record in January 2026?",
+      "question_nl": "Hoeveel verschillende Prince-tatoeages had Lisa Marshall bij haar wereldrecord in januari 2026?",
       "answer": 22,
       "unit": "tatoeages",
       "category": "Records",
@@ -479,12 +554,17 @@
         "plezier": 4,
         "opmerking": "22 verschillende ontwerpen staat exact in Guinness’ tekst; bevestiging was op 21 januari. Vraag is te lang en noemt Guinness als bron.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many different Prince designs has Lisa Marshall of Canada had tattooed on her body, a Guinness World Record verified on 21 January 2026?",
+        "nl": "Hoeveel verschillende Prince-tatoeages heeft de Canadese Lisa Marshall op haar lichaam, een Guinness-record dat op 21 januari 2026 werd bevestigd?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "n50-sword-catches",
-      "question_en": "How many sword catches in a row did Lena Adams make while riding a skateboard on 23 April 2026, a Guinness World Record?",
-      "question_nl": "Hoeveel zwaarden ving Lena Adams op 23 april 2026 achter elkaar terwijl ze op een skateboard reed, een Guinness-record?",
+      "question_en": "How many sword catches in a row did Lena Adams make while riding a skateboard, a world record?",
+      "question_nl": "Hoeveel zwaarden ving Lena Adams achter elkaar terwijl ze op een skateboard reed, een wereldrecord?",
       "answer": 300,
       "unit": "vangsten",
       "category": "Records",
@@ -503,6 +583,11 @@
         "plezier": 5,
         "opmerking": "300 staat exact in Guinness’ tekst; recordpoging was op 23 april afgerond. Vraag is te lang (119 tekens) en noemt Guinness als bron.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many sword catches in a row did Lena Adams make while riding a skateboard on 23 April 2026, a Guinness World Record?",
+        "nl": "Hoeveel zwaarden ving Lena Adams op 23 april 2026 achter elkaar terwijl ze op een skateboard reed, een Guinness-record?",
+        "herschreven_op": "2026-12-13"
       }
     }
   ],
