@@ -150,6 +150,15 @@
     if (!supabaseClient || supabaseClient._authListenerSet) return;
     supabaseClient._authListenerSet = true;
     supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        document.getElementById('authLoggedInView').style.display = 'none';
+        document.getElementById('authFormView').style.display = 'none';
+        document.getElementById('authForgotView').style.display = 'none';
+        document.getElementById('authRecoveryErrorBox').style.display = 'none';
+        document.getElementById('authRecoveryView').style.display = 'block';
+        document.getElementById('modalAuth').classList.add('active');
+        return;
+      }
       if (event === 'SIGNED_OUT' || !session) {
         if (currentUser) {
           currentUser = null;
@@ -875,7 +884,7 @@
     let results = [];
     if (statsMode === 'puzzles') {
       const plays = readStatsStorage('netto_library_plays', {});
-      results = libraryPuzzles.map(p => plays[p.id]).filter(Boolean);
+      results = libraryPuzzles.filter(p => p.difficulty !== 'practice').map(p => plays[p.id]).filter(Boolean);
     } else if (statsMode === 'brain') {
       const connectionKey = REBUILT_DATA.connection_edition ? 'netto_connection_progress_' + REBUILT_DATA.connection_edition : 'netto_connection_progress';
       const saved = readStatsStorage(connectionKey, {});
@@ -2094,8 +2103,8 @@
   }
 
   // Bronblok voor een vraagkaart in de Daily-reveal (geen geneste uitklapper).
-  function maakBronBlok(vraag) {
-    const reviewed = REBUILT_DATA.daily_review?.[vraag] || REBUILT_DATA.library_review?.[vraag] || REBUILT_DATA.connection_review?.[vraag];
+  function maakBronBlok(vraag, preferredSource = null) {
+    const reviewed = preferredSource || REBUILT_DATA.daily_review?.[vraag] || REBUILT_DATA.library_review?.[vraag] || REBUILT_DATA.connection_review?.[vraag];
     const vermelding = reviewed || window.NETTO_BRONNEN?.[vraag];
     if (!vermelding?.bron || !vermelding?.uitleg) return null;
     let url;
@@ -2532,6 +2541,16 @@
     const accuracy = Math.round(100 / avgFactor);
     // Bij een verse inzending loopt de score pas op als de reveal klaar is.
     if (!animate) revealDailyScore(accuracy, false);
+    else {
+      // Tot die tijd mag het grote getal niet de 100% uit de HTML tonen, en
+      // ook geen 0%: de score komt pas ná de antwoorden. Een streepje is
+      // eerlijk en houdt de regel op zijn plek.
+      const badge = document.getElementById('scoreBadge');
+      if (badge) {
+        badge.textContent = '—';
+        badge.setAttribute('aria-label', statsCopy('Nog niet onthuld', 'Not revealed yet'));
+      }
+    }
     document.getElementById('scoreBadgeTitle').textContent = statsCopy('Nauwkeurigheid', 'Accuracy');
     const exactCount = [isSpotOn1, isSpotOn2, isSpotOn3].filter(Boolean).length;
     const factorEl = document.getElementById('scoreBadgeFactor');
@@ -2540,8 +2559,8 @@
       const factorText = value => window.NettoReveal?.factorText(value) || `${value.toFixed(2)}×`;
       factorEl.textContent = exactCount === 3
         ? statsCopy(`Elk antwoord exact: ${factorText(1)}`, `Every answer exact: ${factorText(1)}`)
-        : statsCopy(`Gemiddeld ${factorText(avgFactor)} ernaast · 2× = dubbel of half`,
-          `Average miss: ${factorText(avgFactor)} · 2× = double or half`);
+        : statsCopy(`Gemiddeld ${factorText(avgFactor)} ernaast`,
+          `Average miss: ${factorText(avgFactor)}`);
       factorEl.title = statsCopy('De factor is hoeveel keer je te hoog of te laag zat. 2× is het dubbele of de helft.',
         'The factor is how many times too high or too low you were. 2× means double or half.');
     }
@@ -2589,6 +2608,19 @@
         });
       }
     });
+    // De som hoort in het uitkomstblok, tussen de score en de deelknop.
+    const hero = document.querySelector('#results .daily-result-hero');
+    const payoff = document.querySelector('#results .answer-reveal-inline .answer-reveal-payoff');
+    if (hero && payoff) {
+      hero.querySelectorAll('.answer-reveal-payoff').forEach(old => old.remove());
+      // Na de score, en na de reeks als die er staat.
+      const anchor = hero.querySelector('.daily-result-streak:not([hidden])')
+        || hero.querySelector('.daily-score-row');
+      anchor?.after(payoff);
+    }
+    // Daaronder, nog in hetzelfde donkere blok: per vraag hoe ver je ernaast zat.
+    const breakdown = document.getElementById('dailyScoreBreakdown');
+    if (hero && payoff && breakdown && breakdown.parentElement !== hero) payoff.after(breakdown);
   }
 
   // Eén regel onder de score. Goed geschat voelt als een beloning; ver ernaast
@@ -2634,28 +2666,120 @@
     return { index, src, open: () => document.getElementById('dailyPhotoDialog')?.showModal() };
   }
 
+  // Eén dag terug of vooruit, zonder tijdzone-verrassingen.
+  function isoDagVerschuiving(date, dagen) {
+    const [jaar, maand, dag] = String(date || '').split('-').map(Number);
+    if (!jaar || !maand || !dag) return null;
+    return new Date(Date.UTC(jaar, maand - 1, dag + dagen)).toISOString().slice(0, 10);
+  }
+
+  // Twee tegels om meteen door te spelen, in een gekleurd paneel boven de
+  // rustige lijst met Meer puzzels, Leaderboard en Daily Archive.
+  function renderDailyPlayNext(navigation, today) {
+    let panel = document.getElementById('dailyPlayNext');
+    if (!panel) {
+      panel = document.createElement('section');
+      panel.id = 'dailyPlayNext';
+      panel.className = 'daily-play-next';
+      panel.setAttribute('data-i18n-skip', '');
+      const title = document.createElement('p');
+      title.className = 'daily-play-next-title';
+      title.textContent = statsCopy('Speel verder', 'Play next');
+      const tiles = document.createElement('div');
+      tiles.className = 'daily-play-next-tiles';
+      panel.append(title, tiles);
+    }
+    if (panel.parentElement !== navigation.parentElement || panel.nextElementSibling !== navigation) {
+      navigation.before(panel);
+    }
+    const tiles = panel.querySelector('.daily-play-next-tiles');
+    tiles.replaceChildren();
+    const tegel = (label, sub, actie) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'daily-play-tile';
+      const strong = document.createElement('strong');
+      strong.textContent = label;
+      const span = document.createElement('span');
+      span.textContent = sub;
+      const arrow = document.createElement('i');
+      arrow.className = 'daily-play-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+      button.append(strong, span, arrow);
+      button.onclick = actie;
+      return button;
+    };
+    // Vanuit de Daily van vandaag wijst de eerste tegel naar gisteren; vanuit
+    // een archief-daily naar de Daily van vandaag.
+    const targetDate = today ? isoDagVerschuiving(TODAY_STR, -1) : TODAY_STR;
+    const target = DAILY_PUZZLES.find(puzzle => puzzle.date === targetDate);
+    const played = target ? Boolean(getLocalPlays()[target.date]) : false;
+    tiles.append(tegel(
+      today ? statsCopy('Daily van gisteren', 'Yesterday’s Daily') : statsCopy('Daily van vandaag', 'Today’s Daily'),
+      !target ? statsCopy('Open het archief', 'Open the archive')
+        : played ? statsCopy('Bekijk je uitslag', 'Review your result')
+        : statsCopy('Nog niet gespeeld', 'Not played yet'),
+      () => (target && window.NettoRoutes?.openDate
+        ? window.NettoRoutes.openDate(target.date)
+        : openDailyPuzzles())
+    ));
+    tiles.append(tegel(
+      statsCopy('Find the Connection', 'Find the Connection'),
+      statsCopy('Zoek de link tussen de antwoorden', 'Find the link between the answers'),
+      () => openConnection()
+    ));
+  }
+
   // Onder de score: je reeks (alleen bij de daily van vandaag) en één
   // duidelijke vervolgstap vooraan in de voetregel.
   function renderDailyResultExtras() {
     const summary = document.querySelector('#results .daily-result-summary');
     if (!summary) return;
     const today = PUZZLE_DATA?.date === TODAY_STR;
+    // Eén donker blok als uitkomst: score, som en delen horen bij elkaar.
+    let hero = summary.querySelector('.daily-result-hero');
+    if (!hero) {
+      hero = document.createElement('div');
+      hero.className = 'daily-result-hero';
+      summary.prepend(hero);
+      const row = summary.querySelector('.daily-score-row');
+      const actions = summary.querySelector('.daily-result-actions');
+      if (row) hero.append(row);
+      if (actions) hero.append(actions);
+    }
+    // Je reeks hoort bij de score, direct eronder: de reden om morgen terug te
+    // komen. Alleen bij de daily van vandaag; bij het archief is hij 0.
     let streakEl = document.getElementById('dailyResultStreak');
     if (!streakEl) {
       streakEl = document.createElement('div');
       streakEl.id = 'dailyResultStreak';
       streakEl.className = 'daily-result-streak';
       streakEl.setAttribute('data-i18n-skip', '');
-      summary.querySelector('.daily-score-row')?.after(streakEl);
     }
     const streak = today ? getLocalStreak() : 0;
     streakEl.hidden = streak < 1;
+    if (streakEl.parentElement !== hero) {
+      const row = hero.querySelector('.daily-score-row');
+      if (row) row.after(streakEl); else hero.prepend(streakEl);
+    }
     streakEl.textContent = streak === 1
       ? statsCopy('🔥 Reeks gestart. Morgen dag 2.', '🔥 Streak started. Day 2 tomorrow.')
       : statsCopy(`🔥 ${streak} dagen op rij`, `🔥 ${streak} days in a row`);
 
+    // De inlogregel hoort in het donkere blok, vlak onder de miss-rij en boven
+    // de deelknop: eerst wat je scoorde, dan of het bewaard is, dan delen.
+    const status = document.getElementById('dailyResultStatus');
+    const actions = hero.querySelector('.daily-result-actions');
+    if (status && status.parentElement !== hero) {
+      if (actions) hero.insertBefore(status, actions);
+      else hero.append(status);
+    }
+
     const navigation = summary.querySelector('.daily-result-navigation');
     if (!navigation) return;
+    // Speel verder: twee tegels in een gekleurd paneel, boven de rustige lijst.
+    renderDailyPlayNext(navigation, today);
     let next = document.getElementById('dailyNextStep');
     if (!next) {
       next = document.createElement('button');
@@ -2665,19 +2789,14 @@
       next.setAttribute('data-i18n-skip', '');
       navigation.prepend(next);
     }
-    // Archief gespeeld terwijl de daily van vandaag nog openstaat: die eerst.
-    const todayOpen = !today && !getLocalPlays()[TODAY_STR]
-      && DAILY_PUZZLES.some(puzzle => puzzle.date === TODAY_STR) && window.NettoRoutes?.openToday;
-    next.textContent = todayOpen ? statsCopy('Speel de Daily van vandaag →', 'Play today’s Daily →')
-      : statsCopy('Meer puzzels →', 'More puzzles →');
-    next.onclick = () => (todayOpen ? window.NettoRoutes.openToday() : openPuzzles());
+    next.textContent = statsCopy('Meer puzzels', 'More puzzles');
+    next.onclick = () => openPuzzles();
     // Eén rij met twee rustige knoppen in plaats van een stapel: verder spelen
     // en de ranglijst. Het archief wordt een tekstlink naast de afteller.
     const ranglijst = summary.querySelector('.btn-leaderboard-open');
     if (ranglijst && ranglijst.parentElement !== navigation) next.after(ranglijst);
     const archief = summary.querySelector('.daily-archive-link');
-    const afteller = document.getElementById('dailyResultCountdown');
-    if (archief && afteller && archief.previousElementSibling !== afteller) afteller.after(archief);
+    if (archief && navigation.lastElementChild !== archief) navigation.append(archief);
   }
 
   // Nauwkeurigheid per vraag naast de totaalscore, in de volgorde van de kaarten.
@@ -3033,8 +3152,49 @@
     btn.textContent = 'Verstuur resetlink';
   }
 
-  function handleLogout() {
-    if (supabaseClient) supabaseClient.auth.signOut();
+  async function handlePasswordRecovery(e) {
+    e.preventDefault();
+    const box = document.getElementById('authRecoveryErrorBox');
+    const password = document.getElementById('recoveryPassword').value;
+    if (password !== document.getElementById('recoveryPasswordConfirm').value) {
+      box.textContent = statsCopy('De wachtwoorden komen niet overeen.', 'The passwords do not match.');
+      box.style.display = 'block';
+      return;
+    }
+    if (!supabaseClient) {
+      box.textContent = statsCopy('De server is momenteel niet beschikbaar. Probeer het later opnieuw.', 'The server is unavailable. Please try again later.');
+      box.style.display = 'block';
+      return;
+    }
+    const button = e.submitter;
+    if (button) button.disabled = true;
+    box.style.display = 'none';
+    try {
+      const { error } = await supabaseClient.auth.updateUser({ password });
+      if (error) throw error;
+      document.getElementById('recoveryPassword').value = '';
+      document.getElementById('recoveryPasswordConfirm').value = '';
+      document.getElementById('authRecoveryView').style.display = 'none';
+      if (currentUser) document.getElementById('authLoggedInView').style.display = 'block';
+      else document.getElementById('authFormView').style.display = 'block';
+      closeAuthModal();
+      showNoticeToast(statsCopy('Je wachtwoord is gewijzigd.', 'Your password has been changed.'), '', statsCopy('Wachtwoord gewijzigd', 'Password changed'));
+    } catch (error) {
+      box.textContent = mapAuthError(error.message);
+      box.style.display = 'block';
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+
+  async function handleLogout() {
+    if (supabaseClient) {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) {
+        showNoticeToast(mapAuthError(error.message), '', statsCopy('Uitloggen mislukt', 'Sign out failed'));
+        return;
+      }
+    }
     currentUser = null;
     localStorage.removeItem('netto_user');
     leaderboardZichtbaar = true;   // standaard terug voor de volgende speler
@@ -3504,6 +3664,6 @@
 
   let selectedDifficulty = 'easy';
   let libraryIndex = 0;
-  let libraryPuzzles = (REBUILT_DATA.library || []).map((p, i) => ({ ...normalizeLibraryPuzzle(p), id: p.id || `local-${i + 1}`, difficulty: p.difficulty || getPuzzleDifficulty(p) }));
+  let libraryPuzzles = [...(REBUILT_DATA.library || []), ...(window.NETTO_PRACTICE_PUZZLES || [])].map((p, i) => ({ ...normalizeLibraryPuzzle(p), id: p.id || `local-${i + 1}`, difficulty: p.difficulty || getPuzzleDifficulty(p) }));
   let libraryMode = 'daily';
   let libraryActivePuzzle = null;

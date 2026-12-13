@@ -174,3 +174,26 @@ Twee instellingen in het Supabase-dashboard horen hierbij:
 
 Draai `supabase/leaderboard_controle.sql` om te zien of het scorebord alles heeft
 wat het nodig heeft; dat script eindigt met een rapport per onderdeel.
+
+## Licentie
+
+© 2026 Netto / B-Force. **Alle rechten voorbehouden.** Zie `LICENSE`.
+
+De site bezoeken, spelen en links delen mag. Kopiëren, wijzigen, hergebruiken of
+commercieel inzetten van de code, puzzels, vragen, antwoorden of vormgeving mag
+niet zonder voorafgaande schriftelijke toestemming.
+
+Twee dingen om te weten:
+
+- Deze repo staat openbaar op GitHub. Volgens de GitHub-voorwaarden (D.5) mogen
+  andere GitHub-gebruikers hem bekijken en er binnen GitHub een fork van maken.
+  Dat recht kun je met een licentie niet wegnemen; alleen met een privérepo
+  (zie hierboven).
+- Een licentie is een juridisch slot, geen technisch slot. De frontend van een
+  statische site blijft leesbaar in de browser. Bescherm dus vooral de dingen
+  die echt geld waard zijn: de antwoorden van toekomstige Dailies horen niet in
+  `data/` te staan, en RLS in Supabase moet dicht staan
+  (`supabase/controleer_rls.sql`, `supabase/lekt_de_toekomst.sql`).
+
+Afbeeldingen en bronnen van derden (bijvoorbeeld Wikimedia Commons) houden hun
+eigen licentie; zie `data/netto_fotos.js` en `data/netto_bronnen.js`.

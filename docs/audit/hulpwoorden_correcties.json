@@ -1,0 +1,4300 @@
+[
+ {
+  "ids": [
+   "nr770"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-009",
+    "vraag": "q1",
+    "som_oud": "120 + 859 = 979"
+   }
+  ],
+  "oud_nl": "Hoeveel piramides telt Egypte ongeveer?",
+  "oud_en": "Roughly how many pyramids are there in Egypt?",
+  "nieuw_nl": "Hoeveel piramides zijn er in Egypte ontdekt?",
+  "nieuw_en": "How many pyramids have been identified in Egypt?",
+  "oud_antwoord": 120,
+  "nieuw_antwoord": 138,
+  "uitleg_nl": "Wikipedia: ten minste 138 geïdentificeerde piramides (verderop in hetzelfde artikel: ten minste 118). De telling hangt af van wat je meetelt.",
+  "uitleg_en": "Wikipedia: at least 138 identified pyramids (elsewhere in the same article: at least 118). The count depends on what is included.",
+  "bron_url": "https://en.wikipedia.org/wiki/Egyptian_pyramids",
+  "brongetal_letterlijk": "At least 138 identified pyramids have been discovered in Egypt",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 120 staat in geen bron. Bron is intern tegenstrijdig (138 en 118); 138 uit de inleiding gekozen. Proefresultaat nr770."
+ },
+ {
+  "ids": [
+   "nr34"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-009",
+    "vraag": "q3",
+    "som_oud": "120 + 859 = 979"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-27",
+    "vraag": "q2",
+    "som_oud": "9 × 979 + 146 = 8957"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-28",
+    "vraag": "q1",
+    "som_oud": "979 × 9 + 146 = 8957"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-197",
+    "vraag": "q4",
+    "som_oud": "90000 ÷ 144 + 354 = 979"
+   }
+  ],
+  "oud_nl": "Hoeveel meter hoog is Angel Falls ongeveer?",
+  "oud_en": "How many metres high is Angel Falls, approximately?",
+  "nieuw_nl": "Hoeveel meter hoog is Angel Falls?",
+  "nieuw_en": "How many metres high is Angel Falls?",
+  "oud_antwoord": 979,
+  "nieuw_antwoord": 979,
+  "uitleg_nl": "Britannica: de waterval valt 3.212 voet (979 meter).",
+  "uitleg_en": "Britannica: the cataract drops 3,212 feet (979 metres).",
+  "bron_url": "http://web.archive.org/web/20260801160109/https://www.britannica.com/place/Angel-Falls",
+  "brongetal_letterlijk": "3,212 feet (979 metres)",
+  "bron_geopend": "ja, via archive.org",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr1317"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-014",
+    "vraag": "q3",
+    "som_oud": "1956 − 1852 = 104"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-30",
+    "vraag": "q3",
+    "som_oud": "227 × 48 + 104 = 11000"
+   }
+  ],
+  "oud_nl": "Ruim hoeveel miljoen passagiers verwerkte Atlanta Airport, de drukste luchthaven ter wereld, in 2023?",
+  "oud_en": "Just over how many million passengers passed through Atlanta Airport in 2023?",
+  "nieuw_nl": "Hoeveel miljoen passagiers verwerkte Atlanta Airport in 2023?",
+  "nieuw_en": "How many million passengers did Atlanta Airport handle in 2023?",
+  "oud_antwoord": 104,
+  "nieuw_antwoord": 105,
+  "uitleg_nl": "Bron: 104.653.451 passagiers in 2023, op een heel miljoen afgerond: 105. Atlanta was in dat jaar de drukste luchthaven ter wereld.",
+  "uitleg_en": "Source: 104,653,451 passengers in 2023, rounded to a whole million: 105. Atlanta was the world's busiest airport that year.",
+  "bron_url": "https://en.wikipedia.org/wiki/Hartsfield%E2%80%93Jackson_Atlanta_International_Airport",
+  "brongetal_letterlijk": "2023: 104,653,451",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 104 was afgekapt, niet afgerond (104,65 wordt 105). Proefresultaat nr1317."
+ },
+ {
+  "ids": [
+   "nr1316"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-025",
+    "vraag": "q3",
+    "som_oud": "1500 + 6000 = 7500"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-60",
+    "vraag": "q1",
+    "som_oud": "7500 ÷ 4 + 75 = 1950"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-124",
+    "vraag": "q4",
+    "som_oud": "1946 − 446 × 5 = 7500"
+   }
+  ],
+  "oud_nl": "Hoeveel hotels had Hilton eind 2023 wereldwijd ongeveer?",
+  "oud_en": "Approximately how many hotels did Hilton have worldwide at the end of 2023?",
+  "nieuw_nl": "Hoeveel hotels had Hilton eind 2023 wereldwijd?",
+  "nieuw_en": "How many hotels did Hilton have worldwide at the end of 2023?",
+  "oud_antwoord": 7500,
+  "nieuw_antwoord": 7500,
+  "uitleg_nl": "Hilton (resultatenbericht Q4 2023): 'meer dan 7.500 properties' (hotels en resorts) in 126 landen. De bron noemt een ondergrens, geen exacte telling.",
+  "uitleg_en": "Hilton (Q4 2023 earnings release): 'more than 7,500 properties' (hotels and resorts) in 126 countries. The source gives a lower bound, not an exact count.",
+  "bron_url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568924000023/q42023earningsrelease.htm",
+  "brongetal_letterlijk": "more than 7,500 properties and nearly 1.2 million rooms, in 126 countries and territories",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bron-URL vervangen: stories.hilton.com toont nu 9.600+ (2026). Drempelantwoord."
+ },
+ {
+  "ids": [
+   "nr679"
+  ],
+  "groep": "meer_dan",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-026",
+    "vraag": "q1",
+    "som_oud": "1900 − 1200 = 700"
+   }
+  ],
+  "oud_nl": "Meer dan hoeveel vogelsoorten telde Colombia in de ProAves-inventaris?",
+  "oud_en": "Over how many bird species did Colombia's ProAves inventory list?",
+  "nieuw_nl": "Hoeveel vogelsoorten telde Colombia in 2013?",
+  "nieuw_en": "How many bird species did Colombia have in 2013?",
+  "oud_antwoord": 1900,
+  "nieuw_antwoord": 1900,
+  "uitleg_nl": "ProAves (11 december 2013): het officiële aantal soorten is voor het eerst boven de 1.900 uitgekomen. De bron noemt alleen die drempel, geen exacte telling.",
+  "uitleg_en": "ProAves (11 December 2013): the official number of bird species in Colombia exceeded 1,900 for the first time. The source gives only that threshold, not an exact count.",
+  "bron_url": "https://proaves.org/blog/colombia-officially-the-nation-with-the-greatest-diversity-of-birds-and-a-new-world-record/",
+  "brongetal_letterlijk": "más de 1.900 especies / has for the first time exceeded 1,900 species",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Zwak: antwoord is een drempel. Proefresultaat nr679. Zoek bij voorkeur een bron met een exact aantal."
+ },
+ {
+  "ids": [
+   "nr264"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-029",
+    "vraag": "q1",
+    "som_oud": "39000 + 11000 = 50000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-126",
+    "vraag": "q1",
+    "som_oud": "39000 ÷ 125 + 54 = 366"
+   }
+  ],
+  "oud_nl": "Hoeveel meter bedroeg Felix Baumgartners spronghoogte op 14 oktober 2012 volgens de FAI, afgerond op duizendtallen?",
+  "oud_en": "How many metres was Felix Baumgartner’s exit altitude on 14 October 2012 according to the FAI, rounded to the nearest thousand?",
+  "nieuw_nl": "Vanaf welke hoogte sprong Felix Baumgartner op 14 oktober 2012, in meters?",
+  "nieuw_en": "From what altitude did Felix Baumgartner jump on 14 October 2012, in metres?",
+  "oud_antwoord": 39000,
+  "nieuw_antwoord": 38969,
+  "uitleg_nl": "FAI (Exit Altitude): 38.969,4 meter; decimaal afgerond naar een heel getal: 38.969.",
+  "uitleg_en": "FAI (Exit Altitude record): 38,969.4 metres; decimal rounded to a whole number: 38,969.",
+  "bron_url": "https://www.fai.org/news/baumgartner%E2%80%99s-records-ratified-fai",
+  "brongetal_letterlijk": "Performance: 38969,4 meters",
+  "bron_geopend": "ja, via archive.org (live pagina geeft HTTP 403)",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 39000 (afgerond op duizendtallen) wordt 38969."
+ },
+ {
+  "ids": [
+   "nr944"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-031",
+    "vraag": "q1",
+    "som_oud": "430 × 22 = 9460"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-22",
+    "vraag": "q3",
+    "som_oud": "440 + 3000 ÷ 430 = 8"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-129",
+    "vraag": "q2",
+    "som_oud": "449 − 430 × 104 = 1976"
+   }
+  ],
+  "oud_nl": "Hoeveel meter ligt de Dode Zee ongeveer onder zeeniveau?",
+  "oud_en": "How many metres below sea level is the Dead Sea, approximately?",
+  "nieuw_nl": "Hoeveel meter onder zeeniveau lag de waterspiegel van de Dode Zee in 2019?",
+  "nieuw_en": "How many metres below sea level was the surface of the Dead Sea in 2019?",
+  "oud_antwoord": 430,
+  "nieuw_antwoord": 431,
+  "uitleg_nl": "nl-Wikipedia: 430,5 meter onder zeeniveau in 2019; decimaal afgerond naar een heel getal: 431. De waterspiegel daalt elk jaar.",
+  "uitleg_en": "Dutch Wikipedia: 430.5 metres below sea level in 2019; decimal rounded to a whole number: 431. The water level drops every year.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Dode_Zee",
+  "brongetal_letterlijk": "430,5 meter onder zeeniveau",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 430 (430,5 wordt 431). Jaartal toegevoegd omdat het peil verandert."
+ },
+ {
+  "ids": [
+   "nr525"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-031",
+    "vraag": "q3",
+    "som_oud": "430 × 22 = 9460"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-54",
+    "vraag": "q1",
+    "som_oud": "9460 ÷ 55 − 9 = 163"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-107",
+    "vraag": "q1",
+    "som_oud": "9460 − 168 ÷ 92 = 101"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-110",
+    "vraag": "q4",
+    "som_oud": "7 × 630 + 5050 = 9460"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-123",
+    "vraag": "q1",
+    "som_oud": "9460 ÷ 11 − 650 = 210"
+   }
+  ],
+  "oud_nl": "Hoeveel miljard kilometer legt licht af in één lichtjaar, afgerond?",
+  "oud_en": "How many billion kilometres does light travel in one light year (rounded)?",
+  "nieuw_nl": "Hoeveel miljard kilometer legt licht af in één lichtjaar?",
+  "nieuw_en": "How many billion kilometres does light travel in one light year?",
+  "oud_antwoord": 9460,
+  "nieuw_antwoord": 9461,
+  "uitleg_nl": "Een lichtjaar is 9.460.730.472.580,8 km; in miljarden kilometer 9.460,73, afgerond naar een heel getal: 9461.",
+  "uitleg_en": "A light year is 9,460,730,472,580.8 km; in billions of kilometres 9,460.73, rounded to a whole number: 9,461.",
+  "bron_url": "https://en.wikipedia.org/wiki/Light-year",
+  "brongetal_letterlijk": "exactly 9 460 730 472 580.8 km",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 9460 was afgekapt. Proefresultaat nr525."
+ },
+ {
+  "ids": [
+   "nr334"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-032",
+    "vraag": "q1",
+    "som_oud": "165000 ÷ 660 = 250"
+   }
+  ],
+  "oud_nl": "Hoeveel soldaten vochten tijdens de Slag om Gettysburg ongeveer mee?",
+  "oud_en": "Roughly how many soldiers fought in the Battle of Gettysburg?",
+  "nieuw_nl": "Hoeveel soldaten vochten tijdens de Slag om Gettysburg?",
+  "nieuw_en": "How many soldiers fought in the Battle of Gettysburg?",
+  "oud_antwoord": 165000,
+  "nieuw_antwoord": 165000,
+  "uitleg_nl": "NPS: 'meer dan 165.000 soldaten' vochten mee. De NPS-gevechtendatabase noemt 158.343 'forces engaged'; het getal hangt af van wie je meetelt.",
+  "uitleg_en": "NPS: 'more than 165,000 soldiers' fought. The NPS battle database lists 158,343 forces engaged; the figure depends on who is counted.",
+  "bron_url": "https://www.nps.gov/gett/learn/news/presskit.htm",
+  "brongetal_letterlijk": "More than 165,000 soldiers fought with Union and Confederate armies",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bron-URL aangepast: de oude NPS-pagina bevat het getal niet; de NPS-persmap wel."
+ },
+ {
+  "ids": [
+   "nr602"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-034",
+    "vraag": "q2",
+    "som_oud": "71 − 38 = 33"
+   }
+  ],
+  "oud_nl": "Hoeveel biljoen bacteriën leven er naar schatting in en op het menselijk lichaam?",
+  "oud_en": "How many trillion bacteria live in and on the human body?",
+  "nieuw_nl": "Hoeveel biljoen bacteriën leven er in en op het menselijk lichaam?",
+  "nieuw_en": "How many trillion bacteria live in and on the human body?",
+  "oud_antwoord": 38,
+  "nieuw_antwoord": 38,
+  "uitleg_nl": "Wikipedia (Human microbiome): geschat op 38 biljoen bacteriecellen, tegenover 30 tot 40 biljoen menselijke cellen. Schatting van Sender, Fuchs en Milo (2016) voor een referentiemens van 70 kg.",
+  "uitleg_en": "Wikipedia (Human microbiome): estimated at 38 trillion bacterial cells versus 30 to 40 trillion human cells. Estimate by Sender, Fuchs and Milo (2016) for a 70 kg reference person.",
+  "bron_url": "https://en.wikipedia.org/wiki/Human_microbiome",
+  "brongetal_letterlijk": "estimated to be around 38 trillion",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Proefresultaat nr602. Schatting, geen telling; staat in de uitleg."
+ },
+ {
+  "ids": [],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-038",
+    "vraag": "q1",
+    "som_oud": "134 − 22 = 112"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-8",
+    "vraag": "q4",
+    "som_oud": "900 + 1914 ÷ 21 = 134"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-171",
+    "vraag": "q4",
+    "som_oud": "27600 − 800 ÷ 200 = 134"
+   }
+  ],
+  "oud_nl": "Hoeveel zuilen heeft de Grote Zuilenzaal van de Tempel van Karnak ongeveer?",
+  "oud_en": "Roughly how many columns does the Great Hypostyle Hall at the Temple of Karnak have?",
+  "nieuw_nl": "Hoeveel zuilen heeft de Grote Zuilenzaal van de Tempel van Karnak?",
+  "nieuw_en": "How many columns does the Great Hypostyle Hall at the Temple of Karnak have?",
+  "oud_antwoord": 134,
+  "nieuw_antwoord": 134,
+  "uitleg_nl": "nl-Wikipedia: de zaal telde 134 zuilen van ongeveer 15 meter hoog.",
+  "uitleg_en": "Dutch Wikipedia: the hall had 134 columns, about 15 metres high.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Tempel_van_Amon_%28Karnak%29",
+  "brongetal_letterlijk": "De zaal telde 134 zuilen",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr429"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-040",
+    "vraag": "q1",
+    "som_oud": "630 ÷ 90 = 7"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-110",
+    "vraag": "q2",
+    "som_oud": "7 × 630 + 5050 = 9460"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-158",
+    "vraag": "q1",
+    "som_oud": "630 × 108 + 1960 = 70000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-181",
+    "vraag": "q1",
+    "som_oud": "630 − 115 × 200 = 103000"
+   }
+  ],
+  "oud_nl": "Hoeveel leden telt de Duitse Bondsdag volgens de wettelijke omvang sinds de hervorming?",
+  "oud_en": "How many members does the German Bundestag have under the statutory size set by the reform?",
+  "nieuw_nl": "Uit hoeveel leden bestaat de Duitse Bondsdag sinds de kiesrechthervorming?",
+  "nieuw_en": "How many members does the German Bundestag have since the electoral reform?",
+  "oud_antwoord": 630,
+  "nieuw_antwoord": 630,
+  "uitleg_nl": "nl-Wikipedia: de Bondsdag bestaat uit 630 afgevaardigden; het aantal ligt sinds de hervorming vast.",
+  "uitleg_en": "Dutch Wikipedia: the Bundestag has 630 members; since the reform the number is fixed.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Bondsdag",
+  "brongetal_letterlijk": "De Bondsdag bestaat uit 630 afgevaardigden",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'volgens de wettelijke omvang' verwijderd (telwijze)."
+ },
+ {
+  "ids": [
+   "nr1445"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-041",
+    "vraag": "q3",
+    "som_oud": "1300 + 4200 = 5500"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-14",
+    "vraag": "q4",
+    "som_oud": "309 × 18 − 62 = 5500"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-15",
+    "vraag": "q3",
+    "som_oud": "18 × 309 − 5500 = 62"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-150",
+    "vraag": "q4",
+    "som_oud": "21196 ÷ 4 + 201 = 5500"
+   }
+  ],
+  "oud_nl": "Hoeveel graden Celsius is het aan het oppervlak van de zon ongeveer?",
+  "oud_en": "Approximately how many degrees Celsius is the Sun's surface temperature?",
+  "nieuw_nl": "Hoeveel graden Celsius is het aan het oppervlak van de zon (de fotosfeer)?",
+  "nieuw_en": "How many degrees Celsius is the surface (photosphere) of the Sun?",
+  "oud_antwoord": 5500,
+  "nieuw_antwoord": 5500,
+  "uitleg_nl": "NASA: de fotosfeer is 10.000 °F (5.500 °C).",
+  "uitleg_en": "NASA: the photosphere is 10,000 °F (5,500 °C).",
+  "bron_url": "https://science.nasa.gov/sun/facts/",
+  "brongetal_letterlijk": "10,000 °F (5,500 °C)",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr412"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-042",
+    "vraag": "q2",
+    "som_oud": "550 − 451 = 99"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de Nederlandse kustlijn ongeveer?",
+  "oud_en": "How many kilometres long is the Dutch coastline, approximately?",
+  "nieuw_nl": "Hoeveel kilometer lang is de Nederlandse kustlijn?",
+  "nieuw_en": "How many kilometres long is the Dutch coastline?",
+  "oud_antwoord": 451,
+  "nieuw_antwoord": 451,
+  "uitleg_nl": "nl-Wikipedia: de kustlijn is 451 km lang. De lengte hangt af van de meetmethode (eilanden en Waddenzee).",
+  "uitleg_en": "Dutch Wikipedia: the coastline is 451 km long. The length depends on the measuring method (islands and Wadden Sea).",
+  "bron_url": "https://nl.wikipedia.org/wiki/Nederland",
+  "brongetal_letterlijk": "de kustlijn 451 km lang is",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Vage-grens-vraag, behouden met één bron."
+ },
+ {
+  "ids": [
+   "nr359"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-043",
+    "vraag": "q2",
+    "som_oud": "65 × 200 = 13000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-171",
+    "vraag": "q3",
+    "som_oud": "27600 − 800 ÷ 200 = 134"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-181",
+    "vraag": "q3",
+    "som_oud": "630 − 115 × 200 = 103000"
+   }
+  ],
+  "oud_nl": "Hoeveel kilogram aluminium zit er ongeveer in een gemiddelde auto?",
+  "oud_en": "Roughly how many kilograms of aluminium are there in an average car?",
+  "nieuw_nl": "Hoeveel kilogram aluminium zit er in een gemiddelde Europese personenauto in 2022?",
+  "nieuw_en": "How many kilograms of aluminium are in an average European car in 2022?",
+  "oud_antwoord": 200,
+  "nieuw_antwoord": 205,
+  "uitleg_nl": "European Aluminium (studie Ducker Carlisle 2022): gemiddeld 205 kg aluminium per Europese auto, tegen 174 kg in 2019. Voor andere regio's zijn de cijfers lager.",
+  "uitleg_en": "European Aluminium (Ducker Carlisle study, 2022): an average of 205 kg of aluminium per European car, up from 174 kg in 2019. Other regions have lower figures.",
+  "bron_url": "https://www.automotiveworld.com/analysis/will-aluminium-shape-the-future-of-mobility/",
+  "brongetal_letterlijk": "from 174kg in 2019 to 205kg in 2022",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oude bron (Wikipedia Aluminium) noemt geen autogewicht; 200 stond nergens. Regio en jaar toegevoegd."
+ },
+ {
+  "ids": [
+   "nr371"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-044",
+    "vraag": "q1",
+    "som_oud": "15000 ÷ 2500 = 6"
+   }
+  ],
+  "oud_nl": "Hoeveel liter water is volgens de gangbare berekening nodig om één kilogram rundvlees te produceren?",
+  "oud_en": "How many litres of water are needed, by the usual calculation, to produce one kilogram of beef?",
+  "nieuw_nl": "Hoeveel liter water is gemiddeld wereldwijd nodig om één kilogram rundvlees te produceren?",
+  "nieuw_en": "How many litres of water does it take, on global average, to produce one kilogram of beef?",
+  "oud_antwoord": 15000,
+  "nieuw_antwoord": 15415,
+  "uitleg_nl": "Wikipedia (Water footprint), naar Mekonnen en Hoekstra: wereldgemiddelde watervoetafdruk van rundvlees 15.415 liter per kg.",
+  "uitleg_en": "Wikipedia (Water footprint), after Mekonnen and Hoekstra: global average water footprint of beef 15,415 litres per kg.",
+  "bron_url": "https://en.wikipedia.org/wiki/Water_footprint",
+  "brongetal_letterlijk": "beef 15,415",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 15000 was afgerond."
+ },
+ {
+  "ids": [
+   "nr510"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-053",
+    "vraag": "q2",
+    "som_oud": "31 + 225 = 256"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-37",
+    "vraag": "q2",
+    "som_oud": "1953 − 225 ÷ 108 = 16"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-164",
+    "vraag": "q4",
+    "som_oud": "1700 + 46000 ÷ 212 = 225"
+   }
+  ],
+  "oud_nl": "Hoeveel aardse dagen duurt een jaar op Venus ongeveer?",
+  "oud_en": "How many Earth days does a year on Venus last, approximately?",
+  "nieuw_nl": "Hoeveel aardse dagen duurt een jaar op Venus?",
+  "nieuw_en": "How many Earth days does a year on Venus last?",
+  "oud_antwoord": 225,
+  "nieuw_antwoord": 225,
+  "uitleg_nl": "NASA: één omloop om de zon duurt 225 aardse dagen.",
+  "uitleg_en": "NASA: one trip around the Sun takes 225 Earth days.",
+  "bron_url": "https://science.nasa.gov/venus/venus-facts/",
+  "brongetal_letterlijk": "which takes only 225 Earth days",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr3"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-054",
+    "vraag": "q3",
+    "som_oud": "186 − 100 = 86"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-17",
+    "vraag": "q4",
+    "som_oud": "48 + 10100 ÷ 118 = 86"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-18",
+    "vraag": "q4",
+    "som_oud": "10100 + 48 ÷ 118 = 86"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-76",
+    "vraag": "q2",
+    "som_oud": "64 × 86 − 1816 = 3688"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-77",
+    "vraag": "q2",
+    "som_oud": "64 × 86 − 3688 = 1816"
+   }
+  ],
+  "oud_nl": "Hoeveel miljard neuronen (zenuwcellen) bevat het menselijk brein naar schatting?",
+  "oud_en": "How many billion neurons (nerve cells) does the human brain contain, approximately?",
+  "nieuw_nl": "Hoeveel miljard neuronen (zenuwcellen) bevat het menselijk brein?",
+  "nieuw_en": "How many billion neurons (nerve cells) does the human brain contain?",
+  "oud_antwoord": 86,
+  "nieuw_antwoord": 86,
+  "uitleg_nl": "Azevedo e.a. (2009) telden 86 miljard neuronen in een gemiddeld mannenbrein van 1,5 kg; oudere schattingen noemden 100 miljard.",
+  "uitleg_en": "Azevedo et al. (2009) counted 86 billion neurons in an average adult male brain of 1.5 kg; older estimates said 100 billion.",
+  "bron_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2776484/",
+  "brongetal_letterlijk": "has 86 billion neurons",
+  "bron_geopend": "ja, via PMC (PubMed-pagina gaf geen tekst)",
+  "status": "tekst",
+  "reden": "Proefresultaat nr3."
+ },
+ {
+  "ids": [
+   "nr843"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-060",
+    "vraag": "q1",
+    "som_oud": "17000 ÷ 170 = 100"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-103",
+    "vraag": "q4",
+    "som_oud": "38 × 425 + 850 = 17000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-104",
+    "vraag": "q4",
+    "som_oud": "425 × 38 + 850 = 17000"
+   }
+  ],
+  "oud_nl": "Uit hoeveel eilanden bestaat Indonesië, afgerond op duizendtallen?",
+  "oud_en": "How many islands make up Indonesia, rounded to the nearest thousand?",
+  "nieuw_nl": "Uit hoeveel eilanden bestaat Indonesië?",
+  "nieuw_en": "How many islands does Indonesia consist of?",
+  "oud_antwoord": 17000,
+  "nieuw_antwoord": 17508,
+  "uitleg_nl": "CIA World Factbook: 17.508 eilanden. Andere tellingen: 17.500 (Bakosurtanal) en 18.307 (LAPAN, 2002); het verschil komt door het meetellen van getijde-eilanden en zandbanken.",
+  "uitleg_en": "CIA World Factbook: 17,508 islands. Other counts: 17,500 (Bakosurtanal) and 18,307 (LAPAN, 2002); the difference comes from counting tidal islands and sand cays.",
+  "bron_url": "https://en.wikipedia.org/wiki/Geography_of_Indonesia",
+  "brongetal_letterlijk": "According to the CIA World Factbook, there are 17,508 islands",
+  "bron_geopend": "deels: en-Wikipedia geopend, CIA-pagina zelf niet leesbaar (JavaScript)",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 17000 (afgerond). Proefresultaat nr843. Zelfde feit als nr845."
+ },
+ {
+  "ids": [
+   "nr723"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-062",
+    "vraag": "q2",
+    "som_oud": "2008 − 300 = 1708"
+   }
+  ],
+  "oud_nl": "Hoeveel soorten worst kent de Duitse keuken ongeveer?",
+  "oud_en": "Roughly how many varieties of sausage does German cuisine have?",
+  "nieuw_nl": "Hoeveel soorten worst kent de Duitse keuken?",
+  "nieuw_en": "How many kinds of sausage does German cuisine have?",
+  "oud_antwoord": 300,
+  "nieuw_antwoord": 1500,
+  "uitleg_nl": "Wikipedia (Cuisine of Germany): meer dan 1.500 soorten worst; andere bronnen noemen 1.200 tot bijna 1.500. Het hangt af van wat je als aparte soort telt.",
+  "uitleg_en": "Wikipedia (Cuisine of Germany): more than 1,500 kinds of sausage; other sources say 1,200 to almost 1,500. It depends on what counts as a separate kind.",
+  "bron_url": "https://en.wikipedia.org/wiki/Cuisine_of_Germany",
+  "brongetal_letterlijk": "more than 1,500 different types of sausage",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 300 staat nergens. Zwakke bron (Wikipedia, drempel). Proefresultaat nr723; eigenaar moet beslissen of deze vage telling blijft."
+ },
+ {
+  "ids": [
+   "nr298"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-063",
+    "vraag": "q3",
+    "som_oud": "230 × 2500 = 575000"
+   }
+  ],
+  "oud_nl": "Hoeveel vierkante kilometer is de Noordzee ongeveer groot?",
+  "oud_en": "How many square kilometres is the North Sea in area, approximately?",
+  "nieuw_nl": "Hoeveel vierkante kilometer groot is de Noordzee?",
+  "nieuw_en": "How many square kilometres is the North Sea in area?",
+  "oud_antwoord": 575000,
+  "nieuw_antwoord": 575000,
+  "uitleg_nl": "nl-Wikipedia (infobox): oppervlakte 575.000 km².",
+  "uitleg_en": "Dutch Wikipedia (infobox): area 575,000 km².",
+  "bron_url": "https://nl.wikipedia.org/wiki/Noordzee",
+  "brongetal_letterlijk": "Oppervlakte 575.000 km²",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr244"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-076",
+    "vraag": "q2",
+    "som_oud": "7200 ÷ 18 = 400"
+   }
+  ],
+  "oud_nl": "Hoeveel torens heeft de Sagrada Família volgens het voltooide ontwerp?",
+  "oud_en": "How many towers does the Sagrada Família have according to the completed design?",
+  "nieuw_nl": "Hoeveel torens telt het ontwerp van Gaudí voor de Sagrada Família?",
+  "nieuw_en": "How many towers (spires) does Gaudí's design for the Sagrada Família have?",
+  "oud_antwoord": 18,
+  "nieuw_antwoord": 18,
+  "uitleg_nl": "Wikipedia: Gaudí's oorspronkelijke ontwerp heeft in totaal achttien torens: 12 apostelen, 4 evangelisten, Maria en Christus.",
+  "uitleg_en": "Wikipedia: Gaudí's original design calls for a total of eighteen spires: 12 apostles, 4 evangelists, the Virgin Mary and Jesus Christ.",
+  "bron_url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+  "brongetal_letterlijk": "Gaudí's original design calls for a total of eighteen spires",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bron-URL vervangen (sagradafamilia.org/en/basilica geeft 404); 'volgens het voltooide ontwerp' verwijderd."
+ },
+ {
+  "ids": [
+   "nr1314"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-079",
+    "vraag": "q2",
+    "som_oud": "50 × 46000 = 2300000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-161",
+    "vraag": "q1",
+    "som_oud": "46000 − 280 ÷ 120 = 381"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-163",
+    "vraag": "q1",
+    "som_oud": "46000 + 1650 ÷ 1906 = 25"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-164",
+    "vraag": "q2",
+    "som_oud": "1700 + 46000 ÷ 212 = 225"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-165",
+    "vraag": "q1",
+    "som_oud": "46000 + 1700 ÷ 225 = 212"
+   }
+  ],
+  "oud_nl": "Hoeveel push-ups deed Charles Servizio in 24 uur in april 1993, afgerond op duizendtallen?",
+  "oud_en": "How many push-ups did Charles Servizio do in 24 hours in April 1993, rounded to the nearest thousand?",
+  "nieuw_nl": "Hoeveel push-ups deed Charles Servizio in 24 uur in april 1993?",
+  "nieuw_en": "How many push-ups did Charles Servizio do in 24 hours in April 1993?",
+  "oud_antwoord": 46000,
+  "nieuw_antwoord": 46001,
+  "uitleg_nl": "Guinness World Records: 46.001, op 24-25 april 1993 in Fontana, Californië.",
+  "uitleg_en": "Guinness World Records: 46,001, on 24-25 April 1993 in Fontana, California.",
+  "bron_url": "https://www.guinnessworldrecords.com/world-records/most-push-ups-in-24-hours",
+  "brongetal_letterlijk": "46,001 by Charles Servizio",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 46000 (afgerond op duizendtallen). Proefresultaat nr1314."
+ },
+ {
+  "ids": [
+   "nr1020"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-080",
+    "vraag": "q1",
+    "som_oud": "68000 ÷ 250 = 272"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-144",
+    "vraag": "q4",
+    "som_oud": "60 + 1300 × 50 = 68000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-168",
+    "vraag": "q1",
+    "som_oud": "68000 + 800 ÷ 215 = 320"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-169",
+    "vraag": "q1",
+    "som_oud": "68000 + 800 ÷ 320 = 215"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-184",
+    "vraag": "q4",
+    "som_oud": "1056 − 256 × 85 = 68000"
+   }
+  ],
+  "oud_nl": "Hoeveel soldaten telde het Brits-geallieerde leger van Wellington bij Waterloo ongeveer?",
+  "oud_en": "Approximately how many soldiers were in Wellington's Anglo-Allied army at Waterloo?",
+  "nieuw_nl": "Hoeveel soldaten telde het leger van Wellington (Britten, Nederlanders, Belgen en Duitsers) bij Waterloo?",
+  "nieuw_en": "How many soldiers were in Wellington's army (British, Dutch, Belgian and German) at Waterloo?",
+  "oud_antwoord": 68000,
+  "nieuw_antwoord": 68000,
+  "uitleg_nl": "Britannica: Wellington's leger van 68.000 man; daarnaast 45.000 Pruisen onder Blücher. Andere bronnen geven iets andere aantallen.",
+  "uitleg_en": "Britannica: the duke of Wellington's army of 68,000; plus 45,000 Prussians under Blücher. Other sources give slightly different numbers.",
+  "bron_url": "http://web.archive.org/web/20260812125235/https://www.britannica.com/event/Battle-of-Waterloo",
+  "brongetal_letterlijk": "army of 68,000 (British, Dutch, Belgian, and German soldiers)",
+  "bron_geopend": "ja, via archive.org",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr1091"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-084",
+    "vraag": "q1",
+    "som_oud": "280 ÷ 14 = 20"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-51",
+    "vraag": "q3",
+    "som_oud": "1983 ÷ 3 − 280 = 381"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-119",
+    "vraag": "q2",
+    "som_oud": "1305 + 280 × 20 = 31700"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-161",
+    "vraag": "q2",
+    "som_oud": "46000 − 280 ÷ 120 = 381"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-162",
+    "vraag": "q2",
+    "som_oud": "46000 − 280 ÷ 381 = 120"
+   }
+  ],
+  "oud_nl": "Hoeveel delen CO₂ per miljoen delen lucht zat er rond het pre-industriële referentiejaar in de atmosfeer?",
+  "oud_en": "How many parts of CO₂ per million parts of air were in the atmosphere around the pre-industrial reference year?",
+  "nieuw_nl": "Hoeveel delen CO₂ per miljoen delen lucht zaten er vóór de industriële revolutie in de atmosfeer?",
+  "nieuw_en": "How many parts of CO₂ per million parts of air were in the atmosphere before the Industrial Revolution?",
+  "oud_antwoord": 280,
+  "nieuw_antwoord": 280,
+  "uitleg_nl": "Wikipedia: 280 ppm gedurende de 10.000 jaar vóór het midden van de 18e eeuw.",
+  "uitleg_en": "Wikipedia: 280 ppm during the 10,000 years before the mid-18th century.",
+  "bron_url": "https://en.wikipedia.org/wiki/Carbon_dioxide_in_Earth%27s_atmosphere",
+  "brongetal_letterlijk": "up from 280 ppm during the 10,000 years prior to the mid-18th century",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr138"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-084",
+    "vraag": "q2",
+    "som_oud": "280 ÷ 14 = 20"
+   }
+  ],
+  "oud_nl": "Hoeveel komedies schreef Shakespeare volgens de traditionele genre-indeling?",
+  "oud_en": "How many comedies did Shakespeare write according to the traditional genre classification?",
+  "nieuw_nl": "Hoeveel komedies staan er in de First Folio (1623) van Shakespeare?",
+  "nieuw_en": "How many comedies are in Shakespeare's First Folio (1623)?",
+  "oud_antwoord": 14,
+  "nieuw_antwoord": 14,
+  "uitleg_nl": "De traditionele indeling in komedies, historiestukken en tragedies volgt de First Folio. Wikipedia's lijst van komedies telt 14 stukken in de Folio (plus Pericles en The Two Noble Kinsmen, die er niet in staan).",
+  "uitleg_en": "The traditional division into comedies, histories and tragedies follows the First Folio. Wikipedia's list of comedies has 14 plays in the Folio (plus Pericles and The Two Noble Kinsmen, which are not in it).",
+  "bron_url": "https://en.wikipedia.org/wiki/Shakespeare%27s_plays",
+  "brongetal_letterlijk": "Comedies list: 14 plays without the 'FF' (not in First Folio) mark",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Getal staat niet als zin in de bron maar volgt uit de lijst met aanduidingen; 'volgens de traditionele genre-indeling' vervangen door 'in de First Folio'."
+ },
+ {
+  "ids": [
+   "nr48"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-088",
+    "vraag": "q2",
+    "som_oud": "1800 ÷ 200 = 9"
+   }
+  ],
+  "oud_nl": "Hoeveel landen heeft Coca-Cola als afzetmarkt ongeveer?",
+  "oud_en": "Roughly how many countries does Coca-Cola sell its drinks in?",
+  "nieuw_nl": "In hoeveel landen is The Coca-Cola Company actief?",
+  "nieuw_en": "In how many countries is The Coca-Cola Company active?",
+  "oud_antwoord": 200,
+  "nieuw_antwoord": 200,
+  "uitleg_nl": "nl-Wikipedia: het bedrijf is actief in meer dan 200 landen; de bron noemt dus een ondergrens.",
+  "uitleg_en": "Dutch Wikipedia: the company is active in more than 200 countries; the source gives a lower bound.",
+  "bron_url": "https://nl.wikipedia.org/wiki/The_Coca-Cola_Company",
+  "brongetal_letterlijk": "actief in meer dan 200 landen",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr23"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-090",
+    "vraag": "q3",
+    "som_oud": "1796 − 20 = 1776"
+   }
+  ],
+  "oud_nl": "Hoeveel treden heeft de trap van de CN Tower ongeveer?",
+  "oud_en": "How many steps does the CN Tower staircase have, approximately?",
+  "nieuw_nl": "Hoeveel treden telt de trap van de CN Tower tot het hoofddek?",
+  "nieuw_en": "How many steps does the CN Tower staircase have up to the main deck?",
+  "oud_antwoord": 1776,
+  "nieuw_antwoord": 1776,
+  "uitleg_nl": "Wikipedia: de metalen trap bereikt het hoofddek na 1.776 treden (naar The Top 2.579). Alleen voor noodgevallen.",
+  "uitleg_en": "Wikipedia: the metal staircase reaches the main deck after 1,776 steps (to The Top: 2,579). Emergency use only.",
+  "bron_url": "https://en.wikipedia.org/wiki/CN_Tower",
+  "brongetal_letterlijk": "reaches the main deck level after 1,776 steps",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Definitie toegevoegd: 'tot het hoofddek'; de bron noemt ook 2.579 treden tot The Top."
+ },
+ {
+  "ids": [
+   "nr509"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-093",
+    "vraag": "q3",
+    "som_oud": "1825 + 2508 = 4333"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-139",
+    "vraag": "q3",
+    "som_oud": "17508 ÷ 4 − 4333 = 44"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-140",
+    "vraag": "q4",
+    "som_oud": "17508 ÷ 4 − 44 = 4333"
+   }
+  ],
+  "oud_nl": "Hoeveel aardse dagen duurt een jaar op Jupiter ongeveer?",
+  "oud_en": "How many Earth days does a year on Jupiter last, approximately?",
+  "nieuw_nl": "Hoeveel aardse dagen duurt een jaar op Jupiter?",
+  "nieuw_en": "How many Earth days does a year on Jupiter last?",
+  "oud_antwoord": 4333,
+  "nieuw_antwoord": 4333,
+  "uitleg_nl": "NASA: een omloop duurt ongeveer 12 aardse jaren, oftewel 4.333 aardse dagen.",
+  "uitleg_en": "NASA: one orbit takes about 12 Earth years, or 4,333 Earth days.",
+  "bron_url": "https://science.nasa.gov/jupiter/facts/",
+  "brongetal_letterlijk": "in about 12 Earth years (4,333 Earth days)",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr1006"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-095",
+    "vraag": "q1",
+    "som_oud": "7000 × 54 = 378000"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang was de historische Zijderoute ongeveer?",
+  "oud_en": "How many kilometres long was the historic Silk Road, approximately?",
+  "nieuw_nl": "Hoeveel kilometer lang was de Zijderoute over land?",
+  "nieuw_en": "How many kilometres long was the Silk Road on land?",
+  "oud_antwoord": 7000,
+  "nieuw_antwoord": 6400,
+  "uitleg_nl": "Wikipedia: de Zijderoute strekte zich over land uit over 6.400 km ('over 6,400 km'); het netwerk had geen vaste lengte.",
+  "uitleg_en": "Wikipedia: the Silk Road spanned over 6,400 km on land ('over 6,400 km'); the network had no fixed length.",
+  "bron_url": "https://en.wikipedia.org/wiki/Silk_Road",
+  "brongetal_letterlijk": "Spanning over 6,400 km (4,000 mi) on land",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 7000 staat niet in de bron. Proefresultaat nr1006."
+ },
+ {
+  "ids": [
+   "nr301"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-095",
+    "vraag": "q3",
+    "som_oud": "7000 × 54 = 378000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-192",
+    "vraag": "q4",
+    "som_oud": "452 + 88 × 700 = 378000"
+   }
+  ],
+  "oud_nl": "Hoeveel vierkante kilometer is de oppervlakte van Japan ongeveer?",
+  "oud_en": "How many square kilometres is Japan in area, approximately?",
+  "nieuw_nl": "Hoeveel vierkante kilometer groot is Japan?",
+  "nieuw_en": "How many square kilometres is Japan in area?",
+  "oud_antwoord": 378000,
+  "nieuw_antwoord": 377974,
+  "uitleg_nl": "Wikipedia (Geography of Japan): 377.973,89 km² (Geospatial Information Authority of Japan, 2022); decimaal afgerond naar een heel getal. Het artikel 'Japan' noemt 377.975 km².",
+  "uitleg_en": "Wikipedia (Geography of Japan): 377,973.89 km² (Geospatial Information Authority of Japan, 2022); decimal rounded to a whole number. The 'Japan' article gives 377,975 km².",
+  "bron_url": "https://en.wikipedia.org/wiki/Geography_of_Japan",
+  "brongetal_letterlijk": "Total 377,973.89 km2",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 378000 (afgerond). De oude bron-hit '378,000' hoort bij de Zee van Japan."
+ },
+ {
+  "ids": [
+   "nr725"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-098",
+    "vraag": "q1",
+    "som_oud": "300 − 283 = 17"
+   }
+  ],
+  "oud_nl": "Hoeveel kaassoorten produceert Frankrijk ongeveer?",
+  "oud_en": "Roughly how many varieties of cheese does France produce?",
+  "nieuw_nl": null,
+  "nieuw_en": null,
+  "oud_antwoord": 300,
+  "nieuw_antwoord": null,
+  "uitleg_nl": "Geen eerlijk brongetal.",
+  "uitleg_en": "No honest source figure.",
+  "bron_url": "https://en.wikipedia.org/wiki/List_of_French_cheeses",
+  "brongetal_letterlijk": "some to estimate between 1,000 and 1,600 distinct types",
+  "bron_geopend": "ja",
+  "status": "schrappen",
+  "reden": "Geen enkel exact brongetal: Wikipedia noemt 1.000 tot 1.600 soorten, De Gaulle 246. 300 staat nergens. Alternatief: een afgebakend feit (bv. aantal AOP-kazen, niet gecontroleerd). Proefresultaat nr725."
+ },
+ {
+  "ids": [
+   "nr1016"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-100",
+    "vraag": "q1",
+    "som_oud": "370 ÷ 10 = 37"
+   }
+  ],
+  "oud_nl": "Hoeveel schepen telde de Griekse vloot tijdens de Slag bij Salamis ongeveer?",
+  "oud_en": "Approximately how many ships were in the Greek fleet at the Battle of Salamis?",
+  "nieuw_nl": "Hoeveel schepen telde de Griekse vloot in de Slag bij Salamis?",
+  "nieuw_en": "How many ships were in the Greek fleet at the Battle of Salamis?",
+  "oud_antwoord": 370,
+  "nieuw_antwoord": 370,
+  "uitleg_nl": "Britannica: de kleinere Griekse vloot telde ongeveer 370 trieremen. Andere bronnen noemen 310 tot 400.",
+  "uitleg_en": "Britannica: the smaller Greek fleet of about 370 triremes. Other sources give 310 to 400.",
+  "bron_url": "http://web.archive.org/web/20260903091834/https://www.britannica.com/event/Battle-of-Salamis",
+  "brongetal_letterlijk": "smaller Greek fleet of about 370 triremes",
+  "bron_geopend": "ja, via archive.org",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr548"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-101",
+    "vraag": "q1",
+    "som_oud": "104 + 147 = 251"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-29",
+    "vraag": "q3",
+    "som_oud": "48 × 227 + 104 = 11000"
+   }
+  ],
+  "oud_nl": "Hoeveel toetsen heeft een standaard computertoetsenbord ongeveer?",
+  "oud_en": "How many keys does a standard computer keyboard have, approximately?",
+  "nieuw_nl": "Hoeveel toetsen heeft een standaard toetsenbord met Amerikaanse indeling?",
+  "nieuw_en": "How many keys does a standard computer keyboard with the US layout have?",
+  "oud_antwoord": 104,
+  "nieuw_antwoord": 104,
+  "uitleg_nl": "Wikipedia: toetsenborden met Amerikaanse indeling hebben doorgaans 104 toetsen; de indeling met 105 toetsen is elders de norm.",
+  "uitleg_en": "Wikipedia: keyboards matching US conventions typically have 104 keys; the 105-key layout is the norm elsewhere.",
+  "bron_url": "https://en.wikipedia.org/wiki/Computer_keyboard",
+  "brongetal_letterlijk": "Modern keyboards matching US conventions typically have 104 keys",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Definitie toegevoegd: Amerikaanse indeling."
+ },
+ {
+  "ids": [
+   "nr1309"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-105",
+    "vraag": "q2",
+    "som_oud": "150 + 916 = 1066"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-167",
+    "vraag": "q2",
+    "som_oud": "25000 − 916 ÷ 2007 = 12"
+   },
+   {
+    "bestand": "puzzels/legendary/selectie.json",
+    "modus": "legendary-ronde1",
+    "puzzel_id": "legendary-2e397a2a490b",
+    "puzzel_nummer": 55,
+    "vraag": "nr1309",
+    "som_oud": "1576 − 660 = 916"
+   }
+  ],
+  "oud_nl": "Hoeveel kilogram woog de zwaarste schildpad ooit, volgens het National Museum Wales?",
+  "oud_en": [
+   "How many kilograms did the heaviest turtle ever weigh, according to National Museum Wales?",
+   "How much did the record leatherback turtle found in Wales weigh, in kilograms?"
+  ],
+  "nieuw_nl": "Hoeveel kilogram woog de lederschildpad van Harlech (1988), de zwaarste schildpad ooit geregistreerd?",
+  "nieuw_en": "How many kilograms did the Harlech leatherback turtle (1988), the heaviest turtle ever recorded, weigh?",
+  "oud_antwoord": 916,
+  "nieuw_antwoord": 914,
+  "uitleg_nl": "National Museum Wales: 914 kilo (2.016 pond). Guinness World Records noemt 961,1 kg; de bronnen verschillen.",
+  "uitleg_en": "National Museum Wales: 914 kilos (2,016 pounds). Guinness World Records gives 961.1 kg; the sources differ.",
+  "bron_url": "http://web.archive.org/web/2024/https://museum.wales/articles/1009/The-largest-turtle-in-the-world/",
+  "brongetal_letterlijk": "weighing 914 kilos (2,016 pounds)",
+  "bron_geopend": "ja, via archive.org (live pagina geeft HTTP 403)",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 916 staat niet op de museumpagina (914). Museumnaam uit de vraag gehaald."
+ },
+ {
+  "ids": [
+   "nr641"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-107",
+    "vraag": "q2",
+    "som_oud": "90 × 150 = 13500"
+   }
+  ],
+  "oud_nl": "Hoeveel jaar kan een reuzenschildpad ongeveer oud worden?",
+  "oud_en": "How many years can a giant tortoise live, approximately?",
+  "nieuw_nl": "Hoeveel jaar oud kan een Aldabra-reuzenschildpad maximaal worden?",
+  "nieuw_en": "How many years old can an Aldabra giant tortoise get at most?",
+  "oud_antwoord": 150,
+  "nieuw_antwoord": 150,
+  "uitleg_nl": "Smithsonian National Zoo: Aldabra-schildpadden kunnen tot 150 jaar oud worden ('up to 150 years').",
+  "uitleg_en": "Smithsonian National Zoo: Aldabra tortoises can reach ages of up to 150 years.",
+  "bron_url": "https://nationalzoo.si.edu/animals/aldabra-tortoise",
+  "brongetal_letterlijk": "ages of up to 150 years old",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Soort toegevoegd omdat de bron over de Aldabra-schildpad gaat."
+ },
+ {
+  "ids": [
+   "nr1494"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-107",
+    "vraag": "q3",
+    "som_oud": "90 × 150 = 13500"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-93",
+    "vraag": "q4",
+    "som_oud": "60 × 201 + 1440 = 13500"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-117",
+    "vraag": "q1",
+    "som_oud": "13500 ÷ 27 − 100 = 400"
+   }
+  ],
+  "oud_nl": "Hoeveel verkeerslichten zijn er ongeveer in New York City?",
+  "oud_en": "Roughly how many traffic lights are there in New York City?",
+  "nieuw_nl": "Hoeveel kruispunten met verkeerslichten telde New York City in maart 2022?",
+  "nieuw_en": "How many intersections with traffic signals did New York City have in March 2022?",
+  "oud_antwoord": 13500,
+  "nieuw_antwoord": 13543,
+  "uitleg_nl": "NYC DOT: per maart 2022 waren er 13.543 kruispunten met verkeerslichten in de stad.",
+  "uitleg_en": "NYC DOT: as of March 2022 there were 13,543 intersections with traffic signals citywide.",
+  "bron_url": "https://www.nyc.gov/html/dot/html/infrastructure/signals.shtml",
+  "brongetal_letterlijk": "As of March 2022, there were 13,543 intersections with traffic signals citywide",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 13500 (afgerond); oude bron (Wikipedia) noemde het getal niet. Tel-eenheid en datum toegevoegd."
+ },
+ {
+  "ids": [
+   "nr1239"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-108",
+    "vraag": "q2",
+    "som_oud": "1024 ÷ 64 = 16"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-77",
+    "vraag": "q1",
+    "som_oud": "64 × 86 − 3688 = 1816"
+   }
+  ],
+  "oud_nl": "Hoeveel tekeningen van Rembrandt bezit het Rijksmuseum volgens de huidige collectie-informatie?",
+  "oud_en": "How many drawings by Rembrandt does the Rijksmuseum own according to its current collection information?",
+  "nieuw_nl": "Hoeveel tekeningen van Rembrandt bezit het Rijksmuseum?",
+  "nieuw_en": "How many drawings by Rembrandt does the Rijksmuseum own?",
+  "oud_antwoord": 64,
+  "nieuw_antwoord": 64,
+  "uitleg_nl": "Rijksmuseum (Rijksstudio): 24 andere schilderijen, 64 tekeningen en circa 1.300 prenten van Rembrandt. De collectie verandert met aankopen.",
+  "uitleg_en": "Rijksmuseum (Rijksstudio): 24 other paintings, 64 drawings and some 1,300 prints by Rembrandt. The collection changes with acquisitions.",
+  "bron_url": "https://www.rijksmuseum.nl/en/rijksstudio/artists/rembrandt-van-rijn",
+  "brongetal_letterlijk": "64 drawings",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bron-URL vervangen (zoekpagina was leeg); 'volgens huidige collectie-informatie' verwijderd."
+ },
+ {
+  "ids": [
+   "nr869"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-109",
+    "vraag": "q1",
+    "som_oud": "46000 + 4000 = 50000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-162",
+    "vraag": "q1",
+    "som_oud": "46000 − 280 ÷ 381 = 120"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de kustlijn van de Middellandse Zee ongeveer?",
+  "oud_en": "Roughly how many kilometres long is the Mediterranean coastline?",
+  "nieuw_nl": "Hoeveel kilometer lang is de kustlijn van de Middellandse Zee?",
+  "nieuw_en": "How many kilometres long is the Mediterranean coastline?",
+  "oud_antwoord": 46000,
+  "nieuw_antwoord": 46000,
+  "uitleg_nl": "Wikipedia: de kustlijn is 46.000 km. De kustlengte hangt af van de meetmethode.",
+  "uitleg_en": "Wikipedia: the coastline length is 46,000 km. Coastline length depends on the measuring method.",
+  "bron_url": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+  "brongetal_letterlijk": "The coastline length is about 46,000 km (29,000 mi)",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Vage-grens-vraag, behouden. Brongetal zelf is al rond. Proefresultaat nr869."
+ },
+ {
+  "ids": [
+   "nr344"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-118",
+    "vraag": "q2",
+    "som_oud": "600 − 510 = 90"
+   }
+  ],
+  "oud_nl": "Hoeveel miljoen vierkante kilometer bedraagt het totale aardoppervlak, inclusief oceanen, afgerond op hele miljoenen?",
+  "oud_en": "How many million square kilometres is Earth’s total surface area, including oceans, rounded to the nearest million?",
+  "nieuw_nl": "Hoeveel miljoen vierkante kilometer bedraagt het totale aardoppervlak, inclusief oceanen?",
+  "nieuw_en": "How many million square kilometres is Earth's total surface area, including oceans?",
+  "oud_antwoord": 510,
+  "nieuw_antwoord": 510,
+  "uitleg_nl": "Wikipedia: 510.072.000 km²; op een heel miljoen afgerond: 510.",
+  "uitleg_en": "Wikipedia: 510,072,000 km²; rounded to a whole million: 510.",
+  "bron_url": "https://en.wikipedia.org/wiki/Earth",
+  "brongetal_letterlijk": "510,072,000 km2",
+  "bron_geopend": "deels: en-Wikipedia geopend, CIA-pdf niet",
+  "status": "tekst",
+  "reden": "Proefresultaat nr344. Decimaal naar heel getal."
+ },
+ {
+  "ids": [
+   "nr355"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-120",
+    "vraag": "q3",
+    "som_oud": "1280 ÷ 32 = 40"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-73",
+    "vraag": "q3",
+    "som_oud": "20000 ÷ 50 − 40 = 360"
+   }
+  ],
+  "oud_nl": "Hoeveel zelfportretten schilderde Rembrandt volgens gangbare catalogi?",
+  "oud_en": "How many self-portraits did Rembrandt paint according to the standard catalogues?",
+  "nieuw_nl": "Hoeveel zelfportretten schilderde Rembrandt?",
+  "nieuw_en": "How many self-portraits did Rembrandt paint?",
+  "oud_antwoord": 40,
+  "nieuw_antwoord": 40,
+  "uitleg_nl": "Wikipedia: Rembrandt maakte bijna honderd zelfportretten, waaronder 'over forty paintings' (meer dan veertig schilderijen), 31 etsen en ongeveer 7 tekeningen. Het getal is een ondergrens.",
+  "uitleg_en": "Wikipedia: Rembrandt made nearly one hundred self-portraits, including over forty paintings, thirty-one etchings and about seven drawings. The number is a lower bound.",
+  "bron_url": "https://en.wikipedia.org/wiki/Self-portraits_by_Rembrandt",
+  "brongetal_letterlijk": "over forty paintings",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Zwak: de bron noemt alleen 'meer dan veertig'; 'volgens gangbare catalogi' verwijderd."
+ },
+ {
+  "ids": [
+   "nr157"
+  ],
+  "groep": "meer_dan",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-123",
+    "vraag": "q3",
+    "som_oud": "100 × 700 = 70000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-158",
+    "vraag": "q4",
+    "som_oud": "630 × 108 + 1960 = 70000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-177",
+    "vraag": "q4",
+    "som_oud": "553 × 123 + 1981 = 70000"
+   }
+  ],
+  "oud_nl": "Meer dan hoeveel kilometer per jaar trekken Noordse sterns?",
+  "oud_en": "Over how many kilometres a year do Arctic terns migrate?",
+  "nieuw_nl": "Hoeveel kilometer per jaar trekt een Noordse stern?",
+  "nieuw_en": "How many kilometres a year does an Arctic tern migrate?",
+  "oud_antwoord": 70000,
+  "nieuw_antwoord": 70000,
+  "uitleg_nl": "British Antarctic Survey (2010): meer dan 70.000 km per jaar op de trek van pool naar pool, gemeten bij gevolgde sterns. De bron noemt een ondergrens.",
+  "uitleg_en": "British Antarctic Survey (2010): more than 70,000 km a year on its migration from pole to pole, measured in tracked terns. The source gives a lower bound.",
+  "bron_url": "https://www.bas.ac.uk/news/arctic-terns-confirmed-to-have-the-longest-animal-migration-in-the-world/",
+  "brongetal_letterlijk": "flies more than 70,000 km on its annual migration trip from pole to pole",
+  "bron_geopend": "ja, via archive.org (live pagina leeg, HTTP 202)",
+  "status": "tekst",
+  "reden": "Proefresultaat nr157; drempelantwoord."
+ },
+ {
+  "ids": [
+   "nr268"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-124",
+    "vraag": "q1",
+    "som_oud": "6300 ÷ 21 = 300"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de Yangtze ongeveer?",
+  "oud_en": "How many kilometres long is the Yangtze, approximately?",
+  "nieuw_nl": "Hoeveel kilometer lang is de Yangtze?",
+  "nieuw_en": "How many kilometres long is the Yangtze?",
+  "oud_antwoord": 6300,
+  "nieuw_antwoord": 6300,
+  "uitleg_nl": "Britannica: 3.915 mijl (6.300 km). Wikipedia noemt 6.236 tot 6.374 km, afhankelijk van de meting van de bron.",
+  "uitleg_en": "Britannica: 3,915 miles (6,300 km). Wikipedia gives 6,236 to 6,374 km, depending on how the source is measured.",
+  "bron_url": "http://web.archive.org/web/2024/https://www.britannica.com/place/Yangtze-River",
+  "brongetal_letterlijk": "3,915 miles (6,300 km)",
+  "bron_geopend": "ja, via archive.org (live pagina geeft HTTP 403)",
+  "status": "tekst",
+  "reden": "Rivierlengte hangt af van de bepaling van de bron; één bron gekozen."
+ },
+ {
+  "ids": [
+   "nr1097"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-127",
+    "vraag": "q2",
+    "som_oud": "32 × 1000000 = 32000000"
+   }
+  ],
+  "oud_nl": "Hoeveel soorten worden volgens de gangbare schatting met uitsterven bedreigd?",
+  "oud_en": "How many species are threatened with extinction according to the usual estimate?",
+  "nieuw_nl": "Hoeveel dier- en plantensoorten worden met uitsterven bedreigd?",
+  "nieuw_en": "How many animal and plant species are threatened with extinction?",
+  "oud_antwoord": 1000000,
+  "nieuw_antwoord": 1000000,
+  "uitleg_nl": "IPBES (2019): 1 miljoen van de geschatte 8 miljoen soorten wordt met uitsterven bedreigd. Dit is een schatting, geen telling; de IUCN telt alleen beoordeelde soorten (veel minder).",
+  "uitleg_en": "IPBES (2019): 1 million of an estimated 8 million species are threatened with extinction. This is an estimate, not a count; the IUCN counts only assessed species (far fewer).",
+  "bron_url": "https://en.wikipedia.org/wiki/Global_Assessment_Report_on_Biodiversity_and_Ecosystem_Services",
+  "brongetal_letterlijk": "1 million are threatened with extinction",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Proefresultaat nr1097; 'volgens de gangbare schatting' verwijderd."
+ },
+ {
+  "ids": [
+   "nr259"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-128",
+    "vraag": "q2",
+    "som_oud": "135000000 ÷ 1350 = 100000"
+   }
+  ],
+  "oud_nl": "Hoeveel actieve vulkanen zijn er op aarde naar schatting?",
+  "oud_en": "How many active volcanoes are estimated on Earth?",
+  "nieuw_nl": "Hoeveel potentieel actieve vulkanen zijn er op aarde, zonder de vulkaanruggen op de oceaanbodem?",
+  "nieuw_en": "How many potentially active volcanoes are there on Earth, not counting the ridges on the ocean floor?",
+  "oud_antwoord": 1350,
+  "nieuw_antwoord": 1350,
+  "uitleg_nl": "USGS: ongeveer 1.350 potentieel actieve vulkanen, afgezien van de vulkaanketens op de oceaanbodem. Het aantal hangt af van wat je 'actief' noemt.",
+  "uitleg_en": "USGS: about 1,350 potentially active volcanoes, aside from the volcano belts on the ocean floor. The number depends on what is called 'active'.",
+  "bron_url": "https://www.usgs.gov/faqs/how-many-active-volcanoes-are-there-earth",
+  "brongetal_letterlijk": "There are about 1,350 potentially active volcanoes worldwide",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Proefresultaat nr259."
+ },
+ {
+  "ids": [
+   "nr128"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-128",
+    "vraag": "q3",
+    "som_oud": "135000000 ÷ 1350 = 100000"
+   }
+  ],
+  "oud_nl": "Wat is de totale geschatte lengte van alle bloedvaten in een volwassen menselijk lichaam in kilometers?",
+  "oud_en": "How many kilometres long are all the blood vessels in an adult human body combined, approximately?",
+  "nieuw_nl": null,
+  "nieuw_en": null,
+  "oud_antwoord": 100000,
+  "nieuw_antwoord": null,
+  "uitleg_nl": "Geen gezaghebbende bron.",
+  "uitleg_en": "No authoritative source.",
+  "bron_url": "https://en.wikipedia.org/wiki/Circulatory_system",
+  "brongetal_letterlijk": "(geen bronwaarde)",
+  "bron_geopend": "deels: Wikipedia geopend (noemt 100.000 niet); zoekopdracht",
+  "status": "schrappen",
+  "reden": "De 100.000 km komt uit een oude, niet-onderbouwde berekening (Krogh); geen primaire bron. Recente schattingen voor capillairen: 9.000 tot 19.000 km. Wikipedia Circulatory system noemt het getal niet."
+ },
+ {
+  "ids": [
+   "nr266"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-133",
+    "vraag": "q1",
+    "som_oud": "446 + 26 = 472"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-33",
+    "vraag": "q2",
+    "som_oud": "1450 − 446 ÷ 4 = 251"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-85",
+    "vraag": "q3",
+    "som_oud": "3911 − 1235 ÷ 446 = 6"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-124",
+    "vraag": "q2",
+    "som_oud": "1946 − 446 × 5 = 7500"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-127",
+    "vraag": "q3",
+    "som_oud": "10100 ÷ 25 + 446 = 850"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de Grand Canyon ongeveer?",
+  "oud_en": "How many kilometres long is the Grand Canyon, approximately?",
+  "nieuw_nl": "Hoeveel kilometer lang is de Grand Canyon?",
+  "nieuw_en": "How many kilometres long is the Grand Canyon?",
+  "oud_antwoord": 446,
+  "nieuw_antwoord": 446,
+  "uitleg_nl": "Wikipedia: 277 mijl (446 km), gemeten langs de rivier.",
+  "uitleg_en": "Wikipedia: 277 miles (446 km), measured along the river.",
+  "bron_url": "https://en.wikipedia.org/wiki/Grand_Canyon",
+  "brongetal_letterlijk": "Length 277 mi (446 km)",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr814"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-136",
+    "vraag": "q1",
+    "som_oud": "8000 ÷ 100 = 80"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-16",
+    "vraag": "q4",
+    "som_oud": "55 × 146 − 30 = 8000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-45",
+    "vraag": "q1",
+    "som_oud": "8000 ÷ 5 + 65 = 1665"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-55",
+    "vraag": "q1",
+    "som_oud": "8000 ÷ 50 + 60 = 220"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-115",
+    "vraag": "q4",
+    "som_oud": "31700 ÷ 4 + 75 = 8000"
+   }
+  ],
+  "oud_nl": "Hoeveel beelden telt het Terracottaleger ongeveer?",
+  "oud_en": "Approximately how many statues make up the Terracotta Army?",
+  "nieuw_nl": "Hoeveel beelden telt het Terracottaleger?",
+  "nieuw_en": "How many statues make up the Terracotta Army?",
+  "oud_antwoord": 8000,
+  "nieuw_antwoord": 8000,
+  "uitleg_nl": "nl-Wikipedia: ongeveer 8.000 terracottafiguren; en-Wikipedia: schatting uit 2007 van meer dan 8.000 soldaten. Het aantal is een schatting.",
+  "uitleg_en": "Dutch Wikipedia: about 8,000 terracotta figures; English Wikipedia: a 2007 estimate of more than 8,000 soldiers. The number is an estimate.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Terracottaleger",
+  "brongetal_letterlijk": "ongeveer 8000 terracottafiguren",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Brongetal is zelf een schatting; staat in de uitleg."
+ },
+ {
+  "ids": [
+   "nr849"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-143",
+    "vraag": "q2",
+    "som_oud": "95 × 2000 = 190000"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer breed is de Sahara van noord naar zuid ongeveer op het breedste punt?",
+  "oud_en": "How many kilometres wide is the Sahara from north to south at its widest point, approximately?",
+  "nieuw_nl": "Hoeveel kilometer breed is de Sahara van noord naar zuid?",
+  "nieuw_en": "How many kilometres wide is the Sahara from north to south?",
+  "oud_antwoord": 2000,
+  "nieuw_antwoord": 1800,
+  "uitleg_nl": "Wikipedia (infobox): breedte 1.800 km. Britannica: 800 tot 1.200 mijl (circa 1.300 tot 1.900 km). De grenzen van de woestijn zijn niet scherp.",
+  "uitleg_en": "Wikipedia (infobox): width 1,800 km. Britannica: 800 to 1,200 miles (about 1,300 to 1,900 km). The desert's borders are not sharp.",
+  "bron_url": "https://en.wikipedia.org/wiki/Sahara",
+  "brongetal_letterlijk": "Length 4,800 km, Width 1,800 km",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 2000 volgt uit geen bron. Vage grens, behouden met één bron. Proefresultaat nr849."
+ },
+ {
+  "ids": [
+   "nr1439"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-144",
+    "vraag": "q1",
+    "som_oud": "27600 ÷ 9200 = 3"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-56",
+    "vraag": "q4",
+    "som_oud": "31 + 38 × 400 = 27600"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-66",
+    "vraag": "q3",
+    "som_oud": "216 × 128 − 27600 = 48"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-68",
+    "vraag": "q3",
+    "som_oud": "256 × 108 − 27600 = 48"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-72",
+    "vraag": "q4",
+    "som_oud": "144 × 192 − 48 = 27600"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer per uur is de baansnelheid van het ISS ongeveer?",
+  "oud_en": "Approximately how many kilometres per hour is the ISS's orbital speed?",
+  "nieuw_nl": "Hoeveel kilometer per uur is de baansnelheid van het ISS?",
+  "nieuw_en": "How many kilometres per hour is the ISS's orbital speed?",
+  "oud_antwoord": 27600,
+  "nieuw_antwoord": 28200,
+  "uitleg_nl": "Wikipedia (infobox): baansnelheid 28.200 km/h (17.500 mph).",
+  "uitleg_en": "Wikipedia (infobox): orbital speed 28,200 km/h (17,500 mph).",
+  "bron_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+  "brongetal_letterlijk": "Orbital speed 28,200 km/h (17,500 mph)",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 27600 staat niet meer in de bron."
+ },
+ {
+  "ids": [
+   "nr289"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-147",
+    "vraag": "q3",
+    "som_oud": "28 × 3 = 84"
+   }
+  ],
+  "oud_nl": "Hoeveel meter diep is het Victoriameer op het diepste punt ongeveer?",
+  "oud_en": "How many metres deep is Lake Victoria at its deepest point, approximately?",
+  "nieuw_nl": "Hoeveel meter diep is het Victoriameer op het diepste punt?",
+  "nieuw_en": "How many metres deep is Lake Victoria at its deepest point?",
+  "oud_antwoord": 84,
+  "nieuw_antwoord": 81,
+  "uitleg_nl": "Wikipedia (infobox): maximale diepte 81 m; in de tekst 80 tot 81 m.",
+  "uitleg_en": "Wikipedia (infobox): maximum depth 81 m; in the text 80 to 81 m.",
+  "bron_url": "https://en.wikipedia.org/wiki/Lake_Victoria",
+  "brongetal_letterlijk": "Max. depth 81 m (266 ft)",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 84 staat niet in de bron."
+ },
+ {
+  "ids": [
+   "nr33"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-151",
+    "vraag": "q3",
+    "som_oud": "21 × 70 = 1470"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-154",
+    "vraag": "q1",
+    "som_oud": "1470 + 830 × 10 = 23000"
+   }
+  ],
+  "oud_nl": "Hoeveel meter diep is het Tanganyikameer op het diepste punt ongeveer?",
+  "oud_en": "How many metres deep is Lake Tanganyika at its deepest point, approximately?",
+  "nieuw_nl": "Hoeveel meter diep is het Tanganyikameer op het diepste punt?",
+  "nieuw_en": "How many metres deep is Lake Tanganyika at its deepest point?",
+  "oud_antwoord": 1470,
+  "nieuw_antwoord": 1470,
+  "uitleg_nl": "Wikipedia (infobox): maximale diepte 1.470 m. Britannica noemt 1.436 m.",
+  "uitleg_en": "Wikipedia (infobox): maximum depth 1,470 m. Britannica gives 1,436 m.",
+  "bron_url": "https://en.wikipedia.org/wiki/Lake_Tanganyika",
+  "brongetal_letterlijk": "max_depth 1470 m",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr842"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-152",
+    "vraag": "q3",
+    "som_oud": "2700 ÷ 3 = 900"
+   }
+  ],
+  "oud_nl": "Hoeveel eilanden omvat het Great Barrier Reef Marine Park ongeveer?",
+  "oud_en": "Roughly how many islands does the Great Barrier Reef Marine Park comprise?",
+  "nieuw_nl": "Hoeveel eilanden telt het Great Barrier Reef?",
+  "nieuw_en": "How many islands does the Great Barrier Reef have?",
+  "oud_antwoord": 900,
+  "nieuw_antwoord": 900,
+  "uitleg_nl": "Wikipedia: het rif bestaat uit meer dan 2.900 afzonderlijke riffen en 900 eilanden.",
+  "uitleg_en": "Wikipedia: the reef is composed of over 2,900 individual reefs and 900 islands.",
+  "bron_url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+  "brongetal_letterlijk": "composed of over 2,900 individual reefs and 900 islands",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'Marine Park' verwijderd: de bron telt 900 eilanden voor het rif zelf."
+ },
+ {
+  "ids": [
+   "nr678"
+  ],
+  "groep": "meer_dan",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-158",
+    "vraag": "q2",
+    "som_oud": "1895 − 830 = 1065"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-49",
+    "vraag": "q1",
+    "som_oud": "830 − 203 × 4 = 2508"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-70",
+    "vraag": "q1",
+    "som_oud": "830 − 73 × 28 = 21196"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-154",
+    "vraag": "q2",
+    "som_oud": "1470 + 830 × 10 = 23000"
+   }
+  ],
+  "oud_nl": "Meer dan hoeveel vogelsoorten telde Australië in 2024?",
+  "oud_en": "Over how many bird species did Australia have in 2024?",
+  "nieuw_nl": "Hoeveel vogelsoorten telde Australië in 2024?",
+  "nieuw_en": "How many bird species did Australia have in 2024?",
+  "oud_antwoord": 830,
+  "nieuw_antwoord": 830,
+  "uitleg_nl": "Royal Society of Victoria: 'meer dan 830 soorten'. De bron noemt een ondergrens, geen exacte telling.",
+  "uitleg_en": "Royal Society of Victoria: 'over 830 species'. The source gives a lower bound, not an exact count.",
+  "bron_url": "https://www.rsv.org.au/articles/land-of-birds",
+  "brongetal_letterlijk": "with over 830 species",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Proefresultaat nr678; drempelantwoord."
+ },
+ {
+  "ids": [
+   "nr816"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-159",
+    "vraag": "q2",
+    "som_oud": "22 × 1000000 = 22000000"
+   }
+  ],
+  "oud_nl": "Hoeveel tegels bedekken ongeveer het dak van het Sydney Opera House?",
+  "oud_en": "Approximately how many tiles cover the Sydney Opera House roof?",
+  "nieuw_nl": "Hoeveel tegels bedekken het dak van het Sydney Opera House?",
+  "nieuw_en": "How many tiles cover the Sydney Opera House roof?",
+  "oud_antwoord": 1000000,
+  "nieuw_antwoord": 1056006,
+  "uitleg_nl": "Wikipedia: een chevronpatroon van 1.056.006 tegels in twee kleuren.",
+  "uitleg_en": "Wikipedia: a chevron pattern of 1,056,006 tiles in two colours.",
+  "bron_url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+  "brongetal_letterlijk": "1,056,006 tiles in two colours",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 1000000. Proefresultaat nr816."
+ },
+ {
+  "ids": [
+   "nr1081"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-160",
+    "vraag": "q1",
+    "som_oud": "400000000 ÷ 16000000 = 25"
+   }
+  ],
+  "oud_nl": "Hoeveel ton plastic produceerde de wereld jaarlijks rond 2021?",
+  "oud_en": "How many tonnes of plastic did the world produce a year around 2021?",
+  "nieuw_nl": "Hoeveel ton plastic produceert de wereld per jaar?",
+  "nieuw_en": "How many tonnes of plastic does the world produce per year?",
+  "oud_antwoord": 400000000,
+  "nieuw_antwoord": 400000000,
+  "uitleg_nl": "UNEP (2021, 'Drowning in Plastics'): 'some 400 million tonnes per year'. De bron noemt zelf een rond getal.",
+  "uitleg_en": "UNEP (2021, 'Drowning in Plastics'): 'some 400 million tonnes per year'. The source itself gives a round figure.",
+  "bron_url": "https://www.basel.int/Portals/4/Basel%20Convention/docs/plastic%20waste/UNEP-CHW-LEAFLET-PUB-Brochure-DrowningInPlastics-2021.English.pdf",
+  "brongetal_letterlijk": "to some 400 million tonnes per year",
+  "bron_geopend": "ja (pdf)",
+  "status": "tekst",
+  "reden": "'rond 2021' verwijderd; jaar staat in de uitleg."
+ },
+ {
+  "ids": [
+   "nr760"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-161",
+    "vraag": "q3",
+    "som_oud": "600 + 13 = 613"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-121",
+    "vraag": "q2",
+    "som_oud": "1792 − 613 × 5 = 5895"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-148",
+    "vraag": "q4",
+    "som_oud": "5050 ÷ 2 − 1912 = 613"
+   }
+  ],
+  "oud_nl": "Hoeveel geboden en verboden telt de Thora volgens de joodse traditie?",
+  "oud_en": "How many commandments and prohibitions does the Torah contain in Jewish tradition?",
+  "nieuw_nl": "Hoeveel geboden en verboden (mitswot) telt de Thora?",
+  "nieuw_en": "How many commandments and prohibitions (mitzvot) does the Torah contain?",
+  "oud_antwoord": 613,
+  "nieuw_antwoord": 613,
+  "uitleg_nl": "nl-Wikipedia: volgens het jodendom staan er 613 mitswot in de Thora.",
+  "uitleg_en": "Dutch Wikipedia: according to Judaism the Torah contains 613 mitzvot.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Thora",
+  "brongetal_letterlijk": "613 mitswot",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'volgens de joodse traditie' verwijderd (telwijze); het kader staat in de uitleg."
+ },
+ {
+  "ids": [
+   "nr30"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-168",
+    "vraag": "q1",
+    "som_oud": "2900 ÷ 100 = 29"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-25",
+    "vraag": "q2",
+    "som_oud": "500 + 2900 ÷ 34 = 100"
+   }
+  ],
+  "oud_nl": "Hoeveel afzonderlijke riffen omvat het Great Barrier Reef ongeveer?",
+  "oud_en": "Roughly how many separate reefs does the Great Barrier Reef take in?",
+  "nieuw_nl": "Hoeveel afzonderlijke riffen telt het Great Barrier Reef?",
+  "nieuw_en": "How many separate reefs does the Great Barrier Reef have?",
+  "oud_antwoord": 2900,
+  "nieuw_antwoord": 2900,
+  "uitleg_nl": "Wikipedia: 'over 2,900 individual reefs' (meer dan 2.900).",
+  "uitleg_en": "Wikipedia: 'over 2,900 individual reefs'.",
+  "bron_url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+  "brongetal_letterlijk": "composed of over 2,900 individual reefs",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bron noemt een ondergrens."
+ },
+ {
+  "ids": [
+   "nr672"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-168",
+    "vraag": "q2",
+    "som_oud": "2900 ÷ 100 = 29"
+   }
+  ],
+  "oud_nl": "Hoeveel apensoorten telt het Amazonegebied ongeveer?",
+  "oud_en": [],
+  "nieuw_nl": null,
+  "nieuw_en": null,
+  "oud_antwoord": 100,
+  "nieuw_antwoord": null,
+  "uitleg_nl": "Geen eenduidig getal.",
+  "uitleg_en": "No unambiguous figure.",
+  "bron_url": "https://en.wikipedia.org/wiki/Amazon_rainforest",
+  "brongetal_letterlijk": "(geen)",
+  "bron_geopend": "deels: Wikipedia geopend, geen totaal; zoekopdracht",
+  "status": "onbevestigd",
+  "reden": "Geen bron geeft een totaal voor het Amazonegebied: een INPA-scriptie verwacht 122 soorten (verwachting, geen telling), Brazilië telt 151 soorten en ondersoorten. 100 staat nergens."
+ },
+ {
+  "ids": [
+   "nr852"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-173",
+    "vraag": "q2",
+    "som_oud": "23000 + 7000 = 30000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-142",
+    "vraag": "q1",
+    "som_oud": "7000 − 150 × 2 = 13700"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de Andes ongeveer?",
+  "oud_en": "How many kilometres long are the Andes, approximately?",
+  "nieuw_nl": "Hoeveel kilometer lang is het Andesgebergte?",
+  "nieuw_en": "How many kilometres long are the Andes?",
+  "oud_antwoord": 7000,
+  "nieuw_antwoord": 7000,
+  "uitleg_nl": "Wikipedia: het gebergte strekt zich uit over ongeveer 7.000 km langs de westkant van Zuid-Amerika.",
+  "uitleg_en": "Wikipedia: the range extends about 7,000 km along the western edge of South America.",
+  "bron_url": "https://en.wikipedia.org/wiki/Andes",
+  "brongetal_letterlijk": "extends approximately 7,000 km (4,300 mi)",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr1427"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-174",
+    "vraag": "q1",
+    "som_oud": "6779 − 4808 = 1971"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-195",
+    "vraag": "q4",
+    "som_oud": "17508 ÷ 2 − 1975 = 6779"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer is de diameter van Mars ongeveer?",
+  "oud_en": "How many kilometres is the diameter of Mars about?",
+  "nieuw_nl": "Hoeveel kilometer is de gemiddelde diameter van Mars?",
+  "nieuw_en": "How many kilometres is the mean diameter of Mars?",
+  "oud_antwoord": 6779,
+  "nieuw_antwoord": 6779,
+  "uitleg_nl": "Wikipedia: gemiddelde diameter 6.779 km.",
+  "uitleg_en": "Wikipedia: mean diameter 6,779 km.",
+  "bron_url": "https://en.wikipedia.org/wiki/Mars",
+  "brongetal_letterlijk": "Its mean diameter, 6,779 km",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr267"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-175",
+    "vraag": "q3",
+    "som_oud": "538 × 7 = 3766"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de Mississippi ongeveer?",
+  "oud_en": "How many kilometres long is the Mississippi River, approximately?",
+  "nieuw_nl": "Hoeveel kilometer lang is de Mississippi?",
+  "nieuw_en": "How many kilometres long is the Mississippi River?",
+  "oud_antwoord": 3766,
+  "nieuw_antwoord": 3766,
+  "uitleg_nl": "Wikipedia (naar de EPA): 2.340 mijl (3.766 km).",
+  "uitleg_en": "Wikipedia (citing the EPA): 2,340 miles (3,766 km).",
+  "bron_url": "https://en.wikipedia.org/wiki/Mississippi_River",
+  "brongetal_letterlijk": "2,340 mi (3,766 km)",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bron-URL aangepast: Britannica-archief was niet te openen (HTTP 503)."
+ },
+ {
+  "ids": [
+   "nr121"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-181",
+    "vraag": "q1",
+    "som_oud": "10000 + 100 = 10100"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-194",
+    "vraag": "q2",
+    "som_oud": "300000 ÷ 10000 + 25 = 55"
+   }
+  ],
+  "oud_nl": "Hoeveel smaakpapillen heeft een menselijke tong ongeveer?",
+  "oud_en": "Roughly how many taste buds does a human tongue have?",
+  "nieuw_nl": "Hoeveel smaakknoppen heeft een mens bij de geboorte?",
+  "nieuw_en": "How many taste buds does a person have at birth?",
+  "oud_antwoord": 10000,
+  "nieuw_antwoord": 10000,
+  "uitleg_nl": "NIDCD (NIH): bij de geboorte heb je ongeveer 10.000 smaakknoppen; na je vijftigste verlies je er een aantal.",
+  "uitleg_en": "NIDCD (NIH): at birth you have about 10,000 taste buds; after age 50 you may start to lose them.",
+  "bron_url": "https://www.nidcd.nih.gov/health/taste-disorders",
+  "brongetal_letterlijk": "At birth, you have about 10,000 taste buds",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Definitie toegevoegd ('bij de geboorte'); de bron noemt het getal alleen zo."
+ },
+ {
+  "ids": [
+   "nr677"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-181",
+    "vraag": "q2",
+    "som_oud": "10000 + 100 = 10100"
+   }
+  ],
+  "oud_nl": "Hoeveel lemuursoorten telt Madagaskar ongeveer?",
+  "oud_en": [],
+  "nieuw_nl": "Hoeveel soorten lemuren leven er op Madagaskar?",
+  "nieuw_en": "How many lemur species live on Madagascar?",
+  "oud_antwoord": 100,
+  "nieuw_antwoord": 100,
+  "uitleg_nl": "Wikipedia (infobox): 'about 100 living species'; het aantal groeit met nieuw beschreven soorten.",
+  "uitleg_en": "Wikipedia (infobox): 'about 100 living species'; the number grows as new species are described.",
+  "bron_url": "https://en.wikipedia.org/wiki/Lemur",
+  "brongetal_letterlijk": "About 100 living species",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bron hanteert zelf 'about 100'; zwak."
+ },
+ {
+  "ids": [
+   "nr987"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-185",
+    "vraag": "q2",
+    "som_oud": "1928 + 300 = 2228"
+   }
+  ],
+  "oud_nl": "Hoeveel Spartanen verdedigden Thermopylae volgens de bekende historische overlevering?",
+  "oud_en": "How many Spartans defended Thermopylae according to the well-known historical tradition?",
+  "nieuw_nl": "Hoeveel Spartiaten vochten onder Leonidas bij Thermopylae?",
+  "nieuw_en": "How many Spartiates fought under Leonidas at Thermopylae?",
+  "oud_antwoord": 300,
+  "nieuw_antwoord": 300,
+  "uitleg_nl": "nl-Wikipedia (infobox): 300 Spartiaten, aangevuld met onder meer 700 Thespiërs en hoplieten uit Tegea, Mantinea, Arkadië en Korinthe. Gebaseerd op Herodotus.",
+  "uitleg_en": "Dutch Wikipedia (infobox): 300 Spartiates, supplemented by 700 Thespians and hoplites from Tegea, Mantinea, Arcadia and Corinth. Based on Herodotus.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Slag_bij_Thermopylae_%28480_v.Chr.%29",
+  "brongetal_letterlijk": "300 Spartiaten",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'volgens de bekende historische overlevering' verwijderd."
+ },
+ {
+  "ids": [
+   "nr785"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-187",
+    "vraag": "q1",
+    "som_oud": "50 × 500 = 25000"
+   }
+  ],
+  "oud_nl": "Hoeveel meter diep ligt de fundering van de Burj Khalifa ongeveer?",
+  "oud_en": "How many metres deep is the foundation of the Burj Khalifa, approximately?",
+  "nieuw_nl": "Hoeveel meter diep ligt de fundering van de Burj Khalifa?",
+  "nieuw_en": "How many metres deep is the foundation of the Burj Khalifa?",
+  "oud_antwoord": 50,
+  "nieuw_antwoord": 50,
+  "uitleg_nl": "Wikipedia: de 192 funderingspalen (43 m lang) zijn 'meer dan 50 m' diep begraven. De bron noemt een ondergrens.",
+  "uitleg_en": "Wikipedia: the 192 foundation piles (43 m long) are buried 'more than 50 m' deep. The source gives a lower bound.",
+  "bron_url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+  "brongetal_letterlijk": "buried more than 50 m (164 ft) deep",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Drempelantwoord."
+ },
+ {
+  "ids": [
+   "nr270"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-187",
+    "vraag": "q3",
+    "som_oud": "50 × 500 = 25000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-167",
+    "vraag": "q1",
+    "som_oud": "25000 − 916 ÷ 2007 = 12"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de kustlijn van Noorwegen ongeveer, inclusief eilanden?",
+  "oud_en": "Roughly how many kilometres long is the coastline of Norway, including its islands?",
+  "nieuw_nl": "Hoeveel kilometer lang is de kustlijn van het Noorse vasteland, fjorden meegerekend?",
+  "nieuw_en": "How many kilometres long is the coastline of mainland Norway, including fjords?",
+  "oud_antwoord": 25000,
+  "nieuw_antwoord": 28953,
+  "uitleg_nl": "Wikipedia (Coastline of Norway): 28.953 km voor het vasteland met fjorden; met eilanden meegerekend 100.915 km. De lengte hangt af van de meetmethode.",
+  "uitleg_en": "Wikipedia (Coastline of Norway): 28,953 km for the mainland including fjords; with islands 100,915 km. The length depends on the measuring method.",
+  "bron_url": "https://en.wikipedia.org/wiki/Coastline_of_Norway",
+  "brongetal_letterlijk": "The coastline of the mainland including fjords stretches 28,953 kilometres",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 25000 en 'inclusief eilanden' pasten niet bij elkaar. Proefresultaat nr270; vage grens, definitie scherp gesteld."
+ },
+ {
+  "ids": [
+   "nr444"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-197",
+    "vraag": "q3",
+    "som_oud": "118 + 85 = 203"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-49",
+    "vraag": "q2",
+    "som_oud": "830 − 203 × 4 = 2508"
+   }
+  ],
+  "oud_nl": "Ruim hoeveel meter lang was de recordhotdog van Novex in Paraguay in 2011?",
+  "oud_en": "Just over how many metres long was Novex's record hot dog in Paraguay in 2011?",
+  "nieuw_nl": "Hoeveel meter lang was de langste hotdog ter wereld, gemaakt door Novex in Paraguay in 2011?",
+  "nieuw_en": "How many metres long was the world's longest hot dog, made by Novex in Paraguay in 2011?",
+  "oud_antwoord": 203,
+  "nieuw_antwoord": 204,
+  "uitleg_nl": "Guinness World Records: 203,80 meter (15 juli 2011, Mariano Roque Alonso); decimaal afgerond naar een heel getal: 204.",
+  "uitleg_en": "Guinness World Records: 203.80 metres (15 July 2011, Mariano Roque Alonso); decimal rounded to a whole number: 204.",
+  "bron_url": "https://www.guinnessworldrecords.com/world-records/longest-hot-dog",
+  "brongetal_letterlijk": "203.80 metre(s)",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 203 was afgekapt ('ruim')."
+ },
+ {
+  "ids": [
+   "nr636"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-200",
+    "vraag": "q1",
+    "som_oud": "660 ÷ 330 = 2"
+   }
+  ],
+  "oud_nl": "Hoeveel dagen duurt de draagtijd van een olifant ongeveer?",
+  "oud_en": "How many days does an elephant's gestation period last, approximately?",
+  "nieuw_nl": "Hoeveel dagen duurt de draagtijd van een olifant?",
+  "nieuw_en": "How many days does an elephant's gestation period last?",
+  "oud_antwoord": 660,
+  "nieuw_antwoord": 660,
+  "uitleg_nl": "UNSW Embryology: gemiddelde draagtijd 660 dagen. Wikipedia noemt voor de Afrikaanse olifant 22 maanden.",
+  "uitleg_en": "UNSW Embryology: average gestation 660 days. Wikipedia gives 22 months for the African elephant.",
+  "bron_url": "https://embryology.med.unsw.edu.au/embryology/index.php/Elephant_Development",
+  "brongetal_letterlijk": "The average gestation age for elephants is 660 days",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bron-URL vervangen: de Wikipedia-treffer voor '660' ging over kilo's voedsel."
+ },
+ {
+  "ids": [
+   "nr815"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-201",
+    "vraag": "q2",
+    "som_oud": "80 × 80 = 6400"
+   }
+  ],
+  "oud_nl": "Hoeveel stenen staan er in de Stonehenge-hoofdstructuur ongeveer overeind?",
+  "oud_en": "Roughly how many stones of the main Stonehenge structure are still standing?",
+  "nieuw_nl": null,
+  "nieuw_en": null,
+  "oud_antwoord": 80,
+  "nieuw_antwoord": null,
+  "uitleg_nl": "Geen bron telt 80 staande stenen.",
+  "uitleg_en": "No source counts 80 standing stones.",
+  "bron_url": "https://en.wikipedia.org/wiki/Stonehenge",
+  "brongetal_letterlijk": "The holes held up to 80 standing stones ... only 43 of which can be traced today",
+  "bron_geopend": "ja",
+  "status": "schrappen",
+  "reden": "Wikipedia: de Q- en R-gaten 'hielden tot 80 staande stenen', waarvan nog maar 43 te herleiden. Er is geen bron voor 80 stenen die nu overeind staan. Alternatief: een afgebakend feit (bijv. 43 terug te vinden stenen)."
+ },
+ {
+  "ids": [
+   "nr373"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-202",
+    "vraag": "q2",
+    "som_oud": "1911 ÷ 21 = 91"
+   }
+  ],
+  "oud_nl": "Hoeveel procent van de atmosfeer bestaat ongeveer uit zuurstof?",
+  "oud_en": "What percentage of the atmosphere is oxygen, approximately?",
+  "nieuw_nl": "Hoeveel procent van de atmosfeer bestaat uit zuurstof?",
+  "nieuw_en": "What percentage of the atmosphere is oxygen?",
+  "oud_antwoord": 21,
+  "nieuw_antwoord": 21,
+  "uitleg_nl": "nl-Wikipedia: op zeeniveau bestaat de lucht voor 21% uit zuurstofgas.",
+  "uitleg_en": "Dutch Wikipedia: at sea level the air is 21% oxygen.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Zuurstof_%28element%29",
+  "brongetal_letterlijk": "voor ongeveer 21% uit zuurstofgas",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Brontekst zegt zelf 'ongeveer 21%'; het exacte gemiddelde is 20,95%."
+ },
+ {
+  "ids": [
+   "nr838"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-211",
+    "vraag": "q3",
+    "som_oud": "12 × 55 = 660"
+   },
+   {
+    "bestand": "puzzels/legendary/selectie.json",
+    "modus": "legendary-ronde1",
+    "puzzel_id": "legendary-2e397a2a490b",
+    "puzzel_nummer": 55,
+    "vraag": "nr838",
+    "som_oud": "1576 − 660 = 916"
+   }
+  ],
+  "oud_nl": "Ruim hoeveel duizend inwoners had Luxemburg op 1 januari 2023?",
+  "oud_en": [
+   "Just over how many thousand people lived in Luxembourg on 1 January 2023?",
+   "How many thousand people lived in Luxembourg at the start of 2023?"
+  ],
+  "nieuw_nl": "Hoeveel inwoners had Luxemburg op 1 januari 2023?",
+  "nieuw_en": "How many people lived in Luxembourg on 1 January 2023?",
+  "oud_antwoord": 660,
+  "nieuw_antwoord": 660809,
+  "uitleg_nl": "STATEC (bevolkingsregister): 660.809 inwoners op 1 januari 2023.",
+  "uitleg_en": "STATEC (population registers): 660,809 people on 1 January 2023.",
+  "bron_url": "https://statistiques.public.lu/en/actualites/2023/stn21-population-2023.html",
+  "brongetal_letterlijk": "As at 1 January 2023, 660,809 people were living in Luxembourg",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Antwoord was in duizendtallen (660); nu het exacte aantal. Proefresultaat nr838; Legendary ronde 1 (puzzel 55) gebruikt 660."
+ },
+ {
+  "ids": [
+   "nr841"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-212",
+    "vraag": "q1",
+    "som_oud": "600 ÷ 50 = 12"
+   }
+  ],
+  "oud_nl": "Hoeveel eilanden telt Papoea-Nieuw-Guinea ongeveer?",
+  "oud_en": "How many islands does Papua New Guinea have, approximately?",
+  "nieuw_nl": "Hoeveel kleinere eilanden heeft Papoea-Nieuw-Guinea naast de vier grote?",
+  "nieuw_en": "How many smaller islands does Papua New Guinea have besides its four larger islands?",
+  "oud_antwoord": 600,
+  "nieuw_antwoord": 600,
+  "uitleg_nl": "Wikipedia: vier grotere eilanden (Bougainville, Manus, Nieuw-Brittannië, Nieuw-Ierland) en 'over 600' kleinere. De bron noemt een ondergrens.",
+  "uitleg_en": "Wikipedia: four larger islands (Bougainville, Manus, New Britain, New Ireland) and 'over 600' smaller ones. The source gives a lower bound.",
+  "bron_url": "https://en.wikipedia.org/wiki/Papua_New_Guinea",
+  "brongetal_letterlijk": "four larger islands (Bougainville, Manus, New Britain, and New Ireland) and over 600 smaller ones",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Vraag scherper gemaakt zodat het getal bij de bronzin past."
+ },
+ {
+  "ids": [
+   "nr870"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-220",
+    "vraag": "q3",
+    "som_oud": "44 × 15 = 660"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-147",
+    "vraag": "q1",
+    "som_oud": "660 − 256 × 25 = 10100"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is het Tanganyikameer ongeveer?",
+  "oud_en": "How many kilometres long is Lake Tanganyika, approximately?",
+  "nieuw_nl": "Hoeveel kilometer lang is het Tanganyikameer?",
+  "nieuw_en": "How many kilometres long is Lake Tanganyika?",
+  "oud_antwoord": 660,
+  "nieuw_antwoord": 660,
+  "uitleg_nl": "Britannica: 410 mijl (660 km), het langste zoetwatermeer ter wereld.",
+  "uitleg_en": "Britannica: 410 miles (660 km), the longest freshwater lake in the world.",
+  "bron_url": "http://web.archive.org/web/20260330211104/https://www.britannica.com/place/Lake-Tanganyika",
+  "brongetal_letterlijk": "410 miles [660 km]",
+  "bron_geopend": "ja, via archive.org",
+  "status": "tekst",
+  "reden": ""
+ },
+ {
+  "ids": [
+   "nr859"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-221",
+    "vraag": "q1",
+    "som_oud": "900 ÷ 45 = 20"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer breed is de Kalahariwoestijn ongeveer?",
+  "oud_en": "How many kilometres wide is the Kalahari Desert, approximately?",
+  "nieuw_nl": "Hoeveel kilometer meet de Kalahari op zijn langst van noord naar zuid?",
+  "nieuw_en": "How many kilometres long is the Kalahari from north to south at its longest?",
+  "oud_antwoord": 900,
+  "nieuw_antwoord": 1600,
+  "uitleg_nl": "Britannica: de grootste noord-zuidafstand is 1.000 mijl (1.600 km). Andere bronnen geven andere lengtes; de grens van de Kalahari is niet scherp.",
+  "uitleg_en": "Britannica: the longest north-south extent is 1,000 miles (1,600 km). Other sources give other lengths; the Kalahari's boundary is not sharp.",
+  "bron_url": "https://www.britannica.com/place/Kalahari-Desert",
+  "brongetal_letterlijk": "longest north-south extent is roughly 1,000 miles (1,600 kilometres)",
+  "bron_geopend": "ja, via archive.org (proef; live pagina 403)",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 900 (breedte) staat nergens; 900.000 km² is de oppervlakte. Proefresultaat nr859; bronnen verschillen sterk (1.600 tegen 4.000 km)."
+ },
+ {
+  "ids": [
+   "nr684"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-222",
+    "vraag": "q3",
+    "som_oud": "500 × 40 = 20000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-182",
+    "vraag": "q1",
+    "som_oud": "20000 ÷ 4 + 4200 = 9200"
+   }
+  ],
+  "oud_nl": "Hoeveel tanden kan een haai in zijn leven produceren, minstens?",
+  "oud_en": "At least how many teeth can a shark produce in its lifetime?",
+  "nieuw_nl": "Hoeveel tanden produceert een haai in zijn leven?",
+  "nieuw_en": "How many teeth does a shark produce in its lifetime?",
+  "oud_antwoord": 20000,
+  "nieuw_antwoord": 20000,
+  "uitleg_nl": "Natural History Museum: tussen 20.000 en 40.000 tanden, afhankelijk van soort en voeding. We rekenen met de ondergrens van het bereik.",
+  "uitleg_en": "Natural History Museum: between 20,000 and 40,000 teeth, depending on species and diet. We use the lower end of the range.",
+  "bron_url": "https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html",
+  "brongetal_letterlijk": "between 20,000 and 40,000 teeth",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bereik: de ondergrens is een redactionele keuze. Een speler met 30.000 wordt afgekeurd. Proefresultaat nr684."
+ },
+ {
+  "ids": [
+   "nr372"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-226",
+    "vraag": "q2",
+    "som_oud": "6 × 19 = 114"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-81",
+    "vraag": "q4",
+    "som_oud": "553 + 12500 ÷ 687 = 19"
+   }
+  ],
+  "oud_nl": "Hoeveel miljoen ton plastic afval lekt jaarlijks in rivieren, meren en zeeën, volgens de ondergrens van de VN-schatting?",
+  "oud_en": "How many million tonnes of plastic waste leak into rivers, lakes and seas each year, according to the lower end of the UN estimate?",
+  "nieuw_nl": "Hoeveel miljoen ton plastic afval lekt jaarlijks in rivieren, meren en zeeën?",
+  "nieuw_en": "How many million tonnes of plastic waste leak into rivers, lakes and seas each year?",
+  "oud_antwoord": 19,
+  "nieuw_antwoord": 19,
+  "uitleg_nl": "UNEP: 19 tot 23 miljoen ton per jaar; we rekenen met de ondergrens van het bereik, 19.",
+  "uitleg_en": "UNEP: 19 to 23 million tonnes per year; we use the lower end of the range, 19.",
+  "bron_url": "https://www.unep.org/en/what-we-do/ocean-seas-and-coasts/ecosystem-degradation-pollution/plastic-pollution-and-marine",
+  "brongetal_letterlijk": "19-23 million tonnes of plastic waste leaks into aquatic ecosystems",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bereik; ondergrens is een keuze. Proefresultaat nr372."
+ },
+ {
+  "ids": [
+   "nr1076"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-228",
+    "vraag": "q1",
+    "som_oud": "900 ÷ 15 = 60"
+   }
+  ],
+  "oud_nl": "Hoeveel kilogram staal zit er ongeveer in een gemiddelde auto?",
+  "oud_en": "Roughly how many kilograms of steel are there in an average car?",
+  "nieuw_nl": null,
+  "nieuw_en": null,
+  "oud_antwoord": 900,
+  "nieuw_antwoord": null,
+  "uitleg_nl": "Bron niet bevestigd.",
+  "uitleg_en": "Source not confirmed.",
+  "bron_url": "https://worldsteel.org/steel-by-topic/automotive/",
+  "brongetal_letterlijk": "(niet gevonden)",
+  "bron_geopend": "deels: worldsteel en Wikipedia geopend, noemen het getal niet",
+  "status": "onbevestigd",
+  "reden": "Wikipedia Automotive industry noemt geen staalgewicht per auto. Zoekresultaten noemen worldsteel ('ongeveer 900 kg') maar die pagina is niet geopend; Statista noemt 554 kg gewoon staal (VS/Canada 2017). Regio en definitie onduidelijk."
+ },
+ {
+  "ids": [
+   "nr575"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-237",
+    "vraag": "q1",
+    "som_oud": "36 + 18 = 54"
+   }
+  ],
+  "oud_nl": "Hoeveel fysieke spoorlijnen telt de New York City Subway volgens de gangbare indeling?",
+  "oud_en": "How many physical rail lines make up the New York City Subway under the usual classification?",
+  "nieuw_nl": "Hoeveel fysieke spoorlijnen telt de New York City Subway?",
+  "nieuw_en": "How many physical rail lines does the New York City Subway have?",
+  "oud_antwoord": 36,
+  "nieuw_antwoord": 36,
+  "uitleg_nl": "Wikipedia: er zijn 36 'rail lines'; de Archer Avenue Lines en 63rd Street Lines tellen elk als twee aparte lijnen. De telling hangt van de indeling af.",
+  "uitleg_en": "Wikipedia: there are 36 rail lines; the Archer Avenue Lines and 63rd Street Lines are each classified as two separate lines. The count depends on the classification.",
+  "bron_url": "https://en.wikipedia.org/wiki/List_of_New_York_City_Subway_lines",
+  "brongetal_letterlijk": "There are currently 36 rail lines",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'volgens de gangbare indeling' verwijderd."
+ },
+ {
+  "ids": [
+   "nr627"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-238",
+    "vraag": "q1",
+    "som_oud": "39 − 18 = 21"
+   }
+  ],
+  "oud_nl": "Hoeveel toneelstukken schreef Shakespeare volgens de gangbare telling?",
+  "oud_en": "How many plays did Shakespeare write according to the commonly used count?",
+  "nieuw_nl": "Hoeveel toneelstukken schreef Shakespeare?",
+  "nieuw_en": "How many plays did Shakespeare write?",
+  "oud_antwoord": 39,
+  "nieuw_antwoord": 39,
+  "uitleg_nl": "Wikipedia: een canon van 'approximately 39' toneelwerken; het exacte aantal is een kwestie van wetenschappelijk debat.",
+  "uitleg_en": "Wikipedia: a canon of 'approximately 39' dramatic works; the exact number is a matter of scholarly debate.",
+  "bron_url": "https://en.wikipedia.org/wiki/Shakespeare%27s_plays",
+  "brongetal_letterlijk": "a canon of approximately 39 dramatic works",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Dubbel met 'Hoeveel werken schreef William Shakespeare' (nr142). Bron zelf: 'approximately 39'."
+ },
+ {
+  "ids": [
+   "nr191"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-243",
+    "vraag": "q1",
+    "som_oud": "9 × 10 = 90"
+   }
+  ],
+  "oud_nl": "Hoeveel suikerklontjes van 4 gram komen overeen met de suiker in een blikje cola van 330 ml (afgerond)?",
+  "oud_en": "How many 4-gram sugar cubes equal the sugar in a 330 ml can of cola, rounded?",
+  "nieuw_nl": "Hoeveel suikerklontjes van 4 gram komen overeen met de suiker in een blikje Coca-Cola van 330 ml?",
+  "nieuw_en": "How many 4-gram sugar cubes equal the sugar in a 330 ml can of Coca-Cola?",
+  "oud_antwoord": 9,
+  "nieuw_antwoord": 9,
+  "uitleg_nl": "Coca-Cola: 35 g suiker in een blikje van 330 ml. 35 gedeeld door 4 is 8,75; naar een heel getal: 9.",
+  "uitleg_en": "Coca-Cola: 35 g of sugar in a 330 ml can. 35 divided by 4 is 8.75; rounded to a whole number: 9.",
+  "bron_url": "https://www.coca-cola.com/ng/en/about-us/faq/how-much-sugar-is-in-cocacola-original-taste",
+  "brongetal_letterlijk": "35 g in a 330 ml can",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bron-URL vervangen (Wikipedia Coca-Cola noemt geen suikergehalte). Antwoord is een berekening uit het brongetal."
+ },
+ {
+  "ids": [
+   "nr660"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-247",
+    "vraag": "q1",
+    "som_oud": "30 × 5 = 150"
+   }
+  ],
+  "oud_nl": "Hoeveel meter kan een blauwe vinvis ongeveer lang worden?",
+  "oud_en": "How many metres long can a blue whale grow, approximately?",
+  "nieuw_nl": "Hoeveel meter lang is de langste betrouwbaar gemeten blauwe vinvis?",
+  "nieuw_en": "How many metres long is the longest reliably measured blue whale?",
+  "oud_antwoord": 30,
+  "nieuw_antwoord": 30,
+  "uitleg_nl": "Wikipedia: bevestigde maximale lengte 29,9 tot 30,5 m; Britannica noemt 29,5 m. Op een heel getal: 30.",
+  "uitleg_en": "Wikipedia: maximum confirmed length 29.9 to 30.5 m; Britannica gives 29.5 m. As a whole number: 30.",
+  "bron_url": "https://en.wikipedia.org/wiki/Blue_whale",
+  "brongetal_letterlijk": "maximum confirmed length of 29.9–30.5 m (98–100 ft)",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'kan worden' vervangen door 'langste betrouwbaar gemeten' (de nl-Wikipedia noemt gemiddeld 26 tot 30 m)."
+ },
+ {
+  "ids": [
+   "nr1095"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-251",
+    "vraag": "q3",
+    "som_oud": "3 × 12 = 36"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-87",
+    "vraag": "q3",
+    "som_oud": "5895 + 1989 ÷ 36 = 219"
+   }
+  ],
+  "oud_nl": "Hoeveel procent van het totale bosareaal was volgens de FAO Forest Resources Assessment 2010 primair bos?",
+  "oud_en": "What percentage of total forest area was primary forest according to the FAO Forest Resources Assessment 2010?",
+  "nieuw_nl": "Hoeveel procent van het totale bosareaal in de wereld was in 2010 primair bos?",
+  "nieuw_en": "What percentage of the world's total forest area was primary forest in 2010?",
+  "oud_antwoord": 36,
+  "nieuw_antwoord": 36,
+  "uitleg_nl": "FAO Global Forest Resources Assessment 2010: primair bos is 36 procent van het bosareaal.",
+  "uitleg_en": "FAO Global Forest Resources Assessment 2010: primary forest is 36 percent of forest area.",
+  "bron_url": "https://www.fao.org/4/i1757e/i1757e.pdf",
+  "brongetal_letterlijk": "Primary forests account for 36 percent of forest area",
+  "bron_geopend": "ja (pdf)",
+  "status": "tekst",
+  "reden": "'volgens de FAO Forest Resources Assessment 2010' verplaatst naar uitleg; jaartal in de vraag."
+ },
+ {
+  "ids": [
+   "nr476"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-256",
+    "vraag": "q2",
+    "som_oud": "35 ÷ 7 = 5"
+   }
+  ],
+  "oud_nl": "Welke pH-waarde heeft zuiver water bij kamertemperatuur ongeveer?",
+  "oud_en": "What is the pH of pure water at room temperature, approximately?",
+  "nieuw_nl": "Welke pH-waarde heeft zuiver water?",
+  "nieuw_en": "What is the pH of pure water?",
+  "oud_antwoord": 7,
+  "nieuw_antwoord": 7,
+  "uitleg_nl": "USGS: de pH-schaal loopt van 0 tot 14, met 7 als neutraal; zuiver water is neutraal (bij 25 °C).",
+  "uitleg_en": "USGS: the pH scale runs from 0 to 14, with 7 being neutral; pure water is neutral (at 25 °C).",
+  "bron_url": "https://www.usgs.gov/special-topics/water-science-school/science/ph-and-water",
+  "brongetal_letterlijk": "with 7 being neutral",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "USGS-pagina noemt '25 °C' niet; temperatuur staat daarom alleen in de uitleg als voorbehoud."
+ },
+ {
+  "ids": [
+   "nr619"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-261",
+    "vraag": "q2",
+    "som_oud": "22 + 24 = 46"
+   }
+  ],
+  "oud_nl": "Hoeveel boeken bevat de Hebreeuwse Bijbel volgens de joodse indeling?",
+  "oud_en": "How many books does the Hebrew Bible contain according to the Jewish format?",
+  "nieuw_nl": "Uit hoeveel boeken bestaat de Tenach (Hebreeuwse Bijbel)?",
+  "nieuw_en": "How many books does the Tanakh (Hebrew Bible) contain?",
+  "oud_antwoord": 24,
+  "nieuw_antwoord": 24,
+  "uitleg_nl": "Wikipedia: 24 boeken (in de christelijke telling van het Oude Testament zijn het er 39).",
+  "uitleg_en": "Wikipedia: 24 books (the Christian count of the Old Testament has 39).",
+  "bron_url": "https://en.wikipedia.org/wiki/Hebrew_Bible",
+  "brongetal_letterlijk": "books: 24",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'volgens de joodse indeling' vervangen door de naam Tenach."
+ },
+ {
+  "ids": [
+   "nr920"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-263",
+    "vraag": "q1",
+    "som_oud": "50 × 6 = 300"
+   }
+  ],
+  "oud_nl": "Hoeveel soevereine staten staan volgens de Engelstalige Wikipedia in de Europese lijst op basis van ligging en/of lidmaatschap van Europese organisaties?",
+  "oud_en": "According to English Wikipedia, how many sovereign states are listed for Europe on the basis of location and/or membership of European organisations?",
+  "nieuw_nl": "Hoeveel soevereine staten hebben grondgebied in Europa en/of zijn lid van Europese organisaties?",
+  "nieuw_en": "How many sovereign states have territory in Europe and/or membership in European organisations?",
+  "oud_antwoord": 50,
+  "nieuw_antwoord": 50,
+  "uitleg_nl": "Wikipedia: 50 soevereine staten met grondgebied binnen de gangbare definitie van Europa en/of lidmaatschap van Europese organisaties. Andere definities komen op 46 of 48.",
+  "uitleg_en": "Wikipedia: 50 sovereign states with territory within the common definition of Europe and/or membership in European organisations. Other definitions give 46 or 48.",
+  "bron_url": "https://en.wikipedia.org/wiki/List_of_sovereign_states_in_Europe",
+  "brongetal_letterlijk": "There are 50 sovereign states with territory located within the common definition of Europe",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'volgens de Engelstalige Wikipedia' verwijderd."
+ },
+ {
+  "ids": [
+   "nr1165"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-264",
+    "vraag": "q1",
+    "som_oud": "300 ÷ 20 = 15"
+   }
+  ],
+  "oud_nl": "Hoeveel etsen maakte Rembrandt ongeveer?",
+  "oud_en": "Approximately how many etchings did Rembrandt make?",
+  "nieuw_nl": "Hoeveel etsen maakte Rembrandt?",
+  "nieuw_en": "How many etchings did Rembrandt make?",
+  "oud_antwoord": 300,
+  "nieuw_antwoord": 300,
+  "uitleg_nl": "Wikipedia: Rembrandts bewaard gebleven werk is ongeveer driehonderd schilderijen, driehonderd etsen en enkele honderden tekeningen (schatting).",
+  "uitleg_en": "Wikipedia: Rembrandt's surviving works amount to about three hundred paintings, three hundred etchings and several hundred drawings (an estimate).",
+  "bron_url": "https://en.wikipedia.org/wiki/Rembrandt",
+  "brongetal_letterlijk": "about three hundred paintings, three hundred etchings",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Brongetal is zelf een schatting."
+ },
+ {
+  "ids": [
+   "nr1189"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-267",
+    "vraag": "q3",
+    "som_oud": "6 × 50 = 300"
+   }
+  ],
+  "oud_nl": "Hoeveel meter overspant de boog van de Van Brienenoordbrug, afgerond op honderdtallen?",
+  "oud_en": "How many metres does the Van Brienenoord Bridge's arch span, rounded to the nearest hundred?",
+  "nieuw_nl": "Hoeveel meter overspant de boog van de Van Brienenoordbrug?",
+  "nieuw_en": "How many metres does the arch of the Van Brienenoord Bridge span?",
+  "oud_antwoord": 300,
+  "nieuw_antwoord": 300,
+  "uitleg_nl": "nl-Wikipedia (infobox): overspanning boog 300 m. Eerdere bronnen noemden 287 m; die waarde staat niet op de geopende pagina.",
+  "uitleg_en": "Dutch Wikipedia (infobox): arch span 300 m. Earlier notes mentioned 287 m; that value is not on the page opened.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Van_Brienenoordbrug",
+  "brongetal_letterlijk": "overspanning: boog: 300 m",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'afgerond op honderdtallen' verwijderd. Eerdere catalogus noemde 287; niet terug te vinden."
+ },
+ {
+  "ids": [
+   "nr1193"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-268",
+    "vraag": "q1",
+    "som_oud": "300 ÷ 100 = 3"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de kust van de Nederlandse Waddeneilanden ongeveer?",
+  "oud_en": "How many kilometres long is the coastline of the Dutch Wadden Islands, approximately?",
+  "nieuw_nl": null,
+  "nieuw_en": null,
+  "oud_antwoord": 300,
+  "nieuw_antwoord": null,
+  "uitleg_nl": "Geen goede bron.",
+  "uitleg_en": "No good source.",
+  "bron_url": "https://www.waddenzee.nl/",
+  "brongetal_letterlijk": "(geen)",
+  "bron_geopend": "ja (zoekopdracht ook)",
+  "status": "schrappen",
+  "reden": "Geen bron voor de totale kustlengte van de Waddeneilanden; alleen strandlengtes per eiland die elkaar tegenspreken. Vage grens, maar geen enkele goede bron. Proefresultaat nr1193."
+ },
+ {
+  "ids": [
+   "nr1224"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-274",
+    "vraag": "q1",
+    "som_oud": "80 ÷ 16 = 5"
+   }
+  ],
+  "oud_nl": "Hoeveel musea telt Amsterdam ongeveer?",
+  "oud_en": [],
+  "nieuw_nl": null,
+  "nieuw_en": null,
+  "oud_antwoord": 80,
+  "nieuw_antwoord": null,
+  "uitleg_nl": "Bronnen noemen geen eenduidig getal.",
+  "uitleg_en": "Sources give no consistent number.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Amsterdam",
+  "brongetal_letterlijk": "Er zijn bijna honderd musea in Amsterdam",
+  "bron_geopend": "ja",
+  "status": "schrappen",
+  "reden": "nl-Wikipedia: 'bijna honderd musea'; toeristische bronnen noemen 47 tot 85. 80 staat in geen gezaghebbende bron. Telling hangt af van wat een museum is."
+ },
+ {
+  "ids": [
+   "nr606"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-274",
+    "vraag": "q3",
+    "som_oud": "80 ÷ 16 = 5"
+   }
+  ],
+  "oud_nl": "Hoeveel liter bloed heeft een volwassen mens ongeveer?",
+  "oud_en": "How many litres of blood does an adult have, approximately?",
+  "nieuw_nl": "Hoeveel liter bloed bevat het lichaam van een volwassen mens?",
+  "nieuw_en": "How many litres of blood does an adult's body contain?",
+  "oud_antwoord": 5,
+  "nieuw_antwoord": 5,
+  "uitleg_nl": "nl-Wikipedia: een volwassen mensenlichaam bevat ongeveer vijf liter bloed; een man 5 tot 6 liter, een vrouw 4 tot 5 liter.",
+  "uitleg_en": "Dutch Wikipedia: an adult human body contains about five litres of blood; a man 5 to 6 litres, a woman 4 to 5 litres.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Bloed",
+  "brongetal_letterlijk": "bevat ongeveer vijf liter bloed",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Brontekst zelf: 'ongeveer vijf liter'."
+ },
+ {
+  "ids": [
+   "nr274"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-5",
+    "vraag": "q3",
+    "som_oud": "1938 ÷ 3 − 337 = 309"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is het Victoriameer ongeveer?",
+  "oud_en": "Roughly how many kilometres long is Lake Victoria?",
+  "nieuw_nl": "Hoeveel kilometer lang is het Victoriameer op zijn langst?",
+  "nieuw_en": "How many kilometres long is Lake Victoria at its longest?",
+  "oud_antwoord": 337,
+  "nieuw_antwoord": 359,
+  "uitleg_nl": "Wikipedia (infobox): maximale lengte 359 km, maximale breedte 337 km.",
+  "uitleg_en": "Wikipedia (infobox): maximum length 359 km, maximum width 337 km.",
+  "bron_url": "https://en.wikipedia.org/wiki/Lake_Victoria",
+  "brongetal_letterlijk": "Max. length 359 km (223 mi); Max. width 337 km",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 337 is de breedte, niet de lengte."
+ },
+ {
+  "ids": [
+   "nr439"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-62",
+    "vraag": "q3",
+    "som_oud": "1953 ÷ 3 + 579 = 1230"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-116",
+    "vraag": "q4",
+    "som_oud": "4808 ÷ 2 − 1825 = 579"
+   }
+  ],
+  "oud_nl": "Hoeveel minuten duurde de recordplank van Josef Šálek in mei 2023, afgerond?",
+  "oud_en": "How many minutes did Josef Šálek hold his record plank in May 2023, rounded?",
+  "nieuw_nl": "Hoeveel minuten duurde de recordplank van Josef Šálek in mei 2023?",
+  "nieuw_en": "How many minutes did Josef Šálek hold his record plank in May 2023?",
+  "oud_antwoord": 579,
+  "nieuw_antwoord": 579,
+  "uitleg_nl": "Guinness World Records: 9 uur 38 minuten 47 seconden, dat is 578,78 minuten; decimaal afgerond naar een heel getal: 579.",
+  "uitleg_en": "Guinness World Records: 9 hr 38 min 47 sec, which is 578.78 minutes; decimal rounded to a whole number: 579.",
+  "bron_url": "https://www.guinnessworldrecords.com/news/2023/5/mans-incredible-physical-feat-as-he-holds-abdominal-plank-for-almost-10-hours-750261",
+  "brongetal_letterlijk": "9 hr 38 min 47 sec",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'afgerond' verwijderd; getal is een omrekening van het brongetal."
+ },
+ {
+  "ids": [
+   "nr1088"
+  ],
+  "groep": "meer_dan",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-64",
+    "vraag": "q1",
+    "som_oud": "12500 − 92 ÷ 517 = 24"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-65",
+    "vraag": "q1",
+    "som_oud": "12500 − 92 ÷ 24 = 517"
+   }
+  ],
+  "oud_nl": "Meer dan hoeveel winkels had Aldi wereldwijd in 2024?",
+  "oud_en": "Over how many stores did Aldi have worldwide in 2024?",
+  "nieuw_nl": null,
+  "nieuw_en": null,
+  "oud_antwoord": 12500,
+  "nieuw_antwoord": null,
+  "uitleg_nl": "Bron niet bevestigd.",
+  "uitleg_en": "Source not confirmed.",
+  "bron_url": "https://en.wikipedia.org/wiki/Aldi",
+  "brongetal_letterlijk": "over 13,800 stores in 18 countries (huidig)",
+  "bron_geopend": "deels: bronpdf niet te openen, Wikipedia wel",
+  "status": "onbevestigd",
+  "reden": "De opgegeven pdf (Solomon Partners) is niet te openen. Wikipedia noemt nu 'over 13.800 winkels in 18 landen', zonder jaar 2024. 12500 staat nergens. Een jaargetal uit een Aldi-jaarverslag nodig."
+ },
+ {
+  "ids": [
+   "nr858"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-70",
+    "vraag": "q4",
+    "som_oud": "830 − 73 × 28 = 21196"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-111",
+    "vraag": "q4",
+    "som_oud": "85 × 243 + 541 = 21196"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-112",
+    "vraag": "q4",
+    "som_oud": "243 × 85 + 541 = 21196"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-150",
+    "vraag": "q1",
+    "som_oud": "21196 ÷ 4 + 201 = 5500"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de Grote Muur van China ongeveer?",
+  "oud_en": "How many kilometres long is the Great Wall of China, approximately?",
+  "nieuw_nl": "Hoeveel kilometer lang is de Grote Muur van China?",
+  "nieuw_en": "How many kilometres long is the Great Wall of China?",
+  "oud_antwoord": 21196,
+  "nieuw_antwoord": 21196,
+  "uitleg_nl": "Wikipedia: 21.196,18 km in totaal (muren, loopgraven en natuurlijke barrières); decimaal afgerond naar een heel getal.",
+  "uitleg_en": "Wikipedia: 21,196.18 km in total (walls, trenches and natural barriers); decimal rounded to a whole number.",
+  "bron_url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+  "brongetal_letterlijk": "spanning 21,196.18 km (13,170.70 mi) in total",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Zelfde feit als nr779."
+ },
+ {
+  "ids": [
+   "nr1443"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-80",
+    "vraag": "q4",
+    "som_oud": "236 × 47 + 1650 = 12742"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-84",
+    "vraag": "q4",
+    "som_oud": "47 × 236 + 1650 = 12742"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-91",
+    "vraag": "q4",
+    "som_oud": "71 × 156 + 1666 = 12742"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-92",
+    "vraag": "q4",
+    "som_oud": "78 × 142 + 1666 = 12742"
+   }
+  ],
+  "oud_nl": "Wat is de diameter van de aarde ongeveer?",
+  "oud_en": [],
+  "nieuw_nl": "Hoeveel kilometer is de gemiddelde diameter van de aarde?",
+  "nieuw_en": "How many kilometres is Earth's mean diameter?",
+  "oud_antwoord": 12742,
+  "nieuw_antwoord": 12742,
+  "uitleg_nl": "nl-Wikipedia: de gemiddelde diameter van een referentie-ellipsoïde is 12.742 km.",
+  "uitleg_en": "Dutch Wikipedia: the mean diameter of a reference ellipsoid is 12,742 km.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Aarde_%28planeet%29",
+  "brongetal_letterlijk": "De gemiddelde diameter van een referentie-ellipsoïde is 12 742 km",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Dubbel met nr1441 ('gemiddelde diameter van de aarde', ook 12742)."
+ },
+ {
+  "ids": [
+   "nr1422"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-100",
+    "vraag": "q3",
+    "som_oud": "7692 − 230 ÷ 7 = 1066"
+   }
+  ],
+  "oud_nl": "Hoeveel astronauten kunnen tijdens een normale missie ongeveer tegelijk in het ISS verblijven?",
+  "oud_en": "How many astronauts can stay in the ISS approximately simultaneously during a normal mission?",
+  "nieuw_nl": "Uit hoeveel astronauten bestaat de vaste bemanning van het ISS?",
+  "nieuw_en": "How many astronauts make up the permanent crew of the ISS?",
+  "oud_antwoord": 7,
+  "nieuw_antwoord": 7,
+  "uitleg_nl": "NASA: het ISS heeft doorlopend een bemanning van zeven; tijdens overdrachten zijn het er tussen 3 en 13.",
+  "uitleg_en": "NASA: the ISS continually hosts a crew of seven; during handovers it is between 3 and 13.",
+  "bron_url": "https://www.nasa.gov/reference/international-space-station/",
+  "brongetal_letterlijk": "It continually hosts a crew of seven",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bron-URL vervangen; 'tijdens een normale missie ongeveer' vervangen door 'vaste bemanning'."
+ },
+ {
+  "ids": [
+   "nr1099"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-111",
+    "vraag": "q1",
+    "som_oud": "85 × 243 + 541 = 21196"
+   }
+  ],
+  "oud_nl": "Welk percentage van het mariene afval bestaat volgens UNEP minstens uit plastic?",
+  "oud_en": "According to UNEP, at least what percentage of marine litter is plastic?",
+  "nieuw_nl": "Welk percentage van het mariene afval bestaat uit plastic?",
+  "nieuw_en": "What percentage of marine litter is plastic?",
+  "oud_antwoord": 85,
+  "nieuw_antwoord": 85,
+  "uitleg_nl": "UNEP (2021): plastic is ten minste 85 procent van al het afval in zee; we rekenen met 85.",
+  "uitleg_en": "UNEP (2021): plastic accounts for at least 85 percent of total marine waste; we use 85.",
+  "bron_url": "https://www.unep.org/resources/pollution-solution-global-assessment-marine-litter-and-plastic-pollution",
+  "brongetal_letterlijk": "accounting for at least 85 per cent of total marine waste",
+  "bron_geopend": "ja (proef)",
+  "status": "tekst",
+  "reden": "Opgegeven bron (beat-plastic-pollution) noemt 85% niet; rapportpagina wel. Drempelantwoord. Proefresultaat nr1099."
+ },
+ {
+  "ids": [
+   "nr269"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-113",
+    "vraag": "q1",
+    "som_oud": "29750 ÷ 34 − 16 = 859"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de kustlijn van Japan ongeveer?",
+  "oud_en": "How many kilometres long is Japan's coastline, approximately?",
+  "nieuw_nl": "Hoeveel kilometer lang is de kustlijn van Japan?",
+  "nieuw_en": "How many kilometres long is Japan's coastline?",
+  "oud_antwoord": 29750,
+  "nieuw_antwoord": 29751,
+  "uitleg_nl": "Wikipedia (infobox): kustlijn 29.751 km.",
+  "uitleg_en": "Wikipedia (infobox): coastline 29,751 km.",
+  "bron_url": "https://en.wikipedia.org/wiki/Geography_of_Japan",
+  "brongetal_letterlijk": "Coastline 29,751 km (18,486 mi)",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 29750 was afgerond. Vage grens, behouden met één bron."
+ },
+ {
+  "ids": [
+   "nr845"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-114",
+    "vraag": "q4",
+    "som_oud": "1852 + 1066 × 6 = 17508"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-139",
+    "vraag": "q1",
+    "som_oud": "17508 ÷ 4 − 4333 = 44"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-140",
+    "vraag": "q1",
+    "som_oud": "17508 ÷ 4 − 44 = 4333"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-195",
+    "vraag": "q1",
+    "som_oud": "17508 ÷ 2 − 1975 = 6779"
+   }
+  ],
+  "oud_nl": "Uit hoeveel eilanden bestaat Indonesië volgens Limits in the Seas 141?",
+  "oud_en": "How many islands does Limits in the Seas 141 list for Indonesia?",
+  "nieuw_nl": "Uit hoeveel eilanden bestaat Indonesië?",
+  "nieuw_en": "How many islands does Indonesia consist of?",
+  "oud_antwoord": 17508,
+  "nieuw_antwoord": 17508,
+  "uitleg_nl": "CIA World Factbook: 17.508 eilanden (zie nr843); het verschil met andere tellingen komt door getijde-eilanden en zandbanken.",
+  "uitleg_en": "CIA World Factbook: 17,508 islands (see nr843); the difference with other counts comes from tidal islands and sand cays.",
+  "bron_url": "https://en.wikipedia.org/wiki/Geography_of_Indonesia",
+  "brongetal_letterlijk": "According to the CIA World Factbook, there are 17,508 islands",
+  "bron_geopend": "deels: bron Limits in the Seas 141 geeft HTTP 403; en-Wikipedia geopend",
+  "status": "tekst",
+  "reden": "Zelfde feit en antwoord als nr843; houd één van de twee. 'volgens Limits in the Seas 141' verwijderd."
+ },
+ {
+  "ids": [
+   "nr978"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-115",
+    "vraag": "q1",
+    "som_oud": "31700 ÷ 4 + 75 = 8000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-119",
+    "vraag": "q4",
+    "som_oud": "1305 + 280 × 20 = 31700"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-152",
+    "vraag": "q4",
+    "som_oud": "828 + 440 × 25 = 31700"
+   }
+  ],
+  "oud_nl": "Hoeveel vierkante kilometer is de oppervlakte van het Baikalmeer ongeveer?",
+  "oud_en": "How many square kilometres is the surface area of Lake Baikal, approximately?",
+  "nieuw_nl": "Hoeveel vierkante kilometer is de oppervlakte van het Baikalmeer?",
+  "nieuw_en": "How many square kilometres is the surface area of Lake Baikal?",
+  "oud_antwoord": 31700,
+  "nieuw_antwoord": 31722,
+  "uitleg_nl": "Wikipedia (infobox): oppervlakte 31.722 km².",
+  "uitleg_en": "Wikipedia (infobox): surface area 31,722 km².",
+  "bron_url": "https://en.wikipedia.org/wiki/Lake_Baikal",
+  "brongetal_letterlijk": "Surface area 31,722 km2",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 31700 was afgerond."
+ },
+ {
+  "ids": [
+   "nr753"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-117",
+    "vraag": "q2",
+    "som_oud": "13500 ÷ 27 − 100 = 400"
+   }
+  ],
+  "oud_nl": "Hoeveel boeken bevat het Nieuwe Testament bij de protestante telling?",
+  "oud_en": "How many books does the New Testament contain according to the Protestant canon?",
+  "nieuw_nl": "Hoeveel boeken telt het Nieuwe Testament?",
+  "nieuw_en": "How many books does the New Testament contain?",
+  "oud_antwoord": 27,
+  "nieuw_antwoord": 27,
+  "uitleg_nl": "nl-Wikipedia: 27 werken ('boeken'). De telling is dezelfde in de protestantse en katholieke canon.",
+  "uitleg_en": "Dutch Wikipedia: 27 works ('books'). The count is the same in the Protestant and Catholic canons.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Nieuwe_Testament",
+  "brongetal_letterlijk": "bestaat uit 27 werken, 'boeken'",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'bij de protestante telling' verwijderd."
+ },
+ {
+  "ids": [
+   "nr779"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-130",
+    "vraag": "q1",
+    "som_oud": "21196 ÷ 14 + 186 = 1700"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-137",
+    "vraag": "q1",
+    "som_oud": "21196 ÷ 28 − 37 = 720"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-179",
+    "vraag": "q4",
+    "som_oud": "1992 − 1235 × 28 = 21196"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de Grote Muur van China volgens de officiële meting?",
+  "oud_en": "How many kilometres long is the Great Wall of China according to the official measurement?",
+  "nieuw_nl": "Hoeveel kilometer lang is de Grote Muur van China?",
+  "nieuw_en": "How many kilometres long is the Great Wall of China?",
+  "oud_antwoord": 21196,
+  "nieuw_antwoord": 21196,
+  "uitleg_nl": "nl-Wikipedia: 21.196 km, inclusief muren, verdedigingsgroeven en natuurlijke grenzen.",
+  "uitleg_en": "Dutch Wikipedia: 21,196 km, including walls, trenches and natural barriers.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Chinese_Muur",
+  "brongetal_letterlijk": "heeft een lengte van 21 196 kilometer",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Zelfde feit als nr858; 'volgens de officiële meting' verwijderd."
+ },
+ {
+  "ids": [
+   "nr47"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-130",
+    "vraag": "q4",
+    "som_oud": "21196 ÷ 14 + 186 = 1700"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-146",
+    "vraag": "q1",
+    "som_oud": "1700 − 1449 × 8 = 2008"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-164",
+    "vraag": "q1",
+    "som_oud": "1700 + 46000 ÷ 212 = 225"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-165",
+    "vraag": "q2",
+    "som_oud": "46000 + 1700 ÷ 225 = 212"
+   }
+  ],
+  "oud_nl": "Hoeveel filialen heeft Decathlon wereldwijd ongeveer?",
+  "oud_en": "Roughly how many branches does Decathlon have worldwide?",
+  "nieuw_nl": "Hoeveel winkels had Decathlon in 2025 wereldwijd?",
+  "nieuw_en": "How many stores did Decathlon have worldwide in 2025?",
+  "oud_antwoord": 1700,
+  "nieuw_antwoord": 1902,
+  "uitleg_nl": "Wikipedia (infobox): 1.902 winkels in 82 landen en regio's (2025).",
+  "uitleg_en": "Wikipedia (infobox): 1,902 stores in 82 countries and regions (2025).",
+  "bron_url": "https://en.wikipedia.org/wiki/Decathlon_(retailer)",
+  "brongetal_letterlijk": "1,902 stores (2025)",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 1700 staat niet in de huidige bron; jaartal toegevoegd."
+ },
+ {
+  "ids": [
+   "nr142"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-159",
+    "vraag": "q2",
+    "som_oud": "720 × 39 − 26090 = 1990"
+   }
+  ],
+  "oud_nl": "Hoeveel werken schreef William Shakespeare volgens de meest gebruikte telling?",
+  "oud_en": "How many works did William Shakespeare write according to the most widely used count?",
+  "nieuw_nl": "Hoeveel toneelwerken schreef William Shakespeare?",
+  "nieuw_en": "How many dramatic works did William Shakespeare write?",
+  "oud_antwoord": 39,
+  "nieuw_antwoord": 39,
+  "uitleg_nl": "Wikipedia: een canon van 'approximately 39' toneelwerken; het exacte aantal is een kwestie van wetenschappelijk debat.",
+  "uitleg_en": "Wikipedia: a canon of 'approximately 39' dramatic works; the exact number is a matter of scholarly debate.",
+  "bron_url": "https://en.wikipedia.org/wiki/Shakespeare%27s_plays",
+  "brongetal_letterlijk": "a canon of approximately 39 dramatic works",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Dubbel met nr627 (toneelstukken, ook 39)."
+ },
+ {
+  "ids": [
+   "nr868"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-172",
+    "vraag": "q4",
+    "som_oud": "1835 × 110 + 230 = 202080"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-183",
+    "vraag": "q1",
+    "som_oud": "202080 ÷ 480 + 79 = 500"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-188",
+    "vraag": "q4",
+    "som_oud": "283 + 1822 × 96 = 202080"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer lang is de kustlijn van Canada ongeveer?",
+  "oud_en": "How many kilometres long is Canada's coastline, approximately?",
+  "nieuw_nl": "Hoeveel kilometer lang is de kustlijn van Canada?",
+  "nieuw_en": "How many kilometres long is Canada's coastline?",
+  "oud_antwoord": 202080,
+  "nieuw_antwoord": 243042,
+  "uitleg_nl": "Wikipedia (Geography of Canada): 243.042 km, de langste kustlijn ter wereld. De CIA World Factbook noemt 202.080 km; de lengte hangt af van de meetmethode.",
+  "uitleg_en": "Wikipedia (Geography of Canada): 243,042 km, the longest coastline in the world. The CIA World Factbook gives 202,080 km; the length depends on the measuring method.",
+  "bron_url": "https://en.wikipedia.org/wiki/Geography_of_Canada",
+  "brongetal_letterlijk": "a total length of 243,042 kilometres (151,019 mi)",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oude bron-URL (Coastline of Canada) geeft 404; 202080 staat niet meer in Wikipedia. Vage grens, één bron gekozen."
+ },
+ {
+  "ids": [
+   "nr979"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-175",
+    "vraag": "q4",
+    "som_oud": "1825 × 37 + 1975 = 69500"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-176",
+    "vraag": "q4",
+    "som_oud": "37 × 1825 + 1975 = 69500"
+   }
+  ],
+  "oud_nl": "Hoeveel vierkante kilometer is het Victoriameer ongeveer?",
+  "oud_en": "How many square kilometres is Lake Victoria in area, approximately?",
+  "nieuw_nl": "Hoeveel vierkante kilometer is het Victoriameer groot?",
+  "nieuw_en": "How many square kilometres is Lake Victoria in area?",
+  "oud_antwoord": 69500,
+  "nieuw_antwoord": 59947,
+  "uitleg_nl": "Wikipedia (infobox): oppervlakte 59.947 km². Oudere bronnen noemen 68.800 of 69.484 km².",
+  "uitleg_en": "Wikipedia (infobox): surface area 59,947 km². Older sources give 68,800 or 69,484 km².",
+  "bron_url": "https://en.wikipedia.org/wiki/Lake_Victoria",
+  "brongetal_letterlijk": "Surface area 59,947 km2",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 69500 staat niet in de huidige bron."
+ },
+ {
+  "ids": [
+   "nr300"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-180",
+    "vraag": "q4",
+    "som_oud": "13000 − 125 × 8 = 103000"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-181",
+    "vraag": "q4",
+    "som_oud": "630 − 115 × 200 = 103000"
+   }
+  ],
+  "oud_nl": "Hoeveel vierkante kilometer is de oppervlakte van IJsland ongeveer?",
+  "oud_en": "How many square kilometres is Iceland in area, approximately?",
+  "nieuw_nl": "Hoeveel vierkante kilometer is de oppervlakte van IJsland?",
+  "nieuw_en": "How many square kilometres is the area of Iceland?",
+  "oud_antwoord": 103000,
+  "nieuw_antwoord": 103000,
+  "uitleg_nl": "nl-Wikipedia: 103.000 km². En-Wikipedia noemt 103.001 en 103.125 km².",
+  "uitleg_en": "Dutch Wikipedia: 103,000 km². English Wikipedia gives 103,001 and 103,125 km².",
+  "bron_url": "https://nl.wikipedia.org/wiki/IJsland",
+  "brongetal_letterlijk": "Oppervlakte 103.000 km²",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Brongetal is zelf rond; bronnen verschillen een beetje."
+ },
+ {
+  "ids": [
+   "nr1426"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-186",
+    "vraag": "q1",
+    "som_oud": "139820 ÷ 20 − 6961 = 30"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-187",
+    "vraag": "q1",
+    "som_oud": "139820 ÷ 20 − 30 = 6961"
+   }
+  ],
+  "oud_nl": "Hoeveel kilometer is de diameter van Jupiter ongeveer?",
+  "oud_en": "How many kilometres is Jupiter's diameter, approximately?",
+  "nieuw_nl": "Hoeveel kilometer is de gemiddelde diameter van Jupiter?",
+  "nieuw_en": "How many kilometres is the mean diameter of Jupiter?",
+  "oud_antwoord": 139820,
+  "nieuw_antwoord": 139822,
+  "uitleg_nl": "NASA Planetary Fact Sheet: volumetrisch gemiddelde straal 69.911 km, dus diameter 139.822 km. De equatoriale diameter is 142.984 km.",
+  "uitleg_en": "NASA Planetary Fact Sheet: volumetric mean radius 69,911 km, so diameter 139,822 km. The equatorial diameter is 142,984 km.",
+  "bron_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+  "brongetal_letterlijk": "Volumetric mean radius (km) 69,911",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 139820 was afgerond; brongetal is 2 x 69.911 = 139.822. 'gemiddelde' is hier een definitie."
+ },
+ {
+  "ids": [
+   "nr766"
+  ],
+  "groep": "meer_dan",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-195",
+    "vraag": "q2",
+    "som_oud": "17508 ÷ 2 − 1975 = 6779"
+   }
+  ],
+  "oud_nl": "Hoeveel miljoen mensen namen gemiddeld per jaar deel aan de hadj in de periode 2000–2019?",
+  "oud_en": "How many million people took part in the Hajj per year on average in 2000–2019?",
+  "nieuw_nl": null,
+  "nieuw_en": null,
+  "oud_antwoord": 2,
+  "nieuw_antwoord": null,
+  "uitleg_nl": "Niet bevestigd.",
+  "uitleg_en": "Not confirmed.",
+  "bron_url": "https://en.wikipedia.org/wiki/Hajj",
+  "brongetal_letterlijk": "(tabel niet leesbaar)",
+  "bron_geopend": "deels: Wikipedia geopend, tabel niet als tekst",
+  "status": "onbevestigd",
+  "reden": "Vraag naar het gemiddelde aantal deelnemers 2000-2019 (2 miljoen) is een eigen berekening; de pagina noemt geen gemiddelde en de jaartabel is niet uit te lezen. De proef noemde 2.269.145 als bewijs, niet bevestigd. Zoek de jaartallen bij GASTAT of schrap."
+ },
+ {
+  "ids": [
+   "nr331"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-198",
+    "vraag": "q4",
+    "som_oud": "828 − 244 × 125 = 73000"
+   }
+  ],
+  "oud_nl": "Hoeveel soldaten telde het Franse leger bij Waterloo ongeveer?",
+  "oud_en": "Roughly how many soldiers were in the French army at Waterloo?",
+  "nieuw_nl": "Hoeveel soldaten telde het Franse leger bij Waterloo?",
+  "nieuw_en": "How many soldiers were in the French army at Waterloo?",
+  "oud_antwoord": 73000,
+  "nieuw_antwoord": 73000,
+  "uitleg_nl": "Wikipedia: 72.000 tot 73.000 man (afhankelijk van de historicus). We rekenen met de bovengrens 73.000. Britannica noemt 72.000.",
+  "uitleg_en": "Wikipedia: 72,000 to 73,000 men (depending on the historian). We use the upper end, 73,000. Britannica gives 72,000.",
+  "bron_url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+  "brongetal_letterlijk": "72,000–73,000",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "Bereik; bovengrens gekozen om het antwoord niet te wijzigen. Kies 72000 als de eigenaar Britannica wil volgen (zoals bij de Britse vraag)."
+ },
+ {
+  "ids": [
+   "bank-706",
+   "nr706"
+  ],
+  "groep": "hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_frontend_puzzles.js",
+    "modus": "library",
+    "puzzel_id": "f7037e8a-bdb9-586a-b1f2-a688f09653d3",
+    "puzzel_nummer": 70,
+    "vraag": "q1",
+    "som_oud": "12 − 8 = 4"
+   }
+  ],
+  "oud_nl": "Hoeveel maanden rijpt Parmigiano Reggiano minimaal?",
+  "oud_en": "For at least how many months must Parmigiano Reggiano cheese mature?",
+  "nieuw_nl": "Hoeveel maanden is de voorgeschreven rijpingstijd van Parmigiano Reggiano?",
+  "nieuw_en": "How many months is the prescribed ageing time of Parmigiano Reggiano?",
+  "oud_antwoord": 12,
+  "nieuw_antwoord": 12,
+  "uitleg_nl": "Wikipedia (infobox): minimale rijping 12 maanden; vecchio 18 tot 24 maanden.",
+  "uitleg_en": "Wikipedia (infobox): minimum ageing 12 months; vecchio 18 to 24 months.",
+  "bron_url": "https://en.wikipedia.org/wiki/Parmigiano_Reggiano",
+  "brongetal_letterlijk": "Aging time: Minimum: 12 months",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'minimaal' vervangen door 'voorgeschreven'. Proefresultaat nr706."
+ },
+ {
+  "ids": [
+   "bank-761",
+   "nr761"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_frontend_puzzles.js",
+    "modus": "library",
+    "puzzel_id": "ae684205-8e02-54b3-a53e-4715f76b05da",
+    "puzzel_nummer": 102,
+    "vraag": "q2",
+    "som_oud": "6 × 10 = 60"
+   }
+  ],
+  "oud_nl": "Hoeveel jaar duurde de Trojaanse Oorlog volgens de Griekse overlevering?",
+  "oud_en": "How many years did the Trojan War last in Greek tradition?",
+  "nieuw_nl": "Hoeveel jaar duurde de Trojaanse Oorlog in de Griekse mythologie?",
+  "nieuw_en": "How many years did the Trojan War last in Greek mythology?",
+  "oud_antwoord": 10,
+  "nieuw_antwoord": 10,
+  "uitleg_nl": "Wikipedia: de Grieken belegerden Troje tien jaar.",
+  "uitleg_en": "Wikipedia: the Achaeans besieged Troy for ten years.",
+  "bron_url": "https://en.wikipedia.org/wiki/Trojan_War",
+  "brongetal_letterlijk": "besieged the city for ten years",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'volgens de Griekse overlevering' vervangen door 'in de Griekse mythologie' (het domein, geen bron)."
+ },
+ {
+  "ids": [
+   "bank-1586",
+   "nr1586"
+  ],
+  "groep": "bron_in_vraag",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_frontend_puzzles.js",
+    "modus": "connection",
+    "puzzel_id": "c1f73622-01c7-52ff-aa9f-3a1b4f519745",
+    "puzzel_nummer": 59,
+    "vraag": "q1",
+    "som_oud": "50 × 2 = 100"
+   }
+  ],
+  "oud_nl": "Na hoeveel opeenvolgende zetten van iedere speler zonder pionzet of slag mag de speler die aan zet is volgens FIDE remise claimen?",
+  "oud_en": "After how many consecutive moves by each player without a pawn move or capture may the player to move claim a draw under FIDE rules?",
+  "nieuw_nl": "Na hoeveel opeenvolgende zetten van iedere speler zonder pionzet of slag mag remise worden geclaimd?",
+  "nieuw_en": "After how many consecutive moves by each player without a pawn move or capture may a draw be claimed?",
+  "oud_antwoord": 50,
+  "nieuw_antwoord": 50,
+  "uitleg_nl": "FIDE-regels (artikel 9.3): de laatste 50 zetten van elke speler zonder pionzet of slag.",
+  "uitleg_en": "FIDE Laws of Chess (Article 9.3): the last 50 moves by each player without a pawn move or capture.",
+  "bron_url": "https://handbook.fide.com/chapter/E012023",
+  "brongetal_letterlijk": "the last 50 moves by each player",
+  "bron_geopend": "ja",
+  "status": "tekst",
+  "reden": "'volgens FIDE' verwijderd uit de vraag."
+ },
+ {
+  "ids": [
+   "nr930"
+  ],
+  "groep": "proef_zonder_hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-057",
+    "vraag": "q2",
+    "som_oud": "90 + 1857 = 1947"
+   }
+  ],
+  "oud_nl": "Hoeveel meter diep is de Grand Canyon op het diepste punt?",
+  "oud_en": "How many metres deep is the Grand Canyon at its deepest point?",
+  "nieuw_nl": "Hoeveel meter diep is de Grand Canyon van rand tot rivier, op het diepste punt?",
+  "nieuw_en": "How many metres deep is the Grand Canyon from rim to river, at its deepest point?",
+  "oud_antwoord": 1857,
+  "nieuw_antwoord": 1829,
+  "uitleg_nl": "Nationaal Park (NPS): op het diepst 6.000 voet / 1.829 m van rand tot rivier. Wikipedia noemt 1.857 m; de diepte hangt af van waar je meet.",
+  "uitleg_en": "NPS: at its deepest, 6,000 vertical feet / 1,829 m from rim to river. Wikipedia gives 1,857 m; the depth depends on where you measure.",
+  "bron_url": "https://www.nps.gov/grca/faqs.htm",
+  "brongetal_letterlijk": "At its deepest, it is 6000 vertical feet / 1829 m from rim to river",
+  "bron_geopend": "ja (proef, 12-12-2026)",
+  "status": "antwoord_wijzigt",
+  "reden": "Optioneel: het huidige antwoord 1857 staat letterlijk in Wikipedia ('6,093 feet or 1,857 meters'). De goedgekeurde proef koos NPS (1829). Geen hulpwoord in de huidige vraag."
+ },
+ {
+  "ids": [
+   "nr368"
+  ],
+  "groep": "afgerond_antwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-011",
+    "vraag": "q3",
+    "som_oud": "50 × 800 = 40000"
+   }
+  ],
+  "oud_nl": "Hoeveel Starbucks-winkels waren er eind boekjaar 2024?",
+  "oud_en": "How many Starbucks stores existed at fiscal year-end 2024?",
+  "nieuw_nl": "Hoeveel Starbucks-winkels waren er eind boekjaar 2024?",
+  "nieuw_en": "How many Starbucks stores existed at fiscal year-end 2024?",
+  "oud_antwoord": 40000,
+  "nieuw_antwoord": 40199,
+  "uitleg_nl": "Starbucks (resultatenbericht boekjaar 2024): 40.199 winkels aan het einde van het boekjaar.",
+  "uitleg_en": "Starbucks (fiscal 2024 results): 40,199 stores at the end of the fiscal year.",
+  "bron_url": "https://investor.starbucks.com/news/financial-releases/news-details/2024/Starbucks-Reports-Q4-and-Full-Fiscal-Year-2024-Results/default.aspx",
+  "brongetal_letterlijk": "ending the period with 40,199 stores",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 40000 was afgerond."
+ },
+ {
+  "ids": [
+   "nr690",
+   "q690"
+  ],
+  "groep": "afgerond_antwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-074",
+    "vraag": "q2",
+    "som_oud": "2300 − 900 = 1400"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-8",
+    "vraag": "q1",
+    "som_oud": "900 + 1914 ÷ 21 = 134"
+   },
+   {
+    "bestand": "data/netto_frontend_puzzles.js",
+    "modus": "library",
+    "puzzel_id": "a09f0c33-1f65-55b5-be39-7056bbed31f2",
+    "puzzel_nummer": 32,
+    "vraag": "q1",
+    "som_oud": "900 ÷ 150 = 6"
+   },
+   {
+    "bestand": "puzzels/legendary/selectie.json",
+    "modus": "legendary-ronde1",
+    "puzzel_id": "legendary-e29537b7072c",
+    "puzzel_nummer": 96,
+    "vraag": "nr690",
+    "som_oud": "900 + 2574 = 3474"
+   }
+  ],
+  "oud_nl": "Hoeveel kilogram kan een mannelijke Amerikaanse bizon wegen?",
+  "oud_en": [
+   "How many kilograms can a male American bison weigh?",
+   "How much can a male American bison weigh, in kilograms?"
+  ],
+  "nieuw_nl": "Hoeveel kilogram kan een mannelijke Amerikaanse bizon maximaal wegen?",
+  "nieuw_en": "How many kilograms can a male American bison weigh at most?",
+  "oud_antwoord": 900,
+  "nieuw_antwoord": 907,
+  "uitleg_nl": "NPS: mannetjes wegen tot 2.000 pond; dat is 907 kg (907,18, decimaal afgerond).",
+  "uitleg_en": "NPS: bulls weigh up to 2,000 pounds; that is 907 kg (907.18, decimal rounded).",
+  "bron_url": "https://www.nps.gov/articles/15-facts-about-bison.htm",
+  "brongetal_letterlijk": "Male bison (called bulls) weigh up to 2,000 pounds",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 900 was afgerond op honderdtallen. 'kan wegen' wordt 'maximaal' (de bron zegt 'up to')."
+ },
+ {
+  "ids": [
+   "nr650"
+  ],
+  "groep": "afgerond_antwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-118",
+    "vraag": "q4",
+    "som_oud": "40075 ÷ 35 + 55 = 1200"
+   }
+  ],
+  "oud_nl": "Hoeveel kilogram weegt een volwassen mannelijke giraffe gemiddeld?",
+  "oud_en": "How many kilograms does an adult male giraffe weigh on average?",
+  "nieuw_nl": "Hoeveel kilogram weegt een volwassen mannelijke giraffe gemiddeld?",
+  "nieuw_en": "How many kilograms does an adult male giraffe weigh on average?",
+  "oud_antwoord": 1200,
+  "nieuw_antwoord": 1192,
+  "uitleg_nl": "Wikipedia: het gemiddelde gewicht van een volwassen mannetje is 1.192 kg (vrouwtje 828 kg).",
+  "uitleg_en": "Wikipedia: the average weight of an adult male is 1,192 kg (female 828 kg).",
+  "bron_url": "https://en.wikipedia.org/wiki/Giraffe",
+  "brongetal_letterlijk": "The average weight is 1,192 kg (2,628 lb) for an adult male",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 1200 was afgerond."
+ },
+ {
+  "ids": [
+   "nr680"
+  ],
+  "groep": "afgerond_antwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-112",
+    "vraag": "q2",
+    "som_oud": "156000 ÷ 1300 = 120"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-144",
+    "vraag": "q2",
+    "som_oud": "60 + 1300 × 50 = 68000"
+   }
+  ],
+  "oud_nl": "Hoeveel vogelsoorten zijn er geteld in het Amazoneregenwoud?",
+  "oud_en": "How many bird species have been counted in the Amazon rainforest?",
+  "nieuw_nl": "Hoeveel vogelsoorten zijn er geteld in het Amazoneregenwoud?",
+  "nieuw_en": "How many bird species have been counted in the Amazon rainforest?",
+  "oud_antwoord": 1300,
+  "nieuw_antwoord": 1294,
+  "uitleg_nl": "Wikipedia: tot nu toe zijn 1.294 vogelsoorten wetenschappelijk geclassificeerd in het Amazonegebied.",
+  "uitleg_en": "Wikipedia: to date 1,294 bird species have been scientifically classified in the Amazon region.",
+  "bron_url": "https://en.wikipedia.org/wiki/Amazon_rainforest",
+  "brongetal_letterlijk": "1,294 birds, 427 mammals, 428 amphibians, and 378 reptiles",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 1300 was afgerond op honderdtallen."
+ },
+ {
+  "ids": [
+   "nr45"
+  ],
+  "groep": "afgerond_antwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-21",
+    "vraag": "q1",
+    "som_oud": "3000 − 88 ÷ 104 = 28"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-22",
+    "vraag": "q2",
+    "som_oud": "440 + 3000 ÷ 430 = 8"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-24",
+    "vraag": "q1",
+    "som_oud": "3000 − 88 ÷ 112 = 26"
+   }
+  ],
+  "oud_nl": "Hoeveel ton goud werd in 2020 wereldwijd gewonnen?",
+  "oud_en": "How many tonnes of gold were mined worldwide in 2020?",
+  "nieuw_nl": "Hoeveel ton goud werd in 2020 wereldwijd gewonnen?",
+  "nieuw_en": "How many tonnes of gold were mined worldwide in 2020?",
+  "oud_antwoord": 3000,
+  "nieuw_antwoord": 3030,
+  "uitleg_nl": "USGS Minerals Yearbook 2020: wereldwijde mijnproductie 3.030 ton (3.030.000 kg).",
+  "uitleg_en": "USGS Minerals Yearbook 2020: world mine production 3,030 tonnes (3,030,000 kg).",
+  "bron_url": "https://pubs.usgs.gov/myb/vol1/2020/myb1-2020-gold.pdf",
+  "brongetal_letterlijk": "World mine output of gold equaled 3,030 t",
+  "bron_geopend": "ja (pdf)",
+  "status": "antwoord_wijzigt",
+  "reden": "Oud antwoord 3000 was afgerond op honderdtallen."
+ },
+ {
+  "ids": [
+   "nr155"
+  ],
+  "groep": "afgerond_antwoord",
+  "vindplaatsen": [],
+  "oud_nl": "Hoeveel keer per minuut klopt het hart van een kolibrie tijdens het vliegen maximaal?",
+  "oud_en": "How many times per minute does a hummingbird's heart beat in flight at most?",
+  "nieuw_nl": "Hoeveel keer per minuut klopt het hart van een kolibrie tijdens het vliegen maximaal?",
+  "nieuw_en": "How many times per minute can a hummingbird's heart beat in flight at most?",
+  "oud_antwoord": 1200,
+  "nieuw_antwoord": 1260,
+  "uitleg_nl": "Wikipedia: de hartslag van kolibries kan oplopen tot 1.260 slagen per minuut (gemeten bij een blauwkeelkolibrie).",
+  "uitleg_en": "Wikipedia: the heart rate of hummingbirds can reach as high as 1,260 beats per minute (measured in a blue-throated hummingbird).",
+  "bron_url": "https://en.wikipedia.org/wiki/Hummingbird",
+  "brongetal_letterlijk": "can reach as high as 1,260 beats per minute",
+  "bron_geopend": "ja",
+  "status": "antwoord_wijzigt",
+  "reden": "Aangeleverd door de keuring van PR #38 (bank nr155, antwoord 1200). Niet gevonden in de speelbare data (alleen in de vertaalbank); dan hoeft alleen de bank aangepast.",
+  "opmerking": "Niet gevonden in de speelbare data (alleen in de vertaalbank en de bank-review); geen puzzel raakt dit."
+ },
+ {
+  "ids": [
+   "r2-159"
+  ],
+  "groep": "ronde2_keuring",
+  "vindplaatsen": [
+   {
+    "bestand": "puzzels/legendary/selectie_ronde2.json",
+    "modus": "legendary-ronde2",
+    "puzzel_id": "legendary-r2-a76084e1bac3",
+    "puzzel_nummer": 23,
+    "vraag": "r2-159",
+    "som_oud": "29 × 12 = 348",
+    "suggested_daily_date": "2027-01-07"
+   }
+  ],
+  "oud_nl": "Hoeveel meter lang kan een walvishaai worden?",
+  "oud_en": "How long can a whale shark grow, in metres?",
+  "nieuw_nl": null,
+  "nieuw_en": null,
+  "oud_antwoord": 12,
+  "nieuw_antwoord": null,
+  "uitleg_nl": "Geen eerlijke vraag met antwoord 12.",
+  "uitleg_en": "No honest question with answer 12.",
+  "bron_url": "https://en.wikipedia.org/wiki/Whale_shark",
+  "brongetal_letterlijk": "An individual with a length of 18.8 m (61.7 ft) has been considered the largest reliably recorded; females average around 14.5 m (12.1 m with aquarium data)",
+  "bron_geopend": "ja",
+  "status": "schrappen",
+  "reden": "Ronde 2, r2-159 (puzzel 23, Daily 07-01-2027: 29 × 12 = 348). Wikipedia noemt 18,8 m als grootste betrouwbaar gemeten exemplaar; een groeistudie schat vrouwtjes gemiddeld op 14,5 m (12,1 m als aquariumdieren worden meegeteld). 12 volgt alleen uit die vermenging en is dus geen eerlijk antwoord op 'hoe lang kan een walvishaai worden'. Voor puzzel 23 is een andere vraag met antwoord 12 nodig, of een nieuwe som."
+ },
+ {
+  "ids": [
+   "nr1489"
+  ],
+  "groep": "proef_zonder_hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-097",
+    "vraag": "q3",
+    "som_oud": "850 + 3 = 853"
+   },
+   {
+    "bestand": "data/netto_breinkrakers.js",
+    "modus": "breinkrakers",
+    "puzzel_id": "bk-134",
+    "vraag": "q1",
+    "som_oud": "853 − 168 × 20 = 13700"
+   },
+   {
+    "bestand": "puzzels/legendary/selectie.json",
+    "modus": "legendary-ronde1",
+    "puzzel_id": "legendary-a670609451ad",
+    "puzzel_nummer": 89,
+    "vraag": "nr1489",
+    "som_oud": "193 + 660 = 853"
+   }
+  ],
+  "oud_nl": "Hoeveel passagiers kan een Airbus A380 maximaal vervoeren?",
+  "oud_en": "How many passengers can an Airbus A380 carry at most?",
+  "nieuw_nl": "Hoeveel zitplaatsen heeft een Airbus A380 in de dichtste indeling (alleen economyklasse)?",
+  "nieuw_en": "How many seats does an Airbus A380 have in its all-economy layout?",
+  "oud_antwoord": 853,
+  "nieuw_antwoord": 853,
+  "uitleg_nl": "nl-Wikipedia: 544 zitplaatsen in 3 klassen of 853 in alleen economyklasse. Een gebruikelijke indeling met drie klassen heeft 544 plaatsen.",
+  "uitleg_en": "Dutch Wikipedia: 544 seats in three classes or 853 in all-economy. A usual three-class layout has 544 seats.",
+  "bron_url": "https://nl.wikipedia.org/wiki/Airbus_A380",
+  "brongetal_letterlijk": "544 in 3 klassen of 853 alleen economyclass",
+  "bron_geopend": "ja (proef)",
+  "status": "tekst",
+  "reden": "'Maximaal' is hier een definitie; de nieuwe vraag zegt welke indeling. Proefresultaat nr1489."
+ },
+ {
+  "ids": [
+   "nr1378"
+  ],
+  "groep": "proef_zonder_hulpwoord",
+  "vindplaatsen": [
+   {
+    "bestand": "data/netto_race_pool.js",
+    "modus": "race",
+    "puzzel_id": "pool-243",
+    "vraag": "q3",
+    "som_oud": "9 × 10 = 90"
+   }
+  ],
+  "oud_nl": "Hoeveel meter breed mag een voetbalveld maximaal zijn buiten internationale wedstrijden?",
+  "oud_en": "How many metres wide may a football pitch be at most outside international matches?",
+  "nieuw_nl": "Wat is de grootste toegestane breedte van een voetbalveld buiten internationale wedstrijden, in meters?",
+  "nieuw_en": "What is the largest width allowed for a football pitch outside international matches, in metres?",
+  "oud_antwoord": 90,
+  "nieuw_antwoord": 90,
+  "uitleg_nl": "IFAB-spelregels: de breedte ligt tussen 45 en 90 m; bij internationale wedstrijden 64 tot 75 m.",
+  "uitleg_en": "IFAB Laws of the Game: width between 45 and 90 m; for international matches 64 to 75 m.",
+  "bron_url": "https://theifab.com/laws/latest/the-field-of-play/",
+  "brongetal_letterlijk": "minimum 45 m, maximum 90 m",
+  "bron_geopend": "ja (proef)",
+  "status": "tekst",
+  "reden": "'Maximaal' is een definitie; herformulering uit de proef (nr1378)."
+ }
+]

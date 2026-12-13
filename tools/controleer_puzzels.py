@@ -31,6 +31,17 @@ from collections import Counter
 
 import pandas as pd
 
+TIJDGEVOELIGE_INHOUD = re.compile(
+    r'\b(?:age of (?:the )?(?:earth|sun|moon|stars?|universe)|how old (?:is|was) '
+    r'(?:the )?(?:earth|sun|moon|stars?|universe)|big bang|ice ages?|'
+    r'dinosaurs?|evolution(?:ary)?|fossils?|geology)\b|'
+    r'\b(?:million|billion|thousand)(?:s)?(?:\s+of)?\s+years?\b|'
+    r'\b(?:miljoen|miljard|duizend)(?:en)?\s+(?:van\s+)?jaar\b|'
+    r'\b(?:oerknal|ijstijden?|dinosaurussen?|evolutie|fossielen?|geologie)\b|'
+    r'\b(?:mya|myr|gya|gyr)\b|'
+    r'(?:leeftijd|ouderdom)\s+van\s+(?:de\s+)?(?:aarde|zon|maan|sterren?|heelal|universum)|'
+    r'(?:hoe\s+oud\s+is\s+(?:de\s+)?(?:aarde|zon|maan|het\s+heelal|het\s+universum))', re.I)
+
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
@@ -108,6 +119,7 @@ def main():
     # oude reviewblad staan. Vergelijk label, antwoord en NL/EN-bewijs met de
     # selectie, zodat een vergeten gerichte regeneratie daadwerkelijk faalt.
     english = laad('netto_bronnen_en.js')
+    bronnen = laad('netto_bronnen.js')
     for mode in ('library', 'connection'):
         path = os.path.join(WORTEL, 'puzzels', f'{mode}_selectie_20260927.json')
         selection = json.load(open(path, encoding='utf8'))
@@ -195,6 +207,19 @@ def main():
                     fouten['fotobank mist bronvermelding'] += 1
                 if foto.get('url', '').startswith('fotos/assets/') and not os.path.isfile(os.path.join(WORTEL, foto['url'])):
                     fouten['fotobank verwijst naar ontbrekend bestand'] += 1
+
+            tijdgevoelige_labels = []
+            for label in labels:
+                meta = review.get(label, {})
+                bron = bronnen.get(label, {})
+                tijdteksten = (label, meta.get('uitleg', ''), meta.get('uitleg_en', ''),
+                               bron.get('uitleg', ''), english.get(bron.get('uitleg', ''), ''),
+                               bron.get('bron', ''))
+                if any(TIJDGEVOELIGE_INHOUD.search(str(t)) for t in tijdteksten):
+                    tijdgevoelige_labels.append(label)
+            if tijdgevoelige_labels:
+                waarschuwingen['tijdgevoelige inhoud controleren'] += 1
+                print(f"    WAARSCHUWING tijdgevoelige inhoud ({p['id']}): {'; '.join(tijdgevoelige_labels)}")
 
         ops = Counter(p['operator'] for p in ps)
         niv = Counter(p['difficulty'] for p in ps)

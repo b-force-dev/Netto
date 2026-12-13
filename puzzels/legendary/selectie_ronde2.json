@@ -1,0 +1,3411 @@
+{
+  "edition": "legendary-ronde2-2026-11-16",
+  "status": "editorial_candidates_not_published",
+  "requested_count": 30,
+  "shortfall": 0,
+  "selection_policy": "30 nieuwe combinaties; geen vraag uit ronde 1; onafhankelijke onderwerpen en hoogstens één bekend anker per puzzel.",
+  "source_policy": "Alle 90 feiten op 16 november 2026 bij controleerbare bronnen bevestigd. Benaderingen expliciet; antwoorden vooraf gekozen, niet aangepast om sommen te maken. Herstel 12-12-2026: vragen in 24 puzzels vervangen of herschreven zonder hulpwoorden; antwoorden zijn bronwaarden (alleen decimalen op hele getallen).",
+  "quality_policy": "3 strong = legendary; 2 = near-legendary; 1 = normal. Nooit drie normal.",
+  "tier_counts": {
+    "legendary": 8,
+    "near-legendary": 12,
+    "normal": 10
+  },
+  "suggested_daily_window": {
+    "start": "2026-12-16",
+    "end": "2027-01-14",
+    "scheduled": false
+  },
+  "puzzles": [
+    {
+      "questions": [
+        {
+          "id": "r2-115",
+          "question_en": "How long is the Hong Kong–Zhuhai–Macau Bridge system, in kilometres?",
+          "question_nl": "Hoeveel kilometer lang is het brug-tunnelstelsel Hongkong–Zhuhai–Macau?",
+          "answer": 55,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Hong_Kong%E2%80%93Zhuhai%E2%80%93Macau_Bridge",
+          "evidence_nl": "Wikipedia: een brug-tunnelstelsel van 55 kilometer.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Hong_Kong%E2%80%93Zhuhai%E2%80%93Macau_Bridge",
+            "evidence_nl": "Wikipedia: een brug-tunnelstelsel van 55 kilometer."
+          },
+          "quality": "strong",
+          "topic": "hzmb",
+          "semantic_keys": [
+            "hzmb:how long is the hong kong–zhuhai–macau bridge system, in kilometres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-116",
+          "question_en": "How tall is the Atomium in Brussels, in metres?",
+          "question_nl": "Hoeveel meter hoog is het Atomium in Brussel?",
+          "answer": 102,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Atomium",
+          "evidence_nl": "Wikipedia: hoogte 102 m (335 ft).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Atomium",
+            "evidence_nl": "Wikipedia: hoogte 102 m (335 ft)."
+          },
+          "quality": "strong",
+          "topic": "atomium",
+          "semantic_keys": [
+            "atomium:how tall is the atomium in brussels, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-117",
+          "question_en": "How tall is Cologne Cathedral, in metres?",
+          "question_nl": "Hoeveel meter hoog is de Kölner Dom?",
+          "answer": 157,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
+          "evidence_nl": "Wikipedia: hoogte met spits 157,4 m; op hele meters 157.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
+            "evidence_nl": "Wikipedia: hoogte met spits 157,4 m; op hele meters 157.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "cologne",
+          "semantic_keys": [
+            "cologne:how tall is cologne cathedral, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "legendary",
+      "id": "legendary-r2-670bd48c22b6",
+      "number": 1,
+      "status": "editorial_candidate",
+      "original_tier": "legendary",
+      "suggested_daily_date": "2026-12-16",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "55 + 102 = 157",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "nr38",
+          "question_nl": "Hoeveel dagen duurde de Atlantische overtocht van de Mayflower in 1620?",
+          "question_en": "How many days did the Mayflower's Atlantic crossing take in 1620?",
+          "answer": 66,
+          "category": "Geschiedenis",
+          "source_url": "https://plimoth.org/for-students/homework-help/mayflower-and-mayflower-compact",
+          "evidence_nl": "Plimoth Patuxet beschrijft de Atlantische overtocht als een reis van 66 dagen.",
+          "source_status": "verified",
+          "quality": "normal",
+          "quality_reason_nl": "Begrensde schatting of specifiek telanker; conservatief normaal beoordeeld.",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://plimoth.org/for-students/homework-help/mayflower-and-mayflower-compact",
+            "evidence_nl": "Plimoth Patuxet beschrijft de Atlantische overtocht als een reis van 66 dagen."
+          },
+          "topic": "nr38",
+          "semantic_keys": [
+            "nr38:how many days did the mayflower's atlantic crossing take in 1620?"
+          ],
+          "known_anchor": false
+        },
+        {
+          "id": "nr70",
+          "question_nl": "Hoeveel kilogram woog de recordhamburger in Pilsting in 2017?",
+          "question_en": "How much did the record hamburger made in Pilsting in 2017 weigh, in kilograms?",
+          "answer": 1164,
+          "category": "Records en vergelijkingen",
+          "source_url": "https://www.guinnessworldrecords.com/world-records/largest-hamburger",
+          "evidence_nl": "Guinness registreert de Pilsting-hamburger op 9 juli 2017 met 1164,2 kg; op hele kilogrammen 1164.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.guinnessworldrecords.com/world-records/largest-hamburger",
+            "evidence_nl": "Guinness registreert de Pilsting-hamburger op 9 juli 2017 met 1164,2 kg; op hele kilogrammen 1164.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+          },
+          "quality": "strong",
+          "topic": "nr70",
+          "semantic_keys": [
+            "nr70:about how much did the record hamburger made in pilsting in 2017 weigh, in kilograms?"
+          ],
+          "quality_reason_nl": "Voorstelbare nr70-schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "nr865",
+          "question_nl": "Hoeveel kilometer lang is de Rijn?",
+          "question_en": "How long is the Rhine, in kilometres?",
+          "answer": 1230,
+          "category": "Geografie",
+          "source_url": "https://www.iksr.org/fileadmin/user_upload/DKDM/Dokumente/BWP-HWRMP/EN/bwp_En_RMBP_2021_01.pdf",
+          "evidence_nl": "ICPR stroomgebiedbeheerplan 2022–2027, hoofdstuk 1: 1233 km; als globale lengte op tientallen 1230 km.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.iksr.org/fileadmin/user_upload/DKDM/Dokumente/BWP-HWRMP/EN/bwp_En_RMBP_2021_01.pdf",
+            "evidence_nl": "ICPR stroomgebiedbeheerplan 2022–2027, hoofdstuk 1: 1233 km; als globale lengte op tientallen 1230 km.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+          },
+          "quality": "strong",
+          "topic": "nr865",
+          "semantic_keys": [
+            "nr865:about how long is the rhine, in kilometres?"
+          ],
+          "quality_reason_nl": "Voorstelbare nr865-schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "near-legendary",
+      "id": "legendary-r2-e2fc54673c60",
+      "number": 2,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2026-12-17",
+      "risks": [
+        "Benaderde bronwaarden leveren gehele speelantwoorden; de rekensom is exact."
+      ],
+      "calculation": "66 + 1164 = 1230",
+      "play_review": {
+        "decision": "behouden",
+        "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "nr230",
+          "question_nl": "Hoeveel meter hoog is One World Trade Center?",
+          "question_en": "How tall is One World Trade Center, in metres?",
+          "answer": 541,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://dashboard.durst.org/onewtc/wp-content/uploads/sites/10/2026/03/OneWTC_Glossy_2026-02-05.pdf",
+          "evidence_nl": "Eigenaar Durst geeft 1776 voet; maal 0,3048 = 541,3248 m, afgerond 541 m.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://dashboard.durst.org/onewtc/wp-content/uploads/sites/10/2026/03/OneWTC_Glossy_2026-02-05.pdf",
+            "evidence_nl": "Eigenaar Durst geeft 1776 voet; maal 0,3048 = 541,3248 m, afgerond 541 m.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+          },
+          "quality": "strong",
+          "topic": "nr230",
+          "semantic_keys": [
+            "nr230:about how tall is one world trade center, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare nr230-schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-113",
+          "question_en": "How many different people flew on NASA's Space Shuttles?",
+          "question_nl": "Hoeveel verschillende mensen vlogen in NASA's spaceshuttles?",
+          "answer": 355,
+          "category": "Schaal en wereld",
+          "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-space-shuttle-grades-5-8/",
+          "evidence_nl": "NASA: in totaal 355 personen; geen telling van herhaalvluchten.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-space-shuttle-grades-5-8/",
+            "evidence_nl": "NASA: in totaal 355 personen; geen telling van herhaalvluchten."
+          },
+          "quality": "strong",
+          "topic": "shuttle",
+          "semantic_keys": [
+            "shuttle:how many different people flew on nasa's space shuttles?"
+          ],
+          "known_anchor": false,
+          "quality_reason_nl": "Voorstelbare shuttle-schaal; de omvang is zonder specialistische kennis breed onzeker."
+        },
+        {
+          "id": "r2-114",
+          "question_en": "How many steps does the Washington Monument have?",
+          "question_nl": "Hoeveel traptreden heeft het Washington Monument?",
+          "answer": 896,
+          "category": "Schaal en wereld",
+          "source_url": "https://www.nps.gov/places/000/information-panel-washington-the-man-the-monument-the-city.htm",
+          "evidence_nl": "NPS-informatiepaneel: 896 treden.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.nps.gov/places/000/information-panel-washington-the-man-the-monument-the-city.htm",
+            "evidence_nl": "NPS-informatiepaneel: 896 treden."
+          },
+          "quality": "strong",
+          "topic": "washington",
+          "semantic_keys": [
+            "washington:how many steps does the washington monument have?"
+          ],
+          "known_anchor": false,
+          "quality_reason_nl": "Voorstelbare washington-schaal; de omvang is zonder specialistische kennis breed onzeker."
+        }
+      ],
+      "operator": "+",
+      "tier": "legendary",
+      "id": "legendary-r2-45a8dc2ecc1e",
+      "number": 3,
+      "status": "editorial_candidate",
+      "original_tier": "legendary",
+      "suggested_daily_date": "2026-12-18",
+      "risks": [
+        "Benaderde bronwaarden leveren gehele speelantwoorden; de rekensom is exact."
+      ],
+      "calculation": "541 + 355 = 896",
+      "play_review": {
+        "decision": "behouden",
+        "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "nr232",
+          "question_nl": "Hoeveel meter hoog is het Empire State Building inclusief antenne?",
+          "question_en": "How tall is the Empire State Building including its antenna, in metres?",
+          "answer": 443,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://www.esbnyc.com/about/facts-figures",
+          "evidence_nl": "De exploitant geeft 1454 voet / 443 meter inclusief antenne.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.esbnyc.com/about/facts-figures",
+            "evidence_nl": "De exploitant geeft 1454 voet / 443 meter inclusief antenne.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "nr232",
+          "semantic_keys": [
+            "nr232:how tall is the empire state building including its antenna, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-118",
+          "question_en": "How high is the net above the centre of the court in men's volleyball, in centimetres?",
+          "question_nl": "Hoeveel centimeter hoog hangt het net boven het midden van het veld bij volleybal voor mannen?",
+          "answer": 243,
+          "category": "Schaal en wereld",
+          "source_url": "https://en.wikipedia.org/wiki/Volleyball",
+          "evidence_nl": "Wikipedia (regels volleybal): bovenkant van het net 2,43 m voor mannen = 243 cm.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Volleyball",
+            "evidence_nl": "Wikipedia (regels volleybal): bovenkant van het net 2,43 m voor mannen = 243 cm."
+          },
+          "quality": "strong",
+          "topic": "volleyball",
+          "semantic_keys": [
+            "volleyball:how high is the net above the centre of the court in men's volleyball, in centimetres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-119",
+          "question_en": "How many kilometres of passages are mapped in Mammoth Cave?",
+          "question_nl": "Hoeveel kilometer gangenstelsel is er in Mammoth Cave in kaart gebracht?",
+          "answer": 686,
+          "category": "Geografie",
+          "source_url": "https://www.nps.gov/articles/000/exploring-the-worlds-longest-known-cave.htm",
+          "evidence_nl": "NPS: 426 mijl (686 km) in kaart gebracht tot nu toe; het stelsel groeit nog.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://www.nps.gov/articles/000/exploring-the-worlds-longest-known-cave.htm",
+            "evidence_nl": "NPS: 426 mijl (686 km) in kaart gebracht tot nu toe; het stelsel groeit nog."
+          },
+          "quality": "strong",
+          "topic": "mammoth-cave",
+          "semantic_keys": [
+            "mammoth-cave:how many kilometres of passages are mapped in mammoth cave?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "legendary",
+      "id": "legendary-r2-08363a79b651",
+      "number": 4,
+      "status": "editorial_candidate",
+      "original_tier": "legendary",
+      "suggested_daily_date": "2026-12-19",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "443 + 243 = 686",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "nr510",
+          "question_nl": "Hoeveel aardse dagen duurt een jaar op Venus?",
+          "question_en": "How many Earth days does Venus take to orbit the Sun?",
+          "answer": 225,
+          "category": "Sterrenkunde & ruimte",
+          "source_url": "https://science.nasa.gov/venus/venus-facts/",
+          "evidence_nl": "NASA beschrijft 225 aardse dagen per omloop van Venus.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://science.nasa.gov/venus/venus-facts/",
+            "evidence_nl": "NASA beschrijft 225 aardse dagen per omloop van Venus.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "normal",
+          "topic": "nr510",
+          "semantic_keys": [
+            "nr510:how many earth days does venus take to orbit the sun?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-120",
+          "question_en": "How long is the Great Barrier Reef Marine Park along the Queensland coast, in kilometres?",
+          "question_nl": "Hoeveel kilometer lang strekt het Great Barrier Reef Marine Park zich uit langs de kust van Queensland?",
+          "answer": 2300,
+          "category": "Geografie",
+          "source_url": "https://www.gbrmpa.gov.au/learn/reef-facts",
+          "evidence_nl": "Great Barrier Reef Marine Park Authority: het park strekt zich uit over 2300 km langs de kust.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://www.gbrmpa.gov.au/learn/reef-facts",
+            "evidence_nl": "Great Barrier Reef Marine Park Authority: het park strekt zich uit over 2300 km langs de kust."
+          },
+          "quality": "strong",
+          "topic": "great-barrier-reef",
+          "semantic_keys": [
+            "great-barrier-reef:how long is the great barrier reef marine park along the queensland coast, in kilometres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "nr855",
+          "question_nl": "Hoeveel kilometer lang is de Ganges?",
+          "question_en": "How long is the Ganges, in kilometres?",
+          "answer": 2525,
+          "category": "Geografie",
+          "source_url": "https://nmcg.nic.in/courseofganga.aspx",
+          "evidence_nl": "National Mission for Clean Ganga: een loop van 2525 km tot de Golf van Bengalen.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://nmcg.nic.in/courseofganga.aspx",
+            "evidence_nl": "National Mission for Clean Ganga: een loop van 2525 km tot de Golf van Bengalen.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "normal",
+          "topic": "nr855",
+          "semantic_keys": [
+            "nr855:how long is the ganges, in kilometres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "normal",
+      "id": "legendary-r2-a766b18b1a78",
+      "number": 5,
+      "status": "editorial_candidate",
+      "original_tier": "normal",
+      "suggested_daily_date": "2026-12-20",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "225 + 2300 = 2525",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "nr796",
+          "question_nl": "Hoeveel meter hoog is de Sydney Tower?",
+          "question_en": "How tall is Sydney Tower, in metres?",
+          "answer": 309,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://www.sydneytowereye.com.au/explore/explore/about-sydney-tower/",
+          "evidence_nl": "De exploitant geeft 309 meter van de voet tot de spits.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.sydneytowereye.com.au/explore/explore/about-sydney-tower/",
+            "evidence_nl": "De exploitant geeft 309 meter van de voet tot de spits."
+          },
+          "quality": "strong",
+          "topic": "nr796",
+          "semantic_keys": [
+            "nr796:how tall is sydney tower, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare nr796-schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-045",
+          "question_en": "How long is the Statue of Liberty's nose, in centimetres?",
+          "question_nl": "Hoeveel centimeter lang is de neus van het Vrijheidsbeeld?",
+          "answer": 137,
+          "category": "Schaal en wereld",
+          "source_url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+          "evidence_nl": "NPS geeft 1,37 m: 137 cm.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+            "evidence_nl": "NPS geeft 1,37 m: 137 cm.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+          },
+          "quality": "strong",
+          "topic": "liberty",
+          "semantic_keys": [
+            "liberty:about how long is the statue of liberty's nose, in centimetres?"
+          ],
+          "quality_reason_nl": "Voorstelbare liberty-schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "nr266",
+          "question_nl": "Hoeveel kilometer lang is de Grand Canyon?",
+          "question_en": "How long is the Grand Canyon, in kilometres?",
+          "answer": 446,
+          "category": "Geografie",
+          "source_url": "https://www.nps.gov/grca/faqs.htm",
+          "evidence_nl": "NPS: van Lees Ferry tot Grand Wash Cliffs 277 mijl / 446 km langs de rivier.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.nps.gov/grca/faqs.htm",
+            "evidence_nl": "NPS: van Lees Ferry tot Grand Wash Cliffs 277 mijl / 446 km langs de rivier.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+          },
+          "quality": "strong",
+          "topic": "nr266",
+          "semantic_keys": [
+            "nr266:about how long is the grand canyon, in kilometres?"
+          ],
+          "quality_reason_nl": "Voorstelbare nr266-schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "legendary",
+      "id": "legendary-r2-710b8ed752e4",
+      "number": 6,
+      "status": "editorial_candidate",
+      "original_tier": "legendary",
+      "suggested_daily_date": "2026-12-21",
+      "risks": [
+        "Benaderde bronwaarden leveren gehele speelantwoorden; de rekensom is exact."
+      ],
+      "calculation": "309 + 137 = 446",
+      "play_review": {
+        "decision": "behouden",
+        "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "nr686",
+          "question_nl": "Hoeveel uur per dag kan een koala slapen?",
+          "question_en": "How many hours per day can a koala sleep?",
+          "answer": 20,
+          "category": "Dieren",
+          "source_url": "https://animals.sandiegozoo.org/animals/koala",
+          "evidence_nl": "San Diego Zoo beschrijft dat koala’s tot twintig uur per dag slapen.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://animals.sandiegozoo.org/animals/koala",
+            "evidence_nl": "San Diego Zoo beschrijft dat koala’s tot twintig uur per dag slapen.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "normal",
+          "topic": "nr686",
+          "semantic_keys": [
+            "nr686:how many hours per day can a koala sleep?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-121",
+          "question_en": "How long is the Gotthard Base Tunnel, in kilometres?",
+          "question_nl": "Hoeveel kilometer lang is de Gotthard-basistunnel?",
+          "answer": 57,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel",
+          "evidence_nl": "Wikipedia: lengte 57,09 km; op hele kilometers 57.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel",
+            "evidence_nl": "Wikipedia: lengte 57,09 km; op hele kilometers 57.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "gotthard",
+          "semantic_keys": [
+            "gotthard:how long is the gotthard base tunnel, in kilometres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-122",
+          "question_en": "How tall is the Mona Lisa, in centimetres?",
+          "question_nl": "Hoeveel centimeter hoog is de Mona Lisa?",
+          "answer": 77,
+          "category": "Kunst en cultuur",
+          "source_url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "evidence_nl": "Wikipedia: afmetingen 77 cm × 53 cm.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+            "evidence_nl": "Wikipedia: afmetingen 77 cm × 53 cm."
+          },
+          "quality": "strong",
+          "topic": "mona-lisa",
+          "semantic_keys": [
+            "mona-lisa:how tall is the mona lisa, in centimetres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "near-legendary",
+      "id": "legendary-r2-41a91393d3fd",
+      "number": 7,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2026-12-22",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "20 + 57 = 77",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "nr436",
+          "question_nl": "Hoeveel meter hoog was het zandkasteel in Blokhus in 2021?",
+          "question_en": "How tall was the Blokhus sandcastle in 2021, in metres?",
+          "answer": 21,
+          "category": "Records en vergelijkingen",
+          "source_url": "https://www.guinnessworldrecords.com/world-records/tallest-sandcastle",
+          "evidence_nl": "Guinness registreert het zandkasteel in Blokhus op 2 juli 2021 met 21,16 m; op hele meters 21.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.guinnessworldrecords.com/world-records/tallest-sandcastle",
+            "evidence_nl": "Guinness registreert het zandkasteel in Blokhus op 2 juli 2021 met 21,16 m; op hele meters 21.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "nr436",
+          "semantic_keys": [
+            "nr436:how tall was the blokhus sandcastle in 2021, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-123",
+          "question_en": "How tall is the Kuala Lumpur Tower including its antenna, in metres?",
+          "question_nl": "Hoeveel meter hoog is de Kuala Lumpur Tower inclusief antenne?",
+          "answer": 421,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Kuala_Lumpur_Tower",
+          "evidence_nl": "Wikipedia: hoogte met antenne 421 m (1381 ft); het dak van de kapsel ligt op 336,5 m.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Kuala_Lumpur_Tower",
+            "evidence_nl": "Wikipedia: hoogte met antenne 421 m (1381 ft); het dak van de kapsel ligt op 336,5 m."
+          },
+          "quality": "strong",
+          "topic": "kl-tower",
+          "semantic_keys": [
+            "kl-tower:how tall is the kuala lumpur tower including its antenna, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-124",
+          "question_en": "How tall is the Willis Tower in Chicago to its roof, in metres?",
+          "question_nl": "Hoeveel meter hoog is de Willis Tower in Chicago tot aan het dak?",
+          "answer": 442,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Willis_Tower",
+          "evidence_nl": "Wikipedia: architectonische hoogte 1451 ft (442 m); met antennes 527 m. 1451 ft is 442,3 m.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Willis_Tower",
+            "evidence_nl": "Wikipedia: architectonische hoogte 1451 ft (442 m); met antennes 527 m. 1451 ft is 442,3 m.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "willis-tower",
+          "semantic_keys": [
+            "willis-tower:how tall is the willis tower in chicago to its roof, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "legendary",
+      "id": "legendary-r2-cca7a8defb5e",
+      "number": 8,
+      "status": "editorial_candidate",
+      "original_tier": "legendary",
+      "suggested_daily_date": "2026-12-23",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "21 + 421 = 442",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-125",
+          "question_en": "How long is the Afsluitdijk, in kilometres?",
+          "question_nl": "Hoeveel kilometer lang is de Afsluitdijk?",
+          "answer": 32,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Afsluitdijk",
+          "evidence_nl": "Wikipedia: lengte 32 km.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Afsluitdijk",
+            "evidence_nl": "Wikipedia: lengte 32 km."
+          },
+          "quality": "strong",
+          "topic": "afsluitdijk",
+          "semantic_keys": [
+            "afsluitdijk:how long is the afsluitdijk, in kilometres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-126",
+          "question_en": "What is the minimum ageing time of Parmigiano Reggiano, in months?",
+          "question_nl": "Wat is de minimale rijpingstijd van Parmigiano Reggiano, in maanden?",
+          "answer": 12,
+          "category": "Eten & drinken",
+          "source_url": "https://en.wikipedia.org/wiki/Parmigiano-Reggiano",
+          "evidence_nl": "Wikipedia: rijpingstijd minimaal 12 maanden (vecchio 18–24, stravecchio 24–36).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Parmigiano-Reggiano",
+            "evidence_nl": "Wikipedia: rijpingstijd minimaal 12 maanden (vecchio 18–24, stravecchio 24–36)."
+          },
+          "quality": "normal",
+          "topic": "parmigiano",
+          "semantic_keys": [
+            "parmigiano:what is the minimum ageing time of parmigiano reggiano, in months?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-127",
+          "question_en": "How many thousand kilometres is the Moon from Earth on average?",
+          "question_nl": "Hoeveel duizend kilometer is de Maan gemiddeld van de Aarde verwijderd?",
+          "answer": 384,
+          "category": "Sterrenkunde & ruimte",
+          "source_url": "https://science.nasa.gov/moon/facts/",
+          "evidence_nl": "NASA: gemiddelde afstand 238.855 mijl (384.400 km) = 384,4 duizend km; op hele duizendtallen 384.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://science.nasa.gov/moon/facts/",
+            "evidence_nl": "NASA: gemiddelde afstand 238.855 mijl (384.400 km) = 384,4 duizend km; op hele duizendtallen 384.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "moon",
+          "semantic_keys": [
+            "moon:how many thousand kilometres is the moon from earth on average?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "×",
+      "tier": "near-legendary",
+      "id": "legendary-r2-5803c713480a",
+      "number": 9,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2026-12-24",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "32 × 12 = 384",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "nr3",
+          "question_nl": "Hoeveel miljard zenuwcellen bevat het menselijk brein?",
+          "question_en": "How many billion neurons are in the human brain?",
+          "answer": 86,
+          "category": "Biologie & gezondheid",
+          "source_url": "https://www.nih.gov/news-events/nih-research-matters/scientists-build-largest-maps-date-cells-human-brain",
+          "evidence_nl": "NIH beschrijft circa 86 miljard zenuwcellen; dit is een biologisch gemiddelde, geen vast aantal per persoon.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.nih.gov/news-events/nih-research-matters/scientists-build-largest-maps-date-cells-human-brain",
+            "evidence_nl": "NIH beschrijft circa 86 miljard zenuwcellen; dit is een biologisch gemiddelde, geen vast aantal per persoon.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "nr3",
+          "semantic_keys": [
+            "nr3:how many billion neurons are in the human brain?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-128",
+          "question_en": "How many months is an African elephant pregnant?",
+          "question_nl": "Hoeveel maanden duurt de dracht van een Afrikaanse olifant?",
+          "answer": 22,
+          "category": "Dieren",
+          "source_url": "https://en.wikipedia.org/wiki/African_elephant",
+          "evidence_nl": "Wikipedia: kalveren worden geboren na een draagtijd van 22 maanden.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/African_elephant",
+            "evidence_nl": "Wikipedia: kalveren worden geboren na een draagtijd van 22 maanden."
+          },
+          "quality": "normal",
+          "topic": "elephant",
+          "semantic_keys": [
+            "elephant:how many months is an african elephant pregnant?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-129",
+          "question_en": "How wide is a golf hole, in millimetres?",
+          "question_nl": "Hoeveel millimeter breed is een golfhole?",
+          "answer": 108,
+          "category": "Sport",
+          "source_url": "https://www.usga.org/etc/designs/usga/content/rule-book/rule-14253.html",
+          "evidence_nl": "USGA-regelboek: de hole is 4¼ inch (108 mm) breed; 4¼ inch is 107,95 mm.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://www.usga.org/etc/designs/usga/content/rule-book/rule-14253.html",
+            "evidence_nl": "USGA-regelboek: de hole is 4¼ inch (108 mm) breed; 4¼ inch is 107,95 mm.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "golf-hole",
+          "semantic_keys": [
+            "golf-hole:how wide is a golf hole, in millimetres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "near-legendary",
+      "id": "legendary-r2-377c54ea65e2",
+      "number": 10,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2026-12-25",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "86 + 22 = 108",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-130",
+          "question_en": "How tall is the Space Needle in Seattle, in metres?",
+          "question_nl": "Hoeveel meter hoog is de Space Needle in Seattle?",
+          "answer": 184,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Space_Needle",
+          "evidence_nl": "Wikipedia: hoogte 184,404 m (605 ft); op hele meters 184.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Space_Needle",
+            "evidence_nl": "Wikipedia: hoogte 184,404 m (605 ft); op hele meters 184.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "space-needle",
+          "semantic_keys": [
+            "space-needle:how tall is the space needle in seattle, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-131",
+          "question_en": "How wide is the interior of the Pantheon's dome in Rome, in metres?",
+          "question_nl": "Hoeveel meter breed is de binnenkant van de koepel van het Pantheon in Rome?",
+          "answer": 43,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+          "evidence_nl": "Wikipedia: de hoogte tot het oculus en de diameter van de binnencirkel zijn allebei 43 meter.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+            "evidence_nl": "Wikipedia: de hoogte tot het oculus en de diameter van de binnencirkel zijn allebei 43 meter."
+          },
+          "quality": "normal",
+          "topic": "pantheon",
+          "semantic_keys": [
+            "pantheon:how wide is the interior of the pantheon's dome in rome, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-033",
+          "question_en": "How high above the water are the Golden Gate Bridge's towers, in metres?",
+          "question_nl": "Hoeveel meter boven het water zijn de torens van de Golden Gate Bridge?",
+          "answer": 227,
+          "category": "Schaal en wereld",
+          "source_url": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/",
+          "evidence_nl": "Torens boven water: 227 m.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/",
+            "evidence_nl": "Torens boven water: 227 m."
+          },
+          "quality": "strong",
+          "topic": "golden-gate",
+          "semantic_keys": [
+            "golden-gate:how high above the water are the golden gate bridge's towers, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "near-legendary",
+      "id": "legendary-r2-f9ce7359e236",
+      "number": 11,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2026-12-26",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "184 + 43 = 227",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-132",
+          "question_en": "How tall is the Hoover Dam, in metres?",
+          "question_nl": "Hoeveel meter hoog is de Hoover Dam?",
+          "answer": 221,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+          "evidence_nl": "Wikipedia: hoogte 726,4 ft (221,4 m); op hele meters 221.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+            "evidence_nl": "Wikipedia: hoogte 726,4 ft (221,4 m); op hele meters 221.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "hoover-dam",
+          "semantic_keys": [
+            "hoover-dam:how tall is the hoover dam, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-133",
+          "question_en": "How high is the outer wall of the Colosseum in Rome, in metres?",
+          "question_nl": "Hoeveel meter hoog is de buitenmuur van het Colosseum in Rome?",
+          "answer": 48,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Colosseum",
+          "evidence_nl": "Wikipedia: de buitenmuur is 48 meter (157 ft) hoog.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Colosseum",
+            "evidence_nl": "Wikipedia: de buitenmuur is 48 meter (157 ft) hoog."
+          },
+          "quality": "normal",
+          "topic": "colosseum",
+          "semantic_keys": [
+            "colosseum:how high is the outer wall of the colosseum in rome, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-134",
+          "question_en": "How long was the Titanic, in metres?",
+          "question_nl": "Hoeveel meter lang was de Titanic?",
+          "answer": 269,
+          "category": "Geschiedenis",
+          "source_url": "https://en.wikipedia.org/wiki/RMS_Titanic",
+          "evidence_nl": "Wikipedia: lengte 882 ft 9 in (269,1 m); op hele meters 269.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/RMS_Titanic",
+            "evidence_nl": "Wikipedia: lengte 882 ft 9 in (269,1 m); op hele meters 269.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "titanic",
+          "semantic_keys": [
+            "titanic:how long was the titanic, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "near-legendary",
+      "id": "legendary-r2-0c83a7aaea22",
+      "number": 12,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2026-12-27",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "221 + 48 = 269",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-066",
+          "question_en": "How tall is the General Sherman tree, in metres?",
+          "question_nl": "Hoeveel meter hoog is de General Sherman-boom?",
+          "answer": 84,
+          "category": "Schaal en wereld",
+          "source_url": "https://home.nps.gov/seki/learn/nature/sherman.htm",
+          "evidence_nl": "NPS: 83,8 m, afgerond 84.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://home.nps.gov/seki/learn/nature/sherman.htm",
+            "evidence_nl": "NPS: 83,8 m, afgerond 84.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "sherman",
+          "semantic_keys": [
+            "sherman:how tall is the general sherman tree, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-069",
+          "question_en": "How long is the Channel Tunnel, in kilometres?",
+          "question_nl": "Hoeveel kilometer lang is de Kanaaltunnel?",
+          "answer": 50,
+          "category": "Schaal en wereld",
+          "source_url": "https://www.orr.gov.uk/monitoring-regulation/rail/networks/channel-tunnel",
+          "evidence_nl": "De Britse spoorwegtoezichthouder geeft 50 km.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.orr.gov.uk/monitoring-regulation/rail/networks/channel-tunnel",
+            "evidence_nl": "De Britse spoorwegtoezichthouder geeft 50 km.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "channel",
+          "semantic_keys": [
+            "channel:how long is the channel tunnel, in kilometres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-135",
+          "question_en": "How high is the Sydney Harbour Bridge, in metres?",
+          "question_nl": "Hoeveel meter hoog is de Sydney Harbour Bridge?",
+          "answer": 134,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
+          "evidence_nl": "Wikipedia: hoogte 134 m (440 ft).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
+            "evidence_nl": "Wikipedia: hoogte 134 m (440 ft)."
+          },
+          "quality": "strong",
+          "topic": "sydney-bridge",
+          "semantic_keys": [
+            "sydney-bridge:how high is the sydney harbour bridge, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "legendary",
+      "id": "legendary-r2-a5f18963443a",
+      "number": 13,
+      "status": "editorial_candidate",
+      "original_tier": "legendary",
+      "suggested_daily_date": "2026-12-28",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "84 + 50 = 134",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-136",
+          "question_en": "How many metres is the average tidal range in the Bay of Fundy?",
+          "question_nl": "Hoeveel meter bedraagt het gemiddelde verschil tussen eb en vloed in de Fundybaai?",
+          "answer": 16,
+          "category": "Natuur",
+          "source_url": "https://en.wikipedia.org/wiki/Bay_of_Fundy",
+          "evidence_nl": "Wikipedia: gemiddeld ongeveer 16 m (52 ft) getijverschil, het hoogste ter wereld.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Bay_of_Fundy",
+            "evidence_nl": "Wikipedia: gemiddeld ongeveer 16 m (52 ft) getijverschil, het hoogste ter wereld.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "fundy",
+          "semantic_keys": [
+            "fundy:how many metres is the average tidal range in the bay of fundy?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-137",
+          "question_en": "How many million flower bulbs are planted at Keukenhof every year?",
+          "question_nl": "Hoeveel miljoen bloembollen worden er elk jaar in Keukenhof geplant?",
+          "answer": 7,
+          "category": "Natuur",
+          "source_url": "https://en.wikipedia.org/wiki/Keukenhof",
+          "evidence_nl": "Wikipedia (volgens de officiële website): jaarlijks worden 7 miljoen bloembollen geplant.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Keukenhof",
+            "evidence_nl": "Wikipedia (volgens de officiële website): jaarlijks worden 7 miljoen bloembollen geplant."
+          },
+          "quality": "normal",
+          "topic": "keukenhof",
+          "semantic_keys": [
+            "keukenhof:how many million flower bulbs are planted at keukenhof every year?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-138",
+          "question_en": "How tall was Zeus the Great Dane at the shoulder, in centimetres?",
+          "question_nl": "Hoeveel centimeter hoog was de Duitse dog Zeus aan de schouder?",
+          "answer": 112,
+          "category": "Records en vergelijkingen",
+          "source_url": "https://www.guinnessworldrecords.com/world-records/tallest-dog-ever",
+          "evidence_nl": "Guinness: 111,8 cm (44 inch) op 4 oktober 2011; op hele centimeters 112.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://www.guinnessworldrecords.com/world-records/tallest-dog-ever",
+            "evidence_nl": "Guinness: 111,8 cm (44 inch) op 4 oktober 2011; op hele centimeters 112.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "zeus-dog",
+          "semantic_keys": [
+            "zeus-dog:how tall was zeus the great dane at the shoulder, in centimetres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "×",
+      "tier": "near-legendary",
+      "id": "legendary-r2-be8818175a30",
+      "number": 14,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2026-12-29",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "16 × 7 = 112",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-046",
+          "question_en": "How many windows are in the Statue of Liberty's crown?",
+          "question_nl": "Hoeveel ramen zitten in de kroon van het Vrijheidsbeeld?",
+          "answer": 25,
+          "category": "Schaal en wereld",
+          "source_url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+          "evidence_nl": "NPS telt 25 ramen.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+            "evidence_nl": "NPS telt 25 ramen."
+          },
+          "quality": "normal",
+          "topic": "liberty",
+          "semantic_keys": [
+            "liberty:how many windows are in the statue of liberty's crown?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of specifiek telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-075",
+          "question_en": "How fast has a giraffe been recorded running, in kilometres per hour?",
+          "question_nl": "Hoeveel kilometer per uur is de gemeten hardloopsnelheid van een giraffe?",
+          "answer": 56,
+          "category": "Schaal en wereld",
+          "source_url": "https://animals.sandiegozoo.org/animals/giraffe",
+          "evidence_nl": "San Diego Zoo noemt een gemeten record van 56 km/u.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://animals.sandiegozoo.org/animals/giraffe",
+            "evidence_nl": "San Diego Zoo noemt een gemeten record van 56 km/u.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+          },
+          "quality": "normal",
+          "topic": "giraffe",
+          "semantic_keys": [
+            "giraffe:about how fast has a giraffe been recorded running, in kilometres per hour?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of specifiek telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-077",
+          "question_en": "How much does an adult female hippo weigh on average, in kilograms?",
+          "question_nl": "Hoeveel kilogram weegt een volwassen vrouwelijk nijlpaard gemiddeld?",
+          "answer": 1400,
+          "category": "Schaal en wereld",
+          "source_url": "https://animals.sandiegozoo.org/animals/hippo",
+          "evidence_nl": "San Diego Zoo: gemiddeld 1400 kg voor vrouwtjes.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://animals.sandiegozoo.org/animals/hippo",
+            "evidence_nl": "San Diego Zoo: gemiddeld 1400 kg voor vrouwtjes.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+          },
+          "quality": "strong",
+          "topic": "hippo",
+          "semantic_keys": [
+            "hippo:about how much does an adult female hippo weigh on average, in kilograms?"
+          ],
+          "quality_reason_nl": "Voorstelbare hippo-schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "×",
+      "tier": "normal",
+      "id": "legendary-r2-2cfcd77ebd91",
+      "number": 15,
+      "status": "editorial_candidate",
+      "original_tier": "normal",
+      "suggested_daily_date": "2026-12-30",
+      "risks": [
+        "Benaderde bronwaarden leveren gehele speelantwoorden; de rekensom is exact."
+      ],
+      "calculation": "25 × 56 = 1400",
+      "play_review": {
+        "decision": "behouden",
+        "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-139",
+          "question_en": "How long can a blue whale grow, in metres?",
+          "question_nl": "Hoeveel meter lang kan een blauwe vinvis worden?",
+          "answer": 30,
+          "category": "Dieren",
+          "source_url": "https://en.wikipedia.org/wiki/Blue_whale",
+          "evidence_nl": "Wikipedia: grootste bevestigde lengte 29,9–30,5 m; we rekenen met 30.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Blue_whale",
+            "evidence_nl": "Wikipedia: grootste bevestigde lengte 29,9–30,5 m; we rekenen met 30.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "normal",
+          "topic": "blue-whale",
+          "semantic_keys": [
+            "blue-whale:how long can a blue whale grow, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-140",
+          "question_en": "How many million square kilometres is Antarctica?",
+          "question_nl": "Hoeveel miljoen vierkante kilometer groot is Antarctica?",
+          "answer": 14,
+          "category": "Geografie",
+          "source_url": "https://en.wikipedia.org/wiki/Antarctica",
+          "evidence_nl": "Wikipedia: oppervlakte 14.200.000 km²; op hele miljoenen 14.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Antarctica",
+            "evidence_nl": "Wikipedia: oppervlakte 14.200.000 km²; op hele miljoenen 14.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "normal",
+          "topic": "antarctica",
+          "semantic_keys": [
+            "antarctica:how many million square kilometres is antarctica?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-141",
+          "question_en": "How many tonnes does the International Space Station weigh?",
+          "question_nl": "Hoeveel ton weegt het internationale ruimtestation?",
+          "answer": 420,
+          "category": "Sterrenkunde & ruimte",
+          "source_url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+          "evidence_nl": "NASA: massa 925.335 pond (419.725 kg) = 419,7 ton; op hele tonnen 420.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+            "evidence_nl": "NASA: massa 925.335 pond (419.725 kg) = 419,7 ton; op hele tonnen 420.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "iss-mass",
+          "semantic_keys": [
+            "iss-mass:how many tonnes does the international space station weigh?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "×",
+      "tier": "normal",
+      "id": "legendary-r2-d635081b0158",
+      "number": 16,
+      "status": "editorial_candidate",
+      "original_tier": "normal",
+      "suggested_daily_date": "2026-12-31",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "30 × 14 = 420",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-142",
+          "question_en": "How wide is each gate of the Maeslant storm surge barrier, in metres?",
+          "question_nl": "Hoeveel meter breed is elke deur van de Maeslantkering?",
+          "answer": 210,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier",
+          "evidence_nl": "Rijkswaterstaat: 210 m is de breedte van elke deur van de Maeslantkering.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier",
+            "evidence_nl": "Rijkswaterstaat: 210 m is de breedte van elke deur van de Maeslantkering."
+          },
+          "quality": "strong",
+          "topic": "maeslant",
+          "semantic_keys": [
+            "maeslant:how wide is each gate of the maeslant storm surge barrier, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-143",
+          "question_en": "How tall is St Paul's Cathedral in London, in metres?",
+          "question_nl": "Hoeveel meter hoog is St Paul's Cathedral in Londen?",
+          "answer": 111,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/St_Paul%27s_Cathedral",
+          "evidence_nl": "Wikipedia: hoogte 365 ft (111 m).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/St_Paul%27s_Cathedral",
+            "evidence_nl": "Wikipedia: hoogte 365 ft (111 m)."
+          },
+          "quality": "normal",
+          "topic": "stpauls",
+          "semantic_keys": [
+            "stpauls:how tall is st paul's cathedral in london, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-144",
+          "question_en": "How tall is the Burj Al Arab hotel in Dubai, in metres?",
+          "question_nl": "Hoeveel meter hoog is het Burj Al Arab-hotel in Dubai?",
+          "answer": 321,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+          "evidence_nl": "Wikipedia: architectonische hoogte 321 m (1053 ft).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+            "evidence_nl": "Wikipedia: architectonische hoogte 321 m (1053 ft)."
+          },
+          "quality": "normal",
+          "topic": "burj-al-arab",
+          "semantic_keys": [
+            "burj-al-arab:how tall is the burj al arab hotel in dubai, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "normal",
+      "id": "legendary-r2-0c662d2c12e5",
+      "number": 17,
+      "status": "editorial_candidate",
+      "original_tier": "normal",
+      "suggested_daily_date": "2027-01-01",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "210 + 111 = 321",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-145",
+          "question_en": "How many platforms does Grand Central Terminal in New York have?",
+          "question_nl": "Hoeveel perrons heeft Grand Central Terminal in New York?",
+          "answer": 44,
+          "category": "Vervoer",
+          "source_url": "https://en.wikipedia.org/wiki/Grand_Central_Terminal",
+          "evidence_nl": "Wikipedia: 44 perrons, meer dan elk ander station ter wereld.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Grand_Central_Terminal",
+            "evidence_nl": "Wikipedia: 44 perrons, meer dan elk ander station ter wereld."
+          },
+          "quality": "normal",
+          "topic": "grand-central",
+          "semantic_keys": [
+            "grand-central:how many platforms does grand central terminal in new york have?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-146",
+          "question_en": "How tall is Tower Bridge in London, in metres?",
+          "question_nl": "Hoeveel meter hoog is Tower Bridge in Londen?",
+          "answer": 65,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Tower_Bridge",
+          "evidence_nl": "Wikipedia: hoogte 213 ft (65 m).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Tower_Bridge",
+            "evidence_nl": "Wikipedia: hoogte 213 ft (65 m)."
+          },
+          "quality": "normal",
+          "topic": "tower-bridge",
+          "semantic_keys": [
+            "tower-bridge:how tall is tower bridge in london, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-147",
+          "question_en": "How long is the International Space Station from end to end, in metres?",
+          "question_nl": "Hoeveel meter lang is het internationale ruimtestation van begin tot eind?",
+          "answer": 109,
+          "category": "Sterrenkunde & ruimte",
+          "source_url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+          "evidence_nl": "NASA: 356 voet (109 meter) van uiteinde tot uiteinde.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+            "evidence_nl": "NASA: 356 voet (109 meter) van uiteinde tot uiteinde."
+          },
+          "quality": "strong",
+          "topic": "iss-length",
+          "semantic_keys": [
+            "iss-length:how long is the international space station from end to end, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "normal",
+      "id": "legendary-r2-8a5b35addb1a",
+      "number": 18,
+      "status": "editorial_candidate",
+      "original_tier": "normal",
+      "suggested_daily_date": "2027-01-02",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "44 + 65 = 109",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-148",
+          "question_en": "How tall is each president's head on Mount Rushmore, in metres?",
+          "question_nl": "Hoeveel meter hoog is elk presidentenhoofd op Mount Rushmore?",
+          "answer": 18,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Mount_Rushmore",
+          "evidence_nl": "Wikipedia: de hoofden zijn 60 voet (18 m) hoog.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Mount_Rushmore",
+            "evidence_nl": "Wikipedia: de hoofden zijn 60 voet (18 m) hoog."
+          },
+          "quality": "strong",
+          "topic": "mount-rushmore",
+          "semantic_keys": [
+            "mount-rushmore:how tall is each president's head on mount rushmore, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-149",
+          "question_en": "How tall is the Brandenburg Gate in Berlin, in metres?",
+          "question_nl": "Hoeveel meter hoog is de Brandenburger Tor in Berlijn?",
+          "answer": 26,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+          "evidence_nl": "Wikipedia: hoogte 26 m (85 ft).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+            "evidence_nl": "Wikipedia: hoogte 26 m (85 ft)."
+          },
+          "quality": "normal",
+          "topic": "brandenburg-gate",
+          "semantic_keys": [
+            "brandenburg-gate:how tall is the brandenburg gate in berlin, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-150",
+          "question_en": "How tall is the Oriental Pearl Tower in Shanghai including its antenna, in metres?",
+          "question_nl": "Hoeveel meter hoog is de Oriental Pearl Tower in Shanghai inclusief antenne?",
+          "answer": 468,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower",
+          "evidence_nl": "Wikipedia: hoogte met antenne 468 m (1535 ft).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower",
+            "evidence_nl": "Wikipedia: hoogte met antenne 468 m (1535 ft)."
+          },
+          "quality": "strong",
+          "topic": "oriental-pearl",
+          "semantic_keys": [
+            "oriental-pearl:how tall is the oriental pearl tower in shanghai including its antenna, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "×",
+      "tier": "near-legendary",
+      "id": "legendary-r2-eed66e319331",
+      "number": 19,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2027-01-03",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "18 × 26 = 468",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "nr438",
+          "question_nl": "Hoeveel centimeter hoog was Thumbelina op schofthoogte?",
+          "question_en": "How tall was Thumbelina at the shoulder, in centimetres?",
+          "answer": 45,
+          "category": "Records en vergelijkingen",
+          "source_url": "https://www.guinnessworldrecords.com/news/2019/9/meet-the-smallest-horse-in-the-world-thats-shorter-than-a-greyhound-588674",
+          "evidence_nl": "Guinness geeft 44,5 cm schofthoogte voor Thumbelina; op hele centimeters 45.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.guinnessworldrecords.com/news/2019/9/meet-the-smallest-horse-in-the-world-thats-shorter-than-a-greyhound-588674",
+            "evidence_nl": "Guinness geeft 44,5 cm schofthoogte voor Thumbelina; op hele centimeters 45.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "nr438",
+          "semantic_keys": [
+            "nr438:how tall was thumbelina at the shoulder, in centimetres?"
+          ],
+          "known_anchor": false,
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker."
+        },
+        {
+          "id": "r2-151",
+          "question_en": "How long is the Hubble Space Telescope, in metres?",
+          "question_nl": "Hoeveel meter lang is de Hubble-ruimtetelescoop?",
+          "answer": 13,
+          "category": "Sterrenkunde & ruimte",
+          "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+          "evidence_nl": "Wikipedia: afmetingen 13,2 m × 4,2 m; op hele meters 13.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+            "evidence_nl": "Wikipedia: afmetingen 13,2 m × 4,2 m; op hele meters 13.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "normal",
+          "topic": "hubble",
+          "semantic_keys": [
+            "hubble:how long is the hubble space telescope, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-052",
+          "question_en": "How many million kilometres is Mercury from the Sun on average?",
+          "question_nl": "Hoeveel miljoen kilometer is Mercurius gemiddeld van de zon verwijderd?",
+          "answer": 58,
+          "category": "Schaal en wereld",
+          "source_url": "https://science.nasa.gov/mercury/facts/",
+          "evidence_nl": "NASA: gemiddelde afstand 58 miljoen km.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://science.nasa.gov/mercury/facts/",
+            "evidence_nl": "NASA: gemiddelde afstand 58 miljoen km.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "mercury",
+          "semantic_keys": [
+            "mercury:how many million kilometres is mercury from the sun on average?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "near-legendary",
+      "id": "legendary-r2-327222ce48c0",
+      "number": 20,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2027-01-04",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "45 + 13 = 58",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-152",
+          "question_en": "How long were the longest fingernails on a single hand, in metres, with all five nails added together?",
+          "question_nl": "Hoeveel meter lang waren de langste vingernagels aan één hand, alle vijf de nagels bij elkaar?",
+          "answer": 9,
+          "category": "Records en vergelijkingen",
+          "source_url": "https://www.guinnessworldrecords.com/world-records/67701-longest-fingernails-single-hand-ever",
+          "evidence_nl": "Guinness: 909,6 cm samen (Shridhar Chillal); op hele meters 9.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://www.guinnessworldrecords.com/world-records/67701-longest-fingernails-single-hand-ever",
+            "evidence_nl": "Guinness: 909,6 cm samen (Shridhar Chillal); op hele meters 9.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "normal",
+          "topic": "nails",
+          "semantic_keys": [
+            "nails:how long were the longest fingernails on a single hand, in metres, with all five nails added together?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-153",
+          "question_en": "How tall is the Euromast in Rotterdam including its antenna, in metres?",
+          "question_nl": "Hoeveel meter hoog is de Euromast in Rotterdam inclusief antenne?",
+          "answer": 185,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Euromast",
+          "evidence_nl": "Wikipedia: hoogte met antenne 184,6 m; op hele meters 185.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Euromast",
+            "evidence_nl": "Wikipedia: hoogte met antenne 184,6 m; op hele meters 185.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "euromast",
+          "semantic_keys": [
+            "euromast:how tall is the euromast in rotterdam including its antenna, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-154",
+          "question_en": "How many steps does the Eiffel Tower have from the ground to the top?",
+          "question_nl": "Hoeveel treden heeft de Eiffeltoren van de grond tot de top?",
+          "answer": 1665,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://sete.toureiffel.paris/sites/default/files/2024-07/The%20Eiffel%20Tower%20Press%20Kit%20-%20July%202024.pdf",
+          "evidence_nl": "Persmap Eiffeltoren (juli 2024): 1665 treden van de esplanade tot de top; bezoekers mogen er 674 beklimmen.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://sete.toureiffel.paris/sites/default/files/2024-07/The%20Eiffel%20Tower%20Press%20Kit%20-%20July%202024.pdf",
+            "evidence_nl": "Persmap Eiffeltoren (juli 2024): 1665 treden van de esplanade tot de top; bezoekers mogen er 674 beklimmen."
+          },
+          "quality": "strong",
+          "topic": "eiffel-steps",
+          "semantic_keys": [
+            "eiffel-steps:how many steps does the eiffel tower have from the ground to the top?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "×",
+      "tier": "near-legendary",
+      "id": "legendary-r2-c3a5511d194e",
+      "number": 21,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2027-01-05",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "9 × 185 = 1665",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-155",
+          "question_en": "How many thousand spectators fit in Wembley Stadium?",
+          "question_nl": "Hoeveel duizend toeschouwers passen er in Wembley Stadium?",
+          "answer": 90,
+          "category": "Sport",
+          "source_url": "https://en.wikipedia.org/wiki/Wembley_Stadium",
+          "evidence_nl": "Wikipedia: capaciteit 90.000 (voetbal, rugby, boksen); bij concerten 75.000 tot 90.000 zittend plus 25.000 staand.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Wembley_Stadium",
+            "evidence_nl": "Wikipedia: capaciteit 90.000 (voetbal, rugby, boksen); bij concerten 75.000 tot 90.000 zittend plus 25.000 staand."
+          },
+          "quality": "normal",
+          "topic": "wembley",
+          "semantic_keys": [
+            "wembley:how many thousand spectators fit in wembley stadium?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-156",
+          "question_en": "How tall is the Sydney Opera House, in metres?",
+          "question_nl": "Hoeveel meter hoog is het Sydney Opera House?",
+          "answer": 65,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+          "evidence_nl": "Wikipedia: hoogte 65 m (213 ft).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+            "evidence_nl": "Wikipedia: hoogte 65 m (213 ft)."
+          },
+          "quality": "normal",
+          "topic": "opera-house",
+          "semantic_keys": [
+            "opera-house:how tall is the sydney opera house, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-157",
+          "question_en": "How long was the Berlin Wall around West Berlin, in kilometres?",
+          "question_nl": "Hoeveel kilometer lang was de Berlijnse Muur rond West-Berlijn?",
+          "answer": 155,
+          "category": "Geschiedenis",
+          "source_url": "https://berlin.de/mauer/en/history/construction-of-the-berlin-wall/the-wall-in-numbers",
+          "evidence_nl": "Berlin.de: totale lengte van de grens rond West-Berlijn 155 km (43 km binnenstad, 112 km buitenring).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://berlin.de/mauer/en/history/construction-of-the-berlin-wall/the-wall-in-numbers",
+            "evidence_nl": "Berlin.de: totale lengte van de grens rond West-Berlijn 155 km (43 km binnenstad, 112 km buitenring)."
+          },
+          "quality": "strong",
+          "topic": "berlin-wall",
+          "semantic_keys": [
+            "berlin-wall:how long was the berlin wall around west berlin, in kilometres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "normal",
+      "id": "legendary-r2-0fafd7e49822",
+      "number": 22,
+      "status": "editorial_candidate",
+      "original_tier": "normal",
+      "suggested_daily_date": "2027-01-06",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "90 + 65 = 155",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-158",
+          "question_en": "How many full years did Bluey, the oldest dog on record, live?",
+          "question_nl": "Hoeveel volledige jaren leefde Bluey, de oudste hond ooit?",
+          "answer": 29,
+          "category": "Records en vergelijkingen",
+          "source_url": "https://en.wikipedia.org/wiki/Bluey_(long-lived_dog)",
+          "evidence_nl": "Guinness registreert Bluey met 29 jaar en 5 maanden (1910–1939); gevraagd zijn volledige jaren.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Bluey_(long-lived_dog)",
+            "evidence_nl": "Guinness registreert Bluey met 29 jaar en 5 maanden (1910–1939); gevraagd zijn volledige jaren.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "bluey",
+          "semantic_keys": [
+            "bluey:how many full years did bluey, the oldest dog on record, live?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-159b",
+          "question_en": "How many black pentagons are on a classic black-and-white football?",
+          "question_nl": "Hoeveel zwarte vijfhoeken zitten er op een klassieke zwart-witte voetbal?",
+          "answer": 12,
+          "category": "Sport",
+          "source_url": "https://en.wikipedia.org/wiki/Adidas_Telstar",
+          "evidence_nl": "Wikipedia (Adidas Telstar): 32 panelen, waarvan 12 zwarte vijfhoeken en 20 witte zeshoeken.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Adidas_Telstar",
+            "evidence_nl": "Wikipedia (Adidas Telstar): 32 panelen, waarvan 12 zwarte vijfhoeken en 20 witte zeshoeken."
+          },
+          "quality": "normal",
+          "topic": "football-pentagons",
+          "semantic_keys": [
+            "football-pentagons:how many black pentagons are on a classic black-and-white football?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "nr936",
+          "question_nl": "Hoeveel meter steekt Uluru boven de vlakte uit?",
+          "question_en": "How high does Uluru rise above the plain, in metres?",
+          "answer": 348,
+          "category": "Geografie",
+          "source_url": "https://uluru.gov.au/discover/highlights/amazing-facts/",
+          "evidence_nl": "Parks Australia: Uluru steekt 348 m boven de omringende vlakte uit.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://uluru.gov.au/discover/highlights/amazing-facts/",
+            "evidence_nl": "Parks Australia: Uluru steekt 348 m boven de omringende vlakte uit."
+          },
+          "quality": "strong",
+          "topic": "nr936",
+          "semantic_keys": [
+            "nr936:how high does uluru rise above the plain, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "×",
+      "tier": "near-legendary",
+      "id": "legendary-r2-a76084e1bac3",
+      "number": 23,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2027-01-07",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "29 × 12 = 348",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-076",
+          "question_en": "How many months is a hippo pregnant?",
+          "question_nl": "Hoeveel maanden is een nijlpaard drachtig?",
+          "answer": 8,
+          "category": "Schaal en wereld",
+          "source_url": "https://animals.sandiegozoo.org/animals/hippo",
+          "evidence_nl": "San Diego Zoo: acht maanden.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://animals.sandiegozoo.org/animals/hippo",
+            "evidence_nl": "San Diego Zoo: acht maanden."
+          },
+          "quality": "normal",
+          "topic": "hippo",
+          "semantic_keys": [
+            "hippo:how many months is a hippo pregnant?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of specifiek telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-083",
+          "question_en": "How many chicken eggs weigh as much as one ostrich egg?",
+          "question_nl": "Hoeveel kippeneieren wegen samen evenveel als één struisvogelei?",
+          "answer": 24,
+          "category": "Schaal en wereld",
+          "source_url": "https://animals.sandiegozoo.org/animals/ostrich",
+          "evidence_nl": "San Diego Zoo vergelijkt met het gewicht van circa 24 kippeneieren.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://animals.sandiegozoo.org/animals/ostrich",
+            "evidence_nl": "San Diego Zoo vergelijkt met het gewicht van circa 24 kippeneieren.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+          },
+          "quality": "normal",
+          "topic": "ostrich",
+          "semantic_keys": [
+            "ostrich:about how many chicken eggs weigh as much as one ostrich egg?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of specifiek telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-107",
+          "question_en": "How tall is the Gateway Arch, in metres?",
+          "question_nl": "Hoeveel meter hoog is de Gateway Arch?",
+          "answer": 192,
+          "category": "Schaal en wereld",
+          "source_url": "https://home.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm",
+          "evidence_nl": "NPS: 192 m.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://home.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm",
+            "evidence_nl": "NPS: 192 m."
+          },
+          "quality": "strong",
+          "topic": "arch",
+          "semantic_keys": [
+            "arch:how tall is the gateway arch, in metres?"
+          ],
+          "known_anchor": false,
+          "quality_reason_nl": "Voorstelbare arch-schaal; de omvang is zonder specialistische kennis breed onzeker."
+        }
+      ],
+      "operator": "×",
+      "tier": "normal",
+      "id": "legendary-r2-433f2934a53e",
+      "number": 24,
+      "status": "editorial_candidate",
+      "original_tier": "normal",
+      "suggested_daily_date": "2027-01-08",
+      "risks": [
+        "Benaderde bronwaarden leveren gehele speelantwoorden; de rekensom is exact."
+      ],
+      "calculation": "8 × 24 = 192",
+      "play_review": {
+        "decision": "behouden",
+        "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-078",
+          "question_en": "How much can a newborn hippo weigh, in kilograms?",
+          "question_nl": "Hoeveel kilogram kan een pasgeboren nijlpaard wegen?",
+          "answer": 45,
+          "category": "Schaal en wereld",
+          "source_url": "https://animals.sandiegozoo.org/animals/hippo",
+          "evidence_nl": "San Diego Zoo geeft een geboortegewicht van 25 tot 45 kg; bovengrens 45.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://animals.sandiegozoo.org/animals/hippo",
+            "evidence_nl": "San Diego Zoo geeft een geboortegewicht van 25 tot 45 kg; bovengrens 45.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "normal",
+          "topic": "hippo",
+          "semantic_keys": [
+            "hippo:how much can a newborn hippo weigh, in kilograms?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-160",
+          "question_en": "How long is the playing surface of a table tennis table, in centimetres?",
+          "question_nl": "Hoeveel centimeter lang is het speelvlak van een tafeltennistafel?",
+          "answer": 274,
+          "category": "Schaal en wereld",
+          "source_url": "https://en.wikipedia.org/wiki/Table_tennis",
+          "evidence_nl": "Wikipedia (regels tafeltennis): tafel 2,74 m lang = 274 cm.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Table_tennis",
+            "evidence_nl": "Wikipedia (regels tafeltennis): tafel 2,74 m lang = 274 cm."
+          },
+          "quality": "strong",
+          "topic": "table-tennis",
+          "semantic_keys": [
+            "table-tennis:how long is the playing surface of a table tennis table, in centimetres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-161",
+          "question_en": "How tall is the Chrysler Building including its spire, in metres?",
+          "question_nl": "Hoeveel meter hoog is het Chrysler Building inclusief spits?",
+          "answer": 319,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Chrysler_Building",
+          "evidence_nl": "Wikipedia: hoogte met spits 1046 ft (319 m).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Chrysler_Building",
+            "evidence_nl": "Wikipedia: hoogte met spits 1046 ft (319 m)."
+          },
+          "quality": "normal",
+          "topic": "chrysler",
+          "semantic_keys": [
+            "chrysler:how tall is the chrysler building including its spire, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "normal",
+      "id": "legendary-r2-e3a351ddda18",
+      "number": 25,
+      "status": "editorial_candidate",
+      "original_tier": "normal",
+      "suggested_daily_date": "2027-01-09",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "45 + 274 = 319",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-162",
+          "question_en": "How many grams of sugar are in a 330 ml can of Coca-Cola?",
+          "question_nl": "Hoeveel gram suiker zit er in een blikje Coca-Cola van 330 ml?",
+          "answer": 35,
+          "category": "Eten & drinken",
+          "source_url": "https://www.coca-cola.com/ng/en/about-us/faq/how-much-sugar-is-in-cocacola-original-taste",
+          "evidence_nl": "Coca-Cola: 35 g suiker in een blikje van 330 ml (10,6 g per 100 ml).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://www.coca-cola.com/ng/en/about-us/faq/how-much-sugar-is-in-cocacola-original-taste",
+            "evidence_nl": "Coca-Cola: 35 g suiker in een blikje van 330 ml (10,6 g per 100 ml)."
+          },
+          "quality": "normal",
+          "topic": "coke",
+          "semantic_keys": [
+            "coke:how many grams of sugar are in a 330 ml can of coca-cola?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-163",
+          "question_en": "How many tonnes of paint are applied to the Eiffel Tower every seven years?",
+          "question_nl": "Hoeveel ton verf wordt er elke zeven jaar op de Eiffeltoren aangebracht?",
+          "answer": 60,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+          "evidence_nl": "Wikipedia: onderhoud bestaat uit 60 ton verf elke 7 jaar.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+            "evidence_nl": "Wikipedia: onderhoud bestaat uit 60 ton verf elke 7 jaar."
+          },
+          "quality": "normal",
+          "topic": "eiffel-paint",
+          "semantic_keys": [
+            "eiffel-paint:how many tonnes of paint are applied to the eiffel tower every seven years?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "nr523",
+          "question_nl": "Hoeveel kilometer per uur kunnen de sterkste winden op Neptunus bereiken?",
+          "question_en": "How fast can the strongest winds on Neptune blow, in kilometres per hour?",
+          "answer": 2100,
+          "category": "Sterrenkunde & ruimte",
+          "source_url": "https://cnes.fr/en/folders/planet-neptune",
+          "evidence_nl": "CNES beschrijft windsnelheden tot 2100 km/u op Neptunus.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://cnes.fr/en/folders/planet-neptune",
+            "evidence_nl": "CNES beschrijft windsnelheden tot 2100 km/u op Neptunus.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "nr523",
+          "semantic_keys": [
+            "nr523:how fast can the strongest winds on neptune blow, in kilometres per hour?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "×",
+      "tier": "normal",
+      "id": "legendary-r2-2876e14608bb",
+      "number": 26,
+      "status": "editorial_candidate",
+      "original_tier": "normal",
+      "suggested_daily_date": "2027-01-10",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "35 × 60 = 2100",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-164",
+          "question_en": "How high does Old Faithful erupt on average, in metres?",
+          "question_nl": "Hoeveel meter hoog spuit Old Faithful gemiddeld?",
+          "answer": 40,
+          "category": "Natuur",
+          "source_url": "https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+          "evidence_nl": "NPS: gemiddelde hoogte 130 ft (40 m); bereik 106 tot 180 ft.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+            "evidence_nl": "NPS: gemiddelde hoogte 130 ft (40 m); bereik 106 tot 180 ft."
+          },
+          "quality": "normal",
+          "topic": "old-faithful",
+          "semantic_keys": [
+            "old-faithful:how high does old faithful erupt on average, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-165",
+          "question_en": "How tall is the Leaning Tower of Pisa, in metres?",
+          "question_nl": "Hoeveel meter hoog is de Scheve Toren van Pisa?",
+          "answer": 56,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+          "evidence_nl": "Wikipedia: hoogte 55,86 m aan de lage kant en 56,67 m aan de hoge kant; op hele meters 56.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+            "evidence_nl": "Wikipedia: hoogte 55,86 m aan de lage kant en 56,67 m aan de hoge kant; op hele meters 56.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "normal",
+          "topic": "pisa",
+          "semantic_keys": [
+            "pisa:how tall is the leaning tower of pisa, in metres?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-166",
+          "question_en": "How tall is the rebuilt spire of Notre-Dame in Paris, in metres?",
+          "question_nl": "Hoeveel meter hoog is de herbouwde torenspits van Notre-Dame in Parijs?",
+          "answer": 96,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://rebatirnotredamedeparis.fr/en/news/the-spire-of-notre-dame-de-paris-is-reborn",
+          "evidence_nl": "Rebâtir Notre-Dame de Paris: de haan staat op zo’n 96 meter boven de grond; Wikipedia noemt 96 m.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://rebatirnotredamedeparis.fr/en/news/the-spire-of-notre-dame-de-paris-is-reborn",
+            "evidence_nl": "Rebâtir Notre-Dame de Paris: de haan staat op zo’n 96 meter boven de grond; Wikipedia noemt 96 m."
+          },
+          "quality": "strong",
+          "topic": "notre-dame",
+          "semantic_keys": [
+            "notre-dame:how tall is the rebuilt spire of notre-dame in paris, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "normal",
+      "id": "legendary-r2-7f6938c0a768",
+      "number": 27,
+      "status": "editorial_candidate",
+      "original_tier": "normal",
+      "suggested_daily_date": "2027-01-11",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "40 + 56 = 96",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-103",
+          "question_en": "How many glass pieces make up one Elizabeth Tower clock dial?",
+          "question_nl": "Hoeveel stukken glas vormen één wijzerplaat van de Elizabeth Tower?",
+          "answer": 324,
+          "category": "Schaal en wereld",
+          "source_url": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/",
+          "evidence_nl": "Brits parlement: 324 stukken opaalglas per wijzerplaat.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/",
+            "evidence_nl": "Brits parlement: 324 stukken opaalglas per wijzerplaat."
+          },
+          "quality": "strong",
+          "topic": "big-ben",
+          "semantic_keys": [
+            "big-ben:how many glass pieces make up one elizabeth tower clock dial?"
+          ],
+          "known_anchor": false,
+          "quality_reason_nl": "Voorstelbare big-ben-schaal; de omvang is zonder specialistische kennis breed onzeker."
+        },
+        {
+          "id": "r2-108",
+          "question_en": "How many stairs are in each leg of the Gateway Arch?",
+          "question_nl": "Hoeveel traptreden zitten in elke poot van de Gateway Arch?",
+          "answer": 1076,
+          "category": "Schaal en wereld",
+          "source_url": "https://home.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm",
+          "evidence_nl": "NPS: 1076 treden per poot.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://home.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm",
+            "evidence_nl": "NPS: 1076 treden per poot."
+          },
+          "quality": "strong",
+          "topic": "arch",
+          "semantic_keys": [
+            "arch:how many stairs are in each leg of the gateway arch?"
+          ],
+          "known_anchor": false,
+          "quality_reason_nl": "Voorstelbare arch-schaal; de omvang is zonder specialistische kennis breed onzeker."
+        },
+        {
+          "id": "r2-093",
+          "question_en": "How much does a newborn lion cub weigh, in grams?",
+          "question_nl": "Hoeveel gram weegt een pasgeboren leeuwenwelp?",
+          "answer": 1400,
+          "category": "Schaal en wereld",
+          "source_url": "https://animals.sandiegozoo.org/animals/lion",
+          "evidence_nl": "San Diego Zoo: circa 1,4 kg = 1400 gram.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://animals.sandiegozoo.org/animals/lion",
+            "evidence_nl": "San Diego Zoo: circa 1,4 kg = 1400 gram.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+          },
+          "quality": "strong",
+          "topic": "lion",
+          "semantic_keys": [
+            "lion:about how much does a newborn lion cub weigh, in grams?"
+          ],
+          "quality_reason_nl": "Voorstelbare lion-schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "legendary",
+      "id": "legendary-r2-ef6e824d26f6",
+      "number": 28,
+      "status": "editorial_candidate",
+      "original_tier": "legendary",
+      "suggested_daily_date": "2027-01-12",
+      "risks": [
+        "Benaderde bronwaarden leveren gehele speelantwoorden; de rekensom is exact."
+      ],
+      "calculation": "324 + 1076 = 1400",
+      "play_review": {
+        "decision": "behouden",
+        "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-034",
+          "question_en": "How thick is a main cable of the Golden Gate Bridge, in centimetres?",
+          "question_nl": "Hoeveel centimeter dik is een hoofdkabel van de Golden Gate Bridge?",
+          "answer": 92,
+          "category": "Schaal en wereld",
+          "source_url": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/",
+          "evidence_nl": "Diameter inclusief omwikkeling 0,92 m = 92 cm.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/",
+            "evidence_nl": "Diameter inclusief omwikkeling 0,92 m = 92 cm.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "golden-gate",
+          "semantic_keys": [
+            "golden-gate:how thick is a main cable of the golden gate bridge, in centimetres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-167",
+          "question_en": "How tall is the Gherkin in London, in metres?",
+          "question_nl": "Hoeveel meter hoog is The Gherkin in Londen?",
+          "answer": 180,
+          "category": "Gebouwen en infrastructuur",
+          "source_url": "https://en.wikipedia.org/wiki/30_St_Mary_Axe",
+          "evidence_nl": "Wikipedia: dakhoogte 180 m (591 ft).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/30_St_Mary_Axe",
+            "evidence_nl": "Wikipedia: dakhoogte 180 m (591 ft)."
+          },
+          "quality": "strong",
+          "topic": "gherkin",
+          "semantic_keys": [
+            "gherkin:how tall is the gherkin in london, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-071",
+          "question_en": "How much does a giraffe's neck weigh, in kilograms?",
+          "question_nl": "Hoeveel kilogram weegt de nek van een giraffe?",
+          "answer": 272,
+          "category": "Schaal en wereld",
+          "source_url": "https://animals.sandiegozoo.org/animals/giraffe",
+          "evidence_nl": "San Diego Zoo: circa 272 kg.",
+          "source_status": "verified_rounded",
+          "source_review": {
+            "source_status": "verified_rounded",
+            "checked_on": "2026-11-16",
+            "source_url": "https://animals.sandiegozoo.org/animals/giraffe",
+            "evidence_nl": "San Diego Zoo: circa 272 kg.",
+            "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+          },
+          "quality": "strong",
+          "topic": "giraffe",
+          "semantic_keys": [
+            "giraffe:how much does a giraffe's neck weigh, in kilograms?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "legendary",
+      "id": "legendary-r2-efb3a70c0e7d",
+      "number": 29,
+      "status": "editorial_candidate",
+      "original_tier": "legendary",
+      "suggested_daily_date": "2027-01-13",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "92 + 180 = 272",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    },
+    {
+      "questions": [
+        {
+          "id": "r2-168",
+          "question_en": "How many times does the International Space Station orbit Earth in 24 hours?",
+          "question_nl": "Hoe vaak draait het internationale ruimtestation in 24 uur om de Aarde?",
+          "answer": 16,
+          "category": "Sterrenkunde & ruimte",
+          "source_url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+          "evidence_nl": "NASA: in 24 uur maakt het ruimtestation 16 omlopen en ziet 16 zonsopgangen en zonsondergangen.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+            "evidence_nl": "NASA: in 24 uur maakt het ruimtestation 16 omlopen en ziet 16 zonsopgangen en zonsondergangen."
+          },
+          "quality": "normal",
+          "topic": "iss-orbits",
+          "semantic_keys": [
+            "iss-orbits:how many times does the international space station orbit earth in 24 hours?"
+          ],
+          "quality_reason_nl": "Begrensde schatting of bekend telanker; conservatief normaal beoordeeld.",
+          "known_anchor": false
+        },
+        {
+          "id": "r2-169",
+          "question_en": "How deep is Lake Tahoe at its deepest point, in metres?",
+          "question_nl": "Hoeveel meter diep is Lake Tahoe op het diepste punt?",
+          "answer": 501,
+          "category": "Geografie",
+          "source_url": "https://en.wikipedia.org/wiki/Lake_Tahoe",
+          "evidence_nl": "Wikipedia: maximale diepte 1645 ft (501 m).",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-12-12",
+            "source_url": "https://en.wikipedia.org/wiki/Lake_Tahoe",
+            "evidence_nl": "Wikipedia: maximale diepte 1645 ft (501 m)."
+          },
+          "quality": "strong",
+          "topic": "lake-tahoe",
+          "semantic_keys": [
+            "lake-tahoe:how deep is lake tahoe at its deepest point, in metres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        },
+        {
+          "id": "nr345",
+          "question_nl": "Hoeveel centimeter hoog is Michelangelo’s David inclusief gebeeldhouwde basis?",
+          "question_en": "How tall is Michelangelo's David including its carved base, in centimetres?",
+          "answer": 517,
+          "category": "Kunst en cultuur",
+          "source_url": "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/",
+          "evidence_nl": "Het museum geeft 517 cm inclusief de gebeeldhouwde basis.",
+          "source_status": "verified",
+          "source_review": {
+            "source_status": "verified",
+            "checked_on": "2026-11-16",
+            "source_url": "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/",
+            "evidence_nl": "Het museum geeft 517 cm inclusief de gebeeldhouwde basis."
+          },
+          "quality": "strong",
+          "topic": "nr345",
+          "semantic_keys": [
+            "nr345:how tall is michelangelo's david including its carved base, in centimetres?"
+          ],
+          "quality_reason_nl": "Voorstelbare schaal; de omvang is zonder specialistische kennis breed onzeker.",
+          "known_anchor": false
+        }
+      ],
+      "operator": "+",
+      "tier": "near-legendary",
+      "id": "legendary-r2-8569cf61b8fd",
+      "number": 30,
+      "status": "editorial_candidate",
+      "original_tier": "near-legendary",
+      "suggested_daily_date": "2027-01-14",
+      "risks": [
+        "Bronwaarden zijn hele getallen of op hele eenheden afgerond; de rekensom is exact."
+      ],
+      "calculation": "16 + 501 = 517",
+      "play_review": {
+        "decision": "hersteld",
+        "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+      }
+    }
+  ],
+  "editorial_audit": {
+    "review_date": "2026-11-16",
+    "fact_reviews": {
+      "nr936": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://uluru.gov.au/discover/highlights/amazing-facts/",
+        "evidence_nl": "Parks Australia: Uluru steekt 348 m boven de omringende vlakte uit."
+      },
+      "r2-034": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/",
+        "evidence_nl": "Diameter inclusief omwikkeling 0,92 m = 92 cm.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "nr38": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://plimoth.org/for-students/homework-help/mayflower-and-mayflower-compact",
+        "evidence_nl": "Plimoth Patuxet beschrijft de Atlantische overtocht als een reis van 66 dagen."
+      },
+      "nr70": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.guinnessworldrecords.com/world-records/largest-hamburger",
+        "evidence_nl": "Guinness registreert de Pilsting-hamburger op 9 juli 2017 met 1164,2 kg; op hele kilogrammen 1164.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+      },
+      "nr865": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.iksr.org/fileadmin/user_upload/DKDM/Dokumente/BWP-HWRMP/EN/bwp_En_RMBP_2021_01.pdf",
+        "evidence_nl": "ICPR stroomgebiedbeheerplan 2022–2027, hoofdstuk 1: 1233 km; als globale lengte op tientallen 1230 km.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+      },
+      "nr230": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://dashboard.durst.org/onewtc/wp-content/uploads/sites/10/2026/03/OneWTC_Glossy_2026-02-05.pdf",
+        "evidence_nl": "Eigenaar Durst geeft 1776 voet; maal 0,3048 = 541,3248 m, afgerond 541 m.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+      },
+      "r2-113": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-space-shuttle-grades-5-8/",
+        "evidence_nl": "NASA: in totaal 355 personen; geen telling van herhaalvluchten."
+      },
+      "r2-114": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.nps.gov/places/000/information-panel-washington-the-man-the-monument-the-city.htm",
+        "evidence_nl": "NPS-informatiepaneel: 896 treden."
+      },
+      "nr232": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.esbnyc.com/about/facts-figures",
+        "evidence_nl": "De exploitant geeft 1454 voet / 443 meter inclusief antenne.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "nr510": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://science.nasa.gov/venus/venus-facts/",
+        "evidence_nl": "NASA beschrijft 225 aardse dagen per omloop van Venus.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "nr796": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.sydneytowereye.com.au/explore/explore/about-sydney-tower/",
+        "evidence_nl": "De exploitant geeft 309 meter van de voet tot de spits."
+      },
+      "r2-045": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+        "evidence_nl": "NPS geeft 1,37 m: 137 cm.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+      },
+      "nr266": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.nps.gov/grca/faqs.htm",
+        "evidence_nl": "NPS: van Lees Ferry tot Grand Wash Cliffs 277 mijl / 446 km langs de rivier.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+      },
+      "nr686": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://animals.sandiegozoo.org/animals/koala",
+        "evidence_nl": "San Diego Zoo beschrijft dat koala’s tot twintig uur per dag slapen.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "nr436": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.guinnessworldrecords.com/world-records/tallest-sandcastle",
+        "evidence_nl": "Guinness registreert het zandkasteel in Blokhus op 2 juli 2021 met 21,16 m; op hele meters 21.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "nr855": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://nmcg.nic.in/courseofganga.aspx",
+        "evidence_nl": "National Mission for Clean Ganga: een loop van 2525 km tot de Golf van Bengalen.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "nr3": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.nih.gov/news-events/nih-research-matters/scientists-build-largest-maps-date-cells-human-brain",
+        "evidence_nl": "NIH beschrijft circa 86 miljard zenuwcellen; dit is een biologisch gemiddelde, geen vast aantal per persoon.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-033": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/",
+        "evidence_nl": "Torens boven water: 227 m."
+      },
+      "r2-071": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://animals.sandiegozoo.org/animals/giraffe",
+        "evidence_nl": "San Diego Zoo: circa 272 kg.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-066": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://home.nps.gov/seki/learn/nature/sherman.htm",
+        "evidence_nl": "NPS: 83,8 m, afgerond 84.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-046": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+        "evidence_nl": "NPS telt 25 ramen."
+      },
+      "r2-075": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://animals.sandiegozoo.org/animals/giraffe",
+        "evidence_nl": "San Diego Zoo noemt een gemeten record van 56 km/u.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+      },
+      "r2-077": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://animals.sandiegozoo.org/animals/hippo",
+        "evidence_nl": "San Diego Zoo: gemiddeld 1400 kg voor vrouwtjes.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+      },
+      "nr345": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/",
+        "evidence_nl": "Het museum geeft 517 cm inclusief de gebeeldhouwde basis."
+      },
+      "nr438": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.guinnessworldrecords.com/news/2019/9/meet-the-smallest-horse-in-the-world-thats-shorter-than-a-greyhound-588674",
+        "evidence_nl": "Guinness geeft 44,5 cm schofthoogte voor Thumbelina; op hele centimeters 45.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-052": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://science.nasa.gov/mercury/facts/",
+        "evidence_nl": "NASA: gemiddelde afstand 58 miljoen km.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-069": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.orr.gov.uk/monitoring-regulation/rail/networks/channel-tunnel",
+        "evidence_nl": "De Britse spoorwegtoezichthouder geeft 50 km.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-076": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://animals.sandiegozoo.org/animals/hippo",
+        "evidence_nl": "San Diego Zoo: acht maanden."
+      },
+      "r2-083": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://animals.sandiegozoo.org/animals/ostrich",
+        "evidence_nl": "San Diego Zoo vergelijkt met het gewicht van circa 24 kippeneieren.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+      },
+      "r2-107": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://home.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm",
+        "evidence_nl": "NPS: 192 m."
+      },
+      "r2-078": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://animals.sandiegozoo.org/animals/hippo",
+        "evidence_nl": "San Diego Zoo geeft een geboortegewicht van 25 tot 45 kg; bovengrens 45.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "nr523": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://cnes.fr/en/folders/planet-neptune",
+        "evidence_nl": "CNES beschrijft windsnelheden tot 2100 km/u op Neptunus.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-103": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/",
+        "evidence_nl": "Brits parlement: 324 stukken opaalglas per wijzerplaat."
+      },
+      "r2-108": {
+        "source_status": "verified",
+        "checked_on": "2026-11-16",
+        "source_url": "https://home.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm",
+        "evidence_nl": "NPS: 1076 treden per poot."
+      },
+      "r2-093": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-11-16",
+        "source_url": "https://animals.sandiegozoo.org/animals/lion",
+        "evidence_nl": "San Diego Zoo: circa 1,4 kg = 1400 gram.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl. About/ongeveer geeft de benadering aan."
+      },
+      "r2-115": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Hong_Kong%E2%80%93Zhuhai%E2%80%93Macau_Bridge",
+        "evidence_nl": "Wikipedia: een brug-tunnelstelsel van 55 kilometer."
+      },
+      "r2-116": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Atomium",
+        "evidence_nl": "Wikipedia: hoogte 102 m (335 ft)."
+      },
+      "r2-117": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
+        "evidence_nl": "Wikipedia: hoogte met spits 157,4 m; op hele meters 157.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-118": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Volleyball",
+        "evidence_nl": "Wikipedia (regels volleybal): bovenkant van het net 2,43 m voor mannen = 243 cm."
+      },
+      "r2-119": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://www.nps.gov/articles/000/exploring-the-worlds-longest-known-cave.htm",
+        "evidence_nl": "NPS: 426 mijl (686 km) in kaart gebracht tot nu toe; het stelsel groeit nog."
+      },
+      "r2-120": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://www.gbrmpa.gov.au/learn/reef-facts",
+        "evidence_nl": "Great Barrier Reef Marine Park Authority: het park strekt zich uit over 2300 km langs de kust."
+      },
+      "r2-121": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel",
+        "evidence_nl": "Wikipedia: lengte 57,09 km; op hele kilometers 57.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-122": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+        "evidence_nl": "Wikipedia: afmetingen 77 cm × 53 cm."
+      },
+      "r2-123": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Kuala_Lumpur_Tower",
+        "evidence_nl": "Wikipedia: hoogte met antenne 421 m (1381 ft); het dak van de kapsel ligt op 336,5 m."
+      },
+      "r2-124": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Willis_Tower",
+        "evidence_nl": "Wikipedia: architectonische hoogte 1451 ft (442 m); met antennes 527 m. 1451 ft is 442,3 m.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-125": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Afsluitdijk",
+        "evidence_nl": "Wikipedia: lengte 32 km."
+      },
+      "r2-126": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Parmigiano-Reggiano",
+        "evidence_nl": "Wikipedia: rijpingstijd minimaal 12 maanden (vecchio 18–24, stravecchio 24–36)."
+      },
+      "r2-127": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://science.nasa.gov/moon/facts/",
+        "evidence_nl": "NASA: gemiddelde afstand 238.855 mijl (384.400 km) = 384,4 duizend km; op hele duizendtallen 384.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-128": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/African_elephant",
+        "evidence_nl": "Wikipedia: kalveren worden geboren na een draagtijd van 22 maanden."
+      },
+      "r2-129": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://www.usga.org/etc/designs/usga/content/rule-book/rule-14253.html",
+        "evidence_nl": "USGA-regelboek: de hole is 4¼ inch (108 mm) breed; 4¼ inch is 107,95 mm.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-130": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Space_Needle",
+        "evidence_nl": "Wikipedia: hoogte 184,404 m (605 ft); op hele meters 184.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-131": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+        "evidence_nl": "Wikipedia: de hoogte tot het oculus en de diameter van de binnencirkel zijn allebei 43 meter."
+      },
+      "r2-132": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+        "evidence_nl": "Wikipedia: hoogte 726,4 ft (221,4 m); op hele meters 221.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-133": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Colosseum",
+        "evidence_nl": "Wikipedia: de buitenmuur is 48 meter (157 ft) hoog."
+      },
+      "r2-134": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/RMS_Titanic",
+        "evidence_nl": "Wikipedia: lengte 882 ft 9 in (269,1 m); op hele meters 269.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-135": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
+        "evidence_nl": "Wikipedia: hoogte 134 m (440 ft)."
+      },
+      "r2-136": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Bay_of_Fundy",
+        "evidence_nl": "Wikipedia: gemiddeld ongeveer 16 m (52 ft) getijverschil, het hoogste ter wereld.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-137": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Keukenhof",
+        "evidence_nl": "Wikipedia (volgens de officiële website): jaarlijks worden 7 miljoen bloembollen geplant."
+      },
+      "r2-138": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://www.guinnessworldrecords.com/world-records/tallest-dog-ever",
+        "evidence_nl": "Guinness: 111,8 cm (44 inch) op 4 oktober 2011; op hele centimeters 112.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-139": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Blue_whale",
+        "evidence_nl": "Wikipedia: grootste bevestigde lengte 29,9–30,5 m; we rekenen met 30.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-140": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Antarctica",
+        "evidence_nl": "Wikipedia: oppervlakte 14.200.000 km²; op hele miljoenen 14.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-141": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+        "evidence_nl": "NASA: massa 925.335 pond (419.725 kg) = 419,7 ton; op hele tonnen 420.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-142": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier",
+        "evidence_nl": "Rijkswaterstaat: 210 m is de breedte van elke deur van de Maeslantkering."
+      },
+      "r2-143": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/St_Paul%27s_Cathedral",
+        "evidence_nl": "Wikipedia: hoogte 365 ft (111 m)."
+      },
+      "r2-144": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+        "evidence_nl": "Wikipedia: architectonische hoogte 321 m (1053 ft)."
+      },
+      "r2-145": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Grand_Central_Terminal",
+        "evidence_nl": "Wikipedia: 44 perrons, meer dan elk ander station ter wereld."
+      },
+      "r2-146": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Tower_Bridge",
+        "evidence_nl": "Wikipedia: hoogte 213 ft (65 m)."
+      },
+      "r2-147": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+        "evidence_nl": "NASA: 356 voet (109 meter) van uiteinde tot uiteinde."
+      },
+      "r2-148": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Mount_Rushmore",
+        "evidence_nl": "Wikipedia: de hoofden zijn 60 voet (18 m) hoog."
+      },
+      "r2-149": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+        "evidence_nl": "Wikipedia: hoogte 26 m (85 ft)."
+      },
+      "r2-150": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower",
+        "evidence_nl": "Wikipedia: hoogte met antenne 468 m (1535 ft)."
+      },
+      "r2-151": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+        "evidence_nl": "Wikipedia: afmetingen 13,2 m × 4,2 m; op hele meters 13.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-152": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://www.guinnessworldrecords.com/world-records/67701-longest-fingernails-single-hand-ever",
+        "evidence_nl": "Guinness: 909,6 cm samen (Shridhar Chillal); op hele meters 9.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-153": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Euromast",
+        "evidence_nl": "Wikipedia: hoogte met antenne 184,6 m; op hele meters 185.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-154": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://sete.toureiffel.paris/sites/default/files/2024-07/The%20Eiffel%20Tower%20Press%20Kit%20-%20July%202024.pdf",
+        "evidence_nl": "Persmap Eiffeltoren (juli 2024): 1665 treden van de esplanade tot de top; bezoekers mogen er 674 beklimmen."
+      },
+      "r2-155": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Wembley_Stadium",
+        "evidence_nl": "Wikipedia: capaciteit 90.000 (voetbal, rugby, boksen); bij concerten 75.000 tot 90.000 zittend plus 25.000 staand."
+      },
+      "r2-156": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+        "evidence_nl": "Wikipedia: hoogte 65 m (213 ft)."
+      },
+      "r2-157": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://berlin.de/mauer/en/history/construction-of-the-berlin-wall/the-wall-in-numbers",
+        "evidence_nl": "Berlin.de: totale lengte van de grens rond West-Berlijn 155 km (43 km binnenstad, 112 km buitenring)."
+      },
+      "r2-158": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Bluey_(long-lived_dog)",
+        "evidence_nl": "Guinness registreert Bluey met 29 jaar en 5 maanden (1910–1939); gevraagd zijn volledige jaren.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-159b": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Adidas_Telstar",
+        "evidence_nl": "Wikipedia (Adidas Telstar): 32 panelen, waarvan 12 zwarte vijfhoeken en 20 witte zeshoeken."
+      },
+      "r2-160": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Table_tennis",
+        "evidence_nl": "Wikipedia (regels tafeltennis): tafel 2,74 m lang = 274 cm."
+      },
+      "r2-161": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Chrysler_Building",
+        "evidence_nl": "Wikipedia: hoogte met spits 1046 ft (319 m)."
+      },
+      "r2-162": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://www.coca-cola.com/ng/en/about-us/faq/how-much-sugar-is-in-cocacola-original-taste",
+        "evidence_nl": "Coca-Cola: 35 g suiker in een blikje van 330 ml (10,6 g per 100 ml)."
+      },
+      "r2-163": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+        "evidence_nl": "Wikipedia: onderhoud bestaat uit 60 ton verf elke 7 jaar."
+      },
+      "r2-164": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+        "evidence_nl": "NPS: gemiddelde hoogte 130 ft (40 m); bereik 106 tot 180 ft."
+      },
+      "r2-165": {
+        "source_status": "verified_rounded",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+        "evidence_nl": "Wikipedia: hoogte 55,86 m aan de lage kant en 56,67 m aan de hoge kant; op hele meters 56.",
+        "rounding_nl": "Geheel speelantwoord; bronwaarde en omrekening staan in evidence_nl."
+      },
+      "r2-166": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://rebatirnotredamedeparis.fr/en/news/the-spire-of-notre-dame-de-paris-is-reborn",
+        "evidence_nl": "Rebâtir Notre-Dame de Paris: de haan staat op zo’n 96 meter boven de grond; Wikipedia noemt 96 m."
+      },
+      "r2-167": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/30_St_Mary_Axe",
+        "evidence_nl": "Wikipedia: dakhoogte 180 m (591 ft)."
+      },
+      "r2-168": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+        "evidence_nl": "NASA: in 24 uur maakt het ruimtestation 16 omlopen en ziet 16 zonsopgangen en zonsondergangen."
+      },
+      "r2-169": {
+        "source_status": "verified",
+        "checked_on": "2026-12-12",
+        "source_url": "https://en.wikipedia.org/wiki/Lake_Tahoe",
+        "evidence_nl": "Wikipedia: maximale diepte 1645 ft (501 m)."
+      }
+    },
+    "confirmed_facts": 90
+  },
+  "player_review": {
+    "1": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "2": {
+      "decision": "behouden",
+      "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+    },
+    "3": {
+      "decision": "behouden",
+      "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+    },
+    "4": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "5": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "6": {
+      "decision": "behouden",
+      "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+    },
+    "7": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "8": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "9": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "10": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "11": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "12": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "13": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "14": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "15": {
+      "decision": "behouden",
+      "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+    },
+    "16": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "17": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "18": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "19": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "20": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "21": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "22": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "23": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "24": {
+      "decision": "behouden",
+      "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+    },
+    "25": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "26": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "27": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "28": {
+      "decision": "behouden",
+      "reason_nl": "Drie afzonderlijke feiten; geen twee algemene weetjes. Elke vraag biedt een zelfstandig beeld. Ook met één anker blijven twee schattingen over."
+    },
+    "29": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    },
+    "30": {
+      "decision": "hersteld",
+      "reason_nl": "Herstel na blinde spelersreview van 12-12-2026: zwakke of te bekende vragen vervangen door bronbevestigde vragen; de som blijft exact en de tier blijft gelijk."
+    }
+  }
+}

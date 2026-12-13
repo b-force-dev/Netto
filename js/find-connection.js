@@ -592,52 +592,24 @@ function submitConnection() {
   // De normale review wordt hergebruikt, in de door de speler gekozen volgorde.
   const ordered = { categories: result.categories };
   state.order.forEach((i, position) => { ordered['q' + (position + 1) + '_label'] = state.puzzle['q' + (i + 1) + '_label']; });
-  renderPuzzleReview('bk', ordered, result.guesses, result.answers, factor);
-  const connection = document.createElement('section'); connection.className = 'connection-verdict';
-  connection.classList.toggle('is-correct', correct);
-  const title = document.createElement('h2'); title.textContent = correct ? statsCopy('✓ Verband gevonden!', '✓ Connection found!') : statsCopy('✗ Verband niet gevonden', '✗ Connection not found');
-  const equation = document.createElement('p');
-  equation.textContent = (correct ? '' : statsCopy('Jouw verband: ', 'Your connection: '))
-    + fmt(result.answers[0]) + ' ' + state.operator + ' ' + fmt(result.answers[1]) + (correct ? ' = ' : ' ≠ ') + fmt(result.answers[2]);
-  connection.append(title, equation);
-  let solutionText = '';
-  if (!correct) {
-    const solution = validConnections(answers)[0];
-    const [a, b, c] = solution.order.map(i => fmt(answers[i]));
-    solutionText = a + ' ' + solution.operator + ' ' + b + ' = ' + c;
-    const reveal = document.createElement('p');
-    reveal.textContent = statsCopy('Het verband: ', 'The connection: ') + solutionText;
-    connection.append(reveal);
-  }
-  const detail = document.createElement('p');
-  detail.className = 'connection-verdict-detail';
-  detail.textContent = previous
-    ? statsCopy('Oefenronde: factor ' + factor.toLocaleString(nettoNumberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '×. Je score blijft ' + previous.factor.toLocaleString(nettoNumberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '×.',
-                'Practice round: factor ' + factor.toLocaleString(nettoNumberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '×. Your score stays ' + previous.factor.toLocaleString(nettoNumberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '×.')
-    : '';
-  if (detail.textContent) connection.append(detail);
-  connection.append(NettoShare.connectionButton(state.puzzle, result));
-  connection.tabIndex = -1;
-  connection.setAttribute('aria-labelledby', 'connectionVerdictTitle');
-  title.id = 'connectionVerdictTitle';
-  const lijst = document.getElementById('bkQuestionList');
-  // Rustige uitslag: het oordeel en de score in beeld, de nabespreking per
-  // vraag achter één tik.
-  const kaarten = [...lijst.querySelectorAll('.puzzle-review-question')];
-  if (kaarten.length) {
-    const meer = document.createElement('details');
-    meer.className = 'connection-review-more';
-    const kop = document.createElement('summary');
-    kop.textContent = statsCopy('Antwoorden & bronnen', 'Answers & sources');
-    kaarten[0].before(meer);
-    meer.append(kop, ...kaarten);
-  }
-  lijst.prepend(connection);
+  const solution = validConnections(answers)[0];
+  const truthOrder = solution.order.map(i => state.order.indexOf(i));
+  renderPuzzleReview('bk', ordered, result.guesses, result.answers, factor, null, {
+    operator: solution.operator,
+    guessOperator: state.operator,
+    connectorOperator: state.operator,
+    truthOrder,
+    suppressComputed: true,
+    onDone: () => {
+      requestAnimationFrame(() => {
+        const next = document.getElementById('bkSubmitButton');
+        next?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+        next?.focus({ preventScroll: true });
+      });
+    }
+  });
   feedback.textContent = '';
-  document.getElementById('connectionAnnouncement').textContent = (correct
-    ? statsCopy('Verband gevonden. ', 'Connection found. ') + equation.textContent
-    : statsCopy('Verband niet gevonden. Het verband is ', 'Connection not found. The connection is ') + solutionText)
-    + '. ' + statsCopy('Gemiddelde factor ', 'Average factor ') + factor.toLocaleString(nettoNumberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '×.';
+  document.getElementById('connectionAnnouncement').textContent = statsCopy('Antwoorden getoond.', 'Answers shown.');
   document.getElementById('connectionSkip').hidden = true;
   const liveFormula = document.getElementById('connectionLiveFormula');
   if (liveFormula) liveFormula.style.display = 'none';
@@ -647,7 +619,6 @@ function submitConnection() {
     : statsCopy('Alles gespeeld · naar het overzicht', 'All played · back to overview');
   if (result.exact || (correct && !previous)) launchConfetti();
   document.getElementById('breinkrakersScreen').scrollTop = 0;
-  connection.focus({ preventScroll: true });
 }
 
 // Oude routes en integraties blijven werken, zonder de oude vier-vragenmodus te laden.

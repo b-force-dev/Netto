@@ -1,0 +1,1859 @@
+{
+  "theme": "Geschiedenis en reizen",
+  "checked_on": "2026-12-12",
+  "source_note": "De zoeker heeft de antwoorden op 12 december 2026 op de genoemde Wikipedia-pagina gecontroleerd. In evidence_nl staat de bronzin of het brongetal. Daarna is elk antwoord onafhankelijk gekeurd: het oordeel staat per vraag en per puzzel in het veld keuring, de samenvatting in docs/audit/keuring_geschiedenis_reizen_20261212.md. Bij omrekening (minuten bij Lindbergh) of afronding van decimalen (Nullarbor, Earhart) staat de bronwaarde erbij; de vraag noemt de eenheid waarin het hele getal wordt gevraagd.",
+  "questions": [
+    {
+      "id": "montgolfier-flight-minutes",
+      "question_en": "How many minutes did the first free flight of a hot-air balloon with people on board last in 1783?",
+      "question_nl": "Hoeveel minuten duurde de eerste vrije vlucht van een heteluchtballon met mensen aan boord in 1783?",
+      "answer": 25,
+      "unit": "minuten",
+      "category": "Luchtvaart",
+      "why_uncertain": "Een ballonvlucht over Parijs in 1783 is beroemd, maar hoe lang mensen toen in de lucht bleven is moeilijk te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Montgolfier_brothers",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'On 21 November 1783, the first free flight ... They flew about 900 metres above Paris for a distance of nine kilometers. After 25 minutes, the balloon landed.'",
+      "explanation_en": "In the first free flight with people the balloon covered nine kilometres in 25 minutes.",
+      "explanation_nl": "Bij de eerste vrije vlucht met mensen legde de ballon negen kilometer af in 25 minuten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "After 25 minutes, the balloon landed between the windmills, outside the city ramparts",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Voorstelbaar (een ballonvaart boven Parijs) en lastig te raden. De pagina noemt ook twee eerdere vluchten zonder mensen, van 10 en 8 minuten; de vraag zegt duidelijk dat het om de vlucht met mensen gaat.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "kontiki-days",
+      "question_en": "How many days did Thor Heyerdahl's raft Kon-Tiki take to cross the Pacific Ocean in 1947?",
+      "question_nl": "Hoeveel dagen deed Thor Heyerdahls vlot Kon-Tiki in 1947 over de oversteek van de Grote Oceaan?",
+      "answer": 101,
+      "unit": "dagen",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "Een vlot zonder motor over de halve wereld: hoe lang zoiets duurt is lastig in te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Kon-Tiki",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Heyerdahl and five companions sailed the raft for 101 days over 6,900 km (4,300 miles) across the Pacific Ocean'; elders op de pagina: 'in 101 days'.",
+      "explanation_en": "The page gives the distance as 6,900 km in one place and 6,980 km in another, which is why this question asks for the days.",
+      "explanation_nl": "De pagina noemt de afstand op één plek 6.900 km en op een andere 6.980 km; daarom wordt hier naar de dagen gevraagd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "sailed the raft for 101 days over 6,900 km (4,300 miles); verderop: a distance of around 6,980 km (4,340 mi; 3,770 nmi) in 101 days",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat drie keer op de pagina, steeds 101 dagen. De pagina noemt wel twee afstanden (6.900 en 6.980 km). Een vraag naar de afstand kan daarom niet; de vraag naar de dagen wel. Goede keuze van de zoeker.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "mallard-record-mph",
+      "question_en": "How fast did the steam locomotive Mallard go in its world-record run of 1938, in miles per hour?",
+      "question_nl": "Hoe snel reed de stoomlocomotief Mallard bij zijn wereldrecord in 1938, in mijl per uur?",
+      "answer": 126,
+      "unit": "mph",
+      "category": "Treinen en wegen",
+      "why_uncertain": "Het is een record uit 1938 dat nog steeds staat; hoe hard een stoomtrein toen kon, is lastig te raden.",
+      "source_url": "https://en.wikipedia.org/wiki/Mallard_(locomotive)",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'On 3 July 1938, Mallard broke the world speed record for steam locomotives at 126 mph (203 km/h), which still stands today.'",
+      "explanation_en": "Mallard's record of 126 mph is 203 km/h; Wikipedia says it still stands for steam locomotives.",
+      "explanation_nl": "126 mijl per uur is 203 km/u; volgens Wikipedia staat dit record voor stoomlocomotieven nog steeds.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Mallard broke the world speed record for steam locomotives at 126 mph (203 km/h), which still stands today",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat in de inleiding en in het hoofdstuk over het record. De pagina vertelt ook dat destijds 125 mph is gepubliceerd en dat 126 mph maar één seconde is gemeten; 126 mph is het algemeen aanvaarde record en staat op de plaquette van de locomotief. De vraag is in mijl per uur, zoals de bron.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "kiel-canal-km",
+      "question_en": "How long is the Kiel Canal between the North Sea and the Baltic Sea, in kilometres?",
+      "question_nl": "Hoe lang is het Noord-Oostzeekanaal (Kielkanaal) tussen de Noordzee en de Oostzee, in kilometer?",
+      "answer": 98,
+      "unit": "km",
+      "category": "Kanalen en bruggen",
+      "why_uncertain": "Het is een van de drukste kanalen ter wereld, maar veel minder bekend dan Suez of Panama; de lengte is lastig te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Kiel_Canal",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The Kiel Canal ... is a 98-kilometer-long (61 mi) freshwater canal that links the North Sea to the Baltic Sea.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "is a 98-kilometer-long (61 mi) freshwater canal that links the North Sea to the Baltic Sea; infobox: Length 98.26 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (infobox 98,26 km). Klopt, maar het is een gewone lengtevraag over een kanaal dat minder bekend is dan het Suez- of Panamakanaal.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "nellie-bly-days",
+      "question_en": "How many days did journalist Nellie Bly need to travel round the world, racing Jules Verne's 80 days?",
+      "question_nl": "Hoeveel dagen deed journaliste Nellie Bly over haar reis om de wereld, tegen de 80 dagen van Jules Verne?",
+      "answer": 72,
+      "unit": "dagen",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "Iedereen kent de 80 dagen van Jules Verne; wat een echte reiziger toen haalde, is minder bekend.",
+      "source_url": "https://en.wikipedia.org/wiki/Nellie_Bly",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'her record-breaking trip around the world in 72 days in emulation of Jules Verne's fictional character Phileas Fogg'.",
+      "explanation_en": "Bly set out to beat Phileas Fogg, the fictional traveller of Jules Verne's novel Around the World in Eighty Days.",
+      "explanation_nl": "Bly wilde de fictieve Phileas Fogg uit Jules Vernes roman 'In tachtig dagen de wereld rond' verslaan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "her record-breaking trip around the world in 72 days in emulation of Jules Verne's fictional character Phileas Fogg",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Leuk door de link met 'In tachtig dagen de wereld rond': je weet dat het in de buurt van 80 ligt, maar niet aan welke kant.",
+        "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many days did the journalist Nellie Bly need for her record trip round the world?",
+        "nl": "Hoeveel dagen had de journaliste Nellie Bly nodig voor haar recordreis rond de wereld?",
+        "herschreven_op": "2026-12-13"
+      }
+    },
+    {
+      "id": "dagama-crew",
+      "question_en": "How many men sailed with Vasco da Gama when his fleet left Lisbon for India in 1497?",
+      "question_nl": "Hoeveel mannen voeren mee met Vasco da Gama toen zijn vloot in 1497 uit Lissabon vertrok naar India?",
+      "answer": 170,
+      "unit": "mannen",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "Een vloot die de weg naar India zocht klinkt groot, maar de bemanning was kleiner dan je denkt.",
+      "source_url": "https://en.wikipedia.org/wiki/Vasco_da_Gama",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'On 8 July 1497 Vasco da Gama led a fleet of four ships with a crew of 170 men from Lisbon.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "On 8 July 1497 Vasco da Gama led a fleet of four ships with a crew of 170 men from Lisbon",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (één keer). Voorstelbaar, maar lijkt op de sterkere Magellaan-vraag; plan die twee niet samen.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "endurance-crew",
+      "question_en": "How many men were aboard Shackleton's ship Endurance when it was crushed by Antarctic ice?",
+      "question_nl": "Hoeveel mannen zaten er aan boord van Shackletons schip Endurance toen het in het poolijs werd verpletterd?",
+      "answer": 28,
+      "unit": "mannen",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "De tocht van Shackleton is beroemd, maar de omvang van de groep die vastzat in het ijs is niet algemeen bekend.",
+      "source_url": "https://en.wikipedia.org/wiki/Endurance_(1912_ship)",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The crew of Endurance on her final voyage was made up of the 28 men, including Sir Ernest Shackleton'.",
+      "explanation_en": "Shackleton sailed with a crew of 27 men, which makes 28 in all. A ship's cat and 69 sledge dogs came along too.",
+      "explanation_nl": "Shackleton voer met een bemanning van 27 man; samen zijn dat er 28. Er gingen ook een scheepskat en 69 sledehonden mee.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The crew of Endurance on her final voyage was made up of the 28 men, including Sir Ernest Shackleton; inleiding: Sir Ernest Shackleton and a crew of 27 men",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. 'Ernest Shackleton meegerekend' is een telwijze in de vraag. De vraag vraagt nu naar alle mannen aan boord van Shackletons schip; dan telt hij vanzelf mee. De telwijze (27 man plus Shackleton) staat in de uitleg.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many men, Ernest Shackleton included, were on board the ship Endurance on its final voyage?",
+          "question_nl": "Hoeveel mannen, Ernest Shackleton meegerekend, zaten er op het schip Endurance tijdens zijn laatste reis?"
+        }
+      },
+      "vorige_vraag": {
+        "en": "How many men were on board Ernest Shackleton's ship Endurance on its final voyage?",
+        "nl": "Hoeveel mannen waren er aan boord van Ernest Shackletons schip Endurance tijdens de laatste reis?",
+        "herschreven_op": "2026-12-13"
+      }
+    },
+    {
+      "id": "marco-polo-years-away",
+      "question_en": "How many years was Marco Polo away from Venice on his travels in Asia?",
+      "question_nl": "Hoeveel jaar was Marco Polo weg uit Venetië op zijn reis door Azië?",
+      "answer": 24,
+      "unit": "jaar",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "Zijn reis is beroemd, maar hoe lang hij wegbleef is minder bekend.",
+      "source_url": "https://en.wikipedia.org/wiki/Marco_Polo",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'They returned to Venice in 1295, after 24 years, with many riches and treasures.'",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "They returned to Venice in 1295, after 24 years, with many riches and treasures; inleiding: returning home after 24 years",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat twee keer op de pagina (vertrek 1271, terug 1295). Alleen de Nederlandse zin was dubbelop ('van huis, weg uit Venetië'); die is ingekort. Gewone vraag: een duur in jaren laat weinig schatruimte.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_nl": "Hoeveel jaar was Marco Polo van huis, weg uit Venetië, tijdens zijn reizen door Azië?"
+        }
+      }
+    },
+    {
+      "id": "amundsen-dogs",
+      "question_en": "How many sled dogs did Roald Amundsen and his four companions take when they set out for the South Pole in 1911?",
+      "question_nl": "Hoeveel sledehonden namen Roald Amundsen en zijn vier metgezellen mee toen ze in 1911 naar de Zuidpool vertrokken?",
+      "answer": 52,
+      "unit": "honden",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "Je weet dat hij op honden vertrouwde, maar de omvang van het hondenteam is een verrassend groot getal.",
+      "source_url": "https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'On 19 October 1911 the five men, with four sledges and fifty-two dogs, began their journey.'",
+      "explanation_en": "Only 11 of the 52 dogs were still alive when the party got back to its base at Framheim.",
+      "explanation_nl": "Slechts 11 van de 52 honden leefden nog toen de groep terugkwam bij zijn basis Framheim.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "On 19 October 1911 the five men, with four sledges and fifty-two dogs, began their journey; verderop: Of the 52 dogs that had started in October, 11 had survived",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat twee keer op de pagina. 'De vijf mannen van Amundsen' las alsof het er vijf plus Amundsen waren; de bron bedoelt Amundsen en vier anderen. Vraag daarop aangepast. Voorstelbaar en lastig te raden.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many sled dogs did Roald Amundsen's five men take with them when they set out for the South Pole in 1911?",
+          "question_nl": "Hoeveel sledehonden namen de vijf mannen van Roald Amundsen mee toen ze in 1911 naar de Zuidpool vertrokken?"
+        }
+      }
+    },
+    {
+      "id": "grand-bazaar-streets",
+      "question_en": "How many covered streets does the Grand Bazaar in Istanbul have?",
+      "question_nl": "Hoeveel overdekte straten heeft de Grote Bazaar in Istanbul?",
+      "answer": 61,
+      "unit": "straten",
+      "category": "Steden en landen",
+      "why_uncertain": "Een overdekte markt lijkt één grote hal; dat er tientallen straten onder één dak liggen, is verrassend.",
+      "source_url": "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'with 61 covered streets and over 4,000 shops on a total area of 30,700 m2'.",
+      "explanation_en": "The bazaar also has more than 4,000 shops under its roofs.",
+      "explanation_nl": "Onder de daken van de bazaar zitten ook meer dan 4.000 winkels.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "with 61 covered streets and over 4,000 shops on a total area of 30,700 m2; verderop: 3,000 shops along 61 streets",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat drie keer op de pagina. Voorstelbaar en lastig te raden. Voor de winkels noemt de pagina twee aantallen (meer dan 4.000 en 3.000); dat raakt alleen de uitleg, niet de vraag.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "wright-first-flight-seconds",
+      "question_en": "How many seconds did the first flight of the Wright brothers last?",
+      "question_nl": "Hoeveel seconden duurde de eerste vlucht van de gebroeders Wright?",
+      "answer": 12,
+      "unit": "seconden",
+      "category": "Luchtvaart",
+      "why_uncertain": "Het begin van de luchtvaart is wereldberoemd, maar hoe kort die eerste vlucht was, verrast bijna iedereen.",
+      "source_url": "https://en.wikipedia.org/wiki/Wright_brothers",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The first flight, by Orville at 10:35 am, of 120 feet (37 m) in 12 seconds, at a speed of only 6.8 miles per hour'.",
+      "explanation_en": "The flight covered 120 feet (37 metres).",
+      "explanation_nl": "De vlucht was 120 voet (37 meter) lang.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The first flight, by Orville at 10:35 am, of 120 feet (37 m) in 12 seconds",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duplicaat: 'How many seconds did the first successful powered flight last?' (N38, antwoord 12) staat al in data/netto_frontend_puzzles.js en in puzzels/connection_selectie_20260927.json. Het getal zelf klopt met de bron.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "sphinx-length-m",
+      "question_en": "How long is the Great Sphinx of Giza, from its paws to its tail, in metres?",
+      "question_nl": "Hoe lang is de Grote Sfinx van Gizeh, van de poten tot de staart, in meter?",
+      "answer": 73,
+      "unit": "m",
+      "category": "Oude bouwwerken",
+      "why_uncertain": "Het beeld is overal te zien, maar op foto's is de lengte moeilijk in te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The monument is 73 m (240 ft) long from paw to tail, 20 m (66 ft) high from the base to the top of the head'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The monument is 73 m (240 ft) long from paw to tail, 20 m (66 ft) high from the base to the top of the head; infobox: Length 73 metres",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat in de tekst en in de infobox. Iedereen kent de Sfinx, maar de lengte is lastig te schatten. Er bestaan al vragen over de Sfinx (bouwtijd), maar niet over de lengte.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "trans-siberian-time-zones",
+      "question_en": "Across how many time zones does the Trans-Siberian Railway run between Moscow and Vladivostok?",
+      "question_nl": "Door hoeveel tijdzones rijdt de Trans-Siberische spoorlijn tussen Moskou en Vladivostok?",
+      "answer": 8,
+      "unit": "tijdzones",
+      "category": "Treinen en wegen",
+      "why_uncertain": "De route is beroemd om zijn lengte, maar het aantal tijdzones dat je onderweg passeert, weet bijna niemand.",
+      "source_url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'At a Moscow–Vladivostok track length of 9,289 kilometers (5,772 miles), it spans a record eight time zones.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "At a Moscow–Vladivostok track length of 9,289 kilometers (5,772 miles), it spans a record eight time zones; voetnoot: Moscow is at UTC+3, Vladivostok is at UTC+10; therefore the line passes through 8 time zones",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina. Weinig plezier: klein getal, en wie rekent met het tijdsverschil komt op 7 (UTC+3 tot UTC+10); de bron telt de eerste en de laatste zone allebei mee. Er zijn al veel tijdzonevragen (China, Australië, India, Verenigde Staten). De lengte van de lijn bestaat al als vraag; dit is een ander feit.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "moscow-metro-1935-stations",
+      "question_en": "How many stations did the Moscow Metro have when it opened in 1935?",
+      "question_nl": "Hoeveel stations had de metro van Moskou toen die in 1935 openging?",
+      "answer": 13,
+      "unit": "stations",
+      "category": "Treinen en wegen",
+      "why_uncertain": "De Moskouse metro is nu enorm; hoe klein hij begon, is een verrassend detail.",
+      "source_url": "https://en.wikipedia.org/wiki/Moscow_Metro",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Opened in 1935 with one 11-kilometre (6.8 mi) line and 13 stations'; 'The first line ... was 11 kilometres long and included 13 stations.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Opened in 1935 with one 11-kilometre (6.8 mi) line and 13 stations; verderop: It was 11 kilometres (6.8 mi) long and included 13 stations",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat twee keer op de pagina. Klopt en ligt vast, maar het is een klein getal met weinig verrassing.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "brooklyn-bridge-elephants",
+      "question_en": "How many elephants did circus owner P. T. Barnum parade over the Brooklyn Bridge in 1884?",
+      "question_nl": "Hoeveel olifanten liet circusbaas P.T. Barnum in 1884 over de Brooklyn Bridge lopen?",
+      "answer": 21,
+      "unit": "olifanten",
+      "category": "Geschiedenis",
+      "why_uncertain": "Een brug vol olifanten is moeilijk voor te stellen; hoeveel het er waren, kun je alleen schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'On May 17, 1884, ... Jumbo the elephant, led a parade of 21 elephants over the Brooklyn Bridge.'",
+      "explanation_en": "On 17 May 1884 the elephant Jumbo led the parade. It showed the public that the bridge was safe and advertised Barnum's circus.",
+      "explanation_nl": "Op 17 mei 1884 liep de olifant Jumbo voorop. De optocht liet zien dat de brug veilig was en was reclame voor het circus van Barnum.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "On May 17, 1884, one of the circus master P. T. Barnum's most famous attractions, Jumbo the elephant, led a parade of 21 elephants over the Brooklyn Bridge",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina. Sterk beeld en lastig te raden; legendary-waardig. De precieze dag (17 mei) is uit de vraag gehaald en de circusbaas is erbij gezet: zonder circus is een optocht van olifanten moeilijk te plaatsen.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many elephants were in the parade over the Brooklyn Bridge on 17 May 1884?",
+          "question_nl": "Hoeveel olifanten liepen er op 17 mei 1884 in de optocht over de Brooklyn Bridge?",
+          "explanation_en": "Circus owner P. T. Barnum organised the parade to show the public that the bridge was safe.",
+          "explanation_nl": "Circuseigenaar P.T. Barnum organiseerde de optocht om te laten zien dat de brug veilig was."
+        }
+      }
+    },
+    {
+      "id": "tianmen-road-bends",
+      "question_en": "How many bends does the 11-kilometre road up Tianmen Mountain in China have?",
+      "question_nl": "Hoeveel bochten heeft de weg van 11 kilometer naar de top van de Tianmen-berg in China?",
+      "answer": 99,
+      "unit": "bochten",
+      "category": "Treinen en wegen",
+      "why_uncertain": "Een bergweg met bochten is makkelijk voor te stellen, maar het aantal is veel hoger dan je verwacht.",
+      "source_url": "https://en.wikipedia.org/wiki/Tianmen_Mountain",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'An 11 km (7 mi) road – Tongtian Avenue – with 99 bends also reaches the top of the mountain'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "An 11 km (7 mi) road – Tongtian Avenue – with 99 bends also reaches the top of the mountain",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (één keer). De lengte van de weg in de vraag helpt bij het schatten. Niet samen plannen met de andere bochtenvragen (Trollstigen, Stelvio, en Alpe d'Huez in sport.json).",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "bayeux-tapestry-scenes",
+      "question_en": "Into how many scenes is the Bayeux Tapestry divided?",
+      "question_nl": "In hoeveel taferelen is het Tapijt van Bayeux verdeeld?",
+      "answer": 58,
+      "unit": "taferelen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het borduurwerk is een enorm lang doek, maar hoe het in scènes is opgedeeld is een verborgen detail.",
+      "source_url": "https://en.wikipedia.org/wiki/Bayeux_Tapestry",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The cloth now consists of 58 scenes, all with Medieval Latin tituli.'",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The cloth now consists of 58 scenes; voetnoot: The exact number of scenes is not clearly defined; the Musée de la Tapisserie de Bayeux and the tapestry itself state 58 scenes, although some interpretations regard the tapestry as being divided into 70 scenes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron zegt in een voetnoot zelf dat het aantal taferelen niet vastligt: het museum telt er 58, anderen 70. Een telling die van de indeling afhangt, is geen goede schatvraag. De vraag over de 627 mensenfiguren op hetzelfde tapijt is beter.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "brasilia-build-months",
+      "question_en": "How many months did it take to build the Brazilian capital Brasília?",
+      "question_nl": "Hoeveel maanden duurde het om de Braziliaanse hoofdstad Brasília te bouwen?",
+      "answer": 41,
+      "unit": "maanden",
+      "category": "Steden en landen",
+      "why_uncertain": "Een complete hoofdstad uit het niets is een gigantisch project; hoe snel het ging, is moeilijk te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Brasília was built in 41 months, and was officially inaugurated in 21 April 1960.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Brasília was built in 41 months, and was officially inaugurated in 21 April 1960",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (één keer). Een hele hoofdstad bouwen is voorstelbaar, en de bouwtijd is lastig te raden.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "grand-canal-china-km",
+      "question_en": "How long is the main stem of China's Grand Canal between Beijing and Hangzhou, in kilometres?",
+      "question_nl": "Hoe lang is het hoofdtraject van het Chinese Grote Kanaal tussen Peking en Hangzhou, in kilometer?",
+      "answer": 1776,
+      "unit": "km",
+      "category": "Kanalen en bruggen",
+      "why_uncertain": "Het is het langste door mensen gegraven kanaal ter wereld, maar de lengte is voor veel mensen onbekend.",
+      "source_url": "https://en.wikipedia.org/wiki/Grand_Canal_(China)",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Its current main stem, known as the Jing–Hang Grand Canal, is thought to extend for 1,776 km (1,104 mi) linking Beijing in the north to Hangzhou in the south'.",
+      "explanation_en": "Wikipedia says the main stem 'is thought to extend' this far; over the centuries the canal system has changed its shape.",
+      "explanation_nl": "Volgens Wikipedia wordt aangenomen dat het hoofdtraject zo lang is; het kanaalsysteem is in de loop der eeuwen ook van vorm veranderd.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Its current main stem, known as the Jing–Hang Grand Canal, is thought to extend for 1,776 km (1,104 mi); verderop: The Grand Canal nominally runs between Beijing and Hangzhou over a total length of 1,794 km (1,115 mi)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron noemt twee lengtes voor hetzelfde traject Peking–Hangzhou: 1.776 km in de inleiding ('is thought to') en 1.794 km verderop. Er is dus geen vast brongetal. 'Hoofdtraject' is bovendien een telwijze in de vraag.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "charles-bridge-arches",
+      "question_en": "How many arches does the Charles Bridge in Prague have?",
+      "question_nl": "Hoeveel bogen heeft de Karelsbrug in Praag?",
+      "answer": 16,
+      "unit": "bogen",
+      "category": "Kanalen en bruggen",
+      "why_uncertain": "Je kent de brug misschien van foto's, maar het aantal bogen telt niemand zomaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Charles_Bridge",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'it was built as a bow bridge with 16 arches shielded by ice guards'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "it was built as a bow bridge with 16 arches shielded by ice guards",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (één keer). Bekende brug, maar een klein getal; gewone vraag.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "persian-royal-road-stations",
+      "question_en": "How many posting stations with fresh horses stood along the 2,699-kilometre Royal Road of ancient Persia?",
+      "question_nl": "Hoeveel posthuizen met verse paarden stonden langs de Perzische Koninklijke Weg van 2.699 kilometer?",
+      "answer": 111,
+      "unit": "posthuizen",
+      "category": "Oude bouwwerken",
+      "why_uncertain": "Het was een postroute van duizenden kilometers; het aantal wisselstations is moeilijk in te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Royal_Road",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'It included one hundred and eleven posting stations maintained with a supply of fresh horses'.",
+      "explanation_en": "Mounted couriers were supposed to ride from Susa to Sardis in nine days; on foot the journey took ninety days.",
+      "explanation_nl": "Ruiters moesten de weg van Susa naar Sardis in negen dagen afleggen; te voet duurde de tocht negentig dagen.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "It included one hundred and eleven posting stations maintained with a supply of fresh horses; inleiding: 1,677 miles (2,699 km) from Susa to Sardis",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (uitgeschreven: 'one hundred and eleven'). Bijna niemand kent deze weg, dus zonder de lengte was de vraag niet te schatten. De lengte uit de bron (2.699 km) staat nu in de vraag; dan kun je rekenen met de afstand tussen twee posthuizen.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many posting stations with fresh horses stood along the Persian Royal Road?",
+          "question_nl": "Hoeveel posthuizen met verse paarden stonden er langs de Perzische Koninklijke Weg?",
+          "explanation_en": "Mounted couriers were supposed to ride the 2,699 km from Susa to Sardis in nine days.",
+          "explanation_nl": "Ruiters moesten de 2.699 km van Susa naar Sardis in negen dagen afleggen."
+        }
+      },
+      "vorige_vraag": {
+        "en": "How many posting stations with fresh horses stood along the 2,699-kilometre Royal Road of the Persian Empire?",
+        "nl": "Hoeveel posthuizen met verse paarden stonden er langs de 2.699 kilometer lange Koninklijke Weg van het Perzische Rijk?",
+        "herschreven_op": "2026-12-13"
+      }
+    },
+    {
+      "id": "segovia-aqueduct-arches",
+      "question_en": "How many arches does the Roman aqueduct of Segovia in Spain have?",
+      "question_nl": "Hoeveel bogen heeft het Romeinse aquaduct van Segovia in Spanje?",
+      "answer": 167,
+      "unit": "bogen",
+      "category": "Oude bouwwerken",
+      "why_uncertain": "Het aquaduct is een symbool van de stad, maar het totaal aan bogen is een schaal die je niet zomaar kent.",
+      "source_url": "https://en.wikipedia.org/wiki/Segovia_Aqueduct",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Its elevated section, with its complete arcade of 167 arches'; 'totalling 167 arches in all'.",
+      "explanation_en": "The arcade consists of single and double arches; counted together they make 167.",
+      "explanation_nl": "De boogreeks bestaat uit enkele en dubbele bogen; samen zijn het er 167.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Its elevated section, with its complete arcade of 167 arches; verderop: 75 single arches and 44 double arches (or 88 arches when counted individually), followed by four single arches, totalling 167 arches in all",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat twee keer op de pagina. Voorstelbaar en lastig te raden. De dubbele bogen zijn los geteld (75 + 88 + 4); dat staat in de uitleg.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "antonine-wall-km",
+      "question_en": "How long was the Antonine Wall, the Roman wall north of Hadrian's Wall in Scotland, in kilometres?",
+      "question_nl": "Hoe lang was de Antoninusmuur, de Romeinse muur ten noorden van de Muur van Hadrianus, in kilometer?",
+      "answer": 63,
+      "unit": "km",
+      "category": "Oude bouwwerken",
+      "why_uncertain": "De muur van Hadrianus is bekender; de lengte van de noordelijker muur is veel minder bekend.",
+      "source_url": "https://en.wikipedia.org/wiki/Antonine_Wall",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The wall stretches 63 kilometres (39 miles) from Old Kilpatrick in West Dunbartonshire on the Firth of Clyde to Carriden'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The wall stretches 63 kilometres (39 miles) from Old Kilpatrick in West Dunbartonshire on the Firth of Clyde to Carriden; inleiding: It spanned approximately 63 kilometres (39 miles)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat twee keer op de pagina. Minder bekend dan de Muur van Hadrianus (117 km, al goedgekeurd in wereld_techniek.json); plan die twee niet samen.",
+        "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How long was the Antonine Wall in Scotland, in kilometres?",
+        "nl": "Hoe lang was de Antoninusmuur in Schotland, in kilometer?",
+        "herschreven_op": "2026-12-13"
+      }
+    },
+    {
+      "id": "hms-victory-guns",
+      "question_en": "How many guns did Nelson's flagship HMS Victory carry?",
+      "question_nl": "Hoeveel kanonnen had Nelsons vlaggenschip HMS Victory?",
+      "answer": 104,
+      "unit": "kanonnen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het schip is beroemd, maar de omvang van zijn bewapening is een schaal die je niet zomaar kent.",
+      "source_url": "https://en.wikipedia.org/wiki/HMS_Victory",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'HMS Victory is a 104-gun first-rate wooden sailing ship of the line'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "HMS Victory is a 104-gun first-rate wooden sailing ship of the line; verderop, over Trafalgar: 104 guns in total",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Het schip is ontworpen voor 100 kanonnen en de bewapening is later vaak gewijzigd; als vlaggenschip van Nelson bij Trafalgar waren het er 104. Voorstelbaar en lastig te raden.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "magellan-voyage-survivors",
+      "question_en": "How many men from Magellan's five ships of 1519 completed the voyage round the world?",
+      "question_nl": "Hoeveel mannen van Magellans vijf schepen uit 1519 voltooiden de reis om de wereld?",
+      "answer": 18,
+      "unit": "mannen",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "De eerste reis rond de wereld is beroemd, maar hoe weinig mannen terugkwamen is schokkend.",
+      "source_url": "https://en.wikipedia.org/wiki/Magellan_expedition",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Only 18 men and one ship—the Victoria—completed the circumnavigation'; 'only 18 men out of the original 270 were on board'.",
+      "explanation_en": "About 270 men set out. Magellan himself died in the Philippines in April 1521, before the Victoria came home.",
+      "explanation_nl": "Bij vertrek waren er ongeveer 270 man. Magellan zelf kwam in april 1521 om op de Filipijnen, voordat de Victoria thuiskwam.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Only 18 men and one ship—the Victoria—completed the circumnavigation; verderop: only 18 men out of the original 270 were on board",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "De opgegeven bron-URL bestond niet (HTTP 404: 'Magellán' met accent). De juiste pagina is 'Magellan expedition'; daar staat het getal drie keer. De URL is verbeterd en de uitleg noemt nu ook de ongeveer 270 man bij vertrek. Sterke vraag: bekend verhaal en het antwoord is veel lager dan je denkt. Legendary-waardig.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "source_url": "https://en.wikipedia.org/wiki/Magell%C3%A1n%E2%80%93Elcano_circumnavigation",
+          "explanation_en": "Magellan himself died in the Philippines in April 1521, before the Victoria came home.",
+          "explanation_nl": "Magellan zelf kwam in april 1521 om op de Filipijnen, voordat de Victoria thuiskwam."
+        }
+      },
+      "vorige_vraag": {
+        "en": "Five ships left Spain with Magellan in 1519 to sail round the world. How many men completed the voyage?",
+        "nl": "Vijf schepen vertrokken in 1519 met Magellan uit Spanje om de wereld rond te varen. Hoeveel mannen voltooiden de reis?",
+        "herschreven_op": "2026-12-13"
+      }
+    },
+    {
+      "id": "zheng-he-first-fleet-ships",
+      "question_en": "How many ships sailed on the first voyage of the Chinese admiral Zheng He in 1405?",
+      "question_nl": "Hoeveel schepen voeren er mee op de eerste reis van de Chinese admiraal Zheng He in 1405?",
+      "answer": 317,
+      "unit": "schepen",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "Een Chinese vloot van vóór Columbus is moeilijk voor te stellen; de omvang is een onverwachte schaal.",
+      "source_url": "https://en.wikipedia.org/wiki/Zheng_He",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Zheng He's first voyage departed 11 July 1405, from Suzhou and consisted of a fleet of 317 ships holding almost 28,000 crewmen.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Zheng He's first voyage departed 11 July 1405, from Suzhou and consisted of a fleet of 317 ships holding almost 28,000 crewmen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (één keer, met drie voetnoten). Verrassend groot; goed te schatten als je weet dat het om een hele vloot ging.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "ibn-battuta-km",
+      "question_en": "How many kilometres did Ibn Battuta travel in the 1300s, more than any explorer before modern times?",
+      "question_nl": "Hoeveel kilometer reisde Ibn Battuta in de 14e eeuw, meer dan elke ontdekkingsreiziger vóór de moderne tijd?",
+      "answer": 117000,
+      "unit": "km",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "Hij reisde in de middeleeuwen over land en zee; de totale afstand is moeilijk te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Ibn_Battuta",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Ibn Battuta travelled more than any other explorer in pre-modern history, totalling around 117,000 km (73,000 mi)'.",
+      "explanation_en": "Wikipedia says 'around 117,000 km', which is more than Zheng He (about 50,000 km) and Marco Polo (24,000 km). Ibn Battuta came from Morocco and travelled between 1325 and 1354.",
+      "explanation_nl": "Volgens Wikipedia is het zo'n 117.000 km, meer dan Zheng He (zo'n 50.000 km) en Marco Polo (24.000 km). Ibn Battuta kwam uit Marokko en reisde tussen 1325 en 1354.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "totalling around 117,000 km (73,000 mi), surpassing Zheng He with about 50,000 km (31,000 mi) and Marco Polo with 24,000 km (15,000 mi)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (één keer). De bron zegt 'around': het is een schatting van historici, geen meting. De vraag bevat geen hulpwoord en het antwoord is precies het brongetal; dat het een schatting is, staat in de uitleg. Zo mag het. Goed te schatten en verrassend groot.",
+        "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many kilometres did the Moroccan traveller Ibn Battuta cover on his journeys in total?",
+        "nl": "Hoeveel kilometer legde de Marokkaanse reiziger Ibn Battuta in totaal af op zijn reizen?",
+        "herschreven_op": "2026-12-13"
+      }
+    },
+    {
+      "id": "tour-de-france-1903-km",
+      "question_en": "How long was the route of the first Tour de France in 1903, in kilometres?",
+      "question_nl": "Hoe lang was de route van de eerste Tour de France in 1903, in kilometer?",
+      "answer": 2428,
+      "unit": "km",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "De eerste Tour was in zes lange ritten verdeeld; de totale afstand is moeilijk te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/1903_Tour_de_France",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'It ran from 1 to 19 July in six stages over 2,428 km (1,509 mi)'.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "It ran from 1 to 19 July in six stages over 2,428 km (1,509 mi)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duplicaat: dezelfde vraag met hetzelfde antwoord staat al in feiten/kandidaten/sport.json (tour1903-km, 2.428) en is daar goedgekeurd. Daar hoort hij thuis; hier vervalt hij. Het getal zelf klopt met de bron.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "oregon-trail-miles",
+      "question_en": "How long was the Oregon Trail, in miles?",
+      "question_nl": "Hoe lang was de Oregon Trail, in mijl?",
+      "answer": 2170,
+      "unit": "mijl",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "Kolonisten reisden met huifkarren door een half continent; de afstand is moeilijk in te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Oregon_Trail",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The Oregon Trail was a 2,170-mile (3,490 km) east–west, large-wheeled wagon route and emigrant trail in North America'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Oregon Trail was a 2,170-mile (3,490 km) east–west, large-wheeled wagon route and emigrant trail",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat in de eerste zin van de pagina. Verderop staat ook 'about 2,000 miles' voor de wagenroute van de Missouri tot de Willamette-vallei; dat is een ronde schatting, 2.170 is het precieze getal van de pagina. Vooral bekend bij Amerikaanse spelers; de vraag is in mijl, zoals de bron.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "lindbergh-paris-flight-minutes",
+      "question_en": "How many minutes did Charles Lindbergh's non-stop flight from New York to Paris in 1927 last?",
+      "question_nl": "Hoeveel minuten duurde de non-stopvlucht van Charles Lindbergh van New York naar Parijs in 1927?",
+      "answer": 2010,
+      "unit": "minuten",
+      "category": "Luchtvaart",
+      "why_uncertain": "Meer dan een dag alleen in een klein vliegtuig; omgerekend naar minuten is het een hoog getal dat je moet schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'landed 33 hours, 30 minutes later at Aéroport Le Bourget in Paris'; 33 uur en 30 minuten is 2.010 minuten.",
+      "explanation_en": "The flight lasted 33 hours and 30 minutes, which is 2,010 minutes.",
+      "explanation_nl": "De vlucht duurde 33 uur en 30 minuten, dat is 2.010 minuten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "landed 33 hours, 30 minutes later at Aéroport Le Bourget in Paris",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina als 33 uur en 30 minuten; 2.010 minuten is een omrekening. In uren zou het antwoord 33,5 zijn, en dat is geen heel getal: 33 en 34 zijn dan allebei aanvechtbaar. Daarom blijft deze vraag in minuten. Wel minder plezier: je schat eerst de uren en moet dan nog met 60 vermenigvuldigen.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "alcock-brown-miles",
+      "question_en": "How many miles did Alcock and Brown fly on the first non-stop flight across the Atlantic in 1919?",
+      "question_nl": "Hoeveel mijl vlogen Alcock en Brown op de eerste non-stopvlucht over de Atlantische Oceaan in 1919?",
+      "answer": 1890,
+      "unit": "mijl",
+      "category": "Luchtvaart",
+      "why_uncertain": "Een open cockpit boven de oceaan: de afstand die ze aflegden, is een schaal die je moeilijk kent.",
+      "source_url": "https://en.wikipedia.org/wiki/Transatlantic_flight_of_Alcock_and_Brown",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'the aircraft covered 1,890 miles (3,040 km) in 15 hours and 57 minutes at an average speed of 115 mph'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the aircraft covered 1,890 miles (3,040 km) in 15 hours and 57 minutes at an average speed of 115 mph",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat twee keer op de pagina. De vraag is in mijl, zoals de bron (3.040 km). Minder bekend dan Lindbergh; gewone afstandsvraag.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "earhart-solo-atlantic-minutes",
+      "question_en": "How many hours did Amelia Earhart's solo flight across the Atlantic in 1932 last?",
+      "question_nl": "Hoeveel uur duurde de solovlucht van Amelia Earhart over de Atlantische Oceaan in 1932?",
+      "answer": 15,
+      "unit": "uur",
+      "category": "Luchtvaart",
+      "why_uncertain": "Het is een beroemde vlucht, maar hoe lang je in 1932 alleen over de oceaan vloog, is lastig te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Amelia_Earhart",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'After a flight lasting 14 hours, 56 minutes, during which she contended with strong northerly winds, icy conditions and mechanical problems, Earhart landed in a pasture'; 14 uur en 56 minuten is in hele uren 15.",
+      "explanation_en": "The flight lasted 14 hours and 56 minutes, which is 15 in whole hours.",
+      "explanation_nl": "De vlucht duurde 14 uur en 56 minuten; in hele uren is dat 15.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "After a flight lasting 14 hours, 56 minutes, during which she contended with strong northerly winds, icy conditions and mechanical problems",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina als 14 uur en 56 minuten. 896 minuten was een omrekening om een heel getal te krijgen; dat is gekunsteld. In uren is het antwoord 15 (14,93): een gewone afronding van decimalen. Vraag omgezet naar uren.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many minutes did Amelia Earhart's solo flight across the Atlantic in 1932 last?",
+          "question_nl": "Hoeveel minuten duurde de solovlucht van Amelia Earhart over de Atlantische Oceaan in 1932?",
+          "answer": 896,
+          "unit": "minuten",
+          "why_uncertain": "Het is een beroemde vlucht, maar de duur in minuten is een schaal die je niet zomaar kent.",
+          "evidence_nl": "Wikipedia: 'After a flight lasting 14 hours, 56 minutes, during which she contended with strong northerly winds, icy conditions and mechanical problems, Earhart landed in a pasture'; 14 uur en 56 minuten is 896 minuten.",
+          "explanation_en": "The flight lasted 14 hours and 56 minutes, which is 896 minutes.",
+          "explanation_nl": "De vlucht duurde 14 uur en 56 minuten, dat is 896 minuten."
+        }
+      }
+    },
+    {
+      "id": "berlin-airlift-flights",
+      "question_en": "How many flights did it take to supply West Berlin by air during the 1948–49 blockade?",
+      "question_nl": "Hoeveel vluchten waren nodig om West-Berlijn tijdens de blokkade van 1948–49 door de lucht te bevoorraden?",
+      "answer": 278228,
+      "unit": "vluchten",
+      "category": "Luchtvaart",
+      "why_uncertain": "Een hele stad werd uit de lucht bevoorraad; het aantal vluchten is een schaal die je niet zomaar kent.",
+      "source_url": "https://en.wikipedia.org/wiki/Berlin_Airlift",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'totalling 2,334,374 tons, nearly two-thirds of which was coal, on 278,228 flights to Berlin.'",
+      "explanation_en": "The page gives two slightly different totals of tons carried, but the number of flights (278,228) is the same in both places.",
+      "explanation_nl": "De pagina noemt twee licht verschillende totalen voor het vervoerde gewicht, maar het aantal vluchten (278.228) is op beide plekken gelijk.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "totalling 2,334,374 tons, nearly two-thirds of which was coal, on 278,228 flights to Berlin; verderop: totalling 2,326,406 tons ... on 278,228 flights to Berlin",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Het aantal vluchten staat twee keer op de pagina en is beide keren gelijk. Het vervoerde gewicht verschilt wel per plek; een vraag daarover kan niet. Voorstelbaar (vliegtuig na vliegtuig, ruim een jaar lang) en de schaal is echt onzeker.",
+        "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many flights did the American and British air forces make to supply West Berlin during the airlift of 1948 and 1949?",
+        "nl": "Hoeveel vluchten maakten de Amerikaanse en Britse luchtmacht om West-Berlijn te bevoorraden tijdens de luchtbrug van 1948 en 1949?",
+        "herschreven_op": "2026-12-13"
+      }
+    },
+    {
+      "id": "airboat-line-passengers",
+      "question_en": "How many passengers did the first scheduled airline in the United States carry between January and May 1914?",
+      "question_nl": "Hoeveel passagiers vervoerde de eerste lijndienst per vliegtuig in de Verenigde Staten tussen januari en mei 1914?",
+      "answer": 1205,
+      "unit": "passagiers",
+      "category": "Luchtvaart",
+      "why_uncertain": "Een allereerste vliegtuiglijn uit 1914: hoeveel mensen er toen durfden in te stappen, is moeilijk te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/St._Petersburg%E2%80%93Tampa_Airboat_Line",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'From start to finish, the airline covered over 7,000 miles (11,000 km), 172 flights, and 1,205 passengers.'",
+      "explanation_en": "The St. Petersburg–Tampa Airboat Line flew a flying boat across Tampa Bay in Florida, a trip of about 23 minutes.",
+      "explanation_nl": "De St. Petersburg–Tampa Airboat Line vloog met een vliegboot over de Tampa Bay in Florida, een tocht van ongeveer 23 minuten.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "From start to finish, the airline covered over 7,000 miles (11,000 km), 172 flights, and 1,205 passengers",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (één keer). Niemand kent de naam 'St. Petersburg–Tampa Airboat Line'; de vraag beschrijft nu wat het was (volgens de bron de eerste lijndienst per vliegtuig in de Verenigde Staten). De '172 vluchten' uit dezelfde bronzin zijn uit de uitleg gehaald: 1.205 passagiers in 172 vluchten lijkt niet te kloppen met zulke kleine toestellen.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many passengers did the St. Petersburg–Tampa Airboat Line carry between January and May 1914?",
+          "question_nl": "Hoeveel passagiers vervoerde de St. Petersburg–Tampa Airboat Line tussen januari en mei 1914?",
+          "explanation_en": "The line was the first scheduled airline in the United States using a fixed-wing aircraft; it made 172 flights.",
+          "explanation_nl": "De lijn was de eerste lijndienst met een vliegtuig met vaste vleugels in de Verenigde Staten en maakte 172 vluchten."
+        }
+      }
+    },
+    {
+      "id": "a380-max-passengers",
+      "question_en": "What is the maximum number of passengers that the Airbus A380 is certified to carry?",
+      "question_nl": "Hoeveel passagiers mag de Airbus A380 maximaal vervoeren?",
+      "answer": 853,
+      "unit": "passagiers",
+      "category": "Luchtvaart",
+      "why_uncertain": "Normaal zitten er minder mensen in; het toegestane maximum is veel hoger dan je verwacht.",
+      "source_url": "https://en.wikipedia.org/wiki/Airbus_A380",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'a typical seating for 525 passengers, with a maximum certified capacity for 853 passengers'.",
+      "explanation_en": "Airlines usually seat 525 passengers; 853 is the maximum certified capacity.",
+      "explanation_nl": "Luchtvaartmaatschappijen plaatsen meestal 525 passagiers; 853 is de maximaal toegestane capaciteit.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a typical seating for 525 passengers, with a maximum certified capacity for 853 passengers",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duplicaat: 'Hoeveel zitplaatsen heeft een Airbus A380 in de dichtste indeling (alleen economyklasse)?' met antwoord 853 staat al in de vragenbank (data/netto_breinkrakers.js, data/netto_frontend_puzzles.js). Het getal zelf klopt met de bron.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "hindenburg-people-aboard",
+      "question_en": "How many people were on board the airship Hindenburg when it caught fire at Lakehurst in 1937?",
+      "question_nl": "Hoeveel mensen waren er aan boord van het luchtschip Hindenburg toen het in 1937 bij Lakehurst vlam vatte?",
+      "answer": 97,
+      "unit": "mensen",
+      "category": "Luchtvaart",
+      "why_uncertain": "Een enorm luchtschip lijkt plaats te bieden aan honderden mensen; het aantal aan boord was kleiner.",
+      "source_url": "https://en.wikipedia.org/wiki/Hindenburg_disaster",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The accident caused 35 fatalities (13 passengers and 22 crewmen) among the 97 people on board (36 passengers and 61 crewmen)'.",
+      "explanation_en": "There were 36 passengers and 61 crew members on board.",
+      "explanation_nl": "Er waren 36 passagiers en 61 bemanningsleden aan boord.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The accident caused 35 fatalities (13 passengers and 22 crewmen) among the 97 people on board (36 passengers and 61 crewmen)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat drie keer op de pagina. Bekende ramp; hoeveel mensen er in een luchtschip zaten, is lastig te schatten. In wereld_techniek.json staan al twee Hindenburg-vragen (lengte en gas); dit is de derde. Niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "flying-scotsman-1934-mph",
+      "question_en": "How many miles per hour did the Flying Scotsman reach in 1934, a first for a steam locomotive?",
+      "question_nl": "Hoeveel mijl per uur haalde de Flying Scotsman in 1934, een première voor een stoomlocomotief?",
+      "answer": 100,
+      "unit": "mph",
+      "category": "Treinen en wegen",
+      "why_uncertain": "Een stoomtrein die op een rond getal uitkomt: de schaal is lastig te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Flying_Scotsman_(locomotive)",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Flying Scotsman became the first steam locomotive to reach the officially authenticated speed of 100 mph (161 km/h)'.",
+      "explanation_en": "It was the first steam locomotive to reach an officially authenticated speed of 100 mph (161 km/h).",
+      "explanation_nl": "Het was de eerste stoomlocomotief die officieel geverifieerd 100 mph (161 km/u) haalde.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Flying Scotsman became the first steam locomotive to reach the officially authenticated speed of 100 mph (161 km/h)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat op de pagina, maar de vraag is een weggever: bij 'een primeur in mijl per uur' gokt iedereen het ronde mijlpaalgetal 100. Lijkt bovendien sterk op de betere Mallard-vraag (126 mph).",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "metropolitan-railway-opening-passengers",
+      "question_en": "How many passengers did London's first underground railway carry on its opening day in 1863?",
+      "question_nl": "Hoeveel passagiers vervoerde de eerste ondergrondse spoorlijn van Londen op de openingsdag in 1863?",
+      "answer": 38000,
+      "unit": "passagiers",
+      "category": "Treinen en wegen",
+      "why_uncertain": "Een nieuwe uitvinding trok veel nieuwsgierigen; hoeveel het er op één dag waren, is moeilijk in te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Metropolitan_Railway",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The railway was hailed a success, carrying 38,000 passengers on the opening day'; geopend op 10 januari 1863.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The railway was hailed a success, carrying 38,000 passengers on the opening day",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (één keer). Voorstelbaar (de eerste dag van de eerste metro ter wereld) en de schaal is onzeker.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "nullarbor-straight-rail-km",
+      "question_en": "How long is the world's longest straight stretch of railway, across Australia's Nullarbor Plain, in kilometres?",
+      "question_nl": "Hoe lang is het langste rechte stuk spoor ter wereld, door de Nullarbor-vlakte in Australië, in kilometer?",
+      "answer": 478,
+      "unit": "km",
+      "category": "Treinen en wegen",
+      "why_uncertain": "Een spoor zonder één bocht is moeilijk voor te stellen; hoe lang het stuk is, kun je alleen schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Trans-Australian_Railway",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'the longest length of straight track in the world, at 478.193 kilometres (297.135 miles)'; Indian Pacific: '478 km (297-mile) stretch'.",
+      "explanation_en": "The exact length is 478.193 km; the answer is rounded to whole kilometres.",
+      "explanation_nl": "De precieze lengte is 478,193 km; het antwoord is op hele kilometers afgerond.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the longest length of straight track in the world, at 478.193 kilometres (297.135 miles)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina; alleen de decimalen zijn afgerond (478,193 wordt 478). Een voetnoot noemt ook de oude meting van 478,147 km; ook dat is 478. Mooi beeld: honderden kilometers spoor zonder één bocht.",
+        "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How long is the longest straight stretch of railway track in the world, across Australia's Nullarbor Plain, in kilometres?",
+        "nl": "Hoe lang is het langste rechte stuk spoor ter wereld, door de Nullarbor-vlakte in Australië, in kilometer?",
+        "herschreven_op": "2026-12-13"
+      }
+    },
+    {
+      "id": "trans-canada-highway-km",
+      "question_en": "How long is the main route of the Trans-Canada Highway between Victoria and St. John's, in kilometres?",
+      "question_nl": "Hoe lang is de hoofdroute van de Trans-Canada Highway tussen Victoria en St. John's, in kilometer?",
+      "answer": 7821,
+      "unit": "km",
+      "category": "Treinen en wegen",
+      "why_uncertain": "Een weg dwars door een heel land: de lengte is moeilijk in te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Trans-Canada_Highway",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'the main route travels 7,821 kilometres (4,860 mi) between Victoria, British Columbia, and St. John's, Newfoundland and Labrador'.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "tekst: the main route travels 7,821 kilometres (4,860 mi) between Victoria, British Columbia, and St. John's; infobox: Length 7,476 km (4,645 mi) Main route",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron spreekt zichzelf tegen: de tekst geeft 7.821 km voor de hoofdroute, de infobox 7.476 km voor dezelfde hoofdroute. 'Hoofdroute' is bovendien een telwijze in de vraag (het netwerk heeft meerdere takken).",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "canada-us-border-km",
+      "question_en": "How long is the border between Canada and the United States, in kilometres?",
+      "question_nl": "Hoe lang is de grens tussen Canada en de Verenigde Staten, in kilometer?",
+      "answer": 8891,
+      "unit": "km",
+      "category": "Steden en landen",
+      "why_uncertain": "Het is de langste grens tussen twee landen, maar de lengte is voor de meeste mensen een schatting.",
+      "source_url": "https://en.wikipedia.org/wiki/Canada%E2%80%93United_States_border",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The boundary (including boundaries on the Pacific coast, Great Lakes, and Atlantic coasts) is 8,891 kilometers (5,525 mi) long.'",
+      "explanation_en": "The length includes the 2,475 km border with Alaska and the water boundaries; the land border with the lower 48 states is 6,416 km.",
+      "explanation_nl": "De lengte omvat de 2.475 km grens met Alaska en de grenzen over water; de landgrens met de 48 aaneengesloten staten is 6.416 km.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The boundary (including boundaries on the Pacific coast, Great Lakes, and Atlantic coasts) is 8,891 kilometers (5,525 mi) long",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat drie keer op de pagina (tekst en infobox). De langste grens ter wereld; je kunt redeneren vanuit de breedte van het continent plus Alaska. Wel een kennisvraag uit de aardrijkskunde. Dat de grens met Alaska meetelt, staat in de uitleg.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "trollstigen-hairpin-bends",
+      "question_en": "How many hairpin bends does the Trollstigen mountain road in Norway have?",
+      "question_nl": "Hoeveel haarspeldbochten heeft de bergweg Trollstigen in Noorwegen?",
+      "answer": 11,
+      "unit": "haarspeldbochten",
+      "category": "Treinen en wegen",
+      "why_uncertain": "Je ziet de bochten op foto's, maar het aantal is lastig te tellen.",
+      "source_url": "https://en.wikipedia.org/wiki/Trollstigen",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'a popular tourist attraction for its steep incline of 10% and eleven hairpin bends up a steep mountainside'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "a popular tourist attraction for its steep incline of 10% and eleven hairpin bends up a steep mountainside",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (één keer, uitgeschreven). Klein getal; aardig voor wie de weg kent. Niet samen plannen met de andere bochtenvragen.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "stelvio-north-hairpins",
+      "question_en": "How many hairpin turns does the 28-kilometre road up the northern side of the Stelvio Pass in the Alps have?",
+      "question_nl": "Hoeveel haarspeldbochten telt de 28 kilometer lange weg aan de noordkant van de Stelviopas in de Alpen?",
+      "answer": 48,
+      "unit": "haarspeldbochten",
+      "category": "Treinen en wegen",
+      "why_uncertain": "Een beroemde bergpas met bochten: het aantal is hoger dan de meeste mensen verwachten.",
+      "source_url": "https://en.wikipedia.org/wiki/Stelvio_Pass",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The 48 mostly tight hairpin turns on the 28 km long northern side part, numbered with stones'.",
+      "explanation_en": "The southern side has 34 hairpin turns; this question asks only about the northern side.",
+      "explanation_nl": "De zuidkant heeft 34 haarspeldbochten; deze vraag gaat alleen over de noordkant.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The 48 mostly tight hairpin turns on the 28 km long northern side part, numbered with stones; fotobijschrift: Some of the 48 hairpin turns",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (ook in het fotobijschrift). De Nederlandse zin liep krom ('de noordkant van 28 kilometer van de Stelviopas'); beide zinnen zijn herschreven. De noordkant moet in de vraag blijven, want de zuidkant heeft 34 bochten.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How many hairpin turns are on the 28-kilometre northern side of the Stelvio Pass in the Alps?",
+          "question_nl": "Hoeveel haarspeldbochten liggen er op de noordkant van 28 kilometer van de Stelviopas in de Alpen?"
+        }
+      }
+    },
+    {
+      "id": "corinth-canal-metres",
+      "question_en": "How long is the Corinth Canal in Greece, in metres?",
+      "question_nl": "Hoe lang is het Kanaal van Korinthe in Griekenland, in meter?",
+      "answer": 6343,
+      "unit": "m",
+      "category": "Kanalen en bruggen",
+      "why_uncertain": "Het kanaal lijkt op foto's een smalle kloof; hoe lang het is, is lastig te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'a single lock-free 6,343-metre (20,810 ft) channel excavated 8 metres (26 ft) deep'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "a single lock-free 6,343-metre (20,810 ft) channel excavated 8 metres (26 ft) deep; infobox: Length 6.34 km; inleiding: 6.4 kilometres (4 miles) in length",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Het getal staat letterlijk zo op de pagina, in meters; er is niets omgerekend. De inleiding rondt slordig af op 6,4 km en de infobox noemt 6,34 km; dat is hetzelfde kanaal, geen tweede meting. Bekend kanaal, gewone lengtevraag.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "erie-canal-miles",
+      "question_en": "How long was the Erie Canal between Albany and Buffalo when it was completed in 1825, in miles?",
+      "question_nl": "Hoe lang was het Eriekanaal tussen Albany en Buffalo toen het in 1825 klaar was, in mijl?",
+      "answer": 363,
+      "unit": "mijl",
+      "category": "Kanalen en bruggen",
+      "why_uncertain": "Het kanaal werd grotendeels met handkracht gegraven; de lengte is een schaal die je niet zomaar kent.",
+      "source_url": "https://en.wikipedia.org/wiki/Erie_Canal",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The original canal was 363 miles (584 km) long, from Albany on the Hudson to Buffalo on Lake Erie.'",
+      "explanation_en": "The canal of 1825 was 363 miles (584 km) long; the modern canal measures 351 miles.",
+      "explanation_nl": "Het kanaal van 1825 was 363 mijl (584 km) lang; het huidige kanaal is 351 mijl.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The original canal was 363 miles (584 km) long, from Albany on the Hudson to Buffalo on Lake Erie; inleiding: Completed in 1825 ... When built, the 363-mile (584 km) canal",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat drie keer op de pagina. 'Oorspronkelijke/original' is een hulpwoord; de vraag noemt nu het jaar waarin het kanaal klaar was (1825). Dat is nodig, want het huidige kanaal is 351 mijl. Vooral bekend bij Amerikaanse spelers.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "question_en": "How long was the original Erie Canal between Albany and Buffalo, in miles?",
+          "question_nl": "Hoe lang was het oorspronkelijke Eriekanaal tussen Albany en Buffalo, in mijl?"
+        }
+      }
+    },
+    {
+      "id": "sydney-harbour-bridge-rivets",
+      "question_en": "How many rivets hold the Sydney Harbour Bridge together?",
+      "question_nl": "Hoeveel klinknagels houden de Sydney Harbour Bridge bij elkaar?",
+      "answer": 6000000,
+      "unit": "klinknagels",
+      "category": "Kanalen en bruggen",
+      "why_uncertain": "Je weet dat het er veel zijn, maar het aantal in miljoenen is een schaal die je niet kent.",
+      "source_url": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The bridge is held together by six million Australian-made hand-driven rivets'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The bridge is held together by six million Australian-made hand-driven rivets",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (uitgeschreven: 'six million'). Rond getal. Er zijn al klinknagelvragen over de Eiffeltoren (2,5 miljoen) en de Titanic (3 miljoen); een derde vraag van dezelfde soort verrast minder. Niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "brooklyn-bridge-opening-day-people",
+      "question_en": "How many people crossed the Brooklyn Bridge on its opening day in 1883?",
+      "question_nl": "Hoeveel mensen liepen er op de openingsdag in 1883 over de Brooklyn Bridge?",
+      "answer": 150300,
+      "unit": "mensen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Een nieuwe brug trok een enorme menigte; hoe groot die was, kun je alleen schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'On that first day, a total of 1,800 vehicles and 150,300 people crossed the span.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "On that first day, a total of 1,800 vehicles and 150,300 people crossed the span",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (één keer). Voorstelbaar en de schaal is onzeker. Zelfde bron als de olifantenvraag: niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "abu-simbel-blocks",
+      "question_en": "Into how many blocks were the Abu Simbel temples cut to move them to higher ground in the 1960s?",
+      "question_nl": "In hoeveel blokken zijn de tempels van Aboe Simbel in de jaren zestig gezaagd om ze hoger te zetten?",
+      "answer": 1036,
+      "unit": "blokken",
+      "category": "Oude bouwwerken",
+      "why_uncertain": "Een hele tempel in stukken zagen en weer opbouwen is een enorme klus; het aantal stukken is verrassend.",
+      "source_url": "https://en.wikipedia.org/wiki/Abu_Simbel_temples",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'In total the temples were cut into 1,036 blocks.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "In total the temples were cut into 1,036 blocks",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina (één keer). Een tempel in blokken zagen en hogerop weer opbouwen: sterk beeld, en het aantal is echt lastig te raden. Legendary-waardig.",
+        "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "Into how many blocks were the Abu Simbel temples cut to move them to higher ground in the 1960s?",
+        "nl": "In hoeveel blokken werden de tempels van Aboe Simbel gezaagd om ze in de jaren zestig naar hogere grond te verplaatsen?",
+        "herschreven_op": "2026-12-13"
+      }
+    },
+    {
+      "id": "tutankhamun-tomb-items",
+      "question_en": "How many items were found in the tomb of Tutankhamun?",
+      "question_nl": "Hoeveel voorwerpen werden er gevonden in het graf van Toetanchamon?",
+      "answer": 5398,
+      "unit": "voorwerpen",
+      "category": "Oude bouwwerken",
+      "why_uncertain": "Het graf is beroemd om het gouden masker, maar de totale hoeveelheid voorwerpen is een grote verrassing.",
+      "source_url": "https://en.wikipedia.org/wiki/Tutankhamun",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'There were 5,398 items found in the tomb, including a solid gold coffin, face mask, thrones, archery bows, trumpets'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "There were 5,398 items found in the tomb, including a solid gold coffin, face mask, thrones, archery bows, trumpets; inleiding: with over 5,000 artifacts",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal staat op de pagina; de inleiding zegt 'over 5,000 artifacts' en dat past erbij. Iedereen kent het graf, bijna niemand het aantal. Legendary-waardig. Let op: hetzelfde getal (5.398) wordt ook gevraagd in feiten/kandidaten/nieuws_2025_2026.json (stukken in het Grand Egyptian Museum; nog niet gekeurd). Houd er één; deze versie is tijdloos en past hier.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "domesday-book-places",
+      "question_en": "How many places are named in the Domesday Book, William the Conqueror's survey of England in 1086?",
+      "question_nl": "Hoeveel plaatsen noemt het Domesday Book, de telling van Engeland door Willem de Veroveraar in 1086?",
+      "answer": 13418,
+      "unit": "plaatsen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Een middeleeuwse telling van heel Engeland; het aantal plaatsen is een grote schaal.",
+      "source_url": "https://en.wikipedia.org/wiki/Domesday_Book",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Domesday names a total of 13,418 places.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Domesday names a total of 13,418 places",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (één keer). Vooral bekend bij Britse spelers; voor anderen is 'plaatsen in een boek uit 1086' moeilijk voor te stellen.",
+        "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many places does William the Conqueror's Domesday Book name?",
+        "nl": "Hoeveel plaatsen noemt het Domesday Book van Willem de Veroveraar?",
+        "herschreven_op": "2026-12-13"
+      }
+    },
+    {
+      "id": "bayeux-tapestry-human-figures",
+      "question_en": "How many human figures are shown on the Bayeux Tapestry?",
+      "question_nl": "Hoeveel mensenfiguren staan er op het Tapijt van Bayeux?",
+      "answer": 627,
+      "unit": "figuren",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het borduurwerk is lang, maar het aantal figuren is een schaal die je niet zomaar kent.",
+      "source_url": "https://en.wikipedia.org/wiki/Bayeux_Tapestry",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The surviving piece depicts 627 human figures, 37 animals, 416 plants, 33 buildings and fortifications, 37 ships and boats'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The surviving piece depicts 627 human figures, 37 animals, 416 plants, 33 buildings and fortifications, 37 ships and boats",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (één keer). Bekend kunstwerk van bijna 70 meter lang; het aantal figuren is goed voor te stellen en lastig te raden.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "palace-of-westminster-staircases",
+      "question_en": "How many staircases does the Palace of Westminster in London have?",
+      "question_nl": "Hoeveel trappen heeft het Paleis van Westminster in Londen?",
+      "answer": 100,
+      "unit": "trappen",
+      "category": "Oude bouwwerken",
+      "why_uncertain": "Het parlementsgebouw heeft meer dan duizend kamers; het aantal trappen is moeilijk te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Palace_of_Westminster",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The Palace of Westminster contains over 1,100 rooms, 100 staircases and 3 miles (4.8 km) of passageways'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Palace of Westminster contains over 1,100 rooms, 100 staircases and 3 miles (4.8 km) of passageways",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (één keer). Rond getal, en de vraag lijkt op de trappenvraag van Versailles (67, wereld_techniek.json): niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "forbidden-city-buildings",
+      "question_en": "How many surviving buildings stand in the Forbidden City in Beijing?",
+      "question_nl": "Hoeveel gebouwen staan er nog in de Verboden Stad in Peking?",
+      "answer": 980,
+      "unit": "gebouwen",
+      "category": "Steden en landen",
+      "why_uncertain": "De Verboden Stad is een stad op zich; hoeveel gebouwen er nog staan, is moeilijk in te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Forbidden_City",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'It consists of 980 surviving buildings with 8,886 bays of rooms.'",
+      "explanation_en": "A well-known story says the city has 9,999 rooms, but Wikipedia says survey evidence does not support this (it counts 8,886 bays).",
+      "explanation_nl": "Een bekend verhaal zegt dat er 9.999 kamers zijn, maar volgens Wikipedia wordt dat niet door onderzoek bevestigd (er zijn 8.886 vakken).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It consists of 980 surviving buildings with 8,886 bays of rooms",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (één keer). Er bestaan oude vragen over het aantal kamers van de Verboden Stad ('in honderden', alleen nog in data/netto_translations_en.js). Dit is een ander feit (gebouwen, geen kamers), dus geen duplicaat; wel niet samen plannen. Voorstelbaar en lastig te raden.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "nauru-area-km2",
+      "question_en": "How many square kilometres is the island country of Nauru?",
+      "question_nl": "Hoeveel vierkante kilometer groot is het eilandland Nauru?",
+      "answer": 21,
+      "unit": "km²",
+      "category": "Steden en landen",
+      "why_uncertain": "Een heel land in de Grote Oceaan; hoe klein het is, is een verrassing.",
+      "source_url": "https://en.wikipedia.org/wiki/Nauru",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Nauru is a 21 km2 (8.1 sq mi), oval-shaped island in the southwestern Pacific Ocean.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Nauru is a 21 km2 (8.1 sq mi), oval-shaped island in the southwestern Pacific Ocean; inleiding: With an area of 21 square kilometres",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat drie keer op de pagina. De oppervlakte van een land is een kennisvraag; wel aardig omdat het land zo klein is.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "transatlantic-cable-victoria-words",
+      "question_en": "How many words were in Queen Victoria's 1858 message over the Atlantic cable, which took 16 hours to send?",
+      "question_nl": "Uit hoeveel woorden bestond het bericht van koningin Victoria over de Atlantische kabel, 16 uur onderweg?",
+      "answer": 98,
+      "unit": "woorden",
+      "category": "Geschiedenis",
+      "why_uncertain": "Een eerste bericht over de oceaan klinkt als een lang verhaal; hoe kort het was, verrast.",
+      "source_url": "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'Queen Victoria's message of 98 words took 16 hours to send.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Queen Victoria's message of 98 words took 16 hours to send",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (één keer). Een telegram is voorstelbaar en de lengte is lastig te raden. Tip voor de uitleg: het versturen duurde 16 uur.",
+        "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many words long was Queen Victoria's message sent over the first transatlantic telegraph cable in 1858?",
+        "nl": "Hoeveel woorden telde het bericht van koningin Victoria dat in 1858 over de eerste transatlantische telegraafkabel werd verstuurd?",
+        "herschreven_op": "2026-12-13"
+      }
+    },
+    {
+      "id": "ellis-island-busiest-day",
+      "question_en": "How many immigrants arrived at Ellis Island on 17 April 1907, the busiest day in its history?",
+      "question_nl": "Hoeveel immigranten kwamen er op 17 april 1907 aan op Ellis Island, de drukste dag uit zijn geschiedenis?",
+      "answer": 11747,
+      "unit": "immigranten",
+      "category": "Geschiedenis",
+      "why_uncertain": "Op één dag kwamen er duizenden mensen aan op het eiland; hoeveel het er op de drukste dag waren, is moeilijk te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Ellis_Island",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'the all-time daily high occurred on April 17 of that year, when 11,747 immigrants arrived.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the all-time daily high occurred on April 17 of that year, when 11,747 immigrants arrived",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina (één keer). Voorstelbaar (één eiland, één dag) en lastig te raden. Zelfde bronzin als de jaarvraag: niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "ellis-island-1907-immigrants",
+      "question_en": "How many immigrants were processed at Ellis Island in 1907, its peak year?",
+      "question_nl": "Hoeveel immigranten werden er in 1907, het topjaar, op Ellis Island afgehandeld?",
+      "answer": 1004756,
+      "unit": "immigranten",
+      "category": "Geschiedenis",
+      "why_uncertain": "Een miljoen mensen op één eiland in één jaar is een schaal die je moeilijk kunt voorstellen.",
+      "source_url": "https://en.wikipedia.org/wiki/Ellis_Island",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The peak year for immigration at Ellis Island was 1907, with 1,004,756 immigrants processed'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The peak year for immigration at Ellis Island was 1907, with 1,004,756 immigrants processed",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (één keer). Klopt, maar een jaartotaal is minder goed voor te stellen dan de drukste dag; de dagvraag is de sterkere van de twee.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "antonine-wall-forts",
+      "question_en": "How many forts protected the Antonine Wall?",
+      "question_nl": "Hoeveel forten beschermden de Antoninusmuur?",
+      "answer": 16,
+      "unit": "forten",
+      "category": "Oude bouwwerken",
+      "why_uncertain": "Een muur in het noorden van Schotland met forten onderweg: het aantal is verrassend.",
+      "source_url": "https://en.wikipedia.org/wiki/Antonine_Wall",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'The Antonine Wall was protected by 16 forts with small fortlets between them'.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The Antonine Wall was protected by 16 forts with small fortlets between them; verderop: resulting in a total of nineteen forts along the wall",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron spreekt zichzelf tegen: 16 forten in de inleiding en 'a total of nineteen forts' verderop. Ook weinig plezier: bijna niemand kent deze muur.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "hagia-sophia-dome-windows",
+      "question_en": "How many windows ring the base of the central dome of the Hagia Sophia?",
+      "question_nl": "Hoeveel ramen vormen een ring rond de onderkant van de grote koepel van de Hagia Sophia?",
+      "answer": 40,
+      "unit": "ramen",
+      "category": "Oude bouwwerken",
+      "why_uncertain": "De koepel lijkt te zweven; dat dit door een ring van ramen komt, weet bijna niemand.",
+      "source_url": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'rests on an arcade of 40 arched windows'; 'inserting forty windows around the base of the original structure'.",
+      "explanation_en": "The ring of windows lets in light so that the dome seems to float.",
+      "explanation_nl": "De ring van ramen laat licht binnen, waardoor de koepel lijkt te zweven.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "rests on an arcade of 40 arched windows; verderop: inserting forty windows around the base of the original structure",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat twee keer op de pagina. Mooi detail, maar je moet het gebouw goed kennen om te kunnen schatten.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "eiffel-tower-1889-visitors",
+      "question_en": "How many people visited the Eiffel Tower during the 1889 Exposition?",
+      "question_nl": "Hoeveel mensen bezochten de Eiffeltoren tijdens de wereldtentoonstelling van 1889?",
+      "answer": 1896987,
+      "unit": "bezoekers",
+      "category": "Geschiedenis",
+      "why_uncertain": "De toren was een sensatie in 1889; het aantal bezoekers op één tentoonstelling is een schaal die je niet zomaar kent.",
+      "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "checked_on": "2026-12-12",
+      "evidence_nl": "Wikipedia: 'by the end of the exhibition there had been 1,896,987 visitors.'",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "by the end of the exhibition there had been 1,896,987 visitors",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina (één keer). Klopt en ligt vast, maar het is een bezoekersstatistiek, en er zijn al veel Eiffeltoren-vragen (in de bank en in wereld_techniek.json). Niet samen plannen.",
+        "gekeurd_op": "2026-12-12"
+      }
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "geschiedenis-reizen-puzzel-01",
+      "number": 1,
+      "operator": "+",
+      "calculation": "25 + 101 = 126",
+      "questions": [
+        {
+          "id": "montgolfier-flight-minutes",
+          "question_en": "How many minutes did the first free flight of a hot-air balloon with people on board last in 1783?",
+          "question_nl": "Hoeveel minuten duurde de eerste vrije vlucht van een heteluchtballon met mensen aan boord in 1783?",
+          "answer": 25,
+          "unit": "minuten",
+          "category": "Luchtvaart",
+          "why_uncertain": "Een ballonvlucht over Parijs in 1783 is beroemd, maar hoe lang mensen toen in de lucht bleven is moeilijk te schatten.",
+          "source_url": "https://en.wikipedia.org/wiki/Montgolfier_brothers",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'On 21 November 1783, the first free flight ... They flew about 900 metres above Paris for a distance of nine kilometers. After 25 minutes, the balloon landed.'",
+          "explanation_en": "In the first free flight with people the balloon covered nine kilometres in 25 minutes.",
+          "explanation_nl": "Bij de eerste vrije vlucht met mensen legde de ballon negen kilometer af in 25 minuten."
+        },
+        {
+          "id": "kontiki-days",
+          "question_en": "How many days did Thor Heyerdahl's raft Kon-Tiki take to cross the Pacific Ocean in 1947?",
+          "question_nl": "Hoeveel dagen deed Thor Heyerdahls vlot Kon-Tiki in 1947 over de oversteek van de Grote Oceaan?",
+          "answer": 101,
+          "unit": "dagen",
+          "category": "Ontdekkingsreizen",
+          "why_uncertain": "Een vlot zonder motor over de halve wereld: hoe lang zoiets duurt is lastig in te schatten.",
+          "source_url": "https://en.wikipedia.org/wiki/Kon-Tiki",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'Heyerdahl and five companions sailed the raft for 101 days over 6,900 km (4,300 miles) across the Pacific Ocean'; elders op de pagina: 'in 101 days'.",
+          "explanation_en": "The page gives the distance as 6,900 km in one place and 6,980 km in another, which is why this question asks for the days.",
+          "explanation_nl": "De pagina noemt de afstand op één plek 6.900 km en op een andere 6.980 km; daarom wordt hier naar de dagen gevraagd."
+        },
+        {
+          "id": "mallard-record-mph",
+          "question_en": "How fast did the steam locomotive Mallard go in its world-record run of 1938, in miles per hour?",
+          "question_nl": "Hoe snel reed de stoomlocomotief Mallard bij zijn wereldrecord in 1938, in mijl per uur?",
+          "answer": 126,
+          "unit": "mph",
+          "category": "Treinen en wegen",
+          "why_uncertain": "Het is een record uit 1938 dat nog steeds staat; hoe hard een stoomtrein toen kon, is lastig te raden.",
+          "source_url": "https://en.wikipedia.org/wiki/Mallard_(locomotive)",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'On 3 July 1938, Mallard broke the world speed record for steam locomotives at 126 mph (203 km/h), which still stands today.'",
+          "explanation_en": "Mallard's record of 126 mph is 203 km/h; Wikipedia says it still stands for steam locomotives.",
+          "explanation_nl": "126 mijl per uur is 203 km/u; volgens Wikipedia staat dit record voor stoomlocomotieven nog steeds."
+        }
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 3,
+        "tier": "legendary",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron en alle drie sterk (ballonvlucht, Kon-Tiki, Mallard). C is een echte vraag. De enige puzzel van dit bestand die legendary haalt.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "geschiedenis-reizen-puzzel-02",
+      "number": 2,
+      "operator": "+",
+      "calculation": "98 + 72 = 170",
+      "questions": [
+        {
+          "id": "kiel-canal-km",
+          "question_en": "How long is the Kiel Canal between the North Sea and the Baltic Sea, in kilometres?",
+          "question_nl": "Hoe lang is het Noord-Oostzeekanaal (Kielkanaal) tussen de Noordzee en de Oostzee, in kilometer?",
+          "answer": 98,
+          "unit": "km",
+          "category": "Kanalen en bruggen",
+          "why_uncertain": "Het is een van de drukste kanalen ter wereld, maar veel minder bekend dan Suez of Panama; de lengte is lastig te schatten.",
+          "source_url": "https://en.wikipedia.org/wiki/Kiel_Canal",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'The Kiel Canal ... is a 98-kilometer-long (61 mi) freshwater canal that links the North Sea to the Baltic Sea.'"
+        },
+        {
+          "id": "nellie-bly-days",
+          "question_en": "How many days did the journalist Nellie Bly need for her record trip round the world?",
+          "question_nl": "Hoeveel dagen had de journaliste Nellie Bly nodig voor haar recordreis rond de wereld?",
+          "answer": 72,
+          "unit": "dagen",
+          "category": "Ontdekkingsreizen",
+          "why_uncertain": "Iedereen kent de 80 dagen van Jules Verne; wat een echte reiziger toen haalde, is minder bekend.",
+          "source_url": "https://en.wikipedia.org/wiki/Nellie_Bly",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'her record-breaking trip around the world in 72 days in emulation of Jules Verne's fictional character Phileas Fogg'.",
+          "explanation_en": "Bly set out to beat Phileas Fogg, the fictional traveller of Jules Verne's novel Around the World in Eighty Days.",
+          "explanation_nl": "Bly wilde de fictieve Phileas Fogg uit Jules Vernes roman 'In tachtig dagen de wereld rond' verslaan."
+        },
+        {
+          "id": "dagama-crew",
+          "question_en": "How many men sailed with Vasco da Gama when his fleet left Lisbon for India in 1497?",
+          "question_nl": "Hoeveel mannen voeren mee met Vasco da Gama toen zijn vloot in 1497 uit Lissabon vertrok naar India?",
+          "answer": 170,
+          "unit": "mannen",
+          "category": "Ontdekkingsreizen",
+          "why_uncertain": "Een vloot die de weg naar India zocht klinkt groot, maar de bemanning was kleiner dan je denkt.",
+          "source_url": "https://en.wikipedia.org/wiki/Vasco_da_Gama",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'On 8 July 1497 Vasco da Gama led a fleet of four ships with a crew of 170 men from Lisbon.'"
+        }
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "normaal",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Eén sterke vraag (Nellie Bly); het Kielkanaal en de bemanning van Da Gama zijn gewoon.",
+        "gekeurd_op": "2026-12-12"
+      }
+    },
+    {
+      "id": "geschiedenis-reizen-puzzel-03",
+      "number": 3,
+      "operator": "+",
+      "calculation": "28 + 24 = 52",
+      "questions": [
+        {
+          "id": "endurance-crew",
+          "question_en": "How many men were on board Ernest Shackleton's ship Endurance on its final voyage?",
+          "question_nl": "Hoeveel mannen waren er aan boord van Ernest Shackletons schip Endurance tijdens de laatste reis?",
+          "answer": 28,
+          "unit": "mannen",
+          "category": "Ontdekkingsreizen",
+          "why_uncertain": "De tocht van Shackleton is beroemd, maar de omvang van de groep die vastzat in het ijs is niet algemeen bekend.",
+          "source_url": "https://en.wikipedia.org/wiki/Endurance_(1912_ship)",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'The crew of Endurance on her final voyage was made up of the 28 men, including Sir Ernest Shackleton'.",
+          "explanation_en": "Shackleton sailed with a crew of 27 men, which makes 28 in all. A ship's cat and 69 sledge dogs came along too.",
+          "explanation_nl": "Shackleton voer met een bemanning van 27 man; samen zijn dat er 28. Er gingen ook een scheepskat en 69 sledehonden mee."
+        },
+        {
+          "id": "marco-polo-years-away",
+          "question_en": "How many years was Marco Polo away from Venice on his travels in Asia?",
+          "question_nl": "Hoeveel jaar was Marco Polo weg uit Venetië op zijn reis door Azië?",
+          "answer": 24,
+          "unit": "jaar",
+          "category": "Ontdekkingsreizen",
+          "why_uncertain": "Zijn reis is beroemd, maar hoe lang hij wegbleef is minder bekend.",
+          "source_url": "https://en.wikipedia.org/wiki/Marco_Polo",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'They returned to Venice in 1295, after 24 years, with many riches and treasures.'"
+        },
+        {
+          "id": "amundsen-dogs",
+          "question_en": "How many sled dogs did Roald Amundsen and his four companions take when they set out for the South Pole in 1911?",
+          "question_nl": "Hoeveel sledehonden namen Roald Amundsen en zijn vier metgezellen mee toen ze in 1911 naar de Zuidpool vertrokken?",
+          "answer": 52,
+          "unit": "honden",
+          "category": "Ontdekkingsreizen",
+          "why_uncertain": "Je weet dat hij op honden vertrouwde, maar de omvang van het hondenteam is een verrassend groot getal.",
+          "source_url": "https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'On 19 October 1911 the five men, with four sledges and fifty-two dogs, began their journey.'",
+          "explanation_en": "Only 11 of the 52 dogs were still alive when the party got back to its base at Framheim.",
+          "explanation_nl": "Slechts 11 van de 52 honden leefden nog toen de groep terugkwam bij zijn basis Framheim."
+        }
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Twee sterke vragen (Endurance en de honden van Amundsen); Marco Polo is gewoon. De tekst van alle drie de vragen is bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 1,
+              "question_en": "How many men, Ernest Shackleton included, were on board the ship Endurance on its final voyage?",
+              "question_nl": "Hoeveel mannen, Ernest Shackleton meegerekend, zaten er op het schip Endurance tijdens zijn laatste reis?"
+            },
+            {
+              "vraag": 2,
+              "question_nl": "Hoeveel jaar was Marco Polo van huis, weg uit Venetië, tijdens zijn reizen door Azië?"
+            },
+            {
+              "vraag": 3,
+              "question_en": "How many sled dogs did Roald Amundsen's five men take with them when they set out for the South Pole in 1911?",
+              "question_nl": "Hoeveel sledehonden namen de vijf mannen van Roald Amundsen mee toen ze in 1911 naar de Zuidpool vertrokken?"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "geschiedenis-reizen-puzzel-04",
+      "number": 4,
+      "operator": "+",
+      "calculation": "61 + 12 = 73",
+      "questions": [
+        {
+          "id": "grand-bazaar-streets",
+          "question_en": "How many covered streets does the Grand Bazaar in Istanbul have?",
+          "question_nl": "Hoeveel overdekte straten heeft de Grote Bazaar in Istanbul?",
+          "answer": 61,
+          "unit": "straten",
+          "category": "Steden en landen",
+          "why_uncertain": "Een overdekte markt lijkt één grote hal; dat er tientallen straten onder één dak liggen, is verrassend.",
+          "source_url": "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'with 61 covered streets and over 4,000 shops on a total area of 30,700 m2'.",
+          "explanation_en": "The bazaar also has more than 4,000 shops under its roofs.",
+          "explanation_nl": "Onder de daken van de bazaar zitten ook meer dan 4.000 winkels."
+        },
+        {
+          "id": "wright-first-flight-seconds",
+          "question_en": "How many seconds did the first flight of the Wright brothers last?",
+          "question_nl": "Hoeveel seconden duurde de eerste vlucht van de gebroeders Wright?",
+          "answer": 12,
+          "unit": "seconden",
+          "category": "Luchtvaart",
+          "why_uncertain": "Het begin van de luchtvaart is wereldberoemd, maar hoe kort die eerste vlucht was, verrast bijna iedereen.",
+          "source_url": "https://en.wikipedia.org/wiki/Wright_brothers",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'The first flight, by Orville at 10:35 am, of 120 feet (37 m) in 12 seconds, at a speed of only 6.8 miles per hour'.",
+          "explanation_en": "The flight covered 120 feet (37 metres).",
+          "explanation_nl": "De vlucht was 120 voet (37 meter) lang."
+        },
+        {
+          "id": "sphinx-length-m",
+          "question_en": "How long is the Great Sphinx of Giza, from its paws to its tail, in metres?",
+          "question_nl": "Hoe lang is de Grote Sfinx van Gizeh, van de poten tot de staart, in meter?",
+          "answer": 73,
+          "unit": "m",
+          "category": "Oude bouwwerken",
+          "why_uncertain": "Het beeld is overal te zien, maar op foto's is de lengte moeilijk in te schatten.",
+          "source_url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'The monument is 73 m (240 ft) long from paw to tail, 20 m (66 ft) high from the base to the top of the head'."
+        }
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar de vraag over de eerste vlucht van de gebroeders Wright bestaat al in de vragenbank (N38, antwoord 12). De andere twee vragen (Grote Bazaar en Sfinx) zijn sterk; zie het advies voor een nieuwe som met de Sfinx.",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "wright-first-flight-seconds"
+        ]
+      }
+    },
+    {
+      "id": "geschiedenis-reizen-puzzel-05",
+      "number": 5,
+      "operator": "+",
+      "calculation": "8 + 13 = 21",
+      "questions": [
+        {
+          "id": "trans-siberian-time-zones",
+          "question_en": "Across how many time zones does the Trans-Siberian Railway run between Moscow and Vladivostok?",
+          "question_nl": "Door hoeveel tijdzones rijdt de Trans-Siberische spoorlijn tussen Moskou en Vladivostok?",
+          "answer": 8,
+          "unit": "tijdzones",
+          "category": "Treinen en wegen",
+          "why_uncertain": "De route is beroemd om zijn lengte, maar het aantal tijdzones dat je onderweg passeert, weet bijna niemand.",
+          "source_url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'At a Moscow–Vladivostok track length of 9,289 kilometers (5,772 miles), it spans a record eight time zones.'"
+        },
+        {
+          "id": "moscow-metro-1935-stations",
+          "question_en": "How many stations did the Moscow Metro have when it opened in 1935?",
+          "question_nl": "Hoeveel stations had de metro van Moskou toen die in 1935 openging?",
+          "answer": 13,
+          "unit": "stations",
+          "category": "Treinen en wegen",
+          "why_uncertain": "De Moskouse metro is nu enorm; hoe klein hij begon, is een verrassend detail.",
+          "source_url": "https://en.wikipedia.org/wiki/Moscow_Metro",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'Opened in 1935 with one 11-kilometre (6.8 mi) line and 13 stations'; 'The first line ... was 11 kilometres long and included 13 stations.'"
+        },
+        {
+          "id": "brooklyn-bridge-elephants",
+          "question_en": "How many elephants did circus owner P. T. Barnum parade over the Brooklyn Bridge in 1884?",
+          "question_nl": "Hoeveel olifanten liet circusbaas P.T. Barnum in 1884 over de Brooklyn Bridge lopen?",
+          "answer": 21,
+          "unit": "olifanten",
+          "category": "Geschiedenis",
+          "why_uncertain": "Een brug vol olifanten is moeilijk voor te stellen; hoeveel het er waren, kun je alleen schatten.",
+          "source_url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'On May 17, 1884, ... Jumbo the elephant, led a parade of 21 elephants over the Brooklyn Bridge.'",
+          "explanation_en": "On 17 May 1884 the elephant Jumbo led the parade. It showed the public that the bridge was safe and advertised Barnum's circus.",
+          "explanation_nl": "Op 17 mei 1884 liep de olifant Jumbo voorop. De optocht liet zien dat de brug veilig was en was reclame voor het circus van Barnum."
+        }
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "som_klopt": true,
+        "sterke_vragen": 1,
+        "tier": "normaal",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Eén sterke vraag, en dat is de uitkomst (de olifanten op de Brooklyn Bridge). De twee andere zijn zwak tot gewoon: de tijdzones scoren laag. Tekst van de olifantenvraag bijgewerkt. De olifanten verdienen een betere som; zie het advies.",
+        "gekeurd_op": "2026-12-12",
+        "oud": {
+          "questions": [
+            {
+              "vraag": 3,
+              "question_en": "How many elephants were in the parade over the Brooklyn Bridge on 17 May 1884?",
+              "question_nl": "Hoeveel olifanten liepen er op 17 mei 1884 in de optocht over de Brooklyn Bridge?",
+              "explanation_en": "Circus owner P. T. Barnum organised the parade to show the public that the bridge was safe.",
+              "explanation_nl": "Circuseigenaar P.T. Barnum organiseerde de optocht om te laten zien dat de brug veilig was."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "geschiedenis-reizen-puzzel-06",
+      "number": 6,
+      "operator": "−",
+      "calculation": "99 − 58 = 41",
+      "questions": [
+        {
+          "id": "tianmen-road-bends",
+          "question_en": "How many bends does the 11-kilometre road up Tianmen Mountain in China have?",
+          "question_nl": "Hoeveel bochten heeft de weg van 11 kilometer naar de top van de Tianmen-berg in China?",
+          "answer": 99,
+          "unit": "bochten",
+          "category": "Treinen en wegen",
+          "why_uncertain": "Een bergweg met bochten is makkelijk voor te stellen, maar het aantal is veel hoger dan je verwacht.",
+          "source_url": "https://en.wikipedia.org/wiki/Tianmen_Mountain",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'An 11 km (7 mi) road – Tongtian Avenue – with 99 bends also reaches the top of the mountain'."
+        },
+        {
+          "id": "bayeux-tapestry-scenes",
+          "question_en": "Into how many scenes is the Bayeux Tapestry divided?",
+          "question_nl": "In hoeveel taferelen is het Tapijt van Bayeux verdeeld?",
+          "answer": 58,
+          "unit": "taferelen",
+          "category": "Geschiedenis",
+          "why_uncertain": "Het borduurwerk is een enorm lang doek, maar hoe het in scènes is opgedeeld is een verborgen detail.",
+          "source_url": "https://en.wikipedia.org/wiki/Bayeux_Tapestry",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'The cloth now consists of 58 scenes, all with Medieval Latin tituli.'"
+        },
+        {
+          "id": "brasilia-build-months",
+          "question_en": "How many months did it take to build the Brazilian capital Brasília?",
+          "question_nl": "Hoeveel maanden duurde het om de Braziliaanse hoofdstad Brasília te bouwen?",
+          "answer": 41,
+          "unit": "maanden",
+          "category": "Steden en landen",
+          "why_uncertain": "Een complete hoofdstad uit het niets is een gigantisch project; hoe snel het ging, is moeilijk te schatten.",
+          "source_url": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'Brasília was built in 41 months, and was officially inaugurated in 21 April 1960.'"
+        }
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "geen",
+        "opmerking": "Som klopt, maar de vraag over de taferelen op het Tapijt van Bayeux is afgekeurd: de bron zegt zelf dat het aantal niet vastligt (58 of 70). De andere twee vragen (Tianmen en Brasília) zijn sterk.",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "bayeux-tapestry-scenes"
+        ]
+      }
+    },
+    {
+      "id": "geschiedenis-reizen-puzzel-07",
+      "number": 7,
+      "operator": "×",
+      "calculation": "16 × 111 = 1776",
+      "questions": [
+        {
+          "id": "charles-bridge-arches",
+          "question_en": "How many arches does the Charles Bridge in Prague have?",
+          "question_nl": "Hoeveel bogen heeft de Karelsbrug in Praag?",
+          "answer": 16,
+          "unit": "bogen",
+          "category": "Kanalen en bruggen",
+          "why_uncertain": "Je kent de brug misschien van foto's, maar het aantal bogen telt niemand zomaar.",
+          "source_url": "https://en.wikipedia.org/wiki/Charles_Bridge",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'it was built as a bow bridge with 16 arches shielded by ice guards'."
+        },
+        {
+          "id": "persian-royal-road-stations",
+          "question_en": "How many posting stations with fresh horses stood along the 2,699-kilometre Royal Road of the Persian Empire?",
+          "question_nl": "Hoeveel posthuizen met verse paarden stonden er langs de 2.699 kilometer lange Koninklijke Weg van het Perzische Rijk?",
+          "answer": 111,
+          "unit": "posthuizen",
+          "category": "Oude bouwwerken",
+          "why_uncertain": "Het was een postroute van duizenden kilometers; het aantal wisselstations is moeilijk in te schatten.",
+          "source_url": "https://en.wikipedia.org/wiki/Royal_Road",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'It included one hundred and eleven posting stations maintained with a supply of fresh horses'.",
+          "explanation_en": "Mounted couriers were supposed to ride from Susa to Sardis in nine days; on foot the journey took ninety days.",
+          "explanation_nl": "Ruiters moesten de weg van Susa naar Sardis in negen dagen afleggen; te voet duurde de tocht negentig dagen."
+        },
+        {
+          "id": "grand-canal-china-km",
+          "question_en": "How long is the main stem of China's Grand Canal between Beijing and Hangzhou, in kilometres?",
+          "question_nl": "Hoe lang is het hoofdtraject van het Chinese Grote Kanaal tussen Peking en Hangzhou, in kilometer?",
+          "answer": 1776,
+          "unit": "km",
+          "category": "Kanalen en bruggen",
+          "why_uncertain": "Het is het langste door mensen gegraven kanaal ter wereld, maar de lengte is voor veel mensen onbekend.",
+          "source_url": "https://en.wikipedia.org/wiki/Grand_Canal_(China)",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'Its current main stem, known as the Jing–Hang Grand Canal, is thought to extend for 1,776 km (1,104 mi) linking Beijing in the north to Hangzhou in the south'.",
+          "explanation_en": "Wikipedia says the main stem 'is thought to extend' this far; over the centuries the canal system has changed its shape.",
+          "explanation_nl": "Volgens Wikipedia wordt aangenomen dat het hoofdtraject zo lang is; het kanaalsysteem is in de loop der eeuwen ook van vorm veranderd."
+        }
+      ],
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 0,
+        "tier": "geen",
+        "opmerking": "Som klopt alleen met 1.776 km, en dat getal ligt niet vast: de bron noemt voor het Grote Kanaal ook 1.794 km. Zonder die uitkomst is er geen puzzel. Ook geen enkele sterke vraag. Tekst van de vraag over de Koninklijke Weg bijgewerkt.",
+        "gekeurd_op": "2026-12-12",
+        "afgekeurde_vragen": [
+          "grand-canal-china-km"
+        ],
+        "oud": {
+          "questions": [
+            {
+              "vraag": 2,
+              "question_en": "How many posting stations with fresh horses stood along the Persian Royal Road?",
+              "question_nl": "Hoeveel posthuizen met verse paarden stonden er langs de Perzische Koninklijke Weg?",
+              "explanation_en": "Mounted couriers were supposed to ride the 2,699 km from Susa to Sardis in nine days.",
+              "explanation_nl": "Ruiters moesten de 2.699 km van Susa naar Sardis in negen dagen afleggen."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "geschiedenis-reizen-puzzel-08",
+      "number": 8,
+      "operator": "−",
+      "calculation": "167 − 63 = 104",
+      "questions": [
+        {
+          "id": "segovia-aqueduct-arches",
+          "question_en": "How many arches does the Roman aqueduct of Segovia in Spain have?",
+          "question_nl": "Hoeveel bogen heeft het Romeinse aquaduct van Segovia in Spanje?",
+          "answer": 167,
+          "unit": "bogen",
+          "category": "Oude bouwwerken",
+          "why_uncertain": "Het aquaduct is een symbool van de stad, maar het totaal aan bogen is een schaal die je niet zomaar kent.",
+          "source_url": "https://en.wikipedia.org/wiki/Segovia_Aqueduct",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'Its elevated section, with its complete arcade of 167 arches'; 'totalling 167 arches in all'.",
+          "explanation_en": "The arcade consists of single and double arches; counted together they make 167.",
+          "explanation_nl": "De boogreeks bestaat uit enkele en dubbele bogen; samen zijn het er 167."
+        },
+        {
+          "id": "antonine-wall-km",
+          "question_en": "How long was the Antonine Wall in Scotland, in kilometres?",
+          "question_nl": "Hoe lang was de Antoninusmuur in Schotland, in kilometer?",
+          "answer": 63,
+          "unit": "km",
+          "category": "Oude bouwwerken",
+          "why_uncertain": "De muur van Hadrianus is bekender; de lengte van de noordelijker muur is veel minder bekend.",
+          "source_url": "https://en.wikipedia.org/wiki/Antonine_Wall",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'The wall stretches 63 kilometres (39 miles) from Old Kilpatrick in West Dunbartonshire on the Firth of Clyde to Carriden'."
+        },
+        {
+          "id": "hms-victory-guns",
+          "question_en": "How many guns did Nelson's flagship HMS Victory carry?",
+          "question_nl": "Hoeveel kanonnen had Nelsons vlaggenschip HMS Victory?",
+          "answer": 104,
+          "unit": "kanonnen",
+          "category": "Geschiedenis",
+          "why_uncertain": "Het schip is beroemd, maar de omvang van zijn bewapening is een schaal die je niet zomaar kent.",
+          "source_url": "https://en.wikipedia.org/wiki/HMS_Victory",
+          "checked_on": "2026-12-12",
+          "evidence_nl": "Wikipedia: 'HMS Victory is a 104-gun first-rate wooden sailing ship of the line'."
+        }
+      ],
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "som_klopt": true,
+        "sterke_vragen": 2,
+        "tier": "bijna",
+        "opmerking": "Som klopt. Drie losse feiten met elk een eigen bron. Twee sterke vragen (aquaduct van Segovia en HMS Victory); de Antoninusmuur is gewoon.",
+        "gekeurd_op": "2026-12-12"
+      }
+    }
+  ]
+}

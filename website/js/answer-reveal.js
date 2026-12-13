@@ -96,14 +96,14 @@
 
   // Builds the question cards and drives the sequential reveal. Calls
   // onComplete once every answer is shown (immediately when instant).
-  function buildReveal({ questions, guesses, answers, operator, units = [], photo = null, fast = false }, list, { instant, onComplete, onStep }) {
+  function buildReveal({ questions, guesses, answers, operator, guessOperator = operator, connectorOperator = operator, truthOrder = null, suppressComputed = false, units = [], photo = null, fast = false }, list, { instant, onComplete, onStep }) {
     const numbers = [];
     questions.forEach((question, index) => {
       if (index) {
         const connector = document.createElement('div');
         connector.className = 'answer-reveal-connector';
         const badge = document.createElement('span');
-        badge.textContent = index === questions.length - 1 ? '=' : operator;
+        badge.textContent = index === questions.length - 1 ? '=' : connectorOperator;
         connector.append(badge);
         list.append(connector);
       }
@@ -140,8 +140,9 @@
         strong.append(small);
       };
       const guess = document.createElement('div');
+      guess.className = 'answer-reveal-guess';
       const guessLabel = document.createElement('span');
-      guessLabel.textContent = copy('Jouw antwoord', 'Your answer');
+      guessLabel.textContent = copy('Jij', 'You');
       const guessValue = document.createElement('strong');
       guessValue.append(element('span', 'answer-reveal-number', formatValue(guesses[index], question)));
       withUnit(guessValue);
@@ -149,7 +150,7 @@
       const actual = document.createElement('div');
       actual.className = 'answer-reveal-actual';
       const actualLabel = document.createElement('span');
-      actualLabel.textContent = copy('Juiste antwoord', 'Actual answer');
+      actualLabel.textContent = copy('Juist', 'Actual');
       const actualValue = document.createElement('strong');
       actualValue.setAttribute('aria-hidden', 'true');
       const number = element('span', 'answer-reveal-number', '?');
@@ -161,7 +162,15 @@
       announcement.className = 'answer-reveal-announcement';
       announcement.setAttribute('aria-live', 'polite');
       actual.append(actualLabel, actualValue, announcement);
-      values.append(guess, actual);
+      // Derde kolom: hoe ver je ernaast zat, op dezelfde regel als de getallen.
+      const miss = document.createElement('div');
+      miss.className = 'answer-reveal-miss';
+      const missLabel = document.createElement('span');
+      missLabel.textContent = copy('Ernaast', 'Miss');
+      const verdict = document.createElement('p');
+      verdict.className = 'answer-reveal-verdict';
+      miss.append(missLabel, verdict);
+      values.append(guess, actual, miss);
 
       // Closeness scale: middle = the real answer, the dot = the player's.
       const meter = element('div', 'answer-reveal-meter');
@@ -177,10 +186,8 @@
       track.append(fill, element('i', 'answer-reveal-centre'), dot);
       meter.append(element('span', 'answer-reveal-end', '÷8'), track, element('span', 'answer-reveal-end', '×8'));
 
+      // Alleen de linkerknop blijft over; hij verschijnt na de reveal.
       const foot = element('div', 'answer-reveal-foot');
-      const verdict = document.createElement('p');
-      verdict.className = 'answer-reveal-verdict';
-      foot.append(verdict);
       card.append(head, values, meter, foot);
       list.append(card);
       numbers.push({ card, number, announcement, verdict, fill, dot, question });
@@ -196,21 +203,23 @@
       payoff.append(element('span', 'answer-reveal-payoff-label', copy('De som', 'The equation')));
       const truth = element('p', 'answer-reveal-equation');
       truth.setAttribute('aria-hidden', 'true');
-      truth.append(...equationParts(['?', '?', '?'], operator));
+      const truthValues = truthOrder ? truthOrder.map(index => '?') : ['?', '?', '?'];
+      truth.append(element('span', '', copy('Juist', 'Actual')), ...equationParts(truthValues, operator));
       slots.push(...truth.querySelectorAll('b'));
       slots.forEach((slot, index) => {
-        slot.style.minWidth = 'min(' + (formatValue(answers[index], questions[index]).length * .64) + 'em, 100%)';
+        const answerIndex = truthOrder ? truthOrder[index] : index;
+        slot.style.minWidth = 'min(' + (formatValue(answers[answerIndex], questions[answerIndex]).length * .64) + 'em, 100%)';
       });
       const yours = element('p', 'answer-reveal-yours');
-      const validEquation = sameNumber(calculate(guesses[0], guesses[1], operator), guesses[2]);
+      const validEquation = sameNumber(calculate(guesses[0], guesses[1], guessOperator), guesses[2]);
       const allExact = guesses.every((guess, index) => exactMatch(guess, answers[index]));
       yours.append(element('span', '', copy('Jij', 'You')),
-        ...equationParts(guesses.map((guess, index) => formatValue(guess, questions[index])), operator));
+        ...equationParts(guesses.map((guess, index) => formatValue(guess, questions[index])), guessOperator));
       // Zonder kloppende som (instelling uit) staat er eerlijk een ≠.
       if (!validEquation) {
         yours.querySelector('.is-equals').textContent = '≠';
-        const computed = calculate(guesses[0], guesses[1], operator);
-        if (Number.isFinite(computed)) yours.append(element('span', 'answer-reveal-computed',
+        const computed = calculate(guesses[0], guesses[1], guessOperator);
+        if (!suppressComputed && Number.isFinite(computed)) yours.append(element('span', 'answer-reveal-computed',
           copy('Berekend: ', 'Calculated: ') + format(computed)));
       }
       if (allExact) yours.append(element('em', '', '✓'));
@@ -223,7 +232,8 @@
       if (!payoff) return;
       payoff.classList.add('is-landed');
       if (!announce) return;
-      const shown = answers.map((answer, index) => formatValue(answer, questions[index]));
+      const order = truthOrder || answers.map((_, index) => index);
+      const shown = order.map(index => formatValue(answers[index], questions[index]));
       spoken.textContent = copy('De som: ', 'The equation: ') + shown[0] + ' ' + operator + ' ' + shown[1] + ' = ' + shown[2];
     };
 
@@ -250,7 +260,8 @@
       if (point.clipped) card.classList.add(point.high ? 'is-off-high' : 'is-off-low');
       if (exactMatch(guesses[index], answers[index])) card.classList.add('is-exact');
       verdict.textContent = verdictText(guesses[index], answers[index]);
-      if (slots[index]) { slots[index].textContent = shown; slots[index].classList.add('is-known'); }
+      const truthIndex = truthOrder ? truthOrder.indexOf(index) : index;
+      if (truthIndex >= 0 && slots[truthIndex]) { slots[truthIndex].textContent = shown; slots[truthIndex].classList.add('is-known'); }
       if (announce) announcement.textContent = copy('Vraag ', 'Question ') + (index + 1) + ': '
         + copy('juiste antwoord ', 'actual answer ') + shown + '. ' + verdict.textContent + '.';
     };
