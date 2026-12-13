@@ -237,8 +237,8 @@
     },
     {
       "id": "royal-palace-dam-piles",
-      "question_en": "How many wooden piles support the Royal Palace in Amsterdam?",
-      "question_nl": "Hoeveel houten palen dragen het Paleis op de Dam?",
+      "question_en": "On how many wooden piles was the Royal Palace in Amsterdam built?",
+      "question_nl": "Op hoeveel houten palen werd het Paleis op de Dam gebouwd?",
       "answer": 13659,
       "unit": "palen",
       "category": "Paleis",
@@ -246,8 +246,13 @@
       "source_url": "https://en.wikipedia.org/wiki/Royal_Palace_of_Amsterdam",
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"It was built on 13,659 wooden piles.\"",
-      "explanation_en": "Without those piles the heavy building would sink into the soft Amsterdam soil.",
-      "explanation_nl": "Zonder die palen zou het zware gebouw wegzakken in de zachte Amsterdamse bodem."
+      "explanation_en": "Without those piles the heavy building would sink into the soft Amsterdam soil. Sources sometimes give a slightly different number; when it was built there were 13,659.",
+      "explanation_nl": "Zonder die palen zou het zware gebouw wegzakken in de zachte Amsterdamse bodem. Bronnen noemen soms een iets ander aantal; bij de bouw waren het er 13.659.",
+      "vorige_vraag": {
+        "en": "How many wooden piles support the Royal Palace in Amsterdam?",
+        "nl": "Hoeveel houten palen dragen het Paleis op de Dam?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "stephansdom-roof-tiles",
