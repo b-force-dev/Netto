@@ -357,8 +357,8 @@
     },
     {
       "id": "dier-017",
-      "question_en": "How fast can an ostrich run, in km/h?",
-      "question_nl": "Hoe snel kan een struisvogel rennen, in km/u?",
+      "question_en": "How fast can an ostrich run?",
+      "question_nl": "Hoe snel kan een struisvogel rennen?",
       "answer": 70,
       "unit": "km/h",
       "category": "speed",
@@ -375,6 +375,11 @@
         "plezier": 3,
         "opmerking": "De bron (Ostrich) zegt 'run at 70 km/h' zonder 'about'. Op de pagina Common ostrich staat wel 'up to about 70 km/h'.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How fast can an ostrich run, in km/h?",
+        "nl": "Hoe snel kan een struisvogel rennen, in km/u?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {

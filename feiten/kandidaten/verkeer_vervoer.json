@@ -511,8 +511,8 @@
     },
     {
       "id": "longest-bicycle-cm",
-      "question_en": "How many centimetres long was the world's longest bicycle when it set the 2024 Guinness record?",
-      "question_nl": "Hoeveel centimeter lang was 's werelds langste fiets toen deze in 2024 het Guinness-record vestigde?",
+      "question_en": "How many centimetres long was the world's longest bicycle in 2024?",
+      "question_nl": "Hoeveel centimeter lang was de langste fiets ter wereld in 2024?",
       "answer": 5516,
       "unit": "cm",
       "category": "Fietsen",
@@ -529,6 +529,11 @@
         "plezier": 4,
         "opmerking": "55,16 meter is 5516 centimeter; het exacte getal staat op de Guinness-pagina. De vraag noemt het jaar 2024, dus een later record maakt het antwoord niet fout.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many centimetres long was the world's longest bicycle when it set the 2024 Guinness record?",
+        "nl": "Hoeveel centimeter lang was 's werelds langste fiets toen deze in 2024 het Guinness-record vestigde?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
