@@ -251,11 +251,11 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "UPU: \"with its 192 member countries\" (hoofdpagina) en \"the UPU has now 192 member countries\" (pagina Member Countries), volgens zoekresultaat.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The UPU has now 192 member countries.",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "De bron bevestigt 192, maar het ledental kan veranderen en de vraag legt geen vaste peildatum vast.",
+        "plezier": 3,
+        "opmerking": "Nacontrole (Claude): goedgekeurd. De vraag noemt \"in 2026\" als peildatum en de bron bevestigt 192.",
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "The count can change when a country joins.",
@@ -514,8 +514,8 @@
         "oordeel": "afgekeurd",
         "brongetal": "a candidate has to memorize all 25,000 streets and the locations of another 20,000 landmarks within a six-mile (9.6-kilometer) radius of Charing Cross",
         "bron_geopend": true,
-        "plezier": 5,
-        "opmerking": "Vraag is te lang (130 tekens). Het aantal straten kan veranderen en de vraag heeft geen vaste peildatum.",
+        "plezier": 3,
+        "opmerking": "Nacontrole (Claude): afgekeurd omdat 25,000 een rond getal is (schatting), niet omdat de vraag te lang is.",
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "This is the well-known test called the Knowledge. TfL itself only says 'thousands of streets'; the figure of 25,000 comes from widely quoted sources. Sources disagree about the number of landmarks, so that was not asked.",
@@ -537,7 +537,7 @@
         "brongetal": "must have at least 1,500 hours of total time as a pilot",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "De regelgeving noemt 1.500 uur; uitzonderingen zijn in de toelichting genoemd. Hoge, verrassende drempel die je kunt voorstellen.",
+        "opmerking": "De regelgeving noemt 1.500 uur; uitzonderingen zijn in de toelichting genoemd. Hoge, verrassende drempel die je kunt voorstellen. Nacontrole (Claude): te lang (120 tekens), inkorten.",
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "There are exceptions: military pilots and graduates of approved programmes can get a restricted ATP with fewer hours.",
@@ -555,11 +555,11 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Richtlijn 2003/88/EG, artikel 6: \"the average working time for each seven-day period, including overtime, does not exceed 48 hours\".",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "the average working time for each seven-day period, including overtime, does not exceed 48 hours",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag is te lang (118 tekens) en noemt de bron/richtlijn expliciet (volgens de Europese werktijdenrichtlijn); checker meldt dit ook.",
+        "opmerking": "Nacontrole (Claude): goedgekeurd. Vaste wettelijke grens (48 uur). Te lang en noemt de richtlijn: inkorten.",
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "The average is calculated over a reference period of normally 4 months. In some cases other rules apply.",
@@ -597,11 +597,11 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"the persona's true love sends them a total of 364 items by the twelfth day\" (als elke herhaling meetelt).",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "the persona's true love sends them a total of 364 items by the twelfth day",
         "bron_geopend": true,
         "plezier": 5,
-        "opmerking": "Vraag is te lang (126 tekens). De bron bevestigt 364 als alle herhaalde cadeaus meetellen.",
+        "opmerking": "Nacontrole (Claude): goedgekeurd. Bron bevestigt 364. Alleen te lang: inkorten.",
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "Every day all earlier gifts are repeated: 1 + 3 + 6 + ... + 78 = 364.",
@@ -707,11 +707,11 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Harvey Mudd College (Math Fun Facts): bij 23 mensen is de kans 50,73% (volgens zoekresultaat); Wikipedia (Birthday problem) noemt hetzelfde.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Surprisingly, the answer is only 23 people to have at least a 50 percent chance of a match.",
         "bron_geopend": true,
         "plezier": 5,
-        "opmerking": "Vraag is te lang (119 tekens). De bron bevestigt 23; betekenis is verrassend en goed voorstelbaar.",
+        "opmerking": "Nacontrole (Claude): goedgekeurd. Bron bevestigt 23. Alleen te lang: inkorten.",
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "This assumes 365 equally likely birthdays and ignores leap years. With 23 people the chance is 50.7%.",
