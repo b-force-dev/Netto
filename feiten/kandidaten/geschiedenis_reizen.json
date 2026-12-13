@@ -91,8 +91,8 @@
     },
     {
       "id": "nellie-bly-days",
-      "question_en": "How many days did the journalist Nellie Bly need for her record trip round the world?",
-      "question_nl": "Hoeveel dagen had de journaliste Nellie Bly nodig voor haar recordreis rond de wereld?",
+      "question_en": "How many days did journalist Nellie Bly need to travel round the world, racing Jules Verne's 80 days?",
+      "question_nl": "Hoeveel dagen deed journaliste Nellie Bly over haar reis om de wereld, tegen de 80 dagen van Jules Verne?",
       "answer": 72,
       "unit": "dagen",
       "category": "Ontdekkingsreizen",
@@ -109,6 +109,11 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina. Leuk door de link met 'In tachtig dagen de wereld rond': je weet dat het in de buurt van 80 ligt, maar niet aan welke kant.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many days did the journalist Nellie Bly need for her record trip round the world?",
+        "nl": "Hoeveel dagen had de journaliste Nellie Bly nodig voor haar recordreis rond de wereld?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -133,8 +138,8 @@
     },
     {
       "id": "endurance-crew",
-      "question_en": "How many men were on board Ernest Shackleton's ship Endurance on its final voyage?",
-      "question_nl": "Hoeveel mannen waren er aan boord van Ernest Shackletons schip Endurance tijdens de laatste reis?",
+      "question_en": "How many men were aboard Shackleton's ship Endurance when it was crushed by Antarctic ice?",
+      "question_nl": "Hoeveel mannen zaten er aan boord van Shackletons schip Endurance toen het in het poolijs werd verpletterd?",
       "answer": 28,
       "unit": "mannen",
       "category": "Ontdekkingsreizen",
@@ -155,6 +160,11 @@
           "question_en": "How many men, Ernest Shackleton included, were on board the ship Endurance on its final voyage?",
           "question_nl": "Hoeveel mannen, Ernest Shackleton meegerekend, zaten er op het schip Endurance tijdens zijn laatste reis?"
         }
+      },
+      "vorige_vraag": {
+        "en": "How many men were on board Ernest Shackleton's ship Endurance on its final voyage?",
+        "nl": "Hoeveel mannen waren er aan boord van Ernest Shackletons schip Endurance tijdens de laatste reis?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -442,8 +452,8 @@
     },
     {
       "id": "persian-royal-road-stations",
-      "question_en": "How many posting stations with fresh horses stood along the 2,699-kilometre Royal Road of the Persian Empire?",
-      "question_nl": "Hoeveel posthuizen met verse paarden stonden er langs de 2.699 kilometer lange Koninklijke Weg van het Perzische Rijk?",
+      "question_en": "How many posting stations with fresh horses stood along the 2,699-kilometre Royal Road of ancient Persia?",
+      "question_nl": "Hoeveel posthuizen met verse paarden stonden langs de Perzische Koninklijke Weg van 2.699 kilometer?",
       "answer": 111,
       "unit": "posthuizen",
       "category": "Oude bouwwerken",
@@ -466,6 +476,11 @@
           "explanation_en": "Mounted couriers were supposed to ride the 2,699 km from Susa to Sardis in nine days.",
           "explanation_nl": "Ruiters moesten de 2.699 km van Susa naar Sardis in negen dagen afleggen."
         }
+      },
+      "vorige_vraag": {
+        "en": "How many posting stations with fresh horses stood along the 2,699-kilometre Royal Road of the Persian Empire?",
+        "nl": "Hoeveel posthuizen met verse paarden stonden er langs de 2.699 kilometer lange Koninklijke Weg van het Perzische Rijk?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -492,8 +507,8 @@
     },
     {
       "id": "antonine-wall-km",
-      "question_en": "How long was the Antonine Wall in Scotland, in kilometres?",
-      "question_nl": "Hoe lang was de Antoninusmuur in Schotland, in kilometer?",
+      "question_en": "How long was the Antonine Wall, the Roman wall north of Hadrian's Wall in Scotland, in kilometres?",
+      "question_nl": "Hoe lang was de Antoninusmuur, de Romeinse muur ten noorden van de Muur van Hadrianus, in kilometer?",
       "answer": 63,
       "unit": "km",
       "category": "Oude bouwwerken",
@@ -508,6 +523,11 @@
         "plezier": 3,
         "opmerking": "Getal staat twee keer op de pagina. Minder bekend dan de Muur van Hadrianus (117 km, al goedgekeurd in wereld_techniek.json); plan die twee niet samen.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How long was the Antonine Wall in Scotland, in kilometres?",
+        "nl": "Hoe lang was de Antoninusmuur in Schotland, in kilometer?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -532,8 +552,8 @@
     },
     {
       "id": "magellan-voyage-survivors",
-      "question_en": "Five ships left Spain with Magellan in 1519 to sail round the world. How many men completed the voyage?",
-      "question_nl": "Vijf schepen vertrokken in 1519 met Magellan uit Spanje om de wereld rond te varen. Hoeveel mannen voltooiden de reis?",
+      "question_en": "How many men from Magellan's five ships of 1519 completed the voyage round the world?",
+      "question_nl": "Hoeveel mannen van Magellans vijf schepen uit 1519 voltooiden de reis om de wereld?",
       "answer": 18,
       "unit": "mannen",
       "category": "Ontdekkingsreizen",
@@ -555,6 +575,11 @@
           "explanation_en": "Magellan himself died in the Philippines in April 1521, before the Victoria came home.",
           "explanation_nl": "Magellan zelf kwam in april 1521 om op de Filipijnen, voordat de Victoria thuiskwam."
         }
+      },
+      "vorige_vraag": {
+        "en": "Five ships left Spain with Magellan in 1519 to sail round the world. How many men completed the voyage?",
+        "nl": "Vijf schepen vertrokken in 1519 met Magellan uit Spanje om de wereld rond te varen. Hoeveel mannen voltooiden de reis?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -579,8 +604,8 @@
     },
     {
       "id": "ibn-battuta-km",
-      "question_en": "How many kilometres did the Moroccan traveller Ibn Battuta cover on his journeys in total?",
-      "question_nl": "Hoeveel kilometer legde de Marokkaanse reiziger Ibn Battuta in totaal af op zijn reizen?",
+      "question_en": "How many kilometres did Ibn Battuta travel in the 1300s, more than any explorer before modern times?",
+      "question_nl": "Hoeveel kilometer reisde Ibn Battuta in de 14e eeuw, meer dan elke ontdekkingsreiziger vóór de moderne tijd?",
       "answer": 117000,
       "unit": "km",
       "category": "Ontdekkingsreizen",
@@ -588,8 +613,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Ibn_Battuta",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'Ibn Battuta travelled more than any other explorer in pre-modern history, totalling around 117,000 km (73,000 mi)'.",
-      "explanation_en": "Wikipedia says 'around 117,000 km', which is more than Zheng He (about 50,000 km) and Marco Polo (24,000 km).",
-      "explanation_nl": "Volgens Wikipedia is het zo'n 117.000 km, meer dan Zheng He (zo'n 50.000 km) en Marco Polo (24.000 km).",
+      "explanation_en": "Wikipedia says 'around 117,000 km', which is more than Zheng He (about 50,000 km) and Marco Polo (24,000 km). Ibn Battuta came from Morocco and travelled between 1325 and 1354.",
+      "explanation_nl": "Volgens Wikipedia is het zo'n 117.000 km, meer dan Zheng He (zo'n 50.000 km) en Marco Polo (24.000 km). Ibn Battuta kwam uit Marokko en reisde tussen 1325 en 1354.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "totalling around 117,000 km (73,000 mi), surpassing Zheng He with about 50,000 km (31,000 mi) and Marco Polo with 24,000 km (15,000 mi)",
@@ -597,6 +622,11 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina (één keer). De bron zegt 'around': het is een schatting van historici, geen meting. De vraag bevat geen hulpwoord en het antwoord is precies het brongetal; dat het een schatting is, staat in de uitleg. Zo mag het. Goed te schatten en verrassend groot.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many kilometres did the Moroccan traveller Ibn Battuta cover on his journeys in total?",
+        "nl": "Hoeveel kilometer legde de Marokkaanse reiziger Ibn Battuta in totaal af op zijn reizen?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -715,8 +745,8 @@
     },
     {
       "id": "berlin-airlift-flights",
-      "question_en": "How many flights did the American and British air forces make to supply West Berlin during the airlift of 1948 and 1949?",
-      "question_nl": "Hoeveel vluchten maakten de Amerikaanse en Britse luchtmacht om West-Berlijn te bevoorraden tijdens de luchtbrug van 1948 en 1949?",
+      "question_en": "How many flights did it take to supply West Berlin by air during the 1948–49 blockade?",
+      "question_nl": "Hoeveel vluchten waren nodig om West-Berlijn tijdens de blokkade van 1948–49 door de lucht te bevoorraden?",
       "answer": 278228,
       "unit": "vluchten",
       "category": "Luchtvaart",
@@ -733,6 +763,11 @@
         "plezier": 4,
         "opmerking": "Het aantal vluchten staat twee keer op de pagina en is beide keren gelijk. Het vervoerde gewicht verschilt wel per plek; een vraag daarover kan niet. Voorstelbaar (vliegtuig na vliegtuig, ruim een jaar lang) en de schaal is echt onzeker.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many flights did the American and British air forces make to supply West Berlin during the airlift of 1948 and 1949?",
+        "nl": "Hoeveel vluchten maakten de Amerikaanse en Britse luchtmacht om West-Berlijn te bevoorraden tijdens de luchtbrug van 1948 en 1949?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -851,7 +886,7 @@
     },
     {
       "id": "nullarbor-straight-rail-km",
-      "question_en": "How long is the longest straight stretch of railway track in the world, across Australia's Nullarbor Plain, in kilometres?",
+      "question_en": "How long is the world's longest straight stretch of railway, across Australia's Nullarbor Plain, in kilometres?",
       "question_nl": "Hoe lang is het langste rechte stuk spoor ter wereld, door de Nullarbor-vlakte in Australië, in kilometer?",
       "answer": 478,
       "unit": "km",
@@ -869,6 +904,11 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina; alleen de decimalen zijn afgerond (478,193 wordt 478). Een voetnoot noemt ook de oude meting van 478,147 km; ook dat is 478. Mooi beeld: honderden kilometers spoor zonder één bocht.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How long is the longest straight stretch of railway track in the world, across Australia's Nullarbor Plain, in kilometres?",
+        "nl": "Hoe lang is het langste rechte stuk spoor ter wereld, door de Nullarbor-vlakte in Australië, in kilometer?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1048,7 +1088,7 @@
     {
       "id": "abu-simbel-blocks",
       "question_en": "Into how many blocks were the Abu Simbel temples cut to move them to higher ground in the 1960s?",
-      "question_nl": "In hoeveel blokken werden de tempels van Aboe Simbel gezaagd om ze in de jaren zestig naar hogere grond te verplaatsen?",
+      "question_nl": "In hoeveel blokken zijn de tempels van Aboe Simbel in de jaren zestig gezaagd om ze hoger te zetten?",
       "answer": 1036,
       "unit": "blokken",
       "category": "Oude bouwwerken",
@@ -1063,6 +1103,11 @@
         "plezier": 5,
         "opmerking": "Getal staat op de pagina (één keer). Een tempel in blokken zagen en hogerop weer opbouwen: sterk beeld, en het aantal is echt lastig te raden. Legendary-waardig.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "Into how many blocks were the Abu Simbel temples cut to move them to higher ground in the 1960s?",
+        "nl": "In hoeveel blokken werden de tempels van Aboe Simbel gezaagd om ze in de jaren zestig naar hogere grond te verplaatsen?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1087,8 +1132,8 @@
     },
     {
       "id": "domesday-book-places",
-      "question_en": "How many places does William the Conqueror's Domesday Book name?",
-      "question_nl": "Hoeveel plaatsen noemt het Domesday Book van Willem de Veroveraar?",
+      "question_en": "How many places are named in the Domesday Book, William the Conqueror's survey of England in 1086?",
+      "question_nl": "Hoeveel plaatsen noemt het Domesday Book, de telling van Engeland door Willem de Veroveraar in 1086?",
       "answer": 13418,
       "unit": "plaatsen",
       "category": "Geschiedenis",
@@ -1103,6 +1148,11 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina (één keer). Vooral bekend bij Britse spelers; voor anderen is 'plaatsen in een boek uit 1086' moeilijk voor te stellen.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many places does William the Conqueror's Domesday Book name?",
+        "nl": "Hoeveel plaatsen noemt het Domesday Book van Willem de Veroveraar?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1189,8 +1239,8 @@
     },
     {
       "id": "transatlantic-cable-victoria-words",
-      "question_en": "How many words long was Queen Victoria's message sent over the first transatlantic telegraph cable in 1858?",
-      "question_nl": "Hoeveel woorden telde het bericht van koningin Victoria dat in 1858 over de eerste transatlantische telegraafkabel werd verstuurd?",
+      "question_en": "How many words were in Queen Victoria's 1858 message over the Atlantic cable, which took 16 hours to send?",
+      "question_nl": "Uit hoeveel woorden bestond het bericht van koningin Victoria over de Atlantische kabel, 16 uur onderweg?",
       "answer": 98,
       "unit": "woorden",
       "category": "Geschiedenis",
@@ -1205,6 +1255,11 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina (één keer). Een telegram is voorstelbaar en de lengte is lastig te raden. Tip voor de uitleg: het versturen duurde 16 uur.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many words long was Queen Victoria's message sent over the first transatlantic telegraph cable in 1858?",
+        "nl": "Hoeveel woorden telde het bericht van koningin Victoria dat in 1858 over de eerste transatlantische telegraafkabel werd verstuurd?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {

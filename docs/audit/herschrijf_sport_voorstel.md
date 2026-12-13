@@ -1,21 +1,17 @@
-# Herschrijfvoorstel sportvragen (voorbeeldset)
+# Herschreven sportvragen (toegepast op 2026-12-13)
 
-Regel: **één korte zin, met het verhaal in een paar woorden**. Dit is alleen een voorstel; `feiten/kandidaten/sport.json` is niet gewijzigd.
+Regel: **één korte zin, met het verhaal in een paar woorden** (hooguit 115 tekens). Toegepast in `feiten/kandidaten/`; de oude tekst staat bij elke vraag onder `vorige_vraag`.
 
-- 55 goedgekeurde vragen bekeken: 27 blijven zoals ze zijn, 28 krijgen een nieuwe tekst.
-- Geen vraag valt af vanwege een onbekende naam.
-- Antwoorden en eenheden blijven gelijk.
-
-## Uitgangspunten
-
-1. Eén zin, hooguit 115 tekens per taal. Geen inleidende zin vooraf.
-2. Het verhaal staat in een paar woorden in de vraag: "de langste tenniswedstrijd ooit", "in zes wedstrijden".
-3. Een bekende naam blijft staan. Een onbekende naam mag weg als het verhaal de vraag eenduidig maakt; de naam gaat dan naar de uitleg.
-4. Waar het kan geeft de vraag houvast om te schatten (aantal wedstrijden, jaren, toernooien per jaar).
-5. De vraag verklapt het antwoord niet en gebruikt geen getal dat het antwoord op een andere vraag is.
-6. Geen vulwoorden zoals "enorm" of "bijzonder".
+- 55 goedgekeurde vragen bekeken: 26 blijven, 29 herschreven, 0 afgevallen.
 
 ## Nieuwe teksten
+
+### rubik-god (20)
+
+- Oud: How many moves are always enough to solve any scrambled Rubik's Cube, if you solve it in the best possible way?
+- **EN:** How many moves are always enough to solve any scrambled Rubik's Cube, if you solve it in the best possible way?
+- **NL:** Hoeveel zetten zijn bij slim oplossen altijd genoeg voor elke door elkaar gedraaide Rubiks kubus?
+- Opmerking: Alleen de Nederlandse tekst was te lang.
 
 ### dominoday-2009 (4491863)
 
@@ -156,7 +152,7 @@ Regel: **één korte zin, met het verhaal in een paar woorden**. Dit is alleen e
 ### grandnational-fences (30)
 
 - Oud: How many fences do the horses jump in the Grand National?
-- **EN:** How many fences do the horses jump in the Grand National, Britain's most famous steeplechase?
+- **EN:** How many fences do the horses jump in the Grand National, Britain's best-known steeplechase?
 - **NL:** Hoeveel hindernissen nemen de paarden in de Grand National, de bekendste hindernisrace van Groot-Brittannië?
 
 ### lemans-km (5410)
@@ -209,7 +205,6 @@ Regel: **één korte zin, met het verhaal in een paar woorden**. Dit is alleen e
 - How many different secret codes are possible in classic Mastermind, with four pegs and six colours? (1296)
 - How many different five-card hands can be dealt from a standard 52-card deck? (2598960)
 - What is the smallest number of given digits with which a 9×9 sudoku can still have only one solution? (17)
-- How many moves are always enough to solve any scrambled Rubik's Cube, if you solve it in the best possible way? (20)
 - How many territories are on the classic Risk board? (42)
 - At which level does Pac-Man break down, so that the game can no longer be completed? (256)
 - How many pucks are used in a game of sjoelen (Dutch table shuffleboard)? (30)

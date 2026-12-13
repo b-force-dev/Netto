@@ -1,18 +1,8 @@
-# Herschrijfvoorstel cultuurvragen
+# Herschreven cultuurvragen (toegepast op 2026-12-13)
 
-Regel: **één korte zin, met het verhaal in een paar woorden**. Dit is alleen een voorstel; `feiten/kandidaten/cultuur.json` is niet gewijzigd.
+Regel: **één korte zin, met het verhaal in een paar woorden** (hooguit 115 tekens). Toegepast in `feiten/kandidaten/`; de oude tekst staat bij elke vraag onder `vorige_vraag`.
 
-- 50 vragen bekeken: 19 blijven zoals ze zijn, 30 krijgen een nieuwe tekst, 1 valt af.
-- Antwoorden en eenheden blijven gelijk.
-
-## Uitgangspunten
-
-1. Eén zin, hooguit 115 tekens per taal. Geen inleidende zin vooraf.
-2. Het verhaal staat in een paar woorden in de vraag.
-3. Een bekende naam blijft staan. Een onbekende naam mag weg als het verhaal de vraag eenduidig maakt; de naam gaat dan naar de uitleg.
-4. Waar het kan geeft de vraag houvast om te schatten (een jaartal, een aantal, een vergelijking).
-5. De vraag verklapt het antwoord niet en gebruikt geen getal dat het antwoord op een andere vraag is.
-6. Geen vulwoorden zoals "enorm" of "bijzonder".
+- 50 goedgekeurde vragen bekeken: 21 blijven, 28 herschreven, 1 afgevallen.
 
 ## Nieuwe teksten
 
@@ -72,13 +62,6 @@ Regel: **één korte zin, met het verhaal in een paar woorden**. Dit is alleen e
 - **NL:** Hoeveel zitplaatsen heeft de Gouden Zaal van het Weense Musikverein van het Nieuwjaarsconcert?
 - Opmerking: Van goed naar herschrijven: het Nieuwjaarsconcert geeft elke speler direct beeld bij de zaal.
 
-### hollywood-bowl-capacity (17500)
-
-- Oud: How many people does the Hollywood Bowl in Los Angeles hold?
-- **EN:** How many people can the Hollywood Bowl, Los Angeles's 1922 outdoor amphitheatre, hold?
-- **NL:** Hoeveel mensen passen er in de Hollywood Bowl, het openluchttheater uit 1922 in Los Angeles?
-- Opmerking: Vulwoord geschrapt; openluchttheater uit 1922 in Los Angeles vervangt de losse omschrijving.
-
 ### russian-ark-rooms (33)
 
 - Oud: How many rooms of the Hermitage Museum can be seen in the film Russian Ark?
@@ -96,8 +79,8 @@ Regel: **één korte zin, met het verhaal in een paar woorden**. Dit is alleen e
 ### peanuts-strips (17897)
 
 - Oud: How many Peanuts comic strips did Charles M. Schulz draw?
-- **EN:** How many daily Peanuts comic strips did Charles M. Schulz draw in almost half a century from 1950?
-- **NL:** Hoeveel dagelijkse Peanuts-stripjes tekende Charles M. Schulz in bijna een halve eeuw vanaf 1950?
+- **EN:** How many Peanuts comic strips did Charles M. Schulz draw between 1950 and 2000?
+- **NL:** Hoeveel Peanuts-stripjes tekende Charles M. Schulz tussen 1950 en 2000?
 - Opmerking: Van goed naar herschrijven: dagelijkse strip en bijna een halve eeuw vanaf 1950 geven direct houvast (zonder 50 of 2000 te noemen).
 
 ### christie-detective-novels (66)
@@ -131,29 +114,29 @@ Regel: **één korte zin, met het verhaal in een paar woorden**. Dit is alleen e
 ### johnson-dictionary-words (42773)
 
 - Oud: How many words are listed in Samuel Johnson's Dictionary of the English Language of 1755?
-- **EN:** How many words were in Samuel Johnson's English dictionary of 1755, compiled from 1746 onward?
-- **NL:** Hoeveel woorden telde Samuel Johnsons Engelse woordenboek uit 1755, waaraan hij vanaf 1746 werkte?
+- **EN:** How many words are listed in Samuel Johnson's Dictionary of the English Language of 1755?
+- **NL:** Hoeveel woorden staan er in het Engelse woordenboek van Samuel Johnson uit 1755?
 - Opmerking: Auteur en jaartallen blijven staan; EN en NL gebruiken nu allebei words/woorden volgens de bron.
 
 ### yongle-volumes (11095)
 
 - Oud: How many volumes did the Yongle Encyclopedia of 1408 comprise?
-- **EN:** How many volumes made up China's handwritten Yongle Encyclopedia of 1408, the largest until 2007?
-- **NL:** Uit hoeveel delen bestond China's handgeschreven Yongle-encyclopedie uit 1408, tot 2007 de grootste?
+- **EN:** How many volumes made up China's handwritten Yongle Encyclopedia of 1408, the largest until Wikipedia?
+- **NL:** Uit hoeveel delen bestond de handgeschreven Chinese Yongle-encyclopedie uit 1408, de grootste tot Wikipedia?
 - Opmerking: Naam blijft staan; handgeschreven en tot 2007 de grootste ter wereld geven schaal en verhaal.
 
 ### book-of-kells-pages (680)
 
 - Oud: How many pages does the Book of Kells have?
-- **EN:** How many pages does the Book of Kells, an illuminated 9th-century Latin Gospel manuscript, have?
-- **NL:** Hoeveel bladzijden heeft het Book of Kells, een rijkversierd negende-eeuws Latijns evangeliehandschrift?
+- **EN:** How many pages does the Book of Kells, the hand-painted medieval Gospel book in Dublin, have?
+- **NL:** Hoeveel bladzijden heeft het Book of Kells, het handbeschilderde middeleeuwse evangelieboek in Dublin?
 - Opmerking: Vulwoord geschrapt; 9e-eeuws rijkversierd Latijns evangeliehandschrift maakt het concreet.
 
 ### klencke-atlas-height-cm (175)
 
 - Oud: How tall is the Klencke Atlas, one of the world's largest atlases, in centimetres?
-- **EN:** How tall is the 1660 Klencke Atlas, a wall-map volume so heavy it takes a team to carry, in centimetres?
-- **NL:** Hoe hoog is de Klencke Atlas uit 1660, een wandkaartenboek zo zwaar dat een ploeg hem draagt, in centimeter?
+- **EN:** How tall is the Klencke Atlas of 1660, so big that six people were needed to carry it, in centimetres?
+- **NL:** Hoe hoog is de Klencke Atlas uit 1660, zo groot dat zes mensen hem moesten dragen, in centimeter?
 - Opmerking: Naam en jaartal blijven staan; zonder het getal 6 te gebruiken blijft de dragersploeg behouden.
 
 ### long-room-oldest-books (200000)
@@ -163,18 +146,11 @@ Regel: **één korte zin, met het verhaal in een paar woorden**. Dit is alleen e
 - **NL:** Hoeveel van de oudste boeken van Trinity College Dublin staan in de dubbele kasten van de Long Room?
 - Opmerking: Naam blijft staan en de lengte (65 m, antwoord op een andere vraag) is verwijderd.
 
-### long-room-length-m (65)
-
-- Oud: How long is the Long Room of the Old Library at Trinity College Dublin, in metres?
-- **EN:** How long is Trinity College Dublin's Long Room, the two-tier library hall built 1712–1732, in metres?
-- **NL:** Hoe lang is de Long Room van Trinity College Dublin, de dubbele zaal uit 1712–1732, in meter?
-- Opmerking: Naam blijft staan; dubbele zaal en bouwperiode 1712–1732 vervangen het vulwoord beroemd.
-
 ### admont-library-length-m (70)
 
 - Oud: How long is the library hall of Admont Abbey in Austria, in metres?
-- **EN:** How long is Austria's 1776 Admont Abbey library, the world's largest monastic hall with 48 windows, in metres?
-- **NL:** Hoe lang is de kloosterbibliotheek van Admont (1776), de grootste ter wereld met 48 ramen, in meter?
+- **EN:** How long is the library hall of Admont Abbey in Austria, the largest monastery library in the world, in metres?
+- **NL:** Hoe lang is de zaal van de abdijbibliotheek van Admont, de grootste kloosterbibliotheek ter wereld, in meter?
 - Opmerking: Abdijnaam blijft staan; 1776, grootste ter wereld en 48 ramen geven concreet houvast.
 
 ### alice-1865-first-printing (2000)
@@ -208,8 +184,8 @@ Regel: **één korte zin, met het verhaal in een paar woorden**. Dit is alleen e
 ### rosetta-stone-kg (760)
 
 - Oud: How heavy is the Rosetta Stone in the British Museum, in kilograms?
-- **EN:** How heavy is the 196 BC Rosetta Stone, the key to Egyptian hieroglyphs, in kilograms?
-- **NL:** Hoe zwaar is de Steen van Rosetta uit 196 voor Christus, de sleutel tot Egyptische hiërogliefen, in kilogram?
+- **EN:** How heavy is the Rosetta Stone, the key to reading Egyptian hieroglyphs, in kilograms?
+- **NL:** Hoe zwaar is de Steen van Rosetta, de sleutel tot het lezen van Egyptische hiërogliefen, in kilogram?
 - Opmerking: Van goed naar herschrijven: British Museum naar de uitleg; jaartal en hiërogliefen geven beeld.
 
 ### faberge-eggs-alexander-iii (10)
@@ -226,12 +202,17 @@ Regel: **één korte zin, met het verhaal in een paar woorden**. Dit is alleen e
 - **NL:** Uit hoeveel historische gebouwen bestaat het hoofdcomplex van de Hermitage rond het Winterpaleis?
 - Opmerking: Winterpaleis in de vraag geeft beeld zonder het oude inleidende zinnetje.
 
+## Afgevallen
+
+- How many frames of animation did the first Toy Story (1995) need? (114240): Alleen te schatten met filmduur en beeldjes per seconde en die rekenroute mag de haak niet hebben.
+
 ## Blijven zoals ze zijn
 
 - How many pipes does the Grand Organ of the Royal Albert Hall in London have? (9997)
 - How many people is the Royal Albert Hall in London allowed to hold? (5272)
 - How many instruments did Antonio Stradivari make? (1116)
 - How many seats does the Main Hall of the Concertgebouw in Amsterdam have? (1974)
+- How many people does the Hollywood Bowl in Los Angeles hold? (17500)
 - How many separate vocal recordings were layered to create the choir effect in Queen's Bohemian Rhapsody? (180)
 - How many seats does the Concert Hall of the Sydney Opera House have? (2679)
 - How many people attended the very first Academy Awards dinner in 1929? (270)
@@ -241,13 +222,10 @@ Regel: **één korte zin, met het verhaal in een paar woorden**. Dit is alleen e
 - How many lines does Homer's Iliad have? (15693)
 - How many lines does Homer's Odyssey have? (12109)
 - How long is the Codex Gigas ('Devil's Bible'), the largest medieval manuscript in the world, in centimetres? (92)
+- How long is the Long Room of the Old Library at Trinity College Dublin, in metres? (65)
 - How many copies were in the first print run of J. R. R. Tolkien's The Hobbit (1937)? (1500)
 - How many copies were in the first print run of Harry Potter and the Philosopher's Stone (1997)? (500)
 - How many albums are in Hergé's series The Adventures of Tintin? (24)
 - How wide is Leonardo da Vinci's wall painting The Last Supper in Milan, in centimetres? (880)
 - How wide is Raphael's fresco The School of Athens in the Vatican, in centimetres? (770)
 - How many Imperial Easter eggs did Fabergé deliver to the Russian tsars? (50)
-
-## Afvallen
-
-- toy-story-frames (114240): Alleen te schatten met filmduur en beeldjes per seconde en die rekenroute mag de haak niet hebben. Vraag: Hoeveel beeldjes (frames) animatie had de eerste Toy Story (1995) nodig?
