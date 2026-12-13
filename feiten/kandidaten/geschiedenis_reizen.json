@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "montgolfier-flight-minutes",
-      "question_en": "How many minutes did the first free flight of a hot-air balloon with people on board last in 1783?",
-      "question_nl": "Hoeveel minuten duurde de eerste vrije vlucht van een heteluchtballon met mensen aan boord in 1783?",
+      "question_en": "How long did the first free manned balloon flight last in 1783?",
+      "question_nl": "Hoe lang duurde de eerste vrije bemande ballonvlucht in 1783?",
       "answer": 25,
       "unit": "minuten",
       "category": "Luchtvaart",
@@ -23,12 +23,17 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina. Voorstelbaar (een ballonvaart boven Parijs) en lastig te raden. De pagina noemt ook twee eerdere vluchten zonder mensen, van 10 en 8 minuten; de vraag zegt duidelijk dat het om de vlucht met mensen gaat.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many minutes did the first free flight of a hot-air balloon with people on board last in 1783?",
+        "nl": "Hoeveel minuten duurde de eerste vrije vlucht van een heteluchtballon met mensen aan boord in 1783?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "kontiki-days",
-      "question_en": "How many days did Thor Heyerdahl's raft Kon-Tiki take to cross the Pacific Ocean in 1947?",
-      "question_nl": "Hoeveel dagen deed Thor Heyerdahls vlot Kon-Tiki in 1947 over de oversteek van de Grote Oceaan?",
+      "question_en": "How many days did the Kon-Tiki raft take to cross the Pacific?",
+      "question_nl": "Hoeveel dagen deed het Kon-Tiki-vlot over de Grote Oceaan?",
       "answer": 101,
       "unit": "dagen",
       "category": "Ontdekkingsreizen",
@@ -45,6 +50,11 @@
         "plezier": 4,
         "opmerking": "Getal staat drie keer op de pagina, steeds 101 dagen. De pagina noemt wel twee afstanden (6.900 en 6.980 km). Een vraag naar de afstand kan daarom niet; de vraag naar de dagen wel. Goede keuze van de zoeker.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many days did Thor Heyerdahl's raft Kon-Tiki take to cross the Pacific Ocean in 1947?",
+        "nl": "Hoeveel dagen deed Thor Heyerdahls vlot Kon-Tiki in 1947 over de oversteek van de Grote Oceaan?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -78,8 +88,8 @@
     },
     {
       "id": "kiel-canal-km",
-      "question_en": "How long is the Kiel Canal between the North Sea and the Baltic Sea, in kilometres?",
-      "question_nl": "Hoe lang is het Noord-Oostzeekanaal (Kielkanaal) tussen de Noordzee en de Oostzee, in kilometer?",
+      "question_en": "How long is the Kiel Canal between the North and Baltic Seas?",
+      "question_nl": "Hoe lang is het Kielkanaal tussen Noord- en Oostzee?",
       "answer": 98,
       "unit": "km",
       "category": "Kanalen en bruggen",
@@ -94,12 +104,17 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina (infobox 98,26 km). Klopt, maar het is een gewone lengtevraag over een kanaal dat minder bekend is dan het Suez- of Panamakanaal.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How long is the Kiel Canal between the North Sea and the Baltic Sea, in kilometres?",
+        "nl": "Hoe lang is het Noord-Oostzeekanaal (Kielkanaal) tussen de Noordzee en de Oostzee, in kilometer?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "nellie-bly-days",
-      "question_en": "How many days did journalist Nellie Bly need to travel round the world, racing Jules Verne's 80 days?",
-      "question_nl": "Hoeveel dagen deed journaliste Nellie Bly over haar reis om de wereld, tegen de 80 dagen van Jules Verne?",
+      "question_en": "How many days did Nellie Bly take to travel around the world?",
+      "question_nl": "Hoeveel dagen deed Nellie Bly over haar reis om de wereld?",
       "answer": 72,
       "unit": "dagen",
       "category": "Ontdekkingsreizen",
@@ -121,12 +136,17 @@
         "en": "How many days did the journalist Nellie Bly need for her record trip round the world?",
         "nl": "Hoeveel dagen had de journaliste Nellie Bly nodig voor haar recordreis rond de wereld?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many days did journalist Nellie Bly need to travel round the world, racing Jules Verne's 80 days?",
+        "nl": "Hoeveel dagen deed journaliste Nellie Bly over haar reis om de wereld, tegen de 80 dagen van Jules Verne?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "dagama-crew",
-      "question_en": "How many men sailed with Vasco da Gama when his fleet left Lisbon for India in 1497?",
-      "question_nl": "Hoeveel mannen voeren mee met Vasco da Gama toen zijn vloot in 1497 uit Lissabon vertrok naar India?",
+      "question_en": "How many men sailed with Vasco da Gama to India in 1497?",
+      "question_nl": "Hoeveel mannen voeren mee met Vasco da Gama naar India in 1497?",
       "answer": 170,
       "unit": "mannen",
       "category": "Ontdekkingsreizen",
@@ -141,12 +161,17 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina (één keer). Voorstelbaar, maar lijkt op de sterkere Magellaan-vraag; plan die twee niet samen.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many men sailed with Vasco da Gama when his fleet left Lisbon for India in 1497?",
+        "nl": "Hoeveel mannen voeren mee met Vasco da Gama toen zijn vloot in 1497 uit Lissabon vertrok naar India?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "endurance-crew",
-      "question_en": "How many men were aboard Shackleton's ship Endurance when it was crushed by Antarctic ice?",
-      "question_nl": "Hoeveel mannen zaten er aan boord van Shackletons schip Endurance toen het in het poolijs werd verpletterd?",
+      "question_en": "How many men were aboard Shackleton's ship Endurance?",
+      "question_nl": "Hoeveel mannen zaten aan boord van Shackletons schip Endurance?",
       "answer": 28,
       "unit": "mannen",
       "category": "Ontdekkingsreizen",
@@ -171,6 +196,11 @@
       "vorige_vraag": {
         "en": "How many men were on board Ernest Shackleton's ship Endurance on its final voyage?",
         "nl": "Hoeveel mannen waren er aan boord van Ernest Shackletons schip Endurance tijdens de laatste reis?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many men were aboard Shackleton's ship Endurance when it was crushed by Antarctic ice?",
+        "nl": "Hoeveel mannen zaten er aan boord van Shackletons schip Endurance toen het in het poolijs werd verpletterd?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -199,8 +229,8 @@
     },
     {
       "id": "amundsen-dogs",
-      "question_en": "How many sled dogs did Roald Amundsen and his four companions take when they set out for the South Pole in 1911?",
-      "question_nl": "Hoeveel sledehonden namen Roald Amundsen en zijn vier metgezellen mee toen ze in 1911 naar de Zuidpool vertrokken?",
+      "question_en": "How many sled dogs did Amundsen take to the South Pole in 1911?",
+      "question_nl": "Hoeveel sledehonden nam Amundsen mee naar de Zuidpool in 1911?",
       "answer": 52,
       "unit": "honden",
       "category": "Ontdekkingsreizen",
@@ -221,6 +251,11 @@
           "question_en": "How many sled dogs did Roald Amundsen's five men take with them when they set out for the South Pole in 1911?",
           "question_nl": "Hoeveel sledehonden namen de vijf mannen van Roald Amundsen mee toen ze in 1911 naar de Zuidpool vertrokken?"
         }
+      },
+      "vorige_vraag": {
+        "en": "How many sled dogs did Roald Amundsen and his four companions take when they set out for the South Pole in 1911?",
+        "nl": "Hoeveel sledehonden namen Roald Amundsen en zijn vier metgezellen mee toen ze in 1911 naar de Zuidpool vertrokken?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -289,8 +324,8 @@
     },
     {
       "id": "trans-siberian-time-zones",
-      "question_en": "Across how many time zones does the Trans-Siberian Railway run between Moscow and Vladivostok?",
-      "question_nl": "Door hoeveel tijdzones rijdt de Trans-Siberische spoorlijn tussen Moskou en Vladivostok?",
+      "question_en": "How many time zones does the Trans-Siberian Railway cross?",
+      "question_nl": "Door hoeveel tijdzones loopt de Trans-Siberische spoorlijn?",
       "answer": 8,
       "unit": "tijdzones",
       "category": "Treinen en wegen",
@@ -305,6 +340,11 @@
         "plezier": 2,
         "opmerking": "Getal staat op de pagina. Weinig plezier: klein getal, en wie rekent met het tijdsverschil komt op 7 (UTC+3 tot UTC+10); de bron telt de eerste en de laatste zone allebei mee. Er zijn al veel tijdzonevragen (China, Australië, India, Verenigde Staten). De lengte van de lijn bestaat al als vraag; dit is een ander feit.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "Across how many time zones does the Trans-Siberian Railway run between Moscow and Vladivostok?",
+        "nl": "Door hoeveel tijdzones rijdt de Trans-Siberische spoorlijn tussen Moskou en Vladivostok?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -459,8 +499,8 @@
     },
     {
       "id": "persian-royal-road-stations",
-      "question_en": "How many posting stations with fresh horses stood along the 2,699-kilometre Royal Road of ancient Persia?",
-      "question_nl": "Hoeveel posthuizen met verse paarden stonden langs de Perzische Koninklijke Weg van 2.699 kilometer?",
+      "question_en": "How many posting stations stood along Persia's Royal Road?",
+      "question_nl": "Hoeveel posthuizen stonden langs de Perzische Koninklijke Weg?",
       "answer": 111,
       "unit": "posthuizen",
       "category": "Oude bouwwerken",
@@ -488,6 +528,11 @@
         "en": "How many posting stations with fresh horses stood along the 2,699-kilometre Royal Road of the Persian Empire?",
         "nl": "Hoeveel posthuizen met verse paarden stonden er langs de 2.699 kilometer lange Koninklijke Weg van het Perzische Rijk?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many posting stations with fresh horses stood along the 2,699-kilometre Royal Road of ancient Persia?",
+        "nl": "Hoeveel posthuizen met verse paarden stonden langs de Perzische Koninklijke Weg van 2.699 kilometer?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -514,8 +559,8 @@
     },
     {
       "id": "antonine-wall-km",
-      "question_en": "How long was the Antonine Wall, the Roman wall north of Hadrian's Wall in Scotland, in kilometres?",
-      "question_nl": "Hoe lang was de Antoninusmuur, de Romeinse muur ten noorden van de Muur van Hadrianus, in kilometer?",
+      "question_en": "How long was the Roman Antonine Wall in Scotland?",
+      "question_nl": "Hoe lang was de Romeinse Antoninusmuur in Schotland?",
       "answer": 63,
       "unit": "km",
       "category": "Oude bouwwerken",
@@ -534,6 +579,11 @@
       "vorige_vraag": {
         "en": "How long was the Antonine Wall in Scotland, in kilometres?",
         "nl": "Hoe lang was de Antoninusmuur in Schotland, in kilometer?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How long was the Antonine Wall, the Roman wall north of Hadrian's Wall in Scotland, in kilometres?",
+        "nl": "Hoe lang was de Antoninusmuur, de Romeinse muur ten noorden van de Muur van Hadrianus, in kilometer?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -611,8 +661,8 @@
     },
     {
       "id": "ibn-battuta-km",
-      "question_en": "How many kilometres did Ibn Battuta travel in the 1300s, more than any explorer before modern times?",
-      "question_nl": "Hoeveel kilometer reisde Ibn Battuta in de 14e eeuw, meer dan elke ontdekkingsreiziger vóór de moderne tijd?",
+      "question_en": "How many kilometres did Ibn Battuta travel in his lifetime?",
+      "question_nl": "Hoeveel kilometer reisde Ibn Battuta in zijn leven?",
       "answer": 117000,
       "unit": "km",
       "category": "Ontdekkingsreizen",
@@ -633,6 +683,11 @@
       "vorige_vraag": {
         "en": "How many kilometres did the Moroccan traveller Ibn Battuta cover on his journeys in total?",
         "nl": "Hoeveel kilometer legde de Marokkaanse reiziger Ibn Battuta in totaal af op zijn reizen?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many kilometres did Ibn Battuta travel in the 1300s, more than any explorer before modern times?",
+        "nl": "Hoeveel kilometer reisde Ibn Battuta in de 14e eeuw, meer dan elke ontdekkingsreiziger vóór de moderne tijd?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -687,8 +742,8 @@
     },
     {
       "id": "lindbergh-paris-flight-minutes",
-      "question_en": "How many minutes did Charles Lindbergh's non-stop flight from New York to Paris in 1927 last?",
-      "question_nl": "Hoeveel minuten duurde de non-stopvlucht van Charles Lindbergh van New York naar Parijs in 1927?",
+      "question_en": "How long did Lindbergh's non-stop New York-Paris flight last in 1927?",
+      "question_nl": "Hoe lang duurde Lindberghs non-stopvlucht New York-Parijs in 1927?",
       "answer": 2010,
       "unit": "minuten",
       "category": "Luchtvaart",
@@ -705,12 +760,17 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina als 33 uur en 30 minuten; 2.010 minuten is een omrekening. In uren zou het antwoord 33,5 zijn, en dat is geen heel getal: 33 en 34 zijn dan allebei aanvechtbaar. Daarom blijft deze vraag in minuten. Wel minder plezier: je schat eerst de uren en moet dan nog met 60 vermenigvuldigen.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many minutes did Charles Lindbergh's non-stop flight from New York to Paris in 1927 last?",
+        "nl": "Hoeveel minuten duurde de non-stopvlucht van Charles Lindbergh van New York naar Parijs in 1927?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "alcock-brown-miles",
-      "question_en": "How many kilometres did Alcock and Brown fly on the first non-stop flight across the Atlantic in 1919?",
-      "question_nl": "Hoeveel kilometer vlogen Alcock en Brown op de eerste non-stopvlucht over de Atlantische Oceaan in 1919?",
+      "question_en": "How far did Alcock and Brown fly non-stop across the Atlantic?",
+      "question_nl": "Hoe ver vlogen Alcock en Brown non-stop over de Atlantische Oceaan?",
       "answer": 3040,
       "unit": "km",
       "category": "Luchtvaart",
@@ -734,7 +794,12 @@
         "herschreven_op": "2026-12-13"
       },
       "explanation_en": "That is 1,890 miles, flown in 15 hours and 57 minutes.",
-      "explanation_nl": "Dat is 1890 mijl, gevlogen in 15 uur en 57 minuten."
+      "explanation_nl": "Dat is 1890 mijl, gevlogen in 15 uur en 57 minuten.",
+      "vorige_vraag_2": {
+        "en": "How many kilometres did Alcock and Brown fly on the first non-stop flight across the Atlantic in 1919?",
+        "nl": "Hoeveel kilometer vlogen Alcock en Brown op de eerste non-stopvlucht over de Atlantische Oceaan in 1919?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "earhart-solo-atlantic-minutes",
@@ -770,8 +835,8 @@
     },
     {
       "id": "berlin-airlift-flights",
-      "question_en": "How many flights did it take to supply West Berlin by air during the 1948–49 blockade?",
-      "question_nl": "Hoeveel vluchten waren nodig om West-Berlijn tijdens de blokkade van 1948–49 door de lucht te bevoorraden?",
+      "question_en": "How many flights did the 1948–49 Berlin Airlift make?",
+      "question_nl": "Hoeveel vluchten maakte de Berlijnse luchtbrug van 1948–49?",
       "answer": 278228,
       "unit": "vluchten",
       "category": "Luchtvaart",
@@ -793,12 +858,17 @@
         "en": "How many flights did the American and British air forces make to supply West Berlin during the airlift of 1948 and 1949?",
         "nl": "Hoeveel vluchten maakten de Amerikaanse en Britse luchtmacht om West-Berlijn te bevoorraden tijdens de luchtbrug van 1948 en 1949?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many flights did it take to supply West Berlin by air during the 1948–49 blockade?",
+        "nl": "Hoeveel vluchten waren nodig om West-Berlijn tijdens de blokkade van 1948–49 door de lucht te bevoorraden?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "airboat-line-passengers",
-      "question_en": "How many passengers did the first scheduled airline in the United States carry between January and May 1914?",
-      "question_nl": "Hoeveel passagiers vervoerde de eerste lijndienst per vliegtuig in de Verenigde Staten tussen januari en mei 1914?",
+      "question_en": "How many passengers did the first US scheduled airline carry in 1914?",
+      "question_nl": "Hoeveel passagiers vervoerde de eerste Amerikaanse vlieglijn in 1914?",
       "answer": 1205,
       "unit": "passagiers",
       "category": "Luchtvaart",
@@ -821,6 +891,11 @@
           "explanation_en": "The line was the first scheduled airline in the United States using a fixed-wing aircraft; it made 172 flights.",
           "explanation_nl": "De lijn was de eerste lijndienst met een vliegtuig met vaste vleugels in de Verenigde Staten en maakte 172 vluchten."
         }
+      },
+      "vorige_vraag": {
+        "en": "How many passengers did the first scheduled airline in the United States carry between January and May 1914?",
+        "nl": "Hoeveel passagiers vervoerde de eerste lijndienst per vliegtuig in de Verenigde Staten tussen januari en mei 1914?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -847,8 +922,8 @@
     },
     {
       "id": "hindenburg-people-aboard",
-      "question_en": "How many people were on board the airship Hindenburg when it caught fire at Lakehurst in 1937?",
-      "question_nl": "Hoeveel mensen waren er aan boord van het luchtschip Hindenburg toen het in 1937 bij Lakehurst vlam vatte?",
+      "question_en": "How many people were aboard the Hindenburg when it burned?",
+      "question_nl": "Hoeveel mensen waren aan boord van de Hindenburg bij de brand?",
       "answer": 97,
       "unit": "mensen",
       "category": "Luchtvaart",
@@ -865,6 +940,11 @@
         "plezier": 3,
         "opmerking": "Getal staat drie keer op de pagina. Bekende ramp; hoeveel mensen er in een luchtschip zaten, is lastig te schatten. In wereld_techniek.json staan al twee Hindenburg-vragen (lengte en gas); dit is de derde. Niet samen plannen.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many people were on board the airship Hindenburg when it caught fire at Lakehurst in 1937?",
+        "nl": "Hoeveel mensen waren er aan boord van het luchtschip Hindenburg toen het in 1937 bij Lakehurst vlam vatte?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -891,8 +971,8 @@
     },
     {
       "id": "metropolitan-railway-opening-passengers",
-      "question_en": "How many passengers did London's first underground railway carry on its opening day in 1863?",
-      "question_nl": "Hoeveel passagiers vervoerde de eerste ondergrondse spoorlijn van Londen op de openingsdag in 1863?",
+      "question_en": "How many passengers used London's first Underground on opening day?",
+      "question_nl": "Hoeveel passagiers vervoerde Londens eerste metro op de openingsdag?",
       "answer": 38000,
       "unit": "passagiers",
       "category": "Treinen en wegen",
@@ -907,12 +987,17 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina (één keer). Voorstelbaar (de eerste dag van de eerste metro ter wereld) en de schaal is onzeker.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many passengers did London's first underground railway carry on its opening day in 1863?",
+        "nl": "Hoeveel passagiers vervoerde de eerste ondergrondse spoorlijn van Londen op de openingsdag in 1863?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "nullarbor-straight-rail-km",
-      "question_en": "How long is the world's longest straight stretch of railway, across Australia's Nullarbor Plain, in kilometres?",
-      "question_nl": "Hoe lang is het langste rechte stuk spoor ter wereld, door de Nullarbor-vlakte in Australië, in kilometer?",
+      "question_en": "How long is the world's longest straight railway stretch?",
+      "question_nl": "Hoe lang is het langste rechte stuk spoor ter wereld?",
       "answer": 478,
       "unit": "km",
       "category": "Treinen en wegen",
@@ -932,6 +1017,11 @@
       },
       "vorige_vraag": {
         "en": "How long is the longest straight stretch of railway track in the world, across Australia's Nullarbor Plain, in kilometres?",
+        "nl": "Hoe lang is het langste rechte stuk spoor ter wereld, door de Nullarbor-vlakte in Australië, in kilometer?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How long is the world's longest straight stretch of railway, across Australia's Nullarbor Plain, in kilometres?",
         "nl": "Hoe lang is het langste rechte stuk spoor ter wereld, door de Nullarbor-vlakte in Australië, in kilometer?",
         "herschreven_op": "2026-12-13"
       }
@@ -1000,8 +1090,8 @@
     },
     {
       "id": "stelvio-north-hairpins",
-      "question_en": "How many hairpin turns does the 28-kilometre road up the northern side of the Stelvio Pass in the Alps have?",
-      "question_nl": "Hoeveel haarspeldbochten telt de 28 kilometer lange weg aan de noordkant van de Stelviopas in de Alpen?",
+      "question_en": "How many hairpin turns are on the Stelvio Pass's northern side?",
+      "question_nl": "Hoeveel haarspeldbochten telt de noordkant van de Stelviopas?",
       "answer": 48,
       "unit": "haarspeldbochten",
       "category": "Treinen en wegen",
@@ -1022,6 +1112,11 @@
           "question_en": "How many hairpin turns are on the 28-kilometre northern side of the Stelvio Pass in the Alps?",
           "question_nl": "Hoeveel haarspeldbochten liggen er op de noordkant van 28 kilometer van de Stelviopas in de Alpen?"
         }
+      },
+      "vorige_vraag": {
+        "en": "How many hairpin turns does the 28-kilometre road up the northern side of the Stelvio Pass in the Alps have?",
+        "nl": "Hoeveel haarspeldbochten telt de 28 kilometer lange weg aan de noordkant van de Stelviopas in de Alpen?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1046,8 +1141,8 @@
     },
     {
       "id": "erie-canal-miles",
-      "question_en": "How long was the Erie Canal between Albany and Buffalo when it opened in 1825, in kilometres?",
-      "question_nl": "Hoe lang was het Eriekanaal tussen Albany en Buffalo toen het in 1825 klaar was, in kilometer?",
+      "question_en": "How long was the Erie Canal when it opened in 1825?",
+      "question_nl": "Hoe lang was het Eriekanaal toen het in 1825 opende?",
       "answer": 584,
       "unit": "km",
       "category": "Kanalen en bruggen",
@@ -1074,6 +1169,11 @@
         "nl": "Hoe lang was het Eriekanaal tussen Albany en Buffalo toen het in 1825 klaar was, in mijl?",
         "answer": 363,
         "unit": "mijl",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How long was the Erie Canal between Albany and Buffalo when it opened in 1825, in kilometres?",
+        "nl": "Hoe lang was het Eriekanaal tussen Albany en Buffalo toen het in 1825 klaar was, in kilometer?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1119,8 +1219,8 @@
     },
     {
       "id": "abu-simbel-blocks",
-      "question_en": "Into how many blocks were the Abu Simbel temples cut to move them to higher ground in the 1960s?",
-      "question_nl": "In hoeveel blokken zijn de tempels van Aboe Simbel in de jaren zestig gezaagd om ze hoger te zetten?",
+      "question_en": "Into how many blocks were the Abu Simbel temples cut?",
+      "question_nl": "In hoeveel blokken werden de tempels van Aboe Simbel gezaagd?",
       "answer": 1036,
       "unit": "blokken",
       "category": "Oude bouwwerken",
@@ -1139,6 +1239,11 @@
       "vorige_vraag": {
         "en": "Into how many blocks were the Abu Simbel temples cut to move them to higher ground in the 1960s?",
         "nl": "In hoeveel blokken werden de tempels van Aboe Simbel gezaagd om ze in de jaren zestig naar hogere grond te verplaatsen?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "Into how many blocks were the Abu Simbel temples cut to move them to higher ground in the 1960s?",
+        "nl": "In hoeveel blokken zijn de tempels van Aboe Simbel in de jaren zestig gezaagd om ze hoger te zetten?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1164,8 +1269,8 @@
     },
     {
       "id": "domesday-book-places",
-      "question_en": "How many places are named in the Domesday Book, William the Conqueror's survey of England in 1086?",
-      "question_nl": "Hoeveel plaatsen noemt het Domesday Book, de telling van Engeland door Willem de Veroveraar in 1086?",
+      "question_en": "How many places are named in England's Domesday Book?",
+      "question_nl": "Hoeveel plaatsen staan in het Domesday Book?",
       "answer": 13418,
       "unit": "plaatsen",
       "category": "Geschiedenis",
@@ -1184,6 +1289,11 @@
       "vorige_vraag": {
         "en": "How many places does William the Conqueror's Domesday Book name?",
         "nl": "Hoeveel plaatsen noemt het Domesday Book van Willem de Veroveraar?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many places are named in the Domesday Book, William the Conqueror's survey of England in 1086?",
+        "nl": "Hoeveel plaatsen noemt het Domesday Book, de telling van Engeland door Willem de Veroveraar in 1086?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1271,8 +1381,8 @@
     },
     {
       "id": "transatlantic-cable-victoria-words",
-      "question_en": "How many words were in Queen Victoria's 1858 message over the Atlantic cable, which took 16 hours to send?",
-      "question_nl": "Uit hoeveel woorden bestond het bericht van koningin Victoria over de Atlantische kabel, 16 uur onderweg?",
+      "question_en": "How many words were in Queen Victoria's 1858 Atlantic cable message?",
+      "question_nl": "Hoeveel woorden telde koningin Victoria's kabelbericht uit 1858?",
       "answer": 98,
       "unit": "woorden",
       "category": "Geschiedenis",
@@ -1292,12 +1402,17 @@
         "en": "How many words long was Queen Victoria's message sent over the first transatlantic telegraph cable in 1858?",
         "nl": "Hoeveel woorden telde het bericht van koningin Victoria dat in 1858 over de eerste transatlantische telegraafkabel werd verstuurd?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many words were in Queen Victoria's 1858 message over the Atlantic cable, which took 16 hours to send?",
+        "nl": "Uit hoeveel woorden bestond het bericht van koningin Victoria over de Atlantische kabel, 16 uur onderweg?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "ellis-island-busiest-day",
-      "question_en": "How many immigrants arrived at Ellis Island on 17 April 1907, the busiest day in its history?",
-      "question_nl": "Hoeveel immigranten kwamen er op 17 april 1907 aan op Ellis Island, de drukste dag uit zijn geschiedenis?",
+      "question_en": "How many immigrants arrived at Ellis Island on 17 April 1907?",
+      "question_nl": "Hoeveel immigranten kwamen op 17 april 1907 aan op Ellis Island?",
       "answer": 11747,
       "unit": "immigranten",
       "category": "Geschiedenis",
@@ -1312,6 +1427,11 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina (één keer). Voorstelbaar (één eiland, één dag) en lastig te raden. Zelfde bronzin als de jaarvraag: niet samen plannen.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many immigrants arrived at Ellis Island on 17 April 1907, the busiest day in its history?",
+        "nl": "Hoeveel immigranten kwamen er op 17 april 1907 aan op Ellis Island, de drukste dag uit zijn geschiedenis?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {

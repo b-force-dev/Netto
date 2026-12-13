@@ -219,8 +219,8 @@
     },
     {
       "id": "inverted-jenny-count",
-      "question_en": "How many Inverted Jenny stamps (1918, upside-down aeroplane) were ever sold?",
-      "question_nl": "Hoeveel postzegels met het omgekeerde vliegtuigje (de Amerikaanse Inverted Jenny uit 1918) zijn ooit verkocht?",
+      "question_en": "How many upside-down Inverted Jenny stamps were sold?",
+      "question_nl": "Hoeveel omgekeerde Inverted Jenny-postzegels zijn verkocht?",
       "answer": 100,
       "unit": "postzegels",
       "category": "Post",
@@ -237,7 +237,12 @@
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "Only one sheet of 100 stamps with the error got through. Almost all of them are accounted for.",
-      "explanation_nl": "Er kwam maar één vel van 100 met de fout door de controle. Vrijwel alle zegels zijn nog te traceren."
+      "explanation_nl": "Er kwam maar één vel van 100 met de fout door de controle. Vrijwel alle zegels zijn nog te traceren.",
+      "vorige_vraag": {
+        "en": "How many Inverted Jenny stamps (1918, upside-down aeroplane) were ever sold?",
+        "nl": "Hoeveel postzegels met het omgekeerde vliegtuigje (de Amerikaanse Inverted Jenny uit 1918) zijn ooit verkocht?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "upu-members",
@@ -457,8 +462,8 @@
     },
     {
       "id": "iso838-hole-spacing-mm",
-      "question_en": "How many millimetres are between the centres of the two holes made by a standard two-hole office punch?",
-      "question_nl": "Hoeveel millimeter zit er tussen de middelpunten van de twee gaten die een standaard tweegaats-perforator maakt?",
+      "question_en": "How far apart are the centres of the holes from a two-hole punch?",
+      "question_nl": "Hoe ver uit elkaar liggen de middens van de gaten van een tweegaatsperforator?",
       "answer": 80,
       "unit": "mm",
       "category": "Kantoor",
@@ -475,7 +480,12 @@
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "The standard is ISO 838. The holes have a diameter of 6 mm.",
-      "explanation_nl": "De norm is ISO 838. De gaten hebben een diameter van 6 mm."
+      "explanation_nl": "De norm is ISO 838. De gaten hebben een diameter van 6 mm.",
+      "vorige_vraag": {
+        "en": "How many millimetres are between the centres of the two holes made by a standard two-hole office punch?",
+        "nl": "Hoeveel millimeter zit er tussen de middelpunten van de twee gaten die een standaard tweegaats-perforator maakt?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "tube-stations",
@@ -523,8 +533,8 @@
     },
     {
       "id": "atp-flight-hours",
-      "question_en": "How many flight hours does a pilot need before flying for a US airline?",
-      "question_nl": "Hoeveel vlieguren heeft een piloot nodig voordat hij voor een Amerikaanse airline mag vliegen?",
+      "question_en": "How many flight hours must a pilot have to fly for a US airline?",
+      "question_nl": "Hoeveel vlieguren moet een piloot hebben om bij een Amerikaanse airline te vliegen?",
       "answer": 1500,
       "unit": "uur",
       "category": "Wat beroepen gebruiken",
@@ -545,6 +555,11 @@
       "vorige_vraag": {
         "en": "How many hours of total flight time does the US require for an airline transport pilot (ATP) certificate for aeroplanes?",
         "nl": "Hoeveel uur totale vliegervaring eist de VS voor een airline transport pilot-certificaat (ATP) voor vliegtuigen?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many flight hours does a pilot need before flying for a US airline?",
+        "nl": "Hoeveel vlieguren heeft een piloot nodig voordat hij voor een Amerikaanse airline mag vliegen?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -577,8 +592,8 @@
     },
     {
       "id": "eu-daily-rest-hours",
-      "question_en": "How many consecutive hours of daily rest per 24 hours is an EU employee entitled to?",
-      "question_nl": "Op hoeveel aaneengesloten uur dagelijkse rust per 24 uur heeft een werknemer in de EU recht?",
+      "question_en": "How many consecutive hours of daily rest does EU law require?",
+      "question_nl": "Op hoeveel uur aaneengesloten dagelijkse rust heeft een EU-werknemer recht?",
       "answer": 11,
       "unit": "uur",
       "category": "Wat beroepen gebruiken",
@@ -593,6 +608,11 @@
         "plezier": 4,
         "opmerking": "Artikel 3 noemt 11 aaneengesloten uren. De dagelijkse rust is voorstelbaar, maar de exacte grens is weinig bekend.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many consecutive hours of daily rest per 24 hours is an EU employee entitled to?",
+        "nl": "Op hoeveel aaneengesloten uur dagelijkse rust per 24 uur heeft een werknemer in de EU recht?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -624,8 +644,8 @@
     },
     {
       "id": "times-square-ball-crystals",
-      "question_en": "How many crystal triangles covered the Times Square New Year's Eve ball in 2024?",
-      "question_nl": "Hoeveel kristallen driehoeken bedekten de nieuwjaarsbal op Times Square in New York in 2024?",
+      "question_en": "How many crystal triangles covered the 2024 Times Square ball?",
+      "question_nl": "Hoeveel kristallen driehoeken bedekten de Times Square-bal in 2024?",
       "answer": 2688,
       "unit": "driehoeken",
       "category": "Feestdagen",
@@ -642,7 +662,12 @@
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "A new ball with 5,280 crystals was introduced in 2025, so this is the count for the earlier ball.",
-      "explanation_nl": "In 2025 kwam er een nieuwe bal met 5.280 kristallen; dit is het aantal voor de vorige bal."
+      "explanation_nl": "In 2025 kwam er een nieuwe bal met 5.280 kristallen; dit is het aantal voor de vorige bal.",
+      "vorige_vraag": {
+        "en": "How many crystal triangles covered the Times Square New Year's Eve ball in 2024?",
+        "nl": "Hoeveel kristallen driehoeken bedekten de nieuwjaarsbal op Times Square in New York in 2024?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "times-square-ball-leds",
@@ -712,8 +737,8 @@
     },
     {
       "id": "birthday-50",
-      "question_en": "How many people must be in a room for a better than 50% chance that two of them share a birthday?",
-      "question_nl": "Vanaf hoeveel mensen in een ruimte is de kans groter dan 50% dat twee dezelfde verjaardag hebben?",
+      "question_en": "How many people give a better than 50% chance that two share a birthday?",
+      "question_nl": "Vanaf hoeveel mensen is de kans op een gedeelde verjaardag groter dan 50%?",
       "answer": 23,
       "unit": "mensen",
       "category": "Dagelijks leven",
@@ -735,12 +760,17 @@
         "en": "How many people must be in a room for a better than 50% chance that two of them share a birthday?",
         "nl": "Hoeveel mensen moeten er in een ruimte zijn om meer dan 50% kans te hebben dat twee van hen op dezelfde dag jarig zijn?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many people must be in a room for a better than 50% chance that two of them share a birthday?",
+        "nl": "Vanaf hoeveel mensen in een ruimte is de kans groter dan 50% dat twee dezelfde verjaardag hebben?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "birthday-99",
-      "question_en": "How many people must be in a room for a 99% chance that two of them share a birthday?",
-      "question_nl": "Hoeveel mensen moeten er in een ruimte zijn om 99% kans te hebben dat twee van hen op dezelfde dag jarig zijn?",
+      "question_en": "How many people give a 99% chance that two share a birthday?",
+      "question_nl": "Hoeveel mensen geven 99% kans dat twee dezelfde verjaardag hebben?",
       "answer": 57,
       "unit": "mensen",
       "category": "Dagelijks leven",
@@ -757,7 +787,12 @@
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "Same assumptions as the 50% case: 365 equally likely birthdays.",
-      "explanation_nl": "Dezelfde aannames als bij 50%: 365 even waarschijnlijke verjaardagen."
+      "explanation_nl": "Dezelfde aannames als bij 50%: 365 even waarschijnlijke verjaardagen.",
+      "vorige_vraag": {
+        "en": "How many people must be in a room for a 99% chance that two of them share a birthday?",
+        "nl": "Hoeveel mensen moeten er in een ruimte zijn om 99% kans te hebben dat twee van hen op dezelfde dag jarig zijn?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "iban-max-length",

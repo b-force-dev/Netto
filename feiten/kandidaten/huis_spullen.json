@@ -1,8 +1,8 @@
 [
   {
     "id": "hs-001",
-    "question_en": "How many revolutions per minute does the motor of a Dyson V15 Detect cordless vacuum cleaner reach at top speed?",
-    "question_nl": "Hoeveel toeren per minuut haalt de motor van een Dyson V15 Detect snoerloze stofzuiger op topsnelheid?",
+    "question_en": "How many rpm does a Dyson V15 Detect vacuum motor reach at top speed?",
+    "question_nl": "Hoeveel toeren haalt de stofzuiger Dyson V15 Detect op topsnelheid?",
     "answer": 125000,
     "unit": "rpm",
     "category": "appliances",
@@ -23,12 +23,17 @@
         "question_en": "At most how many revolutions per minute does the motor of a Dyson V15 Detect cordless vacuum cleaner spin, according to Dyson?",
         "question_nl": "Hoeveel toeren per minuut draait de motor van een Dyson V15 Detect snoerloze stofzuiger maximaal, volgens Dyson?"
       }
+    },
+    "vorige_vraag": {
+      "en": "How many revolutions per minute does the motor of a Dyson V15 Detect cordless vacuum cleaner reach at top speed?",
+      "nl": "Hoeveel toeren per minuut haalt de motor van een Dyson V15 Detect snoerloze stofzuiger op topsnelheid?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
     "id": "hs-002",
-    "question_en": "How many revolutions per minute does the motor of the Dyson Supersonic hair dryer (HD07) spin?",
-    "question_nl": "Hoeveel toeren per minuut draait de motor van de Dyson Supersonic haardroger (HD07)?",
+    "question_en": "How many rpm does a Dyson Supersonic hair dryer motor spin?",
+    "question_nl": "Hoeveel toeren per minuut draait een Dyson Supersonic-haardroger?",
     "answer": 110000,
     "unit": "rpm",
     "category": "appliances",
@@ -49,6 +54,11 @@
         "question_en": "At most how many revolutions per minute does the motor of the Dyson Supersonic hair dryer (HD07) spin, according to Dyson's US tech spec?",
         "question_nl": "Hoeveel toeren per minuut draait de motor van de Dyson Supersonic haardroger (HD07) maximaal, volgens het Amerikaanse Dyson-spec-blad?"
       }
+    },
+    "vorige_vraag": {
+      "en": "How many revolutions per minute does the motor of the Dyson Supersonic hair dryer (HD07) spin?",
+      "nl": "Hoeveel toeren per minuut draait de motor van de Dyson Supersonic haardroger (HD07)?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
@@ -81,8 +91,8 @@
   },
   {
     "id": "hs-004",
-    "question_en": "The first product ever scanned with a barcode (1974, Marsh supermarket, Ohio) was a 10-pack of Wrigley's Juicy Fruit gum. What did it cost, in US cents?",
-    "question_nl": "Het eerste product dat ooit met een streepjescode werd gescand (1974, Marsh-supermarkt, Ohio) was een tienstuks Wrigley's Juicy Fruit-kauwgom. Hoeveel kostte dat, in Amerikaanse centen?",
+    "question_en": "What did the first product ever barcode-scanned, a pack of Juicy Fruit, cost?",
+    "question_nl": "Wat kostte het pakje Juicy Fruit dat in 1974 als eerste werd gescand?",
     "answer": 67,
     "unit": "US cents",
     "category": "shops and products",
@@ -97,6 +107,11 @@
       "plezier": 4,
       "opmerking": "Getal staat letterlijk op de GS1-pagina. Bestaande vraag gaat over het jaartal, niet over de prijs.",
       "gekeurd_op": "2026-12-12"
+    },
+    "vorige_vraag": {
+      "en": "The first product ever scanned with a barcode (1974, Marsh supermarket, Ohio) was a 10-pack of Wrigley's Juicy Fruit gum. What did it cost, in US cents?",
+      "nl": "Het eerste product dat ooit met een streepjescode werd gescand (1974, Marsh-supermarkt, Ohio) was een tienstuks Wrigley's Juicy Fruit-kauwgom. Hoeveel kostte dat, in Amerikaanse centen?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
@@ -153,8 +168,8 @@
   },
   {
     "id": "hs-007",
-    "question_en": "What was the suggested US retail price of the first Apple Macintosh at its launch in January 1984, in US dollars?",
-    "question_nl": "Wat was de adviesprijs in de VS van de eerste Apple Macintosh bij de introductie in januari 1984, in Amerikaanse dollars?",
+    "question_en": "What did the first Apple Macintosh cost at its 1984 US launch?",
+    "question_nl": "Wat kostte de eerste Apple Macintosh in de VS in 1984?",
     "answer": 2495,
     "unit": "US dollars",
     "category": "shops and products (price with year)",
@@ -169,12 +184,17 @@
       "plezier": 4,
       "opmerking": "Getal staat letterlijk in het persbericht van Apple uit 1984.",
       "gekeurd_op": "2026-12-12"
+    },
+    "vorige_vraag": {
+      "en": "What was the suggested US retail price of the first Apple Macintosh at its launch in January 1984, in US dollars?",
+      "nl": "Wat was de adviesprijs in de VS van de eerste Apple Macintosh bij de introductie in januari 1984, in Amerikaanse dollars?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
     "id": "hs-008",
-    "question_en": "What was the launch price of the Sony PlayStation in the US in September 1995, in US dollars?",
-    "question_nl": "Wat was de introductieprijs van de Sony PlayStation in de VS in september 1995, in Amerikaanse dollars?",
+    "question_en": "What was the Sony PlayStation's US launch price in 1995?",
+    "question_nl": "Wat kostte de PlayStation in de VS bij de introductie in 1995?",
     "answer": 299,
     "unit": "US dollars",
     "category": "toys and games (price with year)",
@@ -189,12 +209,17 @@
       "plezier": 4,
       "opmerking": "Introductieprijs US$299 staat in de infobox van de Wikipedia-pagina.",
       "gekeurd_op": "2026-12-12"
+    },
+    "vorige_vraag": {
+      "en": "What was the launch price of the Sony PlayStation in the US in September 1995, in US dollars?",
+      "nl": "Wat was de introductieprijs van de Sony PlayStation in de VS in september 1995, in Amerikaanse dollars?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
     "id": "hs-009",
-    "question_en": "The Amana Radarange (1967) was the first microwave oven for a home countertop. What did it cost, in US dollars?",
-    "question_nl": "De Amana Radarange (1967) was de eerste magnetron voor op het aanrecht thuis. Wat kostte die, in Amerikaanse dollars?",
+    "question_en": "What did the Amana Radarange, the first home microwave, cost in 1967?",
+    "question_nl": "Wat kostte de Amana Radarange, de eerste huismagnetron, in 1967?",
     "answer": 495,
     "unit": "US dollars",
     "category": "appliances (price with year)",
@@ -209,12 +234,17 @@
       "plezier": 4,
       "opmerking": "Getal staat letterlijk in het IEEE Spectrum-artikel.",
       "gekeurd_op": "2026-12-12"
+    },
+    "vorige_vraag": {
+      "en": "The Amana Radarange (1967) was the first microwave oven for a home countertop. What did it cost, in US dollars?",
+      "nl": "De Amana Radarange (1967) was de eerste magnetron voor op het aanrecht thuis. Wat kostte die, in Amerikaanse dollars?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
     "id": "hs-010",
-    "question_en": "What was the suggested US retail price of the first iPod (5 GB), announced in October 2001, in US dollars?",
-    "question_nl": "Wat was de adviesprijs in de VS van de eerste iPod (5 GB), aangekondigd in oktober 2001, in Amerikaanse dollars?",
+    "question_en": "What did the first iPod (5 GB) cost at launch in 2001?",
+    "question_nl": "Wat kostte de eerste iPod (5 GB) bij de lancering in 2001?",
     "answer": 399,
     "unit": "US dollars",
     "category": "everyday technology (price with year)",
@@ -229,12 +259,17 @@
       "plezier": 4,
       "opmerking": "Getal staat letterlijk in het persbericht van Apple. Zelfde antwoord als hs-012.",
       "gekeurd_op": "2026-12-12"
+    },
+    "vorige_vraag": {
+      "en": "What was the suggested US retail price of the first iPod (5 GB), announced in October 2001, in US dollars?",
+      "nl": "Wat was de adviesprijs in de VS van de eerste iPod (5 GB), aangekondigd in oktober 2001, in Amerikaanse dollars?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
     "id": "hs-011",
-    "question_en": "What was the US price of the first iPhone (4 GB model) as announced by Apple in January 2007, in US dollars?",
-    "question_nl": "Wat was de prijs in de VS van de eerste iPhone (model van 4 GB) zoals Apple die in januari 2007 aankondigde, in Amerikaanse dollars?",
+    "question_en": "What did the first iPhone (4 GB) cost at launch in 2007?",
+    "question_nl": "Wat kostte de eerste iPhone (4 GB) bij de lancering in 2007?",
     "answer": 499,
     "unit": "US dollars",
     "category": "everyday technology (price with year)",
@@ -249,12 +284,17 @@
       "plezier": 4,
       "opmerking": "Getal staat letterlijk in het persbericht van Apple. Let op: de bronnotitie noemt een tweejarig contract, dat staat niet op deze pagina.",
       "gekeurd_op": "2026-12-12"
+    },
+    "vorige_vraag": {
+      "en": "What was the US price of the first iPhone (4 GB model) as announced by Apple in January 2007, in US dollars?",
+      "nl": "Wat was de prijs in de VS van de eerste iPhone (model van 4 GB) zoals Apple die in januari 2007 aankondigde, in Amerikaanse dollars?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
     "id": "hs-012",
-    "question_en": "What was the launch price of the first Amazon Kindle e-reader in November 2007, in US dollars?",
-    "question_nl": "Wat was de introductieprijs van de eerste Amazon Kindle e-reader in november 2007, in Amerikaanse dollars?",
+    "question_en": "What did the first Kindle e-reader cost at launch in 2007?",
+    "question_nl": "Wat kostte de eerste Kindle e-reader bij de lancering in 2007?",
     "answer": 399,
     "unit": "US dollars",
     "category": "everyday technology (price with year)",
@@ -269,6 +309,11 @@
       "plezier": 3,
       "opmerking": "Getal staat letterlijk in het persbericht van Amazon. Zelfde antwoord als hs-010: niet samen gebruiken.",
       "gekeurd_op": "2026-12-12"
+    },
+    "vorige_vraag": {
+      "en": "What was the launch price of the first Amazon Kindle e-reader in November 2007, in US dollars?",
+      "nl": "Wat was de introductieprijs van de eerste Amazon Kindle e-reader in november 2007, in Amerikaanse dollars?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
@@ -293,8 +338,8 @@
   },
   {
     "id": "hs-014",
-    "question_en": "How many units of the Nokia 1100 (2003), the best-selling mobile phone ever, were sold?",
-    "question_nl": "Hoeveel exemplaren zijn er verkocht van de Nokia 1100 (2003), de best verkochte mobiele telefoon ooit?",
+    "question_en": "How many units did the Nokia 1100, the best-selling phone ever, sell?",
+    "question_nl": "Hoeveel exemplaren verkocht de Nokia 1100, de best verkochte telefoon ooit?",
     "answer": 250000000,
     "unit": "phones",
     "category": "everyday technology",
@@ -315,6 +360,11 @@
         "question_en": "Guinness World Records lists the Nokia 1100 (2003) as the best-selling mobile phone ever, with more than how many units sold (round to millions)?",
         "question_nl": "Guinness World Records noemt de Nokia 1100 (2003) de best verkochte mobiele telefoon ooit, met meer dan hoeveel verkochte toestellen (afgerond op miljoenen)?"
       }
+    },
+    "vorige_vraag": {
+      "en": "How many units of the Nokia 1100 (2003), the best-selling mobile phone ever, were sold?",
+      "nl": "Hoeveel exemplaren zijn er verkocht van de Nokia 1100 (2003), de best verkochte mobiele telefoon ooit?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
@@ -573,8 +623,8 @@
   },
   {
     "id": "hs-025",
-    "question_en": "How many grams does a Nintendo Switch OLED model weigh with both Joy-Con controllers attached?",
-    "question_nl": "Hoeveel gram weegt een Nintendo Switch OLED-model met beide Joy-Con-controllers eraan?",
+    "question_en": "How much does a Nintendo Switch OLED weigh with both Joy-Con attached?",
+    "question_nl": "Hoeveel weegt een Nintendo Switch OLED met beide Joy-Con eraan?",
     "answer": 420,
     "unit": "grams",
     "category": "toys and games",
@@ -595,6 +645,11 @@
         "question_en": "How much does a Nintendo Switch OLED model weigh with both Joy-Con controllers attached, in grams, according to Nintendo?",
         "question_nl": "Hoeveel weegt een Nintendo Switch OLED-model met beide Joy-Con-controllers eraan, in gram, volgens Nintendo?"
       }
+    },
+    "vorige_vraag": {
+      "en": "How many grams does a Nintendo Switch OLED model weigh with both Joy-Con controllers attached?",
+      "nl": "Hoeveel gram weegt een Nintendo Switch OLED-model met beide Joy-Con-controllers eraan?",
+      "herschreven_op": "2026-12-13"
     }
   }
 ]

@@ -973,8 +973,8 @@
     },
     {
       "id": "jwst-mirror-cm",
-      "question_en": "What is the diameter of the James Webb Space Telescope's primary mirror, in centimetres?",
-      "question_nl": "Hoe groot is de diameter van de hoofdspiegel van de James Webb-ruimtetelescoop, in centimeter?",
+      "question_en": "How wide is the James Webb telescope's primary mirror, in centimetres?",
+      "question_nl": "Hoe breed is de hoofdspiegel van de James Webb-telescoop, in centimeter?",
       "answer": 650,
       "unit": "cm",
       "category": "Technologie",
@@ -989,6 +989,11 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina; 6,5 meter is precies 650 centimeter.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "What is the diameter of the James Webb Space Telescope's primary mirror, in centimetres?",
+        "nl": "Hoe groot is de diameter van de hoofdspiegel van de James Webb-ruimtetelescoop, in centimeter?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1348,8 +1353,8 @@
     },
     {
       "id": "birdsnest-capacity",
-      "question_en": "How many spectators could the Beijing National Stadium (Bird's Nest) hold during the 2008 Olympics?",
-      "question_nl": "Hoeveel toeschouwers konden er tijdens de Olympische Spelen van 2008 in het Nationaal Stadion van Peking (Vogelnest)?",
+      "question_en": "How many spectators could Beijing's Bird's Nest hold at the 2008 Olympics?",
+      "question_nl": "Hoeveel toeschouwers pasten er in het Vogelnest bij de Spelen van 2008?",
       "answer": 91000,
       "unit": "toeschouwers",
       "category": "Sport",
@@ -1371,6 +1376,11 @@
           "question_nl": "Hoeveel toeschouwers kan het Nationaal Stadion van Peking (Vogelnest) herbergen?",
           "evidence_nl": "Wikipedia: 91.000 plaatsen."
         }
+      },
+      "vorige_vraag": {
+        "en": "How many spectators could the Beijing National Stadium (Bird's Nest) hold during the 2008 Olympics?",
+        "nl": "Hoeveel toeschouwers konden er tijdens de Olympische Spelen van 2008 in het Nationaal Stadion van Peking (Vogelnest)?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {

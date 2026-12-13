@@ -859,8 +859,8 @@
     },
     {
       "id": "spearfish_rise",
-      "question_en": "How many degrees Celsius did the temperature rise in two minutes in Spearfish, South Dakota, on 22 January 1943?",
-      "question_nl": "Hoeveel graden Celsius steeg de temperatuur in twee minuten in Spearfish (South Dakota) op 22 januari 1943?",
+      "question_en": "How many degrees did the temperature rise in two minutes in Spearfish in 1943?",
+      "question_nl": "Hoeveel graden steeg de temperatuur in twee minuten in Spearfish in 1943?",
       "answer": 27,
       "unit": "graden Celsius",
       "category": "weer",
@@ -880,6 +880,11 @@
           "question_en": "How many degrees Celsius did the temperature rise in two minutes in Spearfish on 22 January 1943?",
           "question_nl": "Hoeveel graden Celsius steeg de temperatuur in twee minuten in Spearfish op 22 januari 1943?"
         }
+      },
+      "vorige_vraag": {
+        "en": "How many degrees Celsius did the temperature rise in two minutes in Spearfish, South Dakota, on 22 January 1943?",
+        "nl": "Hoeveel graden Celsius steeg de temperatuur in twee minuten in Spearfish (South Dakota) op 22 januari 1943?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -903,8 +908,8 @@
     },
     {
       "id": "cloud_weight",
-      "question_en": "How many kilograms of water droplets does a typical one-cubic-kilometer cumulus cloud hold?",
-      "question_nl": "Hoeveel kilogram waterdruppels bevat een typische cumuluswolk van één kubieke kilometer?",
+      "question_en": "How many kilograms of water does a typical 1 km³ cumulus cloud hold?",
+      "question_nl": "Hoeveel kilo water bevat een typische cumuluswolk van 1 km³?",
       "answer": 500000,
       "unit": "kilogram",
       "category": "weer",
@@ -918,6 +923,11 @@
         "plezier": 5,
         "opmerking": "Getal staat letterlijk op de USGS-pagina (rekenvoorbeeld).",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many kilograms of water droplets does a typical one-cubic-kilometer cumulus cloud hold?",
+        "nl": "Hoeveel kilogram waterdruppels bevat een typische cumuluswolk van één kubieke kilometer?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1093,8 +1103,8 @@
     },
     {
       "id": "earth_rotation",
-      "question_en": "How many kilometers per hour does Earth's surface move at the equator because of Earth's rotation?",
-      "question_nl": "Hoeveel kilometer per uur beweegt het aardoppervlak bij de evenaar door de draaiing van de aarde?",
+      "question_en": "How fast does Earth's surface move at the equator due to rotation?",
+      "question_nl": "Hoe snel beweegt het aardoppervlak bij de evenaar door aardrotatie?",
       "answer": 1674,
       "unit": "kilometer per uur",
       "category": "ruimte",
@@ -1114,6 +1124,11 @@
           "question_en": "How many kilometers per hour does Earth's surface move at the equator?",
           "question_nl": "Hoeveel kilometer per uur draait het aardoppervlak bij de evenaar?"
         }
+      },
+      "vorige_vraag": {
+        "en": "How many kilometers per hour does Earth's surface move at the equator because of Earth's rotation?",
+        "nl": "Hoeveel kilometer per uur beweegt het aardoppervlak bij de evenaar door de draaiing van de aarde?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1365,8 +1380,8 @@
     },
     {
       "id": "peregrine_speed",
-      "question_en": "How many kilometers per hour was the highest speed ever measured for a diving peregrine falcon?",
-      "question_nl": "Hoeveel kilometer per uur was de hoogste snelheid die ooit bij een duikende slechtvalk is gemeten?",
+      "question_en": "What is the highest speed ever measured for a diving peregrine falcon?",
+      "question_nl": "Wat is de hoogste gemeten duiksnelheid van een slechtvalk?",
       "answer": 389,
       "unit": "kilometer per uur",
       "category": "plant en dier",
@@ -1386,6 +1401,11 @@
           "question_en": "How many kilometers per hour does a peregrine falcon reach in a dive?",
           "question_nl": "Hoeveel kilometer per uur haalt een slechtvalk in duikvlucht?"
         }
+      },
+      "vorige_vraag": {
+        "en": "How many kilometers per hour was the highest speed ever measured for a diving peregrine falcon?",
+        "nl": "Hoeveel kilometer per uur was de hoogste snelheid die ooit bij een duikende slechtvalk is gemeten?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {

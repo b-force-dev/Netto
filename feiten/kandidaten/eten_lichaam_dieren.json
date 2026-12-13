@@ -193,8 +193,8 @@
   },
   {
     "id": "eld-010",
-    "question_en": "How many million tonnes of cheese made from whole cow's milk were produced worldwide in 2022?",
-    "question_nl": "Hoeveel miljoen ton kaas van volle koemelk werd er in 2022 wereldwijd gemaakt?",
+    "question_en": "How many million tonnes of whole-milk cow cheese were made worldwide in 2022?",
+    "question_nl": "Hoeveel miljoen ton kaas van volle koemelk werd in 2022 wereldwijd gemaakt?",
     "answer": 23,
     "unit": "million tonnes",
     "category": "food_drink",
@@ -209,12 +209,17 @@
       "plezier": 2,
       "opmerking": "Getal staat op de pagina; 22,6 wordt 23. Weinig plezier: technische afbakening en droge statistiek.",
       "gekeurd_op": "2026-12-12"
+    },
+    "vorige_vraag": {
+      "en": "How many million tonnes of cheese made from whole cow's milk were produced worldwide in 2022?",
+      "nl": "Hoeveel miljoen ton kaas van volle koemelk werd er in 2022 wereldwijd gemaakt?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
     "id": "eld-011",
-    "question_en": "How many kilograms of meat and meat products (carcass weight) did the average Dutch person consume in 2023?",
-    "question_nl": "Hoeveel kilo vlees en vleeswaren (karkasgewicht) at de gemiddelde Nederlander in 2023?",
+    "question_en": "How many kilos of meat (carcass weight) did the average Dutch person eat in 2023?",
+    "question_nl": "Hoeveel kilo vlees (karkasgewicht) at de gemiddelde Nederlander in 2023?",
     "answer": 75,
     "unit": "kg",
     "category": "food_drink",
@@ -230,12 +235,17 @@
       "opmerking": "De WUR-bibliotheek blokkeert automatisch ophalen (403). Getal gezien in de archiefkopie van dezelfde pdf.",
       "gekeurd_op": "2026-12-12",
       "bron_gezien_via": "https://web.archive.org/web/20260101011212/https://edepot.wur.nl/672943"
+    },
+    "vorige_vraag": {
+      "en": "How many kilograms of meat and meat products (carcass weight) did the average Dutch person consume in 2023?",
+      "nl": "Hoeveel kilo vlees en vleeswaren (karkasgewicht) at de gemiddelde Nederlander in 2023?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
     "id": "eld-012",
-    "question_en": "How many kilograms of cheese (including quark) did the average Dutch person consume in 2022?",
-    "question_nl": "Hoeveel kilo kaas (inclusief kwark) at de gemiddelde Nederlander in 2022?",
+    "question_en": "How many kilos of cheese (incl. quark) did the average Dutch person eat in 2022?",
+    "question_nl": "Hoeveel kilo kaas (incl. kwark) at de gemiddelde Nederlander in 2022?",
     "answer": 25,
     "unit": "kg",
     "category": "food_drink",
@@ -251,6 +261,11 @@
       "opmerking": "De WUR-bibliotheek blokkeert automatisch ophalen (403). Getal gezien in tabel 3.1 van de archiefkopie van dezelfde pdf.",
       "gekeurd_op": "2026-12-12",
       "bron_gezien_via": "https://web.archive.org/web/20251226034251/https://edepot.wur.nl/632307"
+    },
+    "vorige_vraag": {
+      "en": "How many kilograms of cheese (including quark) did the average Dutch person consume in 2022?",
+      "nl": "Hoeveel kilo kaas (inclusief kwark) at de gemiddelde Nederlander in 2022?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
@@ -302,8 +317,8 @@
   },
   {
     "id": "eld-015",
-    "question_en": "How many kilograms did Jon Brower Minnoch weigh at his peak, the heaviest person ever recorded?",
-    "question_nl": "Hoeveel kilo woog Jon Brower Minnoch op zijn zwaarst, de zwaarst gemeten mens ooit?",
+    "question_en": "How much did Jon Brower Minnoch, the heaviest person ever, weigh?",
+    "question_nl": "Hoeveel woog Jon Brower Minnoch, de zwaarste mens ooit?",
     "answer": 635,
     "unit": "kg",
     "category": "human_body",
@@ -318,6 +333,11 @@
       "plezier": 4,
       "opmerking": "Getal staat op de Wikipedia-pagina. Het is een schatting van een arts; hij kon niet gewogen worden.",
       "gekeurd_op": "2026-12-12"
+    },
+    "vorige_vraag": {
+      "en": "How many kilograms did Jon Brower Minnoch weigh at his peak, the heaviest person ever recorded?",
+      "nl": "Hoeveel kilo woog Jon Brower Minnoch op zijn zwaarst, de zwaarst gemeten mens ooit?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
@@ -471,8 +491,8 @@
   },
   {
     "id": "eld-023",
-    "question_en": "How deep, in metres, did the deepest recorded dive of a Cuvier's beaked whale go (the record among mammals)?",
-    "question_nl": "Hoe diep in meters reikte de diepste gemeten duik van een dolfijn van Cuvier (het record onder zoogdieren)?",
+    "question_en": "How deep was the deepest recorded dive by a Cuvier's beaked whale?",
+    "question_nl": "Hoe diep was de diepste gemeten duik van een dolfijn van Cuvier?",
     "answer": 2992,
     "unit": "m",
     "category": "animals_pets",
@@ -492,12 +512,17 @@
       "oud": {
         "question_nl": "Hoe diep in meters reikte de diepste gemeten duik van een Cuvier-snaveldolfijn (het record onder zoogdieren)?"
       }
+    },
+    "vorige_vraag": {
+      "en": "How deep, in metres, did the deepest recorded dive of a Cuvier's beaked whale go (the record among mammals)?",
+      "nl": "Hoe diep in meters reikte de diepste gemeten duik van een dolfijn van Cuvier (het record onder zoogdieren)?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {
     "id": "eld-024",
-    "question_en": "How far, in kilometres, did a satellite-tagged bar-tailed godwit fly non-stop from Alaska to Tasmania (record non-stop distance for a bird)?",
-    "question_nl": "Hoeveel kilometer vloog een gezenderde rosse grutto non-stop van Alaska naar Tasmanië (record voor een vogel zonder landing)?",
+    "question_en": "How far did a bar-tailed godwit fly non-stop from Alaska to Tasmania?",
+    "question_nl": "Hoe ver vloog een rosse grutto non-stop van Alaska naar Tasmanië?",
     "answer": 13560,
     "unit": "km",
     "category": "animals_pets",
@@ -512,6 +537,11 @@
       "plezier": 5,
       "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
       "gekeurd_op": "2026-12-12"
+    },
+    "vorige_vraag": {
+      "en": "How far, in kilometres, did a satellite-tagged bar-tailed godwit fly non-stop from Alaska to Tasmania (record non-stop distance for a bird)?",
+      "nl": "Hoeveel kilometer vloog een gezenderde rosse grutto non-stop van Alaska naar Tasmanië (record voor een vogel zonder landing)?",
+      "herschreven_op": "2026-12-13"
     }
   },
   {

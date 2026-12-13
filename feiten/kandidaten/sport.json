@@ -153,8 +153,8 @@
     },
     {
       "id": "mastermind-codes",
-      "question_en": "How many different secret codes are possible in classic Mastermind, with four pegs and six colours?",
-      "question_nl": "Hoeveel verschillende geheime codes zijn er mogelijk in het klassieke Mastermind, met vier pinnen en zes kleuren?",
+      "question_en": "How many secret codes are possible in Mastermind with four pegs and six colours?",
+      "question_nl": "Hoeveel geheime codes zijn mogelijk in Mastermind met vier pinnen en zes kleuren?",
       "answer": 1296,
       "unit": "codes",
       "category": "Spellen",
@@ -171,12 +171,17 @@
         "plezier": 2,
         "opmerking": "Getal staat op de pagina. Het is een rekensom (6 × 6 × 6 × 6) waarvan de gegevens in de vraag staan: wie rekent, heeft het exact. Niet gebruiken als uitkomst van een puzzel en niet voor legendary.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many different secret codes are possible in classic Mastermind, with four pegs and six colours?",
+        "nl": "Hoeveel verschillende geheime codes zijn er mogelijk in het klassieke Mastermind, met vier pinnen en zes kleuren?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "poker-hands",
-      "question_en": "How many different five-card hands can be dealt from a standard 52-card deck?",
-      "question_nl": "Hoeveel verschillende handen van vijf kaarten kun je uit een gewoon spel van 52 kaarten delen?",
+      "question_en": "How many five-card hands can be dealt from a 52-card deck?",
+      "question_nl": "Hoeveel handen van vijf kaarten kun je uit 52 kaarten delen?",
       "answer": 2598960,
       "unit": "handen",
       "category": "Spellen",
@@ -193,12 +198,17 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina (meerdere keren). Ook een telsom, maar niet uit het hoofd te doen; de schaal is echt onzeker.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many different five-card hands can be dealt from a standard 52-card deck?",
+        "nl": "Hoeveel verschillende handen van vijf kaarten kun je uit een gewoon spel van 52 kaarten delen?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "sudoku-clues",
-      "question_en": "What is the smallest number of given digits with which a 9×9 sudoku can still have only one solution?",
-      "question_nl": "Wat is het kleinste aantal gegeven cijfers waarmee een sudoku van 9×9 nog maar één oplossing kan hebben?",
+      "question_en": "What is the fewest clues a sudoku with one solution can have?",
+      "question_nl": "Wat is het kleinste aantal gegeven cijfers van een sudoku met één oplossing?",
       "answer": 17,
       "unit": "cijfers",
       "category": "Spellen",
@@ -215,12 +225,17 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina. Leuk voor puzzelaars; de vraagzin is wel lang en de spreiding is klein.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "What is the smallest number of given digits with which a 9×9 sudoku can still have only one solution?",
+        "nl": "Wat is het kleinste aantal gegeven cijfers waarmee een sudoku van 9×9 nog maar één oplossing kan hebben?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "rubik-god",
-      "question_en": "How many moves are always enough to solve any scrambled Rubik's Cube, if you solve it in the best possible way?",
-      "question_nl": "Hoeveel zetten zijn bij slim oplossen altijd genoeg voor elke door elkaar gedraaide Rubiks kubus?",
+      "question_en": "How many moves are always enough to solve any Rubik's Cube?",
+      "question_nl": "Hoeveel zetten zijn altijd genoeg om elke Rubiks kubus op te lossen?",
       "answer": 20,
       "unit": "zetten",
       "category": "Spellen",
@@ -241,6 +256,11 @@
       "vorige_vraag": {
         "en": "How many moves are always enough to solve any scrambled Rubik's Cube, if you solve it in the best possible way?",
         "nl": "Hoeveel zetten zijn altijd genoeg om elke door elkaar gedraaide Rubiks kubus op te lossen, als je het zo slim mogelijk doet?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many moves are always enough to solve any scrambled Rubik's Cube, if you solve it in the best possible way?",
+        "nl": "Hoeveel zetten zijn bij slim oplossen altijd genoeg voor elke door elkaar gedraaide Rubiks kubus?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -411,8 +431,8 @@
     },
     {
       "id": "cyyoung-wins",
-      "question_en": "How many games did Cy Young win, the pitcher baseball's top pitching award is named after?",
-      "question_nl": "Hoeveel wedstrijden won Cy Young, de werper naar wie de grootste werpersprijs in het honkbal heet?",
+      "question_en": "How many games did baseball pitcher Cy Young win?",
+      "question_nl": "Hoeveel wedstrijden won honkbalwerper Cy Young?",
       "answer": 511,
       "unit": "overwinningen",
       "category": "Sport",
@@ -434,12 +454,17 @@
         "herschreven_op": "2026-12-13"
       },
       "explanation_nl": "De Cy Young Award voor de beste werper is naar hem genoemd.",
-      "explanation_en": "The Cy Young Award for the best pitcher is named after him."
+      "explanation_en": "The Cy Young Award for the best pitcher is named after him.",
+      "vorige_vraag_2": {
+        "en": "How many games did Cy Young win, the pitcher baseball's top pitching award is named after?",
+        "nl": "Hoeveel wedstrijden won Cy Young, de werper naar wie de grootste werpersprijs in het honkbal heet?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "sotomayor-cm",
-      "question_en": "How high is the men's high jump world record, unbeaten since 1993, in centimetres?",
-      "question_nl": "Hoe hoog is het wereldrecord hoogspringen bij de mannen, dat al sinds 1993 staat, in centimeter?",
+      "question_en": "How high is the men's high jump world record, in centimetres?",
+      "question_nl": "Hoe hoog is het wereldrecord hoogspringen voor mannen, in centimeter?",
       "answer": 245,
       "unit": "cm",
       "category": "Sport",
@@ -461,12 +486,17 @@
         "en": "How high, in centimetres, did Javier Sotomayor jump in 1993 to set the men's high jump world record?",
         "nl": "Hoe hoog sprong Javier Sotomayor in 1993, in centimeter, bij zijn wereldrecord hoogspringen voor mannen?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How high is the men's high jump world record, unbeaten since 1993, in centimetres?",
+        "nl": "Hoe hoog is het wereldrecord hoogspringen bij de mannen, dat al sinds 1993 staat, in centimeter?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "powell-cm",
-      "question_en": "How far is the men's long jump world record, unbeaten since 1991, in centimetres?",
-      "question_nl": "Hoe ver is het wereldrecord verspringen bij de mannen, dat al sinds 1991 staat, in centimeter?",
+      "question_en": "How far is the men's long jump world record, in centimetres?",
+      "question_nl": "Hoe ver is het wereldrecord verspringen voor mannen, in centimeter?",
       "answer": 895,
       "unit": "cm",
       "category": "Sport",
@@ -487,6 +517,11 @@
       "vorige_vraag": {
         "en": "How far, in centimetres, did Mike Powell jump in 1991 to set the men's long jump world record?",
         "nl": "Hoe ver sprong Mike Powell in 1991, in centimeter, bij zijn wereldrecord verspringen voor mannen?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How far is the men's long jump world record, unbeaten since 1991, in centimetres?",
+        "nl": "Hoe ver is het wereldrecord verspringen bij de mannen, dat al sinds 1991 staat, in centimeter?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -595,8 +630,8 @@
     },
     {
       "id": "gretzky-92",
-      "question_en": "How many goals did Wayne Gretzky score in the 80 games of his record 1981–82 NHL season?",
-      "question_nl": "Hoeveel doelpunten maakte ijshockeyer Wayne Gretzky in 80 wedstrijden in zijn recordseizoen 1981–82?",
+      "question_en": "How many goals did Wayne Gretzky score in the 1981–82 NHL season?",
+      "question_nl": "Hoeveel doelpunten maakte Wayne Gretzky in het NHL-seizoen 1981–82?",
       "answer": 92,
       "unit": "doelpunten",
       "category": "Sport",
@@ -618,7 +653,12 @@
         "herschreven_op": "2026-12-13"
       },
       "explanation_nl": "Hij speelde dat seizoen 80 wedstrijden.",
-      "explanation_en": "He played 80 games that season."
+      "explanation_en": "He played 80 games that season.",
+      "vorige_vraag_2": {
+        "en": "How many goals did Wayne Gretzky score in the 80 games of his record 1981–82 NHL season?",
+        "nl": "Hoeveel doelpunten maakte ijshockeyer Wayne Gretzky in 80 wedstrijden in zijn recordseizoen 1981–82?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "murali-800",
@@ -674,8 +714,8 @@
     },
     {
       "id": "arbroath-36",
-      "question_en": "How many goals did Arbroath score in 1885 in the biggest win in British football history?",
-      "question_nl": "Hoeveel doelpunten maakte Arbroath in 1885 bij de grootste zege uit de Britse voetbalgeschiedenis?",
+      "question_en": "How many goals did Arbroath score in Britain's biggest football win?",
+      "question_nl": "Hoeveel doelpunten maakte Arbroath in de grootste Britse voetbalzege?",
       "answer": 36,
       "unit": "doelpunten",
       "category": "Sport",
@@ -697,12 +737,17 @@
         "en": "How many goals did Arbroath score against Bon Accord in a Scottish Cup match in 1885?",
         "nl": "Hoeveel doelpunten maakte Arbroath in 1885 in een wedstrijd om de Scottish Cup tegen Bon Accord?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many goals did Arbroath score in 1885 in the biggest win in British football history?",
+        "nl": "Hoeveel doelpunten maakte Arbroath in 1885 bij de grootste zege uit de Britse voetbalgeschiedenis?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "australia-31",
-      "question_en": "How many goals did Australia score in 2001 in the biggest win ever in international football?",
-      "question_nl": "Hoeveel doelpunten maakte Australië in 2001 bij de grootste zege ooit in een interland?",
+      "question_en": "How many goals did Australia score in the biggest international football win?",
+      "question_nl": "Hoeveel doelpunten maakte Australië in de grootste interlandzege ooit?",
       "answer": 31,
       "unit": "doelpunten",
       "category": "Sport",
@@ -724,12 +769,17 @@
         "en": "How many goals did Australia score against American Samoa in a World Cup qualifier in 2001?",
         "nl": "Hoeveel doelpunten maakte Australië in 2001 in een WK-kwalificatiewedstrijd tegen Amerikaans-Samoa?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many goals did Australia score in 2001 in the biggest win ever in international football?",
+        "nl": "Hoeveel doelpunten maakte Australië in 2001 bij de grootste zege ooit in een interland?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "lara-400",
-      "question_en": "How many runs did Brian Lara score in 2004 in the highest Test cricket innings ever?",
-      "question_nl": "Hoeveel runs maakte Brian Lara in 2004 in de hoogste innings ooit in een Testwedstrijd cricket?",
+      "question_en": "How many runs did Brian Lara score in the highest Test innings ever?",
+      "question_nl": "Hoeveel runs scoorde Brian Lara in de hoogste Test-innings ooit?",
       "answer": 400,
       "unit": "runs",
       "category": "Sport",
@@ -755,6 +805,11 @@
         "en": "How many runs did Brian Lara score in his record Test innings against England in 2004?",
         "nl": "Hoeveel runs maakte Brian Lara in 2004 in zijn recordinnings in de Testwedstrijd tegen Engeland?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many runs did Brian Lara score in 2004 in the highest Test cricket innings ever?",
+        "nl": "Hoeveel runs maakte Brian Lara in 2004 in de hoogste innings ooit in een Testwedstrijd cricket?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -779,8 +834,8 @@
     },
     {
       "id": "ryan-strikeouts",
-      "question_en": "How many batters did pitcher Nolan Ryan strike out in his 27 seasons in Major League Baseball?",
-      "question_nl": "Hoeveel slagmensen gooide werper Nolan Ryan met drie slag uit in 27 seizoenen Major League Baseball?",
+      "question_en": "How many batters did Nolan Ryan strike out in Major League Baseball?",
+      "question_nl": "Hoeveel slagmensen gooide Nolan Ryan met drie slag uit in de Major League?",
       "answer": 5714,
       "unit": "strikeouts",
       "category": "Sport",
@@ -805,12 +860,17 @@
         "herschreven_op": "2026-12-13"
       },
       "explanation_nl": "Hij speelde 27 seizoenen in de Major League Baseball, een record.",
-      "explanation_en": "He played a record 27 seasons in Major League Baseball."
+      "explanation_en": "He played a record 27 seasons in Major League Baseball.",
+      "vorige_vraag_2": {
+        "en": "How many batters did pitcher Nolan Ryan strike out in his 27 seasons in Major League Baseball?",
+        "nl": "Hoeveel slagmensen gooide werper Nolan Ryan met drie slag uit in 27 seizoenen Major League Baseball?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "comaneci-tens",
-      "question_en": "How many perfect 10s did gymnast Nadia Comăneci get at the 1976 Olympics, the first ever awarded?",
-      "question_nl": "Hoeveel keer kreeg turnster Nadia Comăneci op de Spelen van 1976 een perfecte 10, als eerste ooit?",
+      "question_en": "How many perfect 10s did Nadia Comăneci receive at the 1976 Olympics?",
+      "question_nl": "Hoeveel keer kreeg Nadia Comăneci een perfecte 10 op de Spelen van 1976?",
       "answer": 7,
       "unit": "keer 10",
       "category": "Sport",
@@ -831,6 +891,11 @@
       "vorige_vraag": {
         "en": "How many perfect scores of 10 did gymnast Nadia Comăneci earn at the 1976 Olympics?",
         "nl": "Hoeveel keer kreeg turnster Nadia Comăneci op de Spelen van 1976 een perfecte 10?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many perfect 10s did gymnast Nadia Comăneci get at the 1976 Olympics, the first ever awarded?",
+        "nl": "Hoeveel keer kreeg turnster Nadia Comăneci op de Spelen van 1976 een perfecte 10, als eerste ooit?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -891,8 +956,8 @@
     },
     {
       "id": "laker-19",
-      "question_en": "How many of the 20 wickets in a Test cricket match did Jim Laker take on his own in 1956?",
-      "question_nl": "Hoeveel van de 20 wickets in een Testwedstrijd cricket nam Jim Laker in 1956 in zijn eentje?",
+      "question_en": "How many of a Test match's 20 wickets did Jim Laker take alone?",
+      "question_nl": "Hoeveel van de 20 wickets in een Testwedstrijd nam Jim Laker alleen?",
       "answer": 19,
       "unit": "wickets",
       "category": "Sport",
@@ -911,6 +976,11 @@
       "vorige_vraag": {
         "en": "How many wickets did Jim Laker take in a single Test match in 1956?",
         "nl": "Hoeveel wickets nam Jim Laker in 1956 in één Testwedstrijd?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many of the 20 wickets in a Test cricket match did Jim Laker take on his own in 1956?",
+        "nl": "Hoeveel van de 20 wickets in een Testwedstrijd cricket nam Jim Laker in 1956 in zijn eentje?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1049,8 +1119,8 @@
     },
     {
       "id": "oldcourse-bunkers",
-      "question_en": "How many bunkers are on the 18 holes of the Old Course at St Andrews, the home of golf?",
-      "question_nl": "Hoeveel bunkers liggen er op de 18 holes van de Old Course van St Andrews, de bakermat van het golf?",
+      "question_en": "How many bunkers are on St Andrews' Old Course?",
+      "question_nl": "Hoeveel bunkers liggen er op de Old Course van St Andrews?",
       "answer": 112,
       "unit": "bunkers",
       "category": "Sport",
@@ -1070,12 +1140,17 @@
         "en": "How many bunkers are on the Old Course at St Andrews?",
         "nl": "Hoeveel bunkers liggen er op de Old Course van St Andrews?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many bunkers are on the 18 holes of the Old Course at St Andrews, the home of golf?",
+        "nl": "Hoeveel bunkers liggen er op de 18 holes van de Old Course van St Andrews, de bakermat van het golf?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "grandnational-fences",
-      "question_en": "How many fences do the horses jump in the Grand National, Britain's best-known steeplechase?",
-      "question_nl": "Hoeveel hindernissen nemen de paarden in de Grand National, de bekendste hindernisrace van Groot-Brittannië?",
+      "question_en": "How many fences do horses jump in the Grand National?",
+      "question_nl": "Hoeveel hindernissen nemen paarden in de Grand National?",
       "answer": 30,
       "unit": "hindernissen",
       "category": "Sport",
@@ -1097,12 +1172,17 @@
         "en": "How many fences do the horses jump in the Grand National?",
         "nl": "Hoeveel hindernissen nemen de paarden in de Grand National?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many fences do the horses jump in the Grand National, Britain's best-known steeplechase?",
+        "nl": "Hoeveel hindernissen nemen de paarden in de Grand National, de bekendste hindernisrace van Groot-Brittannië?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "lemans-km",
-      "question_en": "How many kilometres did the winning car cover in 24 hours at Le Mans in the record year 2010?",
-      "question_nl": "Hoeveel kilometer reed de winnende auto in 24 uur op Le Mans in het recordjaar 2010?",
+      "question_en": "How many kilometres did the winning car cover in 24 hours at Le Mans in 2010?",
+      "question_nl": "Hoeveel kilometer reed de winnende auto in 24 uur op Le Mans in 2010?",
       "answer": 5410,
       "unit": "km",
       "category": "Sport",
@@ -1123,6 +1203,11 @@
       "vorige_vraag": {
         "en": "How many kilometres did the winning car drive in the record 24 Hours of Le Mans of 2010?",
         "nl": "Hoeveel kilometer reed de winnende auto in 2010 in het recordjaar van de 24 uur van Le Mans?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many kilometres did the winning car cover in 24 hours at Le Mans in the record year 2010?",
+        "nl": "Hoeveel kilometer reed de winnende auto in 24 uur op Le Mans in het recordjaar 2010?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1148,8 +1233,8 @@
     },
     {
       "id": "mcg-capacity",
-      "question_en": "How many people can the Melbourne Cricket Ground, Australia's largest stadium, hold?",
-      "question_nl": "Hoeveel mensen passen er in het Melbourne Cricket Ground, het grootste stadion van Australië?",
+      "question_en": "How many people can the Melbourne Cricket Ground hold?",
+      "question_nl": "Hoeveel mensen passen er in het Melbourne Cricket Ground?",
       "answer": 100024,
       "unit": "mensen",
       "category": "Sport",
@@ -1170,6 +1255,11 @@
       "vorige_vraag": {
         "en": "How many people can the Melbourne Cricket Ground hold?",
         "nl": "Hoeveel mensen passen er in het Melbourne Cricket Ground?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many people can the Melbourne Cricket Ground, Australia's largest stadium, hold?",
+        "nl": "Hoeveel mensen passen er in het Melbourne Cricket Ground, het grootste stadion van Australië?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1215,8 +1305,8 @@
     },
     {
       "id": "tour1903-km",
-      "question_en": "How many kilometres long were the six stages of the first Tour de France in 1903, added together?",
-      "question_nl": "Hoeveel kilometer waren de zes etappes van de eerste Tour de France in 1903 bij elkaar?",
+      "question_en": "How many kilometres were the first Tour de France's six stages combined?",
+      "question_nl": "Hoeveel kilometer waren de zes etappes van de eerste Tour de France samen?",
       "answer": 2428,
       "unit": "km",
       "category": "Sport",
@@ -1237,6 +1327,11 @@
       "vorige_vraag": {
         "en": "How many kilometres long was the first Tour de France in 1903?",
         "nl": "Hoeveel kilometer lang was de eerste Tour de France in 1903?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_2": {
+        "en": "How many kilometres long were the six stages of the first Tour de France in 1903, added together?",
+        "nl": "Hoeveel kilometer waren de zes etappes van de eerste Tour de France in 1903 bij elkaar?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1376,8 +1471,8 @@
     },
     {
       "id": "paris-events",
-      "question_en": "How many medal events were held at the 2024 Summer Olympics in Paris?",
-      "question_nl": "Op hoeveel onderdelen waren er medailles te winnen bij de Olympische Zomerspelen van 2024 in Parijs?",
+      "question_en": "How many medal events were there at the 2024 Paris Olympics?",
+      "question_nl": "Hoeveel medaille-onderdelen waren er bij de Spelen van 2024 in Parijs?",
       "answer": 329,
       "unit": "onderdelen",
       "category": "Sport",
@@ -1395,6 +1490,11 @@
         "oud": {
           "question_nl": "Hoeveel onderdelen waren er bij de Olympische Zomerspelen van 2024 in Parijs?"
         }
+      },
+      "vorige_vraag": {
+        "en": "How many medal events were held at the 2024 Summer Olympics in Paris?",
+        "nl": "Op hoeveel onderdelen waren er medailles te winnen bij de Olympische Zomerspelen van 2024 in Parijs?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
