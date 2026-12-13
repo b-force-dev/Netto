@@ -5,6 +5,14 @@ Draaien:  python tools/stel_puzzels_samen.py            (schrijft het voorstel)
           python tools/stel_puzzels_samen.py --droog    (alleen tellingen)
           python tools/stel_puzzels_samen.py --beste    (hoogste score eerst)
           python tools/stel_puzzels_samen.py --zelftest
+          python tools/stel_puzzels_samen.py --rond <vraag-id> [--rond ...]
+          python tools/stel_puzzels_samen.py --rond nieuws_week_2026_50.json
+
+RONDOM ÉÉN VRAAG (nieuws in de Daily)
+Met --rond zoekt het script alleen puzzels waarin die vraag zit, en toont per
+vraag de beste paar (--toon, standaard 5). Een kandidaatbestand als waarde
+betekent: elke goedgekeurde vraag uit dat bestand. Er wordt niets geschreven.
+Zo kan een verse nieuwsvraag snel een Daily van over een paar dagen vervangen.
 
 WAT HET DOET
 Het leest alle vragen in feiten/kandidaten/ met een goedgekeurde keuring en
@@ -262,6 +270,39 @@ def kies_veel(sommen, maximum=60):
     return gekozen, per_operator
 
 
+def rond_vragen(vragen, sommen, doelen, toon=5):
+    """Per doelvraag de beste puzzels waarin die vraag zit, als tekstregels."""
+    ids = []
+    for doel in doelen:
+        if doel.endswith('.json'):
+            ids += [str(v.get('id')) for v in vragen if v['bronbestand'] == os.path.basename(doel)]
+        else:
+            ids.append(doel)
+    regels = []
+    for doel in ids:
+        vraag = next((v for v in vragen if str(v.get('id')) == doel), None)
+        if not vraag:
+            regels += [f'## {doel}', '  niet bruikbaar (bestaat niet, afgekeurd, geen heel getal of al gespeeld)', '']
+            continue
+        passend = [som for som in sommen if any(v is vraag for v in list(som['delen']) + [som['geheel']])]
+        regels.append(f"## {doel} = {vraag['answer']} · {vraag.get('question_nl') or vraag.get('question_en')}")
+        if not passend:
+            regels += ['  geen som gevonden', '']
+            continue
+        for som in passend[:toon]:
+            p = maak_puzzel(som, OPERATOREN[som['familie']][0])
+            ander = OPERATOREN[som['familie']][1]
+            regels.append(f"  {p['calculation']}  (score {p['score']}, ook als {ander})")
+            for q in p['questions']:
+                teken = '→' if q is vraag else ' '
+                regels.append(f"    {teken} {q['answer']:>7} · {q.get('question_nl') or q.get('question_en')}"
+                              f" [{q['bronbestand']}, plezier {q['plezier']}]")
+        if len(passend) > toon:
+            regels.append(f'  … nog {len(passend) - toon} andere sommen')
+        regels.append('')
+    return regels
+
+
 def zelftest():
     def v(i, antwoord, plezier, categorie, tekst=None, eenheid=''):
         return {'id': f't{i}', 'answer': antwoord, 'plezier': plezier, 'category': categorie,
@@ -294,6 +335,11 @@ def zelftest():
     woord = [v(0, 7, 5, 'a', 'How many castles in Wales?'), v(1, 5, 5, 'b', 'How many castles in Spain?'),
              v(2, 12, 5, 'c', 'How many apples?')]
     assert not zoek_sommen(woord), 'gedeeld kernwoord niet geweigerd'
+    # Rondom één vraag: alleen sommen met die vraag erin.
+    sommen = zoek_sommen(vragen)
+    regels = rond_vragen(vragen, sommen, ['t3'])
+    assert any('7 × 5 = 35' in r or '5 × 7 = 35' in r for r in regels), 'som rond t3 gemist'
+    assert not any('= 12' in r for r in regels), 'som zonder t3 getoond'
     print('Zelftest geslaagd.')
 
 
@@ -307,6 +353,9 @@ def main():
     p.add_argument('--kernwoord', type=int, default=KERNWOORD_LENGTE,
                    help='lengte van een gedeeld woord dat als zelfde onderwerp telt')
     p.add_argument('--droog', action='store_true', help='alleen tellingen, niets schrijven')
+    p.add_argument('--rond', action='append', metavar='ID_OF_BESTAND',
+                   help='alleen puzzels met deze vraag (of elke vraag uit dit kandidaatbestand)')
+    p.add_argument('--toon', type=int, default=5, help='aantal puzzels per vraag bij --rond')
     p.add_argument('--zelftest', action='store_true')
     args = p.parse_args()
     if args.zelftest:
@@ -314,6 +363,9 @@ def main():
 
     vragen, tel = lees_kandidaten(lees_speelbank())
     sommen = zoek_sommen(vragen, args.kernwoord)
+    if args.rond:
+        print('\n'.join(rond_vragen(vragen, sommen, args.rond, args.toon)))
+        return
     if args.beste:
         gekozen, per_operator = kies(sommen, args.max, args.per_vraag)
     else:
