@@ -1559,6 +1559,8 @@
   }
   // Eén invoerregel voor alle spelmodi, inclusief plakken. Alle antwoorden in
   // Netto zijn hele getallen: een ander teken dan een cijfer wordt geweigerd.
+  // Volgorde van de eigen invoer van de speler; het oudste vak rekent mee als alle drie gevuld zijn.
+  let inputEditCounter = 0;
   function bindWholeNumberInput(input, update) {
     let previous = input.value;
     input.inputMode = 'numeric';
@@ -1568,6 +1570,7 @@
     input.addEventListener('input', () => {
       if (!/^\d*$/.test(input.value)) { input.value = previous; return; }
       previous = input.value;
+      input.dataset.editOrder = String(++inputEditCounter);
       autoCalculatedInputs.delete(input.id);
       input.classList.remove('auto-calculated');
       input.dataset.autoCalculated = 'false';
@@ -1623,16 +1626,28 @@
       else if (autoCalculatedInputs.has(input.id) && !Number.isFinite(values[index])) clearAutoInput(input.id);
     });
     const fresh = ids.map(id => parseFormattedNumber(document.getElementById(id).value));
-    const [left, middle, result] = fresh;
-    if (Number.isFinite(left) && Number.isFinite(middle) && !Number.isFinite(result)) {
-      setAutoInput(ids[2], calculateDailyValue(left, middle, operator));
-    } else if (Number.isFinite(left) && Number.isFinite(result) && !Number.isFinite(middle)) {
-      const value = operator === '+' ? result - left : operator === '−' || operator === '-' ? left - result : operator === '×' || operator === '*' ? (left === 0 ? NaN : result / left) : operator === '÷' || operator === '/' ? (result === 0 ? NaN : left / result) : NaN;
-      if (operator !== '÷' && operator !== '/' || Number.isInteger(value)) setAutoInput(ids[1], value);
-    } else if (Number.isFinite(middle) && Number.isFinite(result) && !Number.isFinite(left)) {
-      const value = operator === '+' ? result - middle : operator === '−' || operator === '-' ? result + middle : operator === '×' || operator === '*' ? (middle === 0 ? NaN : result / middle) : operator === '÷' || operator === '/' ? middle * result : NaN;
-      if (operator !== '÷' && operator !== '/' || Number.isInteger(value)) setAutoInput(ids[0], value);
+    const open = [0, 1, 2].filter(index => !Number.isFinite(fresh[index]));
+    if (open.length === 1) {
+      setAutoInput(ids[open[0]], solveDailyValue(open[0], fresh, operator));
+      return;
     }
+    // Alle drie zelf ingevuld en de som klopt niet: reken het vak opnieuw uit
+    // dat de speler het langst niet aanraakte, zodat de som blijft kloppen.
+    const active = inputs.findIndex(input => document.activeElement === input);
+    if (active < 0 || open.length || validWholeEquation(fresh, operator)) return;
+    const stale = [0, 1, 2].filter(index => index !== active)
+      .sort((x, y) => Number(inputs[x].dataset.editOrder || 0) - Number(inputs[y].dataset.editOrder || 0))[0];
+    const value = solveDailyValue(stale, fresh, operator);
+    if (Number.isSafeInteger(value) && value > 0) setAutoInput(ids[stale], value);
+  }
+  // Waarde van vak `index` uit de andere twee: links op midden = uitkomst.
+  function solveDailyValue(index, values, operator) {
+    const [left, middle, result] = values;
+    const plus = operator === '+', min = operator === '−' || operator === '-';
+    const keer = operator === '×' || operator === '*', deel = operator === '÷' || operator === '/';
+    if (index === 2) return calculateDailyValue(left, middle, operator);
+    if (index === 1) return plus ? result - left : min ? left - result : keer ? (left === 0 ? NaN : result / left) : deel ? (result === 0 ? NaN : left / result) : NaN;
+    return plus ? result - middle : min ? result + middle : keer ? (middle === 0 ? NaN : result / middle) : deel ? middle * result : NaN;
   }
   function updateDailyDerivedInput() { calculateDerivedValues(['g1','g2','g3'], dailyOperator()); }
   function bindDerivedInputs(prefix, operator) {
