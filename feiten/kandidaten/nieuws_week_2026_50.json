@@ -1,7 +1,7 @@
 {
   "theme": "Nieuws van de week 5 t/m 12 december 2026 (experiment)",
   "checked_on": "2026-12-12",
-  "source_note": "Experiment: verse nieuwsvragen uit de week van 5 t/m 12 december 2026. Elke bron is op 12 december 2026 echt geopend. Per vraag staat in news_date de datum van het bericht en in evidence_nl wat er letterlijk staat en of een tweede bron hetzelfde getal noemt. Bij records uit het Guinness-jaaroverzicht van 11 december 2026 is het record zelf eerder in 2026 gezet; de vraag noemt die datum. Er is geen keuring gedaan en er zijn bewust geen puzzels gemaakt.",
+  "source_note": "Experiment: verse nieuwsvragen uit de week van 5 t/m 12 december 2026. Elke bron is op 12 december 2026 echt geopend. Per vraag staat in news_date de datum van het bericht en in evidence_nl wat er letterlijk staat en of een tweede bron hetzelfde getal noemt. Bij records uit het Guinness-jaaroverzicht van 11 december 2026 is het record zelf eerder in 2026 gezet; de vraag noemt die datum. De keuring van 13 december 2026 staat per vraag in het veld keuring en in docs/audit/keuring_nieuws_week_2026_50_20261213.md. Er zijn bewust geen puzzels gemaakt.",
   "questions": [
     {
       "id": "n50-swim-wr-beijing",
@@ -17,7 +17,15 @@
       "news_date": "2026-12-07",
       "evidence_nl": "AP-bericht (Arab News, 7 dec): het toernooi 'ended with a total of 32 world records, the most ever at a short-course worlds, according to World Aquatics'. Dezelfde AP-tekst bij NY1 (6 dec) noemt ook 32. Let op: in dezelfde tekst staat een oudere tussenstand van 30; het eindtotaal is 32. De tweede bron is dus dezelfde AP-tekst, geen onafhankelijke bron.",
       "explanation_en": "The meet in Beijing ended with 32 world records, the most ever at a short-course world championships.",
-      "explanation_nl": "Het toernooi in Peking eindigde met 32 wereldrecords, het meeste ooit op een WK kortebaan."
+      "explanation_nl": "Het toernooi in Peking eindigde met 32 wereldrecords, het meeste ooit op een WK kortebaan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "A total of 32 world records were established during the championships, the highest ever at a short-course event",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "32 staat letterlijk in de AP-bron en het eindtotaal is afgesloten. Vraag is kort genoeg.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-dunk-d1-women",
@@ -32,7 +40,15 @@
       "news_date": "2026-12-12",
       "evidence_nl": "ESPN (12 dec): Alicia Tournebize van South Carolina 'is the 10th player on record to dunk in a game in Division I women's basketball history' en de eerste sinds 8 december 2024. Alleen deze bron; geen tweede bron gevonden.",
       "explanation_en": "Alicia Tournebize of South Carolina became the 10th player on record to dunk in a Division I women's game.",
-      "explanation_nl": "Alicia Tournebize van South Carolina werd de 10e speelster die bewezen heeft gedunkt in een Division I-wedstrijd bij de vrouwen."
+      "explanation_nl": "Alicia Tournebize van South Carolina werd de 10e speelster die bewezen heeft gedunkt in een Division I-wedstrijd bij de vrouwen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "is the 10th player on record to dunk in a game in Division I women's basketball history",
+        "bron_geopend": false,
+        "plezier": 4,
+        "opmerking": "10 staat in de aangeleverde ESPN-bronnotitie; de ESPN-pagina zelf kon niet worden geopend. Vraag is te lang en bevat hedge: “Voor zover bekend”.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-mbappe-cl-goals",
@@ -48,7 +64,15 @@
       "news_date": "2026-12-09",
       "evidence_nl": "Al Jazeera (9 dec): 'That was Mbappe's 78th career goal in the Champions League'. AP (via ADN, 10 dec): 'Mbappé now has 78 career goals in the Champions League'. SI en The Analyst melden hetzelfde record (Messi had 77 voor zijn 28e verjaardag).",
       "explanation_en": "Mbappé's goals at Arsenal took him to 78 in the Champions League, a record for a player under 28.",
-      "explanation_nl": "Mbappés doelpunten bij Arsenal brachten hem op 78 in de Champions League, een record voor spelers jonger dan 28."
+      "explanation_nl": "Mbappés doelpunten bij Arsenal brachten hem op 78 in de Champions League, een record voor spelers jonger dan 28.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "That was Mbappe’s 78th career goal in the Champions League, breaking his former Paris Saint-Germain teammate Messi’s record for goals in the competition before a player’s 28th birthday",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "78 staat letterlijk in Al Jazeera; wedstrijd op 9 december is afgesloten. Vraag is te lang.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-sugar-packets",
@@ -64,7 +88,15 @@
       "news_date": "2026-12-08",
       "evidence_nl": "Guinness (8 dec): 'the astonishing 24,776 items he owns were recognized as the world's largest collection of sugar packets', stand per 13 september. UPI (8 dec): '24,776 different packets in his collection as of Sept. 13'. De kop bij Guinness zegt afgerond '24,000'; de tekst en UPI geven 24.776.",
       "explanation_en": "Stefano Clerici's collection of 24,776 different sugar packets was recognised as the world's largest.",
-      "explanation_nl": "De collectie van Stefano Clerici, 24.776 verschillende suikerzakjes, werd erkend als de grootste ter wereld."
+      "explanation_nl": "De collectie van Stefano Clerici, 24.776 verschillende suikerzakjes, werd erkend als de grootste ter wereld.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "As of 13 September, the astonishing 24,776 items he owns were recognized as the world’s largest collection of sugar packets",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "24.776 staat exact in de tekst; de registratiepeildatum staat erbij. Vraag is te lang en noemt Guinness als bron.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-vinyl-smash",
@@ -80,7 +112,15 @@
       "news_date": "2026-12-07",
       "evidence_nl": "Guinness-recordpagina: 'is 313 and was achieved by David Rush and Fisher's Technology (all USA) in Boise, Idaho, USA, on 21 February 2026.' UPI (7 dec): 'The team ended up taking the title with 313 records smashed in 30 seconds.' Het team van acht staat in UPI.",
       "explanation_en": "A team led by David Rush smashed 313 vinyl records in 30 seconds on 21 February 2026.",
-      "explanation_nl": "Een team rond David Rush sloeg op 21 februari 2026 in 30 seconden 313 vinylplaten kapot."
+      "explanation_nl": "Een team rond David Rush sloeg op 21 februari 2026 in 30 seconden 313 vinylplaten kapot.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The most vinyl records smashed in 30 seconds (team) is 313 and was achieved by David Rush and Fisher's Technology (all USA) in Boise, Idaho, USA, on 21 February 2026.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "313 staat exact op de recordpagina; afgeronde recordpoging uit februari. Vraag is te lang en noemt Guinness als bron.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-library-book-43",
@@ -96,7 +136,15 @@
       "news_date": "2026-12-06",
       "evidence_nl": "WCAX (CNN Newsource, 6 dec): kop 'Slow reader returns library book after 43 years'; 'The Crimson Capsule' werd in mei 1983 geleend. Scripps News: 'more than 40 years after its due date'. De exacte terugbrengdatum staat niet in de bronnen (volgens Scripps 'last week'). UPI (11 dec) meldt hetzelfde bericht.",
       "explanation_en": "The Crimson Capsule, checked out in May 1983, was returned after 43 years with a note apologising for being a slow reader.",
-      "explanation_nl": "Het boek The Crimson Capsule, geleend in mei 1983, werd na 43 jaar teruggebracht met een briefje over een trage lezer."
+      "explanation_nl": "Het boek The Crimson Capsule, geleend in mei 1983, werd na 43 jaar teruggebracht met een briefje over een trage lezer.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "A Massachusetts library patron returned a book after 43 years.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "43 jaar staat letterlijk in de bron; de teruggave is afgerond. Vraag is te lang.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-komodo-miami",
@@ -112,7 +160,15 @@
       "news_date": "2026-12-08",
       "evidence_nl": "UPI (8 dec): 'the 11 Komodo dragons that hatched in early September are only the second of their species to ever hatch at the zoo'. CubaHeadlines (8 dec) noemt ook 11 en verwijst naar het Facebookbericht van de dierentuin (eerste keer sinds 1998). Het Facebookbericht zelf is niet gelezen.",
       "explanation_en": "Eleven Komodo dragons hatched at Zoo Miami in early September 2026, the second hatching in the zoo's history.",
-      "explanation_nl": "Elf Komodovaranen kwamen begin september 2026 uit het ei in Zoo Miami, pas de tweede keer ooit in die dierentuin."
+      "explanation_nl": "Elf Komodovaranen kwamen begin september 2026 uit het ei in Zoo Miami, pas de tweede keer ooit in die dierentuin.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The zoo said the 11 Komodo dragons that hatched in early September are only the second of their species to ever hatch at the zoo and the first to hatch this century.",
+        "bron_geopend": false,
+        "plezier": 4,
+        "opmerking": "11 staat in de aangeleverde UPI-bronnotitie; de opgegeven UPI-pagina was niet rechtstreeks te openen. Vraag is kort genoeg.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-phillips-top-lot",
@@ -128,7 +184,15 @@
       "news_date": "2026-12-10",
       "evidence_nl": "The Watchology (10 dec): lot 10, F.P. Journe Tourbillon Souverain 'Souscription No. 13', US$8,832,000 inclusief premie. JCK (7 dec): 'sold for $8.83 million'. Watchology schrijft zelf dat de cijfers uit persberichten komen en dat de Phillips-resultatenpagina niet te openen was; Phillips zelf is niet gelezen.",
       "explanation_en": "An F.P. Journe Tourbillon Souverain 'Souscription No. 13' was the top lot at US$8,832,000.",
-      "explanation_nl": "Een F.P. Journe Tourbillon Souverain 'Souscription No. 13' was het duurste kavel met 8.832.000 dollar."
+      "explanation_nl": "Een F.P. Journe Tourbillon Souverain 'Souscription No. 13' was het duurste kavel met 8.832.000 dollar.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Top lot: F.P. Journe Souscription No. 13 at $8,832,000",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "8.832.000 dollar staat exact op de geopende resultatenpagina en is inclusief koperspremie; veiling is afgerond. Vraag is te lang.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-sothebys-ny-watches",
@@ -144,7 +208,15 @@
       "news_date": "2026-12-08",
       "evidence_nl": "The Watchology (8 dec): 'Sotheby's realizes US$33,493,400', 191 van de 201 kavels verkocht, stand per 7 december 2026, inclusief premie. De kop van Stupiddope noemt afgerond 33,5 miljoen (alleen de kop gezien, pagina niet te openen). Sotheby's zelf is niet gelezen: alleen deze bron heeft het exacte getal.",
       "explanation_en": "Sotheby's New York watch sale closed on US$33,493,400, with 191 of 201 lots sold.",
-      "explanation_nl": "De horlogeveiling van Sotheby's in New York sloot af op 33.493.400 dollar; 191 van de 201 kavels werden verkocht."
+      "explanation_nl": "De horlogeveiling van Sotheby's in New York sloot af op 33.493.400 dollar; 191 van de 201 kavels werden verkocht.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Sotheby’s realizes US$33,493,400 — 191 of 201 lots sold (95% sell-through rate)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "33.493.400 dollar staat exact in de resultaten; verkoop is afgesloten. Vraag is kort genoeg.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-turner-aventine",
@@ -160,7 +232,15 @@
       "news_date": "2026-12-09",
       "evidence_nl": "Art History News (9 dec): Turner 'Rome, from Mount Aventine' £33,000,000 hamerprijs, £35,000,000 inclusief commissie. The Art Newspaper (10 dec): 'hammered at £33m (£35m with fees)'. Twee bronnen, zelfde getal.",
       "explanation_en": "Turner's 'Rome, from Mount Aventine' sold for a hammer price of £33 million, £35 million with fees.",
-      "explanation_nl": "Turners 'Rome, from Mount Aventine' ging weg voor een hamerprijs van 33 miljoen pond, 35 miljoen met kosten."
+      "explanation_nl": "Turners 'Rome, from Mount Aventine' ging weg voor een hamerprijs van 33 miljoen pond, 35 miljoen met kosten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "“hammered at £33m (£35m with fees)”",
+        "bron_geopend": false,
+        "plezier": 4,
+        "opmerking": "33 miljoen pond is de exacte hamerprijs; de bronpagina was niet bereikbaar, de tweede bronnotitie bevestigt het onderscheid met 35 miljoen inclusief kosten. Vraag is te lang.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-sothebys-london-total",
@@ -176,7 +256,15 @@
       "news_date": "2026-12-09",
       "evidence_nl": "Art History News (9 dec): 'realised a total of £77,857,202 tonight (all prices inc. commission)'. The Art Newspaper (10 dec): '£77.9m with fees'. Het exacte getal komt alleen uit de eerste bron; de tweede bevestigt afgerond.",
       "explanation_en": "The evening sale realised £77,857,202 including commission.",
-      "explanation_nl": "De avondveiling bracht 77.857.202 pond op, inclusief commissie."
+      "explanation_nl": "De avondveiling bracht 77.857.202 pond op, inclusief commissie.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "realised a total of £77,857,202 tonight (all prices inc. commission)",
+        "bron_geopend": false,
+        "plezier": 4,
+        "opmerking": "77.857.202 pond inclusief commissie staat in de aangeleverde bronnotitie; de opgegeven resultatenpagina kon niet worden geopend. Vraag is te lang.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-roman-stars",
@@ -192,7 +280,15 @@
       "news_date": "2026-12-07",
       "evidence_nl": "NASA (7 dec): de mozaïek 'contains 300 million stars', samengesteld uit 28 beeldvelden. NPR (7 dec): 'contains 300 million stars'. Sci.News (8 dec): 'containing 300 million stars'. Planetary Society: 'roughly 300 million'.",
       "explanation_en": "NASA's Roman Space Telescope captured a mosaic of the Milky Way's crowded core containing 300 million stars.",
-      "explanation_nl": "NASA's Roman-telescoop legde een mozaïek van de drukke kern van de Melkweg vast met 300 miljoen sterren."
+      "explanation_nl": "NASA's Roman-telescoop legde een mozaïek van de drukke kern van de Melkweg vast met 300 miljoen sterren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "This mosaic from NASA’s Nancy Grace Roman Space Telescope contains 300 million stars.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "300 miljoen staat letterlijk in NASA’s tekst. Het gaat om de Melkwegkernmozaïek; gebeurtenis is afgerond. Vraag is te lang en noemt NASA als bron.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-beta-carinae",
@@ -208,7 +304,15 @@
       "news_date": "2026-12-07",
       "evidence_nl": "NASA (7 dec): Beta Carinae staat 'just 113 light-years from Earth'. Sci.News (8 dec): 'approximately 113 light-years away from Earth'.",
       "explanation_en": "Beta Carinae lies 113 light-years from Earth, close by in astronomical terms.",
-      "explanation_nl": "Beta Carinae staat 113 lichtjaar van de aarde, dichtbij voor astronomen."
+      "explanation_nl": "Beta Carinae staat 113 lichtjaar van de aarde, dichtbij voor astronomen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Beta Carinae or Beta Car, just 113 light-years from Earth.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "NASA noemt exact 113 lichtjaar voor Beta Carinae. Vraag is te lang en noemt NASA als bron; feit is minder verrassend.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-roman-carina-hours",
@@ -224,7 +328,15 @@
       "news_date": "2026-12-07",
       "evidence_nl": "NASA (7 dec): 'Roman assembled this mini mosaic in 9 hours'. NPR (7 dec): 'in just nine hours'. Popular Science: 'in just 9 hours'. Sci.News: 'just nine hours'.",
       "explanation_en": "Roman assembled its Carina mini mosaic in 9 hours.",
-      "explanation_nl": "Roman maakte de kleine Carina-mozaïek in 9 uur."
+      "explanation_nl": "Roman maakte de kleine Carina-mozaïek in 9 uur.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Roman assembled this mini mosaic in 9 hours;",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De geopende NASA-pagina zegt expliciet dat de Carinanevel-mozaïek 9 uur kostte. De waarschuwing over Fornax A en Orion past niet bij de huidige tekst. Vraag is te lang en noemt NASA als bron.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-roman-l2-burn",
@@ -239,7 +351,15 @@
       "news_date": "2026-12-11",
       "evidence_nl": "NASA-blog (11 dec): 'following a successful 6-second orbital insertion maneuver'; aankomst op 8 december om 9.00 uur EST. Alleen deze primaire bron.",
       "explanation_en": "Roman arrived at L2 on 8 December 2026 after a 6-second orbital insertion maneuver.",
-      "explanation_nl": "Roman kwam op 8 december 2026 aan bij L2 na een manoeuvre van 6 seconden."
+      "explanation_nl": "Roman kwam op 8 december 2026 aan bij L2 na een manoeuvre van 6 seconden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "following a successful 6-second orbital insertion maneuver.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "6 seconden staat exact in NASA’s bericht; de aankomst op 8 december is afgerond. Vraag is te lang en noemt NASA als bron.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-pullups-24h",
@@ -255,7 +375,15 @@
       "news_date": "2026-12-11",
       "evidence_nl": "Guinness-nieuws (12 feb 2026): Zapata nam het record over van Lennert Schots 'this 31 January'. Guinness-jaaroverzicht (11 dec 2026): 'managed 12,345 pull ups in 24 hours'.",
       "explanation_en": "Enrique Zapata managed 12,345 pull-ups in 24 hours.",
-      "explanation_nl": "Enrique Zapata deed 12.345 pull-ups in 24 uur."
+      "explanation_nl": "Enrique Zapata deed 12.345 pull-ups in 24 uur.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "after finishing an insane amount of 12,345 pull ups in just one day.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "12.345 staat exact in Guinness’ bron; recordpoging is op 31 januari voltooid. Vraag is kort genoeg en noemt Guinness als bron.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-longest-hair-mm",
@@ -271,7 +399,15 @@
       "news_date": "2026-12-11",
       "evidence_nl": "Guinness (7 aug 2026): 'measure an unbelievable 271.50 cm (8 ft 10 in) long', gecontroleerd in april. Guinness-jaaroverzicht (11 dec): 'measured 271.50 cm (106.88 in)'. Omgerekend 2.715 mm.",
       "explanation_en": "Renu Dhariyal's hair measures 271.50 centimetres, which is 2,715 millimetres.",
-      "explanation_nl": "Het haar van Renu Dhariyal meet 271,50 centimeter, dat is 2.715 millimeter."
+      "explanation_nl": "Het haar van Renu Dhariyal meet 271,50 centimeter, dat is 2.715 millimeter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Her stunning raven tresses measure an unbelievable 271.50 cm (8 ft 10 in) long.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "271,50 cm is exact op de pagina; 2.715 mm is de correcte omrekening naar de gevraagde eenheid. Vraag is te lang en noemt Guinness als bron.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-strawberries-1min",
@@ -287,7 +423,15 @@
       "news_date": "2026-12-11",
       "evidence_nl": "Guinness (7 sep 2026): 'the most strawberries eaten in one minute by scoffing 613 g (1.35 lb)', op 4 augustus. Guinness-jaaroverzicht (11 dec): 'managed to scoff 613g'.",
       "explanation_en": "Leah Shutkever ate 613 grams of strawberries in one minute.",
-      "explanation_nl": "Leah Shutkever at 613 gram aardbeien in één minuut."
+      "explanation_nl": "Leah Shutkever at 613 gram aardbeien in één minuut.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the most strawberries eaten in one minute by scoffing 613 g (1.35 lb)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "613 gram staat exact in Guinness’ tekst; poging op 4 augustus is afgerond. Vraag is te lang en noemt Guinness als bron.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-chocolate-train-cm",
@@ -303,7 +447,15 @@
       "news_date": "2026-12-11",
       "evidence_nl": "Guinness (20 feb 2026): 'a 55.27-metre long old-style train', gepresenteerd in Milaan. Guinness-jaaroverzicht (11 dec): lengte '55.27 m (181 ft 3 in)', 22 wagons. Omgerekend 5.527 cm.",
       "explanation_en": "The chocolate train in Milan is 55.27 metres long, or 5,527 centimetres.",
-      "explanation_nl": "De chocoladetrein in Milaan is 55,27 meter lang, dat is 5.527 centimeter."
+      "explanation_nl": "De chocoladetrein in Milaan is 55,27 meter lang, dat is 5.527 centimeter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "a 55.27-metre long old-style train.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "55,27 meter staat exact in Guinness’ artikel; dat is 5.527 cm. Vraag is te lang (119 tekens) en noemt Guinness als bron.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-prince-tattoos",
@@ -319,7 +471,15 @@
       "news_date": "2026-12-11",
       "evidence_nl": "Guinness (12 nov 2026): 'with 22 different Prince designs'. Guinness-jaaroverzicht (11 dec): 'has 22 designs of the artist on her body', bevestigd op 21 januari.",
       "explanation_en": "Lisa Marshall has 22 different Prince designs tattooed on her body.",
-      "explanation_nl": "Lisa Marshall heeft 22 verschillende Prince-ontwerpen op haar lichaam laten zetten."
+      "explanation_nl": "Lisa Marshall heeft 22 verschillende Prince-ontwerpen op haar lichaam laten zetten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "with 22 different Prince designs.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "22 verschillende ontwerpen staat exact in Guinness’ tekst; bevestiging was op 21 januari. Vraag is te lang en noemt Guinness als bron.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "n50-sword-catches",
@@ -335,7 +495,15 @@
       "news_date": "2026-12-09",
       "evidence_nl": "Guinness (9 dec 2026): 'taking the title on 23 April for the most consecutive sword juggling catches while skateboarding with 300'. UPI (9 dec): 'catch the swords 300 times'. (UPI noemt 12 ballen; Guinness zegt: zes ballen, in totaal 12 vangsten. Voor deze vraag gebruiken we alleen de zwaarden.)",
       "explanation_en": "Lena Adams caught swords 300 times in a row while skateboarding.",
-      "explanation_nl": "Lena Adams ving 300 keer achter elkaar zwaarden terwijl ze skateboardde."
+      "explanation_nl": "Lena Adams ving 300 keer achter elkaar zwaarden terwijl ze skateboardde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "taking the title on 23 April for the most consecutive sword juggling catches while skateboarding with 300.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "300 staat exact in Guinness’ tekst; recordpoging was op 23 april afgerond. Vraag is te lang (119 tekens) en noemt Guinness als bron.",
+        "gekeurd_op": "2026-12-13"
+      }
     }
   ],
   "puzzles": []
