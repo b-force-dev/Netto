@@ -220,7 +220,7 @@
     {
       "id": "rubik-god",
       "question_en": "How many moves are always enough to solve any scrambled Rubik's Cube, if you solve it in the best possible way?",
-      "question_nl": "Hoeveel zetten zijn altijd genoeg om elke door elkaar gedraaide Rubiks kubus op te lossen, als je het zo slim mogelijk doet?",
+      "question_nl": "Hoeveel zetten zijn bij slim oplossen altijd genoeg voor elke door elkaar gedraaide Rubiks kubus?",
       "answer": 20,
       "unit": "zetten",
       "category": "Spellen",
@@ -237,12 +237,17 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina. Geldt als een halve draai als één zet telt; dat staat in de uitleg. De bank heeft al vragen over de kleuren en de vierkantjes van de kubus, niet over dit getal.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many moves are always enough to solve any scrambled Rubik's Cube, if you solve it in the best possible way?",
+        "nl": "Hoeveel zetten zijn altijd genoeg om elke door elkaar gedraaide Rubiks kubus op te lossen, als je het zo slim mogelijk doet?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "dominoday-2009",
-      "question_en": "How many dominoes fell at Domino Day in Leeuwarden in 2009?",
-      "question_nl": "Hoeveel dominostenen vielen er op Domino Day in Leeuwarden in 2009?",
+      "question_en": "How many dominoes fell in the world record at Domino Day 2009 in the Netherlands?",
+      "question_nl": "Hoeveel dominostenen vielen er bij het wereldrecord op Domino Day 2009 in Leeuwarden?",
       "answer": 4491863,
       "unit": "stenen",
       "category": "Spellen",
@@ -259,6 +264,11 @@
         "plezier": 4,
         "opmerking": "Getal staat in de tabel op de pagina. Geen duplicaat: de bank heeft alleen vragen over een gewoon dominospel (28 stenen, 168 stippen), niet over Domino Day. Het jaartal staat in de vraag. Buiten Nederland en Duitsland is Domino Day minder bekend, maar het beeld is voor iedereen voorstelbaar.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many dominoes fell at Domino Day in Leeuwarden in 2009?",
+        "nl": "Hoeveel dominostenen vielen er op Domino Day in Leeuwarden in 2009?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -347,8 +357,8 @@
     },
     {
       "id": "isner-games",
-      "question_en": "How many games were played in the 2010 Wimbledon match between John Isner and Nicolas Mahut?",
-      "question_nl": "Hoeveel games werden er gespeeld in de Wimbledon-wedstrijd van 2010 tussen John Isner en Nicolas Mahut?",
+      "question_en": "How many games were played in the longest tennis match ever, at Wimbledon in 2010?",
+      "question_nl": "Hoeveel games telde de langste tenniswedstrijd ooit, op Wimbledon in 2010?",
       "answer": 183,
       "unit": "games",
       "category": "Sport",
@@ -356,8 +366,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Isner–Mahut_match_at_the_2010_Wimbledon_Championships",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"6–4, 3–6, 6–7, 7–6, 70–68, in 11 hours and 5 minutes ... 183 games were played\".",
-      "explanation_en": "The fifth set alone had 138 games (70–68) and the match took 11 hours and 5 minutes.",
-      "explanation_nl": "De vijfde set alleen telde al 138 games (70–68) en de wedstrijd duurde 11 uur en 5 minuten.",
+      "explanation_en": "The fifth set alone had 138 games (70–68) and the match took 11 hours and 5 minutes. The match was between John Isner and Nicolas Mahut.",
+      "explanation_nl": "De vijfde set alleen telde al 138 games (70–68) en de wedstrijd duurde 11 uur en 5 minuten. De wedstrijd ging tussen John Isner en Nicolas Mahut.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "183 games were played, which were also the most in a single match",
@@ -365,12 +375,17 @@
         "plezier": 5,
         "opmerking": "Getal staat op de pagina (twee keer). Voorstelbaar, verrassend en de schaal is onzeker. Legendary-waardig.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many games were played in the 2010 Wimbledon match between John Isner and Nicolas Mahut?",
+        "nl": "Hoeveel games werden er gespeeld in de Wimbledon-wedstrijd van 2010 tussen John Isner en Nicolas Mahut?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "ripken-streak",
-      "question_en": "How many games in a row did baseball player Cal Ripken Jr. play for the Baltimore Orioles?",
-      "question_nl": "Hoeveel wedstrijden achter elkaar speelde honkballer Cal Ripken Jr. voor de Baltimore Orioles?",
+      "question_en": "How many games in a row did baseball player Cal Ripken Jr. play between 1982 and 1998?",
+      "question_nl": "Hoeveel wedstrijden op rij speelde honkballer Cal Ripken Jr. tussen 1982 en 1998?",
       "answer": 2632,
       "unit": "wedstrijden",
       "category": "Sport",
@@ -378,8 +393,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Cal_Ripken_Jr.",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Ripken voluntarily ended his 17-year streak at 2,632 games\".",
-      "explanation_en": "He passed Lou Gehrig's earlier record of 2,130 games.",
-      "explanation_nl": "Hij verbeterde het oude record van Lou Gehrig (2.130 wedstrijden).",
+      "explanation_en": "He passed Lou Gehrig's earlier record of 2,130 games. The streak ran from May 1982 to September 1998.",
+      "explanation_nl": "Hij verbeterde het oude record van Lou Gehrig (2.130 wedstrijden). De reeks liep van mei 1982 tot september 1998.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Ripken holds the record for consecutive games played (2,632)",
@@ -387,12 +402,17 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina (drie keer). Ook zonder honkbalkennis voorstelbaar: jarenlang geen enkele wedstrijd missen.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many games in a row did baseball player Cal Ripken Jr. play for the Baltimore Orioles?",
+        "nl": "Hoeveel wedstrijden achter elkaar speelde honkballer Cal Ripken Jr. voor de Baltimore Orioles?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "cyyoung-wins",
-      "question_en": "How many games did pitcher Cy Young win in his Major League Baseball career?",
-      "question_nl": "Hoeveel wedstrijden won werper Cy Young in zijn loopbaan in de Major League Baseball?",
+      "question_en": "How many games did Cy Young win, the pitcher baseball's top pitching award is named after?",
+      "question_nl": "Hoeveel wedstrijden won Cy Young, de werper naar wie de grootste werpersprijs in het honkbal heet?",
       "answer": 511,
       "unit": "overwinningen",
       "category": "Sport",
@@ -407,12 +427,19 @@
         "plezier": 2,
         "opmerking": "Getal staat op de pagina. Honkbalstatistiek: buiten de Verenigde Staten weet bijna niemand wat een 'win' voor een werper is of hoeveel wedstrijden een seizoen telt.",
         "gekeurd_op": "2026-12-12"
-      }
+      },
+      "vorige_vraag": {
+        "en": "How many games did pitcher Cy Young win in his Major League Baseball career?",
+        "nl": "Hoeveel wedstrijden won werper Cy Young in zijn loopbaan in de Major League Baseball?",
+        "herschreven_op": "2026-12-13"
+      },
+      "explanation_nl": "De Cy Young Award voor de beste werper is naar hem genoemd.",
+      "explanation_en": "The Cy Young Award for the best pitcher is named after him."
     },
     {
       "id": "sotomayor-cm",
-      "question_en": "How high, in centimetres, did Javier Sotomayor jump in 1993 to set the men's high jump world record?",
-      "question_nl": "Hoe hoog sprong Javier Sotomayor in 1993, in centimeter, bij zijn wereldrecord hoogspringen voor mannen?",
+      "question_en": "How high is the men's high jump world record, unbeaten since 1993, in centimetres?",
+      "question_nl": "Hoe hoog is het wereldrecord hoogspringen bij de mannen, dat al sinds 1993 staat, in centimeter?",
       "answer": 245,
       "unit": "cm",
       "category": "Sport",
@@ -420,8 +447,8 @@
       "source_url": "https://en.wikipedia.org/wiki/High_jump",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Javier Sotomayor (Cuba) is the world record holder with a jump of 2.45 m set in 1993\".",
-      "explanation_en": "The source gives 2.45 metres; it is the longest-standing record in the men's high jump.",
-      "explanation_nl": "De bron noemt 2,45 meter; het is het langst staande record bij het hoogspringen voor mannen.",
+      "explanation_en": "The source gives 2.45 metres; it is the longest-standing record in the men's high jump. The record belongs to Javier Sotomayor of Cuba.",
+      "explanation_nl": "De bron noemt 2,45 meter; het is het langst staande record bij het hoogspringen voor mannen. Het record is van de Cubaan Javier Sotomayor.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Javier Sotomayor (Cuba) is the world record holder with a jump of 2.45 m (8 ft 1⁄4 in) set in 1993",
@@ -429,12 +456,17 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina; 2,45 meter is exact 245 centimeter. Voorstelbaar, maar de spreiding is klein.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How high, in centimetres, did Javier Sotomayor jump in 1993 to set the men's high jump world record?",
+        "nl": "Hoe hoog sprong Javier Sotomayor in 1993, in centimeter, bij zijn wereldrecord hoogspringen voor mannen?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "powell-cm",
-      "question_en": "How far, in centimetres, did Mike Powell jump in 1991 to set the men's long jump world record?",
-      "question_nl": "Hoe ver sprong Mike Powell in 1991, in centimeter, bij zijn wereldrecord verspringen voor mannen?",
+      "question_en": "How far is the men's long jump world record, unbeaten since 1991, in centimetres?",
+      "question_nl": "Hoe ver is het wereldrecord verspringen bij de mannen, dat al sinds 1991 staat, in centimeter?",
       "answer": 895,
       "unit": "cm",
       "category": "Sport",
@@ -442,8 +474,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Long_jump",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Powell's record of 8.95 m\" (1991).",
-      "explanation_en": "The source gives 8.95 metres. It beat Bob Beamon's 8.90 metres from 1968.",
-      "explanation_nl": "De bron noemt 8,95 meter. Het verbeterde de 8,90 meter van Bob Beamon uit 1968.",
+      "explanation_en": "The source gives 8.95 metres. It beat Bob Beamon's 8.90 metres from 1968. The record belongs to Mike Powell of the United States.",
+      "explanation_nl": "De bron noemt 8,95 meter. Het verbeterde de 8,90 meter van Bob Beamon uit 1968. Het record is van de Amerikaan Mike Powell.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Powell's record of 8.95 m (29 ft 4+1⁄4 in)",
@@ -451,6 +483,11 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina; 8,95 meter is exact 895 centimeter. Voorstelbaar, maar de spreiding is klein.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How far, in centimetres, did Mike Powell jump in 1991 to set the men's long jump world record?",
+        "nl": "Hoe ver sprong Mike Powell in 1991, in centimeter, bij zijn wereldrecord verspringen voor mannen?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -477,8 +514,8 @@
     },
     {
       "id": "bjorgen-medals",
-      "question_en": "How many Olympic medals did cross-country skier Marit Bjørgen win in her career?",
-      "question_nl": "Hoeveel Olympische medailles won langlaufster Marit Bjørgen in haar loopbaan?",
+      "question_en": "How many Olympic medals did skier Marit Bjørgen win across five Winter Games?",
+      "question_nl": "Hoeveel Olympische medailles won langlaufster Marit Bjørgen op vijf Winterspelen?",
       "answer": 15,
       "unit": "medailles",
       "category": "Sport",
@@ -486,8 +523,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Marit_Bjørgen",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Olympic Games: 15 medals – (8 gold, 4 silver, 3 bronze)\".",
-      "explanation_en": "Of the 15 medals, 8 are gold, 4 silver and 3 bronze.",
-      "explanation_nl": "Van de 15 medailles zijn er 8 van goud, 4 van zilver en 3 van brons.",
+      "explanation_en": "Of the 15 medals, 8 are gold, 4 silver and 3 bronze. She won medals at the Games of 2002, 2006, 2010, 2014 and 2018.",
+      "explanation_nl": "Van de 15 medailles zijn er 8 van goud, 4 van zilver en 3 van brons. Ze won medailles op de Spelen van 2002, 2006, 2010, 2014 en 2018.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "brought her total number of medals up to a record 15, making her the most decorated Winter Olympian of all time; 15 medals – (8 gold, 4 silver, 3 bronze)",
@@ -495,12 +532,17 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina (twee keer). Buiten Noorwegen is de naam weinig bekend, maar het soort vraag is duidelijk.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many Olympic medals did cross-country skier Marit Bjørgen win in her career?",
+        "nl": "Hoeveel Olympische medailles won langlaufster Marit Bjørgen in haar loopbaan?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "wust-medals",
-      "question_en": "How many Olympic medals did speed skater Ireen Wüst win in her career?",
-      "question_nl": "Hoeveel Olympische medailles won schaatsster Ireen Wüst in haar loopbaan?",
+      "question_en": "How many Olympic medals did speed skater Ireen Wüst win across five Winter Games?",
+      "question_nl": "Hoeveel Olympische medailles won schaatsster Ireen Wüst op vijf Winterspelen?",
       "answer": 13,
       "unit": "medailles",
       "category": "Sport",
@@ -517,12 +559,17 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina, in letters ('thirteen'). Vooral leuk voor Nederlandse spelers. Zelfde antwoord als fontaine-goals en wc1930-teams (13).",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many Olympic medals did speed skater Ireen Wüst win in her career?",
+        "nl": "Hoeveel Olympische medailles won schaatsster Ireen Wüst in haar loopbaan?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "fontaine-goals",
-      "question_en": "How many goals did Just Fontaine score at the 1958 World Cup?",
-      "question_nl": "Hoeveel doelpunten maakte Just Fontaine op het WK van 1958?",
+      "question_en": "How many goals did Just Fontaine score in six matches at the 1958 World Cup?",
+      "question_nl": "Hoeveel doelpunten maakte Just Fontaine in zes wedstrijden op het WK van 1958?",
       "answer": 13,
       "unit": "doelpunten",
       "category": "Sport",
@@ -539,12 +586,17 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina. Voetbal kent iedereen en de schaal is onzeker.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many goals did Just Fontaine score at the 1958 World Cup?",
+        "nl": "Hoeveel doelpunten maakte Just Fontaine op het WK van 1958?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "gretzky-92",
-      "question_en": "How many goals did ice hockey player Wayne Gretzky score in the 1981–82 NHL season?",
-      "question_nl": "Hoeveel doelpunten maakte ijshockeyer Wayne Gretzky in het NHL-seizoen 1981–82?",
+      "question_en": "How many goals did Wayne Gretzky score in the 80 games of his record 1981–82 NHL season?",
+      "question_nl": "Hoeveel doelpunten maakte ijshockeyer Wayne Gretzky in 80 wedstrijden in zijn recordseizoen 1981–82?",
       "answer": 92,
       "unit": "doelpunten",
       "category": "Sport",
@@ -559,12 +611,19 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina (drie keer). Voorstelbaar; buiten Noord-Amerika is het lastig schatten.",
         "gekeurd_op": "2026-12-12"
-      }
+      },
+      "vorige_vraag": {
+        "en": "How many goals did ice hockey player Wayne Gretzky score in the 1981–82 NHL season?",
+        "nl": "Hoeveel doelpunten maakte ijshockeyer Wayne Gretzky in het NHL-seizoen 1981–82?",
+        "herschreven_op": "2026-12-13"
+      },
+      "explanation_nl": "Hij speelde dat seizoen 80 wedstrijden.",
+      "explanation_en": "He played 80 games that season."
     },
     {
       "id": "murali-800",
-      "question_en": "How many Test wickets did the cricketer Muttiah Muralitharan take in his career?",
-      "question_nl": "Hoeveel Test-wickets nam cricketer Muttiah Muralitharan in zijn loopbaan?",
+      "question_en": "How many Test wickets did cricket's record holder Muttiah Muralitharan take in his career?",
+      "question_nl": "Hoeveel Test-wickets nam cricketrecordhouder Muttiah Muralitharan in zijn loopbaan?",
       "answer": 800,
       "unit": "wickets",
       "category": "Sport",
@@ -579,12 +638,17 @@
         "plezier": 2,
         "opmerking": "Getal staat op de pagina. Cricketstatistiek met een rond getal: liefhebbers weten het, de rest kan zich bij een wicket weinig voorstellen.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many Test wickets did the cricketer Muttiah Muralitharan take in his career?",
+        "nl": "Hoeveel Test-wickets nam cricketer Muttiah Muralitharan in zijn loopbaan?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "cavendish-35",
-      "question_en": "How many Tour de France stages did Mark Cavendish win in his career?",
-      "question_nl": "Hoeveel etappes van de Tour de France won Mark Cavendish in zijn loopbaan?",
+      "question_en": "How many Tour de France stages did record holder Mark Cavendish win between 2008 and 2024?",
+      "question_nl": "Hoeveel etappes in de Tour de France won recordhouder Mark Cavendish tussen 2008 en 2024?",
       "answer": 35,
       "unit": "etappes",
       "category": "Sport",
@@ -601,12 +665,17 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina. Cavendish is in 2024 gestopt; het getal ligt vast.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many Tour de France stages did Mark Cavendish win in his career?",
+        "nl": "Hoeveel etappes van de Tour de France won Mark Cavendish in zijn loopbaan?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "arbroath-36",
-      "question_en": "How many goals did Arbroath score against Bon Accord in a Scottish Cup match in 1885?",
-      "question_nl": "Hoeveel doelpunten maakte Arbroath in 1885 in een wedstrijd om de Scottish Cup tegen Bon Accord?",
+      "question_en": "How many goals did Arbroath score in 1885 in the biggest win in British football history?",
+      "question_nl": "Hoeveel doelpunten maakte Arbroath in 1885 bij de grootste zege uit de Britse voetbalgeschiedenis?",
       "answer": 36,
       "unit": "doelpunten",
       "category": "Sport",
@@ -614,8 +683,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Arbroath_F.C.",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"set on 12 September 1885 when they beat Bon Accord 36–0 in a Scottish Cup match, with a further five to seven goals disallowed for offside\".",
-      "explanation_en": "Another five to seven goals were disallowed for offside.",
-      "explanation_nl": "Nog vijf tot zeven doelpunten werden afgekeurd wegens buitenspel.",
+      "explanation_en": "Another five to seven goals were disallowed for offside. The opponent was Bon Accord; the score was 36–0.",
+      "explanation_nl": "Nog vijf tot zeven doelpunten werden afgekeurd wegens buitenspel. De tegenstander was Bon Accord; de uitslag werd 36–0.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "set on 12 September 1885 when they beat Bon Accord 36–0 in a Scottish Cup match, with a further five to seven goals disallowed for offside",
@@ -623,12 +692,17 @@
         "plezier": 5,
         "opmerking": "Getal staat op de pagina. Voetbal kent iedereen, de uitslag is onwaarschijnlijk en de schaal is onzeker. Legendary-waardig. Niet samen plannen met australia-31 (zelfde soort vraag).",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many goals did Arbroath score against Bon Accord in a Scottish Cup match in 1885?",
+        "nl": "Hoeveel doelpunten maakte Arbroath in 1885 in een wedstrijd om de Scottish Cup tegen Bon Accord?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "australia-31",
-      "question_en": "How many goals did Australia score against American Samoa in a World Cup qualifier in 2001?",
-      "question_nl": "Hoeveel doelpunten maakte Australië in 2001 in een WK-kwalificatiewedstrijd tegen Amerikaans-Samoa?",
+      "question_en": "How many goals did Australia score in 2001 in the biggest win ever in international football?",
+      "question_nl": "Hoeveel doelpunten maakte Australië in 2001 bij de grootste zege ooit in een interland?",
       "answer": 31,
       "unit": "doelpunten",
       "category": "Sport",
@@ -645,12 +719,17 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina. Niet samen plannen met arbroath-36.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many goals did Australia score against American Samoa in a World Cup qualifier in 2001?",
+        "nl": "Hoeveel doelpunten maakte Australië in 2001 in een WK-kwalificatiewedstrijd tegen Amerikaans-Samoa?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "lara-400",
-      "question_en": "How many runs did Brian Lara score in his record Test innings against England in 2004?",
-      "question_nl": "Hoeveel runs maakte Brian Lara in 2004 in zijn recordinnings in de Testwedstrijd tegen Engeland?",
+      "question_en": "How many runs did Brian Lara score in 2004 in the highest Test cricket innings ever?",
+      "question_nl": "Hoeveel runs maakte Brian Lara in 2004 in de hoogste innings ooit in een Testwedstrijd cricket?",
       "answer": 400,
       "unit": "runs",
       "category": "Sport",
@@ -671,6 +750,11 @@
           "question_en": "How many runs did Brian Lara score in his famous Test innings against England in 2004?",
           "question_nl": "Hoeveel runs maakte Brian Lara in zijn beroemde Test-innings tegen Engeland in 2004?"
         }
+      },
+      "vorige_vraag": {
+        "en": "How many runs did Brian Lara score in his record Test innings against England in 2004?",
+        "nl": "Hoeveel runs maakte Brian Lara in 2004 in zijn recordinnings in de Testwedstrijd tegen Engeland?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -695,8 +779,8 @@
     },
     {
       "id": "ryan-strikeouts",
-      "question_en": "How many batters did pitcher Nolan Ryan strike out in his Major League Baseball career?",
-      "question_nl": "Hoeveel slagmensen gooide werper Nolan Ryan met drie slag uit in zijn loopbaan in de Major League Baseball?",
+      "question_en": "How many batters did pitcher Nolan Ryan strike out in his 27 seasons in Major League Baseball?",
+      "question_nl": "Hoeveel slagmensen gooide werper Nolan Ryan met drie slag uit in 27 seizoenen Major League Baseball?",
       "answer": 5714,
       "unit": "strikeouts",
       "category": "Sport",
@@ -714,12 +798,19 @@
         "oud": {
           "question_nl": "Hoeveel slagmensen strikete werper Nolan Ryan in zijn loopbaan in de Major League Baseball?"
         }
-      }
+      },
+      "vorige_vraag": {
+        "en": "How many batters did pitcher Nolan Ryan strike out in his Major League Baseball career?",
+        "nl": "Hoeveel slagmensen gooide werper Nolan Ryan met drie slag uit in zijn loopbaan in de Major League Baseball?",
+        "herschreven_op": "2026-12-13"
+      },
+      "explanation_nl": "Hij speelde 27 seizoenen in de Major League Baseball, een record.",
+      "explanation_en": "He played a record 27 seasons in Major League Baseball."
     },
     {
       "id": "comaneci-tens",
-      "question_en": "How many perfect scores of 10 did gymnast Nadia Comăneci earn at the 1976 Olympics?",
-      "question_nl": "Hoeveel keer kreeg turnster Nadia Comăneci op de Spelen van 1976 een perfecte 10?",
+      "question_en": "How many perfect 10s did gymnast Nadia Comăneci get at the 1976 Olympics, the first ever awarded?",
+      "question_nl": "Hoeveel keer kreeg turnster Nadia Comăneci op de Spelen van 1976 een perfecte 10, als eerste ooit?",
       "answer": 7,
       "unit": "keer 10",
       "category": "Sport",
@@ -736,12 +827,17 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina (één plus zes, en letterlijk zeven in een citaat). Klein getal met weinig spreiding.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many perfect scores of 10 did gymnast Nadia Comăneci earn at the 1976 Olympics?",
+        "nl": "Hoeveel keer kreeg turnster Nadia Comăneci op de Spelen van 1976 een perfecte 10?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "hakuho-45",
-      "question_en": "How many tournament championships did sumo wrestler Hakuhō win in the top division?",
-      "question_nl": "Hoeveel toernooien won sumoworstelaar Hakuhō in de hoogste divisie?",
+      "question_en": "How many of sumo's six yearly top tournaments did record holder Hakuhō win in his career?",
+      "question_nl": "Hoeveel grote sumotoernooien, zes per jaar, won recordhouder Hakuhō in zijn loopbaan?",
       "answer": 45,
       "unit": "toernooien",
       "category": "Sport",
@@ -756,12 +852,19 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina (ook in de infobox en bij de Guinness-records). Hakuhō is in 2021 gestopt; het getal ligt vast.",
         "gekeurd_op": "2026-12-12"
-      }
+      },
+      "vorige_vraag": {
+        "en": "How many tournament championships did sumo wrestler Hakuhō win in the top division?",
+        "nl": "Hoeveel toernooien won sumoworstelaar Hakuhō in de hoogste divisie?",
+        "herschreven_op": "2026-12-13"
+      },
+      "explanation_nl": "Er zijn zes grote sumotoernooien per jaar.",
+      "explanation_en": "There are six top-division sumo tournaments a year."
     },
     {
       "id": "bonds-73",
-      "question_en": "How many home runs did baseball player Barry Bonds hit in the 2001 season?",
-      "question_nl": "Hoeveel homeruns sloeg honkballer Barry Bonds in het seizoen 2001?",
+      "question_en": "How many home runs did baseball player Barry Bonds hit in his record 2001 season?",
+      "question_nl": "Hoeveel homeruns sloeg honkballer Barry Bonds in zijn recordseizoen 2001?",
       "answer": 73,
       "unit": "homeruns",
       "category": "Sport",
@@ -779,12 +882,17 @@
         "oud": {
           "question_en": "How many home runs did baseball player Barry Bonds hit in a single season in 2001?"
         }
+      },
+      "vorige_vraag": {
+        "en": "How many home runs did baseball player Barry Bonds hit in the 2001 season?",
+        "nl": "Hoeveel homeruns sloeg honkballer Barry Bonds in het seizoen 2001?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "laker-19",
-      "question_en": "How many wickets did Jim Laker take in a single Test match in 1956?",
-      "question_nl": "Hoeveel wickets nam Jim Laker in 1956 in één Testwedstrijd?",
+      "question_en": "How many of the 20 wickets in a Test cricket match did Jim Laker take on his own in 1956?",
+      "question_nl": "Hoeveel van de 20 wickets in een Testwedstrijd cricket nam Jim Laker in 1956 in zijn eentje?",
       "answer": 19,
       "unit": "wickets",
       "category": "Sport",
@@ -799,6 +907,11 @@
         "plezier": 2,
         "opmerking": "Getal staat op de pagina, in letters ('nineteen'). Alleen leuk voor wie weet dat er in een wedstrijd hooguit twintig wickets te halen zijn; voor anderen niet voorstelbaar.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many wickets did Jim Laker take in a single Test match in 1956?",
+        "nl": "Hoeveel wickets nam Jim Laker in 1956 in één Testwedstrijd?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -936,8 +1049,8 @@
     },
     {
       "id": "oldcourse-bunkers",
-      "question_en": "How many bunkers are on the Old Course at St Andrews?",
-      "question_nl": "Hoeveel bunkers liggen er op de Old Course van St Andrews?",
+      "question_en": "How many bunkers are on the 18 holes of the Old Course at St Andrews, the home of golf?",
+      "question_nl": "Hoeveel bunkers liggen er op de 18 holes van de Old Course van St Andrews, de bakermat van het golf?",
       "answer": 112,
       "unit": "bunkers",
       "category": "Sport",
@@ -952,12 +1065,17 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina, in een citaat van ESPN; het is het enige aantal dat de pagina noemt. Voorstelbaar en de schaal is onzeker.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many bunkers are on the Old Course at St Andrews?",
+        "nl": "Hoeveel bunkers liggen er op de Old Course van St Andrews?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "grandnational-fences",
-      "question_en": "How many fences do the horses jump in the Grand National?",
-      "question_nl": "Hoeveel hindernissen nemen de paarden in de Grand National?",
+      "question_en": "How many fences do the horses jump in the Grand National, Britain's best-known steeplechase?",
+      "question_nl": "Hoeveel hindernissen nemen de paarden in de Grand National, de bekendste hindernisrace van Groot-Brittannië?",
       "answer": 30,
       "unit": "hindernissen",
       "category": "Sport",
@@ -974,12 +1092,17 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina. De baan heeft 16 hindernissen; in twee ronden springen de paarden 30 keer. De vraag past bij 30 en de uitleg legt het verschil uit.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many fences do the horses jump in the Grand National?",
+        "nl": "Hoeveel hindernissen nemen de paarden in de Grand National?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "lemans-km",
-      "question_en": "How many kilometres did the winning car drive in the record 24 Hours of Le Mans of 2010?",
-      "question_nl": "Hoeveel kilometer reed de winnende auto in 2010 in het recordjaar van de 24 uur van Le Mans?",
+      "question_en": "How many kilometres did the winning car cover in 24 hours at Le Mans in the record year 2010?",
+      "question_nl": "Hoeveel kilometer reed de winnende auto in 24 uur op Le Mans in het recordjaar 2010?",
       "answer": 5410,
       "unit": "km",
       "category": "Sport",
@@ -996,6 +1119,11 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina; er staat geen andere afstand voor 2010. Voorstelbaar (24 uur rijden) en goed te beredeneren.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many kilometres did the winning car drive in the record 24 Hours of Le Mans of 2010?",
+        "nl": "Hoeveel kilometer reed de winnende auto in 2010 in het recordjaar van de 24 uur van Le Mans?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1020,8 +1148,8 @@
     },
     {
       "id": "mcg-capacity",
-      "question_en": "How many people can the Melbourne Cricket Ground hold?",
-      "question_nl": "Hoeveel mensen passen er in het Melbourne Cricket Ground?",
+      "question_en": "How many people can the Melbourne Cricket Ground, Australia's largest stadium, hold?",
+      "question_nl": "Hoeveel mensen passen er in het Melbourne Cricket Ground, het grootste stadion van Australië?",
       "answer": 100024,
       "unit": "mensen",
       "category": "Sport",
@@ -1038,6 +1166,11 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina. Wie weet dat er ruim 100.000 mensen in passen, zit er meteen bij. Kan veranderen bij een verbouwing.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many people can the Melbourne Cricket Ground hold?",
+        "nl": "Hoeveel mensen passen er in het Melbourne Cricket Ground?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1082,8 +1215,8 @@
     },
     {
       "id": "tour1903-km",
-      "question_en": "How many kilometres long was the first Tour de France in 1903?",
-      "question_nl": "Hoeveel kilometer lang was de eerste Tour de France in 1903?",
+      "question_en": "How many kilometres long were the six stages of the first Tour de France in 1903, added together?",
+      "question_nl": "Hoeveel kilometer waren de zes etappes van de eerste Tour de France in 1903 bij elkaar?",
       "answer": 2428,
       "unit": "km",
       "category": "Sport",
@@ -1100,6 +1233,11 @@
         "plezier": 4,
         "opmerking": "Getal staat op de pagina (drie keer). Voorstelbaar en de schaal is onzeker. De drie vragen over de Tour van 1903 komen van dezelfde pagina: niet samen plannen.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many kilometres long was the first Tour de France in 1903?",
+        "nl": "Hoeveel kilometer lang was de eerste Tour de France in 1903?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1188,8 +1326,8 @@
     },
     {
       "id": "wc1930-goals",
-      "question_en": "How many goals were scored at the 1930 World Cup in Uruguay?",
-      "question_nl": "Hoeveel doelpunten werden er gemaakt op het WK van 1930 in Uruguay?",
+      "question_en": "How many goals were scored in the 18 matches of the first football World Cup in 1930?",
+      "question_nl": "Hoeveel doelpunten vielen er in de 18 wedstrijden van het eerste WK voetbal in 1930?",
       "answer": 70,
       "unit": "doelpunten",
       "category": "Sport",
@@ -1204,12 +1342,17 @@
         "plezier": 3,
         "opmerking": "Getal staat alleen in de infobox. Niet samen plannen met wc2022-goals.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many goals were scored at the 1930 World Cup in Uruguay?",
+        "nl": "Hoeveel doelpunten werden er gemaakt op het WK van 1930 in Uruguay?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "wc2022-goals",
-      "question_en": "How many goals were scored at the 2022 World Cup in Qatar?",
-      "question_nl": "Hoeveel doelpunten werden er gemaakt op het WK van 2022 in Qatar?",
+      "question_en": "How many goals were scored in the 64 matches of the 2022 football World Cup?",
+      "question_nl": "Hoeveel doelpunten vielen er in de 64 wedstrijden van het WK voetbal van 2022?",
       "answer": 172,
       "unit": "doelpunten",
       "category": "Sport",
@@ -1224,6 +1367,11 @@
         "plezier": 3,
         "opmerking": "Getal staat op de pagina (tekst en infobox). Het toernooi is afgelopen; het getal ligt vast.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How many goals were scored at the 2022 World Cup in Qatar?",
+        "nl": "Hoeveel doelpunten werden er gemaakt op het WK van 2022 in Qatar?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -1251,8 +1399,8 @@
     },
     {
       "id": "basketball-year",
-      "question_en": "In what year did James Naismith invent basketball?",
-      "question_nl": "In welk jaar bedacht James Naismith het basketbal?",
+      "question_en": "In what year did a gym teacher invent basketball with two peach baskets?",
+      "question_nl": "In welk jaar bedacht een gymleraar het basketbal met twee perzikmanden?",
       "answer": 1891,
       "unit": "jaartal",
       "category": "Sport",
@@ -1267,7 +1415,14 @@
         "plezier": 2,
         "opmerking": "Getal staat op de pagina. Jaartalvraag: de bank heeft er meer, maar bij een jaartal zit bijna iedereen binnen 5 procent; de schaal is niet onzeker. Niet samen plannen met volleyball-year.",
         "gekeurd_op": "2026-12-12"
-      }
+      },
+      "vorige_vraag": {
+        "en": "In what year did James Naismith invent basketball?",
+        "nl": "In welk jaar bedacht James Naismith het basketbal?",
+        "herschreven_op": "2026-12-13"
+      },
+      "explanation_nl": "De gymleraar was James Naismith, in Springfield in de Verenigde Staten.",
+      "explanation_en": "The gym teacher was James Naismith, in Springfield in the United States."
     },
     {
       "id": "volleyball-year",
