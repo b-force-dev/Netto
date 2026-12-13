@@ -49,24 +49,31 @@
     },
     {
       "id": "wright-first-flight-feet",
-      "question_en": "How many feet did the Wright Flyer fly on its first powered flight in 1903?",
-      "question_nl": "Hoeveel voet vloog de Wright Flyer bij zijn eerste gemotoriseerde vlucht in 1903?",
-      "answer": 120,
-      "unit": "feet",
+      "question_en": "How many metres did the Wright Flyer fly on its first powered flight in 1903?",
+      "question_nl": "Hoeveel meter vloog de Wright Flyer bij zijn eerste gemotoriseerde vlucht in 1903?",
+      "answer": 37,
+      "unit": "m",
       "category": "Vliegtuigen",
       "why_uncertain": "De eerste vlucht is beroemd, maar de afgelegde afstand weet bijna niemand.",
-      "source_url": "https://www.nasa.gov/history/120-years-ago-the-first-powered-flight-at-kitty-hawk/",
+      "source_url": "https://en.wikipedia.org/wiki/Wright_Flyer",
       "checked_on": "2026-12-13",
-      "evidence_nl": "NASA: \"traveled 120 feet\"",
+      "evidence_nl": "Wikipedia (Wright Flyer): \"lasted 12 seconds for a total distance of 120 feet (37 m)\"",
       "explanation_en": "The first powered flight lasted 12 seconds and covered 120 feet.",
-      "explanation_nl": "De eerste gemotoriseerde vlucht duurde 12 seconden en bedroeg 120 voet.",
+      "explanation_nl": "De eerste gemotoriseerde vlucht duurde 12 seconden en was 120 voet lang.",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "The flight lasted just 12 seconds, traveled 120 feet, and reached a top speed of 6.8 miles per hour.",
+        "brongetal": "lasted 12 seconds for a total distance of 120 feet (37 m)",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Het exacte getal staat in de bron. De speelbank heeft al een vraag over de duur (12 seconden) van dezelfde vlucht; deze vraag gaat over de afstand en is dus geen duplicaat.",
+        "opmerking": "Het exacte getal staat in de bron. De speelbank heeft al een vraag over de duur (12 seconden) van dezelfde vlucht; deze vraag gaat over de afstand en is dus geen duplicaat. Omgezet naar metrisch (Claude, 13-12): bron geeft dit getal zelf.",
         "gekeurd_op": "2026-12-13"
+      },
+      "vorige_vraag": {
+        "en": "How many feet did the Wright Flyer fly on its first powered flight in 1903?",
+        "nl": "Hoeveel voet vloog de Wright Flyer bij zijn eerste gemotoriseerde vlucht in 1903?",
+        "answer": 120,
+        "unit": "feet",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -175,9 +182,10 @@
         "brongetal": "specified a turning circle of just 25ft (dictated by the circular turning area at the entrance to London's Savoy hotel)",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "25 voet is de eis uit de Conditions of Fitness; de werkelijke draaicirkel kan iets kleiner zijn. Het verhaal van het Savoy Hotel maakt de vraag leuk.",
+        "opmerking": "25 voet is de eis uit de Conditions of Fitness; de werkelijke draaicirkel kan iets kleiner zijn. Het verhaal van het Savoy Hotel maakt de vraag leuk. Alleen Race/Live (Claude, 13-12): Engelse maat zonder exact metrisch heel getal in de bron.",
         "gekeurd_op": "2026-12-13"
-      }
+      },
+      "alleen_race": true
     },
     {
       "id": "qm2-feet",
@@ -197,9 +205,10 @@
         "brongetal": "Length: 345.03 metres / 1,132 feet.",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Het exacte getal staat in de specificaties. Een groot schip, maar de lengte in voet is lastig te schatten.",
+        "opmerking": "Het exacte getal staat in de specificaties. Een groot schip, maar de lengte in voet is lastig te schatten. Alleen Race/Live (Claude, 13-12): Engelse maat zonder exact metrisch heel getal in de bron.",
         "gekeurd_op": "2026-12-13"
-      }
+      },
+      "alleen_race": true
     },
     {
       "id": "stop-sign-sides",
@@ -263,9 +272,10 @@
         "brongetal": "Length: 963 feet.",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Het exacte getal staat in de specificaties. De Nederlandse vraag zegt 'het oceaanlijner'; dat is een taalfoutje, maar het feit klopt.",
+        "opmerking": "Het exacte getal staat in de specificaties. De Nederlandse vraag zegt 'het oceaanlijner'; dat is een taalfoutje, maar het feit klopt. Alleen Race/Live (Claude, 13-12): Engelse maat zonder exact metrisch heel getal in de bron.",
         "gekeurd_op": "2026-12-13"
-      }
+      },
+      "alleen_race": true
     },
     {
       "id": "longest-train-wagons",

@@ -49,24 +49,31 @@
     },
     {
       "id": "mallard-record-mph",
-      "question_en": "How fast did the steam locomotive Mallard go in its world-record run of 1938, in miles per hour?",
-      "question_nl": "Hoe snel reed de stoomlocomotief Mallard bij zijn wereldrecord in 1938, in mijl per uur?",
-      "answer": 126,
-      "unit": "mph",
+      "question_en": "How fast did the steam locomotive Mallard go in its world-record run of 1938?",
+      "question_nl": "Hoe snel reed de stoomlocomotief Mallard bij zijn wereldrecord in 1938?",
+      "answer": 203,
+      "unit": "km/h",
       "category": "Treinen en wegen",
       "why_uncertain": "Het is een record uit 1938 dat nog steeds staat; hoe hard een stoomtrein toen kon, is lastig te raden.",
       "source_url": "https://en.wikipedia.org/wiki/Mallard_(locomotive)",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'On 3 July 1938, Mallard broke the world speed record for steam locomotives at 126 mph (203 km/h), which still stands today.'",
-      "explanation_en": "Mallard's record of 126 mph is 203 km/h; Wikipedia says it still stands for steam locomotives.",
-      "explanation_nl": "126 mijl per uur is 203 km/u; volgens Wikipedia staat dit record voor stoomlocomotieven nog steeds.",
+      "evidence_nl": "Wikipedia (LNER Class A4 4468 Mallard): \"broke the world speed record for steam locomotives at 126 mph (203 km/h)\"",
+      "explanation_en": "That is 126 mph; the record for steam locomotives still stands.",
+      "explanation_nl": "Dat is 126 mijl per uur; het record voor stoomlocomotieven staat nog steeds.",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "Mallard broke the world speed record for steam locomotives at 126 mph (203 km/h), which still stands today",
+        "brongetal": "broke the world speed record for steam locomotives at 126 mph (203 km/h)",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Getal staat in de inleiding en in het hoofdstuk over het record. De pagina vertelt ook dat destijds 125 mph is gepubliceerd en dat 126 mph maar één seconde is gemeten; 126 mph is het algemeen aanvaarde record en staat op de plaquette van de locomotief. De vraag is in mijl per uur, zoals de bron.",
+        "opmerking": "Getal staat in de inleiding en in het hoofdstuk over het record. De pagina vertelt ook dat destijds 125 mph is gepubliceerd en dat 126 mph maar één seconde is gemeten; 126 mph is het algemeen aanvaarde record en staat op de plaquette van de locomotief. De vraag is in mijl per uur, zoals de bron. Omgezet naar metrisch (Claude, 13-12): bron geeft dit getal zelf.",
         "gekeurd_op": "2026-12-12"
+      },
+      "vorige_vraag": {
+        "en": "How fast did the steam locomotive Mallard go in its world-record run of 1938, in miles per hour?",
+        "nl": "Hoe snel reed de stoomlocomotief Mallard bij zijn wereldrecord in 1938, in mijl per uur?",
+        "answer": 126,
+        "unit": "mph",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
@@ -651,23 +658,32 @@
     },
     {
       "id": "oregon-trail-miles",
-      "question_en": "How long was the Oregon Trail, in miles?",
-      "question_nl": "Hoe lang was de Oregon Trail, in mijl?",
-      "answer": 2170,
-      "unit": "mijl",
+      "question_en": "How long was the Oregon Trail, in kilometres?",
+      "question_nl": "Hoe lang was de Oregon Trail, in kilometer?",
+      "answer": 3490,
+      "unit": "km",
       "category": "Ontdekkingsreizen",
       "why_uncertain": "Kolonisten reisden met huifkarren door een half continent; de afstand is moeilijk in te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Oregon_Trail",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'The Oregon Trail was a 2,170-mile (3,490 km) east–west, large-wheeled wagon route and emigrant trail in North America'.",
+      "evidence_nl": "Wikipedia (Oregon Trail): \"2,170-mile (3,490 km)\"",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "The Oregon Trail was a 2,170-mile (3,490 km) east–west, large-wheeled wagon route and emigrant trail",
+        "brongetal": "2,170-mile (3,490 km)",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Getal staat in de eerste zin van de pagina. Verderop staat ook 'about 2,000 miles' voor de wagenroute van de Missouri tot de Willamette-vallei; dat is een ronde schatting, 2.170 is het precieze getal van de pagina. Vooral bekend bij Amerikaanse spelers; de vraag is in mijl, zoals de bron.",
+        "opmerking": "Getal staat in de eerste zin van de pagina. Verderop staat ook 'about 2,000 miles' voor de wagenroute van de Missouri tot de Willamette-vallei; dat is een ronde schatting, 2.170 is het precieze getal van de pagina. Vooral bekend bij Amerikaanse spelers; de vraag is in mijl, zoals de bron. Omgezet naar metrisch (Claude, 13-12): bron geeft dit getal zelf.",
         "gekeurd_op": "2026-12-12"
-      }
+      },
+      "vorige_vraag": {
+        "en": "How long was the Oregon Trail, in miles?",
+        "nl": "Hoe lang was de Oregon Trail, in mijl?",
+        "answer": 2170,
+        "unit": "mijl",
+        "herschreven_op": "2026-12-13"
+      },
+      "explanation_en": "That is 2,170 miles, from Missouri to Oregon.",
+      "explanation_nl": "Dat is 2170 mijl, van Missouri tot Oregon."
     },
     {
       "id": "lindbergh-paris-flight-minutes",
@@ -693,23 +709,32 @@
     },
     {
       "id": "alcock-brown-miles",
-      "question_en": "How many miles did Alcock and Brown fly on the first non-stop flight across the Atlantic in 1919?",
-      "question_nl": "Hoeveel mijl vlogen Alcock en Brown op de eerste non-stopvlucht over de Atlantische Oceaan in 1919?",
-      "answer": 1890,
-      "unit": "mijl",
+      "question_en": "How many kilometres did Alcock and Brown fly on the first non-stop flight across the Atlantic in 1919?",
+      "question_nl": "Hoeveel kilometer vlogen Alcock en Brown op de eerste non-stopvlucht over de Atlantische Oceaan in 1919?",
+      "answer": 3040,
+      "unit": "km",
       "category": "Luchtvaart",
       "why_uncertain": "Een open cockpit boven de oceaan: de afstand die ze aflegden, is een schaal die je moeilijk kent.",
       "source_url": "https://en.wikipedia.org/wiki/Transatlantic_flight_of_Alcock_and_Brown",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'the aircraft covered 1,890 miles (3,040 km) in 15 hours and 57 minutes at an average speed of 115 mph'.",
+      "evidence_nl": "Wikipedia (Transatlantic flight of Alcock and Brown): \"covered 1,890 miles (3,040 km) in 15 hours and 57 minutes\"",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "the aircraft covered 1,890 miles (3,040 km) in 15 hours and 57 minutes at an average speed of 115 mph",
+        "brongetal": "covered 1,890 miles (3,040 km) in 15 hours and 57 minutes",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Getal staat twee keer op de pagina. De vraag is in mijl, zoals de bron (3.040 km). Minder bekend dan Lindbergh; gewone afstandsvraag.",
+        "opmerking": "Getal staat twee keer op de pagina. De vraag is in mijl, zoals de bron (3.040 km). Minder bekend dan Lindbergh; gewone afstandsvraag. Omgezet naar metrisch (Claude, 13-12): bron geeft dit getal zelf.",
         "gekeurd_op": "2026-12-12"
-      }
+      },
+      "vorige_vraag": {
+        "en": "How many miles did Alcock and Brown fly on the first non-stop flight across the Atlantic in 1919?",
+        "nl": "Hoeveel mijl vlogen Alcock en Brown op de eerste non-stopvlucht over de Atlantische Oceaan in 1919?",
+        "answer": 1890,
+        "unit": "mijl",
+        "herschreven_op": "2026-12-13"
+      },
+      "explanation_en": "That is 1,890 miles, flown in 15 hours and 57 minutes.",
+      "explanation_nl": "Dat is 1890 mijl, gevlogen in 15 uur en 57 minuten."
     },
     {
       "id": "earhart-solo-atlantic-minutes",
@@ -1021,28 +1046,35 @@
     },
     {
       "id": "erie-canal-miles",
-      "question_en": "How long was the Erie Canal between Albany and Buffalo when it was completed in 1825, in miles?",
-      "question_nl": "Hoe lang was het Eriekanaal tussen Albany en Buffalo toen het in 1825 klaar was, in mijl?",
-      "answer": 363,
-      "unit": "mijl",
+      "question_en": "How long was the Erie Canal between Albany and Buffalo when it opened in 1825, in kilometres?",
+      "question_nl": "Hoe lang was het Eriekanaal tussen Albany en Buffalo toen het in 1825 klaar was, in kilometer?",
+      "answer": 584,
+      "unit": "km",
       "category": "Kanalen en bruggen",
       "why_uncertain": "Het kanaal werd grotendeels met handkracht gegraven; de lengte is een schaal die je niet zomaar kent.",
       "source_url": "https://en.wikipedia.org/wiki/Erie_Canal",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 'The original canal was 363 miles (584 km) long, from Albany on the Hudson to Buffalo on Lake Erie.'",
+      "evidence_nl": "Wikipedia (Erie Canal): \"The original canal was 363 miles (584 km) long, from Albany on the Hudson to Buffalo on Lake Erie.\"",
       "explanation_en": "The canal of 1825 was 363 miles (584 km) long; the modern canal measures 351 miles.",
       "explanation_nl": "Het kanaal van 1825 was 363 mijl (584 km) lang; het huidige kanaal is 351 mijl.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
-        "brongetal": "The original canal was 363 miles (584 km) long, from Albany on the Hudson to Buffalo on Lake Erie; inleiding: Completed in 1825 ... When built, the 363-mile (584 km) canal",
+        "brongetal": "The original canal was 363 miles (584 km) long, from Albany on the Hudson to Buffalo on Lake Erie.",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Getal staat drie keer op de pagina. 'Oorspronkelijke/original' is een hulpwoord; de vraag noemt nu het jaar waarin het kanaal klaar was (1825). Dat is nodig, want het huidige kanaal is 351 mijl. Vooral bekend bij Amerikaanse spelers.",
+        "opmerking": "Getal staat drie keer op de pagina. 'Oorspronkelijke/original' is een hulpwoord; de vraag noemt nu het jaar waarin het kanaal klaar was (1825). Dat is nodig, want het huidige kanaal is 351 mijl. Vooral bekend bij Amerikaanse spelers. Omgezet naar metrisch (Claude, 13-12): bron geeft dit getal zelf.",
         "gekeurd_op": "2026-12-12",
         "oud": {
           "question_en": "How long was the original Erie Canal between Albany and Buffalo, in miles?",
           "question_nl": "Hoe lang was het oorspronkelijke Eriekanaal tussen Albany en Buffalo, in mijl?"
         }
+      },
+      "vorige_vraag": {
+        "en": "How long was the Erie Canal between Albany and Buffalo when it was completed in 1825, in miles?",
+        "nl": "Hoe lang was het Eriekanaal tussen Albany en Buffalo toen het in 1825 klaar was, in mijl?",
+        "answer": 363,
+        "unit": "mijl",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
