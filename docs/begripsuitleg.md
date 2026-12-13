@@ -36,8 +36,19 @@ the Connection blijven zonder (eigenaar, 13-12-2026). Puzzels tonen hun eigen
 Nederlandse vraagtekst (`q1_label_nl` enz.); die wordt dan doorzocht.
 
 Gebruik zo weinig mogelijk stippellijnen, zeker in de Daily: liefst hoogstens
-één per puzzel, alleen voor iets wat een gewone Nederlander of Europeaan niet
-kent. Een puzzel heeft maar één foto; extra onbekende dingen krijgen uitleg.
+één per puzzel. Volgorde bij een onbekend ding (eigenaar, 13-12-2026):
+
+1. Bekend ding: niets nodig.
+2. Eén soortwoord in de vraag ("de oceaanlijner Queen Mary 2", "een Vitamix
+   5200-blender"). Dit gaat altijd voor.
+3. De puzzelfoto (één per puzzel).
+4. Stippellijn: vooral voor begrippen of dingen zonder passend soortwoord
+   (gaffelbok, Kármánlijn).
+5. Lukt niets: alleen Race en Live Rounds.
+
+Geen ondertitels (`subtitle`) meer bij nieuwe vragen: ze maken de kaart
+drukker. Wat nodig is, gaat in de vraag, de foto, de stippellijn of de uitleg
+na het antwoord.
 
 Kandidaatvragen met `"uitleg_of_foto": true` mogen alleen in de Daily of
 Puzzels als hun begrip in `vraagBegrippen` staat of als de puzzelfoto erbij

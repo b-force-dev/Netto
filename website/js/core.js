@@ -2127,11 +2127,7 @@
   // Zie docs/begripsuitleg.md; activering per spelmodus staat los van deze lijst.
   const vraagBegrippen = [
     { term: 'Parthenon', nl: 'Een oude Griekse tempel op de Akropolis in Athene.', en: 'An ancient Greek temple on the Acropolis in Athens.' },
-    { term: 'Akashi Kaikyō Bridge', aliassen: ['Akashi Kaikyōbrug'], nl: 'Een hangbrug in Japan tussen de stad Kobe en het eiland Awaji.', en: 'A suspension bridge in Japan between the city of Kobe and Awaji Island.' },
-    { term: 'pronghorn', aliassen: ['gaffelbok'], nl: 'Een Noord-Amerikaans hoefdier dat op een antilope lijkt.', en: 'A North American hoofed animal that looks like an antelope.' },
-    { term: 'Vitamix 5200', nl: 'Een bekende krachtige keukenblender uit de Verenigde Staten.', en: 'A well-known powerful kitchen blender from the United States.' },
-    { term: 'Queen Mary 2', nl: 'Een Brits passagiersschip dat sinds 2004 over de Atlantische Oceaan vaart.', en: 'A British passenger ship that has crossed the Atlantic since 2004.' },
-    { term: 'Queen Elizabeth 2', nl: 'Een Brits passagiersschip dat van 1969 tot 2008 voer.', en: 'A British passenger ship that sailed from 1969 to 2008.' }
+    { term: 'pronghorn', aliassen: ['gaffelbok'], nl: 'Een Noord-Amerikaans hoefdier dat op een antilope lijkt.', en: 'A North American hoofed animal that looks like an antelope.' }
   ];
   function maakBegrippenPatroon(begrippen) {
     const termen = begrippen.flatMap(begrip => [begrip.term, ...(begrip.aliassen || [])])
