@@ -347,37 +347,42 @@
       "explanation_en": "The handle measures 4.5 inches and the forged steel has a hardness of 58 HRC.",
       "explanation_nl": "Het heft is 4,5 inch lang en de gesmede staalhardheid bedraagt 58 HRC.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Blade Length 8.0 in",
         "bron_geopend": true,
         "plezier": 2,
-        "opmerking": "Volgens de specificatietabel is het lemmet van dit Classic-koksmes 8 inch; Wüsthof verkoopt ook andere lengtes, maar 8 inch is het standaardmodel. Merkgebonden vraag. Alleen Race/Live (Claude, 13-12): Engelse maat zonder exact metrisch heel getal in de bron.",
+        "opmerking": "Volgens de specificatietabel is het lemmet van dit Classic-koksmes 8 inch; Wüsthof verkoopt ook andere lengtes, maar 8 inch is het standaardmodel. Merkgebonden vraag. Alleen Race/Live (Claude, 13-12): Engelse maat zonder exact metrisch heel getal in de bron. Afgekeurd (Claude, 13-12): de Classic-koksmessen bestaan in meerdere lengtes, dus de vraag is niet eenduidig.",
         "gekeurd_op": "2026-12-13"
-      },
-      "alleen_race": true
+      }
     },
     {
       "id": "vitamix-5200-64",
-      "question_en": "How many ounces is the container of a Vitamix 5200 blender?",
-      "question_nl": "Hoeveel ounce is de kan van een Vitamix 5200-blender?",
-      "answer": 64,
-      "unit": "ounces",
+      "question_en": "How many millilitres does the jug of a Vitamix 5200 blender hold?",
+      "question_nl": "Hoeveel milliliter past er in de kan van een Vitamix 5200-blender?",
+      "answer": 1893,
+      "unit": "ml",
       "category": "Keukenspullen",
       "why_uncertain": "Blenders worden in ounce afgemeten in plaats van in liters, wat het schatten lastig maakt.",
       "source_url": "https://www.vitamix.com/us/en_us/products/5200-standard-getting-started",
       "checked_on": "2026-12-13",
       "evidence_nl": "Vitamix (5200 Standard): \"The size and shape of the 64-ounce container is ideal for blending small to large batches.\"",
-      "explanation_en": "Sixty-four ounces is just under two litres, and Vitamix still sells this classic model.",
-      "explanation_nl": "Vierenzestig ounce is net geen twee liter; Vitamix verkoopt dit klassieke model nog steeds.",
+      "explanation_en": "The jug holds 64 US ounces, just under two litres.",
+      "explanation_nl": "De kan houdt 64 Amerikaanse ounces, net geen twee liter.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The size and shape of the 64-ounce container is ideal for blending small to large batches.",
         "bron_geopend": true,
         "plezier": 2,
-        "opmerking": "Merkgebonden vraag; het getal staat exact in de bron. Alleen Race/Live (Claude, 13-12): Engelse maat zonder exact metrisch heel getal in de bron.",
+        "opmerking": "Merkgebonden vraag; het getal staat exact in de bron. Metrisch gemaakt (Claude, 13-12): bronmaat omgerekend en afgerond op een heel getal.",
         "gekeurd_op": "2026-12-13"
       },
-      "alleen_race": true
+      "vorige_vraag": {
+        "en": "How many ounces is the container of a Vitamix 5200 blender?",
+        "nl": "Hoeveel ounce is de kan van een Vitamix 5200-blender?",
+        "answer": 64,
+        "unit": "ounces",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "moka-6-cup-250",

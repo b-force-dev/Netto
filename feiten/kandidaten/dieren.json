@@ -225,26 +225,32 @@
     },
     {
       "id": "dier-011",
-      "question_en": "How fast can a pronghorn run, in miles per hour?",
-      "question_nl": "Hoe snel kan een pronghorn rennen, in mijlen per uur?",
-      "answer": 55,
-      "unit": "mph",
+      "question_en": "How fast can a pronghorn run?",
+      "question_nl": "Hoe snel kan een gaffelbok rennen?",
+      "answer": 89,
+      "unit": "km/h",
       "category": "speed",
       "why_uncertain": "De gaffelantiloop is bijna zo snel als een cheeta, maar weinig mensen weten dat hij zo hard kan.",
       "source_url": "https://en.wikipedia.org/wiki/Pronghorn",
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Pronghorn): \"The pronghorn is the fastest land mammal in the Americas, with running speeds up to 55 mph (88.5 km/h).\"",
-      "explanation_en": "It can hold 35 mph for four miles, which is far more endurance than a sprinting cheetah.",
-      "explanation_nl": "Hij houdt 56 km/u vier mijl lang vol, veel langer dan een cheeta kan sprinten.",
+      "explanation_en": "Its top speed is 55 mph (88.5 km/h), and it can hold 35 mph for four miles.",
+      "explanation_nl": "Zijn topsnelheid is 55 mijl per uur (88,5 km/u), en 56 km/u houdt hij zes kilometer vol.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The pronghorn is the fastest land mammal in the Americas, with running speeds up to 55 mph (88.5 km/h).",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "'up to 55 mph' mag, want 55 is niet rond. De bron noemt verder 35 mph voor 4 mijl en 42 mph voor 1 mijl, dus de topsnelheid hangt wel af van de afstand. Alleen Race/Live (Claude, 13-12): Engelse maat zonder exact metrisch heel getal in de bron.",
+        "opmerking": "'up to 55 mph' mag, want 55 is niet rond. De bron noemt verder 35 mph voor 4 mijl en 42 mph voor 1 mijl, dus de topsnelheid hangt wel af van de afstand. Metrisch gemaakt (Claude, 13-12): bronmaat omgerekend en afgerond op een heel getal.",
         "gekeurd_op": "2026-12-13"
       },
-      "alleen_race": true
+      "vorige_vraag": {
+        "en": "How fast can a pronghorn run, in miles per hour?",
+        "nl": "Hoe snel kan een pronghorn rennen, in mijlen per uur?",
+        "answer": 55,
+        "unit": "mph",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "dier-012",

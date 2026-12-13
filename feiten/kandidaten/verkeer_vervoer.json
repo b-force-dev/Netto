@@ -166,49 +166,61 @@
     },
     {
       "id": "london-taxi-turningcircle-feet",
-      "question_en": "What is the turning circle of a London black cab, in feet?",
-      "question_nl": "Wat is de draaicirkel van een Londense zwarte taxi, in voet?",
-      "answer": 25,
-      "unit": "feet",
+      "question_en": "What is the turning circle of a London black cab, in centimetres?",
+      "question_nl": "Wat is de draaicirkel van een Londense zwarte taxi, in centimeter?",
+      "answer": 762,
+      "unit": "cm",
       "category": "Auto's",
       "why_uncertain": "Een zwarte taxi is wendbaar, maar de exacte draaicirkel weet bijna niemand.",
       "source_url": "https://thebeautyoftransport.com/2017/04/26/all-hail-the-london-black-cab-a-transport-icon",
       "checked_on": "2026-12-13",
       "evidence_nl": "The Beauty of Transport: \"a turning circle of just 25ft\"",
-      "explanation_en": "De eis komt van de cirkelvormige oprit bij het Savoy Hotel in Londen.",
-      "explanation_nl": "De eis komt van de cirkelvormige oprit bij het Savoy Hotel in Londen.",
+      "explanation_en": "That is exactly 25 feet. The rule comes from the circular driveway at the Savoy Hotel in London.",
+      "explanation_nl": "Dat is precies 25 voet. De eis komt van de ronde oprit bij het Savoy Hotel in Londen.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "specified a turning circle of just 25ft (dictated by the circular turning area at the entrance to London's Savoy hotel)",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "25 voet is de eis uit de Conditions of Fitness; de werkelijke draaicirkel kan iets kleiner zijn. Het verhaal van het Savoy Hotel maakt de vraag leuk. Alleen Race/Live (Claude, 13-12): Engelse maat zonder exact metrisch heel getal in de bron.",
+        "opmerking": "25 voet is de eis uit de Conditions of Fitness; de werkelijke draaicirkel kan iets kleiner zijn. Het verhaal van het Savoy Hotel maakt de vraag leuk. Metrisch gemaakt (Claude, 13-12): bronmaat omgerekend en afgerond op een heel getal.",
         "gekeurd_op": "2026-12-13"
       },
-      "alleen_race": true
+      "vorige_vraag": {
+        "en": "What is the turning circle of a London black cab, in feet?",
+        "nl": "Wat is de draaicirkel van een Londense zwarte taxi, in voet?",
+        "answer": 25,
+        "unit": "feet",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "qm2-feet",
-      "question_en": "How many feet long is the ocean liner Queen Mary 2?",
-      "question_nl": "Hoeveel voet lang is het oceaanlijner Queen Mary 2?",
-      "answer": 1132,
-      "unit": "feet",
+      "question_en": "How long is the ocean liner Queen Mary 2?",
+      "question_nl": "Hoe lang is de oceaanlijner Queen Mary 2?",
+      "answer": 345,
+      "unit": "m",
       "category": "Schepen",
       "why_uncertain": "Je kunt je de grootte van een groot schip voorstellen, maar de lengte in voet niet.",
       "source_url": "https://www.chriscunard.com/qm2/qm2-facts",
       "checked_on": "2026-12-13",
       "evidence_nl": "Chris Frame's Cunard Page: \"Length: 345.03 metres / 1,132 feet.\"",
-      "explanation_en": "Queen Mary 2 entered service in 2004 and remains the largest ocean liner ever built.",
-      "explanation_nl": "Queen Mary 2 voer in 2004 in dienst en is nog steeds het grootste oceaanlijner ooit gebouwd.",
+      "explanation_en": "Precisely 345.03 metres (1,132 feet). She entered service in 2004 and is still the largest ocean liner ever built.",
+      "explanation_nl": "Precies 345,03 meter (1132 voet). Ze voer in 2004 in dienst en is nog steeds de grootste oceaanlijner ooit.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Length: 345.03 metres / 1,132 feet.",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Het exacte getal staat in de specificaties. Een groot schip, maar de lengte in voet is lastig te schatten. Alleen Race/Live (Claude, 13-12): Engelse maat zonder exact metrisch heel getal in de bron.",
+        "opmerking": "Het exacte getal staat in de specificaties. Een groot schip, maar de lengte in voet is lastig te schatten. Metrisch gemaakt (Claude, 13-12): bronmaat omgerekend en afgerond op een heel getal.",
         "gekeurd_op": "2026-12-13"
       },
-      "alleen_race": true
+      "vorige_vraag": {
+        "en": "How many feet long is the ocean liner Queen Mary 2?",
+        "nl": "Hoeveel voet lang is het oceaanlijner Queen Mary 2?",
+        "answer": 1132,
+        "unit": "feet",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "stop-sign-sides",
@@ -256,26 +268,32 @@
     },
     {
       "id": "qe2-length-feet",
-      "question_en": "How many feet long is the ocean liner Queen Elizabeth 2 (QE2)?",
-      "question_nl": "Hoeveel voet lang is het oceaanlijner Queen Elizabeth 2 (QE2)?",
-      "answer": 963,
-      "unit": "feet",
+      "question_en": "How long was the ocean liner Queen Elizabeth 2 (QE2)?",
+      "question_nl": "Hoe lang was de oceaanlijner Queen Elizabeth 2 (QE2)?",
+      "answer": 294,
+      "unit": "m",
       "category": "Schepen",
       "why_uncertain": "De QE2 is een bekend schip, maar de lengte in voet is onbekend.",
       "source_url": "https://chriscunard.com/qe2/qe2-facts",
       "checked_on": "2026-12-13",
       "evidence_nl": "Chris Frame's Cunard Page: \"Length: 963 feet.\"",
-      "explanation_en": "The QE2 was 963 feet (293.52 metres) long.",
-      "explanation_nl": "De QE2 was 293,52 meter of 963 voet lang.",
+      "explanation_en": "The QE2 was 963 feet (293.5 metres) long.",
+      "explanation_nl": "De QE2 was 963 voet (293,5 meter) lang.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Length: 963 feet.",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Het exacte getal staat in de specificaties. De Nederlandse vraag zegt 'het oceaanlijner'; dat is een taalfoutje, maar het feit klopt. Alleen Race/Live (Claude, 13-12): Engelse maat zonder exact metrisch heel getal in de bron.",
+        "opmerking": "Het exacte getal staat in de specificaties. De Nederlandse vraag zegt 'het oceaanlijner'; dat is een taalfoutje, maar het feit klopt. Metrisch gemaakt (Claude, 13-12): bronmaat omgerekend en afgerond op een heel getal.",
         "gekeurd_op": "2026-12-13"
       },
-      "alleen_race": true
+      "vorige_vraag": {
+        "en": "How many feet long is the ocean liner Queen Elizabeth 2 (QE2)?",
+        "nl": "Hoeveel voet lang is het oceaanlijner Queen Elizabeth 2 (QE2)?",
+        "answer": 963,
+        "unit": "feet",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "longest-train-wagons",
