@@ -523,8 +523,8 @@
     },
     {
       "id": "atp-flight-hours",
-      "question_en": "How many hours of total flight time does the US require for an airline transport pilot (ATP) certificate for aeroplanes?",
-      "question_nl": "Hoeveel uur totale vliegervaring eist de VS voor een airline transport pilot-certificaat (ATP) voor vliegtuigen?",
+      "question_en": "How many flight hours does a pilot need before flying for a US airline?",
+      "question_nl": "Hoeveel vlieguren heeft een piloot nodig voordat hij voor een Amerikaanse airline mag vliegen?",
       "answer": 1500,
       "unit": "uur",
       "category": "Wat beroepen gebruiken",
@@ -541,12 +541,17 @@
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "There are exceptions: military pilots and graduates of approved programmes can get a restricted ATP with fewer hours.",
-      "explanation_nl": "Er zijn uitzonderingen: militaire piloten en afgestudeerden van erkende opleidingen kunnen met minder uren een beperkt ATP krijgen."
+      "explanation_nl": "Er zijn uitzonderingen: militaire piloten en afgestudeerden van erkende opleidingen kunnen met minder uren een beperkt ATP krijgen.",
+      "vorige_vraag": {
+        "en": "How many hours of total flight time does the US require for an airline transport pilot (ATP) certificate for aeroplanes?",
+        "nl": "Hoeveel uur totale vliegervaring eist de VS voor een airline transport pilot-certificaat (ATP) voor vliegtuigen?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "eu-weekly-hours",
-      "question_en": "How many hours a week may an employee work on average under the EU Working Time Directive, overtime included?",
-      "question_nl": "Hoeveel uur per week mag een werknemer volgens de Europese werktijdenrichtlijn gemiddeld werken, overwerk meegerekend?",
+      "question_en": "In the EU, how many hours a week may you work on average, overtime included?",
+      "question_nl": "Hoeveel uur per week mag je in de EU gemiddeld werken, overwerk meegerekend?",
       "answer": 48,
       "unit": "uur",
       "category": "Wat beroepen gebruiken",
@@ -562,8 +567,13 @@
         "opmerking": "Nacontrole (Claude): goedgekeurd. Vaste wettelijke grens (48 uur). Te lang en noemt de richtlijn: inkorten.",
         "gekeurd_op": "2026-12-13"
       },
-      "explanation_en": "The average is calculated over a reference period of normally 4 months. In some cases other rules apply.",
-      "explanation_nl": "Het gemiddelde wordt over een referteperiode berekend (normaal 4 maanden). In sommige gevallen gelden andere afspraken."
+      "explanation_en": "This limit comes from the EU Working Time Directive. The average is calculated over a reference period of normally 4 months. In some cases other rules apply.",
+      "explanation_nl": "Deze grens staat in de Europese werktijdenrichtlijn. Het gemiddelde wordt over een referteperiode berekend (normaal 4 maanden). In sommige gevallen gelden andere afspraken.",
+      "vorige_vraag": {
+        "en": "How many hours a week may an employee work on average under the EU Working Time Directive, overtime included?",
+        "nl": "Hoeveel uur per week mag een werknemer volgens de Europese werktijdenrichtlijn gemiddeld werken, overwerk meegerekend?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "eu-daily-rest-hours",
@@ -587,8 +597,8 @@
     },
     {
       "id": "twelve-days-total",
-      "question_en": "In the song 'The Twelve Days of Christmas', how many gifts does your true love give you in total over all twelve days?",
-      "question_nl": "In het kerstlied 'The Twelve Days of Christmas', hoeveel cadeaus krijg je in totaal van je ware liefde over alle twaalf dagen?",
+      "question_en": "In 'The Twelve Days of Christmas', how many gifts do you get in total?",
+      "question_nl": "Hoeveel cadeaus krijg je in totaal in het kerstlied 'The Twelve Days of Christmas'?",
       "answer": 364,
       "unit": "cadeaus",
       "category": "Feestdagen",
@@ -605,7 +615,12 @@
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "Every day all earlier gifts are repeated: 1 + 3 + 6 + ... + 78 = 364.",
-      "explanation_nl": "Elke dag komen alle eerdere cadeaus opnieuw: 1 + 3 + 6 + ... + 78 = 364."
+      "explanation_nl": "Elke dag komen alle eerdere cadeaus opnieuw: 1 + 3 + 6 + ... + 78 = 364.",
+      "vorige_vraag": {
+        "en": "In the song 'The Twelve Days of Christmas', how many gifts does your true love give you in total over all twelve days?",
+        "nl": "In het kerstlied 'The Twelve Days of Christmas', hoeveel cadeaus krijg je in totaal van je ware liefde over alle twaalf dagen?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "times-square-ball-crystals",
@@ -698,7 +713,7 @@
     {
       "id": "birthday-50",
       "question_en": "How many people must be in a room for a better than 50% chance that two of them share a birthday?",
-      "question_nl": "Hoeveel mensen moeten er in een ruimte zijn om meer dan 50% kans te hebben dat twee van hen op dezelfde dag jarig zijn?",
+      "question_nl": "Vanaf hoeveel mensen in een ruimte is de kans groter dan 50% dat twee dezelfde verjaardag hebben?",
       "answer": 23,
       "unit": "mensen",
       "category": "Dagelijks leven",
@@ -715,7 +730,12 @@
         "gekeurd_op": "2026-12-13"
       },
       "explanation_en": "This assumes 365 equally likely birthdays and ignores leap years. With 23 people the chance is 50.7%.",
-      "explanation_nl": "Dit gaat uit van 365 even waarschijnlijke verjaardagen zonder schrikkeldag. Bij 23 mensen is de kans 50,7%."
+      "explanation_nl": "Dit gaat uit van 365 even waarschijnlijke verjaardagen zonder schrikkeldag. Bij 23 mensen is de kans 50,7%.",
+      "vorige_vraag": {
+        "en": "How many people must be in a room for a better than 50% chance that two of them share a birthday?",
+        "nl": "Hoeveel mensen moeten er in een ruimte zijn om meer dan 50% kans te hebben dat twee van hen op dezelfde dag jarig zijn?",
+        "herschreven_op": "2026-12-13"
+      }
     },
     {
       "id": "birthday-99",
