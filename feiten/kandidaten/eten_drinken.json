@@ -373,7 +373,7 @@
         "brongetal": "The size and shape of the 64-ounce container is ideal for blending small to large batches.",
         "bron_geopend": true,
         "plezier": 2,
-        "opmerking": "Merkgebonden vraag; het getal staat exact in de bron. Metrisch gemaakt (Claude, 13-12): bronmaat omgerekend en afgerond op een heel getal. Onbekend onderwerp (eigenaar, 13-12): alleen in Daily/Puzzels mét foto van het ding; zonder foto alleen Race/Live.",
+        "opmerking": "Merkgebonden vraag; het getal staat exact in de bron. Metrisch gemaakt (Claude, 13-12): bronmaat omgerekend en afgerond op een heel getal. Onbekend onderwerp (eigenaar, 13-12): in Daily/Puzzels alleen met stippellijn-uitleg (vraagBegrippen in js/core.js) of een foto van het ding; anders alleen Race/Live.",
         "gekeurd_op": "2026-12-13"
       },
       "vorige_vraag": {
@@ -383,7 +383,7 @@
         "unit": "ounces",
         "herschreven_op": "2026-12-13"
       },
-      "foto_nodig": true
+      "uitleg_of_foto": true
     },
     {
       "id": "moka-6-cup-250",

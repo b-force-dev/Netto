@@ -30,20 +30,18 @@ De CSS-klassen zijn `.vraag-begrip` en `.vraag-begrip-uitleg`.
 
 ## Huidige afbakening
 
-Alleen de Parthenon-vraag in de Daily heeft deze proef. Het aanroepen van
-`verrijkVraagBegrippen` is in `werkVraagDetailsBij` beperkt tot
-`#dailyQuestionView`. Gewone puzzels, Race en Find the Connection blijven
-ongewijzigd. Breid woorden of spelmodi pas uit na toestemming van de gebruiker.
+De stippellijn werkt in de Daily (`#dailyQuestionView`) en in Puzzels
+(`#libraryQuestionList`, `#catalogusQuestionList`). Race, Live Rounds en Find
+the Connection blijven zonder (eigenaar, 13-12-2026). Puzzels tonen hun eigen
+Nederlandse vraagtekst (`q1_label_nl` enz.); die wordt dan doorzocht.
+
+Gebruik zo weinig mogelijk stippellijnen, zeker in de Daily: liefst hoogstens
+één per puzzel, alleen voor iets wat een gewone Nederlander of Europeaan niet
+kent. Een puzzel heeft maar één foto; extra onbekende dingen krijgen uitleg.
+
+Kandidaatvragen met `"uitleg_of_foto": true` mogen alleen in de Daily of
+Puzzels als hun begrip in `vraagBegrippen` staat of als de puzzelfoto erbij
+hoort. Anders gaan ze alleen naar Race en Live Rounds.
 
 Uitleg beschrijft wat iets is, nooit het gevraagde aantal, jaartal of een hint
 naar het antwoord. Vraag en antwoord mogen niet door deze voorziening wijzigen.
-
-## Controle bij een wijziging
-
-- Controleer hover, klik/tik, toetsenbordfocus en Escape.
-- Controleer dat herhaald renderen geen dubbele knoppen maakt en vertaling werkt.
-- Controleer dat puzzels buiten de proef geen nieuwe uitleg krijgen.
-- Verhoog de cacheversie van gewijzigde JS/CSS in alle verwijzende HTML-bestanden.
-- Draai `python tools/sync_website.py` en daarna dezelfde opdracht met `--check`.
-- Werk lokale routepagina's bij met `python tools/bouw_routes.py --site .`.
-  De deployroutepagina's worden door de publicatieworkflow gegenereerd.
