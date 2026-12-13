@@ -2,10 +2,12 @@
 
 ## Totalen
 
+- Nacontrole: bijna alle vragen zijn te lang (meer dan 115 tekens) en moeten nog ingekort worden. `n50-dunk-d1-women` bevat de hedge "As far as records show".
+
 - Vragen: 21
-- Goedgekeurd: 21
-- Afgekeurd: 0
-- Sterk (plezier 4-5): 20
+- Goedgekeurd: 20
+- Afgekeurd: 1 (`n50-roman-stars`, bij nacontrole)
+- Sterk (plezier 4-5): 19
 - Bronpagina rechtstreeks geopend: 17; niet rechtstreeks geopend: 4
 
 De checker meldt mogelijke speelbankdubbels voor `tube-stations`, `liver_weight` en `winter26-norway-gold` in andere bestanden; geen waarschuwing betreft deze 21 vragen. In deze lijst vond de controle geen dubbele vragen. De totale checker eindigt met een bestaande fout voor `eu-weekly-hours` in `dagelijks_leven.json`; voor dit bestand meldt hij `zonder keuring 0`.
@@ -68,7 +70,7 @@ De checker meldt mogelijke speelbankdubbels voor `tube-stations`, `liver_weight`
 - Brongetal: “realised a total of £77,857,202 tonight (all prices inc. commission)” (bron geopend: nee).
 
 ### `n50-roman-stars`
-- Oordeel: **goedgekeurd**; plezier: **4/5**.
+- Oordeel: **afgekeurd** bij nacontrole; plezier: **2/5**. "300 million" is een rond getal, dus een schatting, geen exact brongetal.
 - Reden: antwoord 300000000 sterren is bevestigd. 300 miljoen staat letterlijk in NASA’s tekst. Het gaat om de Melkwegkernmozaïek; gebeurtenis is afgerond. Vraag is te lang en noemt NASA als bron.
 - Brongetal: “This mosaic from NASA’s Nancy Grace Roman Space Telescope contains 300 million stars.” (bron geopend: ja).
 

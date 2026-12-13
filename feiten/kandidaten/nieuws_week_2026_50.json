@@ -46,7 +46,7 @@
         "brongetal": "is the 10th player on record to dunk in a game in Division I women's basketball history",
         "bron_geopend": false,
         "plezier": 4,
-        "opmerking": "10 staat in de aangeleverde ESPN-bronnotitie; de ESPN-pagina zelf kon niet worden geopend. Vraag is te lang en bevat hedge: “Voor zover bekend”.",
+        "opmerking": "10 staat in de aangeleverde ESPN-bronnotitie; de ESPN-pagina zelf kon niet worden geopend. Vraag is te lang en bevat hedge: “Voor zover bekend”. Nacontrole (Claude): \"As far as records show\" is een hedge; moet weg bij het inkorten.",
         "gekeurd_op": "2026-12-13"
       }
     },
@@ -282,11 +282,11 @@
       "explanation_en": "NASA's Roman Space Telescope captured a mosaic of the Milky Way's crowded core containing 300 million stars.",
       "explanation_nl": "NASA's Roman-telescoop legde een mozaïek van de drukke kern van de Melkweg vast met 300 miljoen sterren.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "This mosaic from NASA’s Nancy Grace Roman Space Telescope contains 300 million stars.",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "300 miljoen staat letterlijk in NASA’s tekst. Het gaat om de Melkwegkernmozaïek; gebeurtenis is afgerond. Vraag is te lang en noemt NASA als bron.",
+        "plezier": 2,
+        "opmerking": "Afgekeurd bij nacontrole (Claude): \"300 million stars\" is een rond getal, dus een schatting en geen exact brongetal.",
         "gekeurd_op": "2026-12-13"
       }
     },
