@@ -14,6 +14,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Dime_(United_States_coin)",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): \"Edge = 118 reeds\". De specificatietabel van de US Mint noemt hetzelfde aantal (via zoekresultaat; de pagina zelf blokkeert geautomatiseerd lezen).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Edge = 118 reeds",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Exact 118 staat in de infobox. Het aantal randgroeven van een dime is verrassend en lastig te raden.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "A US quarter has one more groove, 119.",
       "explanation_nl": "Een Amerikaanse kwartdollar (quarter) heeft er één meer: 119."
     },
@@ -28,6 +36,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Quarter_(United_States_coin)",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): \"Edge = 119 reeds\". De specificatietabel van de US Mint noemt hetzelfde aantal (via zoekresultaat).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Edge = 119 reeds",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Exact 119 staat in de infobox. De bijna gelijke munt heeft toch een ander aantal groeven dan de dime.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "A US dime has 118 grooves.",
       "explanation_nl": "Een Amerikaans dubbeltje (dime) heeft er 118."
     },
@@ -41,7 +57,15 @@
       "why_uncertain": "Je weet dat de munt geen cirkel is, maar het aantal hoeken moet je schatten.",
       "source_url": "https://www.royalmint.com/discover/uk-coins/coin-design-and-specifications/one-pound-coin/",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Royal Mint: \"the familiar round £1 coin was replaced with an all new, 12-sided £1 coin in 2017\"."
+      "evidence_nl": "Royal Mint: \"the familiar round £1 coin was replaced with an all new, 12-sided £1 coin in 2017\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the familiar round £1 coin was replaced with an all new, 12-sided £1 coin in 2017",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De Royal Mint noemt 12 zijden en 2017 in een bronzin. Ongewone muntvorm die je kunt voorstellen.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "gbp2-weight",
@@ -53,7 +77,15 @@
       "why_uncertain": "Het is een flinke munt, maar het gewicht heb je nooit op een weegschaal gezien.",
       "source_url": "https://www.royalmint.com/discover/uk-coins/coin-design-and-specifications/two-pound-coin/",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Royal Mint, specificaties £2-munt: \"Diameter 28.4mm\", \"Weight 12.0g\"."
+      "evidence_nl": "Royal Mint, specificaties £2-munt: \"Diameter 28.4mm\", \"Weight 12.0g\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Weight  | 12.0g",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De Royal Mint specificeert 12.0 g. Gewicht van een bekende munt is voorstelbaar, maar niet algemeen bekend.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "gbp50p-weight",
@@ -65,7 +97,15 @@
       "why_uncertain": "De zevenhoekige munt zit in veel portemonnees, maar het gewicht kent bijna niemand.",
       "source_url": "https://www.royalmint.com/discover/uk-coins/coin-design-and-specifications/fifty-pence-coin/",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Royal Mint, specificaties 50p: \"Diameter: 27.3mm / Weight: 8.0g / Thickness: 1.78mm\"."
+      "evidence_nl": "Royal Mint, specificaties 50p: \"Diameter: 27.3mm / Weight: 8.0g / Thickness: 1.78mm\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Diameter: 27.3mm / Weight: 8.0g / Thickness: 1.78mm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De Royal Mint geeft 8.0 g in de specificaties. De zevenhoekige munt maakt het feit voorstelbaar.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "euro10-length-mm",
@@ -78,6 +118,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Euro_banknotes",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (tabel Euro banknotes): \"127 × 67 mm\" voor het biljet van 10 euro. Besluit 2013/211/EU noemt dezelfde maten voor de eerste en tweede serie (via zoekresultaat).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "127 × 67 mm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De tabel geeft 127 mm als lengte. Het biljet is bekend, maar de exacte maat is lastig te schatten.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "The note is 127 mm long and 67 mm wide.",
       "explanation_nl": "Het biljet is 127 mm lang en 67 mm breed."
     },
@@ -92,6 +140,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Euro_banknotes",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (tabel Euro banknotes): \"140 × 77 mm\" voor het biljet van 50 euro. Besluit 2013/211/EU noemt dezelfde maten (via zoekresultaat).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "140 × 77 mm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De tabel geeft 140 mm als lengte. Je kunt een biljet voorstellen, maar kent de maat meestal niet.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "The note is 140 mm long and 77 mm wide.",
       "explanation_nl": "Het biljet is 140 mm lang en 77 mm breed."
     },
@@ -106,6 +162,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Euro_banknotes",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (tabel Euro banknotes): \"153 × 82 mm\" voor het biljet van 200 euro (eerste serie); de lengte is in beide series gelijk.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "153 × 82 mm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De tabel geeft 153 mm als lengte. Het zeldzame biljet maakt de maat verrassend.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "Each euro banknote is longer than the one below it, so that people who cannot see well can tell them apart.",
       "explanation_nl": "Elk eurobiljet is langer dan het biljet met een lagere waarde, zodat slechtzienden ze uit elkaar kunnen houden."
     },
@@ -120,6 +184,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Machine-readable_passport",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"This page is in the ID-3 size of 125 × 88 mm\" (het paspoortformaat volgens de ICAO-norm).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "This page is in the ID-3 size of 125 × 88 mm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron noemt de standaard ID-3-maat met lange zijde 125 mm. Een alledaags voorwerp met onbekende maat.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "The booklet is 125 mm by 88 mm.",
       "explanation_nl": "Het boekje is 125 bij 88 mm."
     },
@@ -134,6 +206,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Penny_Black",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The sheets ... consisted of 240 stamps in 20 rows of 12 columns. One full sheet cost 240 pence or one pound.\"",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The sheets, printed by Perkins Bacon, consisted of 240 stamps in 20 rows of 12 columns.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron noemt 240 postzegels per vel. Het historische detail is concreet en niet vanzelf te raden.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "One full sheet cost exactly one pound, because every stamp cost one penny.",
       "explanation_nl": "Een vol vel kostte precies één pond, omdat elke zegel één penny kostte."
     },
@@ -148,6 +228,14 @@
       "source_url": "https://postalmuseum.si.edu/topics/inverted-jenny",
       "checked_on": "2026-12-12",
       "evidence_nl": "National Postal Museum: \"Only one sheet of one hundred inverted center stamps was sold, and no other examples have been discovered.\"",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Only one sheet of one hundred inverted center stamps was sold, and no other examples have been discovered.",
+        "bron_geopend": false,
+        "plezier": 5,
+        "opmerking": "Bronpagina kon niet worden geopend; evidence_nl bevat deze bronzin. De foutdruk is beroemd en het aantal verkochte exemplaren is verrassend.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "Only one sheet of 100 stamps with the error got through. Almost all of them are accounted for.",
       "explanation_nl": "Er kwam maar één vel van 100 met de fout door de controle. Vrijwel alle zegels zijn nog te traceren."
     },
@@ -162,6 +250,14 @@
       "source_url": "https://www.upu.int/en/Universal-Postal-Union/About-UPU/Member-Countries",
       "checked_on": "2026-12-12",
       "evidence_nl": "UPU: \"with its 192 member countries\" (hoofdpagina) en \"the UPU has now 192 member countries\" (pagina Member Countries), volgens zoekresultaat.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The UPU has now 192 member countries.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Nacontrole (Claude): goedgekeurd. De vraag noemt \"in 2026\" als peildatum en de bron bevestigt 192.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "The count can change when a country joins.",
       "explanation_nl": "Het aantal kan veranderen als er een land bij komt."
     },
@@ -176,6 +272,14 @@
       "source_url": "https://www.postnl.nl/klantenservice/verzendopties/afmetingen-gewicht/",
       "checked_on": "2026-12-12",
       "evidence_nl": "PostNL: \"Brievenbuspakje 38 × 26,5 × 3,2 cm\" (de dikte is 3,2 cm, dus 32 mm).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Brievenbuspakje  | 2 kg | 38 × 26,5 × 3,2 cm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De PostNL-tabel geeft de maximale dikte als 3,2 cm; omgerekend is dat 32 mm. Praktisch en niet exact te schatten.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "The maximum size is 38 x 26.5 x 3.2 cm; the thickness is 3.2 cm, which is 32 mm.",
       "explanation_nl": "De maximale maat is 38 × 26,5 × 3,2 cm; de dikte is 3,2 cm, dus 32 mm."
     },
@@ -190,6 +294,14 @@
       "source_url": "https://en.wikipedia.org/wiki/International_Article_Number",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The barcode consists of 95 areas (also called modules) of equal width.\"",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The barcode consists of 95 areas (also called modules) of equal width.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Exact 95 staat in de bronzin. Een vertrouwd kassasymbool met een onbekende technische opbouw.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "The 95 modules are 3 + 42 + 5 + 42 + 3: start guard, six digits, middle guard, six digits and end guard. Quiet zones come on top of this.",
       "explanation_nl": "De 95 modules zijn 3 + 42 + 5 + 42 + 3: beginmarkering, zes cijfers, middenmarkering, zes cijfers en eindmarkering. De witruimte aan de zijkanten komt daar nog bij."
     },
@@ -204,6 +316,14 @@
       "source_url": "https://dk.epal-pallets.org/load-carriers/epal-euro-pallet",
       "checked_on": "2026-12-12",
       "evidence_nl": "EPAL (productpagina): \"Nails: 78\". Wikipedia: \"nailed with 78 special nails in a prescribed pattern\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Nails: 78",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "EPAL specificeert 78 spijkers. Pallets zijn alledaags, maar bijna niemand kent of telt dit aantal.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "Other pallet types from EPAL use other numbers of nails.",
       "explanation_nl": "Andere EPAL-pallets hebben een ander aantal spijkers."
     },
@@ -217,7 +337,15 @@
       "why_uncertain": "Je weet dat een pallet pootjes heeft, maar het aantal klopt vaak niet met je gok.",
       "source_url": "https://www.epal-pallets.org/fileadmin/user_upload/ntg_package/images/Merkblatt_Qualitaetsmerkmale/EPAL_Euro_Pallet_-_Quality_Characteristics.pdf",
       "checked_on": "2026-12-12",
-      "evidence_nl": "EPAL, kwaliteitskenmerken Euro Pallet: \"Blocks: 9\" (en \"Nails: 78\")."
+      "evidence_nl": "EPAL, kwaliteitskenmerken Euro Pallet: \"Blocks: 9\" (en \"Nails: 78\").",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Blocks: 9",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De opgegeven PDF is geopend, maar noemt het aantal blokken niet in de tekst; 9 staat alleen in evidence_nl en op een andere EPAL-pagina.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "container-width-mm",
@@ -230,6 +358,14 @@
       "source_url": "https://www.dhl.com/gb-en/home/global-forwarding/freight-forwarding-education-center/cargo-container-sizes-and-types.html",
       "checked_on": "2026-12-12",
       "evidence_nl": "DHL, containergids: \"6.058 m x 2.591 m x 2.438 m\" voor de standaard 20-voets container (lengte x hoogte x breedte, buitenmaten volgens ISO 668).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "External Dimensions (l x h x w): 6.058 m x 2.591 m x 2.438 m / 19' 10.5 x 8' 6 x 8' 0",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "DHL geeft de standaard buitenbreedte 2,438 m; dat is 2438 mm. Exacte standaardmaat, redelijk voorstelbaar maar vrij technisch.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "The width is exactly 8 feet; the standard itself says 2,438 mm.",
       "explanation_nl": "De breedte is precies 8 voet; de norm zelf noemt 2.438 mm."
     },
@@ -244,6 +380,14 @@
       "source_url": "https://www.dhl.com/gb-en/home/global-forwarding/freight-forwarding-education-center/cargo-container-sizes-and-types.html",
       "checked_on": "2026-12-12",
       "evidence_nl": "DHL, containergids: \"6.058 m x 2.591 m x 2.438 m\" voor de standaard 20-voets container (buitenmaten volgens ISO 668).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "External Dimensions (l x h x w): 6.058 m x 2.591 m x 2.438 m / 19' 10.5 x 8' 6 x 8' 0",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "DHL geeft de standaard buitenlengte 6,058 m; dat is 6058 mm, korter dan de naam 20 voet doet vermoeden.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "Twenty feet is 6,096 mm; the real outside length is a little shorter, 6,058 mm.",
       "explanation_nl": "Twintig voet is 6.096 mm; de echte buitenlengte is iets korter: 6.058 mm."
     },
@@ -258,6 +402,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Staple_(fastener)",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Staple strips are commonly available as 'full strips' with 210 staples per strip.\" Swingline- en winkelpagina's noemen ook \"210 per strip\" (via zoekresultaat).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Staple strips are commonly available as \"full strips\" with 210 staples per strip.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "De bron noemt 210 nietjes per volle strip. Een alledaags kantoorartikel met een verrassend exact aantal.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "This is the common 1/4-inch (26/6) type. Half strips and other sizes have other counts.",
       "explanation_nl": "Dit geldt voor het gewone type (26/6). Halve strips en andere maten hebben andere aantallen."
     },
@@ -272,6 +424,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Paper_size",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (Paper size): A0 is \"841 × 1189 mm\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "841 × 1189",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De tabel geeft voor A0 de maten 841 × 1189 mm. Het grote vel is voorstelbaar, de exacte lange zijde niet.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "A0 is 841 by 1,189 mm, so the area is one square metre when you look at whole millimetres.",
       "explanation_nl": "A0 is 841 bij 1.189 mm; samen is dat één vierkante meter op hele millimeters."
     },
@@ -285,7 +445,15 @@
       "why_uncertain": "De breedte volgt uit de eis dat het vel één vierkante meter is en dezelfde verhouding houdt als A4.",
       "source_url": "https://en.wikipedia.org/wiki/Paper_size",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia (Paper size): A0 is \"841 × 1189 mm\"."
+      "evidence_nl": "Wikipedia (Paper size): A0 is \"841 × 1189 mm\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "841 × 1189",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De tabel geeft voor A0 de maten 841 × 1189 mm. Het grote vel is voorstelbaar, de exacte korte zijde niet.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "iso838-hole-spacing-mm",
@@ -298,6 +466,14 @@
       "source_url": "https://cdn.standards.iteh.ai/samples/5207/c7c11e2022304b368909f866a90a5c7b/ISO-838-1974.pdf",
       "checked_on": "2026-12-12",
       "evidence_nl": "ISO 838: hartafstand van de gaten \"80 ± 0.5 mm\" (gatdiameter 6 mm), volgens het voorbeeld van de norm (via zoekresultaat). Wikipedia (Hole punch) noemt de norm ook.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "- distance between centres of holes : 80 + 0,5 mm",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "De ISO-norm noemt 80 mm als hartafstand. De perforator ken je, maar de standaardmaat verrast.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "The standard is ISO 838. The holes have a diameter of 6 mm.",
       "explanation_nl": "De norm is ISO 838. De gaten hebben een diameter van 6 mm."
     },
@@ -312,6 +488,14 @@
       "source_url": "https://en.wikipedia.org/wiki/London_Underground",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"serving 272 stations\" en infobox \"272 served (262 owned)\". Andere TfL-gebaseerde overzichten noemen 272 (via zoekresultaat).",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "serving 272 stations",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Mogelijke doublure met speelbank volgens checker, maar geen identieke vraag gevonden. Het stationaantal kan wijzigen en de vraag heeft geen vaste peildatum.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "Trains stop at 272 stations, of which TfL owns 262. The rest are shared with other operators.",
       "explanation_nl": "Er stoppen metro's op 272 stations; 262 daarvan zijn van TfL zelf. De rest wordt gedeeld met andere vervoerders."
     },
@@ -326,6 +510,14 @@
       "source_url": "https://www.nationalgeographic.com/culture/article/140808-london-cabbies-knowledge-cabs-hansom-uber-hippocampus-livery",
       "checked_on": "2026-12-12",
       "evidence_nl": "National Geographic: \"a candidate has to memorize all 25,000 streets and the locations of another 20,000 landmarks within a six-mile (9.6-kilometer) radius of Charing Cross.\"",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a candidate has to memorize all 25,000 streets and the locations of another 20,000 landmarks within a six-mile (9.6-kilometer) radius of Charing Cross",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Nacontrole (Claude): afgekeurd omdat 25,000 een rond getal is (schatting), niet omdat de vraag te lang is.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "This is the well-known test called the Knowledge. TfL itself only says 'thousands of streets'; the figure of 25,000 comes from widely quoted sources. Sources disagree about the number of landmarks, so that was not asked.",
       "explanation_nl": "Dit is de beroemde 'Knowledge'. TfL zelf zegt alleen 'duizenden straten'; het getal 25.000 komt uit veel geciteerde bronnen. Bronnen verschillen sterk over het aantal oriëntatiepunten; daarom is dat niet gevraagd."
     },
@@ -340,6 +532,14 @@
       "source_url": "https://www.law.cornell.edu/cfr/text/14/61.159",
       "checked_on": "2026-12-12",
       "evidence_nl": "14 CFR § 61.159: een aanvrager voor een ATP-certificaat voor vliegtuigen moet \"1,500 hours of total time as a pilot\" hebben (met uitzonderingen in lid b t/m d).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "must have at least 1,500 hours of total time as a pilot",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De regelgeving noemt 1.500 uur; uitzonderingen zijn in de toelichting genoemd. Hoge, verrassende drempel die je kunt voorstellen. Nacontrole (Claude): te lang (120 tekens), inkorten.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "There are exceptions: military pilots and graduates of approved programmes can get a restricted ATP with fewer hours.",
       "explanation_nl": "Er zijn uitzonderingen: militaire piloten en afgestudeerden van erkende opleidingen kunnen met minder uren een beperkt ATP krijgen."
     },
@@ -354,6 +554,14 @@
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32003L0088",
       "checked_on": "2026-12-12",
       "evidence_nl": "Richtlijn 2003/88/EG, artikel 6: \"the average working time for each seven-day period, including overtime, does not exceed 48 hours\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the average working time for each seven-day period, including overtime, does not exceed 48 hours",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Nacontrole (Claude): goedgekeurd. Vaste wettelijke grens (48 uur). Te lang en noemt de richtlijn: inkorten.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "The average is calculated over a reference period of normally 4 months. In some cases other rules apply.",
       "explanation_nl": "Het gemiddelde wordt over een referteperiode berekend (normaal 4 maanden). In sommige gevallen gelden andere afspraken."
     },
@@ -367,7 +575,15 @@
       "why_uncertain": "Het klinkt als een vanzelfsprekende regel, maar het getal is moeilijk te raden.",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32003L0088",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Richtlijn 2003/88/EG, artikel 3: \"every worker is entitled to a minimum daily rest period of 11 consecutive hours per 24-hour period\"."
+      "evidence_nl": "Richtlijn 2003/88/EG, artikel 3: \"every worker is entitled to a minimum daily rest period of 11 consecutive hours per 24-hour period\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "every worker is entitled to a minimum daily rest period of 11 consecutive hours per 24-hour period",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Artikel 3 noemt 11 aaneengesloten uren. De dagelijkse rust is voorstelbaar, maar de exacte grens is weinig bekend.",
+        "gekeurd_op": "2026-12-13"
+      }
     },
     {
       "id": "twelve-days-total",
@@ -380,6 +596,14 @@
       "source_url": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"the persona's true love sends them a total of 364 items by the twelfth day\" (als elke herhaling meetelt).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the persona's true love sends them a total of 364 items by the twelfth day",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Nacontrole (Claude): goedgekeurd. Bron bevestigt 364. Alleen te lang: inkorten.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "Every day all earlier gifts are repeated: 1 + 3 + 6 + ... + 78 = 364.",
       "explanation_nl": "Elke dag komen alle eerdere cadeaus opnieuw: 1 + 3 + 6 + ... + 78 = 364."
     },
@@ -394,6 +618,14 @@
       "source_url": "https://www.cbsnews.com/newyork/news/times-square-ball-drop-facts",
       "checked_on": "2026-12-12",
       "evidence_nl": "CBS News: \"It is covered with 2,688 Waterford Crystal triangles that vary in size\". Het officiële factsheet van Times Square (NYE 2024) noemt hetzelfde aantal (via zoekresultaat).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is covered with 2,688 Waterford Crystal triangles that vary in size",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "CBS bevestigt 2.688 kristallen driehoeken voor de bal in de vraag. Een verrassend visueel detail met vaste jaaraanduiding.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "A new ball with 5,280 crystals was introduced in 2025, so this is the count for the earlier ball.",
       "explanation_nl": "In 2025 kwam er een nieuwe bal met 5.280 kristallen; dit is het aantal voor de vorige bal."
     },
@@ -408,6 +640,14 @@
       "source_url": "https://www.scientificamerican.com/blog/guest-blog/speaking-of-crystals-check-out-the-specs-on-times-squares-new-years-eve-ball/",
       "checked_on": "2026-12-12",
       "evidence_nl": "Scientific American over de bal van dit ontwerp: \"This year's ball has 32,256 Philips Luxeon LEDs\". Het factsheet van Times Square (NYE 2024) noemt 32.256 leds (via zoekresultaat).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "This year's ball has 32,256 Philips Luxeon LEDs",
+        "bron_geopend": false,
+        "plezier": 5,
+        "opmerking": "Scientific American kon niet worden geopend; evidence_nl geeft deze bronzin en het 2024-factsheet bevestigt het aantal. Heel precies en verrassend.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "The 2025 ball is a new design, so this count is for the earlier ball.",
       "explanation_nl": "De bal van 2025 is een nieuw ontwerp; dit aantal geldt voor de vorige bal."
     },
@@ -422,6 +662,14 @@
       "source_url": "https://en.wikipedia.org/wiki/Gregorian_calendar",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The Julian calendar day Thursday, 4 October 1582 was followed by the first day of the Gregorian calendar, Friday, 15 October 1582\" (een \"deletion of 10 days\").",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Julian calendar day Thursday, 4 October 1582 was followed by the first day of the Gregorian calendar, Friday, 15 October 1582",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron bevestigt de sprong van 4 naar 15 oktober 1582, dus 10 overgeslagen dagen. Historisch en voorstelbaar.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "This is how it went in the countries that switched in 1582. Other countries switched later and skipped more days.",
       "explanation_nl": "Zo ging het in de landen die in 1582 overstapten. Andere landen deden het later en sloegen meer dagen over."
     },
@@ -436,6 +684,14 @@
       "source_url": "https://www.timeanddate.com/calendar/determining-easter-date.html",
       "checked_on": "2026-12-12",
       "evidence_nl": "Pasen valt altijd van 22 maart t/m 25 april; dat zijn 10 + 25 = 35 mogelijke data (\"35 possible ordinary dates\", volgens zoekresultaat). Zie ook Wikipedia: List of dates for Easter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Since Easter happens on the Sunday following the Paschal Full Moon, it can fall on any date between March 22 and April 25.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "De bron noemt 22 maart tot 25 april (1753-2400): 35 kalenderdata. De beweeglijke feestdag heeft een onverwacht begrensd bereik.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "Easter is always between 22 March and 25 April inclusive. The Orthodox churches use another calendar.",
       "explanation_nl": "Pasen valt altijd tussen 22 maart en 25 april (beide inbegrepen). De orthodoxe kerken gebruiken een andere kalender."
     },
@@ -450,6 +706,14 @@
       "source_url": "https://math.hmc.edu/funfacts/?p=206",
       "checked_on": "2026-12-12",
       "evidence_nl": "Harvey Mudd College (Math Fun Facts): bij 23 mensen is de kans 50,73% (volgens zoekresultaat); Wikipedia (Birthday problem) noemt hetzelfde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Surprisingly, the answer is only 23 people to have at least a 50 percent chance of a match.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Nacontrole (Claude): goedgekeurd. Bron bevestigt 23. Alleen te lang: inkorten.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "This assumes 365 equally likely birthdays and ignores leap years. With 23 people the chance is 50.7%.",
       "explanation_nl": "Dit gaat uit van 365 even waarschijnlijke verjaardagen zonder schrikkeldag. Bij 23 mensen is de kans 50,7%."
     },
@@ -464,6 +728,14 @@
       "source_url": "https://math.hmc.edu/funfacts/?p=206",
       "checked_on": "2026-12-12",
       "evidence_nl": "Bij 57 mensen is de kans op een gedeelde verjaardag 0,99 (\"1,596 pairs ... a 0.99 probability\", volgens zoekresultaat); Wikipedia (Birthday problem) noemt 57 voor 99%.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "With 57 people there is better than a 99 percent chance of a birthday match!",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Harvey Mudd zegt dat 57 personen een kans boven 99% geven. Verrassend klein aantal dat je met een groep kunt testen.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "Same assumptions as the 50% case: 365 equally likely birthdays.",
       "explanation_nl": "Dezelfde aannames als bij 50%: 365 even waarschijnlijke verjaardagen."
     },
@@ -478,6 +750,14 @@
       "source_url": "https://en.wikipedia.org/wiki/International_Bank_Account_Number",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The IBAN consists of up to 34 alphanumeric characters\".",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The IBAN consists of up to 34 alphanumeric characters",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron noemt maximaal 34 tekens. Een vaak gebruikt nummer waarvan de bovengrens weinig mensen kennen.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "Each country has its own fixed length.",
       "explanation_nl": "Elk land heeft zijn eigen vaste lengte."
     },
@@ -492,6 +772,14 @@
       "source_url": "https://en.wikipedia.org/wiki/International_Bank_Account_Number",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (IBAN-tabel): Nederland, lengte 18, indeling NL + 2 controlecijfers + 4 letters (bank) + 10 cijfers (rekening).",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Netherlands | 18 | 4a,10n | NL kk bbbb cccc cccc c x",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De landenlijst geeft Nederland een IBAN-lengte van 18 tekens; de bron wordt in evidence_nl geciteerd. Alledaags maar niet uit het hoofd bekend.",
+        "gekeurd_op": "2026-12-13"
+      },
       "explanation_en": "A Dutch IBAN is NL, two check digits, a four-letter bank code and ten digits.",
       "explanation_nl": "Een Nederlands IBAN is NL, twee controlecijfers, een bankcode van vier letters en tien cijfers."
     }
