@@ -191,7 +191,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"The distance between the pylons is 490 m (1,610 ft) and the total length of the main span is 1,092 m (3,583 ft).\"",
       "explanation_en": "The pylons that carry the cables are 203.5 m tall.",
-      "explanation_nl": "De pijlers die de kabels dragen zijn 203,5 meter hoog."
+      "explanation_nl": "De pijlers die de kabels dragen zijn 203,5 meter hoog.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The distance between the pylons is 490 m (1,610 ft) and the total length of the main span is 1,092 m (3,583 ft).",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron noemt 1.092 meter exact als totale lengte van de hoofdoverspanning. De vraag is lang (meer dan 70 tekens), maar blijft duidelijk.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "arc-de-triomphe-avenues",
@@ -205,7 +213,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"...named for the star-shaped configuration formed by the convergence of twelve radiating avenues.\"",
       "explanation_en": "That is why the square was once called Place de l'Étoile, the star.",
-      "explanation_nl": "Daarom heette het plein vroeger Place de l'Étoile, de ster."
+      "explanation_nl": "Daarom heette het plein vroeger Place de l'Étoile, de ster.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is located at the western end of the Champs-Élysées, at the centre of the Place Charles de Gaulle—formerly known as the \"Place de l'étoile\"—named for the star-shaped configuration formed by the convergence of twelve radiating avenues.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron zegt dat twaalf lanen samenkomen rond het plein; dat is eenduidig en een verrassend detail.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "erasmusbrug-length",
@@ -219,7 +235,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (infobox): \"Total length 802 metres (2,631 ft)\".",
       "explanation_en": "Ben van Berkel designed the bridge; it opened in 1996.",
-      "explanation_nl": "Ben van Berkel ontwierp de brug; hij opende in 1996."
+      "explanation_nl": "Ben van Berkel ontwierp de brug; hij opende in 1996.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The 802-metre-long (2,631 ft) bridge across the New Meuse was designed by Ben van Berkel and completed in 1996.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "802 meter staat exact in de bron. Een prima, herkenbare schattingsvraag.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "pont-de-normandie-span",
@@ -233,7 +257,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (infobox): \"Longest span 856 m (2,808 ft)\".",
       "explanation_en": "The bridge links Le Havre and Honfleur across the Seine.",
-      "explanation_nl": "De brug verbindt Le Havre en Honfleur over de Seine."
+      "explanation_nl": "De brug verbindt Le Havre en Honfleur over de Seine.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Longest span 856 m (2,808 ft)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "856 meter staat exact in de infobox als langste overspanning. De bron noemt elders ook de afstand tussen de twee pijlers.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "royal-palace-dam-piles",
@@ -252,6 +284,14 @@
         "en": "How many wooden piles support the Royal Palace in Amsterdam?",
         "nl": "Hoeveel houten palen dragen het Paleis op de Dam?",
         "herschreven_op": "2026-12-13"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It was built on 13,659 wooden piles.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "13.659 palen staat exact in de bron. Een sterk verrassend getal bij een bekend Amsterdams gebouw.",
+        "gekeurd_op": "2026-12-14"
       }
     },
     {
@@ -266,7 +306,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"The glory of St. Stephen's Cathedral is its ornately patterned, richly coloured roof, 111 metres (364 ft) long, and covered by 230,000 glazed tiles.\"",
       "explanation_en": "The tiles form a mosaic of a double-headed eagle above the choir.",
-      "explanation_nl": "De tegels vormen boven het koor een mozaïek van een dubbele adelaar."
+      "explanation_nl": "De tegels vormen boven het koor een mozaïek van een dubbele adelaar.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The glory of St. Stephen's Cathedral is its ornately patterned, richly coloured roof, 111 metres (364 ft) long, and covered by 230,000 glazed tiles.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "230.000 tegels staat exact in de bron. Het kleurrijke dak maakt dit een aansprekend detail.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "chambord-fireplaces",
@@ -280,7 +328,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"The château features 440 rooms, 282 fireplaces, and 84 staircases.\"",
       "explanation_en": "The castle also has 440 rooms and 84 staircases.",
-      "explanation_nl": "Het kasteel heeft ook 440 kamers en 84 trappen."
+      "explanation_nl": "Het kasteel heeft ook 440 kamers en 84 trappen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The château features 440 rooms, 282 fireplaces, and 84 staircases.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "282 haarden staat exact tussen twee andere aantallen. De vraag kiest één daarvan helder.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "schonbrunn-rooms",
@@ -294,7 +350,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"The 1,441-room Baroque palace is one of the most important architectural, cultural, and historic monuments in the country.\"",
       "explanation_en": "The Baroque palace is one of Austria's most important monuments.",
-      "explanation_nl": "Het barokke paleis is een van de belangrijkste monumenten van Oostenrijk."
+      "explanation_nl": "Het barokke paleis is een van de belangrijkste monumenten van Oostenrijk.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The 1,441-room Baroque palace is one of the most important architectural, cultural, and historic monuments in the country.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "1.441 kamers staat exact in de bron; het getal is geen benadering.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "berlin-victory-column-height",
@@ -308,7 +372,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (infobox): \"Height 67 m\".",
       "explanation_en": "The column was completed in 1873.",
-      "explanation_nl": "De zuil was in 1873 klaar."
+      "explanation_nl": "De zuil was in 1873 klaar.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Height 67 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De infobox geeft de hoogte exact als 67 meter.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "chain-bridge-length",
@@ -322,7 +394,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (infobox): \"Total length 375 metres (1,230 ft)\".",
       "explanation_en": "The bridge opened in 1849 and crosses the Danube.",
-      "explanation_nl": "De brug opende in 1849 en overbrugt de Donau."
+      "explanation_nl": "De brug opende in 1849 en overbrugt de Donau.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Total length 375 metres (1,230 ft)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "375 meter staat exact in de infobox bij de totale lengte.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "bosphorus-bridge-span",
@@ -336,7 +416,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (infobox): \"Longest span 1,074 m (3,524 ft)\".",
       "explanation_en": "The bridge has a total length of 1,560 m.",
-      "explanation_nl": "De brug is in totaal 1.560 meter lang."
+      "explanation_nl": "De brug is in totaal 1.560 meter lang.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The distance between the towers (main span) is 1,074 m (3,524 ft) and the total height of the towers is 165 m (541 ft).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron koppelt 1.074 meter expliciet aan de hoofdoverspanning tussen de torens.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "forth-bridge-length",
@@ -350,7 +438,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (infobox): \"Total length 8,094 feet (2,467 m)\".",
       "explanation_en": "The bridge carries the railway line between Edinburgh and Aberdeen.",
-      "explanation_nl": "De brug draagt de spoorlijn tussen Edinburgh en Aberdeen."
+      "explanation_nl": "De brug draagt de spoorlijn tussen Edinburgh en Aberdeen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The bridge carries the Edinburgh–Aberdeen line across the Forth between the villages of South Queensferry and North Queensferry and has a total length of 2,467 metres (8,094 ft).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron noemt de totale lengte exact als 2.467 meter.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "notre-dame-tower-steps",
@@ -364,7 +460,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"The stairway has 387 steps, and has a stop at the Gothic hall at the level of the rose window, where visitors could look over the parvis and see a collection of paintings and sculpture from earlier periods of the cathedral's history.\"",
       "explanation_en": "Halfway up, the stairway stops at the Gothic hall beside the rose window.",
-      "explanation_nl": "Halverwege stopt de trap bij de gotische zaal naast het roosvenster."
+      "explanation_nl": "Halverwege stopt de trap bij de gotische zaal naast het roosvenster.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The stairway has 387 steps, and has a stop at the Gothic hall at the level of the rose window, where visitors could look over the parvis and see a collection of paintings and sculpture from earlier periods of the cathedral's history.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "387 treden staat exact in de bron. Het detail is concreet en goed te schatten.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "fernsehturm-height",
@@ -378,7 +482,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"With a height of 368 metres (1,207 ft) (including antenna) it is the tallest structure in Germany, and the third-tallest structure in the European Union.\"",
       "explanation_en": "It is the tallest structure in Germany.",
-      "explanation_nl": "Het is de hoogste constructie van Duitsland."
+      "explanation_nl": "Het is de hoogste constructie van Duitsland.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "With a height of 368 metres (1,207 ft) (including antenna) it is the tallest structure in Germany, and the third-tallest structure in the European Union.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "368 meter inclusief antenne staat exact in de bron.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "itaipu-dam-length",
@@ -392,7 +504,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (infobox): \"Length 7,919 m (25,981 ft)\".",
       "explanation_en": "The dam is 196 m high.",
-      "explanation_nl": "De dam is 196 meter hoog."
+      "explanation_nl": "De dam is 196 meter hoog.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Length 7,919 m (25,981 ft)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "7.919 meter staat exact in de infobox, zonder benaderingswoord.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "pontcysyllte-aqueduct-arches",
@@ -406,7 +526,16 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"The 19-arched stone and cast iron structure is for use by narrowboats and was completed in 1805 having taken ten years to design and build.\"",
       "explanation_en": "The aqueduct carries the Llangollen Canal over the River Dee in Wales.",
-      "explanation_nl": "Het aquaduct voert het Llangollen-kanaal over de rivier de Dee in Wales."
+      "explanation_nl": "Het aquaduct voert het Llangollen-kanaal over de rivier de Dee in Wales.",
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The 19-arched stone and cast iron structure is for use by narrowboats and was completed in 1805 having taken ten years to design and build.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "19 bogen staat exact in de bron. Dit specifieke aquaduct is weinig bekend; een foto of korte uitleg helpt.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "aswan-high-dam-length",
@@ -420,7 +549,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (infobox): \"Length 3,830 m (12,570 ft)\".",
       "explanation_en": "The dam is 111 m high and was opened in 1970.",
-      "explanation_nl": "De dam is 111 meter hoog en werd in 1970 geopend."
+      "explanation_nl": "De dam is 111 meter hoog en werd in 1970 geopend.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Length 3,830 m (12,570 ft)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "3.830 meter staat exact in de infobox, zonder benaderingswoord.",
+        "gekeurd_op": "2026-12-14"
+      }
     }
   ],
   "puzzles": []
