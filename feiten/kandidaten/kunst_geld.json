@@ -1,0 +1,111 @@
+{
+  "theme": "Kunst, musea, geld en postzegels",
+  "checked_on": "2026-12-14",
+  "source_note": "Gezocht door Nemotron 3.5 Lightning via OpenCode; nog niet gekeurd.",
+  "questions": [
+    {
+      "id": "mona-lisa-height",
+      "question_en": "How tall is the Mona Lisa painting by Leonardo da Vinci in centimetres?",
+      "question_nl": "Hoe hoog is het schilderij de Mona Lisa van Leonardo da Vinci in centimeter?",
+      "answer": 77,
+      "unit": "cm",
+      "category": "Schilderijen",
+      "why_uncertain": "De meeste mensen kennen het schilderij maar hebben het nooit gemeten.",
+      "source_url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+      "evidence_nl": "Wikipedia: afmetingen 77 × 53 cm",
+      "explanation_en": "The Mona Lisa is painted on a poplar panel measuring 77 cm tall by 53 cm wide.",
+      "explanation_nl": "De Mona Lisa is geschilderd op een fameilen paneel van 77 cm hoog en 53 cm breed."
+    },
+    {
+      "id": "mona-lisa-width",
+      "question_en": "How wide is the Mona Lisa painting by Leonardo da Vinci in centimetres?",
+      "question_nl": "Hoe breed is het schilderij de Mona Lisa van Leonardo da Vinci in centimeter?",
+      "answer": 53,
+      "unit": "cm",
+      "category": "Schilderijen",
+      "why_uncertain": "De meeste mensen kennen het schilderij maar hebben de breedte niet uit het hoofd gekend.",
+      "source_url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+      "evidence_nl": "Wikipedia: afmetingen 77 × 53 cm",
+      "explanation_en": "The Mona Lisa's width of 53 cm allows the composition to feel balanced and intimate.",
+      "explanation_nl": "De breedte van 53 cm zorgt voor een evenwichtig en intiem compositiegevoel."
+    },
+    {
+      "id": "nightwatch-original-height",
+      "question_en": "How tall is the original canvas of Rembrandt's Night Watch in centimetres?",
+      "question_nl": "Hoe hoog is het originele doek van De Nachtwacht van Rembrandt in centimeter?",
+      "answer": 363,
+      "unit": "cm",
+      "category": "Schilderijen",
+      "why_uncertain": "Het orginele doek is in de loop van de tijd bijgekort, alleen het restant is gemeten.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+      "evidence_nl": "Wikipedia: oorspronkelijk 363 cm hoog; na uitsnedes in 1715 kleiner",
+      "explanation_en": "The original canvas of The Night Watch measured 363 cm in height before it was trimmed in 1715.",
+      "explanation_nl": "Het originele doek van De Nachtwacht was 363 cm hoog voordat hij in 1715 werd ingekort."
+    },
+    {
+      "id": "nightwatch-original-width",
+      "question_en": "How wide is the original canvas of Rembrandt's Night Watch in centimetres?",
+      "question_nl": "Hoe breed is het originele doek van De Nachtwacht van Rembrandt in centimeter?",
+      "answer": 437,
+      "unit": "cm",
+      "category": "Schilderijen",
+      "why_uncertain": "Het orginele formaat is bekend door historische onderzoeken en kopieën.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+      "evidence_nl": "Wikipedia: oorspronkelijke breedte 437 cm; na in 1715 vier kanten werden ingekort",
+      "explanation_en": "The original canvas of The Night Watch measured 437 cm in width before it was trimmed in 1715.",
+      "explanation_nl": "Het originele doek van De Nachtwacht was 437 cm breed voordat hij in 1715 werd ingekort."
+    },
+    {
+      "id": "van-gogh-oil-paintings",
+      "question_en": "How many oil paintings has Vincent van Gogh created?",
+      "question_nl": "Hoeveel olieverfschilderijen heeft Vincent van Gogh geschilderd?",
+      "answer": 860,
+      "unit": "schilderijen",
+      "category": "Schilderijen",
+      "why_uncertain": "Het exacte aantal hangt af van het gebruikte catalogus (F-numbers of JH-numbers).",
+      "source_url": "https://www.vangoghmuseum.nl/en/about/knowledge-and-research/research-projects/van-gogh-worldwide",
+      "evidence_nl": "Van Gogh Worldwide: rond 860 olieSchilderijen in het oeuvrecultuur van Jacob-Baart de la Faille",
+      "explanation_en": "The standard catalogue raisonné by Jacob-Baart de la Faille lists 860 oil paintings by Van Gogh.",
+      "explanation_nl": "Het standaardcatalogus raisonné van Jacob-Baart de la Faille telt 860 olieSchilderijen in Van Goghs oeuvre."
+    },
+    {
+      "id": "rembrandt-paintings-corpus",
+      "question_en": "How many paintings are in Rembrandt's corpus raisonné?",
+      "question_nl": "Hoeveel schilderijen staan in het corpus raisonné van Rembrandt?",
+      "answer": 350,
+      "unit": "schilderijen",
+      "category": "Schilderijen",
+      "why_uncertain": "Het aantal verandert na reattribuaties en nieuwe ontdekkingen door onderzoekers.",
+      "source_url": "https://link.springer.com/book/10.1007/978-94-017-9240-0",
+      "evidence_nl": "Ernst van de Wetering's Corpus of Rembrandt Paintings, deel 6 (2014): 350 schilderijen beschouwd als werk van Rembrandt of Rembrandt en leerling.",
+      "explanation_en": "The sixth and final volume of the Corpus of Rembrandt Paintings presents a revised survey of Rembrandt's entire oeuvre of 350 paintings regarded as work by Rembrandt or Rembrandt and pupil.",
+      "explanation_nl": "Het zesde en laatste deel van het Corpus van Rembrandt Schilderijen presenteert een herziene survey van de gehele schildersoeuvre van Rembrandt in dit deel van 350 schilderijen die door Rembrandt of Rembrandt en een leerling worden toegeschreven."
+    },
+    {
+      "id": "van-gogh-self-portraits",
+      "question_en": "How many self-portraits did Vincent van Gogh paint?",
+      "question_nl": "Hoeveel zelfportretten heeft Vincent van Gogh geschilderd?",
+      "answer": 35,
+      "unit": "zelfportretten",
+      "category": "Schilderijen",
+      "why_uncertain": "Het aantal varieert per bron; het Van Gogh Museum huldigt 35.",
+      "source_url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/all-stories/5x-van-goghs-self-portraits",
+      "evidence_nl": "Van Gogh Museum: 'There are over 35 self-portraits by Vincent'",
+      "explanation_en": "The Van Gogh Museum's collection includes 35 self-portraits by Van Gogh, painted during his brief career.",
+      "explanation_nl": "De collectie van het Van Gogh Museum omvat 35 zelfportretten van Van Gogh, geschilderd tijdens zijn korte carrière."
+    },
+    {
+      "id": "vermeer-firmly-attributed",
+      "question_en": "How many paintings are firmly attributed to Johannes Vermeer?",
+      "question_nl": "Hoeveel schilderijen worden Johannes Vermeer onmiskenbaar toegeschreven?",
+      "answer": 34,
+      "unit": "schilderijen",
+      "category": "Schilderijen",
+      "why_uncertain": "Sommige werken worden door schollaren aangezweifeld, maar 34 zijn de consensus.",
+      "source_url": "https://www.essentialvermeer.com/how_many_vermeers.html",
+      "evidence_nl": "Essential Vermeer: 'Thirty-four paintings are firmly attributed to him'",
+      "explanation_en": "Art historians have identified 34 paintings that can be firmly attributed to Johannes Vermeer of Delft.",
+      "explanation_nl": "Kunsthistorici hebben 34 schilderijen geïdentificeerd die onmiskenbaar toebehoren aan Johannes Vermeer van Delft."
+    }
+  ]
+}
