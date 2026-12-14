@@ -15,7 +15,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"She orbited the Earth 48 times, spent almost three days in space\".",
       "explanation_en": "Tereshkova flew solo on Vostok 6 on 16 June 1963 and remains the only woman to have flown a solo space mission.",
-      "explanation_nl": "Teresjkova vloog solo met Vostok 6 op 16 juni 1963 en is de enige vrouw die een solo-ruimtevlucht heeft gemaakt."
+      "explanation_nl": "Teresjkova vloog solo met Vostok 6 op 16 juni 1963 en is de enige vrouw die een solo-ruimtevlucht heeft gemaakt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "She orbited the Earth 48 times, spent almost three days in space.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Leuke historische weetvraag; de bronzin noemt het getal exact.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-geo-hoogte",
@@ -29,7 +37,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"a circular geosynchronous orbit 35,786 km (22,236 mi) in altitude above Earth's equator\".",
       "explanation_en": "A geostationary satellite takes exactly one sidereal day to orbit, so it appears motionless in the sky.",
-      "explanation_nl": "Een geostationaire satelliet doet precies één siderische dag over één omloop en lijkt daardoor stil te staan aan de hemel."
+      "explanation_nl": "Een geostationaire satelliet doet precies één siderische dag over één omloop en lijkt daardoor stil te staan aan de hemel.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "A geostationary orbit, also referred to as a GEO or GSO, is a circular geosynchronous orbit 35,786 km (22,236 mi) in altitude above Earth's equator, 42,164 km (26,199 mi) in radius from Earth's center, and following the direction of Earth's rotation.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: de hoogte van een geostationaire baan is een technisch detail voor een breed publiek.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-jwst-segmenten",
@@ -43,7 +59,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Webb has a 6.5-meter-diameter (21-foot) gold-coated beryllium primary mirror made up of 18 separate hexagonal mirrors.\"",
       "explanation_en": "The 18 hexagonal beryllium segments are gold-plated and together form a 6.5-metre mirror.",
-      "explanation_nl": "De 18 achthoekige beryllium-segmenten zijn verguld met goud en vormen samen een spiegel van 6,5 meter."
+      "explanation_nl": "De 18 achthoekige beryllium-segmenten zijn verguld met goud en vormen samen een spiegel van 6,5 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Webb has a 6.5-meter-diameter (21-foot) gold-coated beryllium primary mirror made up of 18 separate hexagonal mirrors.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekende telescoop en verrassend aantal; de bron noemt 18 expliciet.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-gagarin-minuten",
@@ -57,7 +81,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"The flight took 108 minutes from launch to landing.\"",
       "explanation_en": "Gagarin orbited Earth once on 12 April 1961, becoming the first human in space.",
-      "explanation_nl": "Gagarin cirkelde op 12 april 1961 eenmaal om de Aarde en werd de eerste mens in de ruimte."
+      "explanation_nl": "Gagarin cirkelde op 12 april 1961 eenmaal om de Aarde en werd de eerste mens in de ruimte.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The flight took 108 minutes from launch to landing.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: dezelfde bron noemt ook 1 uur en 46 minuten (106 minuten), dus de duur is niet eenduidig.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-gagarin-hoogte",
@@ -71,7 +103,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"The orbital spaceflight consisted of a single orbit around the Earth that reached a maximum altitude of 327 kilometers\".",
       "explanation_en": "Gagarin's capsule flew between 181 and 327 kilometres above Earth.",
-      "explanation_nl": "Gagarins capsule vloog tussen de 181 en 327 kilometer boven de Aarde."
+      "explanation_nl": "Gagarins capsule vloog tussen de 181 en 327 kilometer boven de Aarde.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The orbital spaceflight consisted of a single orbit around the Earth that reached a maximum altitude of 327 kilometers (203 miles; 177 nautical miles) and a minimum of 181 kilometers (112 miles; 98 nautical miles).",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: de maximale baanhoogte is een technisch detail voor een breed publiek.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-sputnik-diameter",
@@ -85,7 +125,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"It was a polished metal sphere 58 cm (23 in) in diameter\".",
       "explanation_en": "Sputnik 1 was launched by the Soviet Union on 4 October 1957.",
-      "explanation_nl": "Sputnik 1 werd op 4 oktober 1957 door de Sovjet-Unie gelanceerd."
+      "explanation_nl": "Sputnik 1 werd op 4 oktober 1957 door de Sovjet-Unie gelanceerd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It was a polished metal sphere 58 cm (23 in) in diameter with four external radio antennas to broadcast radio pulses.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een concreet beeld bij de eerste satelliet; het getal staat exact in de bron.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-sputnik-banen",
@@ -99,7 +147,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"having completed 1,440 orbits of the Earth\".",
       "explanation_en": "Sputnik 1 orbited Earth for 22 days before its batteries ran out.",
-      "explanation_nl": "Sputnik 1 cirkelde 22 dagen om de Aarde tot zijn batterijen leeg waren."
+      "explanation_nl": "Sputnik 1 cirkelde 22 dagen om de Aarde tot zijn batterijen leeg waren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Sputnik 1 burned up while reentering Earth's atmosphere, having completed 1,440 orbits of the Earth.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een aardige detailvraag; de bron noemt het exacte aantal voltooide banen.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-leonov-ruimtewandeling",
@@ -113,7 +169,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"exiting the capsule during the Voskhod 2 mission for 12 minutes and 9 seconds\"; 12 minutes 9 seconds = 729 seconds.",
       "explanation_en": "Leonov left the capsule on 18 March 1965 during the Voskhod 2 mission, connected by a 4.8-metre tether.",
-      "explanation_nl": "Leonov verliet op 18 maart 1965 tijdens de Voskhod 2-missie de capsule, verbonden met een 4,8 meter lange koord."
+      "explanation_nl": "Leonov verliet op 18 maart 1965 tijdens de Voskhod 2-missie de capsule, verbonden met een 4,8 meter lange koord.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "On 18 March 1965, he became the first person to conduct a spacewalk, exiting the capsule during the Voskhod 2 mission for 12 minutes and 9 seconds.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron geeft de duur exact in minuten en seconden; omgerekend is dat 729 seconden.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-saturnv-hoogte",
@@ -127,7 +191,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Height 111 m (363 ft)\".",
       "explanation_en": "De Saturn V bracht twaalf Apollo-bemanningen naar de ruimte tussen 1967 en 1973.",
-      "explanation_nl": "De Saturn V bracht twaalf Apollo-bemanningen naar de ruimte tussen 1967 en 1973."
+      "explanation_nl": "De Saturn V bracht twaalf Apollo-bemanningen naar de ruimte tussen 1967 en 1973.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "With the Apollo spacecraft on top, the Saturn V stood 363 ft (111 m) tall, and, ignoring the fins, had a diameter of 33 ft (10 m) at its base.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron specificeert de configuratie waarop de hoogte van 111 m slaat.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-sterrenbeelden",
@@ -141,7 +213,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"the International Astronomical Union (IAU) formally accepted the modern list of 88 constellations\".",
       "explanation_en": "The 88 constellations together cover the entire sky.",
-      "explanation_nl": "De 88 sterrenbeelden beslaan samen de hele hemel."
+      "explanation_nl": "De 88 sterrenbeelden beslaan samen de hele hemel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "In 1922, the International Astronomical Union (IAU) formally accepted the modern list of 88 constellations, and in 1928 adopted official constellation boundaries that together cover the entire celestial sphere.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Goed afgebakend officieel aantal en herkenbaar onderwerp.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-mars-manen",
@@ -155,7 +235,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Satellites 2 (Phobos and Deimos)\".",
       "explanation_en": "De manen heten Phobos en Deimos, genoemd naar de zoons van de Griekse god Ares.",
-      "explanation_nl": "De manen heten Phobos en Deimos, genoemd naar de zoons van de Griekse god Ares."
+      "explanation_nl": "De manen heten Phobos en Deimos, genoemd naar de zoons van de Griekse god Ares.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Mars has two relatively small (compared to Earth?s) natural moons, Phobos (about 22 km (14 mi) in diameter) and Deimos (about 12 km (7.5 mi) in diameter).",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Plezier 1: het aantal manen van Mars is voor veel spelers erg makkelijk.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-iss-massa",
@@ -169,7 +257,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Mass 419,725 kg (925,335 lb) empty\".",
       "explanation_en": "Het ISS weegt zo veel als ruim 300 auto's en is het grootste ruimtestation ooit gebouwd.",
-      "explanation_nl": "Het ISS weegt zo veel als ruim 300 auto's en is het grootste ruimtestation ooit gebouwd."
+      "explanation_nl": "Het ISS weegt zo veel als ruim 300 auto's en is het grootste ruimtestation ooit gebouwd.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "419,725 kg (925,335 lb) empty; 450,000 kg (990,000 lb) with docked spacecraft and propellant.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: de massa verandert met de configuratie; de bron geeft verschillende waarden.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-saturnv-lanceringen",
@@ -183,7 +279,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Thirteen Saturn V vehicles were launched, from 1967 to 1973\".",
       "explanation_en": "Alle dertien lanceringen vertrokken vanaf Kennedy Space Center in Florida.",
-      "explanation_nl": "Alle dertien lanceringen vertrokken vanaf Kennedy Space Center in Florida."
+      "explanation_nl": "Alle dertien lanceringen vertrokken vanaf Kennedy Space Center in Florida.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Thirteen Saturn V vehicles were launched, from 1967 to 1973, all from Kennedy Space Center Launch Complex 39.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekende maanraket en een mooi, verrassend totaal.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-gagarin-massa",
@@ -197,7 +301,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Launch mass 4,725 kg (10,417 lb)\".",
       "explanation_en": "De capsule werd gelanceerd op 12 april 1961 met een Vostok-K raket.",
-      "explanation_nl": "De capsule werd op 12 april 1961 gelanceerd met een Vostok-K raket."
+      "explanation_nl": "De capsule werd op 12 april 1961 gelanceerd met een Vostok-K raket.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Launch mass  |  4,725 kg (10,417 lb).",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: het lanceergewicht van een capsule is een technisch en weinig aansprekend detail.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-lichtsnelheid",
@@ -211,7 +323,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"exactly equal to 299792458 m/s\".",
       "explanation_en": "Licht doet ongeveer 1,3 seconde over de afstand van de Maan naar de Aarde.",
-      "explanation_nl": "Licht doet ongeveer 1,3 seconde over de afstand van de Maan naar de Aarde."
+      "explanation_nl": "Licht doet ongeveer 1,3 seconde over de afstand van de Maan naar de Aarde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "As a result of this definition, the value of the speed of light in vacuum is exactly 299 792 458 m/s and has become a defined constant in the SI system of units.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Exacte natuurconstante en een herkenbaar onderwerp.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-jwst-massa",
@@ -225,7 +345,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Launch mass 6,500 kg (14,300 lb)\".",
       "explanation_en": "De telescoop werd op 25 december 2021 gelanceerd met een Ariane 5 raket.",
-      "explanation_nl": "De telescoop werd op 25 december 2021 gelanceerd met een Ariane 5 raket."
+      "explanation_nl": "De telescoop werd op 25 december 2021 gelanceerd met een Ariane 5 raket.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Launch mass  |  6,500 kg (14,300 lb).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron noemt exact 6.500 kg als lanceermassa; geen benadering.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-hubble-massa",
@@ -239,7 +367,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Launch mass 11,110 kg (24,490 lb)\".",
       "explanation_en": "Hubble was launched on 24 April 1990 aboard the Space Shuttle Discovery.",
-      "explanation_nl": "Hubble werd op 24 april 1990 gelanceerd aan boord van de spaceshuttle Discovery."
+      "explanation_nl": "Hubble werd op 24 april 1990 gelanceerd aan boord van de spaceshuttle Discovery.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Launch mass  |  11,110 kg (24,490 lb).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron noemt de lanceermassa exact.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-sputnik-signaal",
@@ -253,7 +389,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"The signals continued for 22 days until the transmitter batteries depleted on 26 October 1957\".",
       "explanation_en": "Sputnik 1 transmitted a beeping signal for 22 days that radio amateurs around the world could pick up.",
-      "explanation_nl": "Sputnik 1 stuurde gedurende 22 dagen een pieptoon uit die door radioamateurs over de hele wereld werd opgevangen."
+      "explanation_nl": "Sputnik 1 stuurde gedurende 22 dagen een pieptoon uit die door radioamateurs over de hele wereld werd opgevangen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The signals continued for 22 days until the transmitter batteries depleted on 26 October 1957.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een korte, verrassende geschiedenis van de eerste satelliet; de bron noemt 22 dagen.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-astronauten-maan",
@@ -267,7 +411,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"nine of which launched 24 astronauts toward the Moon from Apollo 8 to Apollo 17\".",
       "explanation_en": "Van die 24 astronauten liepen er twaalf daadwerkelijk op de Maan.",
-      "explanation_nl": "Van die 24 astronauten liepen er twaalf daadwerkelijk op de Maan."
+      "explanation_nl": "Van die 24 astronauten liepen er twaalf daadwerkelijk op de Maan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Thirteen Saturn V vehicles were launched, from 1967 to 1973, all from Kennedy Space Center Launch Complex 39, nine of which launched 24 astronauts toward the Moon from Apollo 8 to Apollo 17.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron onderbouwt 24 astronauten die met Saturn V richting de Maan gingen.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-mars-jaar",
@@ -281,7 +433,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"A Martian solar year is equal to 1.88 Earth years (687 Earth days)\".",
       "explanation_en": "Een dag op Mars (een sol) duurt 24,6 uur, iets langer dan een Aardedag.",
-      "explanation_nl": "Een dag op Mars (een sol) duurt 24,6 uur, iets langer dan een Aardedag."
+      "explanation_nl": "Een dag op Mars (een sol) duurt 24,6 uur, iets langer dan een Aardedag.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "A Martian solar year is equal to 1.88 Earth years (687 Earth days), a Martian solar day (sol) is equal to 24.6 hours.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Leuke vergelijking met een Aardejaar; het dagenaantal staat exact vermeld.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-hubble-lancering",
@@ -295,7 +455,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Launch date April 24, 1990\".",
       "explanation_en": "Hubble werd gelanceerd met de spaceshuttle Discovery tijdens missie STS-31.",
-      "explanation_nl": "Hubble werd gelanceerd met de spaceshuttle Discovery tijdens missie STS-31."
+      "explanation_nl": "Hubble werd gelanceerd met de spaceshuttle Discovery tijdens missie STS-31.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Launch date  |  April 24, 1990, 12:33:51 UTC.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekend onderwerp en een eenduidig jaartal.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-apollo11-duur",
@@ -309,7 +477,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Mission duration 8 days, 3 hours, 18 minutes, 35 seconds\".",
       "explanation_en": "Apollo 11 werd gelanceerd op 16 juli 1969 en landde op 24 juli 1969 in de Grote Oceaan.",
-      "explanation_nl": "Apollo 11 werd gelanceerd op 16 juli 1969 en landde op 24 juli 1969 in de Grote Oceaan."
+      "explanation_nl": "Apollo 11 werd gelanceerd op 16 juli 1969 en landde op 24 juli 1969 in de Grote Oceaan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Mission duration  |  8 days, 3 hours, 18 minutes, 35 seconds.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Beroemde missie met een verrassend exact tijdsbestek; 8 dagen is de gevraagde hele eenheid.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-sputnik-lancering",
@@ -323,7 +499,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"It was launched into an elliptical low Earth orbit by the Soviet Union on 4 October 1957\".",
       "explanation_en": "Sputnik 1 werd gelanceerd vanaf Baikonur Cosmodrome in de Sovjet-Unie.",
-      "explanation_nl": "Sputnik 1 werd gelanceerd vanaf Baikonur Cosmodrome in de Sovjet-Unie."
+      "explanation_nl": "Sputnik 1 werd gelanceerd vanaf Baikonur Cosmodrome in de Sovjet-Unie.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Launch date  |  4 October 1957 (4 October 1957), 19:28:34 UTC.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekende historische mijlpaal met een eenduidig jaar.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-hubble-baan",
@@ -337,7 +521,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Period 94.0 minutes\".",
       "explanation_en": "Hubble circles Earth about 15.5 times per day at an altitude of roughly 540 kilometres.",
-      "explanation_nl": "Hubble cirkelt ongeveer 15,5 keer per dag om de Aarde op een hoogte van ongeveer 540 kilometer."
+      "explanation_nl": "Hubble cirkelt ongeveer 15,5 keer per dag om de Aarde op een hoogte van ongeveer 540 kilometer.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Period  |  94.0 minutes.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron geeft 94,0 minuten; een technische maar nog begrijpelijke detailvraag.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "ruimte-iss-bewoning",
@@ -351,7 +543,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Long-term occupancy began with the arrival of the Expedition 1 crew on 2 November 2000\".",
       "explanation_en": "Sindsdien is het ISS onafgebroken bemand door wisselende expedities.",
-      "explanation_nl": "Sindsdien is het ISS onafgebroken bemand door wisselende expedities."
+      "explanation_nl": "Sindsdien is het ISS onafgebroken bemand door wisselende expedities.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Long-term occupancy began with the arrival of the Expedition 1 crew on 2 November 2000.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De vraag gaat over een historisch beginmoment en heeft een exact jaartal.",
+        "gekeurd_op": "2026-12-14"
+      }
     }
   ],
   "puzzles": []
