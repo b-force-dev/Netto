@@ -15,7 +15,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "WMO Records of Weather and Climate Extremes: \"Most intense - by central pressure (world and eastern hemisphere) 870 mb (25.69 in.) 12/October/1979 ... Typhoon Tip in the north-west Pacific Ocean\"",
       "explanation_en": "Typhoon Tip in 1979 also grew to the largest tropical cyclone ever observed.",
-      "explanation_nl": "Tyfoon Tip uit 1979 was tegelijk de grootste tropische cycloon die ooit is waargenomen."
+      "explanation_nl": "Tyfoon Tip uit 1979 was tegelijk de grootste tropische cycloon die ooit is waargenomen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Lowest sea-level air pressure (excluding tornadoes): 870 hPa 12/October/1979; Eye of Typhoon Tip.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De WMO-tabel noemt exact 870 hPa bij Typhoon Tip.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "arica_longest_dry_period",
@@ -29,7 +37,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "WMO (Drought): \"The longest dry period ever recorded was 172 months (10 October 1903 – 1 January 1918) in Arica, Chile.\"",
       "explanation_en": "Arica sits in the Atacama Desert, one of the driest places on Earth.",
-      "explanation_nl": "Arica ligt in de Atacama-woestijn, een van de droogste plekken op aarde."
+      "explanation_nl": "Arica ligt in de Atacama-woestijn, een van de droogste plekken op aarde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The longest dry period ever recorded was 172 months (10 October 1903 – 1 January 1918) in Arica, Chile.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De WMO noemt exact 172 maanden; een opvallend en goed te schatten record.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "highest_significant_wave_buoy",
@@ -43,7 +59,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "WMO World Weather and Climate Extremes Archive: \"World's Highest Significant Wave Height (by Buoy): 19.0 m (62.30 ft)\" (4-Feb-2013).",
       "explanation_en": "The wave was measured in the North Atlantic between Iceland and the United Kingdom.",
-      "explanation_nl": "De golf werd gemeten in de Noord-Atlantische Oceaan tussen IJsland en het Verenigd Koninkrijk."
+      "explanation_nl": "De golf werd gemeten in de Noord-Atlantische Oceaan tussen IJsland en het Verenigd Koninkrijk.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "World's Highest Significant Wave Height (by Buoy): 19.0 m (62.30 ft)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt een significante golfhoogte, niet de hoogte van een afzonderlijke hoogste golf; de vraag is daardoor niet eenduidig.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "lake_baikal_max_depth",
@@ -57,7 +81,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Guinness World Records: \"Soundings taken from the lake's Central Basin revealed it to be 1,642 metres (5,387 feet) deep.\"",
       "explanation_en": "Lake Baikal in Siberia also holds more fresh water than any other lake on Earth.",
-      "explanation_nl": "Het Baikalmeer in Siberië bevat ook meer zoet water dan enig ander meer op aarde."
+      "explanation_nl": "Het Baikalmeer in Siberië bevat ook meer zoet water dan enig ander meer op aarde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Soundings taken from the lake's Central Basin revealed it to be 1,642 metres (5,387 feet) deep.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Guinness vermeldt exact 1.642 meter als diepte van het Baikalmeer.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "norwegian_trench_max_depth",
@@ -71,7 +103,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia (North Sea): \"It is between 20 and 30 kilometres (12 and 19 mi) wide and has a maximum depth of 725 metres (2,379 ft).\"",
       "explanation_en": "The Norwegian Trench runs parallel to Norway's coast from Oslo to north of Bergen.",
-      "explanation_nl": "De Noorse geul loopt evenwijdig aan de Noorse kust van Oslo tot ten noorden van Bergen."
+      "explanation_nl": "De Noorse geul loopt evenwijdig aan de Noorse kust van Oslo tot ten noorden van Bergen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is between 20 and 30 kilometres (12 and 19 mi) wide and has a maximum depth of 725 metres (2,379 ft).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron vermeldt exact 725 meter als maximale diepte van de Noorse geul.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "mediterranean_average_depth",
@@ -85,7 +125,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia (Mediterranean Sea): \"The Mediterranean Sea has an average depth of 1,500 m (4,900 ft) and the deepest recorded point is 5,109 ± 1 m (16,762 ± 3 ft) in the Calypso Deep in the Ionian Sea.\"",
       "explanation_en": "The Mediterranean's deepest point, the Calypso Deep, reaches 5,109 metres.",
-      "explanation_nl": "Het diepste punt van de Middellandse Zee, de Calypso Deep, reikt tot 5.109 meter."
+      "explanation_nl": "Het diepste punt van de Middellandse Zee, de Calypso Deep, reikt tot 5.109 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Mediterranean Sea has an average depth of 1,500 m (4,900 ft).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron vermeldt exact 1.500 m zonder about, conform de afgesproken uitzondering.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "indian_ocean_deepest_point",
@@ -99,7 +147,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia (Sunda Trench): \"It is 3,200 kilometres (2,000 mi) long with a maximum depth of 7,290 metres (23,920 ft). Its maximum depth is the deepest point in the Indian Ocean.\"",
       "explanation_en": "This deepest point lies in the Sunda Trench, south of the island of Java.",
-      "explanation_nl": "Dit diepste punt ligt in de Soendatrog, ten zuiden van het eiland Java."
+      "explanation_nl": "Dit diepste punt ligt in de Soendatrog, ten zuiden van het eiland Java.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is 3,200 kilometres (2,000 mi) long with a maximum depth of 7,290 metres (23,920 ft). Its maximum depth is the deepest point in the Indian Ocean.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron noemt 7.290 meter en zegt dat dit het diepste punt van de Indische Oceaan is.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "north_sea_max_width",
@@ -113,7 +169,15 @@
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia (North Sea): \"It is more than 970 kilometres (600 mi) long and 580 kilometres (360 mi) wide, covering 570,000 square kilometres (220,000 sq mi).\"",
       "explanation_en": "The North Sea is more than 970 kilometres long from north to south.",
-      "explanation_nl": "De Noordzee is van noord naar zuid meer dan 970 kilometer lang."
+      "explanation_nl": "De Noordzee is van noord naar zuid meer dan 970 kilometer lang.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is more than 970 kilometres (600 mi) long and 580 kilometres (360 mi) wide, covering 570,000 square kilometres (220,000 sq mi).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De bron vermeldt exact 580 kilometer breedte.",
+        "gekeurd_op": "2026-12-14"
+      }
     }
   ],
   "puzzles": []
