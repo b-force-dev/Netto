@@ -15,7 +15,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Lego): \"Six bricks of 2×4 studs can be combined in 915,103,765 ways.\"",
       "explanation_en": "The count comes from a mathematical analysis; most combinations are irregular stacks, not neat walls.",
-      "explanation_nl": "Het getal komt uit een wiskundige analyse; de meeste combinaties zijn rommelige stapels, geen nette muurtjes."
+      "explanation_nl": "Het getal komt uit een wiskundige analyse; de meeste combinaties zijn rommelige stapels, geen nette muurtjes.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Six bricks of 2×4 studs can be combined in 915,103,765 ways.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Het enorme aantal combinaties is verrassend en leuk te raden.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "playmobil-hoogte",
@@ -29,7 +37,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Playmobil): \"The signature Playmobil toy is a 7.5 cm (3.0 in) tall (1:24 scale) human figure with a smiling face.\"",
       "explanation_en": "Playmobil figures are 7.5 cm tall, built to a 1:24 scale.",
-      "explanation_nl": "Playmobil-poppetjes zijn 7,5 cm hoog en horen bij een schaal van 1:24."
+      "explanation_nl": "Playmobil-poppetjes zijn 7,5 cm hoog en horen bij een schaal van 1:24.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The signature Playmobil toy is a 7.5 cm (3.0 in) tall (1:24 scale) human figure with a smiling face.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een concreet detail van een herkenbaar speelgoedfiguur.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "bell-patent",
@@ -43,7 +59,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Alexander Graham Bell): \"On March 7, 1876, the U.S. Patent Office issued Bell patent 174,465.\"",
       "explanation_en": "The US Patent Office issued patent 174,465 to Bell on 7 March 1876.",
-      "explanation_nl": "Het Amerikaanse octrooibureau verleende Bell op 7 maart 1876 patent 174.465."
+      "explanation_nl": "Het Amerikaanse octrooibureau verleende Bell op 7 maart 1876 patent 174.465.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "On March 7, 1876, the U.S. Patent Office issued Bell patent 174,465.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: een patentnummer is een administratief identificatienummer, geen betekenisvolle hoeveelheid om te schatten.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "cd-minuten",
@@ -57,7 +81,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Compact disc): \"Standard CDs have a diameter of 120 mm (4.7 in) and typically hold up to 74 minutes of audio.\"",
       "explanation_en": "Standard CDs were later extended to 80 minutes by packing the data tracks closer.",
-      "explanation_nl": "Standaard-cd's werden later uitgebreid naar 80 minuten door de datasporen dichter op elkaar te zetten."
+      "explanation_nl": "Standaard-cd's werden later uitgebreid naar 80 minuten door de datasporen dichter op elkaar te zetten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Standard CDs have a diameter of 120 mm (4.7 in) and typically hold up to 74 minutes of audio.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkenbaar apparaat; een aardige, maar vrij gewone schatting.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "edison-patenten",
@@ -71,7 +103,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Thomas Edison): \"Edison registered 1,093 patents in the United States.\"",
       "explanation_en": "His 1,093 US patents include the phonograph and the practical light bulb.",
-      "explanation_nl": "Zijn 1.093 Amerikaanse patenten gaan onder meer over de fonograaf en de gloeilamp."
+      "explanation_nl": "Zijn 1.093 Amerikaanse patenten gaan onder meer over de fonograaf en de gloeilamp.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Edison registered 1,093 patents in the United States.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een bekend uitvindersthema met een verrassend groot aantal.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "piano-zwarte-toetsen",
@@ -85,7 +125,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Piano): \"Most modern pianos have 52 white keys and 36 black keys, for a total of 88 keys.\"",
       "explanation_en": "Most modern pianos have 52 white and 36 black keys.",
-      "explanation_nl": "De meeste moderne piano's hebben 52 witte en 36 zwarte toetsen."
+      "explanation_nl": "De meeste moderne piano's hebben 52 witte en 36 zwarte toetsen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Most modern pianos have 52 white keys and 36 black keys, for a total of 88 keys.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een vrij klein en bij veel mensen bekend aantal.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "intel-4004",
@@ -99,7 +147,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Intel 4004): \"Together, these innovations doubled the circuit density, and thus halved cost, allowing a single chip to contain 2,300 transistors.\"",
       "explanation_en": "The 4004, released in 1971, put 2,300 transistors on a single chip.",
-      "explanation_nl": "De 4004 kwam in 1971 uit en had 2.300 transistors op één chip."
+      "explanation_nl": "De 4004 kwam in 1971 uit en had 2.300 transistors op één chip.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Together, these innovations doubled the circuit density, and thus halved cost, allowing a single chip to contain 2,300 transistors.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een technisch detail voor een beperkt publiek.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "cluedo-kamers",
@@ -113,7 +169,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Cluedo): \"There are nine rooms in the mansion where the murder can take place.\"",
       "explanation_en": "The mansion has nine rooms where the murder can take place, from the hall to the ballroom.",
-      "explanation_nl": "Het landhuis heeft negen kamers waar de moord kan hebben plaatsgevonden, van de hal tot de balzaal."
+      "explanation_nl": "Het landhuis heeft negen kamers waar de moord kan hebben plaatsgevonden, van de hal tot de balzaal.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "There are nine rooms in the mansion where the murder can take place.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Klein en voor veel spelers bekend antwoord.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "eniac-buizen",
@@ -127,7 +191,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (ENIAC): \"By the end of its operation in 1955, ENIAC contained 18,000 vacuum tubes.\"",
       "explanation_en": "ENIAC used 18,000 vacuum tubes, weighed about 27 tonnes and filled a large room.",
-      "explanation_nl": "ENIAC gebruikte 18.000 buizen, woog zo'n 27 ton en vulde een flinke zaal."
+      "explanation_nl": "ENIAC gebruikte 18.000 buizen, woog zo'n 27 ton en vulde een flinke zaal.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "By the end of its operation in 1955, ENIAC contained 18,000 vacuum tubes.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Technisch detail; het voorwerp is voor veel mensen onbekend.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "post-it-1980",
@@ -141,7 +213,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Post-it note): \"Post-its were launched across the United States in 1980.\"",
       "explanation_en": "The adhesive was found in 1968; the yellow notes reached US shops in 1980 and Europe a year later.",
-      "explanation_nl": "De lijm werd in 1968 ontdekt; in 1980 lagen de briefjes in Amerikaanse winkels, een jaar later in Europa."
+      "explanation_nl": "De lijm werd in 1968 ontdekt; in 1980 lagen de briefjes in Amerikaanse winkels, een jaar later in Europa.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Post-its were launched across the United States in 1980.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend product met een verrassend ver introductiejaar.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "coca-cola-flesje",
@@ -155,7 +235,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Coca-Cola bottle): \"The original bottles were Hutchinson bottles, very different from the much later hobble-skirt design of 1915 now so familiar.\"",
       "explanation_en": "The hobble-skirt bottle was introduced in 1915 and is still the model for the classic Coke bottle.",
-      "explanation_nl": "Het 'hobble-skirt'-flesje kwam in 1915 op de markt en geldt nog steeds als het klassieke colaflesje."
+      "explanation_nl": "Het 'hobble-skirt'-flesje kwam in 1915 op de markt en geldt nog steeds als het klassieke colaflesje.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The original bottles were Hutchinson bottles, very different from the much later hobble-skirt design of 1915 now so familiar.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkenbaar ontwerp en een leuk, verrassend jaartal.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "chupa-chups",
@@ -169,7 +257,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Chupa Chups): \"Chupa Chups is een Spaans lollymerk, dat in 1958 is opgericht door de zakenman Enric Bernat.\"",
       "explanation_en": "Enric Bernat founded the Spanish lollipop brand in 1958.",
-      "explanation_nl": "Enric Bernat richtte het Spaanse lollymerk in 1958 op."
+      "explanation_nl": "Enric Bernat richtte het Spaanse lollymerk in 1958 op.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Chupa Chups is een Spaans lollymerk, dat in 1958 is opgericht door de zakenman Enric Bernat.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een herkenbaar snoepmerk met een redelijk te raden jaartal.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "vespa-1946",
@@ -183,7 +279,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Vespa): \"The Vespa has evolved from a single model motor scooter manufactured in 1946 by Piaggio & Co. S.p.A. of Pontedera, Italy.\"",
       "explanation_en": "The first Vespa was built in 1946 in Pontedera, Italy.",
-      "explanation_nl": "De eerste Vespa werd in 1946 in Pontedera, Italië, gebouwd."
+      "explanation_nl": "De eerste Vespa werd in 1946 in Pontedera, Italië, gebouwd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Vespa has evolved from a single model motor scooter manufactured in 1946 by Piaggio & Co. S.p.A. of Pontedera, Italy.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekend voertuig; de leeftijd is interessant maar niet heel verrassend.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "barbie-1959",
@@ -197,7 +301,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Barbie): \"Barbie is a fashion doll franchise created by American businesswoman Ruth Handler, manufactured by American toy and entertainment company Mattel and introduced on March 9, 1959.\"",
       "explanation_en": "Barbie debuted on 9 March 1959.",
-      "explanation_nl": "Barbie verscheen op 9 maart 1959."
+      "explanation_nl": "Barbie verscheen op 9 maart 1959.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Barbie is a fashion doll franchise created by American businesswoman Ruth Handler, manufactured by American toy and entertainment company Mattel and introduced on March 9, 1959.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een wereldwijd bekend speelgoed met een leuk te raden debuutjaar.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "teddybeer-1902",
@@ -211,7 +323,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Teddy bear): \"A 1902 political cartoon in The Washington Post spawned the teddy bear name.\"",
       "explanation_en": "A 1902 cartoon about Theodore Roosevelt gave the toy its name.",
-      "explanation_nl": "Een cartoon uit 1902 over Theodore Roosevelt gaf het speelgoed zijn naam."
+      "explanation_nl": "Een cartoon uit 1902 over Theodore Roosevelt gaf het speelgoed zijn naam.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "A 1902 political cartoon in The Washington Post spawned the teddy bear name.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekend voorwerp en een interessant, maar redelijk bekend oorsprongsverhaal.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "slinky-1945",
@@ -225,7 +345,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Slinky): \"The Slinky is a helical spring toy invented and developed by American naval engineer Richard T. James in 1943 and successfully demonstrated at Gimbels department store in Philadelphia on November 27, 1945.\"",
       "explanation_en": "Richard James demonstrated the Slinky at Gimbels in Philadelphia on 27 November 1945.",
-      "explanation_nl": "Richard James toonde de Slinky op 27 november 1945 bij Gimbels in Philadelphia."
+      "explanation_nl": "Richard James toonde de Slinky op 27 november 1945 bij Gimbels in Philadelphia.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Slinky is a helical spring toy invented and developed by American naval engineer Richard T. James in 1943 and successfully demonstrated at Gimbels department store in Philadelphia on November 27, 1945.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Leuk voorwerp met een interessant demonstratiejaar.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "terrys-chocolate-orange",
@@ -239,7 +367,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Terry's Chocolate Orange): \"The Terry's Chocolate Orange comprises an orange-shaped ball of chocolate mixed with orange oil, divided into twenty segments, similar to a real orange.\"",
       "explanation_en": "The chocolate ball is divided into twenty segments like a real orange.",
-      "explanation_nl": "De chocoladebol is in twintig stukjes verdeeld, net als een echte sinaasappel."
+      "explanation_nl": "De chocoladebol is in twintig stukjes verdeeld, net als een echte sinaasappel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Terry's Chocolate Orange comprises an orange-shaped ball of chocolate mixed with orange oil, divided into twenty segments, similar to a real orange.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een herkenbare lekkernij met een concreet aantal stukjes.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "rummikub-106",
@@ -253,7 +389,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Rummikub): \"There are 106 tiles in the game, including 104 numbered tiles (valued 1 to 13 in four different colors, two copies of each) and two jokers.\"",
       "explanation_en": "Rummikub has 106 tiles: 104 numbered tiles and two jokers.",
-      "explanation_nl": "Rummikub heeft 106 stenen: 104 genummerde en twee jokers."
+      "explanation_nl": "Rummikub heeft 106 stenen: 104 genummerde en twee jokers.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "There are 106 tiles in the game, including 104 numbered tiles (valued 1 to 13 in four different colors, two copies of each) and two jokers.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend spel met een aantal stenen dat verrassend lastig te raden is.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "poker-handen",
@@ -267,7 +411,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (List of poker hands): \"... only 52!/(52-5)!5! = 2,598,960 distinct hands, because the order in which cards are dealt or arranged in a hand does not matter.\"",
       "explanation_en": "From 52 cards there are 2,598,960 distinct five-card hands.",
-      "explanation_nl": "Uit 52 kaarten zijn er 2.598.960 verschillende handen van vijf kaarten."
+      "explanation_nl": "Uit 52 kaarten zijn er 2.598.960 verschillende handen van vijf kaarten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "... only 52!/(52-5)!5! = 2,598,960 distinct hands, because the order in which cards are dealt or arranged in a hand does not matter.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: dubbel van de bestaande vraag poker-hands.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "voetbal-panelen",
@@ -281,7 +433,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Ball, association football): \"The 32-panel ball design was joined by balls with different number of panels, as few as 4.\"",
       "explanation_en": "The classic 32-panel ball has 12 pentagons and 20 hexagons.",
-      "explanation_nl": "De klassieke bal met 32 panelen heeft 12 vijfhoeken en 20 zeshoeken."
+      "explanation_nl": "De klassieke bal met 32 panelen heeft 12 vijfhoeken en 20 zeshoeken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The 32-panel ball design was joined by balls with different number of panels, as few as 4.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Klein, herkenbaar aantal dat veel voetbalfans al kennen.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "game-boy-scherm",
@@ -295,7 +455,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Game Boy), specificatietabel: \"160 × 144 px\".",
       "explanation_en": "The screen measured 160 by 144 pixels.",
-      "explanation_nl": "Het scherm mat 160 bij 144 pixels."
+      "explanation_nl": "Het scherm mat 160 bij 144 pixels.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "160 × 144 px\".",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkenbare klassieker; de resolutie is een aardig technisch weetje.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "philips-1891",
@@ -309,7 +477,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Philips): \"The company was founded in Eindhoven in 1891 by Gerard Philips and his father Frederik Philips to manufacture incandescent light bulbs.\"",
       "explanation_en": "Gerard Philips and his father started in Eindhoven in 1891 making incandescent bulbs.",
-      "explanation_nl": "Gerard Philips en zijn vader begonnen in 1891 in Eindhoven met gloeilampen."
+      "explanation_nl": "Gerard Philips en zijn vader begonnen in 1891 in Eindhoven met gloeilampen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The company was founded in Eindhoven in 1891 by Gerard Philips and his father Frederik Philips to manufacture incandescent light bulbs.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekend merk met een interessant oprichtingsjaar.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "diskette-1440",
@@ -323,7 +499,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Floppy disk), capaciteitentabel: \"3½-inch HD ... 1,440 KB (512 bytes sectors, 18 sectors/track, 160 tracks)\".",
       "explanation_en": "The high-density 3½-inch floppy holds 1,440 KB, sold as '1.44 MB'.",
-      "explanation_nl": "De 3,5-inch diskette met hoge dichtheid bevat 1.440 kB, verkocht als '1,44 MB'."
+      "explanation_nl": "De 3,5-inch diskette met hoge dichtheid bevat 1.440 kB, verkocht als '1,44 MB'.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "3½-inch HD ... 1,440 KB (512 bytes sectors, 18 sectors/track, 160 tracks)\".",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Technisch opslagdetail; bovendien wordt de capaciteit doorgaans als 1,44 MB aangeduid.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "kodak-eerste-camera",
@@ -337,7 +521,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Kodak): \"The $25 camera came pre-loaded with a film roll of 100 exposures, and could be mailed to Eastman's headquarters in Rochester with $10 for processing.\"",
       "explanation_en": "The camera was mailed back for processing and returned with prints, negatives and a new roll.",
-      "explanation_nl": "De camera werd per post opgestuurd, ontwikkeld en kwam terug met foto's, negatieven en een nieuwe rol."
+      "explanation_nl": "De camera werd per post opgestuurd, ontwikkeld en kwam terug met foto's, negatieven en een nieuwe rol.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The $25 camera came pre-loaded with a film roll of 100 exposures, and could be mailed to Eastman's headquarters in Rochester with $10 for processing.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een verrassend groot aantal opnames voor een vroege camera.",
+        "gekeurd_op": "2026-12-14"
+      }
     },
     {
       "id": "zippo-1932",
@@ -351,7 +543,15 @@
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Zippo): \"Since the company's inception in 1932, Zippo lighters have been primarily manufactured in the United States.\"",
       "explanation_en": "George Blaisdell founded Zippo in Bradford, Pennsylvania.",
-      "explanation_nl": "George Blaisdell richtte Zippo op in Bradford, Pennsylvania."
+      "explanation_nl": "George Blaisdell richtte Zippo op in Bradford, Pennsylvania.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Since the company's inception in 1932, Zippo lighters have been primarily manufactured in the United States.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkenbaar merk met een leuk maar vrij gewoon oprichtingsjaar.",
+        "gekeurd_op": "2026-12-14"
+      }
     }
   ],
   "puzzles": []
