@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "mona-lisa-height",
-      "question_en": "How tall is the Mona Lisa painting by Leonardo da Vinci in centimetres?",
-      "question_nl": "Hoe hoog is het schilderij de Mona Lisa van Leonardo da Vinci in centimeter?",
+      "question_en": "How many centimetres tall is the Mona Lisa?",
+      "question_nl": "Hoeveel centimeter hoog is de Mona Lisa?",
       "answer": 77,
       "unit": "cm",
       "category": "Schilderijen",
@@ -22,12 +22,17 @@
         "plezier": 4,
         "opmerking": "De bron noemt de afmetingen in één infoboxregel. Lengte 90 tekens; wat lang.",
         "gekeurd_op": "2026-12-14"
+      },
+      "vorige_vraag": {
+        "en": "How tall is the Mona Lisa painting by Leonardo da Vinci in centimetres?",
+        "nl": "Hoe hoog is het schilderij de Mona Lisa van Leonardo da Vinci in centimeter?",
+        "herschreven_op": "2026-12-14"
       }
     },
     {
       "id": "mona-lisa-width",
-      "question_en": "How wide is the Mona Lisa painting by Leonardo da Vinci in centimetres?",
-      "question_nl": "Hoe breed is het schilderij de Mona Lisa van Leonardo da Vinci in centimeter?",
+      "question_en": "How many centimetres wide is the Mona Lisa?",
+      "question_nl": "Hoeveel centimeter breed is de Mona Lisa?",
       "answer": 53,
       "unit": "cm",
       "category": "Schilderijen",
@@ -43,6 +48,11 @@
         "plezier": 4,
         "opmerking": "De bron noemt de afmetingen in één infoboxregel. Lengte 91 tekens; wat lang.",
         "gekeurd_op": "2026-12-14"
+      },
+      "vorige_vraag": {
+        "en": "How wide is the Mona Lisa painting by Leonardo da Vinci in centimetres?",
+        "nl": "Hoe breed is het schilderij de Mona Lisa van Leonardo da Vinci in centimeter?",
+        "herschreven_op": "2026-12-14"
       }
     },
     {
@@ -446,8 +456,8 @@
     },
     {
       "id": "vermeer-total-known",
-      "question_en": "How many paintings are known by Johannes Vermeer?",
-      "question_nl": "Hoeveel schilderijen staan Johannes Vermeer bekend?",
+      "question_en": "How many paintings by Johannes Vermeer are known today?",
+      "question_nl": "Hoeveel schilderijen van Johannes Vermeer kennen we nog?",
       "answer": 36,
       "unit": "schilderijen",
       "category": "Schilderijen",
@@ -463,6 +473,11 @@
         "plezier": 4,
         "opmerking": "Eenduidige zin op de Mauritshuis-pagina; voorkeur boven de onzekere 34/35-bron. Lengte 54 tekens.",
         "gekeurd_op": "2026-12-14"
+      },
+      "vorige_vraag": {
+        "en": "How many paintings are known by Johannes Vermeer?",
+        "nl": "Hoeveel schilderijen staan Johannes Vermeer bekend?",
+        "herschreven_op": "2026-12-14"
       }
     }
   ]
