@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Netto · Vragen keuren</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/keuren.css?v=1">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="admin.html" title="Terug naar admin">Netto <span>keuren</span></a>
+    <div class="progress" aria-live="polite">
+      <div class="progress-text" id="progressText">Laden…</div>
+      <div class="progress-bar"><div id="progressFill"></div></div>
+    </div>
+    <div class="top-actions">
+      <span class="store" id="storeBadge" title="Waar je beoordelingen worden opgeslagen">…</span>
+      <button class="ghost" id="exportBtn" type="button">Exporteer</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <label class="search">
+        <input id="search" type="search" placeholder="Zoek in vragen, antwoorden, bronnen…" autocomplete="off">
+      </label>
+
+      <div class="group">
+        <h2>Toon</h2>
+        <div class="seg" id="mineFilter">
+          <button type="button" data-v="todo" class="on">Nog te doen</button>
+          <button type="button" data-v="done">Door mij</button>
+          <button type="button" data-v="all">Alles</button>
+        </div>
+        <div class="seg" id="modelFilter">
+          <button type="button" data-v="goedgekeurd" class="on">Model: goed</button>
+          <button type="button" data-v="afgekeurd">Model: af</button>
+          <button type="button" data-v="all">Beide</button>
+        </div>
+        <label class="check"><input type="checkbox" id="shuffle" checked> Willekeurige volgorde</label>
+      </div>
+
+      <div class="group">
+        <h2>Categorieën <button class="link" id="allCats" type="button">alles</button></h2>
+        <ul class="cats" id="cats"></ul>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="empty" id="empty" hidden></div>
+
+      <article class="card" id="card" hidden>
+        <div class="card-head">
+          <span class="chip" id="cCat"></span>
+          <span class="chip soft" id="cSub"></span>
+          <span class="pos" id="cPos"></span>
+        </div>
+
+        <h1 class="q" id="cQ"></h1>
+        <p class="q-en" id="cQen"></p>
+
+        <div class="answer">
+          <div class="answer-num" id="cAns"></div>
+          <div class="answer-unit" id="cUnit"></div>
+        </div>
+
+        <div class="model" id="cModel"></div>
+
+        <details class="source" open>
+          <summary>Bron</summary>
+          <blockquote id="cEvidence"></blockquote>
+          <a id="cSource" target="_blank" rel="noopener noreferrer"></a>
+          <p class="expl" id="cExpl"></p>
+        </details>
+
+        <div class="rate" id="rate">
+          <button type="button" data-o="afgekeurd" class="r-af"><kbd>1</kbd>Afkeuren</button>
+          <button type="button" data-o="oke" class="r-ok"><kbd>2</kbd>Oké</button>
+          <button type="button" data-o="goed" class="r-goed"><kbd>3</kbd>Goed</button>
+          <button type="button" data-o="fantastisch" class="r-fan"><kbd>4</kbd>Fantastisch</button>
+        </div>
+        <input class="note" id="cNote" type="text" maxlength="1000" placeholder="Opmerking (optioneel, bv. &quot;Hoeveel meter… schrijven&quot;)">
+
+        <div class="nav">
+          <button type="button" class="ghost" id="prevBtn">← Vorige</button>
+          <span class="mine" id="cMine"></span>
+          <button type="button" class="ghost" id="nextBtn">Overslaan →</button>
+        </div>
+      </article>
+      <p class="keys">Toetsen: <kbd>1</kbd>–<kbd>4</kbd> beoordelen · <kbd>←</kbd> <kbd>→</kbd> bladeren · <kbd>0</kbd> wissen · <kbd>/</kbd> zoeken</p>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="js/keuren.js?v=1"></script>
+</body>
+</html>

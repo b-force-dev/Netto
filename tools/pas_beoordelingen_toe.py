@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Verwerk beoordelingen van keuren.html in feiten/kandidaten/*.json.
+
+Gebruik: python tools/pas_beoordelingen_toe.py netto-beoordelingen-2026-12-15.json [--droog]
+
+afgekeurd  -> keuring.oordeel = afgekeurd
+oke        -> goedgekeurd, plezier 3
+goed       -> goedgekeurd, plezier 4
+fantastisch-> goedgekeurd, plezier 5
+Het oordeel van de eigenaar wint altijd van dat van het model; het oude
+modeloordeel blijft bewaard in keuring.model_oordeel.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DIR = ROOT / "feiten" / "kandidaten"
+PLEZIER = {"oke": 3, "goed": 4, "fantastisch": 5}
+
+
+def load(path: Path):
+    raw = path.read_bytes()
+    data = json.loads(raw.decode("utf-8"))
+    questions = data if isinstance(data, list) else data.get("questions") or next(v for v in data.values() if isinstance(v, list))
+    return data, questions, b"\r\n" in raw
+
+
+def save(path: Path, data, crlf: bool) -> None:
+    out = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    if crlf:
+        out = out.replace("\n", "\r\n")
+    path.write_bytes(out.encode("utf-8"))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("export")
+    ap.add_argument("--droog", action="store_true", help="alleen tonen, niets schrijven")
+    args = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    items = json.loads(Path(args.export).read_text(encoding="utf-8"))["beoordelingen"]
+    per_file: dict[str, list[dict]] = {}
+    for it in items:
+        stem, _, qid = it["vraag_id"].partition("/")
+        per_file.setdefault(stem, []).append({**it, "id": qid})
+
+    changed = missing = 0
+    for stem, its in sorted(per_file.items()):
+        path = DIR / f"{stem}.json"
+        if not path.exists():
+            print(f"ONTBREEKT: {path.name}")
+            missing += len(its)
+            continue
+        data, questions, crlf = load(path)
+        by_id = {q["id"]: q for q in questions}
+        for it in its:
+            q = by_id.get(it["id"])
+            if not q:
+                print(f"ONTBREEKT: {stem}/{it['id']}")
+                missing += 1
+                continue
+            k = q.setdefault("keuring", {})
+            k.setdefault("model_oordeel", {"oordeel": k.get("oordeel"), "plezier": k.get("plezier")})
+            k["oordeel"] = "afgekeurd" if it["oordeel"] == "afgekeurd" else "goedgekeurd"
+            if it["oordeel"] in PLEZIER:
+                k["plezier"] = PLEZIER[it["oordeel"]]
+            k["eigenaar"] = {"oordeel": it["oordeel"], "opmerking": it.get("opmerking", ""), "op": (it.get("op") or "")[:10]}
+            changed += 1
+            print(f"{it['oordeel']:>11}  {stem}/{it['id']}")
+        if not args.droog:
+            save(path, data, crlf)
+    print(f"\n{changed} verwerkt, {missing} niet gevonden{' (droog, niets geschreven)' if args.droog else ''}.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
