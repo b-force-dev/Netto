@@ -15,7 +15,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Royal Museums Greenwich: \"15 April 1912 - 02.20: Titanic foundered\"",
       "explanation_en": "The ship struck an iceberg on 14 April 1912 and sank in the early hours of 15 April.",
-      "explanation_nl": "Het schip raakte op 14 april 1912 een ijsberg en zonk in de vroege ochtend van 15 april."
+      "explanation_nl": "Het schip raakte op 14 april 1912 een ijsberg en zonk in de vroege ochtend van 15 april.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "15 April 1912 - 02.20: Titanic foundered",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Jaartal staat exact in de tijdlijn van Royal Museums Greenwich. Titanic is wereldberoemd; het jaartal is redelijk bekend, dus geen topschatting.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "canal-suez-opened-1869",
@@ -29,7 +37,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Suez Canal): \"opened on 17 November 1869 as a single-lane waterway\"",
       "explanation_en": "The canal links the Mediterranean Sea to the Red Sea through Egypt.",
-      "explanation_nl": "Het kanaal verbindt de Middellandse Zee met de Rode Zee door Egypte."
+      "explanation_nl": "Het kanaal verbindt de Middellandse Zee met de Rode Zee door Egypte.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the canal opened on 17 November 1869 as a single-lane waterway",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Exact 1869 in de bron. Wereldberoemd kanaal met een getal dat mensen niet precies kennen.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "canal-panama-opened-1914",
@@ -43,7 +59,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Panama Canal): \"opened on 15 August 1914\"",
       "explanation_en": "The canal cuts across the narrowest part of the Isthmus of Panama.",
-      "explanation_nl": "Het kanaal doorsnijdt het smalste deel van de landengte van Panama."
+      "explanation_nl": "Het kanaal doorsnijdt het smalste deel van de landengte van Panama.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Canal began operations on 15 August, 1914.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "1914 staat in de bron. Bekend kanaal; het jaartal is voor veel mensen redelijk bekend.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-idealx-first-voyage-1956",
@@ -57,7 +81,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (SS Ideal X): \"on 26 April 1956, the Ideal X carried 58 containers from Port Newark, New Jersey, to Port of Houston, Texas\"",
       "explanation_en": "This voyage is seen as the start of commercial container shipping.",
-      "explanation_nl": "Deze reis geldt als het begin van de commerciële containervaart."
+      "explanation_nl": "Deze reis geldt als het begin van de commerciële containervaart.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "on 26 April 1956, the Ideal X carried 58 containers from Port Newark, New Jersey, to Port of Houston, Texas",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt, maar de Ideal X is geen schip dat een gewone Europeaan kent. Volgens de eigenaar: afkeuren.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "sub-uss-nautilus-launched-1954",
@@ -71,7 +103,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (USS Nautilus): \"Launched 21 January 1954\"",
       "explanation_en": "The Nautilus was the first submarine to run on nuclear power.",
-      "explanation_nl": "De Nautilus was de eerste onderzeeër die op kernenergie voer."
+      "explanation_nl": "De Nautilus was de eerste onderzeeër die op kernenergie voer.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Launched 21 January 1954",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Klopt, maar de USS Nautilus is geen Titanic-niveau schip; te onbekend voor een breed publiek.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-titanic-boilers-doubleended-24",
@@ -85,7 +125,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Titanic): \"29 boilers, 24 of which were double-ended and five single-ended\"",
       "explanation_en": "Most of the Titanic’s boilers were double-ended to save space and increase power.",
-      "explanation_nl": "De meeste ketels van de Titanic waren dubbelwerkend om ruimte te besparen en meer kracht te leveren."
+      "explanation_nl": "De meeste ketels van de Titanic waren dubbelwerkend om ruimte te besparen en meer kracht te leveren.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "29 boilers, 24 of which were double-ended and five single-ended",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Te technisch (dubbelwerkende ketels) en lijkt te veel op de andere ketelvraag.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-titanic-lifeboat-capacity-1178",
@@ -99,7 +147,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Sinking of the Titanic): \"the ship was equipped with only twenty lifeboats, including four collapsible lifeboats\" (together capacity 1,178 as stated in sources)",
       "explanation_en": "The lifeboats together could hold 1,178 people, far below the number on board.",
-      "explanation_nl": "De reddingsboten konden samen 1178 mensen bergen, veel te weinig voor iedereen aan boord."
+      "explanation_nl": "De reddingsboten konden samen 1178 mensen bergen, veel te weinig voor iedereen aan boord.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Titanic had a total of 20 lifeboats; de opgegeven bron noemt geen 1.178",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "1.178 staat niet in de opgegeven bron (Sinking of the Titanic); die noemt alleen 20 reddingsboten en capaciteiten per boot. Niet exact in de bron.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-titanic-funnels-4",
@@ -113,7 +169,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Titanic): \"Standing above the decks were four funnels, each painted in the White Star buff with black tops; only three were functional\"",
       "explanation_en": "Only three funnels were used for smoke; the fourth was mainly for ventilation and looks.",
-      "explanation_nl": "Alleen drie schoorstenen voerden rook af; de vierde diende vooral voor ventilatie en het uiterlijk."
+      "explanation_nl": "Alleen drie schoorstenen voerden rook af; de vierde diende vooral voor ventilatie en het uiterlijk.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Standing above the decks were four funnels, each painted in the White Star buff with black tops; only three were functional",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Klopt, maar 4 is een te klein en te makkelijk antwoord.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-titanic-compartments-16",
@@ -127,7 +191,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Titanic): \"The interiors of the Olympic-class ships were subdivided into 16 primary compartments divided by 15 bulkheads\"",
       "explanation_en": "The bulkheads helped the ship stay afloat even when some compartments flooded.",
-      "explanation_nl": "De schotten hielpen het schip drijvend te blijven toen sommige compartimenten volliepen."
+      "explanation_nl": "De schotten hielpen het schip drijvend te blijven toen sommige compartimenten volliepen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "subdivided into 16 primary compartments divided by 15 bulkheads",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te technisch en al de vierde Titanic-vraag; de eigenaar wil er 2-3 houden.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-titanic-height-bridge-32m",
@@ -141,7 +213,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Titanic): \"the ship's total height, measured from the base of the keel to the top of the bridge, was 104 feet (32 m)\"",
       "explanation_en": "That height is about the same as a ten-storey building.",
-      "explanation_nl": "Die hoogte is ongeveer gelijk aan een gebouw van tien verdiepingen."
+      "explanation_nl": "Die hoogte is ongeveer gelijk aan een gebouw van tien verdiepingen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The ship's total height, measured from the base of the keel to the top of the bridge, was 104 ft (32 m).",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Exact 32 m in de bron. Verrassend getal bij een wereldberoemd schip. Let op: eenheid staat achteraan ('in meter'); eigenaar wil liever 'Hoeveel meter ...'.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-titanic-boilers-29",
@@ -155,7 +235,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Titanic): \"Titanic was powered by steam produced in 29 boilers\"",
       "explanation_en": "Most were double-ended boilers that helped power the ship’s huge engines.",
-      "explanation_nl": "De meeste waren ketels met twee vuurhaarden die de grote motoren aandreven."
+      "explanation_nl": "De meeste waren ketels met twee vuurhaarden die de grote motoren aandreven.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Titanic was powered by steam produced in 29 boilers",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Te technisch en saai, en dubbelt met de dubbelwerkende-ketelvraag.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-titanic-wreck-depth-3800m",
@@ -169,7 +257,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Wreck of the Titanic): \"the wreckage was found at a depth of about 12,500 feet (3,800 metres)\"",
       "explanation_en": "The wreck lies on the seabed in the North Atlantic, far below the surface.",
-      "explanation_nl": "Het wrak ligt op de zeebodem in de Noord-Atlantische Oceaan, ver onder de oppervlakte."
+      "explanation_nl": "Het wrak ligt op de zeebodem in de Noord-Atlantische Oceaan, ver onder de oppervlakte.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "lies at a depth of about 12,500 ft (3,800 m)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron zegt 'about' en 3.800 is een rond getal (2 significante cijfers). Afgekeurd volgens de regel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-carpathia-rescued-710",
@@ -183,7 +279,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Sinking of the Titanic): \"RMS Carpathia arrived about an hour and a half after the sinking and rescued all of the 710 survivors by 09:15 on 15 April\"",
       "explanation_en": "The Carpathia reached the lifeboats in the early morning after the sinking.",
-      "explanation_nl": "De Carpathia bereikte de reddingsboten in de vroege ochtend na het zinken."
+      "explanation_nl": "De Carpathia bereikte de reddingsboten in de vroege ochtend na het zinken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Carpathia arrived about an hour and a half after the sinking and rescued all of the 710 survivors by 09:15 on 15 April.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Exact 710 in de bron. Titanic-verhaal met een verrassend aantal.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-titanic-propellers-3",
@@ -197,7 +301,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Titanic): \"Titanic was powered by three main engines—two reciprocating four-cylinder... and one centrally placed low-pressure Parsons turbine—each driving a propeller\"",
       "explanation_en": "Two propellers were driven by reciprocating engines and one by a turbine.",
-      "explanation_nl": "Twee schroeven werden aangedreven door zuigermotoren en één door een turbine."
+      "explanation_nl": "Twee schroeven werden aangedreven door zuigermotoren en één door een turbine.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three main engines ... each driving a propeller",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Antwoord 3 is te klein en daarmee te makkelijk.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "canal-panama-length-82km",
@@ -211,7 +323,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Panama Canal): \"an artificial 82-kilometer (51-mile) waterway in Panama\"",
       "explanation_en": "The canal links the Atlantic Ocean to the Pacific Ocean across Panama.",
-      "explanation_nl": "Het kanaal verbindt de Atlantische Oceaan met de Stille Oceaan door Panama."
+      "explanation_nl": "Het kanaal verbindt de Atlantische Oceaan met de Stille Oceaan door Panama.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "an artificial 82 km waterway in Panama",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Exact 82 km in de bron (infobox length_km = 82). Verrassend, want mensen schatten het kanaal vaak langer. Let op: eenheid staat achteraan ('in kilometer').",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "canal-panama-original-lock-chambers-6",
@@ -225,7 +345,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Panama Canal): \"Gatun Locks 3 chambers, Pedro Miguel Locks 1 chamber, Miraflores Locks 2 chambers\"",
       "explanation_en": "Ships are lifted and lowered in steps through these lock chambers.",
-      "explanation_nl": "Schepen worden in stappen op en neer gebracht door deze sluiskamers."
+      "explanation_nl": "Schepen worden in stappen op en neer gebracht door deze sluiskamers.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Gatun Locks ... three-stage flight; single-stage Pedro Miguel Lock; two-stage Miraflores Locks",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt 3 + 1 + 2 kamers, maar niet letterlijk 6; 6 is zelf opgeteld. Bovendien klein en technisch.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "canal-panama-neopanamax-lock-width-55m",
@@ -239,7 +367,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Panama Canal expansion project): \"the new lock chambers are 427 m (1,401 ft) long, 55 m (180 ft) wide, and 18 m (60 ft) deep\"",
       "explanation_en": "These wider locks allow much larger container ships to pass through.",
-      "explanation_nl": "Deze bredere sluizen laten veel grotere containerschip door."
+      "explanation_nl": "Deze bredere sluizen laten veel grotere containerschip door.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "de opgegeven bron noemt geen 55 m (alleen oude sluizen 110 ft breed en kanalen van 218 m)",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De opgegeven bron (Panama Canal expansion project) noemt geen 55 m. Getal niet in de bron.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "canal-panama-neopanamax-lock-length-427m",
@@ -253,7 +389,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Panama Canal expansion project): \"the new lock chambers are 427 m (1,401 ft) long, 55 m (180 ft) wide, and 18 m (60 ft) deep\"",
       "explanation_en": "The long chambers can hold some of the largest cargo ships in the world.",
-      "explanation_nl": "De lange sluiskamers kunnen enkele van de grootste vrachtschepen ter wereld bevatten."
+      "explanation_nl": "De lange sluiskamers kunnen enkele van de grootste vrachtschepen ter wereld bevatten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "de opgegeven bron noemt geen 427 m",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De opgegeven bron noemt geen 427 m. Getal niet in de bron.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "canal-suez-locks-0",
@@ -267,7 +411,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Suez Canal): \"designed by Alois Negrelli without locks; seawater flows freely through it\"",
       "explanation_en": "The canal is at sea level, so ships pass through without being raised or lowered.",
-      "explanation_nl": "Het kanaal ligt op zeeniveau, dus schepen varen erdoor zonder op of neer te worden gebracht."
+      "explanation_nl": "Het kanaal ligt op zeeniveau, dus schepen varen erdoor zonder op of neer te worden gebracht.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "|locks = None",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Feit klopt (geen sluizen), maar antwoord 0 kan niet in een puzzel: de puzzelmaker slaat antwoorden <= 0 over. Daarom afgekeurd.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-great-eastern-length-211m",
@@ -281,7 +433,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (SS Great Eastern): \"Length 692 ft (211 m)\"",
       "explanation_en": "When launched in 1858, she was the largest ship in the world.",
-      "explanation_nl": "Bij de tewaterlating in 1858 was zij het grootste schip ter wereld."
+      "explanation_nl": "Bij de tewaterlating in 1858 was zij het grootste schip ter wereld.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Length 692 ft (211 m)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Klopt, maar de Great Eastern is geen schip dat een gewone Europeaan kent.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-great-eastern-passengers-4000",
@@ -295,7 +455,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (SS Great Eastern): \"capacity to carry 4,000 passengers from England to Australia\"",
       "explanation_en": "She was designed to sail long distances without refuelling.",
-      "explanation_nl": "Zij was ontworpen om lange afstanden te varen zonder te bunkeren."
+      "explanation_nl": "Zij was ontworpen om lange afstanden te varen zonder te bunkeren.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "capacity = 4,000 passengers",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Onbekend schip en een rond getal (4.000) zonder verrassing.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-great-eastern-masts-6",
@@ -309,7 +477,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (SS Great Eastern): \"She had six masts\"",
       "explanation_en": "She used both steam power and sails on her long voyages.",
-      "explanation_nl": "Zij gebruikte bij lange reizen zowel stoomkracht als zeilen."
+      "explanation_nl": "Zij gebruikte bij lange reizen zowel stoomkracht als zeilen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Category: Six-masted ships (geen letterlijke zin in de tekst)",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Onbekend schip; 6 is klein en de beweerde bronzin 'She had six masts' staat niet in het artikel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ship-idealx-containers-58",
@@ -323,7 +499,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (SS Ideal X): \"carried 58 containers from Port Newark, New Jersey, to Port of Houston, Texas\"",
       "explanation_en": "That 1956 trip is seen as the start of modern container shipping.",
-      "explanation_nl": "Die reis in 1956 geldt als het begin van de moderne containervaart."
+      "explanation_nl": "Die reis in 1956 geldt als het begin van de moderne containervaart.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the Ideal X carried 58 containers from Port Newark, New Jersey, to Port of Houston, Texas",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Klopt, maar onbekend schip; 58 is voor een breed publiek niet boeiend.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "canal-panama-us-years-10",
@@ -337,7 +521,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Panama Canal): \"The United States took over the project in 1904 and opened the canal in 1914\"",
       "explanation_en": "The United States took control in 1904 and the canal opened in 1914.",
-      "explanation_nl": "De Verenigde Staten namen in 1904 de leiding over en het kanaal opende in 1914."
+      "explanation_nl": "De Verenigde Staten namen in 1904 de leiding over en het kanaal opende in 1914.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The US formally took control of the canal property on 4 May 1904; construction of the canal was completed in 1914",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "10 is zelf uitgerekend (1904-1914); de bron noemt het getal 10 niet.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "canal-suez-to-panama-years-45",
@@ -351,7 +543,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Suez Canal): \"opened on 17 November 1869\"; Wikipedia (Panama Canal): \"opened on 15 August 1914\"",
       "explanation_en": "The Suez Canal opened in 1869 and the Panama Canal opened in 1914.",
-      "explanation_nl": "Het Suezkanaal opende in 1869 en het Panamakanaal opende in 1914."
+      "explanation_nl": "Het Suezkanaal opende in 1869 en het Panamakanaal opende in 1914.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Suez: opened on 17 November 1869; Panama: began operations on 15 August 1914",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "45 is zelf uitgerekend uit twee jaartallen; de opgegeven bron (Suez) noemt het niet.",
+        "gekeurd_op": "2026-12-15"
+      }
     }
   ],
   "puzzles": []
