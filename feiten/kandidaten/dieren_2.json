@@ -1,0 +1,464 @@
+{
+  "theme": "Dieren, deel 2 — bekende dieren",
+  "checked_on": "2026-12-14",
+  "source_note": "Gezocht door Codex; nog niet gekeurd.",
+  "questions": [
+    {
+      "id": "olifant-kalfgewicht",
+      "question_en": "How many kilograms did the Asian elephant calf Linh Mai weigh at birth?",
+      "question_nl": "Hoeveel kilo woog het Aziatische olifantenkalf Linh Mai bij de geboorte?",
+      "answer": 140,
+      "unit": "kg",
+      "category": "dieren",
+      "why_uncertain": "Een pasgeboren olifant is al zwaar, maar het precieze geboortegewicht is lastig te raden.",
+      "source_url": "https://nationalzoo.si.edu/animals/asian-elephant-faqs",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Smithsonian's National Zoo: \"Newborn Asian elephants weigh between 150 and 350 pounds (68 to 158 kilograms). Linh Mai weighed 308 pounds (140 kilograms) and measured 38.5 inches tall at birth.\"",
+      "explanation_en": "Linh Mai weighed 140 kilograms at birth, within the Smithsonian's stated range for newborn Asian elephants.",
+      "explanation_nl": "Linh Mai woog bij de geboorte 140 kilo, binnen de bandbreedte die het Smithsonian noemt voor pasgeboren Aziatische olifanten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Newborn Asian elephants weigh between 150 and 350 pounds (68 to 158 kilograms). Linh Mai weighed 308 pounds (140 kilograms) and measured 38.5 inches tall at birth.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend dier en een verrassend geboortegewicht.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "olifant-water",
+      "question_en": "How many litres of water may an Asian elephant need per day in the wild?",
+      "question_nl": "Hoeveel liter water kan een Aziatische olifant in het wild per dag nodig hebben?",
+      "answer": 189,
+      "unit": "liter per dag",
+      "category": "dieren",
+      "why_uncertain": "Een olifant is enorm, maar weinig mensen weten hoeveel water zo'n dier drinkt.",
+      "source_url": "https://nationalzoo.si.edu/animals/asian-elephant",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Smithsonian's National Zoo: \"Therefore, they must consume great amounts of food, about 165 to 330 pounds (74 to 150 kilograms) per day and about 50 gallons (189 liters) of water per day in the wild.\"",
+      "explanation_en": "The zoo gives the water figure for wild elephants, alongside their daily food intake.",
+      "explanation_nl": "De dierentuin noemt dit waterverbruik voor wilde olifanten, naast hun dagelijkse voedselhoeveelheid.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Therefore, they must consume great amounts of food, about 165 to 330 pounds (74 to 150 kilograms) per day and about 50 gallons (189 liters) of water per day in the wild.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Goed brongetal; de bron zegt about, maar 189 is geen rond getal.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "olifant-slurf-fascikels",
+      "question_en": "How many muscle fascicles run through an elephant's trunk?",
+      "question_nl": "Hoeveel spierbundeltjes lopen er door de slurf van een olifant?",
+      "answer": 150000,
+      "unit": "spierbundeltjes",
+      "category": "dieren",
+      "why_uncertain": "Een slurf lijkt één spier, maar bestaat uit een verbazingwekkend groot aantal bundeltjes.",
+      "source_url": "https://animals.sandiegozoo.org/animals/elephant",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "San Diego Zoo: \"There are eight major muscles on each side of the trunk and 150,000 muscle fascicles (portions of muscles) throughout the entire trunk.\"",
+      "explanation_en": "Those fascicles help the trunk handle both tree trunks and single pieces of straw.",
+      "explanation_nl": "Dankzij die bundeltjes kan de slurf zowel boomstammen als losse strootjes hanteren.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "There are eight major muscles on each side of the trunk and 150,000 muscle fascicles (portions of muscles) throughout the entire trunk.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Technische term en een saai anatomisch weetje voor een breed publiek.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "giraf-tong",
+      "question_en": "How many centimetres long can a giraffe's tongue grow?",
+      "question_nl": "Hoeveel centimeter lang kan de tong van een giraf worden?",
+      "answer": 45,
+      "unit": "cm",
+      "category": "dieren",
+      "why_uncertain": "Een giraf heeft een lange nek, maar zijn tong is ook opvallend lang.",
+      "source_url": "https://www.zooplanckendael.be/en/animal/giraffe",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Zoo Antwerpen: \"Their tongue can grow up to 45 centimetres long and is exceptionally strong and tough.\"",
+      "explanation_en": "Its tough tongue helps a giraffe pick leaves from thorny branches.",
+      "explanation_nl": "Met die stevige tong plukt een giraf bladeren tussen scherpe doorns vandaan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Their tongue can grow up to 45 centimetres long and is exceptionally strong and tough.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekende giraf, verrassend lang; 45 cm is een schatbaar getal.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "giraf-voedsel",
+      "question_en": "How many kilograms of food can an adult male giraffe eat daily?",
+      "question_nl": "Hoeveel kilo voedsel kan een volwassen mannetjesgiraf per dag eten?",
+      "answer": 34,
+      "unit": "kg per dag",
+      "category": "dieren",
+      "why_uncertain": "Giraffen eten bladeren hoog in bomen, waardoor hun dagelijkse hoeveelheid moeilijk te raden is.",
+      "source_url": "https://www.zooplanckendael.be/en/animal/giraffe",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Zoo Antwerpen: \"An adult male can eat up to 34 kilograms of food per day.\"",
+      "explanation_en": "A giraffe's menu is mainly leaves, with acacia leaves among its favourites.",
+      "explanation_nl": "Het menu van een giraf bestaat vooral uit bladeren, waaronder die van acacia's.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "An adult male can eat up to 34 kilograms of food per day.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijk brongetal en bekende diersoort.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "blauwe-vinvis-duikduur",
+      "question_en": "How many minutes did the longest recorded blue whale dive last?",
+      "question_nl": "Hoeveel minuten duurde de langste gemeten duik van een blauwe vinvis?",
+      "answer": 36,
+      "unit": "minuten",
+      "category": "dieren",
+      "why_uncertain": "Een blauwe vinvis haalt adem aan het wateroppervlak, maar kan lang onder water blijven.",
+      "source_url": "https://nammco.no/blue-whale/",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "NAMMCO: \"Generally, the blue whale stays under water for 8–15 minutes at a time (Øien 2019). However, diving times of up to 36 minutes have also been documented.\"",
+      "explanation_en": "Most blue whale dives last 8 to 15 minutes, but longer dives have been documented.",
+      "explanation_nl": "De meeste duiken van blauwe vinvissen duren 8 tot 15 minuten, maar langere duiken zijn ook gemeten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Generally, the blue whale stays under water for 8–15 minutes at a time (Øien 2019). However, diving times of up to 36 minutes have also been documented.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekende diersoort en verrassende, gedocumenteerde duikduur.",
+        "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang duurde de langste gedocumenteerde duik van een blauwe vinvis?",
+        "herschreven_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "giraf-slaap",
+      "question_en": "How many minutes does a giraffe usually sleep standing at a time?",
+      "question_nl": "Hoeveel minuten slaapt een giraf meestal staand achter elkaar?",
+      "answer": 10,
+      "unit": "minuten",
+      "category": "dieren",
+      "why_uncertain": "Mensen verwachten dat een groot zoogdier urenlang slaapt, niet in zulke korte stukjes.",
+      "source_url": "https://www.aucklandzoo.co.nz/animals/giraffe",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Auckland Zoo: \"Giraffe usually sleep standing up for only 10 minutes at a time.\"",
+      "explanation_en": "Giraffes take short sleep breaks, often while standing.",
+      "explanation_nl": "Giraffen nemen korte slaapmomenten, vaak terwijl ze staan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Giraffe usually sleep standing up for only 10 minutes at a time.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekende giraf en een verrassend korte slaapbeurt.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "blauwe-vinvis-voedsel",
+      "question_en": "How many kilograms of food can a blue whale eat in one day?",
+      "question_nl": "Hoeveel kilo voedsel kan een blauwe vinvis op één dag eten?",
+      "answer": 3600,
+      "unit": "kg per dag",
+      "category": "dieren",
+      "why_uncertain": "Krill is piepklein, dus het is moeilijk te bedenken hoeveel een walvis ervan eet.",
+      "source_url": "https://nammco.no/blue-whale/",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "NAMMCO: \"Blue whales can consume up to 3,600 kg of food per day, constituting about 40 million individual krill.\"",
+      "explanation_en": "That much food can amount to about 40 million individual krill.",
+      "explanation_nl": "Die hoeveelheid voedsel kan neerkomen op ongeveer 40 miljoen krilldiertjes.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Blue whales can consume up to 3,600 kg of food per day, constituting about 40 million individual krill.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: up to staat bij het ronde getal 3.600.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "blauwe-vinvis-hartslag",
+      "question_en": "How low did a blue whale's heart rate fall during a dive, in beats per minute?",
+      "question_nl": "Hoe laag daalde de hartslag van een duikende blauwe vinvis, per minuut?",
+      "answer": 2,
+      "unit": "slagen per minuut",
+      "category": "dieren",
+      "why_uncertain": "Een walvis is zo groot dat mensen zelden denken aan hoe langzaam zijn hart kan slaan.",
+      "source_url": "https://repository.library.noaa.gov/view/noaa/29090",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Wetenschappelijke studie via NOAA: \"Heart rates during dives were typically 4 to 8 beats min(-1) (bpm) and as low as 2 bpm, while after-dive surface heart rates were 25 to 37 bpm, near the estimated maximum heart rate possible.\"",
+      "explanation_en": "After deep dives, the measured surface rate rose as high as 37 beats per minute.",
+      "explanation_nl": "Na diepe duiken liep de gemeten hartslag aan het oppervlak op tot 37 slagen per minuut.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Heart rates during dives were typically 4 to 8 beats min(-1) (bpm) and as low as 2 bpm, while after-dive surface heart rates were 25 to 37 bpm, near the estimated maximum heart rate possible.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Exacte meetwaarde bij een bekende diersoort; wat wetenschappelijk, maar goed te begrijpen. Nacontrole Claude: afgekeurd (te klein antwoord of tweede vraag over hetzelfde dier).",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "keizerspinguin-duikduur",
+      "question_en": "How many minutes did the longest recorded emperor penguin dives last?",
+      "question_nl": "Hoeveel minuten duurden de langste gemeten duiken van keizerspinguïns?",
+      "answer": 22,
+      "unit": "minuten",
+      "category": "dieren",
+      "why_uncertain": "Een pinguïn lijkt vooral een wandelvogel, maar onder water kan hij lang zijn adem inhouden.",
+      "source_url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/how-deep-can-they-dive/",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Australian Antarctic Program: \"Among many thousands of dives we recorded two that lasted 22 minutes!\"",
+      "explanation_en": "Researchers recorded two such dives among thousands of emperor penguin dives.",
+      "explanation_nl": "Onderzoekers maten twee van zulke duiken tussen duizenden duiken van keizerspinguïns.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Among many thousands of dives we recorded two that lasted 22 minutes!",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkenbare pinguin; de bron noemt twee duiken van precies 22 minuten.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "gentoo-snelheid",
+      "question_en": "How fast can a gentoo penguin swim, in kilometres per hour?",
+      "question_nl": "Hoe snel kan een gentoo-pinguïn zwemmen, in kilometer per uur?",
+      "answer": 36,
+      "unit": "km/h",
+      "category": "dieren",
+      "why_uncertain": "Een pinguïn waggelt op het land, maar is in het water juist erg snel.",
+      "source_url": "https://www.visitsealife.com/sydney/information/news/top-ten-facts-about-our-cheekiest-penguin-species-the-gentoo-penguin/",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "SEA LIFE Sydney: \"Gentoo Penguins are capable of reaching speeds of 36km/h - making them the fastest swimmers among the seventeen species of penguins!\"",
+      "explanation_en": "Gentoo penguins are described as the fastest-swimming penguin species.",
+      "explanation_nl": "Gentoo-pinguïns gelden als de snelste zwemmers onder de pinguïnsoorten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Gentoo Penguins are capable of reaching speeds of 36km/h - making them the fastest swimmers among the seventeen species of penguins!",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De gentoo-pinguin is voor een gewone Europeaan te onbekend.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "honingbij-ogen",
+      "question_en": "How many eyes does a honey bee have?",
+      "question_nl": "Hoeveel ogen heeft een honingbij?",
+      "answer": 5,
+      "unit": "ogen",
+      "category": "dieren",
+      "why_uncertain": "De drie kleine ogen zijn lastig te zien, dus veel mensen tellen alleen de twee grote.",
+      "source_url": "https://ask.ifas.ufl.edu/publication/4H419/pdf#page=9",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "University of Florida IFAS: \"At a quick glance, it looks as though honey bees have only two eyes, but a closer look will reveal five eyes!\"",
+      "explanation_en": "A honey bee has two compound eyes and three small simple eyes called ocelli.",
+      "explanation_nl": "Een honingbij heeft twee facetogen en drie kleine enkelvoudige ogen, ocelli genoemd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "At a quick glance, it looks as though honey bees have only two eyes, but a closer look will reveal five eyes!",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend dier en verrassend, makkelijk te schatten antwoord.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "mier-kaakslag",
+      "question_en": "How many microseconds did a trap-jaw ant's average strike take?",
+      "question_nl": "Hoeveel microseconden duurde een gemiddelde kaakslag van een valkaakmier?",
+      "answer": 130,
+      "unit": "microseconden",
+      "category": "dieren",
+      "why_uncertain": "Een mier is piepklein, maar sommige soorten bewegen hun kaken razendsnel.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/16924120/",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "PubMed, onderzoek naar de valkaakmier Odontomachus bauri: \"During predatory strikes, O. bauri mandibles close at speeds ranging from 35 to 64 m.s-1 within an average duration of 0.13 ms, far surpassing the speeds of other documented ballistic predatory appendages in the animal kingdom.\"",
+      "explanation_en": "The study's 0.13 milliseconds equal 130 microseconds.",
+      "explanation_nl": "De 0,13 milliseconde uit de studie is gelijk aan 130 microseconden.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "During predatory strikes, O. bauri mandibles close at speeds ranging from 35 to 64 m.s-1 within an average duration of 0.13 ms, far surpassing the speeds of other documented ballistic predatory appendages in the animal kingdom.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Te technisch en de microseconden zijn voor een breed publiek lastig te schatten.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "paard-sampson-gewicht",
+      "question_en": "How many kilograms did Sampson, the heaviest horse ever measured, weigh?",
+      "question_nl": "Hoeveel kilogram woog Sampson, het zwaarste paard ooit gemeten?",
+      "answer": 1524,
+      "unit": "kg",
+      "category": "dieren",
+      "why_uncertain": "Sampson was uitzonderlijk groot, maar zijn historische gewicht is niet algemeen bekend.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/70453-tallest-horse-ever",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Guinness World Records: \"This horse, foaled in 1846, measured 21.25 hands or 2.19 m (7 ft 2.5 in) in 1850 and was later said to have weighed 1,524 kg (3,359 lb).\"",
+      "explanation_en": "The source notes that this weight was later reported for Sampson.",
+      "explanation_nl": "De bron vermeldt dat dit gewicht later over Sampson werd gemeld.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "This horse, foaled in 1846, measured 21.25 hands or 2.19 m (7 ft 2.5 in) in 1850 and was later said to have weighed 1,524 kg (3,359 lb).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Paarden zijn bekend; bron formuleert terecht dat het gewicht later zo werd gemeld.",
+        "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilo zou het Shire-paard Sampson later hebben gewogen?",
+        "herschreven_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "hond-grootste-nest",
+      "question_en": "How many puppies were in the largest recorded dog litter?",
+      "question_nl": "Hoeveel puppy's zaten er in het grootste geregistreerde hondennest?",
+      "answer": 24,
+      "unit": "puppy's",
+      "category": "dieren",
+      "why_uncertain": "Een hondennest kan groot zijn, maar bijna twee dozijn puppy's klinkt ongelooflijk.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/largest-litter-dog",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Guinness World Records: \"The largest litter of puppies is 24, all of whom were born on 29 November 2004 to Tia, a Neapolitan mastiff, owned by Damian Ward (UK) and Anne Kellegher (Ireland) of Manea, Cambridgeshire, UK.\"",
+      "explanation_en": "All 24 puppies were born to Tia, a Neapolitan mastiff, in 2004.",
+      "explanation_nl": "Alle 24 puppy's werden in 2004 geboren bij Tia, een Napolitaanse mastiff.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The largest litter of puppies is 24, all of whom were born on 29 November 2004 to Tia, a Neapolitan mastiff, owned by Damian Ward (UK) and Anne Kellegher (Ireland) of Manea, Cambridgeshire, UK.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend dier en een verrassend grote worp.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "kat-creme-puff-leeftijd",
+      "question_en": "How old was Creme Puff, the oldest cat ever, in years?",
+      "question_nl": "Hoeveel jaar oud werd Creme Puff, de oudste kat ooit?",
+      "answer": 38,
+      "unit": "volle jaren",
+      "category": "dieren",
+      "why_uncertain": "Een kat kan oud worden, maar bijna vier decennia is uitzonderlijk.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/oldest-cat-ever",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Guinness World Records: \"The oldest cat ever is Creme Puff who was born on 3 August 1967 and lived until 6 August 2005 - an amazing 38 years and 3 days!\"",
+      "explanation_en": "Creme Puff lived for 38 years and three days in Austin, Texas.",
+      "explanation_nl": "Creme Puff leefde 38 jaar en drie dagen in Austin, Texas.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The oldest cat ever is Creme Puff who was born on 3 August 1967 and lived until 6 August 2005 - an amazing 38 years and 3 days!",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend huisdier en een opvallend hoge leeftijd.",
+        "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel volle jaren oud was Creme Puff toen ze stierf?",
+        "herschreven_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "kat-grootste-nest",
+      "question_en": "How many kittens were born in the largest recorded domestic-cat litter?",
+      "question_nl": "Hoeveel kittens werden geboren in het grootste geregistreerde nest huiskatten?",
+      "answer": 19,
+      "unit": "kittens",
+      "category": "dieren",
+      "why_uncertain": "Een nestje kittens is meestal klein, dus negentien klinkt als een enorme hoeveelheid.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/largest-litter-domestic-cat",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Guinness World Records: \"The largest litter of domestic cats was born on 7 August 1970 when a Burmese/Siamese cat belonging to V. Gane of Kingham, Oxfordshire, UK, gave birth to 19 kittens, four of which were stillborn.\"",
+      "explanation_en": "Four of the 19 kittens in that litter were stillborn.",
+      "explanation_nl": "Vier van de negentien kittens uit dat nest werden dood geboren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The largest litter of domestic cats was born on 7 August 1970 when a Burmese/Siamese cat belonging to V. Gane of Kingham, Oxfordshire, UK, gave birth to 19 kittens, four of which were stillborn.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekend huisdier en een verrassend groot nest; vraag is duidelijk over het aantal kittens.",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "koe-big-bertha-leeftijd",
+      "question_en": "How old was Big Bertha the cow in years?",
+      "question_nl": "Hoeveel jaar oud werd de koe Big Bertha?",
+      "answer": 48,
+      "unit": "volle jaren",
+      "category": "dieren",
+      "why_uncertain": "Een koe kan tientallen jaren oud worden, maar zo'n hoge leeftijd is zeldzaam.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/70843-oldest-cow-ever",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Guinness World Records: \"The oldest age recorded for a cow was 48 years and 9 months for Big Bertha (1944–93), a Dremon owned by Jerome O'Leary of Blackwatersbridge, Co. Kerry, Republic of Ireland.\"",
+      "explanation_en": "Big Bertha lived for 48 years and nine months in County Kerry, Ireland.",
+      "explanation_nl": "Big Bertha leefde 48 jaar en negen maanden in het Ierse graafschap Kerry.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The oldest age recorded for a cow was 48 years and 9 months for Big Bertha (1944–93), a Dremon owned by Jerome O'Leary of Blackwatersbridge, Co. Kerry, Republic of Ireland.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekend dier en precies antwoord: 48 volle jaren.",
+        "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel volle jaren oud werd de koe Big Bertha?",
+        "herschreven_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "koe-big-bertha-kalveren",
+      "question_en": "How many calves did the cow Big Bertha produce?",
+      "question_nl": "Hoeveel kalveren kreeg de koe Big Bertha?",
+      "answer": 39,
+      "unit": "kalveren",
+      "category": "dieren",
+      "why_uncertain": "Weinig mensen weten hoeveel kalveren een koe in haar leven kan krijgen.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/70831-most-prolific-cow",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Guinness World Records: \"The most prolific cow is Big Bertha (Ireland) who produced 39 calves, verified on 31 December 1993.\"",
+      "explanation_en": "Guinness verified Big Bertha's record on 31 December 1993.",
+      "explanation_nl": "Guinness bevestigde Big Bertha's record op 31 december 1993.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most prolific cow is Big Bertha (Ireland) who produced 39 calves, verified on 31 December 1993.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekend dier en opvallend aantal; de recordbron noemt het expliciet. Nacontrole Claude: afgekeurd (te klein antwoord of tweede vraag over hetzelfde dier).",
+        "gekeurd_op": "2026-12-15"
+      }
+    },
+    {
+      "id": "koe-smurf-melk",
+      "question_en": "How many kilograms of milk did the cow Smurf produce in her lifetime?",
+      "question_nl": "Hoeveel kilo melk produceerde de koe Smurf in haar leven?",
+      "answer": 216891,
+      "unit": "kg",
+      "category": "dieren",
+      "why_uncertain": "Een koe geeft elke dag melk, maar bijna niemand kent een levenslange totaalopbrengst.",
+      "source_url": "https://www.guinnessworldrecords.com/news/2023/8/udderly-amazing-smurf-the-cow-produced-record-amount-of-milk-756175",
+      "checked_on": "2026-12-14",
+      "evidence_nl": "Guinness World Records: \"Over the course of her life, Smurf yielded 216,891 kg (478,163 pounds) of milk.\"",
+      "explanation_en": "Smurf's lifetime total was more than 216 tonnes of milk.",
+      "explanation_nl": "Smurfs levenstotaal was meer dan 216 ton melk.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Over the course of her life, Smurf yielded 216,891 kg (478,163 pounds) of milk.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het levenslange totaal is enorm en moeilijk voor te stellen of te schatten.",
+        "gekeurd_op": "2026-12-15"
+      }
+    }
+  ],
+  "puzzles": []
+}

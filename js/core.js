@@ -2126,7 +2126,8 @@
   // Voeg eventueel `aliassen` toe voor andere schrijfwijzen of de Engelse naam.
   // Zie docs/begripsuitleg.md; activering per spelmodus staat los van deze lijst.
   const vraagBegrippen = [
-    { term: 'Parthenon', nl: 'Een oude Griekse tempel op de Akropolis in Athene.', en: 'An ancient Greek temple on the Acropolis in Athens.' }
+    { term: 'Parthenon', nl: 'Een oude Griekse tempel op de Akropolis in Athene.', en: 'An ancient Greek temple on the Acropolis in Athens.' },
+    { term: 'pronghorn', aliassen: ['gaffelbok'], nl: 'Een Noord-Amerikaans hoefdier dat op een antilope lijkt.', en: 'A North American hoofed animal that looks like an antelope.' }
   ];
   function maakBegrippenPatroon(begrippen) {
     const termen = begrippen.flatMap(begrip => [begrip.term, ...(begrip.aliassen || [])])
@@ -2189,15 +2190,16 @@
     begripTip.style.top = Math.max(12, boven) + 'px';
   }
 
-  function verrijkVraagBegrippen(label, vraag) {
+  function verrijkVraagBegrippen(label, vraag, weergave) {
     if (!label) return;
-    if (label.dataset.begripVraag === vraag && label.querySelector('.vraag-begrip')) return;
+    // Eerst de volledige zin vertalen; losse tekstfragmenten zijn geen vertaalsleutels.
+    // Puzzels tonen hun eigen Nederlandse tekst; die gaat dan voor.
+    const tekst = weergave || window.NettoI18n?.t(vraag) || vraag;
+    if (label.dataset.begripVraag === tekst && label.querySelector('.vraag-begrip')) return;
     if (label.dataset.begripVraag) {
       label.removeAttribute('data-i18n-skip');
       delete label.dataset.begripVraag;
     }
-    // Eerst de volledige zin vertalen; losse tekstfragmenten zijn geen vertaalsleutels.
-    const tekst = window.NettoI18n?.t(vraag) || vraag;
     const patroon = maakBegrippenPatroon(vraagBegrippen);
     if (!patroon) return;
     const fragment = document.createDocumentFragment();
@@ -2229,7 +2231,7 @@
     if (!einde) return;
     fragment.append(document.createTextNode(tekst.slice(einde)));
     label.setAttribute('data-i18n-skip', '');
-    label.dataset.begripVraag = vraag;
+    label.dataset.begripVraag = tekst;
     label.replaceChildren(fragment);
   }
 
@@ -2279,8 +2281,12 @@
           invoer.setAttribute('aria-describedby', ids.join(' '));
         }
       } else ondertekst?.remove();
-      // Deze proef blijft beperkt tot de Parthenon-vraag op het Daily-scherm.
+      // Begripsuitleg alleen in de Daily en Puzzels (niet in Race, Live of FtC).
       if (kaart.closest('#dailyQuestionView')) verrijkVraagBegrippen(kaart.querySelector('.q-label'), vraag || '');
+      else if (kaart.closest('#libraryQuestionList, #catalogusQuestionList')) {
+        const nl = puzzel['q' + (index + 1) + '_label_nl'];
+        verrijkVraagBegrippen(kaart.querySelector('.q-label'), vraag || '', nl ? statsCopy(nl, vraag || nl) : undefined);
+      }
       kaart.style.setProperty('--vraag-tint', `var(--puzzel-kleur-${kleurset}-${index + 1})`);
       kaart.style.setProperty('--vraag-menging', '78%');
       kaart.querySelector('.vraag-bron')?.remove();
