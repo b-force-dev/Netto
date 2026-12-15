@@ -54,8 +54,8 @@
     },
     {
       "id": "longest-pizza-2017",
-      "question_en": "How many centimetres long was the record pizza made in 2017?",
-      "question_nl": "Hoeveel centimeter lang was de recordpizza uit 2017?",
+      "question_en": "How many centimetres long is the longest pizza ever made?",
+      "question_nl": "Hoeveel centimeter lang is de langste pizza ooit gemaakt?",
       "answer": 193039,
       "unit": "centimetres",
       "category": "Pizza en records",
@@ -66,12 +66,17 @@
       "explanation_en": "More than 100 people worked on it for 54 hours.",
       "explanation_nl": "Meer dan honderd mensen werkten er 54 uur aan.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The longest pizza measures 1,930.39 m (6,333 ft 3.60 in), and was achieved by Pizzaovens.com, Venice Bakery, Orlando Foods, At-Pac, Sysco, TFX Non Stick, Capstone Scaffold Services, Scaffold Works, SoCal Gas, Tony Gemignani, Giulio Adriani, John Arena (all USA), and Italforni (Italy) in Fontana, California, USA, on 10 June 2017.",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Een herkenbaar gerecht met een record van bijna twee kilometer; omgerekend naar centimeter. Nacontrole eigenaar 15-12: afgekeurd, 193039 cm is niet voor te stellen.",
+        "opmerking": "Een herkenbaar gerecht met een record van bijna twee kilometer; omgerekend naar centimeter. Eigenaar 15-12: toch goed.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many centimetres long was the record pizza made in 2017?",
+        "nl": "Hoeveel centimeter lang was de recordpizza uit 2017?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -358,11 +363,11 @@
       "explanation_en": "The name combines Tobler with torrone, the Italian term for honey-almond nougat.",
       "explanation_nl": "De naam combineert Tobler met torrone, de Italiaanse term voor honing-amandelnougat.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "1908 — THEODOR TOBLER UND EMIL BAUMANN ERFINDEN DIE TOBLERONE",
         "bron_geopend": true,
         "plezier": 2,
-        "opmerking": "Toblerone is bekend, maar een jaartal is minder leuk om te schatten; de tijdlijn toont 1908. Nacontrole eigenaar 15-12: afgekeurd, Toblerone niet bekend genoeg.",
+        "opmerking": "Toblerone is bekend, maar een jaartal is minder leuk om te schatten; de tijdlijn toont 1908. Eigenaar 15-12: toch goed.",
         "gekeurd_op": "2026-12-15"
       }
     },
@@ -380,11 +385,11 @@
       "explanation_en": "The flavours include apple, pineapple and raspberry.",
       "explanation_nl": "De smaken zijn onder meer appel, ananas en framboos.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Unseren Klassiker die HARIBO Goldbären gibt es in sechs verschiedenen Geschmacksrichtungen: Himbeere (dunkelrot), Erdbeere (hellrot), Orange (orange), Zitrone (gelb), Ananas (weiß) und Apfel (grün).",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "De Goudberen zijn bekend; het precieze aantal smaken is te schatten. Nacontrole eigenaar 15-12: afgekeurd, antwoord te klein.",
+        "opmerking": "De Goudberen zijn bekend; het precieze aantal smaken is te schatten. Eigenaar 15-12: toch goed.",
         "gekeurd_op": "2026-12-15"
       }
     },
