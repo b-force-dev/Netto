@@ -15,7 +15,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"He also holds the record for tallest teenager ever (male) as he measured 2.45 m (8 ft 0.5 in) at the age of 17.\"",
       "explanation_en": "He had already passed 2.4 metres before adulthood.",
-      "explanation_nl": "Hij was al langer dan 2,4 meter voordat hij volwassen was."
+      "explanation_nl": "Hij was al langer dan 2,4 meter voordat hij volwassen was.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "He also holds the record for tallest teenager ever (male) as he measured 2.45 m (8 ft 0.5 in) at the age of 17.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "The tallest man ever page states: \"He also holds the record for tallest teenager ever (male) as he measured 2.45 m (8 ft 0.5 in) at the age of 17.\" Bekende recordhouder en een opvallende lengte; de eenheid staat in de vraag.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "wadlow-hand",
@@ -29,7 +37,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"Robert Wadlow (USA), the tallest man ever, had hands that measured 32.3 cm (12.75 in) from the wrist to the tip of his middle finger.\" Omgerekend: 323 mm.",
       "explanation_en": "His hand measurement ran from wrist to middle fingertip.",
-      "explanation_nl": "Zijn hand werd gemeten van pols tot het topje van zijn middelvinger."
+      "explanation_nl": "Zijn hand werd gemeten van pols tot het topje van zijn middelvinger.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Robert Wadlow (USA), the tallest man ever, had hands that measured 32.3 cm (12.75 in) from the wrist to the tip of his middle finger.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "32.3 cm staat exact in de opgegeven bron. Toch afgekeurd: deze vraag herhaalt dezelfde persoon en lichaamsmaten die al meerdere keren in deze set voorkomen.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "wadlow-feet",
@@ -43,7 +59,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"Robert Wadlow (USA, 1918 - 1940), the tallest ever man, wore US size 37AA shoes (UK size 36 or approximately a European size 75), equivalent to 47cm (18? in) long.\"",
       "explanation_en": "His shoes had to be specially made.",
-      "explanation_nl": "Zijn schoenen moesten speciaal voor hem worden gemaakt."
+      "explanation_nl": "Zijn schoenen moesten speciaal voor hem worden gemaakt.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Robert Wadlow (USA, 1918 - 1940), the tallest ever man, wore US size 37AA shoes (UK size 36 or approximately a European size 75), equivalent to 47cm (18? in) long.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "47 cm staat in de bron, maar dit is opnieuw een lichaamsmaat van Wadlow naast meerdere andere in deze set. De eenheid staat in de vraag.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "wadlow-armspan",
@@ -57,7 +81,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"His shoe size was a huge 37AA (47 cm long) giving him the largest feet ever, he had an arm span of 2.88 m (9ft 5.75 in)\"",
       "explanation_en": "His arm span was longer than many people are tall.",
-      "explanation_nl": "Zijn armspanwijdte was langer dan veel mensen zijn."
+      "explanation_nl": "Zijn armspanwijdte was langer dan veel mensen zijn.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "His shoe size was a huge 37AA (47 cm long) giving him the largest feet ever, he had an arm span of 2.88 m (9ft 5.75 in), and his hands - the largest hands ever - measured 32.4 cm (12.75 in) from the wrist to the tip of the middle finger.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "2.88 m staat in de bron, maar dit is opnieuw een lichaamsmaat van Wadlow naast meerdere andere in deze set. De eenheid staat in de vraag.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "wadlow-weight",
@@ -71,7 +103,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"Robert's greatest recorded weight was 222.71 kg (35 st 1 lb) on his 21st birthday\"",
       "explanation_en": "His greatest recorded weight was on his 21st birthday.",
-      "explanation_nl": "Zijn hoogste vastgelegde gewicht was op zijn 21e verjaardag."
+      "explanation_nl": "Zijn hoogste vastgelegde gewicht was op zijn 21e verjaardag.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Robert's greatest recorded weight was 222.71 kg (35 st 1 lb) on his 21st birthday.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt 222.71 kg, niet 222 kg als exact getal. Ook is dit opnieuw een lichaamsmaat van Wadlow naast meerdere andere in deze set.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "armstrong-nails",
@@ -85,7 +125,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"The longest fingernails on a pair of hands ever (female) belong to Diana Armstrong (USA) and measure 1,306.58 cm (42 ft 10.4 in), as verified in Minneapolis, Minnesota, USA, on 13 March 2022.\" Omgerekend: 13,065,800 micrometres.",
       "explanation_en": "Diana has not cut her nails since 1997.",
-      "explanation_nl": "Diana heeft haar nagels sinds 1997 niet meer geknipt."
+      "explanation_nl": "Diana heeft haar nagels sinds 1997 niet meer geknipt.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The longest fingernails on a pair of hands ever (female) belong to Diana Armstrong (USA) and measure 1,306.58 cm (42 ft 10.4 in), as verified in Minneapolis, Minnesota, USA, on 13 March 2022.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt 1,306.58 cm, maar de vraag zet dit om naar 13,065,800 micrometers. Dat getal is vrijwel niet voor te stellen; centimeters zouden een bruikbaardere maat zijn.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "sloser-moustache",
@@ -99,7 +147,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"The longest moustache is an ?English? style grown by Paul Slosar (USA) that measured 63.5 cm (2 ft 1 in) when submitted for competition in the US National Beard and Moustache Championships in Casper, Wyoming, on 12 November 2022.\" Omgerekend: 635 mm.",
       "explanation_en": "His moustache was measured at a beard and moustache championship.",
-      "explanation_nl": "Zijn snor werd gemeten bij een kampioenschap voor baarden en snorren."
+      "explanation_nl": "Zijn snor werd gemeten bij een kampioenschap voor baarden en snorren.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The longest moustache is an \"English\" style grown by Paul Slosar (USA) that measured 63.5 cm (2 ft 1 in) when submitted for competition in the US National Beard and Moustache Championships in Casper, Wyoming, on 12 November 2022.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "63.5 cm staat in de bron, maar de vraag gebruikt millimeters en Paul Slosar is voor een breed publiek weinig herkenbaar. De Engelse snorstijl maakt het ook minder toegankelijk.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "stoeberl-tongue",
@@ -113,7 +169,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"Nick has the world's longest tongue (male), measuring 10.1 cm (3.97 in).\"",
       "explanation_en": "Nick has even used his tongue to make art.",
-      "explanation_nl": "Nick heeft zijn tong zelfs gebruikt om kunst te maken."
+      "explanation_nl": "Nick heeft zijn tong zelfs gebruikt om kunst te maken.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Nick has the world's longest tongue (male), measuring 10.1 cm (3.97 in).",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt 10.1 cm; 10 cm is geen exact brongetal. Bovendien lijken deze tongmetingen sterk op de drie andere tongvragen in deze set.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "tapper-tongue",
@@ -127,7 +191,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"Longest tongue (female) - 9.75 cm (3.8 in) achieved by Chanel Tapper (USA) in California, USA on 29 September 2010.\" Omgerekend: 97,500 micrometres.",
       "explanation_en": "Chanel Tapper holds the female tongue-length record listed by Guinness.",
-      "explanation_nl": "Chanel Tapper houdt het vrouwelijke tonglengterecord dat Guinness vermeldt."
+      "explanation_nl": "Chanel Tapper houdt het vrouwelijke tonglengterecord dat Guinness vermeldt.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Longest tongue (female) - 9.75 cm (3.8 in) achieved by Chanel Tapper (USA) in California, USA on 29 September 2010.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De bronwaarde 9.75 cm is omgerekend naar micrometers; deze ongebruikelijke eenheid maakt het antwoord niet voorstelbaar. Ook sterk gelijkend op drie andere tongvragen.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "thompson-wide-tongue",
@@ -141,7 +213,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"Widest tongue (male) - 8.88 cm (3.49 in) achieved by Brian Thompson (USA) in La Ca?ada, California, USA, on 30 July 2018.\" Omgerekend: 88,800 micrometres.",
       "explanation_en": "This is a width record, separate from tongue length.",
-      "explanation_nl": "Dit is een breedterecord, los van tonglengte."
+      "explanation_nl": "Dit is een breedterecord, los van tonglengte.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Widest tongue (male) - 8.88 cm (3.49 in) achieved by Brian Thompson (USA) in La Ca?ada, California, USA, on 30 July 2018.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De bronwaarde 8.88 cm is omgerekend naar micrometers; deze ongebruikelijke eenheid maakt het antwoord niet voorstelbaar. Ook sterk gelijkend op drie andere tongvragen.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "barnes-tongue-circumference",
@@ -155,7 +235,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"Largest tongue circumference (male) - 12.19 cm (4.80 in) achieved by Dante Barnes (USA), in Battle Creek, Michigan, USA, on 24 December 2021.\" Omgerekend: 121,900 micrometres.",
       "explanation_en": "Guinness tracks tongue circumference as its own record category.",
-      "explanation_nl": "Guinness houdt tongomtrek bij als een aparte recordcategorie."
+      "explanation_nl": "Guinness houdt tongomtrek bij als een aparte recordcategorie.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Largest tongue circumference (male) - 12.19 cm (4.80 in) achieved by Dante Barnes (USA), in Battle Creek, Michigan, USA, on 24 December 2021.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De bronwaarde 12.19 cm is omgerekend naar micrometers; deze ongebruikelijke eenheid maakt het antwoord niet voorstelbaar. Ook sterk gelijkend op drie andere tongvragen.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "honeycutt-beard",
@@ -169,7 +257,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"It now measures 30 cm (11.81 in), officially breaking the world record for the longest beard on a living female.\"",
       "explanation_en": "Erin stopped shaving her beard after years of doing so several times daily.",
-      "explanation_nl": "Erin stopte met scheren nadat ze dat jarenlang meerdere keren per dag had gedaan."
+      "explanation_nl": "Erin stopte met scheren nadat ze dat jarenlang meerdere keren per dag had gedaan.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "It now measures 30 cm (11.81 in), officially breaking the world record for the longest beard on a living female.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "30 cm staat in de bron, maar als recordgetal is dit weinig verrassend. De baardlengte is bovendien eenvoudig voor te stellen en het antwoord is een rond getal.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "hotdogs-male",
@@ -183,7 +279,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"To secure the title, Joey managed to eat an impressive total number of 76 hot dogs at the event that took place in Coney Island, New York, USA.\"",
       "explanation_en": "Joey achieved the total at Nathan?s Hot Dog Eating Contest.",
-      "explanation_nl": "Joey behaalde dit aantal bij Nathan?s Hot Dog Eating Contest."
+      "explanation_nl": "Joey behaalde dit aantal bij Nathan?s Hot Dog Eating Contest.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "To secure the title, Joey managed to eat an impressive total number of 76 hot dogs at the event that took place in Coney Island, New York, USA.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "The source states: \"To secure the title, Joey managed to eat an impressive total number of 76 hot dogs at the event that took place in Coney Island, New York, USA.\" Een bekend soort wedstrijd met een verrassend hoog aantal; de eenheid staat in de vraag.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "hotdogs-female",
@@ -197,7 +301,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"She holds her own Guinness World Records title for most hot dogs eaten at a Nathan's Hot Dog Eating Contest (female) which she achieved at the competition on 4 July 2024 with a total number of 51.\"",
       "explanation_en": "Miki Sudo set the total in the women?s division.",
-      "explanation_nl": "Miki Sudo behaalde dit aantal in de vrouwenwedstrijd."
+      "explanation_nl": "Miki Sudo behaalde dit aantal in de vrouwenwedstrijd.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "She holds her own Guinness World Records title for most hot dogs eaten at a Nathan's Hot Dog Eating Contest (female) which she achieved at the competition on 4 July 2024 with a total number of 51.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "51 hotdogs staat in de bron, maar dit is vrijwel dezelfde wedstrijdvraag als de Joey Chestnut-vraag. Kies ??n record uit deze reeks.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "hotdogs-minute",
@@ -211,7 +323,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"She a successfully put away six hot dogs and buns during the minute!\"",
       "explanation_en": "The timed challenge included the buns as well.",
-      "explanation_nl": "Bij de tijdsproef telden de broodjes ook mee."
+      "explanation_nl": "Bij de tijdsproef telden de broodjes ook mee.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "She successfully put away six hot dogs and buns during the minute!",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Zes hotdogs is een klein en weinig verrassend getal. De vraag lijkt sterk op de andere hotdogvragen.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "hotdogs-three-minutes",
@@ -225,7 +345,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"Within the three-minute period, Nick manage to eat 12 hot dogs to secure the record!\"",
       "explanation_en": "Nicholas Wehry is also a competitive eater.",
-      "explanation_nl": "Nicholas Wehry doet ook aan wedstrijdeten."
+      "explanation_nl": "Nicholas Wehry doet ook aan wedstrijdeten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Within the three-minute period, Nick managed to eat 12 hot dogs to secure the record!",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Twaalf hotdogs is een klein en weinig verrassend getal. De vraag lijkt sterk op de andere hotdogvragen.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "hotdog-no-hands",
@@ -239,7 +367,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"One of her many talents is achieving the title for fastest time to eat a hot dog with no hands which she achieved in a record-breaking 18.15 seconds!\" Omgerekend: 1,815 honderdsten van een seconde.",
       "explanation_en": "Leah Shutkever has broken more than 40 Guinness titles.",
-      "explanation_nl": "Leah Shutkever heeft meer dan 40 Guinness-records gebroken."
+      "explanation_nl": "Leah Shutkever heeft meer dan 40 Guinness-records gebroken.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "One of her many talents is achieving the title for fastest time to eat a hot dog with no hands which she achieved in a record-breaking 18.15 seconds!",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "18.15 seconden is geen aantrekkelijk getal om als 1,815 honderdsten van een seconde te schatten. Ook weer een variant op de hotdogvragen.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "rubik-fastest-hundredths",
@@ -253,7 +389,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"The fastest time to solve a 3x3x3 rotating puzzle cube is 2.76 seconds, achieved by Teodor Zajder (Poland) at the GLS Big Cubes Gda?sk 2026 event in Gda?sk, Poland, on 8 February 2026.\"",
       "explanation_en": "Teodor Zajder was nine when he first broke the three-second barrier.",
-      "explanation_nl": "Teodor Zajder was negen toen hij als eerste onder drie seconden dook."
+      "explanation_nl": "Teodor Zajder was negen toen hij als eerste onder drie seconden dook.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The fastest time to solve a 3x3x3 rotating puzzle cube is 2.76 seconds, achieved by Teodor Zajder (Poland) at the GLS Big Cubes Gda?sk 2026 event in Gda?sk, Poland, on 8 February 2026.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "The source states: \"The fastest time to solve a 3x3x3 rotating puzzle cube is 2.76 seconds, achieved by Teodor Zajder (Poland) at the GLS Big Cubes Gda?sk 2026 event in Gda?sk, Poland, on 8 February 2026.\" De Rubiks-kubus is herkenbaar en 2.76 seconden verrast. De vraag noemt de eenheid.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "rubik-average-2023",
@@ -267,7 +411,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"9-year-old speedcubing prodigy Yiheng Wang (China) has broken the record for the fastest average time to solve a 3x3x3 rotating puzzle cube, with a time of 4.69 seconds.\"",
       "explanation_en": "The average was calculated from five solves, excluding the fastest and slowest.",
-      "explanation_nl": "Het gemiddelde werd berekend uit vijf pogingen, zonder de snelste en langzaamste."
+      "explanation_nl": "Het gemiddelde werd berekend uit vijf pogingen, zonder de snelste en langzaamste.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "9-year-old speedcubing prodigy Yiheng Wang (China) has broken the record for the fastest average time to solve a 3x3x3 rotating puzzle cube, with a time of 4.69 seconds.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Dit is weer een oplostijd voor een Rubiks-kubus en lijkt sterk op de snelste-tijdvraag. Het gemiddelde van meerdere solves is bovendien minder intu?tief.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "rubik-blindfold",
@@ -281,7 +433,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"On 28 June, Tommy once again claimed the Guinness World Records title for fastest time to solve a 3x3x3 rotating puzzle cube while blindfolded, which he managed to achieve in an incredibly speedy 11.56 seconds.\"",
       "explanation_en": "Tommy has repeatedly broken his own blindfolded record.",
-      "explanation_nl": "Tommy heeft zijn eigen geblinddoekte record herhaaldelijk verbeterd."
+      "explanation_nl": "Tommy heeft zijn eigen geblinddoekte record herhaaldelijk verbeterd.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "On 28 June, Tommy once again claimed the Guinness World Records title for fastest time to solve a 3x3x3 rotating puzzle cube while blindfolded, which he managed to achieve in an incredibly speedy 11.56 seconds.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Dit is weer een oplostijd voor een Rubiks-kubus en lijkt sterk op de snelste-tijdvraag. De persoon is weinig bekend en dit soort record wordt snel verbeterd.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "oldest-age",
@@ -295,7 +455,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"The greatest fully authenticated age to which any human has ever lived is 122 years 164 days by Jeanne Louise Calment (France).\"",
       "explanation_en": "Jeanne Calment?s age is the greatest fully authenticated human lifespan.",
-      "explanation_nl": "Jeanne Calment heeft de hoogste volledig bevestigde menselijke leeftijd."
+      "explanation_nl": "Jeanne Calment heeft de hoogste volledig bevestigde menselijke leeftijd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The greatest fully authenticated age to which any human has ever lived is 122 years 164 days by Jeanne Louise Calment (France).",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "The source states: \"The greatest fully authenticated age to which any human has ever lived is 122 years 164 days by Jeanne Louise Calment (France).\" Een duidelijk en voor te stellen record met een verrassend getal; de vraag zegt dat het om hele jaren gaat.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "oldest-person-days",
@@ -309,7 +477,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"The greatest fully authenticated age to which any human has ever lived is 122 years 164 days by Jeanne Louise Calment (France).\"",
       "explanation_en": "Her record includes 164 days beyond her 122nd birthday.",
-      "explanation_nl": "Haar record omvat 164 dagen na haar 122e verjaardag."
+      "explanation_nl": "Haar record omvat 164 dagen na haar 122e verjaardag.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The greatest fully authenticated age to which any human has ever lived is 122 years 164 days by Jeanne Louise Calment (France).",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Dit is hetzelfde leeftijdsrecord als de vraag over 122 jaar, alleen het aanvullende aantal dagen. Dat maakt de vragen te gelijkend.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "breath-2025",
@@ -323,7 +499,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"But then came Vitomir Mari?i? (Croatia), who achieved a breath hold of 29 min 3 sec in June 2025.\"",
       "explanation_en": "He stayed underwater for more than 29 minutes.",
-      "explanation_nl": "Hij bleef meer dan 29 minuten onder water."
+      "explanation_nl": "Hij bleef meer dan 29 minuten onder water.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "But then came Vitomir Mari?i? (Croatia), who achieved a breath hold of 29 min 3 sec in June 2025.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "The source states: \"But then came Vitomir Mari?i? (Croatia), who achieved a breath hold of 29 min 3 sec in June 2025.\" Bijna een halfuur de adem inhouden is verrassend en goed voorstelbaar. De vraag noemt seconden en fixeert het jaar.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "breath-female",
@@ -337,7 +521,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"Karoline Mariechen Meyer (Brazil) claimed a time of 18 min 32.59 sec at the Racer Academy swimming pool, Florianopolis, Brazil, on 10 July 2009 and nobody has outdone her since.\" Omgerekend: 111,259 honderdsten van een seconde.",
       "explanation_en": "Her listed performance lasted over eighteen minutes.",
-      "explanation_nl": "Haar vermelde poging duurde meer dan achttien minuten."
+      "explanation_nl": "Haar vermelde poging duurde meer dan achttien minuten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Karoline Mariechen Meyer (Brazil) claimed a time of 18 min 32.59 sec at the Racer Academy swimming pool, Florianopolis, Brazil, on 10 July 2009 and nobody has outdone her since.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt 18 min 32.59 sec, maar de vraag maakt daarvan 111,259 honderdsten van een seconde. Dat is een onhandige eenheid en een extreem getal; het ademrecord is ook een herhaling van het vorige onderwerp.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "wins-male-hotdog",
@@ -351,7 +543,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Guinness World Records: \"He holds another Guinness World Records title for most wins of the Nathan?s Hot Dog Eating Contest (male), which after winning again this year on 4 July, his record increased to a total of 18.\"",
       "explanation_en": "Joey Chestnut has dominated this annual contest for years.",
-      "explanation_nl": "Joey Chestnut domineert deze jaarlijkse wedstrijd al jaren."
+      "explanation_nl": "Joey Chestnut domineert deze jaarlijkse wedstrijd al jaren.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "He holds another Guinness World Records title for most wins of the Nathan's Hot Dog Eating Contest (male), which after winning again this year on 4 July, his record increased to a total of 18.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "18 zeges staat in de bron, maar dit is een tweede hotdogwedstrijdvraag naast meerdere vragen over aantallen hotdogs. Het aantal kan bovendien jaarlijks oplopen.",
+        "gekeurd_op": "2026-12-15"
+      }
     }
   ],
   "puzzles": []
