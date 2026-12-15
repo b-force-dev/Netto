@@ -70,6 +70,8 @@ def main() -> int:
             if it["oordeel"] in PLEZIER:
                 k["plezier"] = PLEZIER[it["oordeel"]]
             k["eigenaar"] = {"oordeel": it["oordeel"], "opmerking": it.get("opmerking", ""), "op": (it.get("op") or "")[:10]}
+            if it.get("gok") is not None:
+                k["eigenaar"]["gok"] = it["gok"]
             changed += 1
             print(f"{it['oordeel']:>11}  {stem}/{it['id']}")
         if not args.droog:

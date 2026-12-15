@@ -12,12 +12,27 @@
 <body>
   <header class="topbar">
     <a class="brand" href="admin.html" title="Terug naar admin">Netto <span>keuren</span></a>
-    <div class="progress" aria-live="polite">
-      <div class="progress-text" id="progressText">Laden…</div>
-      <div class="progress-bar"><div id="progressFill"></div></div>
+
+    <div class="level" title="Je level groeit met XP">
+      <div class="level-badge" id="levelNum">1</div>
+      <div class="level-info">
+        <div class="level-title"><span id="levelTitle">Proever</span><span class="xp" id="xpText">0 XP</span></div>
+        <div class="xpbar"><div id="xpFill"></div></div>
+      </div>
     </div>
+
+    <div class="pills">
+      <div class="goal" id="goal" title="Dagdoel">
+        <div class="ring" id="goalRing"><span id="goalText">0</span></div>
+        <small>vandaag</small>
+      </div>
+      <div class="pill streak" id="streak" title="Dagen op rij gekeurd">🔥 <b id="streakNum">0</b></div>
+      <div class="pill combo" id="combo" hidden>⚡ <b id="comboNum">x1</b></div>
+    </div>
+
     <div class="top-actions">
       <span class="store" id="storeBadge" title="Waar je beoordelingen worden opgeslagen">…</span>
+      <button class="icon" id="soundBtn" type="button" title="Geluid aan/uit">🔊</button>
       <button class="ghost" id="exportBtn" type="button">Exporteer</button>
     </div>
   </header>
@@ -41,6 +56,12 @@
           <button type="button" data-v="all">Beide</button>
         </div>
         <label class="check"><input type="checkbox" id="shuffle" checked> Willekeurige volgorde</label>
+        <label class="check"><input type="checkbox" id="guessMode" checked> Eerst zelf raden</label>
+      </div>
+
+      <div class="group">
+        <h2>Badges <span class="count" id="badgeCount"></span></h2>
+        <div class="badges" id="badges"></div>
       </div>
 
       <div class="group">
@@ -62,27 +83,39 @@
         <h1 class="q" id="cQ"></h1>
         <p class="q-en" id="cQen"></p>
 
-        <div class="answer">
-          <div class="answer-num" id="cAns"></div>
-          <div class="answer-unit" id="cUnit"></div>
+        <form class="guess" id="guessForm" autocomplete="off">
+          <input id="guessInput" inputmode="numeric" placeholder="Jouw schatting…" aria-label="Jouw schatting">
+          <button type="submit" class="primary" id="guessBtn">Raad</button>
+          <button type="button" class="ghost" id="skipGuess" title="Antwoord tonen zonder te raden">Toon antwoord</button>
+        </form>
+
+        <div class="reveal" id="reveal" hidden>
+          <div class="answer">
+            <div class="answer-main">
+              <div class="answer-num" id="cAns"></div>
+              <div class="answer-unit" id="cUnit"></div>
+            </div>
+            <div class="verdict-guess" id="guessResult" hidden></div>
+          </div>
+
+          <div class="model" id="cModel"></div>
+
+          <details class="source">
+            <summary>Bron bekijken</summary>
+            <blockquote id="cEvidence"></blockquote>
+            <a id="cSource" target="_blank" rel="noopener noreferrer"></a>
+            <p class="expl" id="cExpl"></p>
+          </details>
+
+          <p class="rate-q">Hoe goed is deze vraag voor Netto?</p>
+          <div class="rate" id="rate">
+            <button type="button" data-o="afgekeurd" class="r-af"><span class="emo">👎</span>Afkeuren<kbd>1</kbd></button>
+            <button type="button" data-o="oke" class="r-ok"><span class="emo">👌</span>Oké<kbd>2</kbd></button>
+            <button type="button" data-o="goed" class="r-goed"><span class="emo">👍</span>Goed<kbd>3</kbd></button>
+            <button type="button" data-o="fantastisch" class="r-fan"><span class="emo">🤩</span>Fantastisch<kbd>4</kbd></button>
+          </div>
+          <input class="note" id="cNote" type="text" maxlength="1000" placeholder="Opmerking (optioneel) · toets N">
         </div>
-
-        <div class="model" id="cModel"></div>
-
-        <details class="source" open>
-          <summary>Bron</summary>
-          <blockquote id="cEvidence"></blockquote>
-          <a id="cSource" target="_blank" rel="noopener noreferrer"></a>
-          <p class="expl" id="cExpl"></p>
-        </details>
-
-        <div class="rate" id="rate">
-          <button type="button" data-o="afgekeurd" class="r-af"><kbd>1</kbd>Afkeuren</button>
-          <button type="button" data-o="oke" class="r-ok"><kbd>2</kbd>Oké</button>
-          <button type="button" data-o="goed" class="r-goed"><kbd>3</kbd>Goed</button>
-          <button type="button" data-o="fantastisch" class="r-fan"><kbd>4</kbd>Fantastisch</button>
-        </div>
-        <input class="note" id="cNote" type="text" maxlength="1000" placeholder="Opmerking (optioneel, bv. &quot;Hoeveel meter… schrijven&quot;)">
 
         <div class="nav">
           <button type="button" class="ghost" id="prevBtn">← Vorige</button>
@@ -90,10 +123,12 @@
           <button type="button" class="ghost" id="nextBtn">Overslaan →</button>
         </div>
       </article>
-      <p class="keys">Toetsen: <kbd>1</kbd>–<kbd>4</kbd> beoordelen · <kbd>←</kbd> <kbd>→</kbd> bladeren · <kbd>0</kbd> wissen · <kbd>/</kbd> zoeken</p>
+      <p class="keys">Typ je schatting + <kbd>Enter</kbd> · <kbd>1</kbd>–<kbd>4</kbd> beoordelen · <kbd>←</kbd> <kbd>→</kbd> bladeren · <kbd>0</kbd> wissen · <kbd>/</kbd> zoeken</p>
     </main>
   </div>
 
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="floats" id="floats" aria-hidden="true"></div>
   <div class="toast" id="toast" hidden></div>
   <script src="js/keuren.js?v=1"></script>
 </body>
