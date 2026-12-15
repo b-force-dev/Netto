@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "longest-baguette-2024",
-      "question_en": "How many centimetres long was the 2024 record baguette?",
-      "question_nl": "Hoeveel centimeter lang was de recordbaguette uit 2024?",
+      "question_en": "How many centimetres long is the longest baguette ever baked?",
+      "question_nl": "Hoeveel centimeter lang is het langste stokbrood ooit gebakken?",
       "answer": 14053,
       "unit": "centimetres",
       "category": "Brood en records",
@@ -23,6 +23,11 @@
         "plezier": 4,
         "opmerking": "Een bekend brood met een verrassend record; antwoord omgerekend van 140,53 meter naar centimeter.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many centimetres long was the 2024 record baguette?",
+        "nl": "Hoeveel centimeter lang was de recordbaguette uit 2024?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -61,18 +66,18 @@
       "explanation_en": "More than 100 people worked on it for 54 hours.",
       "explanation_nl": "Meer dan honderd mensen werkten er 54 uur aan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The longest pizza measures 1,930.39 m (6,333 ft 3.60 in), and was achieved by Pizzaovens.com, Venice Bakery, Orlando Foods, At-Pac, Sysco, TFX Non Stick, Capstone Scaffold Services, Scaffold Works, SoCal Gas, Tony Gemignani, Giulio Adriani, John Arena (all USA), and Italforni (Italy) in Fontana, California, USA, on 10 June 2017.",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Een herkenbaar gerecht met een record van bijna twee kilometer; omgerekend naar centimeter.",
+        "opmerking": "Een herkenbaar gerecht met een record van bijna twee kilometer; omgerekend naar centimeter. Nacontrole eigenaar 15-12: afgekeurd, 193039 cm is niet voor te stellen.",
         "gekeurd_op": "2026-12-15"
       }
     },
     {
       "id": "longest-cucumber-2022",
-      "question_en": "How many millimetres long was the record cucumber in 2022?",
-      "question_nl": "Hoeveel millimeter lang was de recordkomkommer uit 2022?",
+      "question_en": "How many millimetres long is the longest cucumber ever measured?",
+      "question_nl": "Hoeveel millimeter lang is de langste komkommer ooit gemeten?",
       "answer": 1134,
       "unit": "millimetres",
       "category": "Groente en records",
@@ -89,12 +94,17 @@
         "plezier": 4,
         "opmerking": "Komkommer is alledaags; een exemplaar langer dan een meter is verrassend.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many millimetres long was the record cucumber in 2022?",
+        "nl": "Hoeveel millimeter lang was de recordkomkommer uit 2022?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
       "id": "heaviest-lemon-2003",
-      "question_en": "How many grams did the heaviest lemon recorded in 2003 weigh?",
-      "question_nl": "Hoeveel gram woog de zwaarste citroen uit 2003?",
+      "question_en": "How many grams did the heaviest lemon ever recorded weigh?",
+      "question_nl": "Hoeveel gram woog de zwaarste citroen ooit gemeten?",
       "answer": 5265,
       "unit": "grams",
       "category": "Fruit en records",
@@ -111,12 +121,17 @@
         "plezier": 3,
         "opmerking": "Bekend fruit met een opvallend gewicht.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many grams did the heaviest lemon recorded in 2003 weigh?",
+        "nl": "Hoeveel gram woog de zwaarste citroen uit 2003?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
       "id": "heaviest-strawberry-2021",
-      "question_en": "How many grams did the record strawberry from 2021 weigh?",
-      "question_nl": "Hoeveel gram woog de recordaardbei uit 2021?",
+      "question_en": "How many grams did the heaviest strawberry ever recorded weigh?",
+      "question_nl": "Hoeveel gram woog de zwaarste aardbei ooit gemeten?",
       "answer": 322,
       "unit": "grams",
       "category": "Fruit en records",
@@ -133,12 +148,17 @@
         "plezier": 4,
         "opmerking": "Een aardbei van 322 gram is heel verrassend; bron bevestigt het record met datum.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many grams did the record strawberry from 2021 weigh?",
+        "nl": "Hoeveel gram woog de recordaardbei uit 2021?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
       "id": "largest-cheese-pizza-1001",
-      "question_en": "How many cheese varieties topped the record pizza in 2023?",
-      "question_nl": "Hoeveel kaassoorten lagen er in 2023 op de recordpizza?",
+      "question_en": "How many types of cheese were on the pizza with the most cheeses ever?",
+      "question_nl": "Hoeveel soorten kaas lagen er op de pizza met de meeste kazen ooit?",
       "answer": 1001,
       "unit": "varieties",
       "category": "Pizza en kaas",
@@ -155,12 +175,17 @@
         "plezier": 3,
         "opmerking": "Pizza en kaas zijn bekende onderwerpen; het precieze aantal is verrassend.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many cheese varieties topped the record pizza in 2023?",
+        "nl": "Hoeveel kaassoorten lagen er in 2023 op de recordpizza?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
       "id": "heaviest-onion-2023",
-      "question_en": "How many grams did the record onion presented in 2023 weigh?",
-      "question_nl": "Hoeveel gram woog de recordui die in 2023 werd getoond?",
+      "question_en": "How many grams did the heaviest onion ever recorded weigh?",
+      "question_nl": "Hoeveel gram woog de zwaarste ui ooit gemeten?",
       "answer": 8970,
       "unit": "grams",
       "category": "Groente en records",
@@ -177,12 +202,17 @@
         "plezier": 4,
         "opmerking": "Een gewone ui met een gewicht van bijna negen kilo is een verrassend record.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many grams did the record onion presented in 2023 weigh?",
+        "nl": "Hoeveel gram woog de recordui die in 2023 werd getoond?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
       "id": "tallest-pancakes-2025",
-      "question_en": "How many millimetres tall was the pancake stack made in 2025?",
-      "question_nl": "Hoeveel millimeter hoog was de stapel pannenkoeken uit 2025?",
+      "question_en": "How many millimetres tall is the tallest stack of pancakes ever?",
+      "question_nl": "Hoeveel millimeter hoog is de hoogste stapel pannenkoeken ooit?",
       "answer": 1083,
       "unit": "millimetres",
       "category": "Pannenkoeken en records",
@@ -199,12 +229,17 @@
         "plezier": 3,
         "opmerking": "Pannenkoeken zijn bekend; ruim een meter hoog is opvallend.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many millimetres tall was the pancake stack made in 2025?",
+        "nl": "Hoeveel millimeter hoog was de stapel pannenkoeken uit 2025?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
       "id": "longest-sandwich-2011",
-      "question_en": "How many metres long was the sandwich made in Lebanon in 2011?",
-      "question_nl": "Hoeveel meter lang was de sandwich die in 2011 in Libanon werd gemaakt?",
+      "question_en": "How many metres long is the longest sandwich ever made?",
+      "question_nl": "Hoeveel meter lang is het langste broodje ooit gemaakt?",
       "answer": 735,
       "unit": "metres",
       "category": "Brood en records",
@@ -221,12 +256,17 @@
         "plezier": 3,
         "opmerking": "Een sandwich van honderden meters is voorstelbaar en leuk om te schatten.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many metres long was the sandwich made in Lebanon in 2011?",
+        "nl": "Hoeveel meter lang was de sandwich die in 2011 in Libanon werd gemaakt?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
       "id": "heaviest-pear-2011",
-      "question_en": "How many grams did the record pear from 2011 weigh?",
-      "question_nl": "Hoeveel gram woog de recordpeer uit 2011?",
+      "question_en": "How many grams did the heaviest pear ever recorded weigh?",
+      "question_nl": "Hoeveel gram woog de zwaarste peer ooit gemeten?",
       "answer": 2948,
       "unit": "grams",
       "category": "Fruit en records",
@@ -243,12 +283,17 @@
         "plezier": 3,
         "opmerking": "Peer is bekend; dit gewicht is uitzonderlijk. De Atago-variëteit hoeft niet bekend te zijn om de vraag te begrijpen.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many grams did the record pear from 2011 weigh?",
+        "nl": "Hoeveel gram woog de recordpeer uit 2011?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
       "id": "largest-tiramisu-2015",
-      "question_en": "How many kilograms did the largest tiramisu recorded in 2015 weigh?",
-      "question_nl": "Hoeveel kilogram woog de grootste tiramisu uit 2015?",
+      "question_en": "How many kilograms did the largest tiramisu ever weigh?",
+      "question_nl": "Hoeveel kilogram woog de grootste tiramisu ooit?",
       "answer": 3015,
       "unit": "kilograms",
       "category": "Desserts en records",
@@ -265,12 +310,17 @@
         "plezier": 3,
         "opmerking": "Tiramisu is bekend en ruim drie ton is verrassend.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many kilograms did the largest tiramisu recorded in 2015 weigh?",
+        "nl": "Hoeveel kilogram woog de grootste tiramisu uit 2015?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
       "id": "largest-grape-bunch-2018",
-      "question_en": "How many grams did the largest bunch of grapes recorded in 2018 weigh?",
-      "question_nl": "Hoeveel gram woog de grootste druiventros uit 2018?",
+      "question_en": "How many grams did the largest bunch of grapes ever recorded weigh?",
+      "question_nl": "Hoeveel gram woog de grootste druiventros ooit gemeten?",
       "answer": 10120,
       "unit": "grams",
       "category": "Fruit en records",
@@ -287,6 +337,11 @@
         "plezier": 3,
         "opmerking": "Druiven zijn bekend; de vraag naar het gewicht van een recordtros is eenduidig.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many grams did the largest bunch of grapes recorded in 2018 weigh?",
+        "nl": "Hoeveel gram woog de grootste druiventros uit 2018?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -303,11 +358,11 @@
       "explanation_en": "The name combines Tobler with torrone, the Italian term for honey-almond nougat.",
       "explanation_nl": "De naam combineert Tobler met torrone, de Italiaanse term voor honing-amandelnougat.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "1908 — THEODOR TOBLER UND EMIL BAUMANN ERFINDEN DIE TOBLERONE",
         "bron_geopend": true,
         "plezier": 2,
-        "opmerking": "Toblerone is bekend, maar een jaartal is minder leuk om te schatten; de tijdlijn toont 1908.",
+        "opmerking": "Toblerone is bekend, maar een jaartal is minder leuk om te schatten; de tijdlijn toont 1908. Nacontrole eigenaar 15-12: afgekeurd, Toblerone niet bekend genoeg.",
         "gekeurd_op": "2026-12-15"
       }
     },
@@ -325,11 +380,11 @@
       "explanation_en": "The flavours include apple, pineapple and raspberry.",
       "explanation_nl": "De smaken zijn onder meer appel, ananas en framboos.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Unseren Klassiker die HARIBO Goldbären gibt es in sechs verschiedenen Geschmacksrichtungen: Himbeere (dunkelrot), Erdbeere (hellrot), Orange (orange), Zitrone (gelb), Ananas (weiß) und Apfel (grün).",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "De Goudberen zijn bekend; het precieze aantal smaken is te schatten.",
+        "opmerking": "De Goudberen zijn bekend; het precieze aantal smaken is te schatten. Nacontrole eigenaar 15-12: afgekeurd, antwoord te klein.",
         "gekeurd_op": "2026-12-15"
       }
     },
