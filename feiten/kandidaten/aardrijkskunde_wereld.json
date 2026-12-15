@@ -15,7 +15,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"It is the world's tallest uninterrupted waterfall, with a height of 979 metres (3,212 ft)\"",
       "explanation_en": "Angel Falls is so tall that much of the water turns to mist before it lands.",
-      "explanation_nl": "Angel Falls is zo hoog dat veel van het water als nevel verdwijnt voordat het de grond raakt."
+      "explanation_nl": "Angel Falls is zo hoog dat veel van het water als nevel verdwijnt voordat het de grond raakt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is the world's tallest uninterrupted waterfall, with a height of 979 metres (3,212 ft)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Let op: 979 m is de totale hoogte inclusief cascades; de langste vrije val is 807 m. Vraag is kort en heeft de eenheid.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "tafelberg-hoogte",
@@ -29,7 +37,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"It is 1,086 metres (3,563 ft) above sea level\"",
       "explanation_en": "A cloud called the tablecloth often covers the flat top.",
-      "explanation_nl": "Een wolk die het tafelkleed heet bedekt vaak de platte top."
+      "explanation_nl": "Een wolk die het tafelkleed heet bedekt vaak de platte top.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is 1,086 metres (3,563 ft) above sea level",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Infobox geeft voor de top 1,084.6 m; de tekst noemt 1,086 m voor Maclear's Beacon. Brontekst spreekt elkaar licht tegen; vraag blijft eenduidig genoeg.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "mount-kenya-hoogte",
@@ -43,7 +59,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"the mountain's highest peaks are Batian (5,199 m), Nelion (5,188 m), and Point Lenana (4,985 m)\"",
       "explanation_en": "Mount Kenya lies just south of the equator but still has glaciers.",
-      "explanation_nl": "Mount Kenya ligt vlak bij de evenaar en heeft toch gletsjers."
+      "explanation_nl": "Mount Kenya ligt vlak bij de evenaar en heeft toch gletsjers.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the mountain's highest peaks are Batian (5,199 m), Nelion (5,188 m), and Point Lenana (4,985 m)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: te veel berghoogtes in het bestand en Mount Kenya is voor een gewone Europeaan minder bekend dan de topbergen. Getal klopt wel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "malawimeer-diepte",
@@ -57,7 +81,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The lake is 706 m (2,316 ft) at its deepest point\"",
       "explanation_en": "Lake Malawi is home to hundreds of species of colourful cichlid fish.",
-      "explanation_nl": "In het Malawimeer leven honderden soorten kleurige cichliden."
+      "explanation_nl": "In het Malawimeer leven honderden soorten kleurige cichliden.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The lake is 706 m (2,316 ft) at its deepest point",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: het Malawimeer is een minder bekende plek voor een gewone Europeaan en het is een tweede meervraag naast de bekendere Dode Zee. Getal klopt wel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "sydney-harbour-bridge-boog",
@@ -71,7 +103,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The arch has a span of 504 m (1,654 ft)\"",
       "explanation_en": "Locals call the bridge the Coathanger because of its shape.",
-      "explanation_nl": "Inwoners noemen de brug de Kleerhanger vanwege zijn vorm."
+      "explanation_nl": "Inwoners noemen de brug de Kleerhanger vanwege zijn vorm.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The arch has a span of 504 m (1,654 ft)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Infobox noemt langste overspanning 503 m, de tekst 504 m voor de boog. Brontekst noemt 504 m expliciet; prima vraag.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "tokyo-skytree-hoogte",
@@ -85,7 +125,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"reached its full height of 634 m (2,080 ft) in early 2011\"",
       "explanation_en": "In Japanese, 634 can be read as Musashi, the old name of the region.",
-      "explanation_nl": "In het Japans kan 634 gelezen worden als Musashi, de oude naam van de streek."
+      "explanation_nl": "In het Japans kan 634 gelezen worden als Musashi, de oude naam van de streek.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "reached its full height of 634 m (2,080 ft) in early 2011",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Leuke extra: 634 is in het Japans te lezen als Musashi. Bekende toren, onbekend getal.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "machu-picchu-hoogte",
@@ -99,7 +147,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"on a mountain ridge at 2,430 meters (7,970 ft)\"",
       "explanation_en": "Machu Picchu lies more than 1,000 metres lower than the city of Cusco.",
-      "explanation_nl": "Machu Picchu ligt meer dan 1.000 meter lager dan de stad Cusco."
+      "explanation_nl": "Machu Picchu ligt meer dan 1.000 meter lager dan de stad Cusco.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "on a mountain ridge at 2,430 meters (7,970 ft)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekende plek, niemand weet de hoogte precies. Vraag heeft de eenheid.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "k2-hoogte",
@@ -113,7 +169,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"K2, also known as Mount Godwin-Austen, at 8,611 metres (28,251 ft) above sea level, is the second-highest mountain on Earth\"",
       "explanation_en": "K2 gets its name from a survey label: the second peak of the Karakoram.",
-      "explanation_nl": "De naam K2 komt van een landmeterscode: de tweede top van de Karakoram."
+      "explanation_nl": "De naam K2 komt van een landmeterscode: de tweede top van de Karakoram.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "K2, also known as Mount Godwin-Austen, at 8,611 metres (28,251 ft) above sea level, is the second-highest mountain on Earth",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekende berg, maar het getal is bij triviafans wel bekend. Bron noemt ook 8,609 m uit een meting van 2014; de gangbare waarde 8,611 m staat voorop.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "kangchenjunga-hoogte",
@@ -127,7 +191,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"Its summit lies at 8,586 m (28,169 ft)\"",
       "explanation_en": "Kangchenjunga means Five Treasures of the Snow.",
-      "explanation_nl": "Kangchenjunga betekent Vijf schatten van de sneeuw."
+      "explanation_nl": "Kangchenjunga betekent Vijf schatten van de sneeuw.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Its summit lies at 8,586 m (28,169 ft)",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: te veel berghoogtes op elkaar en deze berg is voor een gewoon publiek te onbekend. Getal klopt wel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "gele-rivier-lengte",
@@ -141,7 +213,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"with an estimated length of 5,464 km (3,395 mi)\"",
       "explanation_en": "The river is yellow because it carries so much fine soil.",
-      "explanation_nl": "De rivier is geel doordat hij zoveel fijne grond meevoert."
+      "explanation_nl": "De rivier is geel doordat hij zoveel fijne grond meevoert.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "with an estimated length of 5,464 km (3,395 mi)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: derde rivierlengte in het bestand; alleen de twee bekendste rivieren houden. Getal klopt wel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "yangtze-lengte",
@@ -155,7 +235,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"flows for 6,236 kilometers (3,875 mi), including the Dam Qu River\"",
       "explanation_en": "The Yangtze is the longest river in Asia.",
-      "explanation_nl": "De Yangtze is de langste rivier van Azië."
+      "explanation_nl": "De Yangtze is de langste rivier van Azië.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "flows for 6,236 kilometers (3,875 mi), including the Dam Qu River",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Infobox geeft ook 6,374 km voor Yangtze-Jinsha-Tongtian-Dam Qu; de inleiding noemt 6,236 km. Geen twijfelwoord in de vraag.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "christus-verlosser-armen",
@@ -169,7 +257,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The arms stretch 28 metres (92 ft) wide.\"",
       "explanation_en": "The statue overlooks Rio de Janeiro from the top of Corcovado mountain.",
-      "explanation_nl": "Het beeld kijkt uit over Rio de Janeiro vanaf de berg Corcovado."
+      "explanation_nl": "Het beeld kijkt uit over Rio de Janeiro vanaf de berg Corcovado.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The arms stretch 28 metres (92 ft) wide.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Zeer bekende plek en een verrassend klein getal voor de spanwijdte. Vraag is met 84 tekens wel aan de lange kant.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "kinabalu-hoogte",
@@ -183,7 +279,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"With a height of 4,095 metres (13,435 ft), it is the third-highest peak of an island on Earth\"",
       "explanation_en": "A new survey found the summit 6 metres lower than older maps said.",
-      "explanation_nl": "Een nieuwe meting vond de top 6 meter lager dan oudere kaarten zeiden."
+      "explanation_nl": "Een nieuwe meting vond de top 6 meter lager dan oudere kaarten zeiden.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "With a height of 4,095 metres (13,435 ft), it is the third-highest peak of an island on Earth",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: te veel berghoogtes en de berg is voor een gewone Europeaan te onbekend. Getal klopt wel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "angkor-wat-muur",
@@ -197,7 +301,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"surrounded by an outer wall, 1,024 m (3,360 ft) by 802 m (2,631 ft) and 4.5 m (15 ft) high\"",
       "explanation_en": "Angkor Wat is surrounded by a wide moat.",
-      "explanation_nl": "Angkor Wat is omringd door een brede gracht."
+      "explanation_nl": "Angkor Wat is omringd door een brede gracht.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "surrounded by an outer wall, 1,024 m (3,360 ft) by 802 m (2,631 ft) and 4.5 m (15 ft) high",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: te technisch detail (lengte van de buitenmuur aan de lange zijde) en weinig verrassend. Getal klopt wel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "mekong-lengte",
@@ -211,7 +323,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"with an estimated length of 4,909 km (3,050 mi)\"",
       "explanation_en": "The Mekong runs through six countries.",
-      "explanation_nl": "De Mekong stroomt door zes landen."
+      "explanation_nl": "De Mekong stroomt door zes landen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "with an estimated length of 4,909 km (3,050 mi)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekende rivier; 'estimated' is oké omdat 4,909 geen rond getal is.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "death-valley-diepte",
@@ -225,7 +345,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"Badwater Basin is the point of lowest elevation in North America, at 282 feet (86 m) below sea level.\"",
       "explanation_en": "Death Valley is one of the hottest places on Earth.",
-      "explanation_nl": "Death Valley is een van de heetste plekken op aarde."
+      "explanation_nl": "Death Valley is een van de heetste plekken op aarde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Badwater Basin is the point of lowest elevation in North America, at 282 feet (86 m) below sea level.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekende plek, mooi voorstelbaar getal. Vraag heeft de eenheid.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "vinson-hoogte",
@@ -239,7 +367,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"Mount Vinson is the highest peak in Antarctica, at 4,892 meters (16,050 ft).\"",
       "explanation_en": "Mount Vinson lies about 1,200 kilometres from the South Pole.",
-      "explanation_nl": "Mount Vinson ligt zo'n 1.200 kilometer van de Zuidpool."
+      "explanation_nl": "Mount Vinson ligt zo'n 1.200 kilometer van de Zuidpool.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Mount Vinson is the highest peak in Antarctica, at 4,892 meters (16,050 ft).",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: te veel berghoogtes en een zeer afgelegen berg die een gewone Europeaan niet kent. Getal klopt wel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "erebus-hoogte",
@@ -253,7 +389,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"With a summit elevation of 3,792 metres (12,441 ft)\"",
       "explanation_en": "Mount Erebus is the southernmost active volcano on Earth.",
-      "explanation_nl": "Mount Erebus is de zuidelijkste actieve vulkaan op aarde."
+      "explanation_nl": "Mount Erebus is de zuidelijkste actieve vulkaan op aarde.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "With a summit elevation of 3,792 metres (12,441 ft)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: te veel berghoogtes en de vulkaan is te onbekend voor een breed publiek. Getal klopt wel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "dode-zee-diepte",
@@ -267,7 +411,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"It is 304 m (997 ft) deep, which makes it the deepest hypersaline lake in the world.\"",
       "explanation_en": "The water is so salty that people float without effort.",
-      "explanation_nl": "Het water is zo zout dat mensen moeiteloos blijven drijven."
+      "explanation_nl": "Het water is zo zout dat mensen moeiteloos blijven drijven.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is 304 m (997 ft) deep, which makes it the deepest hypersaline lake in the world.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Zeer bekende plek, de diepte verrast. Vraag heeft de eenheid.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "mount-whitney-hoogte",
@@ -281,7 +433,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"the highest point in the contiguous United States, with an elevation of 14,505 feet (4,421 m)\"",
       "explanation_en": "Mount Whitney is the highest point in the 48 mainland US states.",
-      "explanation_nl": "Mount Whitney is het hoogste punt van de 48 aaneengesloten Amerikaanse staten."
+      "explanation_nl": "Mount Whitney is het hoogste punt van de 48 aaneengesloten Amerikaanse staten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the highest point in the contiguous United States, with an elevation of 14,505 feet (4,421 m)",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: te veel berghoogtes en als Europese gebruiker ken je deze berg nauwelijks. Getal klopt wel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "mount-logan-hoogte",
@@ -295,7 +455,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"In May 1992, a GSC expedition climbed Mount Logan and fixed the current height of 5,959 metres (19,551 ft) using GPS\"",
       "explanation_en": "Nobody knew the exact height of Mount Logan until a 1992 GPS measurement.",
-      "explanation_nl": "Tot een gps-meting in 1992 was de exacte hoogte van Mount Logan onbekend."
+      "explanation_nl": "Tot een gps-meting in 1992 was de exacte hoogte van Mount Logan onbekend.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "In May 1992, a GSC expedition climbed Mount Logan and fixed the current height of 5,959 metres (19,551 ft) using GPS",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: te veel berghoogtes en een onbekende berg voor een gewoon publiek. Getal klopt wel.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "petronas-skybridge",
@@ -309,7 +477,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The bridge is 170 m (558 ft) above the ground\"",
       "explanation_en": "The bridge connects the two towers on the 41st and 42nd floors.",
-      "explanation_nl": "De brug verbindt de twee torens op de 41e en 42e verdieping."
+      "explanation_nl": "De brug verbindt de twee torens op de 41e en 42e verdieping.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The bridge is 170 m (558 ft) above the ground and 58.4 m (192 ft) long, weighing 750 t (830 tons).",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Zeer bekende torens, onbekende hoogte van de loopbrug. Vraag heeft de eenheid.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "salar-de-uyuni-hoogte",
@@ -323,7 +499,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"at an elevation of 3,656 m (11,995 ft) above sea level\"",
       "explanation_en": "After rain the flat becomes the world's largest mirror.",
-      "explanation_nl": "Na regen verandert de vlakte in de grootste spiegel ter wereld."
+      "explanation_nl": "Na regen verandert de vlakte in de grootste spiegel ter wereld.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "at an elevation of 3,656 m (11,995 ft) above sea level",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekend van foto's, verrassend hoge ligging. Vraag heeft de eenheid.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "drie-kloven-dam-breedte",
@@ -337,7 +521,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The dam's body, 185 meters high and 2,309 meters wide, was completed in 2006.\"",
       "explanation_en": "The dam was completed in 2006 and holds back a very long reservoir.",
-      "explanation_nl": "De dam werd in 2006 voltooid en houdt een heel lang stuwmeer tegen."
+      "explanation_nl": "De dam werd in 2006 voltooid en houdt een heel lang stuwmeer tegen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The dam's body, 185 meters high and 2,309 meters wide, was completed in 2006.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekende dam, verrassend grote breedte. Let op: de Nederlandse vraag loopt iets stroef ('de dam zelf van de Drieklovendam').",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "pinatubo-hoogte-voor-1991",
@@ -351,7 +543,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"Even before the 1991 eruption, Mount Pinatubo had little topographic prominence: it was 1,745 m (5,725 ft) above sea level\"",
       "explanation_en": "The 1991 eruption of Pinatubo was one of the largest of the century.",
-      "explanation_nl": "De uitbarsting van Pinatubo in 1991 was een van de grootste van de eeuw."
+      "explanation_nl": "De uitbarsting van Pinatubo in 1991 was een van de grootste van de eeuw.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Even before the 1991 eruption, Mount Pinatubo had little topographic prominence: it was 1,745 m (5,725 ft) above sea level",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: te veel hoogte- en vulkaanvragen en de hoogte van vóór 1991 is te technisch voor een breed publiek. Getal klopt wel.",
+        "gekeurd_op": "2026-12-15"
+      }
     }
   ],
   "puzzles": []
