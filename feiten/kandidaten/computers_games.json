@@ -15,7 +15,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Game Boy): \"a resolution of 160 pixels wide by 144 pixels high in a 10:9 aspect ratio.\"",
       "explanation_en": "That is just four shades of green on a 160 by 144 grid.",
-      "explanation_nl": "Dat zijn maar vier groene tinten op een raster van 160 bij 144."
+      "explanation_nl": "Dat zijn maar vier groene tinten op een raster van 160 bij 144.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a resolution of 160 pixels wide by 144 pixels high in a 10:9 aspect ratio.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Lijkt op de andere Game Boy-resolutievragen; bovendien een technisch pixelgetal. De vraag noemt de eenheid pixels.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "gameboy-gewicht",
@@ -29,7 +37,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Game Boy), specificaties: \"Weight: 220 g\"",
       "explanation_en": "That is without batteries.",
-      "explanation_nl": "Dat is zonder batterijen."
+      "explanation_nl": "Dat is zonder batterijen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Weight: 220 g",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De Game Boy is bekend en het gewicht is een verrassend, goed te schatten getal. De vraag noemt gram.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "gameboy-camera-hoogte",
@@ -43,7 +59,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Game Boy Camera): \"can store 128×112, dithered grayscale digital images using the 4-color palette of the Game Boy system.\"",
       "explanation_en": "Each photo has just four shades of grey-green.",
-      "explanation_nl": "Elke foto heeft maar vier tinten grijsgroen."
+      "explanation_nl": "Elke foto heeft maar vier tinten grijsgroen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "can store 128×112, dithered grayscale digital images using the 4-color palette of the Game Boy system.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Lijkt op de Game Boy-schermvraag en is een technisch pixelgetal. De vraag noemt pixels.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "gba-scherm-breedte",
@@ -57,7 +81,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Game Boy Advance): \"The screen is 240 pixels wide by 160 pixels high in a 3:2 aspect ratio.\"",
       "explanation_en": "A 3:2 screen, wider than the original Game Boy's.",
-      "explanation_nl": "Een scherm van 3:2, breder dan dat van de eerste Game Boy."
+      "explanation_nl": "Een scherm van 3:2, breder dan dat van de eerste Game Boy.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The screen is 240 pixels wide by 160 pixels high in a 3:2 aspect ratio.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Technische resolutievraag en lijkt op de vragen over Game Boy- en NES-pixels. De vraag noemt pixels.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "nes-beeld-breedte",
@@ -71,7 +103,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (NES), infobox: \"display = 256 × 240 px\"",
       "explanation_en": "Super Mario Bros. was drawn on this small grid.",
-      "explanation_nl": "Super Mario Bros. werd op dit kleine raster getekend."
+      "explanation_nl": "Super Mario Bros. werd op dit kleine raster getekend.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "display = 256 × 240 px",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Technische resolutievraag en lijkt op de andere pixelvragen. De vraag noemt pixels.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "iphone-gewicht",
@@ -85,7 +125,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (iPhone, 1st generation), infobox: \"weight = 135 g\"",
       "explanation_en": "Released in the United States in June 2007.",
-      "explanation_nl": "Uitgebracht in de Verenigde Staten in juni 2007."
+      "explanation_nl": "Uitgebracht in de Verenigde Staten in juni 2007.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "weight = 135 g",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De iPhone is bekend; het gewicht van het eerste model is een verrassend en goed schatbaar getal. De vraag noemt gram.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "nokia3310-gewicht",
@@ -99,7 +147,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Nokia 3310), infobox: \"weight = 133 g\"",
       "explanation_en": "That is with the standard battery.",
-      "explanation_nl": "Dat is met de standaardaccu."
+      "explanation_nl": "Dat is met de standaardaccu.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "weight = 133 g",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Lijkt sterk op de vraag over het gewicht van de eerste iPhone; de Game Boy-vraag is de beste gewichtsvraag. De vraag noemt gram.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "emoji-eerste-set",
@@ -113,7 +169,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Shigetaka Kurita): \"He designed a set of 176 pictograms using a grid of 12x12 pixels\"",
       "explanation_en": "Each one was drawn on a tiny 12 by 12 pixel grid.",
-      "explanation_nl": "Elk plaatje werd getekend op een piepklein raster van 12 bij 12 pixels."
+      "explanation_nl": "Elk plaatje werd getekend op een piepklein raster van 12 bij 12 pixels.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "He designed a set of 176 pictograms using a grid of 12x12 pixels",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Iedereen kent emoji, maar de omvang van de eerste set is verrassend. De vraag noemt de eenheid emoji.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "mac-scherm-breedte",
@@ -127,7 +191,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Macintosh 128K): \"The final product's screen was a 9-inch, 512×342 pixel monochrome display.\"",
       "explanation_en": "It showed only black and white.",
-      "explanation_nl": "Het toonde alleen zwart en wit."
+      "explanation_nl": "Het toonde alleen zwart en wit.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The final product's screen was a 9-inch, 512×342 pixel monochrome display.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Technische resolutievraag die sterk lijkt op de andere pixelvragen. De vraag noemt pixels.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "cd-gat-diameter",
@@ -141,7 +213,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Compact disc): \"with a 15 mm center hole. The size of the hole was chosen by Joop Sinjou and based on a Dutch 10-cent coin: a dubbeltje.\"",
       "explanation_en": "The hole was based on a Dutch ten-cent coin.",
-      "explanation_nl": "Het gat is gebaseerd op een Nederlands dubbeltje."
+      "explanation_nl": "Het gat is gebaseerd op een Nederlands dubbeltje.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "with a 15 mm center hole. The size of the hole was chosen by Joop Sinjou and based on a Dutch 10-cent coin: a dubbeltje.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een alledaags en bekend voorwerp met een verrassende maat; goed te schatten. De vraag noemt millimeters.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "floppy-breedte-mm",
@@ -155,7 +235,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Floppy disk): \"The ANSI specification of 3½-inch disks is entitled in part \\\"90 mm (3.5-inch)\\\"\"",
       "explanation_en": "The 3.5-inch name is really a rounded 90 mm.",
-      "explanation_nl": "De naam 3,5 inch is eigenlijk een afgeronde 90 mm."
+      "explanation_nl": "De naam 3,5 inch is eigenlijk een afgeronde 90 mm.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The ANSI specification of 3½-inch disks is entitled in part \\\"90 mm (3.5-inch)\\",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De floppy is herkenbaar en de metrische maat naast de inch-naam is een aardig weetje. De vraag noemt millimeters.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "windows95-floppies",
@@ -169,7 +257,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Windows 95): \"The retail floppy disk version of Windows 95 came on 13 DMF-formatted floppy disks\"",
       "explanation_en": "The upgraded OSR2.1 version needed 26.",
-      "explanation_nl": "De latere versie OSR2.1 had er 26 nodig."
+      "explanation_nl": "De latere versie OSR2.1 had er 26 nodig.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The retail floppy disk version of Windows 95 came on 13 DMF-formatted floppy disks",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Windows 95 is bekend en dertien floppy?s is een verrassend concreet aantal. De vraag noemt floppy?s.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "atari2600-ram",
@@ -183,7 +279,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Atari 2600): \"The console has 128 bytes of RAM for scratch space, the call stack, and the state of the game environment.\"",
       "explanation_en": "Less memory than this sentence takes up.",
-      "explanation_nl": "Minder geheugen dan deze zin nodig heeft."
+      "explanation_nl": "Minder geheugen dan deze zin nodig heeft.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The console has 128 bytes of RAM for scratch space, the call stack, and the state of the game environment.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Bytes werkgeheugen is te technisch voor een breed publiek. De vraag noemt bytes.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "altair-geheugen",
@@ -197,7 +301,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Altair 8800): \"The system came with a \\\"1024 word\\\" (1024 byte) memory board populated with 256 bytes.\"",
       "explanation_en": "Today a single photo is thousands of times larger.",
-      "explanation_nl": "Een foto is nu duizenden keren groter."
+      "explanation_nl": "Een foto is nu duizenden keren groter.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The system came with a \\\"1024 word\\\" (1024 byte) memory board populated with 256 bytes.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De Altair 8800 is voor een gewone Europeaan te onbekend en het geheugenaantal is technisch. De vraag noemt bytes.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "c64-kleuren",
@@ -211,7 +323,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Commodore 64): \"VIC-II (320×200, 16 colors, sprites, raster interrupt)\"",
       "explanation_en": "All with 64 KB of memory.",
-      "explanation_nl": "Allemaal met 64 KB geheugen."
+      "explanation_nl": "Allemaal met 64 KB geheugen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "VIC-II (320×200, 16 colors, sprites, raster interrupt)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een technische specificatie van een oude computer; te specialistisch voor een breed publiek. De vraag noemt kleuren.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "ipv4-bits",
@@ -225,7 +345,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (IPv4): \"IPv4 uses a 32-bit address space which provides 4,294,967,296 (2^32) unique addresses\"",
       "explanation_en": "That gives about 4.3 billion addresses.",
-      "explanation_nl": "Dat geeft ongeveer 4,3 miljard adressen."
+      "explanation_nl": "Dat geeft ongeveer 4,3 miljard adressen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "IPv4 uses a 32-bit address space which provides 4,294,967,296 (2^32) unique addresses",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "IPv4 en bits zijn te technisch en niet breed bekend. De vraag noemt bits.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "tat8-mbit",
@@ -239,7 +367,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (TAT-8): \"first transatlantic fiber-optic cable, carrying 280 Mbit/s (40,000 telephone circuits)\"",
       "explanation_en": "It was laid in 1988 and retired in 2002.",
-      "explanation_nl": "Hij werd in 1988 gelegd en in 2002 uit dienst genomen."
+      "explanation_nl": "Hij werd in 1988 gelegd en in 2002 uit dienst genomen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "first transatlantic fiber-optic cable, carrying 280 Mbit/s (40,000 telephone circuits)",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De TAT-8-kabel is te onbekend en de capaciteit in megabit per seconde te technisch. De vraag noemt de eenheid.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "colossus-buizen",
@@ -253,7 +389,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Colossus): \"A total of 1,600 in Mk 1 and 2,400 in Mk 2.\" (thermionische buizen)",
       "explanation_en": "The Mk 1 had 1,600.",
-      "explanation_nl": "De Mk 1 had er 1.600."
+      "explanation_nl": "De Mk 1 had er 1.600.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "A total of 1,600 in Mk 1 and 2,400 in Mk 2.\" (thermionische buizen)",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Colossus is voor een gewone Europeaan te onbekend; het aantal elektronenbuizen is specialistisch. De vraag noemt buizen.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "pokemon-eerste-spellen",
@@ -267,7 +411,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Pokémon): \"The original pair of games feature 151 Pokémon species\"",
       "explanation_en": "Today there are over a thousand.",
-      "explanation_nl": "Nu zijn het er ruim duizend."
+      "explanation_nl": "Nu zijn het er ruim duizend.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The original pair of games feature 151 Pokémon species",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Pok?mon is breed bekend en 151 soorten is een verrassend, exact getal. De vraag noemt Pok?mon-soorten.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "pacman-kill-level",
@@ -281,7 +433,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Pac-Man): \"An integer overflow causes the 256th level to load improperly, rendering it impossible to complete.\"",
       "explanation_en": "This is known as the kill screen.",
-      "explanation_nl": "Dit heet het kill screen."
+      "explanation_nl": "Dit heet het kill screen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "An integer overflow causes the 256th level to load improperly, rendering it impossible to complete.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Pac-Man is bekend en het beruchte level 256 is een verrassend spelweetje. De vraag noemt het level.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "email-eerste-jaar",
@@ -295,7 +455,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Email): \"In 1971 the first ARPANET network mail was sent, introducing the now-familiar address syntax with the '@' symbol\"",
       "explanation_en": "The @ sign started here.",
-      "explanation_nl": "Het apenstaartje begon hier."
+      "explanation_nl": "Het apenstaartje begon hier.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "In 1971 the first ARPANET network mail was sent, introducing the now-familiar address syntax with the '@' symbol",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "E-mail is alledaags en het jaartal ligt ver terug, wat een leuke schatting oplevert. De vraag vraagt expliciet naar het jaar.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "nintendo-opgericht",
@@ -309,7 +477,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Nintendo): \"Fusajiro Yamauchi founded the company in 1889 to produce handmade hanafuda playing cards.\"",
       "explanation_en": "It started with playing cards.",
-      "explanation_nl": "Het begon met speelkaarten."
+      "explanation_nl": "Het begon met speelkaarten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Fusajiro Yamauchi founded the company in 1889 to produce handmade hanafuda playing cards.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Nintendo is zeer bekend en de oprichting in 1889 is verrassend. De vraag vraagt expliciet naar het jaar.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "doom-jaar",
@@ -323,7 +499,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Doom, 1993 video game), infobox: \"released = December 10, 1993\"",
       "explanation_en": "It first came out on 10 December 1993.",
-      "explanation_nl": "Het verscheen voor het eerst op 10 december 1993."
+      "explanation_nl": "Het verscheen voor het eerst op 10 december 1993.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "released = December 10, 1993",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Doom is bekend bij een deel van het publiek; het jaartal is exact en redelijk te schatten. De vraag vraagt expliciet naar het jaar.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "eerste-com-domein",
@@ -337,7 +521,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Symbolics): \"The symbolics.com domain was originally registered on 15 March 1985, making it the first .com-domain in the world.\"",
       "explanation_en": "The name was symbolics.com.",
-      "explanation_nl": "De naam was symbolics.com."
+      "explanation_nl": "De naam was symbolics.com.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The symbolics.com domain was originally registered on 15 March 1985, making it the first .com-domain in the world.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een herkenbaar stukje internetgeschiedenis; het exacte jaartal is redelijk te schatten. De vraag vraagt expliciet naar het jaar.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "space-invaders-jaar",
@@ -351,7 +543,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Space Invaders): \"1978 video game\"; ontwikkelaar Taito.",
       "explanation_en": "It was made by Taito in Japan.",
-      "explanation_nl": "Het is gemaakt door Taito in Japan."
+      "explanation_nl": "Het is gemaakt door Taito in Japan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1978 video game",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Space Invaders is een bekend klassiek spel; het jaartal is redelijk te schatten. De vraag vraagt expliciet naar het jaar.",
+        "gekeurd_op": "2026-12-15"
+      }
     }
   ],
   "puzzles": []
