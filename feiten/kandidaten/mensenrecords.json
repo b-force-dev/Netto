@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "wadlow-teen-height",
-      "question_en": "How tall was Robert Wadlow at age 17, in centimetres?",
-      "question_nl": "Hoe lang was Robert Wadlow op zijn 17e, in centimeters?",
+      "question_en": "How many centimetres tall was Robert Wadlow, the tallest man ever, at age 17?",
+      "question_nl": "Hoeveel centimeter lang was Robert Wadlow, de langste man ooit, op zijn 17e?",
       "answer": 245,
       "unit": "centimeter",
       "category": "lichaamsrecords",
@@ -23,6 +23,11 @@
         "plezier": 4,
         "opmerking": "The tallest man ever page states: \"He also holds the record for tallest teenager ever (male) as he measured 2.45 m (8 ft 0.5 in) at the age of 17.\" Bekende recordhouder en een opvallende lengte; de eenheid staat in de vraag.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How tall was Robert Wadlow at age 17, in centimetres?",
+        "nl": "Hoe lang was Robert Wadlow op zijn 17e, in centimeters?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -391,11 +396,11 @@
       "explanation_en": "Teodor Zajder was nine when he first broke the three-second barrier.",
       "explanation_nl": "Teodor Zajder was negen toen hij als eerste onder drie seconden dook.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The fastest time to solve a 3x3x3 rotating puzzle cube is 2.76 seconds, achieved by Teodor Zajder (Poland) at the GLS Big Cubes Gda?sk 2026 event in Gda?sk, Poland, on 8 February 2026.",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "The source states: \"The fastest time to solve a 3x3x3 rotating puzzle cube is 2.76 seconds, achieved by Teodor Zajder (Poland) at the GLS Big Cubes Gda?sk 2026 event in Gda?sk, Poland, on 8 February 2026.\" De Rubiks-kubus is herkenbaar en 2.76 seconden verrast. De vraag noemt de eenheid.",
+        "opmerking": "The source states: \"The fastest time to solve a 3x3x3 rotating puzzle cube is 2.76 seconds, achieved by Teodor Zajder (Poland) at the GLS Big Cubes Gda?sk 2026 event in Gda?sk, Poland, on 8 February 2026.\" De Rubiks-kubus is herkenbaar en 2.76 seconden verrast. De vraag noemt de eenheid. Nacontrole Claude: afgekeurd, honderdsten van een seconde is vreemd en het record wordt snel gebroken.",
         "gekeurd_op": "2026-12-15"
       }
     },
@@ -445,8 +450,8 @@
     },
     {
       "id": "oldest-age",
-      "question_en": "How old was Jeanne Calment when she died, in whole years?",
-      "question_nl": "Hoe oud was Jeanne Calment toen ze stierf, in hele jaren?",
+      "question_en": "How old was Jeanne Calment, the oldest person ever, in years?",
+      "question_nl": "Hoe oud werd Jeanne Calment, de oudste mens ooit, in jaren?",
       "answer": 122,
       "unit": "jaar",
       "category": "levensduurrecords",
@@ -463,6 +468,11 @@
         "plezier": 4,
         "opmerking": "The source states: \"The greatest fully authenticated age to which any human has ever lived is 122 years 164 days by Jeanne Louise Calment (France).\" Een duidelijk en voor te stellen record met een verrassend getal; de vraag zegt dat het om hele jaren gaat.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How old was Jeanne Calment when she died, in whole years?",
+        "nl": "Hoe oud was Jeanne Calment toen ze stierf, in hele jaren?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -489,8 +499,8 @@
     },
     {
       "id": "breath-2025",
-      "question_en": "How many seconds did Vitomir Mari?i? hold his breath underwater in 2025?",
-      "question_nl": "Hoeveel seconden hield Vitomir Mari?i? in 2025 zijn adem onder water in?",
+      "question_en": "How many seconds did the world record holder hold his breath underwater in 2025?",
+      "question_nl": "Hoeveel seconden hield de wereldrecordhouder in 2025 zijn adem in onder water?",
       "answer": 1743,
       "unit": "seconden",
       "category": "ademrecords",
@@ -507,6 +517,11 @@
         "plezier": 4,
         "opmerking": "The source states: \"But then came Vitomir Mari?i? (Croatia), who achieved a breath hold of 29 min 3 sec in June 2025.\" Bijna een halfuur de adem inhouden is verrassend en goed voorstelbaar. De vraag noemt seconden en fixeert het jaar.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many seconds did Vitomir Mari?i? hold his breath underwater in 2025?",
+        "nl": "Hoeveel seconden hield Vitomir Mari?i? in 2025 zijn adem onder water in?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
