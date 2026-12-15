@@ -127,11 +127,11 @@
       "explanation_en": "Seven of Thriller's nine tracks were released as singles.",
       "explanation_nl": "Zeven van de negen nummers op Thriller kwamen uit als single.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Seven singles were released from Thriller.",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Bron zegt letterlijk 'Seven singles were released from Thriller'. Zeven van de negen nummers: stabiele telvraag over een wereldberoemd album, eenheid staat in de vraag.",
+        "opmerking": "Bron zegt letterlijk 'Seven singles were released from Thriller'. Zeven van de negen nummers: stabiele telvraag over een wereldberoemd album, eenheid staat in de vraag. Nacontrole Claude: afgekeurd, te veel Michael Jackson-vragen met kleine antwoorden.",
         "gekeurd_op": "2026-12-15"
       }
     },
@@ -259,11 +259,11 @@
       "explanation_en": "Bad generated five US number-one singles.",
       "explanation_nl": "Bad leverde vijf Amerikaanse nummer 1-singles op.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Despite Bad generating five number-one singles in the US, many in the American media labelled it a disappointment due to it largely falling short of the sales that Thriller achieved in the country.",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vijf Amerikaanse nummer 1-singles staat letterlijk in de bron en is een record uit 1987. Klein maar verrassend getal bij een bekend album; eenheid staat in de vraag.",
+        "opmerking": "Vijf Amerikaanse nummer 1-singles staat letterlijk in de bron en is een record uit 1987. Klein maar verrassend getal bij een bekend album; eenheid staat in de vraag. Nacontrole Claude: afgekeurd, te veel Michael Jackson-vragen met kleine antwoorden.",
         "gekeurd_op": "2026-12-15"
       }
     },
@@ -291,8 +291,8 @@
     },
     {
       "id": "thriller-billboard-weeks-number-one",
-      "question_en": "How many non-consecutive weeks did Thriller top the US Billboard album chart?",
-      "question_nl": "Hoeveel niet-opeenvolgende weken stond Thriller bovenaan de Amerikaanse Billboard-albumlijst?",
+      "question_en": "How many weeks in total was Michael Jackson's Thriller number one on the US album chart?",
+      "question_nl": "Hoeveel weken stond Michael Jacksons Thriller in totaal op 1 in de Amerikaanse albumlijst?",
       "answer": 37,
       "unit": "weken",
       "category": "hitlijsten",
@@ -309,6 +309,11 @@
         "plezier": 5,
         "opmerking": "Iedereen kent Thriller, bijna niemand raadt 37 weken op 1: precies het soort verrassende getal bij een bekend ding. Let op: de Nederlandse vraag is 92 tekens (iets te lang) en noemt de artiest niet; inhoudelijk klopt hij.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How many non-consecutive weeks did Thriller top the US Billboard album chart?",
+        "nl": "Hoeveel niet-opeenvolgende weken stond Thriller bovenaan de Amerikaanse Billboard-albumlijst?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
