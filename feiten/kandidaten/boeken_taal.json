@@ -15,7 +15,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"On a standard IBM PC keyboard, numpad has 17 keys, including digits 0 to 9, + (addition), - (subtraction), * (multiplication), and / (division) symbols, . (decimal point), Num Lock, and Enter keys.\"",
       "explanation_en": "Ten digits plus the four arithmetic operators, the decimal point, Num Lock and Enter.",
-      "explanation_nl": "Tien cijfers, de vier rekenkundige bewerkingen, het decimaalteken, Num Lock en Enter."
+      "explanation_nl": "Tien cijfers, de vier rekenkundige bewerkingen, het decimaalteken, Num Lock en Enter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "On a standard IBM PC keyboard, numpad has 17 keys, including digits 0 to 9, + (addition), - (subtraction), * (multiplication), and / (division) symbols, . (decimal point), Num Lock, and Enter keys.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk op de pagina (Wikipedia, Numeric keypad). Iedereen typt op het cijferblok, bijna niemand telt de toetsen: een mooie schatvraag.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "toetsenbord-buiten-vs",
@@ -29,7 +37,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The U.S. QWERTY national standard keyboard has 104 keys, while the PC keyboards for most other countries have 105 keys.\"",
       "explanation_en": "Outside the US there is one extra key for the euro sign and a wider Enter key.",
-      "explanation_nl": "Buiten de VS is er één toets meer voor het euroteken en een bredere Enter-toets."
+      "explanation_nl": "Buiten de VS is er één toets meer voor het euroteken en een bredere Enter-toets.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The U.S. QWERTY national standard keyboard has 104 keys, while the PC keyboards for most other countries have 105 keys.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Lijkt te veel op de cijferblokvraag en het antwoord 105 verrast niet. De bron zegt 'most other countries', dus niet elk toetsenbord buiten de VS heeft 105 toetsen (102, 105 en 109 komen voor).",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "andersen-sprookjes",
@@ -43,7 +59,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"Andersen's fairy tales, consisting of 156 stories across nine volumes, have been translated into more than 125 languages.\"",
       "explanation_en": "The 156 stories were published across nine volumes during his lifetime.",
-      "explanation_nl": "Die 156 verhalen verschenen tijdens zijn leven in negen delen."
+      "explanation_nl": "Die 156 verhalen verschenen tijdens zijn leven in negen delen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Andersen's fairy tales, consisting of 156 stories across nine volumes, have been translated into more than 125 languages.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de pagina. Wereldberoemde sprookjes met een onbekend totaal; de bron noemt 156 verhalen in negen delen.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "spaans-alfabet",
@@ -57,7 +81,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The Spanish language is written using the Spanish alphabet, which is the ISO Latin script with one additional letter, eñe ⟨ñ⟩, for a total of 27 letters.\"",
       "explanation_en": "The extra letter is the enye (n with a tilde), written as ñ.",
-      "explanation_nl": "De extra letter is de enye (n met een golfje), geschreven als ñ."
+      "explanation_nl": "De extra letter is de enye (n met een golfje), geschreven als ñ.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Spanish language is written using the Spanish alphabet, which is the ISO Latin script with one additional letter, eñe ⟨ñ⟩, for a total of 27 letters.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Klopt. Klein getal, maar wel een echte verrassing voor wie 26 verwacht. Geen uitleg of foto nodig.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "bijbel-hoofdstukken",
@@ -71,7 +103,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Bible Gateway: \"The Bible contains a total of 1,189 chapters divided between the Old Testament and the New Testament - plus additional chapters in the Apocrypha.\"",
       "explanation_en": "The 1,189 chapters hold about 31,102 verses in total.",
-      "explanation_nl": "In die 1.189 hoofdstukken staan samen ongeveer 31.102 verzen."
+      "explanation_nl": "In die 1.189 hoofdstukken staan samen ongeveer 31.102 verzen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Bible contains a total of 1,189 chapters divided between the Old Testament and the New Testament - plus additional chapters in the Apocrypha.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Exact getal in de bron. Iedereen kent de Bijbel, niemand telt de hoofdstukken. De vraag beperkt zich tot de beide testamenten, precies het getal van de bron.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "psalm-119-versen",
@@ -85,7 +125,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Bible Gateway: \"Psalm 119 in the Old Testament is the longest chapter in the Bible, with 176 verses.\"",
       "explanation_en": "The psalm is an acrostic: each block of eight verses starts with a letter of the Hebrew alphabet.",
-      "explanation_nl": "De psalm is een acrostichon: elk blok van acht verzen begint met een letter van het Hebreeuwse alfabet."
+      "explanation_nl": "De psalm is een acrostichon: elk blok van acht verzen begint met een letter van het Hebreeuwse alfabet.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Psalm 119 in the Old Testament is the longest chapter in the Bible, with 176 verses.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Klopt. Zelfde bronpagina als de hoofstukkenvraag; zet die twee niet in dezelfde dagsom. Omdat de vraag zelf zegt dat het om het langste hoofdstuk gaat, is geen uitleg of foto nodig.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "psalmen-totaal",
@@ -99,7 +147,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"In the Judaism and Western Christianity traditions, there are 150 psalms, and several more in the Eastern Christian churches.\"",
       "explanation_en": "The book is divided into five sections, each ending with a hymn of praise.",
-      "explanation_nl": "Het boek is verdeeld in vijf delen, elk eindigend met een lofzang."
+      "explanation_nl": "Het boek is verdeeld in vijf delen, elk eindigend met een lofzang.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "In the Jewish and Western Christian traditions, there are 150 psalms, and several more in the Eastern Christian churches.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "150 psalmen is heel bekend en de bron noemt zelf ook 'several more' in de oosterse kerken. Het is de derde Bijbelvraag in dit bestand; houd er twee.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "koran-hoofdstukken",
@@ -113,7 +169,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The Quran consists of 114 chapters of varying lengths, known as a surah.\"",
       "explanation_en": "Each chapter is called a surah and is divided into verses called ayat.",
-      "explanation_nl": "Elk hoofdstuk heet een soera en is verdeeld in verzen, ayat genoemd."
+      "explanation_nl": "Elk hoofdstuk heet een soera en is verdeeld in verzen, ayat genoemd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is organized in 114 chapters (sūrah, pl. suwar) which consist of individual verses (āyah).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat op de pagina, neutraal en respectvol geformuleerd. Wereldberoemd boek, onbekend aantal hoofdstukken.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "gutenbergbijbel-regels",
@@ -127,7 +191,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The Gutenberg Bible, also known as the 42-line Bible, the Mazarin Bible or the B42, is the earliest major book printed in Europe using mass-produced metal movable type.\"",
       "explanation_en": "Because every page had 42 lines, the book is also called the 42-line Bible.",
-      "explanation_nl": "Omdat elke pagina 42 regels had, heet het boek ook wel de 42-regelsbijbel."
+      "explanation_nl": "Omdat elke pagina 42 regels had, heet het boek ook wel de 42-regelsbijbel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The Gutenberg Bible, also known as the 42-line Bible, the Mazarin Bible or the B42 | the number of lines per page was increased from 40 to 42, presumably to save paper",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Het getal 42 staat twee keer in de bron (bijnaam en regels per pagina). Let op: pagina 1-9 en 256-265 hebben 40 regels en pagina 10 heeft er 41, dus 'elke pagina' is net niet letterlijk juist. Er staat al een goedgekeurde vraag over de 1288 bladzijden van dezelfde bijbel; houd het bij die twee.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "encyclopedie-delen",
@@ -141,7 +213,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The work consisted of 28 volumes, with approximately 71,818 articles and 2,784 plates of illustrations (the exact numbers depend on one's definition of an \\\"article\\\" and a \\\"plate\\\").\"",
       "explanation_en": "Seventeen volumes held the text and eleven volumes held the engravings.",
-      "explanation_nl": "Zeventien delen bevatten de tekst en elf delen de prenten."
+      "explanation_nl": "Zeventien delen bevatten de tekst en elf delen de prenten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The work consisted of 28 volumes, with approximately 71,818 articles and 2,784 plates of illustrations",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Getal klopt, maar de Encyclopédie van Diderot kent bijna geen gewone Europeaan (feedback van de eigenaar). Er staat al een goedgekeurde encyclopedievraag (Yongle) in de bank.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "eu-vertaalcombinaties",
@@ -155,7 +235,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Europese Commissie: \"With 24 EU official languages, there are 552 possible translation combinations.\"",
       "explanation_en": "When two languages cannot be paired directly, translators use a third relay language.",
-      "explanation_nl": "Talen die niet direct gekoppeld kunnen worden, vertaalt de Commissie via een derde tussentaal."
+      "explanation_nl": "Talen die niet direct gekoppeld kunnen worden, vertaalt de Commissie via een derde tussentaal.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "With 24 EU official languages, there are 552 possible translation combinations.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Door de eigenaar genoemd als onderwerp om af te keuren: te technisch. Het getal is bovendien 24 × 23 = 552, dus na te rekenen in plaats van te schatten.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "eerste-krant-jaar",
@@ -169,7 +257,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The first printed newspapers were published weekly in Germany from 1605.\"",
       "explanation_en": "The paper was printed by Johann Carolus in Strasbourg and appeared once a week.",
-      "explanation_nl": "Het blad werd door Johann Carolus in Straatsburg gedrukt en verscheen eens per week."
+      "explanation_nl": "Het blad werd door Johann Carolus in Straatsburg gedrukt en verscheen eens per week.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The first printed newspapers were published weekly in Germany from 1605.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Jaartal staat in de bron. Kranten zijn bekend, het beginjaar niet.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "eerste-dagblad-jaar",
@@ -183,7 +279,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Deutsche Nationalbibliothek: \"When Leipzig printer Timotheus Ritzsch published the world's first daily newspaper, Einkommende Zeitungen, on 1 July 1650, he laid the foundations for a remarkable success story.\"",
       "explanation_en": "Einkommende Zeitungen appeared six days a week in Leipzig, not on Sundays.",
-      "explanation_nl": "Einkommende Zeitungen verscheen zes dagen per week in Leipzig, niet op zondag."
+      "explanation_nl": "Einkommende Zeitungen verscheen zes dagen per week in Leipzig, niet op zondag.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "When Leipzig printer Timotheus Ritzsch published the world's first daily newspaper, Einkommende Zeitungen, on 1 July 1650, he laid the foundations for a remarkable success story.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Lijkt sterk op de vraag over de eerste krant (1605) en 1650 ligt daar dicht bij; één krantenbeginjaar is genoeg. Het bestand heeft zo ook vijf jaarvragen.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "harry-potter-eerste-jaar",
@@ -197,7 +301,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The book was first published in the United Kingdom on 26 June 1997 by Bloomsbury.\"",
       "explanation_en": "Bloomsbury printed only 500 copies of that first hardback run.",
-      "explanation_nl": "Bloomsbury drukte van die eerste hardcover-omslag maar 500 exemplaren."
+      "explanation_nl": "Bloomsbury drukte van die eerste hardcover-omslag maar 500 exemplaren.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The book was first published in the United Kingdom on 26 June 1997 by Bloomsbury.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "1997 is bij Harry Potter-fans algemeen bekend en er staat al een goedgekeurde Harry Potter-vraag (eerste oplage 500) in de bank. Twee Harry Potter-vragen in dit bestand is te veel; de paginavraag is de verrassendste.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "harry-potter-pagina's",
@@ -211,7 +323,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"Pages: 607 (first edition)\"",
       "explanation_en": "The US edition was longer still, with 759 pages.",
-      "explanation_nl": "De Amerikaanse uitgave was nog dikker, met 759 pagina's."
+      "explanation_nl": "De Amerikaanse uitgave was nog dikker, met 759 pagina's.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Pages: 607 (first edition)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Infobox van de pagina: 607 bladzijden voor de eerste (Britse) uitgave. De Amerikaanse uitgave heeft 759 bladzijden, dus de vraag moet de uitgave blijven noemen; dat doet ze.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "gutenberg-overlijden-jaar",
@@ -225,7 +345,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"Johannes Gensfleisch zur Laden zum Gutenberg (c. 1393-1406 - 1468) was a German inventor and craftsman who invented the movable-type printing press.\"",
       "explanation_en": "His exact birth year is unknown; he was born between 1393 and 1406.",
-      "explanation_nl": "Van zijn geboortejaar is niemand zeker: hij werd geboren tussen 1393 en 1406."
+      "explanation_nl": "Van zijn geboortejaar is niemand zeker: hij werd geboren tussen 1393 en 1406.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Johannes Gensfleisch zur Laden zum Gutenberg (c. 1393–1406 – 1468) was a German inventor and craftsman who invented the movable-type printing press.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een sterfjaar is minder leuk dan de omvang van een boek, en over Gutenberg staan er dan drie vragen (1288 bladzijden goedgekeurd, 42 regels in dit bestand). Houd het bij twee.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "bijbel-versen",
@@ -239,7 +367,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Bible Gateway: \"In total, the Bible contains some 31,102 verses across its 1,189 chapters, split between the Old and New Testaments.\"",
       "explanation_en": "Psalm 119 alone accounts for 176 of those verses.",
-      "explanation_nl": "Alleen Psalm 119 telt al 176 van die verzen."
+      "explanation_nl": "Alleen Psalm 119 telt al 176 van die verzen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "In total, the Bible contains some 31,102 verses across its 1,189 chapters, split between the Old and New Testaments.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Zelfde feit als de hoofstukkenvraag (1189) en de bron zegt 'some'. Twee totaalvragen over de Bijbel naast elkaar is te veel; de hoofdstukkenvraag is de betere.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "sms-tekens",
@@ -253,7 +389,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The popularity of SMS also led to the spontaneous creation of the so-called 'SMS language' phenomenon, where words are shortened in order to deal with the 160 character limit of SMS messages.\"",
       "explanation_en": "That limit is why people wrote 'gr8' and 'cu l8r' in the era of the old mobile phones.",
-      "explanation_nl": "Dat is waarom mensen in de tijd van de oude mobieltjes dingen als 'gr8' en 'str8' schreven."
+      "explanation_nl": "Dat is waarom mensen in de tijd van de oude mobieltjes dingen als 'gr8' en 'str8' schreven.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The service allows users to send and receive text messages of up to 160 characters | where words are shortened in order to deal with the 160 character limit of SMS messages",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De 160 tekens zijn een harde grens voor één gewoon (7-bit) sms-bericht, geen schatting; de bron noemt het twee keer. Iedereen sms't, bijna niemand kent de grens.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "oed-eerste-uitgave-jaar",
@@ -267,7 +411,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The dictionary, which began publication in 1884, traces the historical development of the English language, providing a comprehensive resource to scholars and academic researchers.\"",
       "explanation_en": "The first instalment covered the letters A to Ant and took decades to finish.",
-      "explanation_nl": "Het eerste deel besloeg de letters A tot en met Ant en duurde decennia voor het af was."
+      "explanation_nl": "Het eerste deel besloeg de letters A tot en met Ant en duurde decennia voor het af was.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The dictionary, which began publication in 1884, traces the historical development of the English language | 1884–1928 (first edition)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Jaartal staat twee keer in de bron (tekst en infobox). De OED is ook buiten Engeland bekend; wanneer de uitgave begon niet.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "scrabble-z-punten",
@@ -281,7 +433,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"Each tile's point value is based on its frequency in English, with vowels and common letters such as L, N, R, S, and T worth 1 point, and rare letters such as Q and Z worth 10 points.\"",
       "explanation_en": "The letter Q is worth the same as Z: 10 points on an English set.",
-      "explanation_nl": "De letter Q is even veel waard als de Z: 10 punten in een Engelse set."
+      "explanation_nl": "De letter Q is even veel waard als de Z: 10 punten in een Engelse set.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Each tile's point value is based on its frequency in English, with vowels and common letters such as L, N, R, S, and T worth 1 point, and rare letters such as Q and Z worth 10 points.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Klein en tamelijk bekend antwoord (10), en in het Nederlandse Scrabbleblok is de Z 4 punten waard, wat verwarrend werkt. Er staat al een Scrabble-vraag in de bank (8 rode vakjes) en in dit bestand komt nog een bordvraag.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "scrabble-gekleurde-vakjes",
@@ -295,7 +455,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (NL): \"Het spel wordt gespeeld op een bord bestaande uit 15 × 15 = 225 vakjes, waarbij 61 gekleurde vakjes (8 rode, 17 roze, 24 lichtblauwe en 12 donkerblauwe) een bijzonder karakter hebben.\"",
       "explanation_en": "The 61 coloured squares are 8 red, 17 pink, 24 light blue and 12 dark blue.",
-      "explanation_nl": "De 61 gekleurde vakjes zijn 8 rood, 17 roze, 24 lichtblauw en 12 donkerblauw."
+      "explanation_nl": "De 61 gekleurde vakjes zijn 8 rood, 17 roze, 24 lichtblauw en 12 donkerblauw.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Het spel wordt gespeeld op een bord bestaande uit 15 × 15 = 225 vakjes, waarbij 61 gekleurde vakjes (8 rode, 17 roze, 24 lichtblauwe en 12 donkerblauwe) een bijzonder karakter hebben.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Exact getal in de bron (Nederlandse Wikipedia). Iedereen kent het bord, niemand weet dat er 61 gekleurde vakjes zijn. In de bank staan al 'hoeveel vakjes telt een Scrabblebord' (225) en 'hoeveel rode vakjes' (8); zet die niet samen in één dagsom.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "unicode-braille-patronen",
@@ -309,7 +477,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The Unicode block Braille Patterns (U+2800..U+28FF) contains all 256 possible patterns of an 8-dot braille cell, thereby including the complete 6-dot cell range.\"",
       "explanation_en": "A standard braille cell uses six of those eight dots, giving 64 patterns.",
-      "explanation_nl": "Een gewone braillecel gebruikt zes van die acht puntjes, wat 64 patronen oplevert."
+      "explanation_nl": "Een gewone braillecel gebruikt zes van die acht puntjes, wat 64 patronen oplevert.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The Unicode block Braille Patterns (U+2800..U+28FF) contains all 256 possible patterns of an 8-dot braille cell, thereby including the complete 6-dot cell range.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Door de eigenaar genoemd: Unicode-braille is te technisch. Het getal is ook gewoon 2^8 = 256, dus niet eens een verrassing.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "groene-boekje-woorden",
@@ -323,7 +499,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Uitgever Boom: \"De vijfde editie van Het Groene Boekje bevat een zorgvuldig samengestelde selectie van 51.374 woorden uit de officiële Woordenlijst Nederlandse Taal (Woordenlijst.org).\"",
       "explanation_en": "The full online word list behind it contains far more words than the book.",
-      "explanation_nl": "De volledige online woordenlijst achter het boek telt veel meer woorden dan het boek zelf."
+      "explanation_nl": "De volledige online woordenlijst achter het boek telt veel meer woorden dan het boek zelf.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Met 51.374 woorden en een geactualiseerde Leidraad is Het Groene Boekje een onmisbaar zakboek voor iedereen die het Nederlands koestert.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat op de uitgeverspagina bij de editie 2026 en de vraag noemt die editie, zodat het antwoord niet per druk verschuift. Nederlanders kennen het boekje, het aantal woorden kent niemand.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "wnt-pagina's",
@@ -337,7 +521,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The paper edition consists of 43 volumes (including three supplements) on 49,255 pages.\"",
       "explanation_en": "The 43 volumes describe Dutch words used from 1500 to 1976.",
-      "explanation_nl": "De 43 delen beschrijven Nederlandse woorden die tussen 1500 en 1976 zijn gebruikt."
+      "explanation_nl": "De 43 delen beschrijven Nederlandse woorden die tussen 1500 en 1976 zijn gebruikt.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The paper edition consists of 43 volumes (including three supplements) on 49,255 pages.",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Door de eigenaar genoemd: het WNT kent bijna geen gewone Europeaan. Er staan al twee woordenboekvragen in de buurt (Johnson 42.773 woorden, Groene Boekje); deze valt af.",
+        "gekeurd_op": "2026-12-15"
+      }
     },
     {
       "id": "langste-engelse-woord",
@@ -351,7 +543,15 @@
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The longest word in any of the major English dictionaries is pneumonoultramicroscopicsilicovolcanoconiosis (45 letters), a word that refers to a lung disease contracted from the inhalation of very fine silica particles.\"",
       "explanation_en": "The word names a lung disease caused by inhaling fine volcanic silica dust.",
-      "explanation_nl": "Het woord is een longziekte die ontstaat door het inademen van fijne siliciumstof."
+      "explanation_nl": "Het woord is een longziekte die ontstaat door het inademen van fijne siliciumstof.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The longest word in any of the major English dictionaries is pneumonoultramicroscopicsilicovolcanoconiosis (45 letters), a word that refers to a lung disease contracted from the inhalation of very fine silica particles.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat in de bron. Het verschijnsel 'langste woord' is bekend, 45 letters verrast. De vraag beperkt zich tot de grote Engelse woordenboeken, zodat nog langere chemische namen niet meetellen.",
+        "gekeurd_op": "2026-12-15"
+      }
     }
   ],
   "puzzles": []
