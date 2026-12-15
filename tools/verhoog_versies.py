@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WEBSITE = ROOT / "website"
-PAGES = ("index.html", "stats.html", "admin.html")
+PAGES = ("index.html", "stats.html", "admin.html", "keuren.html")
 REF = re.compile(r'(?P<attr>src|href)="(?P<path>(?:css|js|data)/[^"?#]+\.(?:css|js))(?:\?v=(?P<v>\d+))?"')
 
 
