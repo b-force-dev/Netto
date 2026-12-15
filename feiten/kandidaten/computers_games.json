@@ -203,8 +203,8 @@
     },
     {
       "id": "cd-gat-diameter",
-      "question_en": "How wide is the hole in the middle of a CD, in millimetres?",
-      "question_nl": "Hoe breed is het gat in het midden van een cd, in millimeters?",
+      "question_en": "How many millimetres wide is the hole in the middle of a CD?",
+      "question_nl": "Hoeveel millimeter breed is het gat in het midden van een cd?",
       "answer": 15,
       "unit": "millimeter",
       "category": "Computers",
@@ -221,6 +221,11 @@
         "plezier": 4,
         "opmerking": "Een alledaags en bekend voorwerp met een verrassende maat; goed te schatten. De vraag noemt millimeters.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How wide is the hole in the middle of a CD, in millimetres?",
+        "nl": "Hoe breed is het gat in het midden van een cd, in millimeters?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -237,11 +242,11 @@
       "explanation_en": "The 3.5-inch name is really a rounded 90 mm.",
       "explanation_nl": "De naam 3,5 inch is eigenlijk een afgeronde 90 mm.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The ANSI specification of 3½-inch disks is entitled in part \\\"90 mm (3.5-inch)\\",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "De floppy is herkenbaar en de metrische maat naast de inch-naam is een aardig weetje. De vraag noemt millimeters.",
+        "opmerking": "De floppy is herkenbaar en de metrische maat naast de inch-naam is een aardig weetje. De vraag noemt millimeters. Nacontrole Claude: afgekeurd, 3,5 inch in de vraag verraadt het antwoord.",
         "gekeurd_op": "2026-12-15"
       }
     },
