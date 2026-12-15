@@ -115,8 +115,8 @@
     },
     {
       "id": "blauwe-vinvis-duikduur",
-      "question_en": "What is the longest documented blue whale dive, in minutes?",
-      "question_nl": "Hoe lang duurde de langste gedocumenteerde duik van een blauwe vinvis?",
+      "question_en": "How many minutes did the longest recorded blue whale dive last?",
+      "question_nl": "Hoeveel minuten duurde de langste gemeten duik van een blauwe vinvis?",
       "answer": 36,
       "unit": "minuten",
       "category": "dieren",
@@ -133,6 +133,10 @@
         "plezier": 4,
         "opmerking": "Bekende diersoort en verrassende, gedocumenteerde duikduur.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang duurde de langste gedocumenteerde duik van een blauwe vinvis?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -193,11 +197,11 @@
       "explanation_en": "After deep dives, the measured surface rate rose as high as 37 beats per minute.",
       "explanation_nl": "Na diepe duiken liep de gemeten hartslag aan het oppervlak op tot 37 slagen per minuut.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Heart rates during dives were typically 4 to 8 beats min(-1) (bpm) and as low as 2 bpm, while after-dive surface heart rates were 25 to 37 bpm, near the estimated maximum heart rate possible.",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Exacte meetwaarde bij een bekende diersoort; wat wetenschappelijk, maar goed te begrijpen.",
+        "opmerking": "Exacte meetwaarde bij een bekende diersoort; wat wetenschappelijk, maar goed te begrijpen. Nacontrole Claude: afgekeurd (te klein antwoord of tweede vraag over hetzelfde dier).",
         "gekeurd_op": "2026-12-15"
       }
     },
@@ -291,8 +295,8 @@
     },
     {
       "id": "paard-sampson-gewicht",
-      "question_en": "How many kilograms was the Shire horse Sampson later said to weigh?",
-      "question_nl": "Hoeveel kilo zou het Shire-paard Sampson later hebben gewogen?",
+      "question_en": "How many kilograms did Sampson, the heaviest horse ever measured, weigh?",
+      "question_nl": "Hoeveel kilogram woog Sampson, het zwaarste paard ooit gemeten?",
       "answer": 1524,
       "unit": "kg",
       "category": "dieren",
@@ -309,6 +313,10 @@
         "plezier": 3,
         "opmerking": "Paarden zijn bekend; bron formuleert terecht dat het gewicht later zo werd gemeld.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilo zou het Shire-paard Sampson later hebben gewogen?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -335,8 +343,8 @@
     },
     {
       "id": "kat-creme-puff-leeftijd",
-      "question_en": "How many completed years old was Creme Puff when she died?",
-      "question_nl": "Hoeveel volle jaren oud was Creme Puff toen ze stierf?",
+      "question_en": "How old was Creme Puff, the oldest cat ever, in years?",
+      "question_nl": "Hoeveel jaar oud werd Creme Puff, de oudste kat ooit?",
       "answer": 38,
       "unit": "volle jaren",
       "category": "dieren",
@@ -353,6 +361,10 @@
         "plezier": 4,
         "opmerking": "Bekend huisdier en een opvallend hoge leeftijd.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel volle jaren oud was Creme Puff toen ze stierf?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -379,8 +391,8 @@
     },
     {
       "id": "koe-big-bertha-leeftijd",
-      "question_en": "How many completed years old was Big Bertha the cow?",
-      "question_nl": "Hoeveel volle jaren oud werd de koe Big Bertha?",
+      "question_en": "How old was Big Bertha the cow in years?",
+      "question_nl": "Hoeveel jaar oud werd de koe Big Bertha?",
       "answer": 48,
       "unit": "volle jaren",
       "category": "dieren",
@@ -397,6 +409,10 @@
         "plezier": 3,
         "opmerking": "Bekend dier en precies antwoord: 48 volle jaren.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel volle jaren oud werd de koe Big Bertha?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -413,11 +429,11 @@
       "explanation_en": "Guinness verified Big Bertha's record on 31 December 1993.",
       "explanation_nl": "Guinness bevestigde Big Bertha's record op 31 december 1993.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The most prolific cow is Big Bertha (Ireland) who produced 39 calves, verified on 31 December 1993.",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Bekend dier en opvallend aantal; de recordbron noemt het expliciet.",
+        "opmerking": "Bekend dier en opvallend aantal; de recordbron noemt het expliciet. Nacontrole Claude: afgekeurd (te klein antwoord of tweede vraag over hetzelfde dier).",
         "gekeurd_op": "2026-12-15"
       }
     },
