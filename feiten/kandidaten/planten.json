@@ -93,8 +93,8 @@
     },
     {
       "id": "rafflesia_weight",
-      "question_en": "What is the maximum weight of the world's largest flower?",
-      "question_nl": "Wat is het maximale gewicht van de grootste bloem ter wereld?",
+      "question_en": "How many kilograms does the world's largest flower weigh?",
+      "question_nl": "Hoeveel kilogram weegt de grootste bloem ter wereld?",
       "answer": 11,
       "unit": "kilogram",
       "category": "bloemen",
@@ -111,12 +111,16 @@
         "plezier": 4,
         "opmerking": "De rafflesia is wereldberoemd als grootste bloem; het gewicht is verrassend. Het woord around slaat op de diameter, niet op het gevraagde gewicht.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Wat is het maximale gewicht van de grootste bloem ter wereld?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
       "id": "coco_de_mer_seed",
-      "question_en": "How many kilograms can the heaviest seed in the world weigh?",
-      "question_nl": "Hoeveel kilogram kan het zwaarste zaad ter wereld wegen?",
+      "question_en": "How many kilograms does the heaviest seed in the world weigh?",
+      "question_nl": "Hoeveel kilogram weegt het zwaarste zaad ter wereld?",
       "answer": 25,
       "unit": "kilogram",
       "category": "planten",
@@ -133,6 +137,10 @@
         "plezier": 4,
         "opmerking": "Het wereldrecord voor zwaarste zaad is een herkenbaar, verrassend weetje; de bron noemt een bereik en het antwoord kiest de bovengrens.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram kan het zwaarste zaad ter wereld wegen?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -182,7 +190,7 @@
     {
       "id": "victoria_leaf",
       "question_en": "How many centimetres wide can the leaf of the giant water lily grow?",
-      "question_nl": "Hoe breed kan een blad van de reuzenwaterlelie worden?",
+      "question_nl": "Hoeveel centimeter breed kan een blad van de reuzenwaterlelie worden?",
       "answer": 300,
       "unit": "centimeter",
       "category": "bloemen",
@@ -199,12 +207,16 @@
         "plezier": 4,
         "opmerking": "Het reuzenblad is een aansprekend record; gekozen als beste weetje over deze plant.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe breed kan een blad van de reuzenwaterlelie worden?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
       "id": "baobab_water",
       "question_en": "How many liters of water can a large baobab tree store?",
-      "question_nl": "Hoeveel liter water kan een grote kremetart in zijn stam opslaan?",
+      "question_nl": "Hoeveel liter water kan een grote baobab in zijn stam opslaan?",
       "answer": 136400,
       "unit": "liter",
       "category": "bomen",
@@ -221,6 +233,10 @@
         "plezier": 4,
         "opmerking": "De baobab is bekend en de wateropslag is een verrassend groot getal.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel liter water kan een grote kremetart in zijn stam opslaan?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
