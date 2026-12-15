@@ -17,11 +17,11 @@
       "explanation_en": "The ship struck an iceberg on 14 April 1912 and sank in the early hours of 15 April.",
       "explanation_nl": "Het schip raakte op 14 april 1912 een ijsberg en zonk in de vroege ochtend van 15 april.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "15 April 1912 - 02.20: Titanic foundered",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Jaartal staat exact in de tijdlijn van Royal Museums Greenwich. Titanic is wereldberoemd; het jaartal is redelijk bekend, dus geen topschatting.",
+        "opmerking": "Jaartal staat exact in de tijdlijn van Royal Museums Greenwich. Titanic is wereldberoemd; het jaartal is redelijk bekend, dus geen topschatting. Nacontrole Claude: afgekeurd, bijna iedereen weet 1912.",
         "gekeurd_op": "2026-12-15"
       }
     },
@@ -203,8 +203,8 @@
     },
     {
       "id": "ship-titanic-height-bridge-32m",
-      "question_en": "How tall was the RMS Titanic from keel to the top of the bridge, in metres?",
-      "question_nl": "Hoe hoog was de RMS Titanic van kiel tot de bovenkant van de brug, in meter?",
+      "question_en": "How many metres tall was the Titanic, from keel to bridge?",
+      "question_nl": "Hoeveel meter hoog was de Titanic, van kiel tot brug?",
       "answer": 32,
       "unit": "meter",
       "category": "Schepen",
@@ -221,6 +221,11 @@
         "plezier": 4,
         "opmerking": "Exact 32 m in de bron. Verrassend getal bij een wereldberoemd schip. Let op: eenheid staat achteraan ('in meter'); eigenaar wil liever 'Hoeveel meter ...'.",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How tall was the RMS Titanic from keel to the top of the bridge, in metres?",
+        "nl": "Hoe hoog was de RMS Titanic van kiel tot de bovenkant van de brug, in meter?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
@@ -313,8 +318,8 @@
     },
     {
       "id": "canal-panama-length-82km",
-      "question_en": "How long is the Panama Canal, in kilometres?",
-      "question_nl": "Hoe lang is het Panamakanaal, in kilometer?",
+      "question_en": "How many kilometres long is the Panama Canal?",
+      "question_nl": "Hoeveel kilometer lang is het Panamakanaal?",
       "answer": 82,
       "unit": "kilometer",
       "category": "Kanalen",
@@ -331,6 +336,11 @@
         "plezier": 4,
         "opmerking": "Exact 82 km in de bron (infobox length_km = 82). Verrassend, want mensen schatten het kanaal vaak langer. Let op: eenheid staat achteraan ('in kilometer').",
         "gekeurd_op": "2026-12-15"
+      },
+      "vorige_vraag": {
+        "en": "How long is the Panama Canal, in kilometres?",
+        "nl": "Hoe lang is het Panamakanaal, in kilometer?",
+        "herschreven_op": "2026-12-15"
       }
     },
     {
