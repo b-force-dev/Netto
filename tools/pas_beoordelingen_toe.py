@@ -7,6 +7,7 @@ afgekeurd  -> keuring.oordeel = afgekeurd
 oke        -> goedgekeurd, plezier 3
 goed       -> goedgekeurd, plezier 4
 fantastisch-> goedgekeurd, plezier 5
+Labels foto/stippellijn zetten uitleg_of_foto aan; alle labels komen in keuring.eigenaar.labels.
 Het oordeel van de eigenaar wint altijd van dat van het model; het oude
 modeloordeel blijft bewaard in keuring.model_oordeel.
 """
@@ -72,6 +73,11 @@ def main() -> int:
             k["eigenaar"] = {"oordeel": it["oordeel"], "opmerking": it.get("opmerking", ""), "op": (it.get("op") or "")[:10]}
             if it.get("gok") is not None:
                 k["eigenaar"]["gok"] = it["gok"]
+            labels = it.get("labels") or []
+            if labels:
+                k["eigenaar"]["labels"] = labels
+            if {"foto", "stippellijn"} & set(labels):
+                q["uitleg_of_foto"] = True
             changed += 1
             print(f"{it['oordeel']:>11}  {stem}/{it['id']}")
         if not args.droog:
