@@ -1,0 +1,1003 @@
+{
+  "theme": "Vervoer",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 26 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr101",
+      "question_en": "In what year was the first steam locomotive built?",
+      "question_nl": "In welk jaar werd de eerste stoomlocomotief gebouwd?",
+      "answer": 1804,
+      "unit": "jaar",
+      "category": "Vervoer",
+      "why_uncertain": "Vroege stoommachines reden nog niet op rails.",
+      "source_url": "https://nl.wikipedia.org/wiki/Stoomlocomotief",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Richard Trevithick bouwde de locomotief in 1804.",
+      "herkomst": {
+        "catalog_id": "text-8ab3139b73371a69",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!101"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "in 1804 door Richard Trevithick",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Richard Trevithick bouwde de locomotief in 1804. (nl.wikipedia.org)",
+      "explanation_en": "Richard Trevithick built the locomotive in 1804. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1495",
+      "question_en": "How many wheels has a locomotive with three standard two-axle swings?",
+      "question_nl": "Hoeveel wielen heeft een locomotief met drie standaard draaistellen van twee assen?",
+      "answer": 12,
+      "unit": "wielen",
+      "category": "Vervoer",
+      "why_uncertain": "De draaistellen zitten onder de trein.",
+      "source_url": "https://en.wikipedia.org/wiki/Bogie",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Drie draaistellen van twee assen geven zes assen en dus twaalf wielen.",
+      "herkomst": {
+        "catalog_id": "text-906c0462db548934",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1395"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De vraag geeft een rekensom en geen bevestigd totaal.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De vraag geeft een rekensom en geen bevestigd totaal. (en.wikipedia.org)",
+      "explanation_en": "The question supplies a calculation without a verified total. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr585",
+      "question_en": "How many wheels does a Formula One car have?",
+      "question_nl": "Hoeveel wielen heeft een Formule 1-auto?",
+      "answer": 4,
+      "unit": "wielen",
+      "category": "Vervoer",
+      "why_uncertain": "Oude racewagens weken soms af van het huidige ontwerp.",
+      "source_url": "https://en.wikipedia.org/wiki/Formula_One_car",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een Formule 1-auto heeft vier wielen.",
+      "herkomst": {
+        "catalog_id": "text-91a84ef47db1539f",
+        "plekken": [
+          "library:309d550f-74b9-533c-add6-b8865348a7bb",
+          "vragen/vragen_review_compleet.xlsx#Vragen!576"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het antwoord is direct zichtbaar en niet letterlijk bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het antwoord is direct zichtbaar en niet letterlijk bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The answer is obvious and was not explicitly verified. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr99",
+      "question_en": "How many wheels are on an Airbus A380's landing gear?",
+      "question_nl": "Hoeveel wielen heeft het landingsgestel van een Airbus A380?",
+      "answer": 22,
+      "unit": "wielen",
+      "category": "Vervoer",
+      "why_uncertain": "Het gewicht wordt over meerdere wielstellen verdeeld.",
+      "source_url": "https://en.wikipedia.org/wiki/Airbus_A380",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De A380 verdeelt zijn gewicht over 22 wielen.",
+      "herkomst": {
+        "catalog_id": "text-94aff397b8f56ef3",
+        "plekken": [
+          "library:43b8ea8c-c54d-5c97-b826-31a7a6f97d6f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!99"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "a total of 22 wheels",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De A380 verdeelt zijn gewicht over 22 wielen. (en.wikipedia.org)",
+      "explanation_en": "The A380 spreads its weight over 22 wheels. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr577",
+      "question_en": "How many engines does an Airbus A380 have?",
+      "question_nl": "Hoeveel motoren heeft een Airbus A380?",
+      "answer": 4,
+      "unit": "motoren",
+      "category": "Vervoer",
+      "why_uncertain": "Vliegtuigen van vergelijkbare grootte hebben soms minder motoren.",
+      "source_url": "https://en.wikipedia.org/wiki/Airbus_A380",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Airbus A380 is een vliegtuig met vier motoren.",
+      "herkomst": {
+        "catalog_id": "text-9f7ed1c2d49e0ed7",
+        "plekken": [
+          "library:de1ad063-4f12-5879-9bce-7bb3c05c953d",
+          "vragen/vragen_review_compleet.xlsx#Vragen!568"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciet totaal van vier motoren teruggevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen expliciet totaal van vier motoren teruggevonden. (en.wikipedia.org)",
+      "explanation_en": "No explicit total of four engines was located. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr578",
+      "question_en": "How many passenger terminals does London Heathrow Airport have?",
+      "question_nl": "Hoeveel passagiersterminals heeft de Londense luchthaven Heathrow?",
+      "answer": 4,
+      "unit": "terminals",
+      "category": "Vervoer",
+      "why_uncertain": "De nummering begint bij terminal twee.",
+      "source_url": "https://en.wikipedia.org/wiki/Heathrow_Airport",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De vier passagiersterminals zijn genummerd van 2 tot en met 5.",
+      "herkomst": {
+        "catalog_id": "text-9f86bdae32db8cea",
+        "plekken": [
+          "connection:7a59ebb6-5b93-5e5d-aa50-a9be56c7f308",
+          "vragen/vragen_review_compleet.xlsx#Vragen!569"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "four passenger terminals",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many passenger terminals were in use at London Heathrow in 2024?",
+          "question_nl": "Hoeveel passagiersterminals waren op London Heathrow in gebruik in 2024?"
+        }
+      },
+      "explanation_nl": "De vier passagiersterminals zijn genummerd van 2 tot en met 5. (en.wikipedia.org)",
+      "explanation_en": "The four passenger terminals are numbered 2 to 5. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr414",
+      "question_en": "How many lines does Rotterdam Metro have?",
+      "question_nl": "Hoeveel lijnen heeft de metro van Rotterdam?",
+      "answer": 5,
+      "unit": "lijnen",
+      "category": "Vervoer",
+      "why_uncertain": "Verschillende lijnen delen een traject.",
+      "source_url": "https://nl.wikipedia.org/wiki/Rotterdamse_metro",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Rotterdam heeft vijf lijnen, van A tot en met E.",
+      "herkomst": {
+        "catalog_id": "text-a2c1e394c27e9d07",
+        "plekken": [
+          "race:pool-247",
+          "vragen/vragen_review_compleet.xlsx#Vragen!408"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Aantal lijnen 5",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "Rotterdam heeft vijf lijnen, van A tot en met E. (nl.wikipedia.org)",
+      "explanation_en": "Rotterdam has five lines, A to E. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1186",
+      "question_en": "How many kilometres long is Rotterdam’s metro network?",
+      "question_nl": "Hoeveel kilometer lang is het Rotterdamse metronet?",
+      "answer": 103,
+      "unit": "kilometer",
+      "category": "Vervoer",
+      "why_uncertain": "Uitbreidingen veranderden de lengte van het netwerk.",
+      "source_url": "https://www.ret.nl/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De trajecten meten samen 103,1 km, afgerond 103.",
+      "herkomst": {
+        "catalog_id": "text-a54ec6ac562201ba",
+        "plekken": [
+          "breinkrakers:bk-92",
+          "race:pool-217",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1108"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Lengte trajecten 103,1 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometers long is the Rotterdam Metro network in total (rounded to the nearest ten)?",
+          "question_nl": "Hoeveel kilometer lang is het metronet van Rotterdam?",
+          "answer": 78,
+          "unit": ""
+        },
+        "bron_gezien_via": "https://nl.wikipedia.org/wiki/Rotterdamse_metro",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De trajecten meten samen 103,1 km, afgerond 103. (nl.wikipedia.org)",
+      "explanation_en": "The routes total 103.1 km, rounding to 103. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr582",
+      "question_en": "How many wings does a passenger plane have?",
+      "question_nl": "Hoeveel vleugels heeft een passagiersvliegtuig?",
+      "answer": 2,
+      "unit": "vleugels",
+      "category": "Vervoer",
+      "why_uncertain": "Het antwoord is al zichtbaar aan de vorm.",
+      "source_url": "https://en.wikipedia.org/wiki/Wing",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een passagiersvliegtuig heeft twee vleugels. De oude bewijszin was een menu-item.",
+      "herkomst": {
+        "catalog_id": "text-a6587e8c993fd669",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!573"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De gebruikelijke twee vleugels bieden geen schatuitdaging.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De gebruikelijke twee vleugels bieden geen schatuitdaging. (en.wikipedia.org)",
+      "explanation_en": "The conventional pair of wings is too obvious to estimate. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1161",
+      "question_en": "How many submarines does the Dutch Navy have by fleet?",
+      "question_nl": "Hoeveel duikboten telt de Nederlandse marine standaard per vloot?",
+      "answer": 4,
+      "unit": "onderzeeboten",
+      "category": "Vervoer",
+      "why_uncertain": "De vlootsamenstelling wisselt.",
+      "source_url": "https://nl.wikipedia.org/wiki/Koninklijke_Marine",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Samenstelling\n\nVerder heeft de marine de beschikking over 3 kustwachtcutters, 1 opleidingsvaartuig, 1 zeilend schoolschip, 4 kustsleepboten, 2 havensleepboten en 17 landingsvaartuigen.",
+      "herkomst": {
+        "catalog_id": "text-a92d7b8d3969dbf8",
+        "plekken": [
+          "breinkrakers:bk-49",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1095"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De formulering per vloot is onduidelijk en een peildatum ontbreekt.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De formulering per vloot is onduidelijk en een peildatum ontbreekt. (nl.wikipedia.org)",
+      "explanation_en": "The fleet definition is unclear and no date is given. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1488",
+      "question_en": "How many million new passenger cars are produced worldwide?",
+      "question_nl": "Hoeveel miljoen motorvoertuigen werden er in 2022 wereldwijd geproduceerd?",
+      "answer": 85,
+      "unit": "miljoen voertuigen",
+      "category": "Vervoer",
+      "why_uncertain": "Personenauto’s zijn maar een deel van de productie.",
+      "source_url": "https://www.oica.net/production-statistics/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Volgens OICA werden in 2022 wereldwijd ruim 85 miljoen motorvoertuigen gemaakt.",
+      "herkomst": {
+        "catalog_id": "text-ab0c633b4644d139",
+        "plekken": [
+          "breinkrakers:bk-112",
+          "race:pool-197",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1388"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De taalversies tellen andere voertuigen en het jaartotaal is niet bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De taalversies tellen andere voertuigen en het jaartotaal is niet bevestigd. (oica.net)",
+      "explanation_en": "The versions count different vehicles and the annual total remains unverified. (oica.net)"
+    },
+    {
+      "id": "oud-nr62",
+      "question_en": "How many kilometres did a Dutch resident aged six or over cycle on average in 2023?",
+      "question_nl": "Hoeveel kilometer fietste een Nederlandse inwoner van zes jaar of ouder gemiddeld in 2023?",
+      "answer": 1065,
+      "unit": "kilometer",
+      "category": "Vervoer",
+      "why_uncertain": "Ook mensen die weinig fietsen tellen mee.",
+      "source_url": "https://www.cbs.nl/nl-nl/visualisaties/verkeer-en-vervoer/personen/fietsen",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gemiddelde afstand was 1.065 km in 96 uur.",
+      "herkomst": {
+        "catalog_id": "text-ad8895984fc6d50b",
+        "plekken": [
+          "breinkrakers:bk-120",
+          "race:pool-158",
+          "vragen/vragen_review_compleet.xlsx#Vragen!63"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "gemiddeld 1065 kilometer",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De gemiddelde afstand was 1.065 km in 96 uur. (cbs.nl)",
+      "explanation_en": "The average distance was 1,065 km in 96 hours. (cbs.nl)"
+    },
+    {
+      "id": "oud-nr1188",
+      "question_en": "How many kilometres long is Amsterdam’s North–South metro line?",
+      "question_nl": "Hoeveel kilometer lang is de Amsterdamse Noord/Zuidlijn?",
+      "answer": 10,
+      "unit": "kilometer",
+      "category": "Vervoer",
+      "why_uncertain": "Een deel van het traject ligt onder water.",
+      "source_url": "https://www.gvb.nl/noordzuidlijn",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De lijn is 9,7 km lang, afgerond 10 km.",
+      "herkomst": {
+        "catalog_id": "text-b308cab6f2ca5862",
+        "plekken": [
+          "breinkrakers:bk-27",
+          "breinkrakers:bk-54",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1109"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Totale lengte 9,7 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres long is the North-South Amsterdam line?",
+          "question_nl": "Hoeveel kilometer lang is de Noord-Zuidlijn Amsterdam?",
+          "answer": 9,
+          "unit": ""
+        },
+        "bron_gezien_via": "https://nl.wikipedia.org/wiki/Noord/Zuidlijn",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De lijn is 9,7 km lang, afgerond 10 km. (nl.wikipedia.org)",
+      "explanation_en": "The line measures 9.7 km, rounding to 10 km. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr593",
+      "question_en": "In what year was the first flight around the world completed?",
+      "question_nl": "In welk jaar werd de eerste vlucht rond de wereld voltooid?",
+      "answer": 1924,
+      "unit": "jaar",
+      "category": "Vervoer",
+      "why_uncertain": "De reis verliep in veel etappes.",
+      "source_url": "https://en.wikipedia.org/wiki/First_aerial_circumnavigation",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Amerikaanse vliegers voltooiden de reis in 1924.",
+      "herkomst": {
+        "catalog_id": "text-b688a06118a06d42",
+        "plekken": [
+          "breinkrakers:bk-48",
+          "breinkrakers:bk-63",
+          "race:pool-172",
+          "vragen/vragen_review_compleet.xlsx#Vragen!584"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1924 aviation feat",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Amerikaanse vliegers voltooiden de reis in 1924. (en.wikipedia.org)",
+      "explanation_en": "American aviators completed the trip in 1924. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1461",
+      "question_en": "In what year did Japan launch the Shinkansen high-speed train?",
+      "question_nl": "In welk jaar lanceerde Japan de Shinkansen hogesnelheidstrein?",
+      "answer": 1964,
+      "unit": "jaar",
+      "category": "Vervoer",
+      "why_uncertain": "Japan testte de trein vóór de opening.",
+      "source_url": "https://nl.wikipedia.org/wiki/Shinkansen",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De eerste Shinkansen reed in 1964, het jaar van de Spelen in Tokio. Dubbel met vraag 1502.",
+      "herkomst": {
+        "catalog_id": "text-b73f602de68db6e4",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1362"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "in 1964 in gebruik",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_25_vervoer.json/oud-nr1502",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De opening in 1964 staat al in het vorige pakket. (nl.wikipedia.org)",
+      "explanation_en": "The 1964 opening is already covered. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr590",
+      "question_en": "What year was the first modern submarine successful?",
+      "question_nl": "In welk jaar maakte Robert Fultons onderzeeër Nautilus zijn eerste proefvaart?",
+      "answer": 1800,
+      "unit": "jaar",
+      "category": "Vervoer",
+      "why_uncertain": "Bouwjaar en proefvaart kunnen verschillen.",
+      "source_url": "https://en.wikipedia.org/wiki/Nautilus_(1800_submarine)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Robert Fulton testte zijn onderzeeër Nautilus in 1800 in Frankrijk.",
+      "herkomst": {
+        "catalog_id": "text-ba868398bb1c7b48",
+        "plekken": [
+          "race:pool-088",
+          "vragen/vragen_review_compleet.xlsx#Vragen!581"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De Engelse vraag noemt een andere mijlpaal dan de Nederlandse.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De Engelse vraag noemt een andere mijlpaal dan de Nederlandse. (en.wikipedia.org)",
+      "explanation_en": "The two questions refer to different milestones. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1503",
+      "question_en": "How many kilometres long is the Trans-Siberian Railway from Moscow to Vladivostok?",
+      "question_nl": "Wat is de lengte van de langste spoorlijn ter wereld (Trans-Siberië Express van Moskou naar Vladivostok) in km?",
+      "answer": 9289,
+      "unit": "kilometer",
+      "category": "Vervoer",
+      "why_uncertain": "Het traject loopt door meerdere tijdzones.",
+      "source_url": "https://nl.wikipedia.org/wiki/Trans-Siberische_spoorlijn",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Deze transcontinentale spoorlijn is 9289 kilometer lang en strekt zich uit van Moskou dwars door Siberië naar Vladivostok.",
+      "herkomst": {
+        "catalog_id": "text-bd27313e973bd5e2",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1403"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Totale lengte 9.289 km",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met verkeer_vervoer.json/trans-siberian-km",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "",
+          "question_nl": "Wat is de lengte van de langste spoorlijn ter wereld (Trans-Siberië Express van Moskou naar Vladivostok) in km?"
+        }
+      },
+      "explanation_nl": "De afstand van 9.289 km is al gevraagd. (nl.wikipedia.org)",
+      "explanation_en": "The distance of 9,289 km is already covered. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr584",
+      "question_en": "How many wheels does a Boeing 747 have?",
+      "question_nl": "Hoeveel wielen heeft een Boeing 747?",
+      "answer": 18,
+      "unit": "wielen",
+      "category": "Vervoer",
+      "why_uncertain": "Het onderstel is nauwelijks zichtbaar tijdens de vlucht.",
+      "source_url": "https://nl.wikipedia.org/wiki/Boeing_747",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Boeing 747 staat op achttien wielen: vier hoofdlandingsgestellen met elk vier wielen en een neuswiel met twee.",
+      "herkomst": {
+        "catalog_id": "text-bebe6cb13471dd06",
+        "plekken": [
+          "connection:719fb859-c790-583d-9c9f-99abab99d923",
+          "race:pool-019",
+          "vragen/vragen_review_compleet.xlsx#Vragen!575"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen rechtstreeks bevestigd totaal van achttien wielen gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen rechtstreeks bevestigd totaal van achttien wielen gevonden. (nl.wikipedia.org)",
+      "explanation_en": "No direct confirmation of eighteen wheels was found. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1184",
+      "question_en": "How many kilometres long is the Dutch HSL-Zuid high-speed railway?",
+      "question_nl": "Hoeveel kilometer lang is de Nederlandse hogesnelheidslijn HSL-Zuid?",
+      "answer": 125,
+      "unit": "kilometer",
+      "category": "Vervoer",
+      "why_uncertain": "De trein rijdt ook over bestaande sporen.",
+      "source_url": "https://en.wikipedia.org/wiki/HSL-Zuid",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Nederlandse hogesnelheidslijn meet 125 km.",
+      "herkomst": {
+        "catalog_id": "text-bf7d471a213bdeab",
+        "plekken": [
+          "breinkrakers:bk-126",
+          "breinkrakers:bk-180",
+          "breinkrakers:bk-198",
+          "race:pool-083",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1106"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Line length 125 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres long is the HSL-South high-speed line?",
+          "question_nl": "Hoeveel kilometer lang is de HSL-Zuid hogesnelheidslijn?"
+        },
+        "alleen_nl": true
+      },
+      "explanation_nl": "De Nederlandse hogesnelheidslijn meet 125 km. (en.wikipedia.org)",
+      "explanation_en": "The Dutch high-speed line measures 125 km. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr586",
+      "question_en": "How many wheels does a conventional solo motorcycle have, excluding a sidecar?",
+      "question_nl": "Hoeveel wielen heeft een gewone solomotorfiets, zonder zijspan?",
+      "answer": 2,
+      "unit": "wielen",
+      "category": "Vervoer",
+      "why_uncertain": "Een zijspan zou de telling veranderen.",
+      "source_url": "https://en.wikipedia.org/wiki/Motorcycle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een gewone solomotorfiets heeft twee wielen.",
+      "herkomst": {
+        "catalog_id": "text-c5c89f389ccbdb0f",
+        "plekken": [
+          "connection:ca56a000-e3f2-5131-b27c-3f0224e61c43",
+          "vragen/vragen_review_compleet.xlsx#Vragen!577"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "two-wheeled vehicle",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De twee wielen van een gewone motorfiets zijn te vanzelfsprekend.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De twee wielen van een gewone motorfiets zijn te vanzelfsprekend. (en.wikipedia.org)",
+      "explanation_en": "The two wheels of a conventional motorcycle are too obvious. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr227",
+      "question_en": "How many rivets were estimated in the Titanic hull?",
+      "question_nl": "Hoeveel klinknagels zaten er naar schatting in de romp van de Titanic?",
+      "answer": 3000000,
+      "unit": "klinknagels",
+      "category": "Vervoer",
+      "why_uncertain": "De romp bestond uit veel afzonderlijke platen.",
+      "source_url": "https://en.wikipedia.org/wiki/RMS_Titanic",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De drie miljoen klinknagels is een gangbare schatting, geen telling. De oude bron verwees naar een UNESCO-werelderfgoedlijst.",
+      "herkomst": {
+        "catalog_id": "text-c86ec4575d6883e5",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!225"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "over three million iron and steel rivets",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Meer dan drie miljoen is een te ronde ondergrens.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Meer dan drie miljoen is een te ronde ondergrens. (en.wikipedia.org)",
+      "explanation_en": "Over three million is a coarse lower bound. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr573",
+      "question_en": "How many lines does the London Underground have?",
+      "question_nl": "Hoeveel lijnen telt de Londense metro?",
+      "answer": 11,
+      "unit": "lijnen",
+      "category": "Vervoer",
+      "why_uncertain": "Veel lijnen komen samen in het centrum.",
+      "source_url": "https://tfl.gov.uk/corporate/about-tfl/what-we-do",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Underground heeft elf lijnen.",
+      "herkomst": {
+        "catalog_id": "text-ca17cd683c13ceae",
+        "plekken": [
+          "library:eae04b19-be45-5cae-a55d-82bbd4e6dd8d",
+          "vragen/vragen_review_compleet.xlsx#Vragen!564"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "11 lines",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many lines did the London Underground have in 2025?",
+          "question_nl": "Hoeveel lijnen had de London Underground in 2025?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/London_Underground"
+      },
+      "explanation_nl": "De Underground heeft elf lijnen. (en.wikipedia.org)",
+      "explanation_en": "The Underground has eleven lines. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1180",
+      "question_en": "How many thousands of kilometres of cycle paths are there in the Netherlands?",
+      "question_nl": "Hoeveel duizend kilometer fietspad heeft Nederland?",
+      "answer": 35,
+      "unit": "duizend kilometer",
+      "category": "Vervoer",
+      "why_uncertain": "Vrijliggende paden en fietsstroken zijn niet hetzelfde.",
+      "source_url": "https://www.fietsersbond.nl/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het netwerk beslaat zo’n 35.000 km aan fietspaden.",
+      "herkomst": {
+        "catalog_id": "text-d0baa9b896704976",
+        "plekken": [
+          "breinkrakers:bk-118",
+          "race:pool-033",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1103"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "35,000 kilometres",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres of cycling path does the Netherlands have approximately in thousands of kilometres?",
+          "question_nl": "Hoeveel duizend kilometer fietspad telt Nederland?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Cycling_in_the_Netherlands"
+      },
+      "explanation_nl": "Het netwerk beslaat zo’n 35.000 km aan fietspaden. (en.wikipedia.org)",
+      "explanation_en": "The network includes about 35,000 km of cycle paths. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1181",
+      "question_en": "How many kilometres long is the Betuweroute freight railway?",
+      "question_nl": "Hoeveel kilometer lang is de goederenspoorlijn Betuweroute?",
+      "answer": 160,
+      "unit": "kilometer",
+      "category": "Vervoer",
+      "why_uncertain": "De route is langer dan de afstand hemelsbreed.",
+      "source_url": "https://nl.wikipedia.org/wiki/Betuweroute",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De goederenspoorlijn is zo’n 160 km lang.",
+      "herkomst": {
+        "catalog_id": "text-dca69a5965b2f9cb",
+        "plekken": [
+          "race:pool-070",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1104"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "ongeveer 160 kilometer",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometers is the Betuweroute freight line?",
+          "question_nl": "Hoeveel kilometer lang is de Betuweroute goederenspoorlijn?"
+        },
+        "alleen_nl": true
+      },
+      "explanation_nl": "De goederenspoorlijn is zo’n 160 km lang. (nl.wikipedia.org)",
+      "explanation_en": "The freight railway is about 160 km long. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1493",
+      "question_en": "How many stations does the London Underground have?",
+      "question_nl": "Hoeveel stations heeft de Londense Underground?",
+      "answer": 272,
+      "unit": "stations",
+      "category": "Vervoer",
+      "why_uncertain": "Het netwerk bedient ook stations van andere beheerders.",
+      "source_url": "https://en.wikipedia.org/wiki/London_Underground",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De metro bedient 272 stations en bezit er 262.",
+      "herkomst": {
+        "catalog_id": "text-dd02facc1824f3c2",
+        "plekken": [
+          "race:pool-080",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1393"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "272 served (262 owned)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De metro bedient 272 stations en bezit er 262. (en.wikipedia.org)",
+      "explanation_en": "The Underground serves 272 stations and owns 262. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr583",
+      "question_en": "How many carriages make up a Eurostar e320 train?",
+      "question_nl": "Hoeveel rijtuigen vormen een Eurostar e320-trein?",
+      "answer": 16,
+      "unit": "rijtuigen",
+      "category": "Vervoer",
+      "why_uncertain": "Een lange trein kan uit gekoppelde stellen bestaan.",
+      "source_url": "https://press.siemens.com/global/en/feature/eurostar-e320-high-speed-trains-eurostar-international-limited",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Eén e320-treinstel bestaat uit zestien rijtuigen.",
+      "herkomst": {
+        "catalog_id": "text-e3f5056f320e7fb2",
+        "plekken": [
+          "connection:be252eeb-0a1f-5449-867e-448f6ffb7d3d",
+          "vragen/vragen_review_compleet.xlsx#Vragen!574"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "16 cars per unit",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/British_Rail_Class_374"
+      },
+      "explanation_nl": "Eén e320-treinstel bestaat uit zestien rijtuigen. (en.wikipedia.org)",
+      "explanation_en": "One e320 trainset consists of sixteen carriages. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1490",
+      "question_en": "How many passengers can a Boeing 777-300ER carry?",
+      "question_nl": "Hoeveel passagiers kan een Boeing 777-300ER maximaal vervoeren?",
+      "answer": 550,
+      "unit": "passagiers",
+      "category": "Vervoer",
+      "why_uncertain": "De stoelindeling verschilt per maatschappij.",
+      "source_url": "https://nl.wikipedia.org/wiki/Boeing_777",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het vermelde bereik loopt van 305 tot 550 stoelen.",
+      "herkomst": {
+        "catalog_id": "text-e611b52e1ba48905",
+        "plekken": [
+          "connection:ca49394f-170c-55e8-8419-3a5dd18611c7",
+          "race:pool-150",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1390"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Stoelen voor passagiers 305-550",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het vermelde bereik loopt van 305 tot 550 stoelen. (nl.wikipedia.org)",
+      "explanation_en": "The listed seating range is 305 to 550. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1489",
+      "question_en": "How many passengers can an Airbus A380 carry?",
+      "question_nl": "Hoeveel passagiers kan een Airbus A380 maximaal vervoeren?",
+      "answer": 853,
+      "unit": "passagiers",
+      "category": "Vervoer",
+      "why_uncertain": "Een indeling met meerdere klassen kost extra ruimte.",
+      "source_url": "https://nl.wikipedia.org/wiki/Airbus_A380",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bij uitsluitend economyclass passen er 853 passagiers in.",
+      "herkomst": {
+        "catalog_id": "text-e98eed26c1686118",
+        "plekken": [
+          "breinkrakers:bk-134",
+          "race:pool-097",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1389"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "853 alleen economyclass",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Bij uitsluitend economyclass passen er 853 passagiers in. (nl.wikipedia.org)",
+      "explanation_en": "An all-economy layout seats 853 passengers. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr416",
+      "question_en": "How many metro lines does Amsterdam have?",
+      "question_nl": "Hoeveel metrolijnen heeft Amsterdam?",
+      "answer": 5,
+      "unit": "lijnen",
+      "category": "Vervoer",
+      "why_uncertain": "Veel lijnen volgen gedeeltelijk hetzelfde spoor.",
+      "source_url": "https://nl.wikipedia.org/wiki/Amsterdamse_metro",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Amsterdam heeft vijf metrolijnen.",
+      "herkomst": {
+        "catalog_id": "text-edf4af6d5bfa2ea4",
+        "plekken": [
+          "race:pool-255",
+          "vragen/vragen_review_compleet.xlsx#Vragen!410"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Aantal lijnen 5",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Amsterdam heeft vijf metrolijnen. (nl.wikipedia.org)",
+      "explanation_en": "Amsterdam has five metro lines. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1500",
+      "question_en": "In what year did the first motorized plane make a successful flight?",
+      "question_nl": "In welk jaar maakte het eerste gemotoriseerde vliegtuig een succesvolle vlucht?",
+      "answer": 1903,
+      "unit": "jaar",
+      "category": "Vervoer",
+      "why_uncertain": "Eerdere zweefvluchten hadden geen motor.",
+      "source_url": "https://airandspace.si.edu/collection-objects/1903-wright-flyer",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Wright Flyer vloog in 1903.",
+      "herkomst": {
+        "catalog_id": "text-f4cf487635bcaa63",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1400"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1903 Wright Flyer",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De Wright Flyer vloog in 1903. (airandspace.si.edu)",
+      "explanation_en": "The Wright Flyer flew in 1903. (airandspace.si.edu)"
+    },
+    {
+      "id": "oud-nr1494",
+      "question_en": "How many traffic lights are there in New York City?",
+      "question_nl": "Hoeveel verkeerslichten zijn er ongeveer in New York City?",
+      "answer": 13500,
+      "unit": "verkeerslichten",
+      "category": "Vervoer",
+      "why_uncertain": "Eén kruispunt heeft meerdere lichten.",
+      "source_url": "https://en.wikipedia.org/wiki/Transportation_in_New_York_City",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "New York heeft rond de dertienduizend verkeerslichten; het exacte getal wisselt.",
+      "herkomst": {
+        "catalog_id": "text-f55f29fd83d5c20e",
+        "plekken": [
+          "breinkrakers:bk-117",
+          "breinkrakers:bk-93",
+          "race:pool-107",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1394"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestiging van 13.500 afzonderlijke lichten gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen bevestiging van 13.500 afzonderlijke lichten gevonden. (en.wikipedia.org)",
+      "explanation_en": "The figure of 13,500 individual lights was not verified. (en.wikipedia.org)"
+    }
+  ]
+}
