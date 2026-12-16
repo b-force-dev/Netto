@@ -1,0 +1,898 @@
+{
+  "theme": "Dieren",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 20 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr1576",
+      "question_en": "How many arms does a squid have, excluding its two tentacles?",
+      "question_nl": "Hoeveel armen heeft een pijlinktvis, zonder zijn twee tentakels?",
+      "answer": 8,
+      "unit": "armen",
+      "category": "Dieren",
+      "why_uncertain": "De twee lange tentakels lijken op armen.",
+      "source_url": "https://en.wikipedia.org/wiki/Squid",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De acht armen houden de prooi vast die de twee tentakels grijpen.",
+      "herkomst": {
+        "catalog_id": "text-a06bed44f78a5c7c",
+        "plekken": [
+          "library:e9f186f8-fc3a-508d-a310-2570a27524cf",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1414"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "eight arms , and two tentacles",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De acht armen houden de prooi vast die de twee tentakels grijpen. (en.wikipedia.org)",
+      "explanation_en": "The two tentacles catch prey and the eight arms hold it. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr643",
+      "question_en": "How many kilograms can an adult male red kangaroo weigh at the top of its typical range?",
+      "question_nl": "Hoeveel kilogram weegt een zwaar volwassen mannetje van de rode reuzenkangoeroe doorgaans?",
+      "answer": 90,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "Mannetjes zijn veel zwaarder dan vrouwtjes.",
+      "source_url": "https://en.wikipedia.org/wiki/Red_kangaroo",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Voor mannetjes ligt het gebruikelijke bereik tussen 55 en 90 kg.",
+      "herkomst": {
+        "catalog_id": "text-a20158d93472bfe3",
+        "plekken": [
+          "library:5563b1e8-1998-564a-af54-7acec1087e0e",
+          "race:pool-040",
+          "vragen/vragen_review_compleet.xlsx#Vragen!630"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "55 to 90 kg",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many pounds does an adult male kangaroo weigh rounded to the nearest ten?",
+          "question_nl": "Hoeveel kilogram weegt een volwassen mannelijke rode reuzenkangoeroe maximaal?"
+        }
+      },
+      "explanation_nl": "Voor mannetjes ligt het gebruikelijke bereik tussen 55 en 90 kg. (en.wikipedia.org)",
+      "explanation_en": "Males typically weigh 55 to 90 kg. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr159",
+      "question_en": "How many eyes does an adult honey bee have?",
+      "question_nl": "Hoeveel ogen heeft een volwassen honingbij?",
+      "answer": 5,
+      "unit": "ogen",
+      "category": "Dieren",
+      "why_uncertain": "De kleine enkelvoudige ogen vallen nauwelijks op.",
+      "source_url": "https://en.wikipedia.org/wiki/Bee",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een volwassen honingbij heeft vijf ogen: twee samengestelde ogen en drie enkelvoudige ogen.",
+      "herkomst": {
+        "catalog_id": "text-a7abda0c335003a7",
+        "plekken": [
+          "library:bb906ca1-45e6-57e6-9475-d860bc6b7dfd",
+          "vragen/vragen_review_compleet.xlsx#Vragen!159"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron noemt een paar facetogen en drie enkelvoudige ogen zonder het totaal te geven.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron noemt een paar facetogen en drie enkelvoudige ogen zonder het totaal te geven. (en.wikipedia.org)",
+      "explanation_en": "The source lists a pair of compound eyes and three simple eyes without stating the total. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr678",
+      "question_en": "How many bird species did Australia have in 2024?",
+      "question_nl": "Hoeveel vogelsoorten telde Australi? in 2024?",
+      "answer": 830,
+      "unit": "soorten",
+      "category": "Dieren",
+      "why_uncertain": "Ook zeldzame bezoekers kunnen meetellen.",
+      "source_url": "https://www.rsv.org.au/articles/land-of-birds",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Royal Society of Victoria vermeldt meer dan 830 soorten in 2024.",
+      "herkomst": {
+        "catalog_id": "text-ae1b91c0397f97ca",
+        "plekken": [
+          "breinkrakers:bk-154",
+          "breinkrakers:bk-49",
+          "breinkrakers:bk-70",
+          "race:pool-158",
+          "vragen/vragen_review_compleet.xlsx#Vragen!663"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "over 830 species",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "Over how many bird species did Australia have in 2024?",
+          "question_nl": "Meer dan hoeveel vogelsoorten telde Australië in 2024?"
+        }
+      },
+      "explanation_nl": "De Royal Society of Victoria vermeldt meer dan 830 soorten in 2024. (rsv.org.au)",
+      "explanation_en": "The Royal Society of Victoria reported more than 830 species in 2024. (rsv.org.au)"
+    },
+    {
+      "id": "oud-nr1579",
+      "question_en": "How many toes does a cat have on each hind paw?",
+      "question_nl": "Hoeveel tenen heeft een huiskat aan elke achterpoot?",
+      "answer": 4,
+      "unit": "tenen",
+      "category": "Dieren",
+      "why_uncertain": "Voor- en achterpoten hebben verschillende aantallen tenen.",
+      "source_url": "https://en.wikipedia.org/wiki/Cat",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een kat heeft normaal vier tenen per achterpoot en vijf per voorpoot.",
+      "herkomst": {
+        "catalog_id": "text-ae538b498e91580e",
+        "plekken": [
+          "library:ca9d9970-d86c-503a-9f60-8bd2b32a584f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1436"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "four toes on each hind paw",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Polydactyl_cat"
+      },
+      "explanation_nl": "Een kat heeft normaal vier tenen per achterpoot en vijf per voorpoot. (en.wikipedia.org)",
+      "explanation_en": "Cats normally have four toes on each hind paw and five on each front paw. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr646",
+      "question_en": "How many kilograms does an adult male Asian elephant weigh on average?",
+      "question_nl": "Hoeveel kilogram weegt een volwassen mannetje van de Aziatische olifant gemiddeld?",
+      "answer": 4000,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "Leeftijd en lichaamsbouw be?nvloeden het gemiddelde.",
+      "source_url": "https://en.wikipedia.org/wiki/Asian_elephant",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Volwassen mannetjes wegen gemiddeld circa 4 ton, oftewel 4000 kilogram.",
+      "herkomst": {
+        "catalog_id": "text-af0c12cc6a617290",
+        "plekken": [
+          "breinkrakers:bk-10",
+          "breinkrakers:bk-9",
+          "race:pool-109",
+          "vragen/vragen_review_compleet.xlsx#Vragen!633"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestiging voor het ronde gemiddelde van 4.000 kg.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen bevestiging voor het ronde gemiddelde van 4.000 kg. (en.wikipedia.org)",
+      "explanation_en": "The quoted mean of 4,000 kg could not be verified. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr637",
+      "question_en": "How many animals does the classic Big Five of Africa contain?",
+      "question_nl": "Hoeveel dieren bevat de klassieke Big Five van Afrika?",
+      "answer": 5,
+      "unit": "dieren",
+      "category": "Dieren",
+      "why_uncertain": "De naam maakt schatten overbodig.",
+      "source_url": "https://en.wikipedia.org/wiki/Big_five_game",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Big Five telt er vijf. Het antwoord staat wel in de naam.",
+      "herkomst": {
+        "catalog_id": "text-bb11cd2ee8e27591",
+        "plekken": [
+          "breinkrakers:bk-157",
+          "race:pool-258",
+          "vragen/vragen_review_compleet.xlsx#Vragen!626"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Big Five species",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De naam geeft het antwoord vijf al weg.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De naam geeft het antwoord vijf al weg. (en.wikipedia.org)",
+      "explanation_en": "The name gives away the answer of five. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr652",
+      "question_en": "How many kilograms can an adult female white rhino weigh?",
+      "question_nl": "Hoeveel kilogram kan een volwassen vrouwelijke witte neushoorn wegen?",
+      "answer": 2000,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "Het gewicht verschilt sterk tussen mannetjes en vrouwtjes.",
+      "source_url": "https://eazawebsite-prod.s3.nl-ams.scw.cloud/uploads/2018_EAZA_Best_Practice_Guidelines_White_rhinoceros_NV_feefd99e0e.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "EAZA geeft voor vrouwtjes een gewichtsbereik van 1.600 tot 2.000 kg.",
+      "herkomst": {
+        "catalog_id": "text-bc23fceee0cdb287",
+        "plekken": [
+          "race:pool-138",
+          "vragen/vragen_review_compleet.xlsx#Vragen!639"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1600 - 2000 kg",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "EAZA geeft voor vrouwtjes een gewichtsbereik van 1.600 tot 2.000 kg. (eazawebsite-prod.s3.nl-ams.scw.cloud)",
+      "explanation_en": "EAZA gives a weight range of 1,600 to 2,000 kg for females. (eazawebsite-prod.s3.nl-ams.scw.cloud)"
+    },
+    {
+      "id": "oud-nr687",
+      "question_en": "How many hours a day is a lion inactive?",
+      "question_nl": "Hoeveel uur per dag is een leeuw inactief?",
+      "answer": 20,
+      "unit": "uur",
+      "category": "Dieren",
+      "why_uncertain": "Inactief zijn omvat ook wakker rusten.",
+      "source_url": "https://en.wikipedia.org/wiki/Lion",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Leeuwen zijn ongeveer twintig uur per dag inactief; dat omvat rusten en is niet uitsluitend slaap.",
+      "herkomst": {
+        "catalog_id": "text-bc638f067bf73527",
+        "plekken": [
+          "race:pool-091",
+          "vragen/vragen_review_compleet.xlsx#Vragen!672"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "about twenty hours per day",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron geeft een te ronde schatting van twintig uur.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron geeft een te ronde schatting van twintig uur. (en.wikipedia.org)",
+      "explanation_en": "The source gives a coarse estimate of twenty hours. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr655",
+      "question_en": "How many kilometres per hour can a cheetah reach at full sprint?",
+      "question_nl": "Hoeveel kilometer per uur haalt een cheeta op zijn snelst?",
+      "answer": 104,
+      "unit": "kilometer per uur",
+      "category": "Dieren",
+      "why_uncertain": "Een topsprint duurt maar enkele seconden.",
+      "source_url": "https://en.wikipedia.org/wiki/Cheetah",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De bron noemt 93 tot 104 km/u en verwerpt een oudere meting van 114 km/u.",
+      "herkomst": {
+        "catalog_id": "text-bf2e55250f709805",
+        "plekken": [
+          "breinkrakers:bk-11",
+          "breinkrakers:bk-12",
+          "breinkrakers:bk-172",
+          "connection:ca49394f-170c-55e8-8419-3a5dd18611c7",
+          "race:pool-116",
+          "vragen/vragen_review_compleet.xlsx#Vragen!642"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "93?104 km/h",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "dubbel met dieren.json/dier-007",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometers per hour can a cheetah sprint (rounded to the nearest ten)?",
+          "question_nl": "Hoeveel kilometer per uur haalt een cheetah op zijn snelst?",
+          "answer": 110,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De bron noemt 93 tot 104 km/u en verwerpt een oudere meting van 114 km/u. (en.wikipedia.org)",
+      "explanation_en": "The source gives 93 to 104 km/h and dismisses an older measurement of 114 km/h. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr635",
+      "question_en": "How many centimetres tall can the largest emus grow?",
+      "question_nl": "Hoeveel centimeter hoog kunnen de grootste emoes worden?",
+      "answer": 190,
+      "unit": "centimeter",
+      "category": "Dieren",
+      "why_uncertain": "De lange nek maakt de hoogte lastig te beoordelen.",
+      "source_url": "https://en.wikipedia.org/wiki/Emu",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De grootste emoes bereiken een hoogte van 190 cm.",
+      "herkomst": {
+        "catalog_id": "text-c07a75516b0bcd31",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!624"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "150 to 190 cm",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many cm long does an adult emu female become approximately (in tens of cm)?",
+          "question_nl": "Hoeveel centimeter hoog wordt een volwassen emoe?",
+          "answer": 170,
+          "unit": ""
+        }
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De grootste emoes bereiken een hoogte van 190 cm. (en.wikipedia.org)",
+      "explanation_en": "The largest emus reach 190 cm in height. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr657",
+      "question_en": "What top speed in kilometres per hour was recorded for a sprinting lion?",
+      "question_nl": "Hoeveel kilometer per uur haalde een leeuw bij een meting van zijn topsnelheid?",
+      "answer": 74,
+      "unit": "kilometer per uur",
+      "category": "Dieren",
+      "why_uncertain": "De meeste jachtsprints blijven onder de topsnelheid.",
+      "source_url": "https://en.wikipedia.org/wiki/Lion",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bij een leeuw werd 74,1 km/u gemeten, afgerond 74 km/u.",
+      "herkomst": {
+        "catalog_id": "text-c3d8697624888a67",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!644"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "a top speed of 74.1 km/h",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres an hour does a lion sprint rounded to the nearest ten?",
+          "question_nl": "Hoeveel kilometer per uur sprint een leeuw?",
+          "answer": 80,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Bij een leeuw werd 74,1 km/u gemeten, afgerond 74 km/u. (en.wikipedia.org)",
+      "explanation_en": "A lion was recorded at 74.1 km/h, which rounds to 74 km/h. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr163",
+      "question_en": "How many legs does a spider have?",
+      "question_nl": "Hoeveel poten heeft een spin?",
+      "answer": 8,
+      "unit": "poten",
+      "category": "Dieren",
+      "why_uncertain": "Spinnen worden vaak verward met insecten.",
+      "source_url": "https://en.wikipedia.org/wiki/Spider",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Spinnen hebben acht poten en insecten zes.",
+      "herkomst": {
+        "catalog_id": "text-cd55d49e667f7b71",
+        "plekken": [
+          "race:pool-253",
+          "vragen/vragen_review_compleet.xlsx#Vragen!163"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "eight legs of a spider",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Spinnen hebben acht poten en insecten zes. (en.wikipedia.org)",
+      "explanation_en": "Spiders have eight legs and insects have six. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr680",
+      "question_en": "How many bird species have been described in the Amazon rainforest?",
+      "question_nl": "Hoeveel vogelsoorten zijn er beschreven in het Amazonewoud?",
+      "answer": 1294,
+      "unit": "soorten",
+      "category": "Dieren",
+      "why_uncertain": "De soortenrijkdom verschilt sterk per deel van het woud.",
+      "source_url": "https://en.wikipedia.org/wiki/Amazon_rainforest",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In het Amazonewoud zijn 1.294 vogelsoorten beschreven.",
+      "herkomst": {
+        "catalog_id": "text-d4587d840f454b2b",
+        "plekken": [
+          "breinkrakers:bk-144",
+          "race:pool-112",
+          "vragen/vragen_review_compleet.xlsx#Vragen!665"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,294 birds",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many bird species have been counted in the Amazon rainforest?",
+          "question_nl": "Hoeveel vogelsoorten zijn er geteld in het Amazoneregenwoud?",
+          "answer": 1300,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "In het Amazonewoud zijn 1.294 vogelsoorten beschreven. (en.wikipedia.org)",
+      "explanation_en": "Researchers have classified 1,294 bird species in the Amazon rainforest. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr669",
+      "question_en": "How many legs does a typical adult insect have?",
+      "question_nl": "Hoeveel poten heeft een typisch volwassen insect?",
+      "answer": 6,
+      "unit": "poten",
+      "category": "Dieren",
+      "why_uncertain": "Niet alle poten dienen om te lopen.",
+      "source_url": "https://en.wikipedia.org/wiki/Insect",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een volwassen insect heeft doorgaans zes poten aan het borststuk.",
+      "herkomst": {
+        "catalog_id": "text-d5e379402986082b",
+        "plekken": [
+          "library:1aaf5285-02bd-507c-b1b6-6b52e18082ac",
+          "vragen/vragen_review_compleet.xlsx#Vragen!655"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Insect : Six legs",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een volwassen insect heeft doorgaans zes poten aan het borststuk. (en.wikipedia.org)",
+      "explanation_en": "A typical adult insect has six legs attached to its thorax. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1578",
+      "question_en": "How many toes does a cat have on each front paw?",
+      "question_nl": "Hoeveel tenen heeft een huiskat aan elke voorpoot?",
+      "answer": 5,
+      "unit": "tenen",
+      "category": "Dieren",
+      "why_uncertain": "De vijfde teen zit hoger dan de andere.",
+      "source_url": "https://en.wikipedia.org/wiki/Cat",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een kat heeft normaal vijf tenen per voorpoot en vier per achterpoot.",
+      "herkomst": {
+        "catalog_id": "text-dacf0d189fe75c42",
+        "plekken": [
+          "library:40e41189-d842-503b-b160-a3a05355d3c6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1411"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "five toes on each fore paw",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Polydactyl_cat"
+      },
+      "explanation_nl": "Een kat heeft normaal vijf tenen per voorpoot en vier per achterpoot. (en.wikipedia.org)",
+      "explanation_en": "Cats normally have five toes on each front paw and four on each hind paw. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr10",
+      "question_en": "How many legs does a crab have?",
+      "question_nl": "Hoeveel poten heeft een krab?",
+      "answer": 10,
+      "unit": "poten",
+      "category": "Dieren",
+      "why_uncertain": "Het voorste paar draagt de scharen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Krabben",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Krabben hebben tien poten; het voorste paar zijn de scharen.",
+      "herkomst": {
+        "catalog_id": "text-e31433c6b5492b6c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!11"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De ordenaam tienpotigen maakt niet duidelijk hoe de speler de scharen moet meetellen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De ordenaam tienpotigen maakt niet duidelijk hoe de speler de scharen moet meetellen. (nl.wikipedia.org)",
+      "explanation_en": "The group name leaves the treatment of claws unclear. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr7",
+      "question_en": "How many kilograms does a king penguin weigh at the upper end of its normal weight range?",
+      "question_nl": "Hoeveel kilogram weegt een koningspingu?n aan de bovenkant van zijn normale gewichtsbereik?",
+      "answer": 18,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "Voor de rui legt de vogel extra reserves aan.",
+      "source_url": "https://en.wikipedia.org/wiki/King_penguin",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het normale bereik is 9,3 tot 18 kg.",
+      "herkomst": {
+        "catalog_id": "text-e6a685bf29fcb75b",
+        "plekken": [
+          "race:pool-220",
+          "vragen/vragen_review_compleet.xlsx#Vragen!8"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "weighs from 9.3 to 18 kg",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilograms does a king penguin weigh?",
+          "question_nl": "Hoeveel kilo weegt een koningspinguin?",
+          "answer": 15,
+          "unit": ""
+        }
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "Het normale bereik is 9,3 tot 18 kg. V??r de rui kan het gewicht hoger zijn. (en.wikipedia.org)",
+      "explanation_en": "The usual range is 9.3 to 18 kg. Weight can rise before moulting. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr166",
+      "question_en": "How many wings does a typical adult beetle have, counting the wing cases?",
+      "question_nl": "Hoeveel vleugels heeft een typische volwassen kever, inclusief de dekschilden?",
+      "answer": 4,
+      "unit": "vleugels",
+      "category": "Dieren",
+      "why_uncertain": "De dekschilden lijken geen vleugels.",
+      "source_url": "https://en.wikipedia.org/wiki/Beetle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een typische volwassen kever heeft twee paar vleugels: dekschilden en vliegvleugels.",
+      "herkomst": {
+        "catalog_id": "text-e75fd501e1d4331d",
+        "plekken": [
+          "library:63edab7d-a52a-52d0-b8e5-9dd016ba7031",
+          "vragen/vragen_review_compleet.xlsx#Vragen!166"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal van vier vleugels gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk totaal van vier vleugels gevonden. (en.wikipedia.org)",
+      "explanation_en": "The sources do not explicitly give a total of four wings. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr684",
+      "question_en": "At least how many teeth can a shark produce in its lifetime?",
+      "question_nl": "Hoeveel tanden kan een haai in zijn leven produceren, minstens?",
+      "answer": 20000,
+      "unit": "tanden",
+      "category": "Dieren",
+      "why_uncertain": "Haaien vervangen hun tanden voortdurend.",
+      "source_url": "https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het museum geeft een bereik van 20.000 tot 40.000 tanden, afhankelijk van soort en dieet: ondergrens 20.000.",
+      "herkomst": {
+        "catalog_id": "text-e9f6e37373640e87",
+        "plekken": [
+          "breinkrakers:bk-182",
+          "race:pool-222",
+          "vragen/vragen_review_compleet.xlsx#Vragen!669"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "between 20,000 and 40,000 teeth",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het museum noemt een brede schatting van 20.000 tot 40.000 tanden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het museum noemt een brede schatting van 20.000 tot 40.000 tanden. (nhm.ac.uk)",
+      "explanation_en": "The museum estimates a broad range of 20,000 to 40,000 teeth. (nhm.ac.uk)"
+    },
+    {
+      "id": "oud-nr148",
+      "question_en": "How many arms does a common starfish have?",
+      "question_nl": "Hoeveel armen heeft een gewone zeester?",
+      "answer": 5,
+      "unit": "armen",
+      "category": "Dieren",
+      "why_uncertain": "Sommige zeesterren hebben extra armen.",
+      "source_url": "https://www.marlin.ac.uk/species/detail/1194/common_starfish_asterias_rubens",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gewone zeester heeft meestal vijf armen, met zeldzame afwijkingen.",
+      "herkomst": {
+        "catalog_id": "text-eb2375012bb85233",
+        "plekken": [
+          "breinkrakers:bk-1",
+          "library:fb490c30-99ff-5a1f-ab5a-865366a60f5a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!148"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "five arms (rarely 4-8)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De gewone zeester heeft meestal vijf armen, met zeldzame afwijkingen. (marlin.ac.uk)",
+      "explanation_en": "A common starfish usually has five arms, with rare exceptions. (marlin.ac.uk)"
+    },
+    {
+      "id": "oud-nr654",
+      "question_en": "How many kilometers does a bee race have to fly together to produce one kilo of honey?",
+      "question_nl": "Hoeveel kilometer moet een bijenvolk gezamenlijk vliegen om één kilo honing te produceren?",
+      "answer": 90000,
+      "unit": "kilometer",
+      "category": "Dieren",
+      "why_uncertain": "De afstand tot bloemen wisselt per vlucht.",
+      "source_url": "https://en.wikipedia.org/wiki/Honey",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De negentigduizend kilometer is een gangbare vuistregel uit de imkerij, afgeleid uit vluchtafstand maal aantal vluchten. Geen gemeten getal.",
+      "herkomst": {
+        "catalog_id": "text-eb4136603e00d83b",
+        "plekken": [
+          "breinkrakers:bk-170",
+          "breinkrakers:bk-178",
+          "breinkrakers:bk-193",
+          "breinkrakers:bk-197",
+          "race:pool-064",
+          "vragen/vragen_review_compleet.xlsx#Vragen!641"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron bevestigt geen 90.000 kilometer per kilo honing.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron bevestigt geen 90.000 kilometer per kilo honing. (en.wikipedia.org)",
+      "explanation_en": "The source does not substantiate 90,000 kilometres per kilogram of honey. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr160",
+      "question_en": "How many pairs of chromosomes does a dog have?",
+      "question_nl": "Hoeveel paar chromosomen heeft een hond?",
+      "answer": 39,
+      "unit": "paren",
+      "category": "Dieren",
+      "why_uncertain": "Het aantal is niet af te leiden uit de grootte van het dier.",
+      "source_url": "https://en.wikipedia.org/wiki/Dog",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Honden hebben 78 chromosomen, oftewel 39 paar.",
+      "herkomst": {
+        "catalog_id": "text-ef12c145820c8560",
+        "plekken": [
+          "breinkrakers:bk-75",
+          "race:pool-207",
+          "vragen/vragen_review_compleet.xlsx#Vragen!160"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciete vermelding van 39 chromosomenparen gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen expliciete vermelding van 39 chromosomenparen gevonden. (en.wikipedia.org)",
+      "explanation_en": "The sources do not explicitly confirm 39 chromosome pairs. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr150",
+      "question_en": "How many humps does a Bactrian camel have?",
+      "question_nl": "Hoeveel bulten heeft een Bactrische kameel?",
+      "answer": 2,
+      "unit": "bulten",
+      "category": "Dieren",
+      "why_uncertain": "Een dromedaris wordt ook vaak kameel genoemd.",
+      "source_url": "https://nl.wikipedia.org/wiki/Kameel",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een Bactrische kameel heeft twee vetbulten en een dromedaris ??n.",
+      "herkomst": {
+        "catalog_id": "text-f0d49afc34ac3c08",
+        "plekken": [
+          "race:pool-008",
+          "vragen/vragen_review_compleet.xlsx#Vragen!150"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "two humps on its back",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many bumps does a camel have?",
+          "question_nl": "Hoeveel bulten heeft een Bactrische kameel?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Bactrian_camel"
+      },
+      "explanation_nl": "Een Bactrische kameel heeft twee vetbulten en een dromedaris ??n. (en.wikipedia.org)",
+      "explanation_en": "A Bactrian camel has two fat-storing humps and a dromedary has one. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr676",
+      "question_en": "How many types of hummingbirds occur in the US approximately (in dozens)?",
+      "question_nl": "Hoeveel kolibriesoorten komen voor in de Verenigde Staten?",
+      "answer": 20,
+      "unit": "soorten",
+      "category": "Dieren",
+      "why_uncertain": "Dwaalgasten kunnen de telling veranderen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Verenigde_Staten",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In de 20e eeuw namen de Verenigde Staten deel aan de beide wereldoorlogen, die mede door hun ingrijpen definitief werden beslecht ten gunste van de geallieerde legers.",
+      "herkomst": {
+        "catalog_id": "text-f5d31978ea644ee9",
+        "plekken": [
+          "race:pool-084",
+          "vragen/vragen_review_compleet.xlsx#Vragen!661"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron bevestigt geen twintig soorten kolibries in de VS.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron bevestigt geen twintig soorten kolibries in de VS. (nl.wikipedia.org)",
+      "explanation_en": "The source does not confirm twenty hummingbird species in the US. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr162",
+      "question_en": "How many legs has a lobster-like of the order Isopoda?",
+      "question_nl": "Hoeveel poten heeft een kreeftachtige van de orde Isopoda?",
+      "answer": 14,
+      "unit": "poten",
+      "category": "Dieren",
+      "why_uncertain": "Niet alle aanhangsels zijn looppoten.",
+      "source_url": "http://web.archive.org/web/20251122114109/https://www.britannica.com/animal/isopod",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Pissebedden en andere kreeftachtigen uit de orde Isopoda hebben zeven paar poten: samen veertien.",
+      "herkomst": {
+        "catalog_id": "text-f5db93e5aa368a82",
+        "plekken": [
+          "library:a840fb76-e126-5f40-897d-c6f0cde6fa47",
+          "race:pool-103",
+          "vragen/vragen_review_compleet.xlsx#Vragen!162"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De orde Isopoda is weinig bekend en veertien looppoten zijn niet bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De orde Isopoda is weinig bekend en veertien looppoten zijn niet bevestigd. (web.archive.org)",
+      "explanation_en": "The group is obscure and fourteen walking legs could not be verified. (web.archive.org)"
+    },
+    {
+      "id": "oud-nr157",
+      "question_en": "Over how many kilometres a year do Arctic terns migrate?",
+      "question_nl": "Meer dan hoeveel kilometer per jaar trekken Noordse sterns?",
+      "answer": 70000,
+      "unit": "kilometer",
+      "category": "Dieren",
+      "why_uncertain": "De trekroute volgt geen rechte lijn.",
+      "source_url": "https://www.bas.ac.uk/news/arctic-terns-confirmed-to-have-the-longest-animal-migration-in-the-world/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De British Antarctic Survey meldde in 2010 een jaarlijkse trekafstand van meer dan 70.000 kilometer voor de gevolgde sterns.",
+      "herkomst": {
+        "catalog_id": "text-f6bceebf11e953f7",
+        "plekken": [
+          "breinkrakers:bk-158",
+          "breinkrakers:bk-177",
+          "race:pool-123",
+          "vragen/vragen_review_compleet.xlsx#Vragen!157"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De ronde grens van 70.000 km kon niet worden bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De ronde grens van 70.000 km kon niet worden bevestigd. (bas.ac.uk)",
+      "explanation_en": "The estimate of 70,000 km could not be confirmed. (bas.ac.uk)"
+    }
+  ]
+}
