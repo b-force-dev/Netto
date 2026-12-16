@@ -1,0 +1,839 @@
+{
+  "theme": "Muziek",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 28 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr1130",
+      "question_en": "How many studio albums did Taylor Swift release until 2024?",
+      "question_nl": "Hoeveel studioalbums met nieuw werk had Taylor Swift eind 2024 uitgebracht?",
+      "answer": 11,
+      "unit": "studioalbums",
+      "category": "Muziek",
+      "why_uncertain": "Heropnamen maken het totaal verwarrend.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Life_of_a_Showgirl",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Eind 2024 had Taylor Swift elf studioalbums uitgebracht, zonder de heropnames.",
+      "herkomst": {
+        "catalog_id": "text-868647305ac7c57c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1070"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "eleventh studio album",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_28_muziek.json/oud-q1130",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het elfde album verscheen in 2024, maar er is een nieuwere vraag. (en.wikipedia.org)",
+      "explanation_en": "The eleventh album appeared in 2024, but a newer question covers this. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1126",
+      "question_en": "How many strings does a standard bass guitar have?",
+      "question_nl": "Hoeveel snaren heeft een standaardbasgitaar?",
+      "answer": 4,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "Er zijn ook bassen met extra snaren.",
+      "source_url": "https://en.wikipedia.org/wiki/Bass_guitar",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De meeste basgitaren hebben vier snaren.",
+      "herkomst": {
+        "catalog_id": "text-927b18e1e3ef9122",
+        "plekken": [
+          "library:3519f698-9d7a-5d7e-ae5c-b8ed4ba84c5b",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1067"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "most commonly has four strings",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many strings does a standard bass guitar have?",
+          "question_nl": "Hoeveel snaren heeft een standaard basgitaar?"
+        }
+      },
+      "explanation_nl": "De meeste basgitaren hebben vier snaren. (en.wikipedia.org)",
+      "explanation_en": "Most bass guitars have four strings. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr397",
+      "question_en": "How many symphonies did Beethoven write?",
+      "question_nl": "Hoeveel symfonieën schreef Beethoven?",
+      "answer": 9,
+      "unit": "symfonieën",
+      "category": "Muziek",
+      "why_uncertain": "Enkele bekende werken overschaduwen de rest.",
+      "source_url": "https://nl.wikipedia.org/wiki/Ludwig_van_Beethoven",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Beethoven voltooide negen symfonieën.",
+      "herkomst": {
+        "catalog_id": "text-952a21af4b32d55c",
+        "plekken": [
+          "breinkrakers:bk-3",
+          "connection:ea602197-7b4f-5313-b078-15b90e066266",
+          "vragen/vragen_review_compleet.xlsx#Vragen!391"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "negen symfonieën",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Beethoven voltooide negen symfonieën. (nl.wikipedia.org)",
+      "explanation_en": "Beethoven completed nine symphonies. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1543",
+      "question_en": "What number is Haydn's Farewell Symphony?",
+      "question_nl": "Welk nummer heeft Haydns Afscheidssymfonie?",
+      "answer": 45,
+      "unit": "nummer",
+      "category": "Muziek",
+      "why_uncertain": "De bijnaam verraadt de plaats in de reeks niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Symphony_No._45_(Haydn)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Afscheidssymfonie heeft nummer vijfenveertig.",
+      "herkomst": {
+        "catalog_id": "text-98b5ae1960fefe9c",
+        "plekken": [
+          "library:632d98bf-9e4d-5b09-914e-ce77e69cf4d3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1445"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Symphony No. 45",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Nummer 45 klopt, maar vraagt specialistische cataloguskennis.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Nummer 45 klopt, maar vraagt specialistische cataloguskennis. (en.wikipedia.org)",
+      "explanation_en": "Number 45 is correct but requires specialist knowledge. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-q1130",
+      "question_en": "How many original studio albums had Taylor Swift released by the end of 2025?",
+      "question_nl": "Hoeveel studioalbums met nieuw werk had Taylor Swift eind 2025 uitgebracht?",
+      "answer": 12,
+      "unit": "studioalbums",
+      "category": "Muziek",
+      "why_uncertain": "Heropnamen lijken op nieuwe albums.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Life_of_a_Showgirl",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Life of a Showgirl was haar twaalfde studioalbum met nieuw werk.",
+      "herkomst": {
+        "catalog_id": "text-9acb0c6241e69c3c",
+        "plekken": [
+          "connection:2fc5e871-a463-52c4-b6aa-624c92622005"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "twelfth studio album",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "The Life of a Showgirl was haar twaalfde studioalbum met nieuw werk. (en.wikipedia.org)",
+      "explanation_en": "The Life of a Showgirl was her twelfth original studio album. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1540",
+      "question_en": "How many tracks are on the Beatles' original Abbey Road album?",
+      "question_nl": "Hoeveel nummers staan op het oorspronkelijke Beatles-album Abbey Road?",
+      "answer": 17,
+      "unit": "nummers",
+      "category": "Muziek",
+      "why_uncertain": "Een verborgen nummer ontbreekt op sommige hoeslijsten.",
+      "source_url": "https://en.wikipedia.org/wiki/Abbey_Road",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het oorspronkelijke album bevat zeventien nummers inclusief Her Majesty.",
+      "herkomst": {
+        "catalog_id": "text-9b5483e7930ba1d7",
+        "plekken": [
+          "library:eae04b19-be45-5cae-a55d-82bbd4e6dd8d",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1420"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron nummert de plaatkanten apart en bevestigt geen totaal van zeventien.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron nummert de plaatkanten apart en bevestigt geen totaal van zeventien. (en.wikipedia.org)",
+      "explanation_en": "The sides are numbered separately without a verified total of seventeen. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1542",
+      "question_en": "What number is Haydn's London Symphony?",
+      "question_nl": "Welk nummer heeft Haydns Londense symfonie?",
+      "answer": 104,
+      "unit": "nummer",
+      "category": "Muziek",
+      "why_uncertain": "De Londense reeks omvat meerdere werken.",
+      "source_url": "https://en.wikipedia.org/wiki/Symphony_No._104_(Haydn)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Londense symfonie is Haydns symfonie nummer honderdvier.",
+      "herkomst": {
+        "catalog_id": "text-a0e82db46a06a3f0",
+        "plekken": [
+          "library:309d550f-74b9-533c-add6-b8865348a7bb",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1460"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Symphony No. 104",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Nummer 104 is juist maar te specialistisch.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Nummer 104 is juist maar te specialistisch. (en.wikipedia.org)",
+      "explanation_en": "Number 104 is correct but too specialised. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr395",
+      "question_en": "How many solo studio albums did Michael Jackson release during his lifetime?",
+      "question_nl": "Hoeveel studioalbums bracht Michael Jackson tijdens zijn leven als soloartiest uit?",
+      "answer": 10,
+      "unit": "studioalbums",
+      "category": "Muziek",
+      "why_uncertain": "Werk met zijn broers staat los van zijn solowerk.",
+      "source_url": "https://nl.wikipedia.org/wiki/Michael_Jackson",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Jackson bracht tien solostudioalbums uit.",
+      "herkomst": {
+        "catalog_id": "text-a29c993192d7fc42",
+        "plekken": [
+          "race:pool-243",
+          "vragen/vragen_review_compleet.xlsx#Vragen!389"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Studio albums 10",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many studio albums did Michael Jackson release?",
+          "question_nl": "Hoeveel studioalbums bracht Michael Jackson uit?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Michael_Jackson_albums_discography"
+      },
+      "explanation_nl": "Jackson bracht tien solostudioalbums uit. (en.wikipedia.org)",
+      "explanation_en": "Jackson released ten solo studio albums. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1195",
+      "question_en": "How many bells are in the carillon of the Utrecht Cathedral?",
+      "question_nl": "Hoeveel klokken hangen er in het carillon van de Utrechtse Domtoren?",
+      "answer": 50,
+      "unit": "klokken",
+      "category": "Muziek",
+      "why_uncertain": "Luidklokken en speelklokken hebben verschillende functies.",
+      "source_url": "https://nl.wikipedia.org/wiki/Domtoren",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het carillon van de Domtoren telt vijftig klokken.",
+      "herkomst": {
+        "catalog_id": "text-a6543309a0f993cb",
+        "plekken": [
+          "race:pool-212",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1114"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Vijftig carillonklokken konden niet worden bevestigd.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "Vijftig carillonklokken konden niet worden bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "Fifty carillon bells could not be verified. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr387",
+      "question_en": "How many notes do you sing in an ascending major scale from do through the next do?",
+      "question_nl": "Hoeveel noten zing je in een stijgende majeurtoonladder van do tot en met de volgende do?",
+      "answer": 8,
+      "unit": "noten",
+      "category": "Muziek",
+      "why_uncertain": "De eerste toon keert aan het einde terug.",
+      "source_url": "https://en.wikipedia.org/wiki/Major_scale",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De achtste noot herhaalt de grondtoon een octaaf hoger.",
+      "herkomst": {
+        "catalog_id": "text-c82bb30d03a755f6",
+        "plekken": [
+          "race:pool-071",
+          "vragen/vragen_review_compleet.xlsx#Vragen!381"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "8 - Tonic",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many notes does a standard major tone ladder include the repeated octave?",
+          "question_nl": "Hoeveel noten bevat een standaard majeurtoonladder inclusief het herhaalde octaaf?"
+        }
+      },
+      "explanation_nl": "De achtste noot herhaalt de grondtoon een octaaf hoger. (en.wikipedia.org)",
+      "explanation_en": "The eighth note repeats the tonic one octave higher. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1115",
+      "question_en": "How many numbered piano sonatas did Ludwig van Beethoven compose?",
+      "question_nl": "Hoeveel genummerde pianosonates componeerde Ludwig van Beethoven?",
+      "answer": 32,
+      "unit": "pianosonates",
+      "category": "Muziek",
+      "why_uncertain": "Beethoven schreef ook vroege ongenummerde werken.",
+      "source_url": "https://en.wikipedia.org/wiki/Piano_sonatas_(Beethoven)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De reeks omvat 32 sonates uit 1795 tot 1822.",
+      "herkomst": {
+        "catalog_id": "text-ca9d5b57dba96c72",
+        "plekken": [
+          "connection:be252eeb-0a1f-5449-867e-448f6ffb7d3d",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1060"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "32 mature piano sonatas",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De reeks omvat 32 sonates uit 1795 tot 1822. (en.wikipedia.org)",
+      "explanation_en": "The series includes 32 sonatas written between 1795 and 1822. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr57",
+      "question_en": "How many keys does a standard MIDI piano keyboard with five octaves?",
+      "question_nl": "Hoeveel toetsen heeft een standaard MIDI-pianotoetsenbord met vijf octaven?",
+      "answer": 61,
+      "unit": "toetsen",
+      "category": "Muziek",
+      "why_uncertain": "De eindtoets telt ook mee.",
+      "source_url": "https://en.wikipedia.org/wiki/Musical_keyboard",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Vijf octaven van twaalf halve tonen plus de afsluitende toets geven 61 toetsen.",
+      "herkomst": {
+        "catalog_id": "text-cd3f7d7a495cecfc",
+        "plekken": [
+          "breinkrakers:bk-86",
+          "race:pool-087",
+          "vragen/vragen_review_compleet.xlsx#Vragen!58"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "61, 76 or 88 keys",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt 61 toetsen zonder de koppeling met vijf octaven te bevestigen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron noemt 61 toetsen zonder de koppeling met vijf octaven te bevestigen. (en.wikipedia.org)",
+      "explanation_en": "The source mentions 61 keys without linking them to five octaves. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1123",
+      "question_en": "How many strings does a traditional Colombian tiple have?",
+      "question_nl": "Hoeveel snaren heeft de klassieke Colombiaanse tiple?",
+      "answer": 12,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "De snaren liggen in groepjes.",
+      "source_url": "https://en.wikipedia.org/wiki/Colombian_tiple",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Colombiaanse tiple heeft twaalf snaren, verdeeld over vier koren van drie.",
+      "herkomst": {
+        "catalog_id": "text-ce1594860ee161c7",
+        "plekken": [
+          "library:7d7a2a23-efa9-5900-b171-9635b928af46",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1065"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12 strings",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De tiple heeft twaalf snaren maar is hier nauwelijks bekend.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De tiple heeft twaalf snaren maar is hier nauwelijks bekend. (en.wikipedia.org)",
+      "explanation_en": "The tiple has twelve strings but is little known here. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr398",
+      "question_en": "How many keys does a standard piano have?",
+      "question_nl": "Hoeveel toetsen heeft een standaardpiano?",
+      "answer": 88,
+      "unit": "toetsen",
+      "category": "Muziek",
+      "why_uncertain": "De zwarte toetsen vormen ongelijke groepjes.",
+      "source_url": "https://www.yamaha.com/en/musical_instrument_guide/piano/structure/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een standaardpiano heeft 88 toetsen.",
+      "herkomst": {
+        "catalog_id": "text-ceece6b2cea8265d",
+        "plekken": [
+          "breinkrakers:bk-192",
+          "breinkrakers:bk-24",
+          "library:682fe651-6940-5a7d-a329-b2775eafbd6e",
+          "race:pool-164",
+          "vragen/vragen_review_compleet.xlsx#Vragen!392"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "88 Keys on a Piano",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many keys does a standard piano have?",
+          "question_nl": "Hoeveel toetsen heeft een standaard piano?"
+        }
+      },
+      "explanation_nl": "Een standaardpiano heeft 88 toetsen. (yamaha.com)",
+      "explanation_en": "A standard piano has 88 keys. (yamaha.com)"
+    },
+    {
+      "id": "oud-nr1111",
+      "question_en": "How many lines are in a standard musical stave?",
+      "question_nl": "Hoeveel lijnen heeft een notenbalk?",
+      "answer": 5,
+      "unit": "lijnen",
+      "category": "Muziek",
+      "why_uncertain": "De tussenruimtes stellen ook tonen voor.",
+      "source_url": "https://en.wikipedia.org/wiki/Staff_(music)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een gewone notenbalk heeft vijf lijnen.",
+      "herkomst": {
+        "catalog_id": "text-d1c2b70b7c631c6c",
+        "plekken": [
+          "library:c56fd471-9647-54e5-b15f-9c850bb0eeb7",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1056"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "five-line staff",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een gewone notenbalk heeft vijf lijnen. (en.wikipedia.org)",
+      "explanation_en": "A standard stave has five lines. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1121",
+      "question_en": "How many strings does a traditional West African kora have?",
+      "question_nl": "Hoeveel snaren heeft de klassieke Afrikaanse kora traditioneel?",
+      "answer": 21,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "De snaren lopen in twee rijen.",
+      "source_url": "https://en.wikipedia.org/wiki/Kora_(instrument)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een traditionele West-Afrikaanse kora heeft 21 snaren.",
+      "herkomst": {
+        "catalog_id": "text-dcc9ae387f68399f",
+        "plekken": [
+          "connection:16873925-ef9b-58d6-bc56-5bdc0f9edf74",
+          "race:pool-151",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1063"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "21 strings",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De kora heeft 21 snaren maar is weinig bekend.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De kora heeft 21 snaren maar is weinig bekend. (en.wikipedia.org)",
+      "explanation_en": "The kora has 21 strings but is little known here. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1118",
+      "question_en": "How many strings does the Indian sitar have approximately (in dozens)?",
+      "question_nl": "Hoeveel snaren heeft een Indiase sitar?",
+      "answer": 20,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "Ook resonantiesnaren kunnen meetellen.",
+      "source_url": "https://en.wikipedia.org/wiki/Sitar",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een sitar heeft achttien tot eenentwintig snaren, afhankelijk van het model.",
+      "herkomst": {
+        "catalog_id": "text-e3c1660236c3df19",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1062"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "18, 19, 20, or 21 strings",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een sitar kan 18 tot 21 snaren hebben, zonder vast aantal van twintig.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "Een sitar kan 18 tot 21 snaren hebben, zonder vast aantal van twintig. (en.wikipedia.org)",
+      "explanation_en": "A sitar can have 18 to 21 strings with no fixed total of twenty. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr625",
+      "question_en": "How many strings does a standard acoustic guitar have?",
+      "question_nl": "Hoeveel snaren heeft een standaard akoestische gitaar?",
+      "answer": 6,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "Er bestaan ook twaalfsnarige modellen.",
+      "source_url": "https://en.wikipedia.org/wiki/Acoustic_guitar",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een standaard akoestische gitaar heeft zes snaren. De oude bron ging over haiku.",
+      "herkomst": {
+        "catalog_id": "text-ee2dd4095812c2ac",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!616"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "six strings",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_27_muziek.json/oud-nr392",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Zes snaren is al gevraagd voor de standaardgitaar. (en.wikipedia.org)",
+      "explanation_en": "The six strings of a standard guitar are already covered. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr401",
+      "question_en": "What is the frequency in hertz of the standard tuning note A4?",
+      "question_nl": "Hoeveel hertz is de standaardstemtoon A4 in de muziek?",
+      "answer": 440,
+      "unit": "hertz",
+      "category": "Muziek",
+      "why_uncertain": "De toon is herkenbaarder dan de frequentie.",
+      "source_url": "https://www.iso.org/standard/3601.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De standaardstemtoon A4 heeft een frequentie van 440 Hz.",
+      "herkomst": {
+        "catalog_id": "text-eec328f76a2ef58f",
+        "plekken": [
+          "breinkrakers:bk-122",
+          "breinkrakers:bk-152",
+          "breinkrakers:bk-22",
+          "library:96b8ffd7-a19a-5c17-a870-25a53ff0ac07",
+          "vragen/vragen_review_compleet.xlsx#Vragen!395"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "440 Hz",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How much hertz is the pitch of the standard a in the music?",
+          "question_nl": "Hoeveel hertz is de toonhoogte van de standaard a in de muziek?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/A440_(pitch_standard)"
+      },
+      "explanation_nl": "De standaardstemtoon A4 heeft een frequentie van 440 Hz. (en.wikipedia.org)",
+      "explanation_en": "The standard tuning note A4 has a frequency of 440 Hz. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1114",
+      "question_en": "How many number-one singles did the Beatles achieve on the US Billboard Hot 100?",
+      "question_nl": "Hoeveel nummer-éénsingles behaalden de Beatles in de Amerikaanse Billboard Hot 100?",
+      "answer": 20,
+      "unit": "singles",
+      "category": "Muziek",
+      "why_uncertain": "Niet elke grote hit kwam bovenaan.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/782857-most-cumulative-weeks-at-no-1-on-the-us-billboard-hot-100-by-a-group",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Beatles voerden met twintig singles de Amerikaanse hitlijst aan.",
+      "herkomst": {
+        "catalog_id": "text-f14d9300425c4307",
+        "plekken": [
+          "connection:d55cd3b1-e5a5-53ff-a268-343c6673dd78",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1059"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "20 No.1 singles",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "The Beatles voerden met twintig singles de Amerikaanse hitlijst aan. (guinnessworldrecords.com)",
+      "explanation_en": "The Beatles topped the US chart with twenty singles. (guinnessworldrecords.com)"
+    },
+    {
+      "id": "oud-nr1106",
+      "question_en": "How many Grammys won Beyoncé until 2023?",
+      "question_nl": "Hoeveel Grammys won Beyoncé in totaal tot 2023?",
+      "answer": 32,
+      "unit": "prijzen",
+      "category": "Muziek",
+      "why_uncertain": "De teller verandert bij nieuwe uitreikingen.",
+      "source_url": "https://en.wikipedia.org/wiki/Beyonc%C3%A9",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Beyoncé is the most-awarded artist of the BET Awards (36), MTV Video Music Awards (30), NAACP Image Awards (32), and Soul Train Music Awards (25).",
+      "herkomst": {
+        "catalog_id": "text-f48ef56c87de0034",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1051"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_27_muziek.json/oud-nr55",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De recentere vraag over 2025 behandelt hetzelfde onderwerp. (en.wikipedia.org)",
+      "explanation_en": "The newer 2025 question covers the same topic. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1112",
+      "question_en": "How many musicians has an approximately classical mariachi band (rounded to the nearest ten)?",
+      "question_nl": "Hoeveel muzikanten telt een klassieke mariachiband?",
+      "answer": 10,
+      "unit": "muzikanten",
+      "category": "Muziek",
+      "why_uncertain": "Ensembles verschillen in bezetting.",
+      "source_url": "https://ich.unesco.org/en/RL/mariachi-string-music-song-and-trumpet-01061",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een mariachiband telt doorgaans acht tot twaalf muzikanten.",
+      "herkomst": {
+        "catalog_id": "text-f60d9aecbe2b91ed",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1057"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen vaste bezetting van tien muzikanten bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen vaste bezetting van tien muzikanten bevestigd. (ich.unesco.org)",
+      "explanation_en": "No fixed lineup of ten musicians was verified. (ich.unesco.org)"
+    },
+    {
+      "id": "oud-nr1108",
+      "question_en": "How many albums did the Australian band Midnight Oil release approximately (rounded to the nearest ten)?",
+      "question_nl": "Hoeveel studioalbums bracht Midnight Oil uit?",
+      "answer": 13,
+      "unit": "studioalbums",
+      "category": "Muziek",
+      "why_uncertain": "De band bracht ook liveplaten uit.",
+      "source_url": "https://en.wikipedia.org/wiki/Midnight_Oil",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "2009 reformation\nOn the evenings of 12 and 13 March 2009 a reformed Midnight Oil, with Garrett, played at the Royal Theatre in Canberra.",
+      "herkomst": {
+        "catalog_id": "text-f82973343d228bdb",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1053"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Studio albums 13",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De dertien albums zijn bevestigd maar de band is te weinig bekend.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Midnight_Oil_discography"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De dertien albums zijn bevestigd maar de band is te weinig bekend. (en.wikipedia.org)",
+      "explanation_en": "The thirteen albums are confirmed but the band is relatively obscure. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1127",
+      "question_en": "How many strings does a standard cello have?",
+      "question_nl": "Hoeveel snaren heeft een standaardcello?",
+      "answer": 4,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "De omvang van het instrument kan misleiden.",
+      "source_url": "https://nl.wikipedia.org/wiki/Cello",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De cello heeft vier snaren, net als de viool.",
+      "herkomst": {
+        "catalog_id": "text-fbc9ca496d9b72e7",
+        "plekken": [
+          "connection:6f888195-774d-5432-9985-8dd78b21312a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1068"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "vier snaren",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many strings does a standard cello have?",
+          "question_nl": "Hoeveel snaren heeft een standaard cello?"
+        }
+      },
+      "explanation_nl": "De cello heeft vier snaren, net als de viool. (nl.wikipedia.org)",
+      "explanation_en": "The cello has four strings, like the violin. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1104",
+      "question_en": "How many times had Sweden won Eurovision by the end of 2024?",
+      "question_nl": "Hoe vaak had Zweden eind 2024 het Eurovisie Songfestival gewonnen?",
+      "answer": 7,
+      "unit": "overwinningen",
+      "category": "Muziek",
+      "why_uncertain": "Gastland zijn is iets anders dan winnen.",
+      "source_url": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2026",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zweden had eind 2024 zeven overwinningen behaald.",
+      "herkomst": {
+        "catalog_id": "text-fc0338c983d73b26",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1049"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "seven victories",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many Eurovision Song Festivals won Sweden until 2024?",
+          "question_nl": "Hoeveel Eurovision Songfestivals won Zweden tot 2024?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Sweden_in_the_Eurovision_Song_Contest"
+      },
+      "explanation_nl": "Zweden had eind 2024 zeven overwinningen behaald. (en.wikipedia.org)",
+      "explanation_en": "Sweden had seven victories by the end of 2024. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1113",
+      "question_en": "How many number one albums did Elvis Presley have in the U.S.?",
+      "question_nl": "Hoeveel nummer 1-albums had Elvis Presley in de VS?",
+      "answer": 10,
+      "unit": "albums",
+      "category": "Muziek",
+      "why_uncertain": "Er bestaan meerdere Amerikaanse albumlijsten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Elvis_Presley",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Leven en loopbaan\n\n\nJonge jaren (1935–1953)\n\n\nKinderjaren in Tupelo\n\nPresley werd op 8 januari 1935 geboren in een shotgun house in Tupelo in Mississippi (zie geboortehuis van Elvis Presley) als de zoon van Gladys Love (meisjesnaam Smith; 25 april 1912 – 14 augustus 1958) en Vernon Elvis Presley (10",
+      "herkomst": {
+        "catalog_id": "text-ff49fd0cd3adfbef",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1058"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De hitlijst is niet gespecificeerd en tien is niet bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De hitlijst is niet gespecificeerd en tien is niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The chart is unspecified and ten could not be confirmed. (nl.wikipedia.org)"
+    }
+  ]
+}
