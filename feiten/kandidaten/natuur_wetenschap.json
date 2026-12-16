@@ -173,7 +173,7 @@
       "explanation_en": "NOAA: in the open ocean tsunami waves can travel at up to 800 km per hour, as fast as a jet plane.",
       "explanation_nl": "NOAA: op open oceaan haalt een tsunami tot 800 kilometer per uur, zo snel als een straalvliegtuig.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "up to 800 km per hour",
         "bron_geopend": true,
         "plezier": 4,
@@ -182,6 +182,23 @@
         "oud": {
           "question_en": "How fast can a tsunami travel in the open ocean?",
           "question_nl": "Hoe snel kan een tsunami zich in de open oceaan voortbewegen?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt. De bron zegt 'up to 800 km per hour' en de vraag zegt 'kan halen', dat past.",
+          "op": "2026-12-16T16:20:15Z"
         }
       }
     },
@@ -380,26 +397,26 @@
         },
         "eigenaar": {
           "oordeel": "oke",
-          "opmerking": "",
+          "opmerking": "kennen mensen de iguacauwatervallen, plaatje nodig",
           "op": "2026-12-16",
-          "labels": [
-            "onduidelijk"
-          ]
+          "stap": "fix"
         },
         "aangepast_op": "2026-12-16T15:50:19Z",
         "aanpassing": "uitgelegd waar de Iguazú-watervallen liggen",
         "claude_mening": {
           "eens": true,
-          "tekst": "Eens. Bron zegt letterlijk \"Longest drop 82 metres\".",
           "oordeel": "goed",
-          "op": "2026-12-16T15:50:19Z"
-        }
+          "tekst": "Eens. 'In Zuid-Amerika' staat erbij, er is een stippellijn met uitleg en ik heb hem gemerkt voor een foto.",
+          "op": "2026-12-16T16:20:15Z"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter is de hoogste val van de Iguaçuwatervallen?",
         "en": "How many meters is the longest drop of Iguazu Falls?",
         "herschreven_op": "2026-12-16"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "matterhorn",
@@ -581,8 +598,9 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "",
+          "opmerking": "ik weet iet of yosemite falls bekend genoeg zijn",
           "op": "2026-12-16",
+          "stap": "fix",
           "labels": [
             "onduidelijk"
           ]
@@ -591,10 +609,11 @@
         "aanpassing": "duidelijker: waterval in de VS, totale hoogte",
         "claude_mening": {
           "eens": true,
-          "tekst": "Eens. Bron: 739 m in totaal.",
           "oordeel": "goed",
-          "op": "2026-12-16T15:50:19Z"
-        }
+          "tekst": "Eens. Niet iedereen kent hem, maar 'waterval in de Verenigde Staten' plus de stippellijn is genoeg om te schatten.",
+          "op": "2026-12-16T16:20:15Z"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter valt het water van de Yosemite Falls in totaal naar beneden?",
@@ -902,9 +921,26 @@
         "oordeel": "goedgekeurd",
         "brongetal": "486 ± 32 km/h",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Getal staat op de opgegeven pagina. Let op: de Wikipedia-lijst met weerrecords noemt voor dezelfde tornado 484 km/h en een latere bijstelling naar 516,6 km/h. Het antwoord is dus betwistbaar; dat moet in de uitleg staan.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Ik twijfel: het getal is omstreden. Wikipedia noemt 486 km/u, een andere lijst 484, en na een herberekening 517. In 2024 is bij een tornado in Iowa zelfs meer gemeten. Leuke vraag, maar het antwoord staat niet vast.",
+          "op": "2026-12-16T16:20:15Z"
+        }
       }
     },
     {
@@ -1243,8 +1279,10 @@
         "eigenaar": {
           "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-15"
-        }
+          "op": "2026-12-15",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1318,9 +1356,26 @@
         "oordeel": "goedgekeurd",
         "brongetal": "approximately 180 liters of filtrate a day",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat letterlijk op de pagina.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt. De bron zegt 'approximately 180 liters', maar 180 liter is het vaste getal uit elk biologieboek.",
+          "op": "2026-12-16T16:20:15Z"
+        }
       }
     },
     {
@@ -1347,8 +1402,10 @@
         "eigenaar": {
           "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-16"
-        }
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1477,6 +1534,7 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
+          "stap": "klaar",
           "labels": [
             "foto"
           ]
@@ -1488,7 +1546,8 @@
           "oordeel": "goed",
           "tekst": "Eens, zin begint nu met \"Hoeveel kilometer per uur\". Foto blijft nodig.",
           "op": "2026-12-16T16:06:15Z"
-        }
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Wat is de hoogste gemeten duiksnelheid van een slechtvalk?",

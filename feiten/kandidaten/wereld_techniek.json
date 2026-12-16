@@ -315,8 +315,10 @@
         "eigenaar": {
           "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-15"
-        }
+          "op": "2026-12-15",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -520,9 +522,7 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
         "aangepast_op": "2026-12-16T15:50:19Z",
         "aanpassing": "zin korter, eenheid uit het eind",
@@ -531,7 +531,8 @@
           "tekst": "Zin is goed, maar ik twijfel over het getal: de bron zegt 230,33 meter. 230 is dus afgerond, en dat willen we eigenlijk niet.",
           "oordeel": "twijfel",
           "op": "2026-12-16T15:50:19Z"
-        }
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoe lang is elke zijde van de voet van de Grote Piramide van Gizeh, in meter?",
@@ -1182,8 +1183,22 @@
         "oud": {
           "question_en": "How many satellites were in the original Iridium constellation?",
           "question_nl": "Hoeveel satellieten telde de oorspronkelijke Iridium-constellatie?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "wat is iridium netwerk",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Ik twijfel: bijna niemand kent Iridium (een netwerk van satellieten voor telefoons). Ik heb een stippellijn met uitleg toegevoegd, maar het blijft een technische vraag. Het getal klopt: 66.",
+          "op": "2026-12-16T16:20:15Z"
         }
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "ascii-characters",
@@ -1353,9 +1368,26 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Turns: 19",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 19 bochten.",
+          "op": "2026-12-16T16:20:15Z"
+        }
       }
     },
     {
@@ -1441,8 +1473,8 @@
     },
     {
       "id": "basketball-court-length",
-      "question_en": "How long is a basketball court in international competition, in metres?",
-      "question_nl": "Hoe lang is een basketbalveld bij internationale wedstrijden, in meter?",
+      "question_en": "How many metres long is an international basketball court?",
+      "question_nl": "Hoeveel meter lang is een internationaal basketbalveld?",
       "answer": 28,
       "unit": "m",
       "category": "Sport",
@@ -1453,16 +1485,43 @@
       "explanation_en": "Under the international (FIBA) rules a court is 28 by 15 metres; an NBA court is slightly longer at 28.65 metres.",
       "explanation_nl": "Onder de internationale regels (FIBA) is een veld 28 bij 15 meter; een NBA-veld is iets langer: 28,65 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "FIBA: 28 by 15 meters (91.9 by 49.2 ft); NBA: 94 ft (28.65 m)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "'Standaard basketbalveld' is niet eenduidig: internationaal is het veld 28 meter, in de NBA 28,65 meter (afgerond 29). Vraag toegespitst op internationale wedstrijden.",
         "gekeurd_op": "2026-12-12",
         "oud": {
           "question_en": "How long is a standard basketball court, in metres?",
           "question_nl": "Hoe lang is een standaard basketbalveld, in meter?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter gemaakt en 'in meter' van het eind gehaald. Bron (FIBA): 28 meter.",
+          "op": "2026-12-16T16:20:15Z"
+        },
+        "aangepast_op": "2026-12-16T16:20:15Z",
+        "aanpassing": "zin korter, eenheid vooraan"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang is een basketbalveld bij internationale wedstrijden, in meter?",
+        "en": "How long is a basketball court in international competition, in metres?",
+        "herschreven_op": "2026-12-16T16:20:15Z"
       }
     },
     {
@@ -1527,7 +1586,7 @@
     },
     {
       "id": "javelin-weight",
-      "question_en": "How much does a men's competition javelin weigh, in grams?",
+      "question_en": "How many grams does a men's javelin weigh?",
       "question_nl": "Hoeveel gram weegt een speer bij het speerwerpen voor mannen?",
       "answer": 800,
       "unit": "g",
@@ -1540,9 +1599,33 @@
         "oordeel": "goedgekeurd",
         "brongetal": "men throw a javelin ... 800 g (28 oz) in weight",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Getal staat op de pagina.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 800 gram. De Engelse zin eindigde op 'in grams'; die heb ik omgedraaid.",
+          "op": "2026-12-16T16:20:15Z"
+        },
+        "aangepast_op": "2026-12-16T16:20:15Z",
+        "aanpassing": "Engelse zin: eenheid vooraan"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel gram weegt een speer bij het speerwerpen voor mannen?",
+        "en": "How much does a men's competition javelin weigh, in grams?",
+        "herschreven_op": "2026-12-16T16:20:15Z"
       }
     },
     {
@@ -1600,10 +1683,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The City of Paris is divided into twenty arrondissements municipaux",
         "bron_geopend": true,
-        "plezier": 2,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina. Weinig plezier: voor veel spelers bekende kennis, geen schatvraag.",
-        "gekeurd_op": "2026-12-12"
-      }
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 20. Stippellijn met uitleg bij 'arrondissementen' toegevoegd.",
+          "op": "2026-12-16T16:20:15Z"
+        }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "berlin-districts",

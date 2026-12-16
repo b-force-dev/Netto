@@ -184,14 +184,16 @@
         "eigenaar": {
           "oordeel": "oke",
           "opmerking": "",
-          "op": "2026-12-16"
+          "op": "2026-12-16",
+          "stap": "klaar"
         },
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
           "tekst": "Eens. Bron: een set van 176 pictogrammen.",
           "op": "2026-12-16T16:06:15Z"
-        }
+        },
+        "definitief": true
       }
     },
     {
@@ -546,9 +548,26 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The symbolics.com domain was originally registered on 15 March 1985, making it the first .com-domain in the world.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Een herkenbaar stukje internetgeschiedenis; het exacte jaartal is redelijk te schatten. De vraag vraagt expliciet naar het jaar.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 1985 (symbolics.com).",
+          "op": "2026-12-16T16:20:15Z"
+        }
       }
     },
     {

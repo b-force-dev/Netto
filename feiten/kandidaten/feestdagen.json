@@ -52,8 +52,10 @@
         "eigenaar": {
           "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-15"
-        }
+          "op": "2026-12-15",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -161,7 +163,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "As a result, the holiday became known as Koningsdag from 2014 on, and the celebration was moved to 27 April, Willem-Alexander's birthday.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Relevant Nederlands feestfeit met een eenduidig jaartal.",
         "gekeurd_op": "2026-12-14",
         "model_oordeel": {
@@ -169,9 +171,10 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "oke",
-          "opmerking": "Slecht voor mensen die niet nederlands zijn",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-16",
+          "stap": "klaar",
           "gok": 1902,
           "labels": [
             "alleen_nl"
@@ -184,7 +187,8 @@
           "tekst": "Eens. Voor Nederlanders een prima vraag, voor de rest van de wereld niet.",
           "oordeel": "goed",
           "op": "2026-12-16T16:01:39Z"
-        }
+        },
+        "definitief": true
       },
       "alleen_nl": true
     },
@@ -413,8 +417,10 @@
         "eigenaar": {
           "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-15"
-        }
+          "op": "2026-12-15",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

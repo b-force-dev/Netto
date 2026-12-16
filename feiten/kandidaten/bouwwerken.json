@@ -119,8 +119,8 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
+          "stap": "klaar",
           "labels": [
-            "onduidelijk",
             "foto"
           ]
         },
@@ -131,7 +131,8 @@
           "tekst": "Eens. Met \"middeleeuwse stadsmuren in Frankrijk\" is het duidelijk; een foto maakt hem nog leuker.",
           "oordeel": "goed",
           "op": "2026-12-16T15:50:19Z"
-        }
+        },
+        "definitief": true
       },
       "uitleg_of_foto": true,
       "vorige_vraag": {
@@ -181,8 +182,29 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "17 sluizen staat exact in de tekst en als 17 in de infobox.",
-        "gekeurd_op": "2026-12-13"
-      }
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "alleen_nl"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 17 sluizen. Staat als Alleen NL.",
+          "op": "2026-12-16T16:20:15Z"
+        }
+      },
+      "alleen_nl": true
     },
     {
       "id": "mont-blanc-tunnel-length",

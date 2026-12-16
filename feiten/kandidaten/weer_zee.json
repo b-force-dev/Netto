@@ -27,8 +27,8 @@
     },
     {
       "id": "arica_longest_dry_period",
-      "question_en": "How many months did the longest dry period in Arica, Chile last?",
-      "question_nl": "Hoeveel maanden duurde de langste droogte ooit in Arica (Chili)?",
+      "question_en": "How many months did the longest dry period ever recorded last, in Arica, Chile?",
+      "question_nl": "Hoeveel maanden duurde de langste droogte ooit gemeten, in Arica in Chili?",
       "answer": 172,
       "unit": "maanden",
       "category": "weerrecords",
@@ -44,7 +44,31 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De WMO noemt exact 172 maanden; een opvallend en goed te schatten record.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Duidelijker gemaakt: het is de langste droge periode ooit gemeten op aarde, niet alleen in Arica. Haakjes weg. Bron: 172 maanden.",
+          "op": "2026-12-16T16:20:15Z"
+        },
+        "aangepast_op": "2026-12-16T16:20:15Z",
+        "aanpassing": "duidelijker: langste droogte ooit gemeten, haakjes weg"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel maanden duurde de langste droogte ooit in Arica (Chili)?",
+        "en": "How many months did the longest dry period in Arica, Chile last?",
+        "herschreven_op": "2026-12-16T16:20:15Z"
       }
     },
     {

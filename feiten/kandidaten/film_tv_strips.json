@@ -86,9 +86,26 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Steamboat Willie was first released on November 18, 1928, in New York",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bekend personage; een jaartal blijft redelijk te schatten.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 1928.",
+          "op": "2026-12-16T16:20:15Z"
+        }
       }
     },
     {
@@ -108,7 +125,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "He won twenty-two competitive Academy Awards from a total of fifty-nine nominations",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Oscaraantal is een vrij droog feit en competitief vraagt extra onderscheid.",
         "gekeurd_op": "2026-12-14",
         "model_oordeel": {
@@ -116,16 +133,18 @@
           "plezier": 2
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "oke",
           "opmerking": "",
-          "op": "2026-12-16"
+          "op": "2026-12-16",
+          "stap": "klaar"
         },
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
           "tekst": "Eens. Bron: 22 competitieve Oscars. Het woord \"competitieve\" heeft nu een stippellijn met uitleg.",
           "op": "2026-12-16T16:06:15Z"
-        }
+        },
+        "definitief": true
       }
     },
     {
@@ -331,8 +350,10 @@
         "eigenaar": {
           "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-15"
-        }
+          "op": "2026-12-15",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -481,12 +502,23 @@
       "explanation_en": "Louis Lumière showed the film on 22 March 1895 in Paris, after which the audience demanded it be shown again right away.",
       "explanation_nl": "Louis Lumière vertoonde de film op 22 maart 1895 in Parijs, waarna het publiek meteen om een tweede vertoning vroeg.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Running time 46 seconds",
         "bron_geopend": true,
         "plezier": 2,
         "opmerking": "Filmhistorisch interessant, maar de exacte duur van een zeer korte film is een technisch detail.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

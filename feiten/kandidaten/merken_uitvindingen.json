@@ -281,12 +281,23 @@
       "explanation_en": "The first Vespa was built in 1946 in Pontedera, Italy.",
       "explanation_nl": "De eerste Vespa werd in 1946 in Pontedera, Italië, gebouwd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Vespa has evolved from a single model motor scooter manufactured in 1946 by Piaggio & Co. S.p.A. of Pontedera, Italy.",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Bekend voertuig; de leeftijd is interessant maar niet heel verrassend.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
