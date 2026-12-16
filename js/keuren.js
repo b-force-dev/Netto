@@ -36,7 +36,9 @@
   const ASK_KEY = 'netto-keuren-review-gevraagd';
   const SEEN_KEY = 'netto-keuren-gezien';
   const LOOK_KEY = 'netto-keuren-meekijken-gevraagd';
-  const REFRESH_MS = 10 * 60 * 1000;
+  const WAIT_KEY = 'netto-keuren-wacht-sinds';
+  const FILES_KEY = 'netto-keuren-bestanden';
+  const MIN = 60 * 1000;
   const state = {
     all: [], puzzles: [], dailies: null, tab: 'vragen', mine: new Map(), cat: '', bak: 'alles', search: '',
     queue: [], index: 0, client: null, useDb: false, tags: new Set(), busy: false,
@@ -121,24 +123,58 @@
   }
 
   // ---------- laden ----------
-  async function loadQuestions() {
-    const list = await fetch(`https://api.github.com/repos/${REPO}/contents/${DIR}?ref=${BRANCH}`).then(r => {
-      if (!r.ok) throw new Error('GitHub gaf ' + r.status + ' (probeer het over een paar minuten opnieuw)');
-      return r.json();
-    });
-    const files = list.filter(f => f.name.endsWith('.json'));
+  // De nieuwste commit op de tak. GitHub staat zonder inlog 60 vragen per uur toe,
+  // dus hier zuinig mee zijn (zie pollGap).
+  let apiLeft = 60, loadedSha = '', headSha = '';
+  const fileCache = new Map();
+  async function branchSha() {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/commits/${BRANCH}`, { headers: { Accept: 'application/vnd.github.sha' }, cache: 'no-store' });
+    const left = r.headers.get('x-ratelimit-remaining');
+    if (left !== null && left !== '') apiLeft = Number(left);
+    if (!r.ok) throw new Error('GitHub gaf ' + r.status);
+    return (await r.text()).trim();
+  }
+  // Laadt de vragen van precies die commit: de gewone tak-link loopt bij GitHub
+  // tot vijf minuten achter. Alleen gewijzigde bestanden worden opnieuw opgehaald.
+  async function loadQuestions(known = '') {
+    let sha = known;
+    if (!sha) { try { sha = await branchSha(); } catch { /* dan de tak zelf */ } }
+    const ref = sha || BRANCH;
+    let files;
+    try {
+      const list = await fetch(`https://api.github.com/repos/${REPO}/contents/${DIR}?ref=${ref}`).then(r => {
+        if (!r.ok) throw new Error('GitHub gaf ' + r.status + ' (probeer het over een paar minuten opnieuw)');
+        return r.json();
+      });
+      files = list.filter(f => f.name.endsWith('.json')).map(f => ({ name: f.name, sha: f.sha || '' }));
+      localStorage.setItem(FILES_KEY, JSON.stringify(files.map(f => f.name)));
+    } catch (err) {
+      // Te vaak gevraagd bij GitHub: dan de bestandenlijst van de vorige keer.
+      let names = [];
+      try { names = JSON.parse(localStorage.getItem(FILES_KEY) || '[]'); } catch { /* leeg */ }
+      if (!names.length) throw err;
+      files = names.map(name => ({ name, sha: '' }));
+    }
+    const puzzles = [];
     const parts = await Promise.all(files.map(async f => {
-      const d = await fetch(f.download_url).then(r => r.json());
+      const had = fileCache.get(f.name);
+      let d = had && f.sha && had.sha === f.sha ? had.d : null;
+      if (!d) {
+        d = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/${DIR}/${f.name}`).then(r => r.json());
+        fileCache.set(f.name, { sha: f.sha, d });
+      }
       const qs = Array.isArray(d) ? d : (d.questions || Object.values(d).find(Array.isArray) || []);
       const theme = (!Array.isArray(d) && d.theme) || f.name.replace(/\.json$/, '').replace(/_/g, ' ');
-      if (!Array.isArray(d) && Array.isArray(d.puzzles)) state.puzzles.push(...d.puzzles.map(p => ({ ...p, theme, file: f.name })));
+      if (!Array.isArray(d) && Array.isArray(d.puzzles)) puzzles.push(...d.puzzles.map(p => ({ ...p, theme, file: f.name })));
       return qs.map(q => ({ ...q, file: f.name, theme, key: `${f.name.replace(/\.json$/, '')}/${q.id}` }));
     }));
+    state.puzzles = puzzles;
     // Begrippen met een stippellijn (zelfde idee als in het spel).
     try {
-      const b = await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/feiten/begrippen.json`).then(r => r.json());
+      const b = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/feiten/begrippen.json`).then(r => r.json());
       setTerms(Array.isArray(b?.begrippen) ? b.begrippen : []);
     } catch { setTerms([]); }
+    loadedSha = sha;
     return parts.flat();
   }
 
@@ -700,12 +736,14 @@
     const keys = unseenFinal();
     if (!keys.length) return;
     exportJson(keys);
+    startWaiting(keys);
     localStorage.setItem(LOOK_KEY, keys.join(','));
     if (state.view === 'lijst') renderList();
     toast(`Bestand gedownload. Claude leest ${keys.length} ${keys.length === 1 ? 'vraag' : 'vragen'} snel na (of typ in de chat: review)`);
   }
   function requestReview() {
     exportJson();
+    startWaiting(state.all.filter(q => status(q) === 'fix').map(q => q.key));
     localStorage.setItem(ASK_KEY, JSON.stringify({ op: new Date().toISOString(), sig: waitingSig() }));
     renderNews();
     toast('Bestand gedownload. Claude pakt het op (of typ in de chat: review)');
@@ -934,38 +972,99 @@
     $('ask').hidden = !waiting;
     const done = !!asked && asked.sig === waitingSig();
     $('askText').textContent = done
-      ? `Review aangevraagd om ${new Date(asked.op).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })} voor ${waiting} ${waiting === 1 ? 'vraag' : 'vragen'}. Claude is ermee bezig (staat de chat niet open, typ dan: review).`
+      ? `Review aangevraagd om ${new Date(asked.op).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })} voor ${waiting} ${waiting === 1 ? 'vraag' : 'vragen'}. Claude is ermee bezig; deze pagina ververst vanzelf als hij klaar is (staat de chat niet open, typ dan: review).`
       : `${waiting} ${waiting === 1 ? 'vraag met een label, opmerking of twijfel ligt' : 'vragen met een label, opmerking of twijfel liggen'} klaar voor Claude.`;
     $('askBtn').textContent = done ? 'Opnieuw aanvragen' : '📨 Vraag review aan';
   }
 
-  // Elke 10 minuten opnieuw kijken of er iets is aangepast (alleen als het tabblad open staat).
+  // De pagina ververst zichzelf: hij vraagt GitHub of er een nieuwe versie van de
+  // vragen is en laadt die dan meteen. Ook als het tabblad niet voor staat, zodat
+  // je een melding krijgt.
   const typing = () => !!document.activeElement?.matches?.('.row-note, #cNote');
-  async function refresh() {
-    if (document.hidden || state.busy) return;
+  async function refresh(sha = '') {
+    if (state.busy) return;
     // Niet verversen terwijl je een opmerking typt; even later opnieuw proberen.
-    if (typing()) { setTimeout(refresh, 20000); return; }
+    if (typing()) { setTimeout(() => refresh(sha), 20000); return; }
     try {
       const before = fresh().length;
-      state.puzzles = [];
-      const all = await loadQuestions();
+      const all = await loadQuestions(sha);
       if (typing() || state.busy) return;
       state.all = all;
+      headSha = loadedSha;
       state.rowTags.clear();
       const byKey = new Map(state.all.map(q => [q.key, q]));
       if (state.frozen) state.frozen = state.frozen.map(q => byKey.get(q.key) || q);
       rebuild(state.queue[state.index]?.key);
-      if (fresh().length > before) toast('✏️ Claude heeft vragen voor je aangepast');
+      if (fresh().length > before) {
+        const text = $('newsText').textContent;
+        toast('⭐ ' + text, false, 6000);
+        notify(text);
+      }
     } catch { /* volgende keer beter */ }
+  }
+  // Wacht je nog op Claude? Ja zolang een vraag uit je laatste aanvraag nog bij
+  // hem ligt (of nog niet is meegekeken), tot een half uur na de aanvraag.
+  function awaiting() {
+    let w = null;
+    try { w = JSON.parse(localStorage.getItem(WAIT_KEY) || 'null'); } catch { /* leeg */ }
+    if (!w || !Array.isArray(w.keys) || Date.now() - w.op > 30 * MIN) return false;
+    const keys = new Set(w.keys);
+    return state.all.some(q => keys.has(q.key) && (status(q) === 'fix' || (inFinal(q) && !reviewed(q))));
+  }
+  // Hoe vaak kijken? Elke minuut zolang je op Claude wacht, anders elke vijf minuten.
+  function pollGap() {
+    if (apiLeft < 10) return 10 * MIN;
+    return awaiting() ? MIN : 5 * MIN;
+  }
+  let lastPoll = Date.now(), polling = false;
+  async function poll() {
+    if (polling || state.busy) return;
+    polling = true; lastPoll = Date.now();
+    try {
+      const sha = await branchSha();
+      if (sha && sha !== headSha) await refresh(sha);
+    } catch { /* volgende keer beter */ } finally { polling = false; }
+  }
+  const pollIfDue = (gap = pollGap()) => { if (Date.now() - lastPoll >= gap) poll(); };
+
+  // Melding op je scherm als Claude klaar is en je ergens anders bezig bent.
+  const canNotify = () => 'Notification' in window;
+  function notify(text) {
+    if (!canNotify() || Notification.permission !== 'granted' || document.hasFocus()) return;
+    try {
+      const n = new Notification('Netto · Vragenbank', { body: text, tag: 'netto-review' });
+      n.onclick = () => { window.focus(); n.close(); };
+    } catch { /* deze browser kan het niet */ }
+  }
+  function renderBell() {
+    const b = $('bellBtn');
+    b.hidden = !canNotify();
+    if (b.hidden) return;
+    const p = Notification.permission;
+    b.textContent = p === 'granted' ? '🔔 Meldingen aan' : p === 'denied' ? '🔕 Meldingen geblokkeerd' : '🔔 Meldingen aanzetten';
+    b.title = p === 'granted' ? 'Je krijgt een melding op je scherm als Claude je vragen heeft nagekeken.'
+      : p === 'denied' ? 'Je browser blokkeert meldingen voor deze site. Zet ze aan via het slotje links van het adres.'
+        : 'Krijg een melding op je scherm als Claude je vragen heeft nagekeken.';
+  }
+  async function askNotify(loud = false) {
+    if (!canNotify()) return;
+    if (Notification.permission === 'default') { try { await Notification.requestPermission(); } catch { /* geen keuze */ } }
+    renderBell();
+    if (loud) toast(Notification.permission === 'granted' ? '🔔 Meldingen staan aan' : 'Meldingen staan uit in je browser (klik op het slotje naast het adres)', Notification.permission !== 'granted');
+  }
+  // Na een aanvraag: vaker kijken en om meldingen vragen.
+  function startWaiting(keys) {
+    localStorage.setItem(WAIT_KEY, JSON.stringify({ op: Date.now(), keys }));
+    askNotify();
   }
 
   // ---------- kleine effecten ----------
   let toastTimer;
-  function toast(text, error = false) {
+  function toast(text, error = false, ms = 0) {
     const t = $('toast');
     t.textContent = text; t.className = 'toast' + (error ? ' error' : ''); t.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { t.hidden = true; }, error ? 5000 : 1300);
+    toastTimer = setTimeout(() => { t.hidden = true; }, ms || (error ? 5000 : 1300));
   }
 
   function confetti() {
@@ -1038,6 +1137,11 @@
     $('prevBtn').onclick = () => move(-1);
     $('nextBtn').onclick = () => move(1);
     $('exportBtn').onclick = () => exportJson();
+    $('bellBtn').onclick = () => askNotify(true);
+    renderBell();
+    // Terug op het tabblad: meteen kijken of er iets nieuws is.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) pollIfDue(Math.min(MIN, pollGap())); });
+    window.addEventListener('focus', () => pollIfDue(Math.min(MIN, pollGap())));
     // Opmerking: bewaren tijdens het typen (na een korte pauze) en bij verlaten.
     let noteTimer;
     $('cNote').addEventListener('input', () => {
@@ -1091,9 +1195,10 @@
       badge.textContent = db ? 'Bewaard in database' : 'Alleen in deze browser';
       badge.classList.toggle('local', !db);
       badge.title = db ? 'Ingelogd als admin; oordelen gaan naar Supabase.' : 'Niet ingelogd: oordelen blijven in deze browser. Log in via Admin.';
+      headSha = loadedSha;
       await afterLoad();
       rebuild();
-      setInterval(refresh, REFRESH_MS);
+      setInterval(pollIfDue, 15000);
     } catch (err) {
       $('empty').hidden = false;
       $('empty').innerHTML = '<strong>Kon de vragen niet laden</strong>';
