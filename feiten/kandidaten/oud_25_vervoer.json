@@ -1,0 +1,1030 @@
+{
+  "theme": "Vervoer",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 25 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr1499",
+      "question_en": "How many wheels does a tram usually have in a four-axle configuration?",
+      "question_nl": "Hoeveel wielen heeft een tram meestal in een vierassige configuratie?",
+      "answer": 8,
+      "unit": "wielen",
+      "category": "Vervoer",
+      "why_uncertain": "De wielstellen zitten onder de tram verborgen.",
+      "source_url": "https://en.wikipedia.org/wiki/Tram",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Vier assen geven acht wielen.",
+      "herkomst": {
+        "catalog_id": "text-0402806086726533",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1399"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Geen letterlijk aantal van acht gevonden en het aantal assen geeft de uitkomst weg.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk aantal van acht gevonden en het aantal assen geeft de uitkomst weg. (en.wikipedia.org)",
+      "explanation_en": "The total is unverified and the axle count gives it away. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr98",
+      "question_en": "How many runways does Schiphol have?",
+      "question_nl": "Hoeveel start- en landingsbanen heeft Schiphol?",
+      "answer": 6,
+      "unit": "banen",
+      "category": "Vervoer",
+      "why_uncertain": "Niet alle banen zijn tegelijk in gebruik.",
+      "source_url": "https://nl.wikipedia.org/wiki/Luchthaven_Schiphol",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Schiphol heeft zes banen voor starts en landingen.",
+      "herkomst": {
+        "catalog_id": "text-078de52e6851ec1d",
+        "plekken": [
+          "race:pool-044",
+          "vragen/vragen_review_compleet.xlsx#Vragen!98"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Schiphol beschikt over zes banen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "dubbel met verkeer_vervoer.json/schiphol-runways",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Schiphol heeft zes banen voor starts en landingen. (nl.wikipedia.org)",
+      "explanation_en": "Schiphol has six runways. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1455",
+      "question_en": "What speed in km/h did Shanghai’s maglev train reach in regular service before May 2021?",
+      "question_nl": "Hoe snel reed de magneetzweeftrein in Shanghai vóór mei 2021 in de reguliere dienst, in km/u?",
+      "answer": 431,
+      "unit": "kilometer per uur",
+      "category": "Vervoer",
+      "why_uncertain": "De dienstsnelheid is later verlaagd.",
+      "source_url": "https://en.wikipedia.org/wiki/Shanghai_maglev_train",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Tot mei 2021 haalde de trein 431 km/u.",
+      "herkomst": {
+        "catalog_id": "text-09c21bbff1026431",
+        "plekken": [
+          "race:pool-125",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1357"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Prior to May 2021: 431 km/h",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres per hour did the Shanghai Maglev reach in regular service before 2021?",
+          "question_nl": "Hoeveel kilometer per uur haalde de Shanghai Maglev in de reguliere dienst tot 2021?"
+        }
+      },
+      "explanation_nl": "Tot mei 2021 haalde de trein 431 km/u. (en.wikipedia.org)",
+      "explanation_en": "Before May 2021 the train reached 431 km/h. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr575",
+      "question_en": "How many physical rail lines make up the New York City Subway?",
+      "question_nl": "Hoeveel fysieke spoorlijnen telt het metronet van New York?",
+      "answer": 36,
+      "unit": "spoorlijnen",
+      "category": "Vervoer",
+      "why_uncertain": "Verschillende metrodiensten delen hetzelfde spoor.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_New_York_City_Subway_lines",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het netwerk telt 36 fysieke spoorlijnen, los van de metrodiensten.",
+      "herkomst": {
+        "catalog_id": "text-0ab7237ea3b04895",
+        "plekken": [
+          "race:pool-237",
+          "vragen/vragen_review_compleet.xlsx#Vragen!566"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "36 rail lines",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many subway lines does the New York City Subway have?",
+          "question_nl": "Hoeveel fysieke spoorlijnen telt de New York City Subway volgens de gangbare indeling?"
+        }
+      },
+      "explanation_nl": "Het netwerk telt 36 fysieke spoorlijnen, los van de metrodiensten. (en.wikipedia.org)",
+      "explanation_en": "The network has 36 physical rail lines, distinct from train services. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr589",
+      "question_en": "In what year did Carl Benz apply for a patent for his Motorwagen?",
+      "question_nl": "In welk jaar vroeg Carl Benz patent aan op zijn Motorwagen?",
+      "answer": 1886,
+      "unit": "jaar",
+      "category": "Vervoer",
+      "why_uncertain": "Ontwerp en patentaanvraag vielen in verschillende jaren.",
+      "source_url": "https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Benz vroeg op 29 januari 1886 patent aan.",
+      "herkomst": {
+        "catalog_id": "text-0b31f3646e1956e6",
+        "plekken": [
+          "library:53570bca-80e7-5554-9711-1247ad5264cc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!580"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "January 29, 1886",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Benz vroeg op 29 januari 1886 patent aan. (group.mercedes-benz.com)",
+      "explanation_en": "Benz applied for the patent on 29 January 1886. (group.mercedes-benz.com)"
+    },
+    {
+      "id": "oud-nr1498",
+      "question_en": "How many wheels does a standard city bus usually have?",
+      "question_nl": "Hoeveel wielen heeft een standaard stadsbus meestal?",
+      "answer": 6,
+      "unit": "wielen",
+      "category": "Vervoer",
+      "why_uncertain": "Dubbele achterbanden zijn van buiten lastig te zien.",
+      "source_url": "https://en.wikipedia.org/wiki/Transit_bus",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een tweeassige stadsbus heeft zes wielen; gelede bussen hebben er meer.",
+      "herkomst": {
+        "catalog_id": "text-118fcf1cd8b481ab",
+        "plekken": [
+          "breinkrakers:bk-114",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1398"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen algemeen onderbouwd aantal van zes voor stadsbussen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen algemeen onderbouwd aantal van zes voor stadsbussen. (en.wikipedia.org)",
+      "explanation_en": "No universal six-wheel layout was verified for city buses. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1502",
+      "question_en": "In what year did Japan’s first high-speed train enter passenger service?",
+      "question_nl": "In welk jaar begon de eerste Japanse hogesnelheidstrein met passagiersritten?",
+      "answer": 1964,
+      "unit": "jaar",
+      "category": "Vervoer",
+      "why_uncertain": "Proefritten gingen aan de opening vooraf.",
+      "source_url": "https://en.wikipedia.org/wiki/Shinkansen",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Japanse Shinkansen opende vlak voor de Olympische Spelen van 1964.",
+      "herkomst": {
+        "catalog_id": "text-159db4f536b83972",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1402"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1964 Tokyo Summer Olympics",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the first high-speed train in commercial service?",
+          "question_nl": "In welk jaar reed de eerste hogesnelheidstrein in commerciële dienst?"
+        }
+      },
+      "explanation_nl": "De Japanse Shinkansen opende vlak voor de Olympische Spelen van 1964. (en.wikipedia.org)",
+      "explanation_en": "Japan’s Shinkansen opened just before the 1964 Olympics. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1229",
+      "question_en": "How many percent of the Dutch say to cycle daily (rounded to the nearest ten)?",
+      "question_nl": "Hoeveel procent van de Nederlanders fietst dagelijks?",
+      "answer": 60,
+      "unit": "procent",
+      "category": "Vervoer",
+      "why_uncertain": "Dagelijks en regelmatig fietsen zijn verschillende dingen.",
+      "source_url": "https://www.cbs.nl/nl-nl/visualisaties/verkeer-en-vervoer",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het CBS publiceert fietsgebruik; het percentage hangt af van de vraagstelling.",
+      "herkomst": {
+        "catalog_id": "text-1917365e5fa6486a",
+        "plekken": [
+          "breinkrakers:bk-55",
+          "race:pool-257",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1141"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen meetjaar of onderbouwing van zestig procent gevonden.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "Geen meetjaar of onderbouwing van zestig procent gevonden. (cbs.nl)",
+      "explanation_en": "No survey year or evidence for sixty percent was found. (cbs.nl)"
+    },
+    {
+      "id": "oud-nr1501",
+      "question_en": "In what year did Groningen professor Stratingh build his model electric car?",
+      "question_nl": "In welk jaar bouwde de Groningse hoogleraar Stratingh zijn elektrische modelauto?",
+      "answer": 1835,
+      "unit": "jaar",
+      "category": "Vervoer",
+      "why_uncertain": "Elektrische voertuigen bestonden al vóór de benzineauto.",
+      "source_url": "https://www.rug.nl/museum/collections/collection-stories/wagentje-van-stratingh?lang=en",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het elektrische model van Stratingh dateert uit 1835.",
+      "herkomst": {
+        "catalog_id": "text-1d85b5d7296eae1b",
+        "plekken": [
+          "breinkrakers:bk-172",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1401"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "design from 1835",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In which year did Sibrandus Stratingh build his early electric model vehicle?",
+          "question_nl": "In welk jaar bouwde Sibrandus Stratingh zijn vroege elektrische modelwagentje?"
+        }
+      },
+      "explanation_nl": "Het elektrische model van Stratingh dateert uit 1835. (rug.nl)",
+      "explanation_en": "Stratingh’s electric model dates from 1835. (rug.nl)"
+    },
+    {
+      "id": "oud-nr587",
+      "question_en": "How many wheels does a regular bicycle have?",
+      "question_nl": "Hoeveel wielen heeft een gewone fiets?",
+      "answer": 2,
+      "unit": "wielen",
+      "category": "Vervoer",
+      "why_uncertain": "De vorm van een fiets maakt het antwoord direct zichtbaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Bicycle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een gewone fiets heeft twee wielen.",
+      "herkomst": {
+        "catalog_id": "text-1e8e42a38f441578",
+        "plekken": [
+          "library:493ece07-4b3d-5333-83e8-b4fd8a301a22",
+          "vragen/vragen_review_compleet.xlsx#Vragen!578"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "two wheels attached to a frame",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Twee wielen is te vanzelfsprekend voor een schatvraag.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Twee wielen is te vanzelfsprekend voor een schatvraag. (en.wikipedia.org)",
+      "explanation_en": "Two wheels is too obvious for an estimation question. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr579",
+      "question_en": "How many runways does Heathrow have?",
+      "question_nl": "Hoeveel start- en landingsbanen heeft Heathrow?",
+      "answer": 2,
+      "unit": "banen",
+      "category": "Vervoer",
+      "why_uncertain": "Het grote aantal vluchten doet meer banen vermoeden.",
+      "source_url": "https://nl.wikipedia.org/wiki/London_Heathrow_Airport",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Heathrow heeft twee banen.",
+      "herkomst": {
+        "catalog_id": "text-246fcaf009b44ec0",
+        "plekken": [
+          "breinkrakers:bk-57",
+          "library:8dd775da-caa0-5a68-8045-2f20e1424ea3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!570"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "twee landingsbanen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Heathrow heeft twee banen. (nl.wikipedia.org)",
+      "explanation_en": "Heathrow has two runways. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr572",
+      "question_en": "How many kilometres per hour does France’s TGV reach in regular service?",
+      "question_nl": "Hoeveel kilometer per uur haalt de Franse TGV maximaal in de reguliere dienst?",
+      "answer": 320,
+      "unit": "kilometer per uur",
+      "category": "Vervoer",
+      "why_uncertain": "De recordsnelheid ligt hoger dan de dienstsnelheid.",
+      "source_url": "https://en.wikipedia.org/wiki/TGV",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Op nieuwere lijnen rijdt de TGV tot 320 km/u.",
+      "herkomst": {
+        "catalog_id": "text-25a0b3f885ccee89",
+        "plekken": [
+          "breinkrakers:bk-168",
+          "breinkrakers:bk-169",
+          "race:pool-004",
+          "vragen/vragen_review_compleet.xlsx#Vragen!563"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "up to 320 km/h",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres per hour does a high-speed train such as TGV run in regular service?",
+          "question_nl": "Hoeveel kilometer per uur rijdt een hogesnelheidstrein zoals de TGV maximaal in reguliere dienst?"
+        }
+      },
+      "explanation_nl": "Op nieuwere lijnen rijdt de TGV tot 320 km/u. (en.wikipedia.org)",
+      "explanation_en": "On newer lines the TGV runs at up to 320 km/h. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr581",
+      "question_en": "How many main terminal buildings does Amsterdam Schiphol Airport have?",
+      "question_nl": "Hoeveel hoofdterminalgebouwen heeft Schiphol?",
+      "answer": 1,
+      "unit": "terminalgebouwen",
+      "category": "Vervoer",
+      "why_uncertain": "Meerdere vertrekhallen lijken aparte terminals.",
+      "source_url": "https://nl.wikipedia.org/wiki/Luchthaven_Schiphol",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De vertrekhallen delen één groot terminalgebouw.",
+      "herkomst": {
+        "catalog_id": "text-26ae07e8fc726b5e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!572"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "one large terminal",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many terminals does Schiphol have as main terminal building?",
+          "question_nl": "Hoeveel terminals heeft Schiphol als hoofdterminalgebouw?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Amsterdam_Airport_Schiphol"
+      },
+      "explanation_nl": "De vertrekhallen delen één groot terminalgebouw. (en.wikipedia.org)",
+      "explanation_en": "The departure halls share one large terminal building. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr592",
+      "question_en": "In what year did people first fly nonstop across the Atlantic Ocean?",
+      "question_nl": "In welk jaar vlogen voor het eerst mensen zonder tussenlanding over de Atlantische Oceaan?",
+      "answer": 1919,
+      "unit": "jaar",
+      "category": "Vervoer",
+      "why_uncertain": "Eerdere overtochten hadden tussenstops.",
+      "source_url": "https://nl.wikipedia.org/wiki/Atlantische_Oceaan",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Alcock en Brown begonnen hun non-stopvlucht in juni 1919.",
+      "herkomst": {
+        "catalog_id": "text-2aa92501cc6456ea",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!583"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "14 juni 1919",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the first transatlantic flight completed?",
+          "question_nl": "In welk jaar werd de eerste trans-Atlantische vlucht voltooid?"
+        }
+      },
+      "explanation_nl": "Alcock en Brown begonnen hun non-stopvlucht in juni 1919. (nl.wikipedia.org)",
+      "explanation_en": "Alcock and Brown began their nonstop crossing in June 1919. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr97",
+      "question_en": "How many stations does the Paris Métro have in 2026?",
+      "question_nl": "Hoeveel stations telt de Parijse metro in 2026?",
+      "answer": 321,
+      "unit": "stations",
+      "category": "Vervoer",
+      "why_uncertain": "Uitbreidingen veranderen het aantal stations.",
+      "source_url": "https://en.wikipedia.org/wiki/Paris_M%C3%A9tro",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het netwerk telt 321 stations, waarvan 61 overstapstations.",
+      "herkomst": {
+        "catalog_id": "text-2c6ac413e5d507a1",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!97"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "321 stations",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many subway stations does the Paris subway have?",
+          "question_nl": "Hoeveel metrostations heeft de Parijse metro?",
+          "answer": 308,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Het netwerk telt 321 stations, waarvan 61 overstapstations. (en.wikipedia.org)",
+      "explanation_en": "The network has 321 stations, including 61 interchanges. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr588",
+      "question_en": "How many wheels does a conventional tuk-tuk have?",
+      "question_nl": "Hoeveel wielen heeft een tuk-tuk meestal?",
+      "answer": 3,
+      "unit": "wielen",
+      "category": "Vervoer",
+      "why_uncertain": "De overkapping verbergt een deel van het onderstel.",
+      "source_url": "https://en.wikipedia.org/wiki/Auto_rickshaw",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een traditionele tuktuk heeft drie wielen.",
+      "herkomst": {
+        "catalog_id": "text-305b90b28253a65c",
+        "plekken": [
+          "connection:fc6f28af-d4bf-50f7-8d14-d833dbd2b667",
+          "vragen/vragen_review_compleet.xlsx#Vragen!579"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "three-wheeled vehicle",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een traditionele tuktuk heeft drie wielen. (en.wikipedia.org)",
+      "explanation_en": "A conventional tuk-tuk has three wheels. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1196",
+      "question_en": "How many kilometres long is the Hanzelijn railway from Lelystad to Hattemerbroek junction?",
+      "question_nl": "Hoeveel kilometer lang is de Hanzelijn van Lelystad tot de spooraansluiting bij Hattemerbroek?",
+      "answer": 46,
+      "unit": "kilometer",
+      "category": "Vervoer",
+      "why_uncertain": "De spoorlijn eindigt vóór station Zwolle.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zwolle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Hanzelijn tot de aansluiting bij Hattemerbroek meet 45,9 km, afgerond 46.",
+      "herkomst": {
+        "catalog_id": "text-31405cfaa0887945",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1115"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Totale lengte 45,9 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many km has the Lelystad-Zwolle railway been rounded?",
+          "question_nl": "Hoeveel kilometer lang is de Hanzelijn tussen Lelystad en Zwolle?",
+          "answer": 50,
+          "unit": ""
+        },
+        "bron_gezien_via": "https://nl.wikipedia.org/wiki/Hanzelijn",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De Hanzelijn tot de aansluiting bij Hattemerbroek meet 45,9 km, afgerond 46. (nl.wikipedia.org)",
+      "explanation_en": "The Hanzelijn to the Hattemerbroek junction measures 45.9 km, rounding to 46. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1217",
+      "question_en": "How many metres long is the cruise ship Rotterdam that entered service in 2021?",
+      "question_nl": "Hoeveel meter lang is het cruiseschip Rotterdam dat in 2021 in de vaart kwam?",
+      "answer": 300,
+      "unit": "meter",
+      "category": "Vervoer",
+      "why_uncertain": "Er hebben meerdere schepen met deze naam gevaren.",
+      "source_url": "https://www.hollandamerica.com/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Rotterdam uit 2021 is 299,79 meter lang, afgerond 300.",
+      "herkomst": {
+        "catalog_id": "text-41211c3a2f9d0584",
+        "plekken": [
+          "race:pool-124",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1130"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Length 299.79 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many meters long is the largest Dutch cruise ship Rotterdam (in hundreds of metres)?",
+          "question_nl": "Hoeveel meter lang is het cruiseschip Rotterdam?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/MS_Rotterdam_(2021)"
+      },
+      "explanation_nl": "De Rotterdam uit 2021 is 299,79 meter lang, afgerond 300. (en.wikipedia.org)",
+      "explanation_en": "The 2021 Rotterdam is 299.79 metres long, rounding to 300. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1242",
+      "question_en": "How many hours did the Thalys train take from Amsterdam to Paris?",
+      "question_nl": "Hoeveel uur duurde de treinreis met de Thalys van Amsterdam naar Parijs?",
+      "answer": 3,
+      "unit": "uur",
+      "category": "Vervoer",
+      "why_uncertain": "De reistijd varieerde met de tussenstops.",
+      "source_url": "https://nl.wikipedia.org/wiki/Thalys",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De rit duurde 3 uur en 18 minuten, afgerond 3 uur.",
+      "herkomst": {
+        "catalog_id": "text-43bbf2223ac53557",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1152"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "3 uur en 18 minuten",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many hours does the Amsterdam-Paris Thalys train journey take (in whole hours)?",
+          "question_nl": "Hoeveel uur duurt de treinreis Amsterdam-Paris Thalys ongeveer (in hele uren)?"
+        }
+      },
+      "explanation_nl": "De rit duurde 3 uur en 18 minuten, afgerond 3 uur. (nl.wikipedia.org)",
+      "explanation_en": "The journey took 3 hours and 18 minutes, rounding to 3 hours. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1492",
+      "question_en": "How many standard container units can an MSC Irina-class container ship carry?",
+      "question_nl": "Hoeveel standaardcontainereenheden passen op een containerschip van de MSC Irina-klasse?",
+      "answer": 24346,
+      "unit": "TEU",
+      "category": "Vervoer",
+      "why_uncertain": "Containers bestaan in verschillende maten.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_largest_container_ships",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De MSC Irina-klasse heeft een capaciteit van 24.346 standaardcontainereenheden.",
+      "herkomst": {
+        "catalog_id": "text-4cb8e19c2a265106",
+        "plekken": [
+          "breinkrakers:bk-156",
+          "breinkrakers:bk-157",
+          "race:pool-077",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1392"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "24,346 TEU",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many standard 20-foot sea containers (TEU) can transport the largest container ship in the world at once?",
+          "question_nl": "Hoeveel standaard 20-voet zeecontainers (TEU) kan het grootste containerschip ter wereld in één keer vervoeren?",
+          "answer": 24000,
+          "unit": ""
+        }
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De MSC Irina-klasse heeft een capaciteit van 24.346 standaardcontainereenheden. (en.wikipedia.org)",
+      "explanation_en": "MSC’s Irina class has a capacity of 24,346 standard container units. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr580",
+      "question_en": "How many stations does the New York City Subway have?",
+      "question_nl": "Hoeveel stations heeft de New York City Subway?",
+      "answer": 472,
+      "unit": "stations",
+      "category": "Vervoer",
+      "why_uncertain": "Overstapcomplexen bestaan soms uit meerdere stations.",
+      "source_url": "https://en.wikipedia.org/wiki/New_York_City_Subway",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De MTA telt 472 stations, of 423 als verbonden stations samen tellen.",
+      "herkomst": {
+        "catalog_id": "text-4fc93d20c897ad85",
+        "plekken": [
+          "library:62eafff9-a80f-5eb2-ba35-bdd40fce2af7",
+          "race:pool-133",
+          "vragen/vragen_review_compleet.xlsx#Vragen!571"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "472 ( MTA total count)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De MTA telt 472 stations, of 423 als verbonden stations samen tellen. (en.wikipedia.org)",
+      "explanation_en": "The MTA counts 472 stations, or 423 if station complexes count as one. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1496",
+      "question_en": "How many road wheels does a conventional car have, excluding a spare wheel?",
+      "question_nl": "Hoeveel rijwielen heeft een gewone auto, zonder reservewiel?",
+      "answer": 4,
+      "unit": "wielen",
+      "category": "Vervoer",
+      "why_uncertain": "Het aantal is bij een gewone auto direct zichtbaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Car",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een gewone auto heeft vier rijwielen.",
+      "herkomst": {
+        "catalog_id": "text-526b5321055d0538",
+        "plekken": [
+          "connection:70d0cf34-812d-58d5-98ad-d22b3ad7c963",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1396"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "have four wheels",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Vier wielen biedt geen schatuitdaging.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Vier wielen biedt geen schatuitdaging. (en.wikipedia.org)",
+      "explanation_en": "Four wheels is too obvious to estimate. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr63",
+      "question_en": "How many tram lines does Amsterdam have?",
+      "question_nl": "Hoeveel tramlijnen heeft Amsterdam?",
+      "answer": 15,
+      "unit": "lijnen",
+      "category": "Vervoer",
+      "why_uncertain": "Het lijnennet verandert bij nieuwe dienstregelingen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Amsterdam",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In de 15e eeuw was Amsterdam uitgegroeid tot de belangrijkste handelsstad van Holland.",
+      "herkomst": {
+        "catalog_id": "text-554a48433f28e047",
+        "plekken": [
+          "race:pool-228",
+          "vragen/vragen_review_compleet.xlsx#Vragen!64"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Vijftien lijnen zijn niet met een peildatum bevestigd.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "Vijftien lijnen zijn niet met een peildatum bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "A dated count of fifteen routes could not be verified. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr100",
+      "question_en": "In what year did the first scheduled commercial passenger flight depart?",
+      "question_nl": "In welk jaar vertrok de eerste commerciële lijnvlucht met een passagier?",
+      "answer": 1914,
+      "unit": "jaar",
+      "category": "Vervoer",
+      "why_uncertain": "Vroege lijnvluchten vervoerden maar weinig mensen.",
+      "source_url": "https://en.wikipedia.org/wiki/St._Petersburg%E2%80%93Tampa_Airboat_Line",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De lijndienst in Florida begon op 1 januari 1914.",
+      "herkomst": {
+        "catalog_id": "text-5b106bf4897cc904",
+        "plekken": [
+          "breinkrakers:bk-8",
+          "vragen/vragen_review_compleet.xlsx#Vragen!100"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Commenced operations January 1, 1914",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What year did the first commercial passenger flight leave?",
+          "question_nl": "In welk jaar vertrok de eerste commerciële passagiersvlucht?"
+        }
+      },
+      "explanation_nl": "De lijndienst in Florida begon op 1 januari 1914. (en.wikipedia.org)",
+      "explanation_en": "The Florida service began on 1 January 1914. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1487",
+      "question_en": "How many kilometres long is the Trans-Siberian Railway?",
+      "question_nl": "Hoeveel kilometer lang is de Trans-Siberische spoorlijn?",
+      "answer": 9289,
+      "unit": "kilometer",
+      "category": "Vervoer",
+      "why_uncertain": "De spoorlijn doorkruist meerdere tijdzones.",
+      "source_url": "https://nl.wikipedia.org/wiki/Trans-Siberische_spoorlijn",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Trans-Siberische spoorlijn meet 9.289 km.",
+      "herkomst": {
+        "catalog_id": "text-5c494c77f4ff99c9",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1387"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Totale lengte 9.289 km",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "dubbel met verkeer_vervoer.json/trans-siberian-km",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "",
+          "question_nl": "Hoeveel kilometer lang is de Trans-Siberische spoorlijn?"
+        }
+      },
+      "explanation_nl": "De Trans-Siberische spoorlijn meet 9.289 km. (nl.wikipedia.org)",
+      "explanation_en": "The Trans-Siberian Railway measures 9,289 km. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1486",
+      "question_en": "How many concourses does Atlanta’s international airport have?",
+      "question_nl": "Hoeveel pieren met gates heeft de internationale luchthaven van Atlanta?",
+      "answer": 7,
+      "unit": "pieren",
+      "category": "Vervoer",
+      "why_uncertain": "Eén terminal kan meerdere pieren bedienen.",
+      "source_url": "https://www.atl.com/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De luchthaven heeft twee terminals en zeven pieren.",
+      "herkomst": {
+        "catalog_id": "text-5f239b2f6852e087",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1386"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "seven concourses",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many gate areas does Atlanta Airport have?",
+          "question_nl": "Hoeveel gategebieden heeft Atlanta Airport?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Hartsfield%E2%80%93Jackson_Atlanta_International_Airport"
+      },
+      "explanation_nl": "De luchthaven heeft twee terminals en zeven pieren. (en.wikipedia.org)",
+      "explanation_en": "The airport has two terminals and seven concourses. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1497",
+      "question_en": "How many wheels does a standard double-decker bus usually have?",
+      "question_nl": "Hoeveel wielen heeft een standaard dubbeldekkerbus meestal?",
+      "answer": 6,
+      "unit": "wielen",
+      "category": "Vervoer",
+      "why_uncertain": "Het aantal assen verschilt per model.",
+      "source_url": "https://en.wikipedia.org/wiki/Double-decker_bus",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een tweeassige dubbeldekker heeft zes wielen: twee voor en vier achter. Bij drie assen worden het er acht.",
+      "herkomst": {
+        "catalog_id": "text-648e9f90f5496a4e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1397"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen vaste configuratie van zes wielen bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen vaste configuratie van zes wielen bevestigd. (en.wikipedia.org)",
+      "explanation_en": "No standard six-wheel configuration was confirmed. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr591",
+      "question_en": "What year is the first nuclear submarine operating?",
+      "question_nl": "In welk jaar voer de eerste nucleaire onderzeeër uit?",
+      "answer": 1955,
+      "unit": "jaar",
+      "category": "Vervoer",
+      "why_uncertain": "Oplevering en eerste vaart kunnen verschillen.",
+      "source_url": "https://en.wikipedia.org/wiki/USS_Nautilus_(SSN-571)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De USS Nautilus voer in januari 1955 voor het eerst op kernkracht uit.",
+      "herkomst": {
+        "catalog_id": "text-6de635e973f96e1f",
+        "plekken": [
+          "race:pool-141",
+          "vragen/vragen_review_compleet.xlsx#Vragen!582"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Een opleveringsdatum onderbouwt de eerste vaart niet.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een opleveringsdatum onderbouwt de eerste vaart niet. (en.wikipedia.org)",
+      "explanation_en": "A completion date does not establish a first voyage. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr574",
+      "question_en": "How many metres long is an Airbus A380?",
+      "question_nl": "Hoeveel meter lang is een Airbus A380?",
+      "answer": 73,
+      "unit": "meter",
+      "category": "Vervoer",
+      "why_uncertain": "Door de brede vleugels lijkt de romp korter.",
+      "source_url": "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De A380 is 73 meter lang en bijna 80 meter breed.",
+      "herkomst": {
+        "catalog_id": "text-7d22da39313cfce2",
+        "plekken": [
+          "library:edc7d5d8-6ddc-549b-8bfa-bdf9e165a769",
+          "race:pool-206",
+          "vragen/vragen_review_compleet.xlsx#Vragen!565"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "73 metres long",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De A380 is 73 meter lang en bijna 80 meter breed. (airbus.com)",
+      "explanation_en": "The A380 is 73 metres long with a wingspan of nearly 80 metres. (airbus.com)"
+    },
+    {
+      "id": "oud-N53",
+      "question_en": "What top speed in kilometres per hour did Concorde reach on a test flight?",
+      "question_nl": "Hoeveel kilometer per uur haalde de Concorde op zijn snelst tijdens een testvlucht?",
+      "answer": 2370,
+      "unit": "kilometer per uur",
+      "category": "Vervoer",
+      "why_uncertain": "Testvluchten waren sneller dan lijnvluchten.",
+      "source_url": "https://www.baesystems.com/heritage/page/bac-concorde",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De hoogste gemeten snelheid was 2.370 km/u, boven de normale kruissnelheid.",
+      "herkomst": {
+        "catalog_id": "text-7f739b7bbe411e6f",
+        "plekken": [
+          "library:6551465a-7e7f-5d17-9807-a20e335aee9c"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "maximum speed of 2,370 km/h",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres per hour could Concorde reach?",
+          "question_nl": "Hoeveel kilometer per uur kon de Concorde halen?",
+          "answer": 2179,
+          "unit": ""
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Concorde"
+      },
+      "explanation_nl": "De hoogste gemeten snelheid was 2.370 km/u, boven de normale kruissnelheid. (en.wikipedia.org)",
+      "explanation_en": "The peak speed of 2,370 km/h exceeded normal cruising speed. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr576",
+      "question_en": "How many lines does the Paris Métro have?",
+      "question_nl": "Hoeveel lijnen telt de Parijse metro?",
+      "answer": 16,
+      "unit": "lijnen",
+      "category": "Vervoer",
+      "why_uncertain": "Vertakkingen zijn niet altijd aparte lijnen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Metro_van_Parijs",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Parijse metronet omvat zestien lijnen.",
+      "herkomst": {
+        "catalog_id": "text-89c58c4587d444f4",
+        "plekken": [
+          "connection:25f528ba-898e-5485-9141-9a7c290e6db3",
+          "race:pool-108",
+          "vragen/vragen_review_compleet.xlsx#Vragen!567"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Aantal lijnen 16",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many subway lines does the Paris subway have?",
+          "question_nl": "Hoeveel metrolijnen had de Parijse metro in 2025?"
+        }
+      },
+      "explanation_nl": "Het Parijse metronet omvat zestien lijnen. (nl.wikipedia.org)",
+      "explanation_en": "The Paris Métro has sixteen lines. (nl.wikipedia.org)"
+    }
+  ]
+}
