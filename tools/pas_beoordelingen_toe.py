@@ -16,8 +16,10 @@ Route in de vragenbank: labels stippellijn, te_lang, herformuleren,
 eenheid_weg, onduidelijk en bron, of een opmerking, betekenen "Claude past
 aan". Elke vraag die de eigenaar bekeken heeft (stap "fix") krijgt een review
 van Claude: keuring.claude_mening = {oordeel: goed|twijfel|afkeuren, eens,
-tekst, op}. Bij een tekstwijziging ook keuring.aangepast_op, keuring.aanpassing
-en vorige_vraag. Daarna staat de vraag in keuren.html in "Final selection" en
+tekst, op, voor}. Bij een tekstwijziging ook keuring.aangepast_op,
+keuring.aanpassing en vorige_vraag. Dat doet tools/zet_claude_mening.py; gewoon
+goedgekeurde vragen gaan daar vanzelf door. Daarna staat de vraag in
+keuren.html in "Final selection" en
 maakt de eigenaar hem definitief (stap "klaar" -> keuring.definitief = true).
 Agents die twijfelen zetten keuring.twijfel = "<reden>".
 """
@@ -31,6 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "feiten" / "kandidaten"
 PLEZIER = {"oke": 3, "goed": 4, "fantastisch": 5}
+DEFINITIEF = "✅ definitief"
 
 
 def load(path: Path):
@@ -81,7 +84,11 @@ def main() -> int:
                 k["oordeel"] = "afgekeurd" if it["oordeel"] == "afgekeurd" else "goedgekeurd"
                 if it["oordeel"] in PLEZIER:
                     k["plezier"] = PLEZIER[it["oordeel"]]
-            k["eigenaar"] = {"oordeel": it["oordeel"], "opmerking": it.get("opmerking", ""), "op": (it.get("op") or "")[:10]}
+            opmerking = it.get("opmerking") or ""
+            if opmerking.startswith(DEFINITIEF):  # merkteken van keuren.html, geen echte opmerking
+                opmerking = ""
+            had_nl = "alleen_nl" in (k.get("eigenaar") or {}).get("labels", [])
+            k["eigenaar"] = {"oordeel": it["oordeel"], "opmerking": opmerking, "op": (it.get("op") or "")[:10]}
             if it.get("stap"):  # todo, fix (bij Claude), herkeur (final selection), klaar (definitief), af
                 k["eigenaar"]["stap"] = it["stap"]
                 k["definitief"] = it["stap"] == "klaar"
@@ -94,6 +101,8 @@ def main() -> int:
                 q["uitleg_of_foto"] = True
             if "alleen_nl" in labels:
                 q["alleen_nl"] = True
+            elif had_nl:  # de eigenaar zette het aan en haalde het weer weg
+                q.pop("alleen_nl", None)
             changed += 1
             print(f"{it['oordeel']:>11}  {stem}/{it['id']}")
         if not args.droog:

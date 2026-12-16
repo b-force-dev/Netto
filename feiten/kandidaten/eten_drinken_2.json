@@ -71,7 +71,29 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Een herkenbaar gerecht met een record van bijna twee kilometer; omgerekend naar centimeter. Eigenaar 15-12: toch goed.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 1930,39 meter, dus 193.039 centimeter. Centimeter is ongewoon, maar zo blijft het een heel getal.",
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "en": "How many centimetres long was the record pizza made in 2017?",
@@ -133,14 +155,16 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-16"
+          "op": "2026-12-16",
+          "stap": "klaar"
         },
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
           "tekst": "Eens. Bron (Guinness): 5,265 kg. Eenheid verbeterd naar \"gram\".",
           "op": "2026-12-16T16:06:15Z"
-        }
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "en": "How many grams did the heaviest lemon recorded in 2003 weigh?",

@@ -240,7 +240,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "At the first Olympic torch relay, the flame was transported from Olympia to Berlin over 3,187 kilometers (1,980 miles) by 3,331 runners in twelve days and eleven nights.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Eerste van de twee fakkelvragen die ik houd.",
         "gekeurd_op": "2026-12-15",
         "model_oordeel": {
@@ -248,9 +248,10 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "oke",
-          "opmerking": "Wat is fakkelestaffete",
+          "oordeel": "fantastisch",
+          "opmerking": "",
           "op": "2026-12-16",
+          "stap": "klaar",
           "gok": 200
         },
         "aangepast_op": "2026-12-16T15:50:19Z",
@@ -260,7 +261,8 @@
           "tekst": "Eens. Nu staat er wat het is zonder het woord fakkelestafette.",
           "oordeel": "goed",
           "op": "2026-12-16T15:50:19Z"
-        }
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer legde de eerste Olympische fakkelestafette in 1936 af?",
@@ -395,9 +397,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "When completed, the stadium had a capacity of 31,600.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Amsterdam maakt het herkenbaar; bron geeft ook “somewhere near 31,600” maar de hoofdzin is exact.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 31.600 plaatsen toen het klaar was.",
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {

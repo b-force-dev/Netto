@@ -27,8 +27,8 @@
     },
     {
       "id": "olifant-water",
-      "question_en": "How many litres of water may an Asian elephant need per day in the wild?",
-      "question_nl": "Hoeveel liter water kan een Aziatische olifant in het wild per dag nodig hebben?",
+      "question_en": "How many litres of water does an Asian elephant need per day in the wild?",
+      "question_nl": "Hoeveel liter water heeft een Aziatische olifant in het wild per dag nodig?",
       "answer": 189,
       "unit": "liter per dag",
       "category": "dieren",
@@ -51,15 +51,29 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "",
-          "op": "2026-12-16"
+          "opmerking": "omschrijven naar nodig hebben per dag? ja ikd enk geod",
+          "op": "2026-12-16",
+          "stap": "fix"
         },
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Ik twijfel: de bron zegt \"about 50 gallons (189 liters)\". 189 is dus een ronde schatting van 50 gallon, omgerekend. Dat is geen exact getal.",
-          "op": "2026-12-16T16:06:15Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Jij vindt hem goed, dus hij gaat door. Zin simpeler gemaakt: 'heeft ... nodig'. Let op: de bron zegt 'about 50 gallons (189 liters)'.",
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "omschrijven naar nodig hebben per dag? ja ikd enk geod",
+            "labels": []
+          }
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-16T16:20:15Z",
+        "aanpassing": "zin simpeler: heeft per dag nodig"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel liter water kan een Aziatische olifant in het wild per dag nodig hebben?",
+        "en": "How many litres of water may an Asian elephant need per day in the wild?",
+        "herschreven_op": "2026-12-16T16:20:15Z"
       }
     },
     {

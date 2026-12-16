@@ -49,8 +49,9 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "",
+          "opmerking": "Ik zou zeggen haal die reeds en quarter, die haakjes weg",
           "op": "2026-12-16",
+          "stap": "fix",
           "labels": [
             "te_lang"
           ]
@@ -59,10 +60,18 @@
         "aanpassing": "zin korter",
         "claude_mening": {
           "eens": true,
-          "tekst": "Eens met de korte zin. De munt blijft wel Amerikaans; Europeanen hebben hem zelden in handen.",
           "oordeel": "goed",
-          "op": "2026-12-16T15:50:19Z"
-        }
+          "tekst": "Is al aangepast: 'reeds', 'quarter' en de haakjes zijn weg. Bron: 119 groeven.",
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "Ik zou zeggen haal die reeds en quarter, die haakjes weg",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "definitief": false
       },
       "explanation_en": "A US dime has 118 grooves.",
       "explanation_nl": "Een Amerikaans dubbeltje (dime) heeft er 118.",

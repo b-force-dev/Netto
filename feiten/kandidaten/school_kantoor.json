@@ -273,14 +273,16 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-16"
+          "op": "2026-12-16",
+          "stap": "klaar"
         },
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
           "tekst": "Eens. Bron (3M): 76,0 mm bij 76,0 mm.",
           "op": "2026-12-16T16:06:15Z"
-        }
+        },
+        "definitief": true
       }
     },
     {
@@ -363,12 +365,23 @@
       "explanation_en": "This roll is 19 mm wide.",
       "explanation_nl": "Deze rol is 19 millimeter breed.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "3M: \"Overall Length (Metric) | 33 m\"",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De exacte lengte is onderbouwd; herkenbaar alledaags voorwerp met een verrassende schatting.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -420,8 +433,10 @@
         "eigenaar": {
           "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-15"
-        }
+          "op": "2026-12-15",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -473,8 +488,10 @@
         "eigenaar": {
           "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-15"
-        }
+          "op": "2026-12-15",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

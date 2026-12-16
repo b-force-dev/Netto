@@ -61,12 +61,23 @@
       "explanation_en": "The 156 stories were published across nine volumes during his lifetime.",
       "explanation_nl": "Die 156 verhalen verschenen tijdens zijn leven in negen delen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Andersen's fairy tales, consisting of 156 stories across nine volumes, have been translated into more than 125 languages.",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal staat op de pagina. Wereldberoemde sprookjes met een onbekend totaal; de bron noemt 156 verhalen in negen delen.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -325,7 +336,7 @@
       "explanation_en": "The US edition was longer still, with 759 pages.",
       "explanation_nl": "De Amerikaanse uitgave was nog dikker, met 759 pagina's.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Pages: 607 (first edition)",
         "bron_geopend": true,
         "plezier": 3,
@@ -336,9 +347,22 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "afgekeurd",
+          "oordeel": "oke",
           "opmerking": "",
-          "op": "2026-12-16"
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 607 pagina's in de eerste Britse druk. De Amerikaanse druk had er 759, dus 'Britse' moet blijven staan.",
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "oke",
+            "opmerking": "",
+            "labels": []
+          }
         }
       }
     },

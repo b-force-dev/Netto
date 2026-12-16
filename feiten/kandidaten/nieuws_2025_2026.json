@@ -83,10 +83,10 @@
       "explanation_en": "The 11 saves were a record for a World Cup final.",
       "explanation_nl": "De 11 reddingen waren een record voor een WK-finale.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Emiliano Martínez's 11 saves set a record for the most saves by a goalkeeper in a World Cup final.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Finaleverslag bevestigt 11 reddingen van Argentijn Mart?nez; Spanje won met 1?0. Geen verwisseling van keeper of wedstrijd.",
         "gekeurd_op": "2026-12-13",
         "model_oordeel": {
@@ -94,9 +94,22 @@
           "plezier": 5
         },
         "eigenaar": {
-          "oordeel": "afgekeurd",
+          "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-16"
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Bron opnieuw geopend: 11 reddingen, een record voor een WK-finale. Spanje won met 1-0.",
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
         }
       },
       "vorige_vraag": {
@@ -568,7 +581,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Broadcasters from thirty-five countries participated in the contest, two fewer than in 2025 and the smallest number of participants since 2003.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
         "gekeurd_op": "2026-12-13",
         "model_oordeel": {
@@ -576,9 +589,10 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "oke",
-          "opmerking": "Kan je deze updaten naar 2026 of meest recente, in bazel hoeft er niet bij",
-          "op": "2026-12-16"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
         },
         "aangepast_op": "2026-12-16T15:50:19Z",
         "aanpassing": "bijgewerkt naar 2026 (meest recent); Bazel weggelaten",
@@ -587,7 +601,8 @@
           "tekst": "Eens. Let op: antwoord is nu 35 (was 37 in 2025), bron opnieuw gecontroleerd.",
           "oordeel": "goed",
           "op": "2026-12-16T15:50:19Z"
-        }
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel landen deden mee aan het Eurovisie Songfestival 2025 in Bazel?",
@@ -623,8 +638,10 @@
         "eigenaar": {
           "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-16"
-        }
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many Oscar nominations did the film Sinners receive at the 98th Academy Awards in 2026?",
@@ -901,12 +918,23 @@
       "explanation_en": "1 hour, 31 minutes and 43 seconds is 5,503 seconds.",
       "explanation_nl": "1 uur, 31 minuten en 43 seconden is 5.503 seconden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On 25 January 2026, American climber Alex Honnold completed an authorized free solo climb of Taipei 101 in one hour, 31 minutes and 43 seconds, the tallest urban free solo climb in history.",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many seconds did Alex Honnold need to climb the Taipei 101 skyscraper without ropes in January 2026?",
@@ -1085,8 +1113,9 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "foto",
+          "opmerking": "",
           "op": "2026-12-16",
+          "stap": "klaar",
           "labels": [
             "foto"
           ]
@@ -1098,7 +1127,8 @@
           "oordeel": "goed",
           "tekst": "Eens, zin begint nu met \"Hoeveel ton\". Foto blijft nodig.",
           "op": "2026-12-16T16:06:15Z"
-        }
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel weegt het standbeeld van Ramses II in het Grand Egyptian Museum?",

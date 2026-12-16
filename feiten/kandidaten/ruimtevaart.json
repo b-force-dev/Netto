@@ -498,15 +498,37 @@
       "source_url": "https://en.wikipedia.org/wiki/Sputnik_1",
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"It was launched into an elliptical low Earth orbit by the Soviet Union on 4 October 1957\".",
-      "explanation_en": "Sputnik 1 werd gelanceerd vanaf Baikonur Cosmodrome in de Sovjet-Unie.",
+      "explanation_en": "Sputnik 1 was launched from the Baikonur Cosmodrome in the Soviet Union.",
       "explanation_nl": "Sputnik 1 werd gelanceerd vanaf Baikonur Cosmodrome in de Sovjet-Unie.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Launch date  |  4 October 1957 (4 October 1957), 19:28:34 UTC.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Bekende historische mijlpaal met een eenduidig jaar.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 1957. De Engelse uitleg stond nog in het Nederlands; die heb ik vertaald.",
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {

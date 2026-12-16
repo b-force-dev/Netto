@@ -1149,8 +1149,8 @@
     },
     {
       "id": "grandnational-fences",
-      "question_en": "How many fences do horses jump in the Grand National?",
-      "question_nl": "Hoeveel hindernissen nemen paarden in de Grand National?",
+      "question_en": "How many fences do the horses jump in Britain's Grand National horse race?",
+      "question_nl": "Hoeveel hindernissen nemen de paarden in de Britse paardenrace Grand National?",
       "answer": 30,
       "unit": "hindernissen",
       "category": "Sport",
@@ -1166,18 +1166,43 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Getal staat op de pagina. De baan heeft 16 hindernissen; in twee ronden springen de paarden 30 keer. De vraag past bij 30 en de uitleg legt het verschil uit.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "weet ik niet heel goed",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 30 sprongen in twee ronden. Ik heb 'Britse paardenrace' erbij gezet en een stippellijn. Buiten Groot-Brittannië is de race minder bekend.",
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "oke",
+            "opmerking": "weet ik niet heel goed",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-16T16:20:15Z",
+        "aanpassing": "uitgelegd dat het een Britse paardenrace is"
       },
       "vorige_vraag": {
-        "en": "How many fences do the horses jump in the Grand National?",
-        "nl": "Hoeveel hindernissen nemen de paarden in de Grand National?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel hindernissen nemen paarden in de Grand National?",
+        "en": "How many fences do horses jump in the Grand National?",
+        "herschreven_op": "2026-12-16T16:20:15Z"
       },
       "vorige_vraag_2": {
         "en": "How many fences do the horses jump in the Grand National, Britain's best-known steeplechase?",
         "nl": "Hoeveel hindernissen nemen de paarden in de Grand National, de bekendste hindernisrace van Groot-Brittannië?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "lemans-km",
