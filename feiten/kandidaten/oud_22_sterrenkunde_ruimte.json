@@ -1,0 +1,1052 @@
+{
+  "theme": "Sterrenkunde & ruimte",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 22 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr536",
+      "question_en": "What is the average distance from the Earth to the Sun?",
+      "question_nl": "Wat is de gemiddelde afstand van de aarde tot de zon?",
+      "answer": 150000000,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De baan is elliptisch.",
+      "source_url": "https://en.wikipedia.org/wiki/Astronomical_unit",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De astronomische eenheid is ongeveer 150 miljoen kilometer.",
+      "herkomst": {
+        "catalog_id": "text-7bbc51c881f3501b",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!527"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_21_sterrenkunde_ruimte.json/oud-nr1444",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De afstand is al in miljoenen kilometers gevraagd. (en.wikipedia.org)",
+      "explanation_en": "The same distance is already covered in millions of kilometres. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr139",
+      "question_en": "How many natural moons does Mars have?",
+      "question_nl": "Hoeveel natuurlijke manen heeft Mars?",
+      "answer": 2,
+      "unit": "manen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De kleine manen lijken op planeto?den.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mars_(planeet)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De twee manen heten Phobos en Deimos.",
+      "herkomst": {
+        "catalog_id": "text-7f43de9af2359ff5",
+        "plekken": [
+          "connection:ae8a5568-85e1-537e-b473-8c72e8ae2296",
+          "vragen/vragen_review_compleet.xlsx#Vragen!139"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "two moons of Mars",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://science.nasa.gov/mars/facts/"
+      },
+      "explanation_nl": "De twee manen heten Phobos en Deimos. (science.nasa.gov)",
+      "explanation_en": "The two moons are Phobos and Deimos. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr513",
+      "question_en": "How many astronauts have walked on the Moon?",
+      "question_nl": "Hoeveel astronauten hebben op de maan gelopen?",
+      "answer": 12,
+      "unit": "astronauten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Sommige astronauten bleven in een baan om de maan.",
+      "source_url": "https://nl.wikipedia.org/wiki/Lijst_van_astronauten_op_de_Maan",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Op de Maan geland\nNeil Armstrong - Apollo 11 - juli 1969\nBuzz Aldrin - Apollo 11 - juli 1969\nPete Conrad - Apollo 12 - november 1969\nAlan Bean - Apollo 12 - november 1969\nAlan Shepard - Apollo 14 - februari 1971\nEdgar Mitchell - Apollo 14 - februari 1971\nDavid Scott - Apollo 15 - juli 1971\nJames Irw",
+      "herkomst": {
+        "catalog_id": "text-84b280c40c7828d2",
+        "plekken": [
+          "library:2e9c39b8-e0de-556b-be0c-6c5d86be8ae2",
+          "vragen/vragen_review_compleet.xlsx#Vragen!504"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "twaalf astronauten",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_22_sterrenkunde_ruimte.json/oud-nr1419",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Deze twaalf astronauten komen ook in de Apollovraag terug. (nl.wikipedia.org)",
+      "explanation_en": "The Apollo question covers the same twelve astronauts. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr80",
+      "question_en": "How many Earth days does one full rotation of Venus take?",
+      "question_nl": "Hoeveel aardse dagen duurt één volledige draai van Venus?",
+      "answer": 243,
+      "unit": "dagen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Venus draait uitzonderlijk langzaam om haar as.",
+      "source_url": "https://nl.wikipedia.org/wiki/Venus_%28planeet%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "E?n draai duurt 243 aardse dagen, langer dan een Venusjaar.",
+      "herkomst": {
+        "catalog_id": "text-8a51014a02a8d1df",
+        "plekken": [
+          "breinkrakers:bk-111",
+          "breinkrakers:bk-112",
+          "connection:ea602197-7b4f-5313-b078-15b90e066266",
+          "race:pool-145",
+          "vragen/vragen_review_compleet.xlsx#Vragen!80"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Rotatietijd 243 aardse dagen",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "E?n draai duurt 243 aardse dagen, langer dan een Venusjaar. (nl.wikipedia.org)",
+      "explanation_en": "One rotation takes 243 Earth days, longer than a Venusian year. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1419",
+      "question_en": "How many astronauts walked on the Moon during NASA’s Apollo programme?",
+      "question_nl": "Hoeveel astronauten liepen op de maan tijdens NASA’s Apolloprogramma?",
+      "answer": 12,
+      "unit": "astronauten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Niet ieder bemanningslid stapte uit op de maan.",
+      "source_url": "https://science.nasa.gov/moon/moon-walkers/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Tijdens het Apolloprogramma liepen twaalf mensen op de maan.",
+      "herkomst": {
+        "catalog_id": "text-8b83ad823ed6ed6f",
+        "plekken": [
+          "race:pool-078",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1321"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "12 human beings to walk on the Moon",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Tijdens het Apolloprogramma liepen twaalf mensen op de maan. (science.nasa.gov)",
+      "explanation_en": "Twelve people walked on the Moon during the Apollo programme. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr1420",
+      "question_en": "How many Apollo missions landed astronauts on the Moon?",
+      "question_nl": "Hoeveel Apollo-missies landden met astronauten op de maan?",
+      "answer": 6,
+      "unit": "missies",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Niet iedere vlucht naar de maan leidde tot een landing.",
+      "source_url": "https://en.wikipedia.org/wiki/Apollo",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Apollo 11 was de eerste van zes bemande maanlandingen.",
+      "herkomst": {
+        "catalog_id": "text-8ca2de5e580c02d1",
+        "plekken": [
+          "connection:3e75ab30-4718-5348-9475-c7b44d8f748c",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1322"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "six Apollo program lunar landings",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many NASA men's missions to the Moon (Apollo) actually landed?",
+          "question_nl": "Hoeveel Apollo-missies landden met astronauten op de maan?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Moon_landing"
+      },
+      "explanation_nl": "Apollo 11 was de eerste van zes bemande maanlandingen. (en.wikipedia.org)",
+      "explanation_en": "Apollo 11 was the first of six crewed lunar landings. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr508",
+      "question_en": "How many times Earth?s volume is the Sun?s volume?",
+      "question_nl": "Hoeveel keer zo groot als de aarde is de zon qua volume?",
+      "answer": 1300000,
+      "unit": "aardes",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Een klein verschil in diameter telt bij volume veel sterker door.",
+      "source_url": "https://en.wikipedia.org/wiki/Sun",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het volume van de zon is zo?n 1,3 miljoen keer dat van de aarde.",
+      "herkomst": {
+        "catalog_id": "text-8e4bbb17118a3ba2",
+        "plekken": [
+          "library:7fba9913-d191-5436-b429-2a2011ac848e",
+          "race:pool-191",
+          "vragen/vragen_review_compleet.xlsx#Vragen!499"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,300,000 ? Earth volume",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many Earths do the Sun fit in volume?",
+          "question_nl": "Hoeveel Aardes passen er qua volume in de Zon?"
+        }
+      },
+      "explanation_nl": "Het volume van de zon is zo?n 1,3 miljoen keer dat van de aarde. (en.wikipedia.org)",
+      "explanation_en": "The Sun has about 1.3 million times Earth?s volume. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr515",
+      "question_en": "How many known moons has the planet Jupiter officially?",
+      "question_nl": "Hoeveel bekende manen heeft de planeet Jupiter officieel (stand 2026)?",
+      "answer": 115,
+      "unit": "manen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Ontdekkingen veranderen het totaal.",
+      "source_url": "https://en.wikipedia.org/wiki/Moons_of_Jupiter",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De IAU erkende in maart en april 2026 achttien nieuwe manen; totaal 115. Het oude antwoord 95 was de stand van 2023.",
+      "herkomst": {
+        "catalog_id": "text-927e6b5795418f83",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!506"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was 95: Hoeveel bekende manen heeft de planeet Jupiter officieel?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "115 known moons",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_22_sterrenkunde_ruimte.json/oud-nr1423",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De telling van 115 komt ook terug met een precieze datum. (en.wikipedia.org)",
+      "explanation_en": "The same count of 115 is covered with a precise date. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1547",
+      "question_en": "How many constellations cover the entire night sky?",
+      "question_nl": "Hoeveel sterrenbeelden telt de hele sterrenhemel?",
+      "answer": 88,
+      "unit": "sterrenbeelden",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De twaalf dierenriemtekens vormen maar een deel.",
+      "source_url": "https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De IAU verdeelt de hemel in 88 sterrenbeelden.",
+      "herkomst": {
+        "catalog_id": "text-96778d813546a00f",
+        "plekken": [
+          "library:2a2f3fde-9302-5769-926c-093982dc0979",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1458"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "88 IAU constellations",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many official constellations are there?",
+          "question_nl": "Hoeveel officiële sterrenbeelden zijn er?"
+        }
+      },
+      "explanation_nl": "De IAU verdeelt de hemel in 88 sterrenbeelden. (iau.org)",
+      "explanation_en": "The IAU divides the sky into 88 constellations. (iau.org)"
+    },
+    {
+      "id": "oud-nr517",
+      "question_en": "How many crew members did Apollo 11 have?",
+      "question_nl": "Hoeveel bemanningsleden had Apollo 11?",
+      "answer": 3,
+      "unit": "bemanningsleden",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Niet iedereen daalde af naar het maanoppervlak.",
+      "source_url": "https://en.wikipedia.org/wiki/Apollo_11",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Armstrong, Aldrin en Collins vormden de driekoppige bemanning.",
+      "herkomst": {
+        "catalog_id": "text-9690408a40fbacf7",
+        "plekken": [
+          "library:a840fb76-e126-5f40-897d-c6f0cde6fa47",
+          "race:pool-273",
+          "vragen/vragen_review_compleet.xlsx#Vragen!508"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Crew size 3",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Armstrong, Aldrin en Collins vormden de driekoppige bemanning. (en.wikipedia.org)",
+      "explanation_en": "Armstrong, Aldrin and Collins made up the crew of three. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr529",
+      "question_en": "How many planets were visited by the Voyager program?",
+      "question_nl": "Hoeveel planeten werden bezocht door het Voyager-programma?",
+      "answer": 4,
+      "unit": "planeten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De twee sondes volgden verschillende routes.",
+      "source_url": "https://science.nasa.gov/mission/voyager/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "article 4 days ago",
+      "herkomst": {
+        "catalog_id": "text-9cbcdd35f24d0d73",
+        "plekken": [
+          "library:c5e45ed0-cdfa-5af6-a290-5c7ac45370fb",
+          "vragen/vragen_review_compleet.xlsx#Vragen!520"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het plan voor vier planeten bevestigt op zichzelf geen vier bezoeken.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het plan voor vier planeten bevestigt op zichzelf geen vier bezoeken. (science.nasa.gov)",
+      "explanation_en": "The four-planet proposal alone does not establish four visits. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr1137",
+      "question_en": "How many kilometres above Earth is the K?rm?n line, the boundary of space?",
+      "question_nl": "Hoeveel kilometer boven de aarde ligt de K?rm?nlijn, de grens met de ruimte?",
+      "answer": 100,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De atmosfeer heeft geen scherpe bovengrens.",
+      "source_url": "https://nl.wikipedia.org/wiki/K%C3%A1rm%C3%A1nlijn",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De FAI legt deze grens van de ruimte op 100 km hoogte.",
+      "herkomst": {
+        "catalog_id": "text-9f51af18bdc49f87",
+        "plekken": [
+          "library:2b7c4268-d6db-5948-8184-46312680b919",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1077"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "100 kilometer boven de Aarde",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres above Earth is the Kármán line?",
+          "question_nl": "Hoeveel kilometer boven de aarde ligt de Kármánlijn?"
+        }
+      },
+      "explanation_nl": "De FAI legt deze grens van de ruimte op 100 km hoogte. (nl.wikipedia.org)",
+      "explanation_en": "The FAI places this boundary of space at 100 km. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr535",
+      "question_en": "What is the average distance from the Earth to the Moon?",
+      "question_nl": "Wat is de gemiddelde afstand van de aarde tot de maan?",
+      "answer": 384400,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De afstand verandert tijdens de maanbaan.",
+      "source_url": "https://science.nasa.gov/moon/facts/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "NASA noemt gemiddeld 384.400 kilometer.",
+      "herkomst": {
+        "catalog_id": "text-a0bf5ef8f33509be",
+        "plekken": [
+          "breinkrakers:bk-199",
+          "vragen/vragen_review_compleet.xlsx#Vragen!526"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "384,400 kilometers",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "NASA noemt gemiddeld 384.400 kilometer. (science.nasa.gov)",
+      "explanation_en": "NASA gives an average distance of 384,400 kilometres. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-q1439",
+      "question_en": "How many kilometres per hour is the ISS's orbital speed?",
+      "question_nl": "Hoeveel kilometer per uur is de baansnelheid van het ISS?",
+      "answer": 28000,
+      "unit": "kilometer per uur",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Een lage baan vereist een hoge snelheid.",
+      "source_url": "https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De snelheid bedraagt zo?n 28.000 km/u.",
+      "herkomst": {
+        "catalog_id": "text-a451b73d0903b9c2",
+        "plekken": [
+          "library:0092f24c-bca9-52ca-be46-266dede587d1"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "28,000 kilometers per hour",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De snelheid bedraagt zo?n 28.000 km/u. (nasa.gov)",
+      "explanation_en": "The station travels at about 28,000 km/h. (nasa.gov)"
+    },
+    {
+      "id": "oud-nr82",
+      "question_en": "How many Earth days are in a year on Mars?",
+      "question_nl": "Hoeveel aardse dagen duurt een jaar op Mars?",
+      "answer": 687,
+      "unit": "dagen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Een Marsjaar verschilt van een aards jaar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mars_%28planeet%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Mars draait in 687 aardse dagen rond de zon.",
+      "herkomst": {
+        "catalog_id": "text-a527c1da83b34b16",
+        "plekken": [
+          "breinkrakers:bk-81",
+          "vragen/vragen_review_compleet.xlsx#Vragen!82"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "687 (aardse) dagen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many days does the planet Mars take to orbit the sun?",
+          "question_nl": "Hoeveel dagen doet de planeet Mars erover om rond de zon te draaien?"
+        }
+      },
+      "explanation_nl": "Mars draait in 687 aardse dagen rond de zon. (nl.wikipedia.org)",
+      "explanation_en": "Mars orbits the Sun in 687 Earth days. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1438",
+      "question_en": "In what year did the first man set foot on the moon?",
+      "question_nl": "In welk jaar zette de eerste mens voet op de maan?",
+      "answer": 1969,
+      "unit": "jaar",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De lancering en de landing liggen enkele dagen uit elkaar.",
+      "source_url": "https://www.nasa.gov/mission/apollo-11/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Apollo 11 bracht in 1969 de eerste mensen op de maan.",
+      "herkomst": {
+        "catalog_id": "text-a5ff6905a0b433f0",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1340"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "July 16, 1969",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Apollo 11 bracht in 1969 de eerste mensen op de maan. (nasa.gov)",
+      "explanation_en": "Apollo 11 landed the first humans on the Moon in 1969. (nasa.gov)"
+    },
+    {
+      "id": "oud-nr531",
+      "question_en": "In what year was the first photo of a black hole published?",
+      "question_nl": "In welk jaar werd de eerste foto van een zwart gat gepubliceerd?",
+      "answer": 2019,
+      "unit": "jaar",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De waarnemingen gingen vooraf aan de publicatie.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zwart_gat",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De eerste afbeelding werd in april 2019 gepubliceerd.",
+      "herkomst": {
+        "catalog_id": "text-b3fa78b03115f060",
+        "plekken": [
+          "breinkrakers:bk-178",
+          "breinkrakers:bk-42",
+          "breinkrakers:bk-6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!522"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "april 2019",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De eerste afbeelding werd in april 2019 gepubliceerd. (nl.wikipedia.org)",
+      "explanation_en": "The first image was published in April 2019. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1432",
+      "question_en": "How many billion stars does our galaxy have?",
+      "question_nl": "Hoeveel miljard sterren telt ons Melkwegstelsel naar schatting?",
+      "answer": 100,
+      "unit": "miljard sterren",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Veel sterren zijn door stof aan het zicht onttrokken.",
+      "source_url": "https://science.nasa.gov/universe/galaxies/milky-way/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Schattingen lopen van honderd tot vierhonderd miljard sterren.",
+      "herkomst": {
+        "catalog_id": "text-bc12735e53dbcad1",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1334"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De link geeft een foutmelding en 100 miljard is een te ronde schatting.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De link geeft een foutmelding en 100 miljard is een te ronde schatting. (science.nasa.gov)",
+      "explanation_en": "The link is broken and 100 billion is a coarse estimate. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr1549",
+      "question_en": "In which century was Neptune discovered?",
+      "question_nl": "In welke eeuw werd Neptunus ontdekt?",
+      "answer": 19,
+      "unit": "eeuw",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De baan werd al v??r de waarneming berekend.",
+      "source_url": "https://en.wikipedia.org/wiki/Discovery_of_Neptune",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De ontdekking vond plaats in de negentiende eeuw.",
+      "herkomst": {
+        "catalog_id": "text-bd639b45e7e37c22",
+        "plekken": [
+          "library:fa41be68-0d8a-54d7-b511-9a60931c5313",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1434"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "19th-century science",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De ontdekking vond plaats in de negentiende eeuw. (en.wikipedia.org)",
+      "explanation_en": "The discovery took place in the nineteenth century. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr349",
+      "question_en": "How many dwarf planets does our solar system have in 2026?",
+      "question_nl": "Hoeveel dwergplaneten telt ons zonnestelsel in 2026?",
+      "answer": 5,
+      "unit": "dwergplaneten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Naast Pluto zijn er minder bekende dwergplaneten.",
+      "source_url": "https://science.nasa.gov/dwarf-planets/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "NASA noemt vijf door de IAU erkende dwergplaneten.",
+      "herkomst": {
+        "catalog_id": "text-be63f5f06efcb27e",
+        "plekken": [
+          "race:pool-230",
+          "vragen/vragen_review_compleet.xlsx#Vragen!346"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "five dwarf planets",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many dwarf planets are mentioned in the NASA overview?",
+          "question_nl": "Hoeveel dwergplaneten erkent de Internationale Astronomische Unie officieel?"
+        }
+      },
+      "explanation_nl": "NASA noemt vijf door de IAU erkende dwergplaneten. (science.nasa.gov)",
+      "explanation_en": "NASA lists five dwarf planets recognised by the IAU. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr514",
+      "question_en": "How many known moons does Saturn have according to the used have?",
+      "question_nl": "Hoeveel bekende manen heeft Saturnus (stand 2026)?",
+      "answer": 285,
+      "unit": "manen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De telling verandert door ontdekkingen.",
+      "source_url": "https://en.wikipedia.org/wiki/Moons_of_Saturn",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De IAU erkende in maart 2025 128 nieuwe manen (totaal 274) en in maart 2026 nog elf: 285. Het oude antwoord 146 was de stand van 2023.",
+      "herkomst": {
+        "catalog_id": "text-c7e6a58588bd306f",
+        "plekken": [
+          "breinkrakers:bk-106",
+          "vragen/vragen_review_compleet.xlsx#Vragen!505"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 146: Hoeveel bekende manen heeft Saturnus volgens de gebruikte telling?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_21_sterrenkunde_ruimte.json/oud-nr516",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De telling voor maart 2026 is al opgenomen. (en.wikipedia.org)",
+      "explanation_en": "The March 2026 count is already covered. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr509",
+      "question_en": "How many Earth days are in a year on Jupiter?",
+      "question_nl": "Hoeveel aardse dagen duurt een jaar op Jupiter?",
+      "answer": 4333,
+      "unit": "dagen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Jupiter legt een veel grotere baan af dan de aarde.",
+      "source_url": "https://science.nasa.gov/jupiter/facts/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een Jupiterjaar duurt 4.333 aardse dagen.",
+      "herkomst": {
+        "catalog_id": "text-ce220f2285c15aed",
+        "plekken": [
+          "breinkrakers:bk-139",
+          "breinkrakers:bk-140",
+          "race:pool-093",
+          "vragen/vragen_review_compleet.xlsx#Vragen!500"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "4,333 Earth days",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many earthly days on Jupiter last about a year?",
+          "question_nl": "Hoeveel aardse dagen duurt een jaar op Jupiter ongeveer?"
+        }
+      },
+      "explanation_nl": "Een Jupiterjaar duurt 4.333 aardse dagen. (science.nasa.gov)",
+      "explanation_en": "A Jovian year lasts 4,333 Earth days. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr1148",
+      "question_en": "How many Dutch astronauts have flown to space?",
+      "question_nl": "Hoeveel Nederlandse astronauten zijn er naar de ruimte gevlogen?",
+      "answer": 3,
+      "unit": "astronauten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Geboorteland en nationaliteit kunnen verschillen.",
+      "source_url": "https://www.esa.int/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Wubbo Ockels, Andre Kuipers en Lodewijk van den Berg vlogen de ruimte in.",
+      "herkomst": {
+        "catalog_id": "text-d51adcbb478e8ea6",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1087"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron bevestigt geen totaal van drie Nederlandse astronauten.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De bron bevestigt geen totaal van drie Nederlandse astronauten. (esa.int)",
+      "explanation_en": "The source does not confirm a total of three Dutch astronauts. (esa.int)"
+    },
+    {
+      "id": "oud-nr1423",
+      "question_en": "How many known moons did Jupiter have on 9 April 2026?",
+      "question_nl": "Hoeveel bekende manen had Jupiter op 9 april 2026?",
+      "answer": 115,
+      "unit": "manen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Kleine manen worden nog steeds ontdekt.",
+      "source_url": "https://en.wikipedia.org/wiki/Moons_of_Jupiter",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Op 9 april 2026 kwam het aantal bekende manen op 115.",
+      "herkomst": {
+        "catalog_id": "text-d81e76906af1ee15",
+        "plekken": [
+          "breinkrakers:bk-181",
+          "breinkrakers:bk-36",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1325"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 95: Hoeveel bekende manen heeft Jupiter volgens de gebruikte telling?"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "on April 9, bringing the count to 115",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Op 9 april 2026 kwam het aantal bekende manen op 115. (en.wikipedia.org)",
+      "explanation_en": "The number of known moons reached 115 on 9 April 2026. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr511",
+      "question_en": "How many Earth years does a year on Neptune last?",
+      "question_nl": "Hoeveel aardse jaren duurt een jaar op Neptunus?",
+      "answer": 165,
+      "unit": "jaar",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De buitenste planeet beweegt langzaam om de zon.",
+      "source_url": "https://science.nasa.gov/neptune/facts/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Neptunus doet zo?n 165 aardse jaren over ??n baan.",
+      "herkomst": {
+        "catalog_id": "text-d9f9aad4e873b0d7",
+        "plekken": [
+          "breinkrakers:bk-39",
+          "library:433f451b-b85e-5a65-b16a-700c5cb0af9e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!502"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "about 165 Earth years",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Neptunus doet zo?n 165 aardse jaren over ??n baan. (science.nasa.gov)",
+      "explanation_en": "Neptune completes one orbit in about 165 Earth years. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr512",
+      "question_en": "How many Earth hours does one full rotation of Jupiter take?",
+      "question_nl": "Hoeveel aardse uren duurt één volledige draai van Jupiter?",
+      "answer": 10,
+      "unit": "uur",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Ondanks zijn omvang draait Jupiter snel.",
+      "source_url": "https://nl.wikipedia.org/wiki/Jupiter_%28planeet%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De rotatietijd is 9,84 uur, afgerond 10 uur.",
+      "herkomst": {
+        "catalog_id": "text-da5061d4fc20e90b",
+        "plekken": [
+          "library:24b45fad-4bd6-5fab-a70d-ee0a835df9f7",
+          "vragen/vragen_review_compleet.xlsx#Vragen!503"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Rotatietijd 9,84 uur",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De rotatietijd is 9,84 uur, afgerond 10 uur. (nl.wikipedia.org)",
+      "explanation_en": "One rotation takes 9.84 hours, which rounds to 10. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1445",
+      "question_en": "What is the temperature at the Sun?s surface in degrees Celsius?",
+      "question_nl": "Hoeveel graden Celsius is het aan het oppervlak van de zon?",
+      "answer": 5500,
+      "unit": "graden Celsius",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Het oppervlak is veel koeler dan de kern.",
+      "source_url": "https://science.nasa.gov/sun/facts/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De fotosfeer is zo?n 5.500 ?C heet.",
+      "herkomst": {
+        "catalog_id": "text-df70c30f05ef89a8",
+        "plekken": [
+          "breinkrakers:bk-14",
+          "breinkrakers:bk-15",
+          "breinkrakers:bk-150",
+          "race:pool-041",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1347"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "5,500 ?C",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What is the estimated temperature at the surface of the sun?",
+          "question_nl": "Hoeveel graden Celsius is het aan het oppervlak van de zon ongeveer?"
+        }
+      },
+      "explanation_nl": "De fotosfeer is zo?n 5.500 ?C heet. (science.nasa.gov)",
+      "explanation_en": "The photosphere is about 5,500 ?C. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr1441",
+      "question_en": "How many kilometres is Earth's mean diameter?",
+      "question_nl": "Hoeveel kilometer is de gemiddelde diameter van de aarde?",
+      "answer": 12742,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De diameter varieert met de meetrichting.",
+      "source_url": "https://nl.wikipedia.org/wiki/Aarde_%28planeet%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gemiddelde diameter van een referentie-ellipsoïde is 12 742 km.",
+      "herkomst": {
+        "catalog_id": "text-e2624cd29e633664",
+        "plekken": [
+          "breinkrakers:bk-122",
+          "breinkrakers:bk-90",
+          "race:pool-189",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1343"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12 742 km",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_21_sterrenkunde_ruimte.json/oud-nr1443",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De gemiddelde diameter van 12.742 km is al gevraagd. (nl.wikipedia.org)",
+      "explanation_en": "The mean diameter of 12,742 km is already covered. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr526",
+      "question_en": "How many rings of Uranus had been identified by the end of 2025?",
+      "question_nl": "Hoeveel ringen van Uranus waren eind 2025 bekend?",
+      "answer": 13,
+      "unit": "ringen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De ringen zijn veel minder zichtbaar dan die van Saturnus.",
+      "source_url": "https://en.wikipedia.org/wiki/Rings_of_Uranus",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Er zijn dertien ringen bekend.",
+      "herkomst": {
+        "catalog_id": "text-e3c8da9c71888df9",
+        "plekken": [
+          "connection:0a8cb16a-b9ad-5567-a94e-205ce5f59767",
+          "vragen/vragen_review_compleet.xlsx#Vragen!517"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "13 known rings",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Er zijn dertien ringen bekend. (en.wikipedia.org)",
+      "explanation_en": "Thirteen rings have been identified. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr519",
+      "question_en": "How many ice giants are in our solar system?",
+      "question_nl": "Hoeveel ijsreuzen telt ons zonnestelsel?",
+      "answer": 2,
+      "unit": "ijsreuzen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Gasreuzen en ijsreuzen lijken op elkaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Ice_giant",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Uranus en Neptunus zijn de twee ijsreuzen.",
+      "herkomst": {
+        "catalog_id": "text-e6a05e7b1fdb9b54",
+        "plekken": [
+          "breinkrakers:bk-48",
+          "library:b85038a2-f0e6-5cf9-aaf9-b2a4ee4451f9",
+          "vragen/vragen_review_compleet.xlsx#Vragen!510"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "two ice giants in the Solar System",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Uranus en Neptunus zijn de twee ijsreuzen. (en.wikipedia.org)",
+      "explanation_en": "Uranus and Neptune are the two ice giants. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1434",
+      "question_en": "How many of the eight planets orbit farther from the Sun than Earth does?",
+      "question_nl": "Hoeveel van de acht planeten draaien verder van de zon dan de aarde?",
+      "answer": 5,
+      "unit": "planeten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De volgorde van de planeten is makkelijk te verwarren.",
+      "source_url": "https://en.wikipedia.org/wiki/Solar_System",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Mars, Jupiter, Saturnus, Uranus en Neptunus staan verder van de zon dan de aarde.",
+      "herkomst": {
+        "catalog_id": "text-eafeeff4935d7eea",
+        "plekken": [
+          "library:3fce7b0b-7372-5673-9da6-97901dd9a1dd",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1336"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciet subtotaal voor de vijf buiten de aardbaan gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen expliciet subtotaal voor de vijf buiten de aardbaan gevonden. (en.wikipedia.org)",
+      "explanation_en": "No explicit subtotal of five beyond Earth?s orbit was found. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1433",
+      "question_en": "How many minutes does one full orbit of the ISS around the Earth take?",
+      "question_nl": "Hoeveel minuten duurt een volledige baan van het ISS rond de aarde?",
+      "answer": 90,
+      "unit": "minuten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De omlooptijd verandert met de baanhoogte.",
+      "source_url": "https://nl.wikipedia.org/wiki/Baan_%28hemellichaam%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Alle objecten in een LEO bewegen zich voort met een snelheid van ongeveer 8 km/s, waardoor een volledige omgang rond de Aarde circa 90 minuten duurt.",
+      "herkomst": {
+        "catalog_id": "text-f29efc45fa0289eb",
+        "plekken": [
+          "library:249733dc-50e0-5377-baec-7e4eb6af2984",
+          "race:pool-107",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1335"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "circa 90 minuten",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron geeft een te ronde schatting van 90 minuten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron geeft een te ronde schatting van 90 minuten. (nl.wikipedia.org)",
+      "explanation_en": "The source gives a coarse estimate of 90 minutes. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr527",
+      "question_en": "How many planets in our solar system have rings?",
+      "question_nl": "Hoeveel planeten in ons zonnestelsel hebben ringen?",
+      "answer": 4,
+      "unit": "planeten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Veel ringen zijn nauwelijks zichtbaar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zonnestelsel",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Jupiter, Saturnus, Uranus en Neptunus hebben allemaal ringen.",
+      "herkomst": {
+        "catalog_id": "text-fb161df5117fcb8e",
+        "plekken": [
+          "library:62eafff9-a80f-5eb2-ba35-bdd40fce2af7",
+          "vragen/vragen_review_compleet.xlsx#Vragen!518"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal van vier planeten met ringen gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk totaal van vier planeten met ringen gevonden. (nl.wikipedia.org)",
+      "explanation_en": "No explicit total of four ringed planets was found. (nl.wikipedia.org)"
+    }
+  ]
+}
