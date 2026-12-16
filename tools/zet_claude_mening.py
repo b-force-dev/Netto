@@ -4,13 +4,17 @@
 Gebruik:
   python tools/zet_claude_mening.py <export.json> --toon
       Laat zien welke vragen op Claude wachten (stap "fix") en echt aandacht
-      vragen: een aanpas-label, een opmerking of Twijfel.
+      vragen: een aanpas-label, een opmerking of Twijfel. Daarna, kort, de
+      vragen uit Final selection waarbij de eigenaar "Laat Claude meekijken"
+      koos (export-veld "meekijken"): snel nalezen, zonder bronnen.
   python tools/zet_claude_mening.py <export.json> [meningen.json]
       Schrijft de reviews weg.
 
 Vragen die de eigenaar gewoon goedkeurde (oke/goed/fantastisch, zonder
 opmerking en zonder aanpas-label) krijgen vanzelf "goed": daar kijkt Claude
-niet inhoudelijk naar. Alle andere vragen moeten in meningen.json staan:
+niet inhoudelijk naar. Meekijk-vragen die niet in meningen.json staan krijgen
+ook "goed": zet er alleen de vragen in waar iets mee is. Alle andere vragen
+moeten in meningen.json staan:
 
   { "<bestand>/<id>": { "oordeel": "goed|twijfel|afkeuren", "tekst": "...",
       "nl": "nieuwe vraag", "en": "new question", "aanpassing": "wat er veranderde",
@@ -65,7 +69,10 @@ def main() -> int:
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
 
-    items = [it for it in json.loads(Path(args.export).read_text(encoding="utf-8"))["beoordelingen"] if it.get("stap") == "fix"]
+    export = json.loads(Path(args.export).read_text(encoding="utf-8"))
+    look = set(export.get("meekijken") or [])
+    items = [it for it in export["beoordelingen"]
+             if it.get("stap") == "fix" or (it["vraag_id"] in look and it.get("stap") == "herkeur" and plain(it))]
     meningen = json.loads(Path(args.meningen).read_text(encoding="utf-8")) if args.meningen else {}
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -83,7 +90,9 @@ def main() -> int:
 
     if args.toon:
         todo = [it for it in items if not plain(it)]
-        print(f"{len(items)} wachten op Claude: {len(items) - len(todo)} gewoon goedgekeurd (gaan vanzelf door), {len(todo)} vragen aandacht.\n")
+        quick = [it for it in items if it["vraag_id"] in look and it.get("stap") == "herkeur"]
+        print(f"{len(items)} wachten op Claude: {len(todo)} vragen aandacht, {len(quick)} meekijken (snel, zonder bronnen), "
+              f"{len(items) - len(todo) - len(quick)} gaan vanzelf door.\n")
         for it in todo:
             q = question(it["vraag_id"]) or {}
             k = q.get("keuring", {})
@@ -93,6 +102,13 @@ def main() -> int:
             print(f"   EN: {q.get('question_en')}")
             print(f"   antwoord: {q.get('answer')} {q.get('unit') or ''} | bronzin: {k.get('brongetal') or q.get('evidence_nl') or '-'}")
             print(f"   bron: {q.get('source_url') or '-'}\n")
+        if quick:
+            print("## Meekijken: alleen wat niet goed is hoeft in meningen.json\n")
+        for it in quick:
+            q = question(it["vraag_id"]) or {}
+            print(f"- {it['vraag_id']}  = {q.get('answer')} {q.get('unit') or ''}")
+            print(f"    {q.get('question_nl')}")
+            print(f"    {q.get('question_en')}")
         return 0
 
     missing = [it["vraag_id"] for it in items if not plain(it) and it["vraag_id"] not in meningen]
