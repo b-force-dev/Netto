@@ -1,7 +1,10 @@
-// Netto · vragen keuren. Leest de kandidaatvragen van GitHub (branch develop),
-// toont vraag + antwoord en laat je snel beoordelen, met labels als "foto nodig".
+// Netto · vragenbank. Leest de kandidaatvragen en puzzels van GitHub (branch
+// develop) en, voor admins, de geplande Dailies uit Supabase. Vragen filter je
+// op het oordeel van de agent; zelf kun je labels zetten (zoals "foto nodig")
+// en een oordeel geven. Lijst = veel tegelijk en in bulk, Kaart = één groot.
 // Oordelen gaan naar Supabase (ingelogd als admin) of anders naar deze
 // browser. Exporteer geeft JSON voor tools/pas_beoordelingen_toe.py.
+// Agents kunnen twijfel melden met keuring.twijfel = "<reden>".
 (() => {
   const REPO = 'b-force-dev/Netto';
   const BRANCH = 'develop';
@@ -10,18 +13,30 @@
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxYXRubm91eGtqZHp2dmhxYmx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc4MzMwMDAsImV4cCI6MjEwMzQwOTAwMH0.KtjxuC3gyixJjQqKpwPd1b7wzg0VPbm-_EgeUc9iZAI';
   const LOCAL_KEY = 'netto-keuren-v1';
   const DAY_KEY = 'netto-keuren-dag-v1';
+  const VIEW_KEY = 'netto-keuren-weergave';
   const DAILY_GOAL = 25;
   const LABELS = { afgekeurd: 'Afkeuren', oke: 'Oké', goed: 'Goed', fantastisch: 'Fantastisch' };
   const ORDER = ['afgekeurd', 'oke', 'goed', 'fantastisch'];
-  const TAG_KEYS = { f: 'foto', s: 'stippellijn', k: 'te_lang', o: 'onduidelijk', b: 'bron' };
-  const TAG_NAMES = { foto: 'foto nodig', stippellijn: 'stippellijn nodig', te_lang: 'zin korter', onduidelijk: 'begrip onduidelijk', bron: 'bron twijfelachtig' };
+  const SHORT = { afgekeurd: '✕', oke: '~', goed: '✓', fantastisch: '★' };
+  const RATE_CLASS = { afgekeurd: 'r-af', oke: 'r-ok', goed: 'r-goed', fantastisch: 'r-fan' };
+  const TAG_KEYS = { f: 'foto', s: 'stippellijn', k: 'te_lang', z: 'herformuleren', e: 'eenheid_weg', o: 'onduidelijk', b: 'bron' };
+  const TAG_NAMES = {
+    foto: 'foto nodig', stippellijn: 'stippellijn nodig', te_lang: 'zin korter', herformuleren: 'zin onduidelijk',
+    eenheid_weg: 'eenheid uit vraag', onduidelijk: 'begrip onduidelijk', bron: 'bron twijfelachtig',
+  };
 
   const $ = id => document.getElementById(id);
   const today = () => new Date().toLocaleDateString('sv-SE');
   const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toLocaleDateString('sv-SE'); };
+  // Labels die betekenen dat Claude de vraag eerst moet aanpassen (foto niet:
+  // die komt later bij de uitleg en houdt de vraag niet tegen).
+  const FIX_TAGS = new Set(['stippellijn', 'te_lang', 'herformuleren', 'eenheid_weg', 'onduidelijk', 'bron']);
+  const STATUS_NAMES = { todo: 'Nog niet bekeken', fix: 'Aanpassen', herkeur: 'Aangepast, opnieuw bekijken', klaar: 'Goed', af: 'Afgekeurd' };
   const state = {
-    all: [], mine: new Map(), cat: '', mineFilter: 'todo', modelFilter: 'goedgekeurd', search: '',
+    all: [], puzzles: [], dailies: null, tab: 'vragen', mine: new Map(), cat: '', status: 'all', agent: 'actief', search: '',
     queue: [], index: 0, client: null, useDb: false, tags: new Set(), busy: false,
+    view: localStorage.getItem(VIEW_KEY) === 'kaart' ? 'kaart' : 'lijst', page: 0, pageSize: 25,
+    selected: new Set(), rowTags: new Map(),
   };
 
   // ---------- dagteller en streak ----------
@@ -36,7 +51,7 @@
   }
   function renderDay() {
     const n = day.day === today() ? day.count : 0;
-    $('todayText').textContent = `${n} van ${DAILY_GOAL} vandaag`;
+    $('todayText').textContent = `👤 ${n} vandaag`;
     $('todayFill').style.width = `${Math.min(100, (100 * n) / DAILY_GOAL)}%`;
     document.querySelector('.today').classList.toggle('done', n >= DAILY_GOAL);
     const alive = day.lastDay === today() || day.lastDay === yesterday();
@@ -63,16 +78,17 @@
     return true;
   }
 
-  async function persist(key, entry) {
+  async function persist(key, entry, quiet = false) {
     const q = state.all.find(x => x.key === key);
     if (entry) state.mine.set(key, entry); else state.mine.delete(key);
     saveLocal();
-    if (!state.useDb) return;
+    if (!state.useDb) return null;
     const { error } = await state.client.rpc('netto_keur_opslaan', {
       p_vraag_id: key, p_bestand: q?.file || '', p_oordeel: entry ? entry.oordeel : 'wissen',
       p_opmerking: entry?.opmerking || '', p_gok: entry?.gok ?? null, p_labels: entry?.labels || [],
     });
-    if (error) toast('Niet in de database opgeslagen (wel in deze browser): ' + error.message, true);
+    if (error && !quiet) toast('Niet in de database opgeslagen (wel in deze browser): ' + error.message, true);
+    return error || null;
   }
 
   // ---------- laden ----------
@@ -86,6 +102,7 @@
       const d = await fetch(f.download_url).then(r => r.json());
       const qs = Array.isArray(d) ? d : (d.questions || Object.values(d).find(Array.isArray) || []);
       const theme = (!Array.isArray(d) && d.theme) || f.name.replace(/\.json$/, '').replace(/_/g, ' ');
+      if (!Array.isArray(d) && Array.isArray(d.puzzles)) state.puzzles.push(...d.puzzles.map(p => ({ ...p, theme, file: f.name })));
       return qs.map(q => ({ ...q, file: f.name, theme, key: `${f.name.replace(/\.json$/, '')}/${q.id}` }));
     }));
     return parts.flat();
@@ -99,7 +116,26 @@
     return [...items].sort((a, b) => h(a.key) - h(b.key));
   }
   const modelVerdict = q => (q.keuring?.oordeel || '').startsWith('goedgekeurd') ? 'goedgekeurd' : (q.keuring?.oordeel || 'geen');
-  const modelOk = q => state.modelFilter === 'all' || modelVerdict(q) === state.modelFilter;
+  const doubt = q => { const t = q.keuring?.twijfel; return t ? (typeof t === 'string' ? t : 'geen reden opgegeven') : ''; };
+  const agentOk = (q, a = state.agent) => (a === 'actief' ? modelVerdict(q) !== 'afgekeurd'
+    : a === 'twijfel' ? !!doubt(q) : modelVerdict(q) === a);
+  // Waar staat de vraag in de route? Claude zet keuring.aangepast_op na een
+  // aanpassing; is jouw oordeel ouder, dan moet je hem opnieuw keuren.
+  function status(q) {
+    const m = state.mine.get(q.key);
+    if (!m) return 'todo';
+    const fixedAt = q.keuring?.aangepast_op;
+    if (fixedAt && new Date(m.op || 0) < new Date(fixedAt)) return 'herkeur';
+    if (m.oordeel === 'afgekeurd') return 'af';
+    if ((m.labels || []).some(l => FIX_TAGS.has(l))) return 'fix';
+    return 'klaar';
+  }
+  const statusText = q => {
+    const s = status(q);
+    if (s !== 'fix') return STATUS_NAMES[s];
+    const todo = state.mine.get(q.key).labels.filter(l => FIX_TAGS.has(l)).map(l => TAG_NAMES[l]);
+    return `Aanpassen: ${todo.join(', ')}`;
+  };
   const matches = q => {
     if (!state.search) return true;
     const hay = [q.question_nl, q.question_en, q.answer, q.unit, q.source_url, q.evidence_nl, q.category, q.theme].join(' ').toLowerCase();
@@ -107,47 +143,93 @@
   };
 
   function rebuild(keepKey) {
-    const base = state.all.filter(q => (!state.cat || q.theme === state.cat) && modelOk(q) && matches(q));
+    const base = state.all.filter(q => (!state.cat || q.theme === state.cat) && matches(q)
+      && (state.status === 'all' || status(q) === state.status));
     const prevKey = state.queue[state.index]?.key;
-    state.queue = order(base.filter(q => state.mineFilter === 'all' || (state.mineFilter === 'done') === state.mine.has(q.key)));
+    document.querySelectorAll('#agentChips button').forEach(b => {
+      b.querySelector('b').textContent = base.filter(q => agentOk(q, b.dataset.a)).length;
+      b.classList.toggle('on', b.dataset.a === state.agent);
+    });
+    state.queue = order(base.filter(q => agentOk(q)));
     const i = keepKey ? state.queue.findIndex(q => q.key === keepKey) : -1;
     state.index = i >= 0 ? i : Math.min(state.index, Math.max(state.queue.length - 1, 0));
+    const inQueue = new Set(state.queue.map(q => q.key));
+    for (const k of state.selected) if (!inQueue.has(k)) state.selected.delete(k);
     renderCats();
-    render(state.queue[state.index]?.key !== prevKey);
+    renderView(state.queue[state.index]?.key !== prevKey);
   }
 
+  const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+
+  // Zijbalk: per categorie het aantal getoonde vragen en hoeveel procent een
+  // agent heeft goedgekeurd.
   function renderCats() {
     const themes = new Map();
-    let n = 0, done = 0;
+    const sum = { all: 0, ok: 0, shown: 0 };
+    let mineCount = 0;
     for (const q of state.all) {
-      if (!modelOk(q)) continue;
-      const t = themes.get(q.theme) || { n: 0, done: 0 };
-      t.n++; n++;
-      if (state.mine.has(q.key)) { t.done++; done++; }
+      const t = themes.get(q.theme) || { all: 0, ok: 0, shown: 0 };
+      t.all++; sum.all++;
+      if (modelVerdict(q) === 'goedgekeurd') { t.ok++; sum.ok++; }
+      if (agentOk(q)) { t.shown++; sum.shown++; }
+      if (state.mine.has(q.key)) mineCount++;
       themes.set(q.theme, t);
     }
-    const opt = (value, text) => Object.assign(document.createElement('option'), { value, textContent: text });
-    const sel = $('catSelect');
-    sel.replaceChildren(opt('', `Alle categorieën (${done}/${n})`),
-      ...[...themes].sort((a, b) => a[0].localeCompare(b[0], 'nl')).map(([name, t]) =>
-        opt(name, `${name[0].toUpperCase() + name.slice(1)} (${t.done === t.n ? '✓ ' : ''}${t.done}/${t.n})`)));
-    sel.value = state.cat;
+    $('totalLabel').textContent = 'Goedgekeurd door agents';
+    $('totalPct').textContent = fmt(sum.ok);
+    $('totalFill').style.width = `${pct(sum.ok, sum.all)}%`;
+    $('totalText').textContent = `${pct(sum.ok, sum.all)}% van ${fmt(sum.all)} vragen · 👤 ${mineCount} door jou bekeken`;
+
+    const row = (name, label, t) => {
+      const b = el('button', state.cat === name ? 'on' : '');
+      b.type = 'button';
+      b.title = `${t.ok} van ${t.all} goedgekeurd door een agent`;
+      const bar = el('div', 'bar');
+      const fill = el('i');
+      fill.style.width = `${pct(t.ok, t.all)}%`;
+      bar.append(fill);
+      b.append(el('span', '', label), el('span', 'pct', `${t.shown} · ${pct(t.ok, t.all)}%`), bar);
+      b.onclick = () => { state.cat = state.cat === name ? '' : name; state.index = 0; state.page = 0; rebuild(); };
+      const li = el('li');
+      li.append(b);
+      return li;
+    };
+    $('cats').replaceChildren(row('', 'Alle categorieën', sum),
+      ...[...themes].sort((a, b) => a[0].localeCompare(b[0], 'nl'))
+        .map(([name, t]) => row(name, name[0].toUpperCase() + name.slice(1), t)));
   }
 
   // ---------- tonen ----------
-  const fmt = n => typeof n === 'number' ? n.toLocaleString('nl-NL') : String(n ?? '');
+  const fmt = n => (typeof n === 'number' ? n.toLocaleString('nl-NL') : String(n ?? ''));
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function renderView(animate = true) {
+    document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === state.view));
+    $('keys').hidden = state.view !== 'kaart';
+    const empty = !state.queue.length;
+    $('empty').hidden = !empty;
+    if (empty) {
+      $('card').hidden = true;
+      $('list').hidden = true;
+      $('empty').innerHTML = state.status === 'todo' || state.status === 'herkeur'
+        ? '<strong>Alles bekeken in deze selectie 🎉</strong>Kies een andere categorie of filter.'
+        : '<strong>Niets hier</strong>Kies een ander filter, een andere categorie of zoekterm.';
+      return;
+    }
+    $('card').hidden = state.view !== 'kaart';
+    $('list').hidden = state.view !== 'lijst';
+    if (state.view === 'kaart') render(animate); else renderList();
+  }
 
   function render(animate = true) {
     const q = state.queue[state.index];
+    if (!q) return;
     const card = $('card');
-    card.hidden = !q;
-    $('empty').hidden = !!q;
-    if (!q) {
-      $('empty').innerHTML = state.mineFilter === 'todo'
-        ? '<strong>Klaar met deze selectie 🎉</strong>Kies een andere categorie.'
-        : '<strong>Niets gevonden</strong>Pas de filters of de zoekterm aan.';
-      return;
-    }
     card.className = 'card';
     if (animate) { void card.offsetWidth; card.classList.add('enter'); }
     $('cCat').textContent = q.theme;
@@ -156,39 +238,171 @@
     $('cQen').textContent = q.question_nl ? q.question_en : '';
 
     const mine = state.mine.get(q.key);
-    state.tags = new Set(mine?.labels || []);
-    fillReveal(q);
+    state.tags = startTags(q);
+    fillDetails(q);
 
-    document.querySelectorAll('#rate button').forEach(b => b.classList.toggle('on', mine?.oordeel === b.dataset.o));
+    const again = status(q) === 'herkeur';
+    document.querySelectorAll('#rate button').forEach(b => b.classList.toggle('on', !again && mine?.oordeel === b.dataset.o));
     renderTags();
-    $('cNote').value = mine?.opmerking || '';
-    $('cMine').textContent = mine ? `Jouw oordeel: ${LABELS[mine.oordeel]}` : '';
+    $('cNote').value = again ? '' : mine?.opmerking || '';
+    $('cMine').textContent = mine ? `👤 ${statusText(q)}` : '';
+  }
+
+  // Bij opnieuw keuren beginnen de aanpas-labels leeg; foto blijft staan.
+  function startTags(q) {
+    const labels = state.mine.get(q.key)?.labels || [];
+    return new Set(status(q) === 'herkeur' ? labels.filter(l => !FIX_TAGS.has(l)) : labels);
+  }
+
+  function agentText(q) {
+    const k = q.keuring || {};
+    if (!k.oordeel) return { text: 'Agent: nog niet gekeurd', cls: 'pill' };
+    const v = modelVerdict(q);
+    return { text: `Agent: ${k.oordeel.replace(/_/g, ' ')}`, cls: 'pill ' + (v === 'goedgekeurd' ? 'p-ok' : v === 'afgekeurd' ? 'p-no' : '') };
   }
 
   function renderTags() {
     document.querySelectorAll('#labels button').forEach(b => b.classList.toggle('on', state.tags.has(b.dataset.l)));
   }
 
-  function fillReveal(q) {
+  function fillDetails(q) {
     $('cAns').textContent = fmt(q.answer);
     $('cUnit').textContent = q.unit || '';
     const k = q.keuring || {};
     const model = $('cModel');
-    model.replaceChildren(Object.assign(document.createElement('span'), {
-      textContent: k.oordeel ? `Model: ${k.oordeel.replace(/_/g, ' ')}` : 'Nog niet gekeurd door een model',
-    }));
-    if (k.plezier) model.append(Object.assign(document.createElement('span'), { className: 'stars', textContent: '★'.repeat(k.plezier) + '☆'.repeat(5 - k.plezier) }));
-    if (q.uitleg_of_foto) model.append(Object.assign(document.createElement('span'), { textContent: 'uitleg of foto al gemarkeerd' }));
-    if (k.opmerking) model.append(Object.assign(document.createElement('span'), { className: 'remark', textContent: k.opmerking }));
+    const agent = agentText(q);
+    model.replaceChildren(el('span', agent.cls, agent.text));
+    if (k.plezier) model.append(el('span', 'stars', '★'.repeat(k.plezier) + '☆'.repeat(5 - k.plezier)));
+    if (q.uitleg_of_foto) model.append(el('span', '', 'uitleg of foto al gemarkeerd'));
+    if (k.opmerking) model.append(el('span', 'remark', k.opmerking));
     $('cEvidence').textContent = k.brongetal || q.evidence_nl || 'Geen bronzin opgeslagen.';
     $('cSource').textContent = q.source_url || '';
     $('cSource').href = q.source_url || '#';
     $('cExpl').textContent = q.explanation_nl || '';
+    $('cDoubt').hidden = !doubt(q);
+    $('cDoubt').textContent = doubt(q);
+    $('cFixed').hidden = !k.aangepast_op;
+    $('cFixed').textContent = k.aangepast_op ? `${k.aanpassing || 'Vraag is aangepast'} (${String(k.aangepast_op).slice(0, 10)})` : '';
   }
 
+  // ---------- lijst ----------
+  const pageItems = () => state.queue.slice(state.page * state.pageSize, (state.page + 1) * state.pageSize);
 
-  // ---------- acties ----------
+  function renderList() {
+    const pages = Math.max(1, Math.ceil(state.queue.length / state.pageSize));
+    state.page = Math.max(0, Math.min(state.page, pages - 1));
+    const items = pageItems();
+    $('rows').replaceChildren(...items.map(q => {
+      const mine = state.mine.get(q.key);
+      const st = status(q);
+      const again = st === 'herkeur';
+      if (!state.rowTags.has(q.key)) state.rowTags.set(q.key, startTags(q));
+      const tags = state.rowTags.get(q.key);
+      const li = el('li', `row s-${st}` + (modelVerdict(q) === 'afgekeurd' ? ' dim' : '') + (state.selected.has(q.key) ? ' sel-on' : ''));
+      const cb = Object.assign(document.createElement('input'), { type: 'checkbox', checked: state.selected.has(q.key) });
+      cb.setAttribute('aria-label', 'Selecteer vraag');
+      cb.onchange = () => {
+        if (cb.checked) state.selected.add(q.key); else state.selected.delete(q.key);
+        li.classList.toggle('sel-on', cb.checked);
+        renderBulk(items);
+      };
 
+      const body = el('div', 'row-body');
+      const head = el('div', 'row-head');
+      const agent = agentText(q);
+      head.append(el('span', agent.cls, agent.text));
+      if (mine) head.append(el('span', `pill st st-${st}`, `👤 ${statusText(q)}`));
+      const k = q.keuring || {};
+      if (k.plezier) head.append(el('span', 'stars', '★'.repeat(k.plezier) + '☆'.repeat(5 - k.plezier)));
+      if (!state.cat) head.append(el('span', 'row-theme', q.theme));
+      body.append(head);
+
+      const qText = el('button', 'row-q', q.question_nl || q.question_en);
+      qText.type = 'button';
+      qText.title = 'Open als kaart (met bron)';
+      qText.onclick = () => openCard(q.key);
+      body.append(qText);
+
+      const sub = el('div', 'row-sub');
+      sub.append(el('span', 'row-ans', `${fmt(q.answer)} ${q.unit || ''}`.trim()));
+      if (q.source_url) {
+        const a = Object.assign(el('a', '', 'bron ↗'), { href: q.source_url, target: '_blank', rel: 'noopener noreferrer' });
+        a.title = k.brongetal || q.evidence_nl || q.source_url;
+        sub.append(a);
+      }
+      if (doubt(q)) sub.append(el('span', 'row-doubt', doubt(q)));
+      if (k.aangepast_op) sub.append(el('span', 'row-fixed', k.aanpassing || 'aangepast door Claude'));
+      body.append(sub);
+
+      const tagBox = el('div', 'row-tags');
+      for (const [tag, name] of Object.entries(TAG_NAMES)) {
+        const b = el('button', tags.has(tag) ? 'on' : '', name);
+        b.type = 'button';
+        b.onclick = () => {
+          if (tags.has(tag)) tags.delete(tag); else tags.add(tag);
+          b.classList.toggle('on', tags.has(tag));
+          const m = state.mine.get(q.key);
+          if (m && !again) persist(q.key, { ...m, labels: [...tags] }).then(() => rebuild());
+        };
+        tagBox.append(b);
+      }
+      body.append(tagBox);
+
+      const rateBox = el('div', 'row-rate');
+      for (const o of ORDER) {
+        const b = el('button', RATE_CLASS[o] + (!again && mine?.oordeel === o ? ' on' : ''), `${SHORT[o]} ${LABELS[o]}`);
+        b.type = 'button';
+        b.onclick = () => rateKeys([q.key], o);
+        rateBox.append(b);
+      }
+      li.append(cb, body, rateBox);
+      return li;
+    }));
+    $('pgText').textContent = `Pagina ${state.page + 1} van ${pages} · ${state.queue.length} vragen`;
+    $('pgPrev').disabled = state.page === 0;
+    $('pgNext').disabled = state.page >= pages - 1;
+    renderBulk(items);
+  }
+
+  function renderBulk(items) {
+    const n = state.selected.size;
+    $('selCount').textContent = `${n} geselecteerd`;
+    document.querySelectorAll('.bulk-btns button').forEach(b => { b.disabled = !n; });
+    const onPage = items.filter(q => state.selected.has(q.key)).length;
+    $('checkAll').checked = items.length > 0 && onPage === items.length;
+    $('checkAll').indeterminate = onPage > 0 && onPage < items.length;
+  }
+
+  async function rateKeys(keys, oordeel) {
+    if (state.busy || !keys.length) return;
+    state.busy = true;
+    const byKey = new Map(state.all.map(q => [q.key, q]));
+    const results = await Promise.all(keys.map(key => {
+      const had = state.mine.get(key);
+      const q = byKey.get(key);
+      if (!had || (q && status(q) === 'herkeur')) countToday();
+      const labels = [...(state.rowTags.get(key) || (q ? startTags(q) : new Set()))];
+      return persist(key, { oordeel, opmerking: had?.opmerking || '', op: new Date().toISOString(), gok: had?.gok ?? null, labels }, true);
+    }));
+    state.busy = false;
+    keys.forEach(k => { state.selected.delete(k); state.rowTags.delete(k); });
+    const failed = results.filter(Boolean);
+    if (failed.length) toast(`${failed.length} niet in de database opgeslagen (wel in deze browser): ${failed[0].message}`, true);
+    else if (keys.length > 1) toast(`${keys.length} vragen: ${LABELS[oordeel].toLowerCase()}`);
+    rebuild();
+  }
+
+  function openCard(key) {
+    const i = state.queue.findIndex(q => q.key === key);
+    if (i < 0) return;
+    state.index = i;
+    state.view = 'kaart';
+    localStorage.setItem(VIEW_KEY, state.view);
+    renderView();
+    scrollTo({ top: 0 });
+  }
+
+  // ---------- acties (kaart) ----------
   async function rate(oordeel) {
     const q = state.queue[state.index];
     if (!q || state.busy) return;
@@ -197,12 +411,13 @@
       ? { oordeel, opmerking: $('cNote').value.trim(), op: new Date().toISOString(), gok: had?.gok ?? null, labels: [...state.tags] }
       : null;
     state.busy = true;
-    if (entry && !had) countToday();
-    if (entry && state.mineFilter === 'todo') { $('card').classList.add('leave'); await new Promise(r => setTimeout(r, 120)); }
+    if (entry && (!had || status(q) === 'herkeur')) countToday();
+    if (entry && state.status !== 'all') { $('card').classList.add('leave'); await new Promise(r => setTimeout(r, 120)); }
     await persist(q.key, entry);
     state.busy = false;
     if (!entry) toast('Oordeel gewist');
-    if (state.mineFilter === 'todo' && entry) rebuild();
+    const stays = state.status === 'all' || status(q) === state.status;
+    if (!stays) rebuild();
     else {
       if (entry) state.index = Math.min(state.index + 1, state.queue.length - 1);
       rebuild(state.queue[state.index]?.key);
@@ -212,10 +427,10 @@
   function toggleTag(tag) {
     const q = state.queue[state.index];
     if (!q) return;
-    state.tags.has(tag) ? state.tags.delete(tag) : state.tags.add(tag);
+    if (state.tags.has(tag)) state.tags.delete(tag); else state.tags.add(tag);
     renderTags();
     const m = state.mine.get(q.key);
-    if (m) persist(q.key, { ...m, labels: [...state.tags] });
+    if (m && status(q) !== 'herkeur') persist(q.key, { ...m, labels: [...state.tags] });
     toast(`${state.tags.has(tag) ? '+' : '–'} ${TAG_NAMES[tag]}`);
   }
 
@@ -235,6 +450,86 @@
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `netto-beoordelingen-${today()}.json` });
     a.click();
     URL.revokeObjectURL(a.href);
+  }
+
+  // ---------- tabbladen: puzzels en Daily ----------
+  function showTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    $('tabVragen').hidden = tab !== 'vragen';
+    $('tabPuzzels').hidden = tab !== 'puzzels';
+    $('tabDaily').hidden = tab !== 'daily';
+    if (tab === 'puzzels') renderPuzzles();
+    if (tab === 'daily') loadDailies();
+  }
+
+  const hit = (text, ws) => ws.every(w => text.includes(w));
+  const words = id => $(id).value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+  function threeQuestions(title, sub, items) {
+    const box = el('article', 'pz');
+    const head = el('div', 'pz-head');
+    head.append(el('b', '', title), el('span', 'muted', sub));
+    box.append(head);
+    const ol = el('ol', 'pz-qs');
+    for (const it of items) {
+      const li = el('li');
+      li.append(el('span', '', it.q || '—'), el('b', 'row-ans', it.a));
+      ol.append(li);
+    }
+    box.append(ol);
+    return box;
+  }
+
+  function renderPuzzles() {
+    const w = words('pSearch');
+    const list = state.puzzles.filter(p => hit(JSON.stringify(p).toLowerCase(), w));
+    $('pCount').textContent = `${list.length} puzzels`;
+    $('puzzles').replaceChildren(...list.map(p => {
+      const qs = (p.questions || []).map(q => ({ q: q.question_nl || q.question_en, a: `${fmt(q.answer)} ${q.unit || ''}`.trim() }));
+      return threeQuestions(p.calculation || `Puzzel ${p.number || ''}`, `${p.theme} · ${p.id || ''}`, qs);
+    }));
+    if (!list.length) $('puzzles').append(el('div', 'empty', state.puzzles.length ? 'Niets gevonden.' : 'Nog geen puzzels in de kandidaten.'));
+  }
+
+  async function loadDailies() {
+    if (state.dailies) { renderDailies(); return; }
+    if (!state.useDb) {
+      $('dailies').replaceChildren(el('div', 'empty', 'Log eerst in via Admin; de Dailies (met antwoorden) staan alleen in de database.'));
+      return;
+    }
+    $('dailies').replaceChildren(el('div', 'empty', 'Dailies laden…'));
+    const rows = [];
+    try {
+      for (let offset = 0; ; offset += 200) {
+        const { data, error } = await state.client.rpc('netto_admin_daily_all').range(offset, offset + 199);
+        if (error) throw error;
+        rows.push(...(data || []));
+        if (!data || data.length < 200) break;
+      }
+      state.dailies = rows.filter(r => r.scheduled_date).sort((a, b) => a.scheduled_date.localeCompare(b.scheduled_date));
+      renderDailies();
+    } catch (err) {
+      $('dailies').replaceChildren(el('div', 'empty', 'Dailies niet beschikbaar: ' + err.message));
+    }
+  }
+
+  function renderDailies() {
+    if (!state.dailies) return;
+    const w = words('dSearch'), when = $('dWhen').value, now = today();
+    const list = state.dailies.filter(r => (when === 'alles' || (when === 'komend' ? r.scheduled_date >= now : r.scheduled_date < now))
+      && hit(JSON.stringify(r).toLowerCase(), w));
+    if (when === 'geweest') list.reverse();
+    $('dCount').textContent = `${list.length} Dailies`;
+    $('dailies').replaceChildren(...list.slice(0, 200).map(r => {
+      const qs = [1, 2, 3].map(i => ({
+        q: r[`question_${i}`] || (i === 3 ? `antwoord 1 ${r.operator || '?'} antwoord 2` : ''),
+        a: fmt(Number(r[`true_answer_${i}`])),
+      }));
+      return threeQuestions(r.scheduled_date, `${r.daily_edition || 'Daily'}${r.status && r.status !== 'scheduled' ? ' · ' + r.status : ''}`, qs);
+    }));
+    if (list.length > 200) $('dailies').append(el('p', 'muted', `Eerste 200 van ${list.length}; zoek om te verfijnen.`));
+    if (!list.length) $('dailies').append(el('div', 'empty', 'Niets gevonden.'));
   }
 
   // ---------- kleine effecten ----------
@@ -270,11 +565,39 @@
 
   // ---------- bediening ----------
   function bind() {
-    $('catSelect').onchange = e => { state.cat = e.target.value; state.index = 0; rebuild(); };
-    $('mineSelect').onchange = e => { state.mineFilter = e.target.value; state.index = 0; rebuild(); };
-    $('modelSelect').onchange = e => { state.modelFilter = e.target.value; state.index = 0; rebuild(); };
+    const reset = () => { state.index = 0; state.page = 0; rebuild(); };
+    $('agentChips').onclick = e => {
+      const b = e.target.closest('button');
+      if (b) { state.agent = b.dataset.a; state.selected.clear(); reset(); }
+    };
+    $('mineSelect').onchange = e => { state.status = e.target.value; state.selected.clear(); reset(); };
+    $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.t); };
+    $('pSearch').oninput = renderPuzzles;
+    $('dSearch').oninput = renderDailies;
+    $('dWhen').onchange = renderDailies;
     let t;
-    $('search').oninput = e => { clearTimeout(t); t = setTimeout(() => { state.search = e.target.value.trim().toLowerCase(); state.index = 0; rebuild(); }, 150); };
+    $('search').oninput = e => { clearTimeout(t); t = setTimeout(() => { state.search = e.target.value.trim().toLowerCase(); reset(); }, 150); };
+    $('viewSeg').onclick = e => {
+      const b = e.target.closest('button');
+      if (!b || b.dataset.v === state.view) return;
+      state.view = b.dataset.v;
+      localStorage.setItem(VIEW_KEY, state.view);
+      if (state.view === 'lijst') state.page = Math.floor(state.index / state.pageSize);
+      renderView();
+    };
+    $('checkAll').onchange = e => {
+      for (const q of pageItems()) { if (e.target.checked) state.selected.add(q.key); else state.selected.delete(q.key); }
+      renderList();
+    };
+    document.querySelector('.bulk-btns').onclick = e => {
+      const b = e.target.closest('button');
+      if (b && !b.disabled) rateKeys([...state.selected], b.dataset.bulk);
+    };
+    $('pageSize').onchange = e => { state.pageSize = Number(e.target.value); state.page = 0; renderList(); };
+    const goPage = step => { state.page += step; renderList(); $('list').scrollIntoView({ block: 'start' }); };
+    $('pgPrev').onclick = () => goPage(-1);
+    $('pgNext').onclick = () => goPage(1);
+
     $('rate').onclick = e => { const b = e.target.closest('button'); if (b) rate(b.dataset.o); };
     $('labels').onclick = e => { const b = e.target.closest('button'); if (b) toggleTag(b.dataset.l); };
     $('prevBtn').onclick = () => move(-1);
@@ -282,7 +605,7 @@
     $('exportBtn').onclick = exportJson;
     $('cNote').addEventListener('change', () => {
       const q = state.queue[state.index]; const m = q && state.mine.get(q.key);
-      if (m) persist(q.key, { ...m, opmerking: $('cNote').value.trim() });
+      if (m && status(q) !== 'herkeur') persist(q.key, { ...m, opmerking: $('cNote').value.trim() });
     });
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -291,13 +614,19 @@
         return;
       }
       const key = e.key.toLowerCase();
+      if (state.tab !== 'vragen') return;
+      if (e.key === '/') { e.preventDefault(); $('search').focus(); return; }
+      if (state.view !== 'kaart') {
+        if (e.key === 'ArrowRight' && !$('pgNext').disabled) $('pgNext').click();
+        else if (e.key === 'ArrowLeft' && !$('pgPrev').disabled) $('pgPrev').click();
+        return;
+      }
       if (e.key >= '1' && e.key <= '4') rate(ORDER[Number(e.key) - 1]);
       else if (TAG_KEYS[key]) toggleTag(TAG_KEYS[key]);
       else if (key === 'n') { e.preventDefault(); $('cNote').focus(); }
       else if (e.key === '0') rate(null);
       else if (e.key === 'ArrowRight') move(1);
       else if (e.key === 'ArrowLeft') move(-1);
-      else if (e.key === '/') { e.preventDefault(); $('search').focus(); }
     });
   }
 

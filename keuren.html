@@ -3,65 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Netto · Vragen keuren</title>
+  <title>Netto · Vragenbank</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/keuren.css?v=2">
+  <link rel="stylesheet" href="css/keuren.css?v=3">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="admin.html" title="Terug naar admin">Netto<span>keuren</span></a>
-    <div class="today" title="Dagdoel">
-      <span id="todayText">0 van 25 vandaag</span>
+    <a class="brand" href="admin.html" title="Terug naar admin">Netto<span>vragenbank</span></a>
+    <nav class="tabs" id="tabs" aria-label="Onderdelen">
+      <button type="button" data-t="vragen" class="on">Vragen</button>
+      <button type="button" data-t="puzzels">Puzzels</button>
+      <button type="button" data-t="daily">Daily</button>
+    </nav>
+    <div class="today" title="Vandaag door jou bekeken">
+      <span id="todayText">0 vandaag</span>
       <div class="today-bar"><div id="todayFill"></div></div>
     </div>
-    <span class="streak" id="streak" title="Dagen op rij gekeurd">🔥 0</span>
+    <span class="streak" id="streak" title="Dagen op rij"></span>
     <span class="store" id="storeBadge" title="Waar je beoordelingen worden opgeslagen"></span>
     <button class="plain" id="exportBtn" type="button">Exporteer</button>
   </header>
 
-  <main class="wrap">
-    <div class="filters">
-      <select id="catSelect" aria-label="Categorie"></select>
-      <select id="mineSelect" aria-label="Welke vragen">
-        <option value="todo">Nog te doen</option>
-        <option value="done">Door mij gekeurd</option>
-        <option value="all">Alle vragen</option>
-      </select>
-      <select id="modelSelect" aria-label="Oordeel model">
-        <option value="goedgekeurd">Model: goedgekeurd</option>
-        <option value="afgekeurd">Model: afgekeurd</option>
-        <option value="all">Model: alles</option>
-      </select>
-      <input id="search" type="search" placeholder="Zoeken…" autocomplete="off">
-    </div>
+  <!-- ===== Vragen ===== -->
+  <div class="layout" id="tabVragen">
+    <aside class="side">
+      <div class="total">
+        <div class="total-row"><span id="totalLabel">Vragen</span><b id="totalPct">0</b></div>
+        <div class="bar big"><i id="totalFill"></i></div>
+        <small id="totalText"></small>
+      </div>
+      <ul class="cats" id="cats"></ul>
+      <p class="side-note">Balk = deel dat een agent heeft goedgekeurd.</p>
+    </aside>
 
-    <div class="empty" id="empty" hidden></div>
+    <main class="main">
+      <nav class="chips" id="agentChips" aria-label="Oordeel agent">
+        <button type="button" data-a="actief" class="on">Alles <b></b></button>
+        <button type="button" data-a="goedgekeurd">✓ Agent goedgekeurd <b></b></button>
+        <button type="button" data-a="twijfel">🤔 Agent twijfelt <b></b></button>
+        <button type="button" data-a="geen">Nog niet gekeurd <b></b></button>
+        <button type="button" data-a="afgekeurd" class="small">Afgekeurd <b></b></button>
+      </nav>
 
-    <article class="card" id="card" hidden>
-      <div class="meta">
-        <span id="cCat"></span>
-        <span class="pos" id="cPos"></span>
+      <div class="filters">
+        <div class="seg" id="viewSeg">
+          <button type="button" data-v="lijst" class="on">Lijst</button>
+          <button type="button" data-v="kaart">Kaart</button>
+        </div>
+        <select id="mineSelect" aria-label="Jouw oordeel">
+          <option value="all">👤 Jouw oordeel: maakt niet uit</option>
+          <option value="todo">👤 Nog niet door jou bekeken</option>
+          <option value="fix">👤 Aanpassen (Claude past aan)</option>
+          <option value="herkeur">👤 Aangepast, opnieuw bekijken</option>
+          <option value="klaar">👤 Door jou goed</option>
+          <option value="af">👤 Door jou afgekeurd</option>
+        </select>
+        <input id="search" type="search" placeholder="Zoeken…  /" autocomplete="off">
       </div>
 
-      <h1 class="q" id="cQ"></h1>
-      <p class="q-en" id="cQen"></p>
+      <div class="empty" id="empty" hidden></div>
 
-
-      <div id="reveal">
-        <div class="answer">
-          <div><span class="num" id="cAns"></span> <span class="unit" id="cUnit"></span></div>
-          
+      <!-- Kaart: één vraag groot, met bron -->
+      <article class="card" id="card" hidden>
+        <div class="meta">
+          <span id="cCat"></span>
+          <span class="pos" id="cPos"></span>
         </div>
+        <h1 class="q" id="cQ"></h1>
+        <p class="q-en" id="cQen"></p>
 
+        <div class="answer"><span class="num" id="cAns"></span> <span class="unit" id="cUnit"></span></div>
+        <p class="doubt" id="cDoubt" hidden></p>
+        <p class="fixed" id="cFixed" hidden></p>
         <div class="model" id="cModel"></div>
-        <details class="source">
+        <details class="source" open>
           <summary>Bron</summary>
           <blockquote id="cEvidence"></blockquote>
           <a id="cSource" target="_blank" rel="noopener noreferrer"></a>
           <p class="expl" id="cExpl"></p>
         </details>
+
+        <div class="labels" id="labels">
+          <span class="labels-title">Labels:</span>
+          <button type="button" data-l="foto">📷 Foto nodig <kbd>F</kbd></button>
+          <button type="button" data-l="stippellijn">┄ Stippellijn nodig <kbd>S</kbd></button>
+          <button type="button" data-l="te_lang">✂️ Zin korter <kbd>K</kbd></button>
+          <button type="button" data-l="herformuleren">✍️ Zin onduidelijk <kbd>Z</kbd></button>
+          <button type="button" data-l="eenheid_weg">🧹 Eenheid uit vraag <kbd>E</kbd></button>
+          <button type="button" data-l="onduidelijk">❓ Begrip onduidelijk <kbd>O</kbd></button>
+          <button type="button" data-l="bron">🔎 Bron twijfelachtig <kbd>B</kbd></button>
+        </div>
 
         <div class="rate" id="rate">
           <button type="button" data-o="afgekeurd" class="r-af">Afkeuren <kbd>1</kbd></button>
@@ -69,31 +102,69 @@
           <button type="button" data-o="goed" class="r-goed">Goed <kbd>3</kbd></button>
           <button type="button" data-o="fantastisch" class="r-fan">Fantastisch <kbd>4</kbd></button>
         </div>
-
-        <div class="labels" id="labels">
-          <span class="labels-title">Eerst aanvinken, dan oordeel:</span>
-          <button type="button" data-l="foto">📷 Foto nodig <kbd>F</kbd></button>
-          <button type="button" data-l="stippellijn">┄ Stippellijn nodig <kbd>S</kbd></button>
-          <button type="button" data-l="te_lang">✂️ Zin korter <kbd>K</kbd></button>
-          <button type="button" data-l="onduidelijk">❓ Begrip onduidelijk <kbd>O</kbd></button>
-          <button type="button" data-l="bron">🔎 Bron twijfelachtig <kbd>B</kbd></button>
-        </div>
-
         <input class="note" id="cNote" type="text" maxlength="1000" placeholder="Opmerking (optioneel) · N">
-      </div>
 
-      <div class="nav">
-        <button type="button" class="plain" id="prevBtn">← Vorige</button>
-        <span class="mine" id="cMine"></span>
-        <button type="button" class="plain" id="nextBtn">Overslaan →</button>
-      </div>
-    </article>
+        <div class="nav">
+          <button type="button" class="plain" id="prevBtn">← Vorige</button>
+          <span class="mine" id="cMine"></span>
+          <button type="button" class="plain" id="nextBtn">Volgende →</button>
+        </div>
+      </article>
 
-    <p class="keys"><kbd>1</kbd>–<kbd>4</kbd> oordeel · <kbd>F</kbd> <kbd>S</kbd> <kbd>K</kbd> <kbd>O</kbd> <kbd>B</kbd> labels · <kbd>←</kbd> <kbd>→</kbd> bladeren · <kbd>0</kbd> wissen</p>
+      <!-- Lijst: veel vragen op één pagina -->
+      <section class="list" id="list" hidden>
+        <div class="bulk">
+          <label class="check-all"><input type="checkbox" id="checkAll"> Hele pagina</label>
+          <span class="sel" id="selCount">0 geselecteerd</span>
+          <div class="bulk-btns">
+            <button type="button" data-bulk="afgekeurd" class="r-af">✕ Afkeuren</button>
+            <button type="button" data-bulk="oke" class="r-ok">~ Oké</button>
+            <button type="button" data-bulk="goed" class="r-goed">✓ Goed</button>
+            <button type="button" data-bulk="fantastisch" class="r-fan">★ Fantastisch</button>
+          </div>
+          <select id="pageSize" aria-label="Aantal per pagina">
+            <option value="10">10 per pagina</option>
+            <option value="25" selected>25 per pagina</option>
+            <option value="50">50 per pagina</option>
+          </select>
+        </div>
+        <ol class="rows" id="rows"></ol>
+        <div class="pager">
+          <button type="button" class="plain" id="pgPrev">← Vorige</button>
+          <span id="pgText"></span>
+          <button type="button" class="plain" id="pgNext">Volgende →</button>
+        </div>
+      </section>
+
+      <p class="keys" id="keys">Kaart: <kbd>1</kbd>–<kbd>4</kbd> oordeel · <kbd>F</kbd> <kbd>S</kbd> <kbd>K</kbd> <kbd>Z</kbd> <kbd>E</kbd> <kbd>O</kbd> <kbd>B</kbd> labels · <kbd>←</kbd> <kbd>→</kbd> bladeren · <kbd>0</kbd> wissen</p>
+    </main>
+  </div>
+
+  <!-- ===== Puzzels ===== -->
+  <main class="page" id="tabPuzzels" hidden>
+    <div class="filters">
+      <input id="pSearch" type="search" placeholder="Zoek in puzzels…" autocomplete="off">
+      <span class="muted" id="pCount"></span>
+    </div>
+    <div class="cards" id="puzzles"></div>
+  </main>
+
+  <!-- ===== Daily ===== -->
+  <main class="page" id="tabDaily" hidden>
+    <div class="filters">
+      <select id="dWhen" aria-label="Welke Dailies">
+        <option value="komend">Komende Dailies</option>
+        <option value="geweest">Geweest</option>
+        <option value="alles">Alles</option>
+      </select>
+      <input id="dSearch" type="search" placeholder="Zoek in Dailies…" autocomplete="off">
+      <span class="muted" id="dCount"></span>
+    </div>
+    <div class="cards" id="dailies"></div>
   </main>
 
   <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="toast" id="toast" hidden></div>
-  <script src="js/keuren.js?v=3"></script>
+  <script src="js/keuren.js?v=4"></script>
 </body>
 </html>
