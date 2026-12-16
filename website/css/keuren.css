@@ -121,7 +121,7 @@ kbd {
 .expl { color: var(--muted); margin: 8px 0 0; }
 .expl:empty { display: none; }
 
-.rate { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 20px; }
+.rate { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 8px; margin-top: 20px; }
 .rate button, .bulk-btns button, .row-rate button {
   display: flex; justify-content: center; align-items: center; gap: 8px;
   border: 1.5px solid var(--line); background: #fff; border-radius: 11px; font-weight: 650;
@@ -211,7 +211,7 @@ kbd {
 }
 .row-tags button:hover { border-color: #cfc8bb; color: var(--ink); }
 .row-tags button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-.row-rate { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.row-rate { display: grid; grid-template-columns: 1fr 1fr auto; gap: 4px; }
 .row-rate button { padding: 6px 10px; font-size: 12.5px; border-radius: 10px; justify-content: flex-start; white-space: nowrap; }
 .row-rate .r-af { background: #fdf6f4; } .row-rate .r-goed { background: #f4faf6; } .row-rate .r-fan { background: #fdf9ef; }
 .row-rate .r-af.on { background: var(--af); color: #fff; border-color: var(--af); }
@@ -305,7 +305,7 @@ kbd {
   .rate { grid-template-columns: 1fr 1fr; }
   .rate kbd, .labels kbd, .keys { display: none; }
   .row { grid-template-columns: minmax(0, 1fr); }
-  .row-rate { grid-template-columns: repeat(4, auto); justify-content: start; }
+  .row-rate { grid-template-columns: repeat(5, auto); justify-content: start; }
   .tabs { order: 2; }
   .chips-gap { display: none; }
   .bulk { top: 92px; }
@@ -354,5 +354,15 @@ kbd {
 .hint b { font-weight: 700; }
 .r-twijfel { color: var(--doubt); }
 .r-twijfel:hover, .r-twijfel.on { border-color: #d9930b; background: #fff4e0; }
-.row-rate .wide { grid-column: 1 / -1; justify-content: center; background: #fffaf0; }
+/* twijfel: klein vlaggetje naast de vier oordelen */
+.row-rate .side { grid-column: 3; grid-row: 1 / span 2; justify-content: center; padding: 4px 7px; font-size: 15px; background: #fffaf0; }
+.rate .r-twijfel { padding: 12px 12px; font-size: 13px; }
+/* de route van een vraag als één rij stappen */
+.route { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 3px; border-radius: 99px; background: #f1eee8; }
+.route i { font-style: normal; color: #a39c8f; font-size: 13px; }
 .row-rate .r-twijfel.on { background: #c27c00; color: #fff; border-color: #c27c00; }
+.tl-final { color: #3b4a8c; font-weight: 650; }
+@media (max-width: 900px) {
+  .row-rate .side { grid-column: auto; grid-row: auto; }
+  .route { border-radius: 16px; }
+}
