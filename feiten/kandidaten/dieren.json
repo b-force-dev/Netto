@@ -58,8 +58,8 @@
     },
     {
       "id": "dier-002",
-      "question_en": "What is the average gestation period of a dog, in days?",
-      "question_nl": "Wat is de gemiddelde draagtijd van een hond, in dagen?",
+      "question_en": "How many days is a dog pregnant on average?",
+      "question_nl": "Hoeveel dagen is een hond gemiddeld drachtig?",
       "answer": 63,
       "unit": "days",
       "category": "gestation",
@@ -73,9 +73,43 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Dogs bear their litters roughly 58 to 68 days after fertilization, with an average of 63 days, although the length of gestation can vary.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Het gemiddelde van 63 dagen wordt met zoveel woorden in de bron genoemd; de ruwe marge 58-68 staat er los van.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt.",
+          "op": "2026-12-16T20:24:41Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T20:24:41Z",
+        "aanpassing": "zin korter gemaakt"
+      },
+      "vorige_vraag": {
+        "nl": "Wat is de gemiddelde draagtijd van een hond, in dagen?",
+        "en": "What is the average gestation period of a dog, in days?",
+        "herschreven_op": "2026-12-16T20:24:41Z"
       }
     },
     {
@@ -97,7 +131,25 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Mooie, concrete meting bij een oud dier; het getal is geen schatting en staat exact in de bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: beetje random, maar zit hier iets achters?",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Er zit wel iets achter: voor zover ik weet was dit Sarah, een cheeta die in 2012 de 100 meter in 5,95 seconden liep. Maar de bron noemt haar naam en dat verhaal niet, dus de vraag blijft een los getal. En je hebt al een betere versie van hetzelfde: 'de hoogste betrouwbaar gemeten snelheid van een cheeta' (104 km/u). Twee cheetavragen met bijna hetzelfde antwoord is te veel.",
+          "op": "2026-12-16T20:24:41Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: beetje random, maar zit hier iets achters?",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -251,7 +303,29 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Exact getal in de bron; de vraag is eenduidig.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T20:24:41Z",
+          "voor": {
+            "oordeel": "oke",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -315,9 +389,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The pronghorn is the fastest land mammal in the Americas, with running speeds up to 55 mph (88.5 km/h).",
         "bron_geopend": true,
-        "plezier": 2,
+        "plezier": 5,
         "opmerking": "'up to 55 mph' mag, want 55 is niet rond. De bron noemt verder 35 mph voor 4 mijl en 42 mph voor 1 mijl, dus de topsnelheid hangt wel af van de afstand. Metrisch gemaakt (Claude, 13-12): bronmaat omgerekend en afgerond op een heel getal. Onbekend onderwerp (eigenaar, 13-12): in Daily/Puzzels alleen met stippellijn-uitleg (vraagBegrippen in js/core.js) of een foto van het ding; anders alleen Race/Live.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T20:24:41Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "en": "How fast can a pronghorn run, in miles per hour?",
@@ -519,9 +615,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "With the ability to run at 70 km/h, they are the fastest birds on land.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De bron (Ostrich) zegt 'run at 70 km/h' zonder 'about'. Op de pagina Common ostrich staat wel 'up to about 70 km/h'.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T20:24:41Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "en": "How fast can an ostrich run, in km/h?",
@@ -531,8 +649,8 @@
     },
     {
       "id": "dier-018",
-      "question_en": "How long is an ostrich egg, in centimetres?",
-      "question_nl": "Hoe lang is een struisvogelei, in centimeters?",
+      "question_en": "How many centimetres long is an ostrich egg?",
+      "question_nl": "Hoeveel centimeter lang is een struisvogelei?",
       "answer": 15,
       "unit": "cm",
       "category": "eggs",
@@ -546,9 +664,43 @@
         "oordeel": "goedgekeurd",
         "brongetal": "on average they are 15 cm long, 13 cm wide, and weigh 1.4 kg, over 20 times the weight of a chicken's egg",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De bron noemt 15 cm als gemiddelde lengte; 15 is geen rond getal.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt.",
+          "op": "2026-12-16T20:24:41Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T20:24:41Z",
+        "aanpassing": "zin korter gemaakt"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang is een struisvogelei, in centimeters?",
+        "en": "How long is an ostrich egg, in centimetres?",
+        "herschreven_op": "2026-12-16T20:24:41Z"
       }
     },
     {
@@ -628,8 +780,8 @@
     },
     {
       "id": "dier-021",
-      "question_en": "How old was the oldest blue whale whose age was determined, in years?",
-      "question_nl": "Hoe oud was de oudste blauwe vinvis waarvan de leeftijd is bepaald, in jaren?",
+      "question_en": "How old was the oldest blue whale ever measured?",
+      "question_nl": "Hoe oud was de oudste blauwe vinvis ooit gemeten?",
       "answer": 110,
       "unit": "years",
       "category": "zoo_pets",
@@ -643,9 +795,43 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The oldest blue whale discovered using this method was found to be 110 years old.",
         "bron_geopend": true,
-        "plezier": 2,
+        "plezier": 5,
         "opmerking": "Exact in de bron. Let op: het is een record ('oudste tot nu toe'), dus in theorie kan het getal later veranderen.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt.",
+          "op": "2026-12-16T20:24:41Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T20:24:41Z",
+        "aanpassing": "zin korter gemaakt"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe oud was de oudste blauwe vinvis waarvan de leeftijd is bepaald, in jaren?",
+        "en": "How old was the oldest blue whale whose age was determined, in years?",
+        "herschreven_op": "2026-12-16T20:24:41Z"
       }
     },
     {
@@ -665,9 +851,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The pereon consists of seven segments, each with a single pair of legs, resulting in 14 legs in total.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Exact getal in de bron; de vraag is eenduidig.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T20:24:41Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -711,7 +919,29 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Exact in de bron; een verrassend korte draagtijd voor zo'n groot dier.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T20:24:41Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
