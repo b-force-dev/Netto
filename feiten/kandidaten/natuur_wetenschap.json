@@ -198,7 +198,12 @@
           "eens": true,
           "oordeel": "goed",
           "tekst": "Klopt. De bron zegt 'up to 800 km per hour' en de vraag zegt 'kan halen', dat past.",
-          "op": "2026-12-16T16:20:15Z"
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
         }
       }
     },
@@ -407,7 +412,12 @@
           "eens": true,
           "oordeel": "goed",
           "tekst": "Eens. 'In Zuid-Amerika' staat erbij, er is een stippellijn met uitleg en ik heb hem gemerkt voor een foto.",
-          "op": "2026-12-16T16:20:15Z"
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "oke",
+            "opmerking": "kennen mensen de iguacauwatervallen, plaatje nodig",
+            "labels": []
+          }
         },
         "definitief": false
       },
@@ -611,7 +621,14 @@
           "eens": true,
           "oordeel": "goed",
           "tekst": "Eens. Niet iedereen kent hem, maar 'waterval in de Verenigde Staten' plus de stippellijn is genoeg om te schatten.",
-          "op": "2026-12-16T16:20:15Z"
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "ik weet iet of yosemite falls bekend genoeg zijn",
+            "labels": [
+              "onduidelijk"
+            ]
+          }
         },
         "definitief": false
       },
@@ -939,7 +956,12 @@
           "eens": false,
           "oordeel": "twijfel",
           "tekst": "Ik twijfel: het getal is omstreden. Wikipedia noemt 486 km/u, een andere lijst 484, en na een herberekening 517. In 2024 is bij een tornado in Iowa zelfs meer gemeten. Leuke vraag, maar het antwoord staat niet vast.",
-          "op": "2026-12-16T16:20:15Z"
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
         }
       }
     },
@@ -1374,7 +1396,12 @@
           "eens": true,
           "oordeel": "goed",
           "tekst": "Klopt. De bron zegt 'approximately 180 liters', maar 180 liter is het vaste getal uit elk biologieboek.",
-          "op": "2026-12-16T16:20:15Z"
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
         }
       }
     },

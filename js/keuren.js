@@ -40,7 +40,7 @@
     all: [], puzzles: [], dailies: null, tab: 'vragen', mine: new Map(), cat: '', bak: 'alles', search: '',
     queue: [], index: 0, client: null, useDb: false, tags: new Set(), busy: false,
     view: localStorage.getItem(VIEW_KEY) === 'kaart' ? 'kaart' : 'lijst', offset: 0, frozen: null, pageSize: 25,
-    rowTags: new Map(),
+    rowTags: new Map(), resend: [],
   };
 
   // ---------- dagteller en streak ----------
@@ -77,9 +77,33 @@
     const { data: rows, error } = await state.client.rpc('netto_keur_lijst');
     if (error) { console.warn('Database niet beschikbaar:', error.message); return false; }
     for (const r of rows || []) {
-      state.mine.set(r.vraag_id, { oordeel: r.oordeel, opmerking: r.opmerking || '', op: r.beoordeeld_op, gok: r.gok ?? null, labels: r.labels || [] });
+      const row = { oordeel: r.oordeel, opmerking: r.opmerking || '', op: r.beoordeeld_op, gok: r.gok ?? null, labels: r.labels || [] };
+      // Staat er in deze browser iets nieuwers dat niet is aangekomen (database
+      // even weg)? Dan wint dat en sturen we het zo opnieuw.
+      const local = state.mine.get(r.vraag_id);
+      const same = local && local.oordeel === row.oordeel && (local.opmerking || '') === row.opmerking && (local.labels || []).join() === row.labels.join();
+      if (local && !same && stamp(local.op) > stamp(row.op) + 60000) { state.resend.push(r.vraag_id); continue; }
+      state.mine.set(r.vraag_id, row);
     }
     return true;
+  }
+
+  // Eenmalig per browser: vragen die je vóór 17-12-2026 definitief maakte,
+  // krijgen het merkteken 'definitief' (eerder leidden we dat af uit tijden).
+  const MIGRATE_KEY = 'netto-keuren-definitief-merk';
+  async function afterLoad() {
+    for (const key of state.resend.splice(0)) {
+      if (state.mine.has(key)) await persist(key, state.mine.get(key), true);
+    }
+    if (!state.useDb || localStorage.getItem(MIGRATE_KEY)) return;
+    const until = stamp('2026-12-17T04:00:00Z');
+    for (const q of state.all) {
+      const m = state.mine.get(q.key), rv = reviewAt(q);
+      if (hasVerdict(m) && m.oordeel !== 'afgekeurd' && !isDone(m) && !ask(m) && rv && stamp(m.op) > rv && stamp(m.op) < until) {
+        await persist(q.key, { ...m, opmerking: DONE }, true);
+      }
+    }
+    localStorage.setItem(MIGRATE_KEY, '1');
   }
 
   async function persist(key, entry, quiet = false) {
@@ -157,7 +181,10 @@
     const h = s => { let x = seed; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 2654435761) >>> 0; return x; };
     return [...items].sort((a, b) => h(a.key) - h(b.key));
   }
-  const modelVerdict = q => (q.keuring?.oordeel || '').startsWith('goedgekeurd') ? 'goedgekeurd' : (q.keuring?.oordeel || 'geen');
+  // Het oordeel van de agent zelf. Na het verwerken van jouw oordeel staat dat
+  // in keuring.model_oordeel; keuring.oordeel is dan jouw oordeel.
+  const agentRaw = q => { const k = q.keuring || {}; return (k.model_oordeel ? k.model_oordeel.oordeel : k.oordeel) || ''; };
+  const modelVerdict = q => agentRaw(q).startsWith('goedgekeurd') ? 'goedgekeurd' : (agentRaw(q) || 'geen');
   const doubt = q => { const t = q.keuring?.twijfel; return t ? (typeof t === 'string' ? t : 'geen reden opgegeven') : ''; };
   // Wat Claude van de vraag vindt nadat jij hem bekeken hebt:
   // keuring.claude_mening = { oordeel: goed|twijfel|afkeuren, eens, tekst, op }.
@@ -183,16 +210,36 @@
   const hasVerdict = m => !!m && m.oordeel !== 'opmerking';
   const stamp = t => (t ? new Date(t).getTime() || 0 : 0);
   const reviewAt = q => Math.max(stamp(q.keuring?.claude_mening?.op), stamp(q.keuring?.aangepast_op));
+  // Merktekens in het opmerkingenveld (de database heeft er geen eigen veld voor).
+  const DONE = '✅ definitief';
+  const DOUBT = '🤔 twijfel';
+  const isDone = m => hasVerdict(m) && m.oordeel !== 'afgekeurd' && (m.opmerking || '').startsWith(DONE);
+  // Twijfel mag samen met een oordeel: "Goed, maar ik weet het niet zeker".
+  const isDoubt = m => !!m && m.oordeel !== 'afgekeurd' && (m.opmerking || '').startsWith(DOUBT);
+  // De opmerking zoals je hem ziet (zonder 'definitief') en wat jij zelf typte.
+  const shownNote = m => { const t = m?.opmerking || ''; return t.startsWith(DONE) ? '' : t; };
+  const userText = m => { const t = shownNote(m); return t.startsWith(DOUBT) ? t.slice(DOUBT.length).replace(/^( opnieuw)?:?\s*/, '') : t; };
+  // Wat jij aan Claude vraagt: je opmerking plus de aanpas-labels. Leeg = niets te doen.
+  const ask = m => [shownNote(m), ...(m?.labels || []).filter(l => FIX_TAGS.has(l)).sort()].join('|');
+  // Claude schrijft bij een review op welke versie van jouw oordeel hij zag
+  // (claude_mening.voor). Verander jij daarna je opmerking of labels, of keur je
+  // af, dan telt die review niet meer. Zo hangt er niets af van klokken.
   function status(q) {
     const m = state.mine.get(q.key);
     if (!m) return 'todo';
     const rv = reviewAt(q);
-    if (rv && stamp(m.op) < rv) return 'herkeur';
-    if (hasVerdict(m) && m.oordeel === 'afgekeurd') return 'af';
-    // Een aanpas-label of een opmerking stuurt de vraag (opnieuw) naar Claude.
-    const needsFix = (m.labels || []).some(l => FIX_TAGS.has(l)) || !!m.opmerking;
-    if (!hasVerdict(m) && !needsFix) return rv ? 'herkeur' : 'todo';
-    return hasVerdict(m) && rv && !needsFix ? 'klaar' : 'fix';
+    const older = stamp(m.op) < rv;
+    if (isDone(m)) return older ? 'herkeur' : 'klaar';
+    const no = m.oordeel === 'afgekeurd';
+    const cm = q.keuring?.claude_mening;
+    const snap = cm?.voor && stamp(cm.op) >= rv ? cm.voor : null;
+    const seen = !!rv && (snap
+      ? no === (snap.oordeel === 'afgekeurd') && (!ask(m) || ask(m) === ask(snap))
+      : older || (!no && !ask(m)));
+    if (seen) return 'herkeur';
+    if (no) return 'af';
+    // Een oordeel, aanpas-label of opmerking: de vraag ligt bij Claude.
+    return hasVerdict(m) || ask(m) ? 'fix' : 'todo';
   }
   const inFinal = q => status(q) === 'herkeur' && claudeVerdict(q) === 'goed';
   const claudeNo = q => status(q) === 'herkeur' && claudeVerdict(q) !== 'goed';
@@ -203,7 +250,7 @@
   function changeKind(q) {
     if (q.keuring?.aangepast_op) return 'eigenaar';
     if (q.vorige_vraag) return 'herschreven';
-    if (q.keuring?.oordeel === 'goedgekeurd_na_aanpassing') return 'keuring';
+    if (agentRaw(q) === 'goedgekeurd_na_aanpassing') return 'keuring';
     return '';
   }
   const oldText = q => q.vorige_vraag?.nl || q.keuring?.oud?.question_nl || '';
@@ -238,7 +285,7 @@
     const m = state.mine.get(q.key);
     if (isDoubt(m)) return '🤔 Jij twijfelt · bij Claude';
     const todo = (m.labels || []).filter(l => FIX_TAGS.has(l)).map(l => TAG_NAMES[l]);
-    if (m.opmerking) todo.push('opmerking');
+    if (shownNote(m)) todo.push('opmerking');
     return STATUS_NAMES.fix + (todo.length ? `: ${todo.join(', ')}` : '');
   };
   const matches = q => {
@@ -362,9 +409,10 @@
     fillDetails(q);
 
     const again = status(q) === 'herkeur';
-    document.querySelectorAll('#rate button').forEach(b => b.classList.toggle('on', !again && mine?.oordeel === b.dataset.o));
+    document.querySelectorAll('#rate button').forEach(b => b.classList.toggle('on',
+      !again && (b.dataset.o === 'twijfel' ? isDoubt(mine) : mine?.oordeel === b.dataset.o)));
     renderTags();
-    $('cNote').value = again ? '' : mine?.opmerking || '';
+    $('cNote').value = again ? '' : userText(mine);
     $('cMine').textContent = mine && status(q) !== 'todo' ? statusText(q) : '';
   }
 
@@ -376,8 +424,7 @@
 
   function agentText(q) {
     // Het oordeel van de agent zelf (na verwerken staat dat in model_oordeel).
-    const k = q.keuring || {};
-    const own = k.model_oordeel?.oordeel ?? k.oordeel;
+    const own = agentRaw(q);
     if (!own) return { text: 'Agent: nog niet gekeurd', cls: 'pill' };
     const ok = String(own).startsWith('goedgekeurd');
     // Heb jij al geoordeeld, dan telt jouw oordeel; dat van de agent staat er klein bij.
@@ -423,7 +470,7 @@
       if (q.vorige_vraag?.answer != null && q.vorige_vraag.answer !== q.answer) line('Antwoord', `${fmt(q.vorige_vraag.answer)} → ${fmt(q.answer)}`);
       if (k.aanpassing) line('Wat', k.aanpassing);
       const said = state.mine.get(q.key);
-      if (status(q) === 'herkeur' && said?.opmerking) line('Jij zei', said.opmerking);
+      if (status(q) === 'herkeur' && shownNote(said)) line('Jij zei', shownNote(said));
       const o = opinionEl(q, 'span');
       if (o) $('cFixed').append(o);
     }
@@ -484,12 +531,12 @@
       if (k.aanpassing) sub.append(el('span', 'row-fixed', k.aanpassing));
       if (showChange && oldText(q)) sub.append(el('span', 'row-was', oldText(q)));
       if (op?.tekst) sub.append(el('span', 'row-mening ' + (claudeVerdict(q) === 'goed' ? 'm-ok' : 'm-twijfel'), op.tekst));
-      if (mine?.opmerking) sub.append(el('span', 'row-comment', (again ? 'Jij zei: ' : '') + mine.opmerking));
+      if (shownNote(mine)) sub.append(el('span', 'row-comment', (again ? 'Jij zei: ' : '') + shownNote(mine)));
       body.append(sub);
 
       const tagBox = el('div', 'row-tags');
       const note = Object.assign(document.createElement('input'), {
-        type: 'text', className: 'row-note', value: again ? '' : mine?.opmerking || '', maxLength: 1000, placeholder: '💬 Opmerking… (Enter)',
+        type: 'text', className: 'row-note', value: again ? '' : userText(mine), maxLength: 1000, placeholder: '💬 Opmerking… (Enter)',
       });
       for (const [tag, name] of Object.entries(TAG_NAMES)) {
         const b = el('button', tags.has(tag) ? 'on' : '', name);
@@ -503,9 +550,12 @@
         tagBox.append(b);
       }
       note.onchange = async () => {
+        const was = status(q);
         await saveExtra(q, note.value.trim(), [...tags]);
-        toast(note.value.trim() ? 'Opmerking bewaard' : 'Opmerking gewist');
-        rebuild();
+        const moved = status(q) === 'fix' && (was === 'herkeur' || was === 'klaar');
+        toast(moved ? 'Opmerking bewaard: de vraag gaat terug naar Claude' : note.value.trim() ? 'Opmerking bewaard' : 'Opmerking gewist');
+        // Even wachten: een klik op een knop in dezelfde rij mag niet verloren gaan.
+        setTimeout(() => { if (!typing()) rebuild(); }, 300);
       };
       tagBox.append(note);
       body.append(tagBox);
@@ -568,7 +618,7 @@
       const oordeel = hasVerdict(had) && had.oordeel !== 'afgekeurd' ? had.oordeel : 'goed';
       const labels = [...(state.rowTags.get(key) || startTags(byKey.get(key)))].filter(l => !FIX_TAGS.has(l));
       countToday();
-      return persist(key, { oordeel, opmerking: '', op: new Date().toISOString(), gok: had?.gok ?? null, labels }, true);
+      return persist(key, { oordeel, opmerking: DONE, op: new Date().toISOString(), gok: had?.gok ?? null, labels }, true);
     }));
     state.busy = false;
     keys.forEach(k => state.rowTags.delete(k));
@@ -578,36 +628,53 @@
     rebuild();
   }
 
-  // Twijfel: geen oordeel van jou, de vraag gaat naar Claude.
-  const DOUBT = '🤔 twijfel';
-  const isDoubt = m => !!m && m.oordeel === 'opmerking' && (m.opmerking || '').startsWith(DOUBT);
+  // Twijfel: een vlaggetje naast je oordeel (of zonder oordeel). Claude kijkt
+  // dan echt naar de vraag. Nog een keer klikken haalt de twijfel weer weg.
+  const withDoubt = text => DOUBT + (text ? `: ${text}` : '');
   async function doubtIt(q, text, labels) {
     const had = state.mine.get(q.key);
-    const extra = text && !text.startsWith(DOUBT) ? `: ${text}` : '';
-    if (!hasVerdict(had)) countToday();
-    await persist(q.key, { oordeel: 'opmerking', opmerking: DOUBT + extra, op: new Date().toISOString(), gok: had?.gok ?? null, labels });
+    const st = status(q);
+    const answered = st === 'herkeur' || st === 'klaar';
+    const oordeel = hasVerdict(had) && had.oordeel !== 'afgekeurd' ? had.oordeel : 'opmerking';
+    let entry;
+    if (isDoubt(had) && !answered) {
+      // twijfel uit: je oordeel en je tekst blijven
+      entry = oordeel !== 'opmerking' || text || labels.length || reviewAt(q)
+        ? { oordeel, opmerking: text, op: new Date().toISOString(), gok: had?.gok ?? null, labels } : null;
+    } else {
+      let note = withDoubt(text);
+      // Claude heeft al op precies deze twijfel gereageerd: maak er een nieuwe vraag van.
+      if (answered && note === (q.keuring?.claude_mening?.voor?.opmerking || '')) note = DOUBT + ' opnieuw' + (text ? `: ${text}` : '');
+      if (!hasVerdict(had)) countToday();
+      entry = { oordeel, opmerking: note, op: new Date().toISOString(), gok: had?.gok ?? null, labels };
+    }
+    const on = !!entry && isDoubt(entry);
+    await persist(q.key, entry);
     state.rowTags.delete(q.key);
-    toast('🤔 Twijfel: Claude kijkt ernaar');
-    if (state.view === 'kaart' && state.bak === 'alles') state.index = Math.min(state.index + 1, state.queue.length - 1);
-    rebuild(state.view === 'kaart' ? state.queue[state.index]?.key : undefined);
+    toast(on ? '🤔 Twijfel: Claude kijkt ernaar' : 'Twijfel weg');
+    // Kaart: de vraag blijft staan, zodat je er nog een oordeel bij kunt geven.
+    if (state.view === 'kaart') { render(false); renderNews(); return; }
+    rebuild();
   }
 
-  // Uit Definitief terug naar Final selection: het oordeel vervalt.
+  // Uit Definitief terug naar Final selection; je oordeel (zoals Fantastisch) blijft.
   async function sendBack(q) {
     const had = state.mine.get(q.key);
-    await persist(q.key, { oordeel: 'opmerking', opmerking: '', op: new Date().toISOString(), gok: had?.gok ?? null, labels: (had?.labels || []).filter(l => !FIX_TAGS.has(l)) });
+    await persist(q.key, { oordeel: had?.oordeel || 'opmerking', opmerking: '', op: new Date().toISOString(), gok: had?.gok ?? null, labels: (had?.labels || []).filter(l => !FIX_TAGS.has(l)) });
     state.rowTags.delete(q.key);
     toast('Terug naar Final selection');
     rebuild();
   }
 
   // Review aanvragen: Claude leest het exportbestand uit je Downloads.
+  // Welke vragen wachten op Claude, en met welke vraag van jou erbij.
+  const waitingSig = () => state.all.filter(q => status(q) === 'fix')
+    .map(q => { const m = state.mine.get(q.key); return `${q.key}=${m.oordeel}|${ask(m)}`; }).sort().join('\n');
   function requestReview() {
-    const n = state.all.filter(q => status(q) === 'fix').length;
     exportJson();
-    localStorage.setItem(ASK_KEY, JSON.stringify({ op: new Date().toISOString(), n }));
+    localStorage.setItem(ASK_KEY, JSON.stringify({ op: new Date().toISOString(), sig: waitingSig() }));
     renderNews();
-    toast('Bestand gedownload. Zeg in de chat tegen Claude: review');
+    toast('Bestand gedownload. Claude pakt het op (of typ in de chat: review)');
   }
 
   async function rateKeys(keys, oordeel) {
@@ -620,7 +687,9 @@
       if (!hasVerdict(had) || (q && status(q) === 'herkeur')) countToday();
       const labels = [...(state.rowTags.get(key) || (q ? startTags(q) : new Set()))];
       const again = q && status(q) === 'herkeur';
-      return persist(key, { oordeel, opmerking: again ? '' : had?.opmerking || '', op: new Date().toISOString(), gok: had?.gok ?? null, labels }, true);
+      // Je opmerking en je twijfel blijven staan (behalve als je afkeurt).
+      const note = again ? '' : oordeel === 'afgekeurd' ? userText(had) : shownNote(had);
+      return persist(key, { oordeel, opmerking: note, op: new Date().toISOString(), gok: had?.gok ?? null, labels }, true);
     }));
     state.busy = false;
     keys.forEach(k => state.rowTags.delete(k));
@@ -633,11 +702,14 @@
   // 'opmerking'-regel, zodat niets verloren gaat.
   async function saveExtra(q, opmerking, labels) {
     const m = state.mine.get(q.key);
-    const again = status(q) === 'herkeur';
+    const fixes = labels.some(l => FIX_TAGS.has(l));
+    // Merktekens blijven staan: 'definitief' zolang je niets nieuws vraagt, 'twijfel' altijd.
+    if (isDone(m) && !opmerking && !fixes) opmerking = DONE;
+    else if (isDoubt(m)) opmerking = withDoubt(opmerking);
     let entry;
-    if (hasVerdict(m) && !again) entry = { ...m, opmerking, labels };
+    if (hasVerdict(m)) entry = { ...m, opmerking, labels };
     else if (opmerking || labels.length) entry = { oordeel: 'opmerking', opmerking, labels, op: new Date().toISOString(), gok: m?.gok ?? null };
-    else if (m && !hasVerdict(m)) entry = reviewAt(q) ? { ...m, opmerking: '', labels: [] } : null;
+    else if (m) entry = reviewAt(q) ? { ...m, opmerking: '', labels: [] } : null;
     else return null;
     if (m && entry && m.oordeel === entry.oordeel && (m.opmerking || '') === opmerking
       && (m.labels || []).join() === labels.join()) return null;
@@ -645,7 +717,14 @@
   }
 
   function openCard(key) {
-    const i = state.queue.findIndex(q => q.key === key);
+    let i = state.queue.findIndex(q => q.key === key);
+    // De vraag is al uit deze bak (net beoordeeld): zoek hem in Alles of Afgekeurd.
+    for (const bak of ['alles', 'afgekeurd']) {
+      if (i >= 0) break;
+      state.bak = bak;
+      rebuild();
+      i = state.queue.findIndex(q => q.key === key);
+    }
     if (i < 0) return;
     state.index = i;
     state.view = 'kaart';
@@ -659,15 +738,25 @@
     const q = state.queue[state.index];
     if (!q || state.busy) return;
     const had = state.mine.get(q.key);
-    const entry = oordeel
-      ? { oordeel, opmerking: $('cNote').value.trim(), op: new Date().toISOString(), gok: had?.gok ?? null, labels: [...state.tags] }
-      : null;
+    const st = status(q);
+    if (!oordeel && st === 'klaar') { sendBack(q); return; }
+    if (!oordeel && st === 'herkeur') { toast('Claude heeft al gekeken: kies een oordeel of ✕ afkeuren'); return; }
+    let text = $('cNote').value.trim();
+    const labels = [...state.tags];
+    // Na de review van Claude is jouw oordeel meteen definitief, behalve als je
+    // iets nieuws vraagt (opmerking of aanpas-label): dan gaat hij terug naar Claude.
+    const final = !!oordeel && oordeel !== 'afgekeurd' && (st === 'herkeur' || st === 'klaar') && !text && !labels.some(l => FIX_TAGS.has(l));
+    if (final) text = DONE;
+    else if (isDoubt(had) && st !== 'herkeur' && oordeel && oordeel !== 'afgekeurd') text = withDoubt(text);
+    const entry = oordeel ? { oordeel, opmerking: text, op: new Date().toISOString(), gok: had?.gok ?? null, labels } : null;
     state.busy = true;
-    if (entry && (!hasVerdict(had) || status(q) === 'herkeur')) countToday();
+    if (entry && (!hasVerdict(had) || st === 'herkeur')) countToday();
     if (entry && (state.bak !== 'alles' || oordeel === 'afgekeurd')) { $('card').classList.add('leave'); await new Promise(r => setTimeout(r, 120)); }
     await persist(q.key, entry);
     state.busy = false;
     if (!entry) toast('Oordeel gewist');
+    else if (final && st === 'herkeur') toast('Definitief ✅');
+    else if (st === 'herkeur' && oordeel !== 'afgekeurd') toast('Terug naar Claude met je opmerking');
     const stays = bakOk(q);
     if (!stays) rebuild();
     else {
@@ -806,20 +895,26 @@
     let asked = null;
     try { asked = JSON.parse(localStorage.getItem(ASK_KEY) || 'null'); } catch { /* leeg */ }
     $('ask').hidden = !waiting;
-    const done = asked && asked.n === waiting;
+    const done = !!asked && asked.sig === waitingSig();
     $('askText').textContent = done
-      ? `Review aangevraagd om ${new Date(asked.op).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })} voor ${waiting} ${waiting === 1 ? 'vraag' : 'vragen'}. Zeg in de chat tegen Claude: review.`
+      ? `Review aangevraagd om ${new Date(asked.op).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })} voor ${waiting} ${waiting === 1 ? 'vraag' : 'vragen'}. Claude is ermee bezig (staat de chat niet open, typ dan: review).`
       : `${waiting} ${waiting === 1 ? 'vraag ligt' : 'vragen liggen'} klaar voor Claude.`;
     $('askBtn').textContent = done ? 'Opnieuw aanvragen' : '📨 Vraag review aan';
   }
 
   // Elke 10 minuten opnieuw kijken of er iets is aangepast (alleen als het tabblad open staat).
+  const typing = () => !!document.activeElement?.matches?.('.row-note, #cNote');
   async function refresh() {
     if (document.hidden || state.busy) return;
+    // Niet verversen terwijl je een opmerking typt; even later opnieuw proberen.
+    if (typing()) { setTimeout(refresh, 20000); return; }
     try {
       const before = fresh().length;
       state.puzzles = [];
-      state.all = await loadQuestions();
+      const all = await loadQuestions();
+      if (typing() || state.busy) return;
+      state.all = all;
+      state.rowTags.clear();
       const byKey = new Map(state.all.map(q => [q.key, q]));
       if (state.frozen) state.frozen = state.frozen.map(q => byKey.get(q.key) || q);
       rebuild(state.queue[state.index]?.key);
@@ -958,6 +1053,7 @@
       badge.textContent = db ? 'Bewaard in database' : 'Alleen in deze browser';
       badge.classList.toggle('local', !db);
       badge.title = db ? 'Ingelogd als admin; oordelen gaan naar Supabase.' : 'Niet ingelogd: oordelen blijven in deze browser. Log in via Admin.';
+      await afterLoad();
       rebuild();
       setInterval(refresh, REFRESH_MS);
     } catch (err) {

@@ -232,7 +232,12 @@
           "eens": true,
           "oordeel": "goed",
           "tekst": "Klopt: 1281 meter.",
-          "op": "2026-12-16T16:20:15Z"
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
         }
       }
     },
@@ -406,7 +411,14 @@
           "eens": true,
           "oordeel": "goed",
           "tekst": "Klopt: 1025 meter. Stippellijn met uitleg bij 'Kaspische Zee' toegevoegd.",
-          "op": "2026-12-16T16:20:15Z"
+          "op": "2026-12-16T16:20:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
         }
       },
       "uitleg_of_foto": true
