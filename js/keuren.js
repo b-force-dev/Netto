@@ -236,6 +236,7 @@
     if (s === 'herkeur') return { goed: '⭐ Final selection', twijfel: '⚠️ Claude twijfelt', afkeuren: '🤖 Claude zou afkeuren' }[claudeVerdict(q)];
     if (s !== 'fix') return STATUS_NAMES[s];
     const m = state.mine.get(q.key);
+    if (isDoubt(m)) return '🤔 Jij twijfelt · bij Claude';
     const todo = (m.labels || []).filter(l => FIX_TAGS.has(l)).map(l => TAG_NAMES[l]);
     if (m.opmerking) todo.push('opmerking');
     return STATUS_NAMES.fix + (todo.length ? `: ${todo.join(', ')}` : '');
@@ -528,6 +529,7 @@
         btn('r-af', '✕ Afkeuren', () => rateKeys([q.key], 'afgekeurd'));
       } else {
         for (const o of ORDER) btn(RATE_CLASS[o] + (mine?.oordeel === o ? ' on' : ''), `${SHORT[o]} ${LABELS[o]}`, () => rateKeys([q.key], o));
+        btn('r-twijfel wide' + (isDoubt(mine) ? ' on' : ''), '🤔 Twijfel', () => doubtIt(q, note.value.trim(), [...tags]), 'Je weet het niet zeker: Claude kijkt ernaar');
       }
       li.append(body, rateBox);
       return li;
@@ -574,6 +576,20 @@
     if (failed.length) toast(`${failed.length} niet in de database opgeslagen (wel in deze browser): ${failed[0].message}`, true);
     else toast(keys.length > 1 ? `${keys.length} vragen definitief ✅` : 'Definitief ✅');
     rebuild();
+  }
+
+  // Twijfel: geen oordeel van jou, de vraag gaat naar Claude.
+  const DOUBT = '🤔 twijfel';
+  const isDoubt = m => !!m && m.oordeel === 'opmerking' && (m.opmerking || '').startsWith(DOUBT);
+  async function doubtIt(q, text, labels) {
+    const had = state.mine.get(q.key);
+    const extra = text && !text.startsWith(DOUBT) ? `: ${text}` : '';
+    if (!hasVerdict(had)) countToday();
+    await persist(q.key, { oordeel: 'opmerking', opmerking: DOUBT + extra, op: new Date().toISOString(), gok: had?.gok ?? null, labels });
+    state.rowTags.delete(q.key);
+    toast('🤔 Twijfel: Claude kijkt ernaar');
+    if (state.view === 'kaart' && state.bak === 'alles') state.index = Math.min(state.index + 1, state.queue.length - 1);
+    rebuild(state.view === 'kaart' ? state.queue[state.index]?.key : undefined);
   }
 
   // Uit Definitief terug naar Final selection: het oordeel vervalt.
@@ -879,7 +895,12 @@
     $('pgPrev').onclick = () => goPage(-1);
     $('pgNext').onclick = () => goPage(1);
 
-    $('rate').onclick = e => { const b = e.target.closest('button'); if (b) rate(b.dataset.o); };
+    $('rate').onclick = e => {
+      const b = e.target.closest('button');
+      const q = state.queue[state.index];
+      if (!b || !q) return;
+      if (b.dataset.o === 'twijfel') doubtIt(q, $('cNote').value.trim(), [...state.tags]); else rate(b.dataset.o);
+    };
     $('labels').onclick = e => { const b = e.target.closest('button'); if (b) toggleTag(b.dataset.l); };
     $('prevBtn').onclick = () => move(-1);
     $('nextBtn').onclick = () => move(1);
@@ -916,6 +937,7 @@
         return;
       }
       if (e.key >= '1' && e.key <= '4') rate(ORDER[Number(e.key) - 1]);
+      else if (e.key === '5' && state.queue[state.index]) doubtIt(state.queue[state.index], $('cNote').value.trim(), [...state.tags]);
       else if (TAG_KEYS[key]) toggleTag(TAG_KEYS[key]);
       else if (key === 'n') { e.preventDefault(); $('cNote').focus(); }
       else if (e.key === '0') rate(null);

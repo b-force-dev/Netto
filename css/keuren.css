@@ -121,7 +121,7 @@ kbd {
 .expl { color: var(--muted); margin: 8px 0 0; }
 .expl:empty { display: none; }
 
-.rate { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+.rate { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 20px; }
 .rate button, .bulk-btns button, .row-rate button {
   display: flex; justify-content: center; align-items: center; gap: 8px;
   border: 1.5px solid var(--line); background: #fff; border-radius: 11px; font-weight: 650;
@@ -352,3 +352,7 @@ kbd {
 .chips button.warn:not(.on) b { color: var(--doubt); }
 .chips button.warn.on { background: #c27c00; border-color: #c27c00; }
 .hint b { font-weight: 700; }
+.r-twijfel { color: var(--doubt); }
+.r-twijfel:hover, .r-twijfel.on { border-color: #d9930b; background: #fff4e0; }
+.row-rate .wide { grid-column: 1 / -1; justify-content: center; background: #fffaf0; }
+.row-rate .r-twijfel.on { background: #c27c00; color: #fff; border-color: #c27c00; }
