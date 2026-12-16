@@ -326,3 +326,12 @@ kbd {
 .chips button.fin:not(.on) { border-color: #b9dcc6; color: var(--goed); background: #f1f8f4; font-weight: 650; }
 .chips button.fin:not(.on) b { color: var(--goed); }
 .chips button.fin.on { background: var(--goed); border-color: var(--goed); }
+
+/* stippellijn: begrip met uitleg (zoals in het spel) */
+.begrip { position: relative; text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--accent); cursor: help; }
+.begrip:hover::after {
+  content: attr(data-tip); position: absolute; left: 0; top: calc(100% + 8px); z-index: 6; width: max-content; max-width: 280px;
+  padding: 10px 13px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 400; line-height: 1.4;
+  letter-spacing: 0; text-align: left; white-space: normal; box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
+.pill.p-quiet { background: none; color: var(--muted); font-weight: 400; padding-left: 0; }

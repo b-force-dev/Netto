@@ -169,13 +169,19 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "afgekeurd",
+          "oordeel": "oke",
           "opmerking": "Slecht voor mensen die niet nederlands zijn",
           "op": "2026-12-16",
           "gok": 1902,
           "labels": [
             "alleen_nl"
           ]
+        },
+        "aangepast_op": "2026-12-16T16:01:39Z",
+        "aanpassing": "niet meer afgekeurd; staat nu als \"Alleen NL\"",
+        "claude_mening": {
+          "eens": true,
+          "tekst": "Eens. Voor Nederlanders een prima vraag, voor de rest van de wereld niet."
         }
       },
       "alleen_nl": true

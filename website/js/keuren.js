@@ -108,7 +108,45 @@
       if (!Array.isArray(d) && Array.isArray(d.puzzles)) state.puzzles.push(...d.puzzles.map(p => ({ ...p, theme, file: f.name })));
       return qs.map(q => ({ ...q, file: f.name, theme, key: `${f.name.replace(/\.json$/, '')}/${q.id}` }));
     }));
+    // Begrippen met een stippellijn (zelfde idee als in het spel).
+    try {
+      const b = await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/feiten/begrippen.json`).then(r => r.json());
+      setTerms(Array.isArray(b?.begrippen) ? b.begrippen : []);
+    } catch { setTerms([]); }
     return parts.flat();
+  }
+
+  // ---------- stippellijn: begrip met uitleg ----------
+  let termRe = null;
+  const termTips = new Map();
+  function setTerms(list) {
+    termTips.clear();
+    const names = [];
+    for (const b of list) {
+      for (const t of [b.term, ...(b.aliassen || [])]) {
+        if (typeof t === 'string' && t.trim()) { termTips.set(t.toLowerCase(), b.nl || b.en || ''); names.push(t); }
+      }
+    }
+    names.sort((a, b) => b.length - a.length);
+    const esc = names.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    termRe = esc.length ? new RegExp('(?<![\\p{L}\\p{N}_])(' + esc.join('|') + ')(?![\\p{L}\\p{N}_])', 'giu') : null;
+  }
+  // Zet de tekst in een element; herkende begrippen krijgen een stippellijn.
+  function setQuestionText(node, text) {
+    node.replaceChildren();
+    if (!termRe) { node.textContent = text; return false; }
+    let last = 0, found = false;
+    for (const m of text.matchAll(termRe)) {
+      node.append(text.slice(last, m.index));
+      const span = el('span', 'begrip', m[0]);
+      span.dataset.tip = termTips.get(m[0].toLowerCase()) || '';
+      span.title = span.dataset.tip;
+      node.append(span);
+      last = m.index + m[0].length;
+      found = true;
+    }
+    node.append(text.slice(last));
+    return found;
   }
 
   // ---------- filteren ----------
@@ -186,6 +224,7 @@
   const statusText = q => {
     const s = status(q);
     if (s === 'klaar') return isFinal(q) ? '✅ Definitief' : '👤 Jij: goed';
+    if (s === 'af') return '✕ Door jou afgekeurd';
     if (s !== 'fix') return STATUS_NAMES[s];
     const m = state.mine.get(q.key);
     const todo = (m.labels || []).filter(l => FIX_TAGS.has(l)).map(l => TAG_NAMES[l]);
@@ -304,7 +343,7 @@
     if (animate) { void card.offsetWidth; card.classList.add('enter'); }
     $('cCat').textContent = `${themeIcon(q.theme)} ${q.theme}`;
     $('cPos').textContent = `${state.index + 1} / ${state.queue.length}`;
-    $('cQ').textContent = q.question_nl || q.question_en;
+    setQuestionText($('cQ'), q.question_nl || q.question_en);
     $('cQen').textContent = q.question_nl ? q.question_en : '';
 
     const mine = state.mine.get(q.key);
@@ -325,10 +364,15 @@
   }
 
   function agentText(q) {
+    // Het oordeel van de agent zelf (na verwerken staat dat in model_oordeel).
     const k = q.keuring || {};
-    if (!k.oordeel) return { text: 'Agent: nog niet gekeurd', cls: 'pill' };
-    const v = modelVerdict(q);
-    return { text: `Agent: ${k.oordeel.replace(/_/g, ' ')}`, cls: 'pill ' + (v === 'goedgekeurd' ? 'p-ok' : v === 'afgekeurd' ? 'p-no' : '') };
+    const own = k.model_oordeel?.oordeel ?? k.oordeel;
+    if (!own) return { text: 'Agent: nog niet gekeurd', cls: 'pill' };
+    const ok = String(own).startsWith('goedgekeurd');
+    // Heb jij al geoordeeld, dan telt jouw oordeel; dat van de agent staat er klein bij.
+    const st = status(q);
+    if (st === 'klaar' || st === 'af' || st === 'fix') return { text: `agent vond: ${ok ? 'goed' : 'afgekeurd'}`, cls: 'pill p-quiet' };
+    return { text: ok ? 'Agent: goedgekeurd' : 'Agent: afgekeurd', cls: 'pill ' + (ok ? 'p-ok' : 'p-no') };
   }
 
   function renderTags() {
@@ -405,8 +449,8 @@
       const body = el('div', 'row-body');
       const head = el('div', 'row-head');
       const agent = agentText(q);
-      head.append(el('span', agent.cls, agent.text));
       if (mine && st !== 'todo' && st !== 'herkeur') head.append(el('span', `pill st st-${st}`, statusText(q)));
+      head.append(el('span', agent.cls, agent.text));
       const kind = changeKind(q);
       const showChange = kind === 'eigenaar' || (kind && state.bak === 'herschreven');
       if (showChange) head.append(el('span', `pill p-chg chg-${kind}`, CHANGE_NAMES[kind]));
@@ -418,7 +462,8 @@
       if (!state.cat) head.append(el('span', 'row-theme', `${themeIcon(q.theme)} ${q.theme}`));
       body.append(head);
 
-      const qText = el('button', 'row-q', q.question_nl || q.question_en);
+      const qText = el('button', 'row-q');
+      setQuestionText(qText, q.question_nl || q.question_en);
       qText.type = 'button';
       qText.title = 'Open als kaart (met bron)';
       qText.onclick = () => openCard(q.key);
