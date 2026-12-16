@@ -1,0 +1,802 @@
+{
+  "theme": "Technologie",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 32 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr558",
+      "question_en": "In what year was the first commercial hard drive introduced?",
+      "question_nl": "In welk jaar werd de eerste commerciële harde schijf geïntroduceerd?",
+      "answer": 1956,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De eerste schijven waren onderdeel van grote computers.",
+      "source_url": "https://www.ibm.com/history/storage",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "IBM kondigde de schijf in 1956 aan bij de RAMAC-computer.",
+      "herkomst": {
+        "catalog_id": "text-87506c7b8a3a1ec3",
+        "plekken": [
+          "breinkrakers:bk-89",
+          "library:2e9c39b8-e0de-556b-be0c-6c5d86be8ae2",
+          "race:pool-014",
+          "vragen/vragen_review_compleet.xlsx#Vragen!549"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "announced in 1956",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/History_of_hard_disk_drives"
+      },
+      "explanation_nl": "IBM kondigde de schijf in 1956 aan bij de RAMAC-computer. (en.wikipedia.org)",
+      "explanation_en": "IBM announced the drive in 1956 with its RAMAC computer. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1466",
+      "question_en": "In what year was Microsoft Word first released?",
+      "question_nl": "In welk jaar werd Microsoft Word voor het eerst uitgebracht?",
+      "answer": 1983,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Word bestond al vóór Windows.",
+      "source_url": "https://en.wikipedia.org/wiki/Microsoft_Word",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Word verscheen op 25 oktober 1983.",
+      "herkomst": {
+        "catalog_id": "text-893637be4d90cafb",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1367"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "October 25, 1983",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Word verscheen op 25 oktober 1983. (en.wikipedia.org)",
+      "explanation_en": "Word debuted on 25 October 1983. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1453",
+      "question_en": "How many bits are in a byte?",
+      "question_nl": "Hoeveel bits bevat een byte?",
+      "answer": 8,
+      "unit": "bits",
+      "category": "Technologie",
+      "why_uncertain": "Bits en bytes worden makkelijk verwisseld.",
+      "source_url": "https://nl.wikipedia.org/wiki/Byte",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een standaardbyte bevat acht bits.",
+      "herkomst": {
+        "catalog_id": "text-894b31509792ad7d",
+        "plekken": [
+          "connection:d0fc27f3-194a-52d7-9346-87c56bfcfbf5",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1355"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "8 bits",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een standaardbyte bevat acht bits. (nl.wikipedia.org)",
+      "explanation_en": "A standard byte contains eight bits. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1456",
+      "question_en": "How many primary colours does the RGB colour model use?",
+      "question_nl": "Hoeveel primaire kleuren gebruikt het RGB-kleurenmodel?",
+      "answer": 3,
+      "unit": "kleuren",
+      "category": "Technologie",
+      "why_uncertain": "De afkorting verraadt het aantal.",
+      "source_url": "https://en.wikipedia.org/wiki/RGB_color_model",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het model gebruikt rood, groen en blauw.",
+      "herkomst": {
+        "catalog_id": "text-8a1e2d7497ad96f3",
+        "plekken": [
+          "library:63edab7d-a52a-52d0-b8e5-9dd016ba7031",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1358"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three colors",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De drie letters geven de drie kleuren al weg.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De drie letters geven de drie kleuren al weg. (en.wikipedia.org)",
+      "explanation_en": "The initials give away the three colours. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr419",
+      "question_en": "What is the nominal mains voltage in the Netherlands in volts?",
+      "question_nl": "Hoeveel volt is de netspanning in Nederland?",
+      "answer": 230,
+      "unit": "volt",
+      "category": "Technologie",
+      "why_uncertain": "Veel mensen herinneren zich nog de oude netspanning.",
+      "source_url": "https://nl.wikipedia.org/wiki/Netspanning",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Europese standaardspanning is 230 volt.",
+      "herkomst": {
+        "catalog_id": "text-926a014a3b2888c1",
+        "plekken": [
+          "breinkrakers:bk-100",
+          "breinkrakers:bk-172",
+          "breinkrakers:bk-42",
+          "breinkrakers:bk-99",
+          "race:pool-063",
+          "vragen/vragen_review_compleet.xlsx#Vragen!413"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "naar 230 volt",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How much volt does a standard plug socket in the Netherlands?",
+          "question_nl": "Hoeveel volt heeft een standaard stopcontact in Nederland?"
+        },
+        "alleen_nl": true
+      },
+      "explanation_nl": "De Europese standaardspanning is 230 volt. (nl.wikipedia.org)",
+      "explanation_en": "The standard European supply voltage is 230 volts. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr560",
+      "question_en": "In what year did Fessenden's Christmas Eve broadcast take place?",
+      "question_nl": "In welk jaar vond Fessendens kerstavonduitzending plaats?",
+      "answer": 1906,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De uitzending werd pas later beschreven.",
+      "source_url": "https://ethw.org/Milestones:First_Wireless_Radio_Broadcast_by_Reginald_A._Fessenden,_1906",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De IEEE Milestone dateert Fessendens uitzending op 24 december 1906; de vraag volgt expliciet die historische toeschrijving.",
+      "herkomst": {
+        "catalog_id": "text-9881e12e4ceafbaa",
+        "plekken": [
+          "breinkrakers:bk-163",
+          "vragen/vragen_review_compleet.xlsx#Vragen!551"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Christmas Eve 1906",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het verslag over kerstavond 1906 is omstreden.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Reginald_Fessenden"
+      },
+      "explanation_nl": "Het verslag over kerstavond 1906 is omstreden. (en.wikipedia.org)",
+      "explanation_en": "The account of the Christmas Eve 1906 broadcast is disputed. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr93",
+      "question_en": "In which year was the telephone line between Paris and Brussels completed and tested?",
+      "question_nl": "In welk jaar werd de telefoonlijn tussen Parijs en Brussel voltooid en getest?",
+      "answer": 1887,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Verschillende hoofdsteden kregen op andere momenten verbinding.",
+      "source_url": "https://history.state.gov/historicaldocuments/frus1887/papers",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Amerikaanse diplomatieke correspondentie uit februari 1887 meldt de voltooiing en geslaagde beproeving van de lijn Parijs–Brussel.",
+      "herkomst": {
+        "catalog_id": "text-9b57a24e06ef419b",
+        "plekken": [
+          "race:pool-013",
+          "vragen/vragen_review_compleet.xlsx#Vragen!93"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 1892. De eerste internationale telefoonlijn opende op 24 februari 1887 tussen Parijs en Brussel. De onderzeese verbinding Londen-Parijs volgde in 1891."
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "For the Year 1887",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron vermeldt het jaar 1887, maar deze lokale verbinding is te specialistisch.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron vermeldt het jaar 1887, maar deze lokale verbinding is te specialistisch. (history.state.gov)",
+      "explanation_en": "The document covers 1887, but this particular connection is too obscure. (history.state.gov)"
+    },
+    {
+      "id": "oud-nr546",
+      "question_en": "How many thousand searches per second did Google process in 2024?",
+      "question_nl": "Hoeveel duizend zoekopdrachten per seconde verwerkte Google in 2024?",
+      "answer": 99,
+      "unit": "duizend zoekopdrachten",
+      "category": "Technologie",
+      "why_uncertain": "Het zoekvolume schommelt voortdurend.",
+      "source_url": "https://www.mediafederation.org.au/images/Educational-Guidelines/mfaguide/MFA_2024_TheMFAGuide_V1_200524.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De raming is 99.000 zoekopdrachten per seconde.",
+      "herkomst": {
+        "catalog_id": "text-9b88b2973f7b7130",
+        "plekken": [
+          "breinkrakers:bk-57",
+          "race:pool-096",
+          "vragen/vragen_review_compleet.xlsx#Vragen!537"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "approximately 99,000 search queries every second",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De raming is 99.000 zoekopdrachten per seconde. (mediafederation.org.au)",
+      "explanation_en": "The estimate is 99,000 searches per second. (mediafederation.org.au)"
+    },
+    {
+      "id": "oud-nr630",
+      "question_en": "How many unique addresses are theoretically possible with Internet Protocol version 4?",
+      "question_nl": "Hoeveel unieke adressen zijn in theorie mogelijk met internetprotocol IPv4?",
+      "answer": 4294967296,
+      "unit": "adressen",
+      "category": "Technologie",
+      "why_uncertain": "Grote blokken zijn gereserveerd.",
+      "source_url": "https://en.wikipedia.org/wiki/IPv4",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "IPv4 biedt 4.294.967.296 adressen, inclusief gereserveerde blokken.",
+      "herkomst": {
+        "catalog_id": "text-a7c469af0fb556d0",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!621"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "4,294,967,296",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "",
+          "question_nl": "Hoeveel adressen kan IPv4 theoretisch bevatten?"
+        }
+      },
+      "explanation_nl": "IPv4 biedt 4.294.967.296 adressen, inclusief gereserveerde blokken. (en.wikipedia.org)",
+      "explanation_en": "IPv4 provides 4,294,967,296 addresses including reserved blocks. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1462",
+      "question_en": "What year was Amazon founded?",
+      "question_nl": "In welk jaar werd Amazon opgericht?",
+      "answer": 1994,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De webwinkel ging later open.",
+      "source_url": "https://nl.wikipedia.org/wiki/Amazon.com",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het werd in 1994 opgericht door Jeff Bezos en was een van de eerste grote bedrijven die goederen over het internet verkochten.",
+      "herkomst": {
+        "catalog_id": "text-ba7e284004e1d98d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1363"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "5 juli 1994",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oprichting op 5 juli 1994 is een los merkjaartal.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De oprichting op 5 juli 1994 is een los merkjaartal. (nl.wikipedia.org)",
+      "explanation_en": "The founding date of 5 July 1994 is brand trivia. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr552",
+      "question_en": "In what year was Microsoft Excel first released?",
+      "question_nl": "In welk jaar werd Microsoft Excel voor het eerst uitgebracht?",
+      "answer": 1985,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Excel verscheen eerst voor de Mac.",
+      "source_url": "https://nl.wikipedia.org/wiki/Microsoft_Excel",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De eerste Excel-versie verscheen op 30 september 1985.",
+      "herkomst": {
+        "catalog_id": "text-bafc5e240348a25d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!543"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "30 september 1985",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De eerste Excel-versie verscheen op 30 september 1985. (nl.wikipedia.org)",
+      "explanation_en": "The first version of Excel came out on 30 September 1985. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1470",
+      "question_en": "In what year was Sony founded?",
+      "question_nl": "In welk jaar werd Sony opgericht?",
+      "answer": 1946,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Het bedrijf had aanvankelijk een andere naam.",
+      "source_url": "https://en.wikipedia.org/wiki/Sony",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "| founded = Start date and age|df=yes|1946|5|7 Nihonbashi , Chūō, Tokyo, Japan Cite web |title=Sony Corporate History |url=https://www.sony.com/en/SonyInfo/CorporateInfo/History/company/ |access-date=3 April 2021 |website=sony.com |language=en |archive-date=2021-04-13 |archive-url=https://web.archive.org/web/2021041319",
+      "herkomst": {
+        "catalog_id": "text-c6f84b4ed7da38b8",
+        "plekken": [
+          "breinkrakers:bk-124",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1371"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Founded 7 May 1946",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oprichting op 7 mei 1946 is een los merkjaartal.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De oprichting op 7 mei 1946 is een los merkjaartal. (en.wikipedia.org)",
+      "explanation_en": "The founding date of 7 May 1946 is brand trivia. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1478",
+      "question_en": "In which year was the Osborne 1 portable computer released?",
+      "question_nl": "In welk jaar werd de draagbare computer Osborne 1 uitgebracht?",
+      "answer": 1981,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Vroege draagbare computers leken nog niet op laptops.",
+      "source_url": "https://www.computerhistory.org/brochures/osborne-computer-corporation/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De draagbare Osborne 1 verscheen in 1981.",
+      "herkomst": {
+        "catalog_id": "text-c9979220d7fea915",
+        "plekken": [
+          "breinkrakers:bk-177",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1378"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "commercially available portable computer in 1981",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De draagbare Osborne 1 verscheen in 1981. (computerhistory.org)",
+      "explanation_en": "The portable Osborne 1 came out in 1981. (computerhistory.org)"
+    },
+    {
+      "id": "oud-nr559",
+      "question_en": "In what year was the first iPhone released?",
+      "question_nl": "In welk jaar werd de eerste iPhone uitgebracht?",
+      "answer": 2007,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De releasedatum verschilde per land.",
+      "source_url": "https://nl.wikipedia.org/wiki/IPhone",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Sinds de introductie in 2007 zijn er in totaal 22 series van de iPhone verschenen, waarbij de meeste series verschillende modellen bevatten.",
+      "herkomst": {
+        "catalog_id": "text-cff691e1b90d54e6",
+        "plekken": [
+          "breinkrakers:bk-34",
+          "breinkrakers:bk-44",
+          "race:pool-125",
+          "vragen/vragen_review_compleet.xlsx#Vragen!550"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "29 juni 2007",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_31_technologie.json/oud-nr1460",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De introductie in 2007 is al gevraagd. (nl.wikipedia.org)",
+      "explanation_en": "The 2007 release is already covered. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr557",
+      "question_en": "In what year was the first commercial CD released?",
+      "question_nl": "In welk jaar werd de eerste commerciële cd uitgebracht?",
+      "answer": 1982,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De cd verscheen eerst in Japan.",
+      "source_url": "https://en.wikipedia.org/wiki/Compact_disc",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De cd verscheen in oktober 1982 in Japan en in 1983 in Europa.",
+      "herkomst": {
+        "catalog_id": "text-d4871d338e43ccfc",
+        "plekken": [
+          "breinkrakers:bk-173",
+          "library:eee48bb6-a36d-5d1c-b505-3dc5a726996b",
+          "vragen/vragen_review_compleet.xlsx#Vragen!548"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "October 1982",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De cd verscheen in oktober 1982 in Japan en in 1983 in Europa. (en.wikipedia.org)",
+      "explanation_en": "The CD debuted in Japan in October 1982 and in Europe in 1983. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1477",
+      "question_en": "In what year did IBM start selling floppy disk drives?",
+      "question_nl": "In welk jaar begon IBM met de verkoop van diskettestations?",
+      "answer": 1971,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De eerste diskettes waren groter dan latere modellen.",
+      "source_url": "https://www.ibm.com/history/floppy-disk",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "IBM begon in 1971 met de verkoop van diskettestations.",
+      "herkomst": {
+        "catalog_id": "text-d667b936d3d3d1fd",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1377"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "IBM began selling floppy disk drives in 1971",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What year was the first floppy disk introduced?",
+          "question_nl": "In welk jaar werd de eerste floppy disk geïntroduceerd?"
+        }
+      },
+      "explanation_nl": "IBM begon in 1971 met de verkoop van diskettestations. (ibm.com)",
+      "explanation_en": "IBM started selling floppy disk drives in 1971. (ibm.com)"
+    },
+    {
+      "id": "oud-nr1459",
+      "question_en": "How many pixels does a 4K UHD screen have?",
+      "question_nl": "Hoeveel pixels heeft een 4K UHD-scherm?",
+      "answer": 8300000,
+      "unit": "pixels",
+      "category": "Technologie",
+      "why_uncertain": "De naam verwijst naar de breedte en niet naar het totaal.",
+      "source_url": "https://en.wikipedia.org/wiki/4K_resolution",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "3840 bij 2160 is 8.294.400 beeldpunten.",
+      "herkomst": {
+        "catalog_id": "text-d8a8d7dc7bde12b2",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1360"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het afgeronde totaal 8.300.000 kon niet letterlijk worden bevestigd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel pixels heeft een 4K UHD-scherm ongeveer?",
+          "question_en": ""
+        }
+      },
+      "explanation_nl": "Het afgeronde totaal 8.300.000 kon niet letterlijk worden bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The rounded total of 8,300,000 could not be verified directly. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr547",
+      "question_en": "How many pixels wide is a standard 4K Ultra HD video screen?",
+      "question_nl": "Hoeveel pixels breed is een standaard 4K Ultra HD videoscherm?",
+      "answer": 3840,
+      "unit": "pixels",
+      "category": "Technologie",
+      "why_uncertain": "De naam 4K doet een ander aantal vermoeden.",
+      "source_url": "https://en.wikipedia.org/wiki/4K_resolution",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een UHD-scherm heeft 3.840 bij 2.160 pixels.",
+      "herkomst": {
+        "catalog_id": "text-da12cc4e2ccb5370",
+        "plekken": [
+          "breinkrakers:bk-199",
+          "library:fe6ba2f6-b138-5c35-a445-365b015fd53a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!538"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "3840 × 2160",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een UHD-scherm heeft 3.840 bij 2.160 pixels. (en.wikipedia.org)",
+      "explanation_en": "A UHD display measures 3,840 by 2,160 pixels. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr549",
+      "question_en": "How many hours of video material is uploaded to YouTube every minute worldwide?",
+      "question_nl": "Hoeveel uren aan videomateriaal wordt er wereldwijd elke minuut geüpload naar YouTube?",
+      "answer": 500,
+      "unit": "uur",
+      "category": "Technologie",
+      "why_uncertain": "Uploads vinden wereldwijd tegelijk plaats.",
+      "source_url": "https://en.wikipedia.org/wiki/YouTube",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "YouTube Movies & TV\nYouTube Movies & TV is a video on demand (VOD) service that offers movies and television shows for purchase or rental, depending on availability, along with a selection of movies (encompassing between 100 and 500 titles overall) that are free to stream, with interspersed ad break",
+      "herkomst": {
+        "catalog_id": "text-dcbf55f4101a96db",
+        "plekken": [
+          "breinkrakers:bk-196",
+          "breinkrakers:bk-25",
+          "vragen/vragen_review_compleet.xlsx#Vragen!540"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "more than 500 hours of video per minute",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Meer dan 500 uur is een te ronde ondergrens.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Meer dan 500 uur is een te ronde ondergrens. (en.wikipedia.org)",
+      "explanation_en": "Over 500 hours is a coarse lower bound. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1467",
+      "question_en": "What year was Microsoft founded?",
+      "question_nl": "In welk jaar werd Microsoft opgericht?",
+      "answer": 1975,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Het bedrijf bestond al vóór de opkomst van de pc.",
+      "source_url": "https://nl.wikipedia.org/wiki/Microsoft",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het bedrijf werd opgericht door Bill Gates en Paul Allen op 4 april 1975.",
+      "herkomst": {
+        "catalog_id": "text-e48ce17d16e45bda",
+        "plekken": [
+          "breinkrakers:bk-175",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1368"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Albuquerque , 1975",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oprichting in 1975 is een los merkjaartal.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De oprichting in 1975 is een los merkjaartal. (nl.wikipedia.org)",
+      "explanation_en": "The founding year of 1975 is brand trivia. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr553",
+      "question_en": "In what year was the first Android phone released?",
+      "question_nl": "In welk jaar werd de eerste Android-telefoon uitgebracht?",
+      "answer": 2008,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De eerste Android-versie en de eerste telefoon zijn verschillende mijlpalen.",
+      "source_url": "https://en.wikipedia.org/wiki/HTC_Dream",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De HTC Dream verscheen in 2008.",
+      "herkomst": {
+        "catalog_id": "text-e5568c43fec8cb30",
+        "plekken": [
+          "breinkrakers:bk-146",
+          "race:pool-062",
+          "vragen/vragen_review_compleet.xlsx#Vragen!544"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "2008 Android smartphone",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De HTC Dream verscheen in 2008. (en.wikipedia.org)",
+      "explanation_en": "The HTC Dream was released in 2008. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr556",
+      "question_en": "In what year did photography pioneer Niépce make his first camera photographs that later faded?",
+      "question_nl": "In welk jaar maakte fotografiepionier Niépce zijn eerste camerafoto’s die nog vervaagden?",
+      "answer": 1816,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De eerste beelden vervaagden en bleven niet bewaard.",
+      "source_url": "https://en.wikipedia.org/wiki/History_of_photography",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Niépce maakte in 1816 beelden op papier die later vervaagden.",
+      "herkomst": {
+        "catalog_id": "text-e9f5ab1deb301a04",
+        "plekken": [
+          "breinkrakers:bk-77",
+          "vragen/vragen_review_compleet.xlsx#Vragen!547"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "In 1816, using paper coated with silver chloride",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year did Niépce make his first non-permanent camera photos?",
+          "question_nl": "In welk jaar maakte Niépce zijn eerste niet-permanente camerafoto's?"
+        }
+      },
+      "explanation_nl": "Niépce maakte in 1816 beelden op papier die later vervaagden. (en.wikipedia.org)",
+      "explanation_en": "Niépce made images on paper in 1816 that later faded. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1469",
+      "question_en": "What year was Samsung founded?",
+      "question_nl": "In welk jaar werd Samsung opgericht?",
+      "answer": 1938,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Het bedrijf begon buiten de elektronica.",
+      "source_url": "https://en.wikipedia.org/wiki/Samsung",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Founded in 1938 by Lee Byung-chul as a trading company, Samsung diversified into various sectors, including food processing, textiles, insurance, securities, and retail, over the next three decades.",
+      "herkomst": {
+        "catalog_id": "text-f21ac23a003d464e",
+        "plekken": [
+          "breinkrakers:bk-5",
+          "race:pool-213",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1370"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Founded 1 March 1938",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oprichting op 1 maart 1938 is een los merkjaartal.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De oprichting op 1 maart 1938 is een los merkjaartal. (en.wikipedia.org)",
+      "explanation_en": "The founding date of 1 March 1938 is brand trivia. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1474",
+      "question_en": "In what year was the Intel 4004 microprocessor released?",
+      "question_nl": "In welk jaar verscheen de microprocessor Intel 4004?",
+      "answer": 1971,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De chip verscheen vóór de eerste populaire thuiscomputers.",
+      "source_url": "https://nl.wikipedia.org/wiki/Microprocessor",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Intel 4004 verscheen op 15 november 1971.",
+      "herkomst": {
+        "catalog_id": "text-f9db867972c73a93",
+        "plekken": [
+          "race:pool-174",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1374"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "uitgebracht op 15 november 1971",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the first computer developed with a microprocessor?",
+          "question_nl": "In welk jaar kwam de eerste commerciële microprocessor, de Intel 4004, uit?"
+        }
+      },
+      "explanation_nl": "De Intel 4004 verscheen op 15 november 1971. (nl.wikipedia.org)",
+      "explanation_en": "The Intel 4004 came out on 15 November 1971. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1527",
+      "question_en": "How many bits are in an IPv6 address?",
+      "question_nl": "Hoeveel bits bevat een IPv6-adres?",
+      "answer": 128,
+      "unit": "bits",
+      "category": "Technologie",
+      "why_uncertain": "De schrijfwijze verbergt soms groepen nullen.",
+      "source_url": "https://www.rfc-editor.org/rfc/rfc8200#section-3",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "IPv6 gebruikt 128 bits per adres tegenover 32 bij IPv4.",
+      "herkomst": {
+        "catalog_id": "text-fdfe0ba4138e52e8",
+        "plekken": [
+          "library:e9d60c4e-0197-5c2d-b1dc-e344fd408f40",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1465"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "128 bits",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "IPv6 gebruikt 128 bits per adres tegenover 32 bij IPv4. (rfc-editor.org)",
+      "explanation_en": "IPv6 uses 128 bits per address compared with 32 for IPv4. (rfc-editor.org)"
+    }
+  ]
+}
