@@ -6,7 +6,7 @@
   <title>Netto · Vragenbank</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/keuren.css?v=8">
+  <link rel="stylesheet" href="css/keuren.css?v=9">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -58,11 +58,15 @@
         </div>
         <nav class="chips" id="bakken" aria-label="Welke vragen">
           <button type="button" data-b="alles" class="on">Alle vragen <b></b></button>
-          <button type="button" data-b="todo">👀 Nog te bekijken <b></b></button>
-          <button type="button" data-b="fix">🔧 Bij Claude <b></b></button>
-          <button type="button" data-b="final" class="hot">⭐ Final selection <b></b></button>
-          <button type="button" data-b="nee" class="warn" data-hide-empty>⚠️ Claude twijfelt <b></b></button>
-          <button type="button" data-b="mijn" class="fin" title="Door jou definitief gemaakt nadat Claude heeft gekeken">✅ Definitief <b></b></button>
+          <span class="route" title="De route van een vraag, van links naar rechts">
+            <button type="button" data-b="todo" title="Jij hebt deze nog niet bekeken">👀 Nog te bekijken <b></b></button>
+            <i aria-hidden="true">→</i>
+            <button type="button" data-b="final" class="hot" title="Door jou gewoon goedgekeurd, of door Claude nagekeken en goed: jij maakt ze definitief">⭐ Final selection <b></b></button>
+            <i aria-hidden="true">→</i>
+            <button type="button" data-b="mijn" class="fin" title="Door jou definitief gemaakt, klaar voor het spel">✅ Definitief <b></b></button>
+          </span>
+          <button type="button" data-b="fix" title="Vragen met een label, opmerking of twijfel: die wachten op Claude (vraag een review aan)">🔧 Bij Claude <b></b></button>
+          <button type="button" data-b="nee" class="warn" data-hide-empty title="Claude heeft gekeken en twijfelt of zou afkeuren; jij beslist">⚠️ Claude twijfelt <b></b></button>
           <button type="button" data-b="twijfel" data-hide-empty>🤔 Agent twijfelt <b></b></button>
           <button type="button" data-b="geen" data-hide-empty>Nog niet gekeurd <b></b></button>
           <button type="button" data-b="nl" data-hide-empty>🇳🇱 Alleen NL <b></b></button>
@@ -70,7 +74,7 @@
           <button type="button" data-b="herschreven" class="small">Herschreven <b></b></button>
           <button type="button" data-b="afgekeurd" class="small no">Afgekeurd <b></b></button>
         </nav>
-        <p class="hint" id="hint"><b>Zo werkt het:</b> ① jij bekijkt vragen (oordeel, label of opmerking; 🤔 twijfel mag erbij) → ② 📨 je vraagt een review aan → ③ Claude kijkt naar alles waar je iets bij zette; gewoon goedgekeurd gaat vanzelf door → ④ ⭐ Final selection: jij maakt een hele pagina in één klik ✅ definitief. <button type="button" id="hintClose" aria-label="Uitleg verbergen">×</button></p>
+        <p class="hint" id="hint"><b>Zo werkt het:</b> gewoon goedkeuren = meteen in ⭐ Final selection; daar maak jij een hele pagina in één klik ✅ definitief. Zet je er een label, opmerking of 🤔 twijfel bij, dan gaat de vraag eerst 🔧 naar Claude (vraag een review aan). <button type="button" id="hintClose" aria-label="Uitleg verbergen">×</button></p>
       </div>
 
       <div class="empty" id="empty" hidden></div>
@@ -171,6 +175,6 @@
 
   <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="toast" id="toast" hidden></div>
-  <script src="js/keuren.js?v=10"></script>
+  <script src="js/keuren.js?v=11"></script>
 </body>
 </html>

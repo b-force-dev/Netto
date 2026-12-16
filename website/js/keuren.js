@@ -201,8 +201,9 @@
   }
   // De route van een vraag:
   //   todo    jij hebt hem nog niet bekeken
-  //   fix     jij hebt hem bekeken; hij ligt bij Claude (review aanvragen)
-  //   herkeur Claude heeft ernaar gekeken: Final selection, of Claude twijfelt
+  //   fix     jij vroeg iets (label, opmerking, twijfel): hij ligt bij Claude
+  //   herkeur Final selection: gewoon goedgekeurd door jou, of Claude heeft
+  //           gekeken (dan kan het ook 'Claude twijfelt' zijn)
   //   klaar   jij hebt hem daarna definitief gemaakt
   //   af      door jou afgekeurd
   // Claude kijkt = keuring.claude_mening.op of keuring.aangepast_op. Een
@@ -238,9 +239,13 @@
       : older || (!no && !ask(m)));
     if (seen) return 'herkeur';
     if (no) return 'af';
-    // Een oordeel, aanpas-label of opmerking: de vraag ligt bij Claude.
-    return hasVerdict(m) || ask(m) ? 'fix' : 'todo';
+    // Een aanpas-label, opmerking of twijfel: de vraag ligt bij Claude.
+    if (ask(m)) return 'fix';
+    // Gewoon goedgekeurd, niets te vragen: meteen naar Final selection.
+    return hasVerdict(m) ? 'herkeur' : 'todo';
   }
+  // Heeft Claude naar deze vraag gekeken (en geldt dat nog)?
+  const reviewed = q => status(q) === 'herkeur' && reviewAt(q) > 0;
   const inFinal = q => status(q) === 'herkeur' && claudeVerdict(q) === 'goed';
   const claudeNo = q => status(q) === 'herkeur' && claudeVerdict(q) !== 'goed';
 
@@ -408,7 +413,7 @@
     state.tags = startTags(q);
     fillDetails(q);
 
-    const again = status(q) === 'herkeur';
+    const again = reviewed(q);
     document.querySelectorAll('#rate button').forEach(b => b.classList.toggle('on',
       !again && (b.dataset.o === 'twijfel' ? isDoubt(mine) : mine?.oordeel === b.dataset.o)));
     renderTags();
@@ -493,7 +498,7 @@
     $('rows').replaceChildren(...items.map(q => {
       const mine = state.mine.get(q.key);
       const st = status(q);
-      const again = st === 'herkeur';
+      const again = reviewed(q);
       if (!state.rowTags.has(q.key)) state.rowTags.set(q.key, startTags(q));
       const tags = state.rowTags.get(q.key);
       const li = el('li', `row s-${st}` + (claudeNo(q) ? ' s-nee' : '') + (rejected(q) && state.bak !== 'afgekeurd' ? ' dim' : ''));
@@ -503,6 +508,7 @@
       const agent = agentText(q);
       if (mine && st !== 'todo') head.append(el('span', `pill st st-${st}` + (claudeNo(q) ? ' st-nee' : ''), statusText(q)));
       head.append(el('span', agent.cls, agent.text));
+      if ((st === 'herkeur' || st === 'klaar') && hasVerdict(mine)) head.append(el('span', 'pill p-quiet', `jij: ${LABELS[mine.oordeel].toLowerCase()}`));
       const kind = changeKind(q);
       const showChange = kind === 'eigenaar' || (kind && state.bak === 'herschreven');
       if (showChange) head.append(el('span', `pill p-chg chg-${kind}`, CHANGE_NAMES[kind]));
@@ -531,7 +537,9 @@
       if (k.aanpassing) sub.append(el('span', 'row-fixed', k.aanpassing));
       if (showChange && oldText(q)) sub.append(el('span', 'row-was', oldText(q)));
       if (op?.tekst) sub.append(el('span', 'row-mening ' + (claudeVerdict(q) === 'goed' ? 'm-ok' : 'm-twijfel'), op.tekst));
-      if (shownNote(mine)) sub.append(el('span', 'row-comment', (again ? 'Jij zei: ' : '') + shownNote(mine)));
+      // 'twijfel' staat al in het statuslabel; hier alleen wat jij typte.
+      if (userText(mine)) sub.append(el('span', 'row-comment', (again ? 'Jij zei: ' : '') + userText(mine)));
+      else if (again && isDoubt(mine)) sub.append(el('span', 'row-comment', 'Jij twijfelde'));
       body.append(sub);
 
       const tagBox = el('div', 'row-tags');
@@ -568,8 +576,8 @@
         b.onclick = fn;
         rateBox.append(b);
       };
-      if (st === 'herkeur') {
-        // Claude heeft gekeken: jij beslist.
+      if (again || (st === 'herkeur' && state.bak === 'final')) {
+        // Claude heeft gekeken, of je staat in Final selection: jij beslist.
         rateBox.classList.add('two');
         btn('r-goed big', '✅ Definitief', () => finalize([q.key]), 'Deze vraag is klaar voor het spel');
         btn('r-af', '✕ Afkeuren', () => rateKeys([q.key], 'afgekeurd'));
@@ -579,18 +587,25 @@
         btn('r-af', '✕ Afkeuren', () => rateKeys([q.key], 'afgekeurd'));
       } else {
         for (const o of ORDER) btn(RATE_CLASS[o] + (mine?.oordeel === o ? ' on' : ''), `${SHORT[o]} ${LABELS[o]}`, () => rateKeys([q.key], o));
-        btn('r-twijfel wide' + (isDoubt(mine) ? ' on' : ''), '🤔 Twijfel', () => doubtIt(q, note.value.trim(), [...tags]), 'Je weet het niet zeker: Claude kijkt ernaar');
+        btn('r-twijfel side' + (isDoubt(mine) ? ' on' : ''), '🤔', () => doubtIt(q, note.value.trim(), [...tags]),
+          'Twijfel aan/uit: je weet het niet zeker, Claude kijkt er dan echt naar. Kan samen met een oordeel.');
+        rateBox.lastChild.setAttribute('aria-label', 'Twijfel');
       }
       li.append(body, rateBox);
       return li;
     }));
     // Samenvatting: waar gaan de vragen van deze pagina heen?
-    const tally = { klaar: 0, fix: 0, af: 0, open: 0 };
-    for (const q of items) { const t = rejected(q) ? 'af' : status(q); tally[t === 'todo' || t === 'herkeur' ? 'open' : t]++; }
+    const tally = { klaar: 0, fix: 0, af: 0, open: 0, final: 0 };
+    const deciding = state.bak === 'final' || state.bak === 'nee';
+    for (const q of items) {
+      const t = rejected(q) ? 'af' : status(q);
+      tally[t === 'todo' || (t === 'herkeur' && (deciding || claudeNo(q))) ? 'open' : t === 'herkeur' ? 'final' : t]++;
+    }
     const sum = $('pgText');
     sum.replaceChildren();
     const part = (n, cls, text) => { if (n) sum.append(el('span', 'tl ' + cls, `${n} ${text}`)); };
     part(tally.klaar, 'tl-ok', 'definitief');
+    part(tally.final, 'tl-final', 'in Final selection');
     part(tally.fix, 'tl-fix', 'bij Claude');
     part(tally.af, 'tl-af', 'afgekeurd');
     part(tally.open, 'tl-open', 'nog te doen');
@@ -684,9 +699,9 @@
     const results = await Promise.all(keys.map(key => {
       const had = state.mine.get(key);
       const q = byKey.get(key);
-      if (!hasVerdict(had) || (q && status(q) === 'herkeur')) countToday();
+      if (!hasVerdict(had) || (q && reviewed(q))) countToday();
       const labels = [...(state.rowTags.get(key) || (q ? startTags(q) : new Set()))];
-      const again = q && status(q) === 'herkeur';
+      const again = q && reviewed(q);
       // Je opmerking en je twijfel blijven staan (behalve als je afkeurt).
       const note = again ? '' : oordeel === 'afgekeurd' ? userText(had) : shownNote(had);
       return persist(key, { oordeel, opmerking: note, op: new Date().toISOString(), gok: had?.gok ?? null, labels }, true);
@@ -740,23 +755,26 @@
     const had = state.mine.get(q.key);
     const st = status(q);
     if (!oordeel && st === 'klaar') { sendBack(q); return; }
-    if (!oordeel && st === 'herkeur') { toast('Claude heeft al gekeken: kies een oordeel of ✕ afkeuren'); return; }
+    const seenByClaude = reviewed(q);
+    if (!oordeel && seenByClaude) { toast('Claude heeft al gekeken: kies een oordeel of ✕ afkeuren'); return; }
     let text = $('cNote').value.trim();
     const labels = [...state.tags];
     // Na de review van Claude is jouw oordeel meteen definitief, behalve als je
     // iets nieuws vraagt (opmerking of aanpas-label): dan gaat hij terug naar Claude.
-    const final = !!oordeel && oordeel !== 'afgekeurd' && (st === 'herkeur' || st === 'klaar') && !text && !labels.some(l => FIX_TAGS.has(l));
+    const deciding = st === 'klaar' || seenByClaude || (st === 'herkeur' && state.bak === 'final');
+    const final = !!oordeel && oordeel !== 'afgekeurd' && deciding && !text && !labels.some(l => FIX_TAGS.has(l));
     if (final) text = DONE;
-    else if (isDoubt(had) && st !== 'herkeur' && oordeel && oordeel !== 'afgekeurd') text = withDoubt(text);
+    else if (isDoubt(had) && !seenByClaude && oordeel && oordeel !== 'afgekeurd') text = withDoubt(text);
     const entry = oordeel ? { oordeel, opmerking: text, op: new Date().toISOString(), gok: had?.gok ?? null, labels } : null;
     state.busy = true;
-    if (entry && (!hasVerdict(had) || st === 'herkeur')) countToday();
+    if (entry && (!hasVerdict(had) || seenByClaude)) countToday();
     if (entry && (state.bak !== 'alles' || oordeel === 'afgekeurd')) { $('card').classList.add('leave'); await new Promise(r => setTimeout(r, 120)); }
     await persist(q.key, entry);
     state.busy = false;
     if (!entry) toast('Oordeel gewist');
     else if (final && st === 'herkeur') toast('Definitief ✅');
-    else if (st === 'herkeur' && oordeel !== 'afgekeurd') toast('Terug naar Claude met je opmerking');
+    else if (seenByClaude && oordeel !== 'afgekeurd') toast('Terug naar Claude met je opmerking');
+    else if (st === 'todo' && status(q) === 'herkeur') toast('⭐ Naar Final selection');
     const stays = bakOk(q);
     if (!stays) rebuild();
     else {
@@ -874,10 +892,10 @@
 
   // ---------- melding: aangepast door Claude ----------
   const seen = () => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}'); } catch { return {}; } };
-  const fresh = () => { const sn = seen(); return state.all.filter(q => status(q) === 'herkeur' && sn[q.key] !== reviewAt(q)); };
+  const fresh = () => { const sn = seen(); return state.all.filter(q => reviewed(q) && sn[q.key] !== reviewAt(q)); };
   function markSeen() {
     const sn = seen();
-    for (const q of state.all) if (status(q) === 'herkeur') sn[q.key] = reviewAt(q);
+    for (const q of state.all) if (reviewed(q)) sn[q.key] = reviewAt(q);
     localStorage.setItem(SEEN_KEY, JSON.stringify(sn));
   }
   function renderNews() {
@@ -898,7 +916,7 @@
     const done = !!asked && asked.sig === waitingSig();
     $('askText').textContent = done
       ? `Review aangevraagd om ${new Date(asked.op).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })} voor ${waiting} ${waiting === 1 ? 'vraag' : 'vragen'}. Claude is ermee bezig (staat de chat niet open, typ dan: review).`
-      : `${waiting} ${waiting === 1 ? 'vraag ligt' : 'vragen liggen'} klaar voor Claude.`;
+      : `${waiting} ${waiting === 1 ? 'vraag met een label, opmerking of twijfel ligt' : 'vragen met een label, opmerking of twijfel liggen'} klaar voor Claude.`;
     $('askBtn').textContent = done ? 'Opnieuw aanvragen' : '📨 Vraag review aan';
   }
 
