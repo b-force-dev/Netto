@@ -6,16 +6,16 @@
   <title>Netto · Vragenbank</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/keuren.css?v=3">
+  <link rel="stylesheet" href="css/keuren.css?v=4">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <header class="top">
     <a class="brand" href="admin.html" title="Terug naar admin">Netto<span>vragenbank</span></a>
     <nav class="tabs" id="tabs" aria-label="Onderdelen">
-      <button type="button" data-t="vragen" class="on">Vragen</button>
-      <button type="button" data-t="puzzels">Puzzels</button>
-      <button type="button" data-t="daily">Daily</button>
+      <button type="button" data-t="vragen" class="on">📋 Vragen</button>
+      <button type="button" data-t="puzzels">🧩 Puzzels</button>
+      <button type="button" data-t="daily">📅 Daily</button>
     </nav>
     <div class="today" title="Vandaag door jou bekeken">
       <span id="todayText">0 vandaag</span>
@@ -39,12 +39,21 @@
     </aside>
 
     <main class="main">
+      <div class="toolbar">
+      <p class="hint" id="hint">👋 Klik op een vraag voor de bron. Ga er met je muis overheen voor labels en een opmerking (wordt meteen bewaard). Vink vragen aan om ze samen te keuren. <button type="button" id="hintClose" aria-label="Uitleg verbergen">×</button></p>
       <nav class="chips" id="agentChips" aria-label="Oordeel agent">
         <button type="button" data-a="actief" class="on">Alles <b></b></button>
         <button type="button" data-a="goedgekeurd">✓ Agent goedgekeurd <b></b></button>
         <button type="button" data-a="twijfel">🤔 Agent twijfelt <b></b></button>
         <button type="button" data-a="geen">Nog niet gekeurd <b></b></button>
         <button type="button" data-a="afgekeurd" class="small">Afgekeurd <b></b></button>
+      </nav>
+      <nav class="chips chips-extra" id="extraChips" aria-label="Aangepast en soort">
+        <span class="chips-title">Aangepast:</span>
+        <button type="button" data-x="eigenaar">na jouw opmerking <b></b></button>
+        <button type="button" data-x="herschreven">herschreven door Claude <b></b></button>
+        <button type="button" data-x="keuring">bij keuring <b></b></button>
+        <button type="button" data-x="nl" class="nl">🇳🇱 Alleen leuk voor NL <b></b></button>
       </nav>
 
       <div class="filters">
@@ -60,7 +69,8 @@
           <option value="klaar">👤 Door jou goed</option>
           <option value="af">👤 Door jou afgekeurd</option>
         </select>
-        <input id="search" type="search" placeholder="Zoeken…  /" autocomplete="off">
+        <input id="search" type="search" placeholder="🔍 Zoeken…  /" autocomplete="off">
+      </div>
       </div>
 
       <div class="empty" id="empty" hidden></div>
@@ -94,6 +104,7 @@
           <button type="button" data-l="eenheid_weg">🧹 Eenheid uit vraag <kbd>E</kbd></button>
           <button type="button" data-l="onduidelijk">❓ Begrip onduidelijk <kbd>O</kbd></button>
           <button type="button" data-l="bron">🔎 Bron twijfelachtig <kbd>B</kbd></button>
+          <button type="button" data-l="alleen_nl">🇳🇱 Alleen leuk voor NL <kbd>L</kbd></button>
         </div>
 
         <div class="rate" id="rate">
@@ -102,7 +113,7 @@
           <button type="button" data-o="goed" class="r-goed">Goed <kbd>3</kbd></button>
           <button type="button" data-o="fantastisch" class="r-fan">Fantastisch <kbd>4</kbd></button>
         </div>
-        <input class="note" id="cNote" type="text" maxlength="1000" placeholder="Opmerking (optioneel) · N">
+        <input class="note" id="cNote" type="text" maxlength="1000" placeholder="💬 Opmerking (wordt meteen bewaard) · N">
 
         <div class="nav">
           <button type="button" class="plain" id="prevBtn">← Vorige</button>
@@ -136,7 +147,7 @@
         </div>
       </section>
 
-      <p class="keys" id="keys">Kaart: <kbd>1</kbd>–<kbd>4</kbd> oordeel · <kbd>F</kbd> <kbd>S</kbd> <kbd>K</kbd> <kbd>Z</kbd> <kbd>E</kbd> <kbd>O</kbd> <kbd>B</kbd> labels · <kbd>←</kbd> <kbd>→</kbd> bladeren · <kbd>0</kbd> wissen</p>
+      <p class="keys" id="keys">Kaart: <kbd>1</kbd>–<kbd>4</kbd> oordeel · <kbd>F</kbd> <kbd>S</kbd> <kbd>K</kbd> <kbd>Z</kbd> <kbd>E</kbd> <kbd>O</kbd> <kbd>B</kbd> <kbd>L</kbd> labels · <kbd>←</kbd> <kbd>→</kbd> bladeren · <kbd>0</kbd> wissen</p>
     </main>
   </div>
 
@@ -165,6 +176,6 @@
 
   <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="toast" id="toast" hidden></div>
-  <script src="js/keuren.js?v=4"></script>
+  <script src="js/keuren.js?v=5"></script>
 </body>
 </html>

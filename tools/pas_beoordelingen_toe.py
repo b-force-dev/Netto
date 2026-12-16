@@ -7,7 +7,8 @@ afgekeurd  -> keuring.oordeel = afgekeurd
 oke        -> goedgekeurd, plezier 3
 goed       -> goedgekeurd, plezier 4
 fantastisch-> goedgekeurd, plezier 5
-Labels foto/stippellijn zetten uitleg_of_foto aan; alle labels komen in keuring.eigenaar.labels.
+opmerking  -> alleen opmerking en labels, oordeel blijft zoals het was
+Labels foto/stippellijn zetten uitleg_of_foto aan, alleen_nl zet alleen_nl aan; alle labels komen in keuring.eigenaar.labels.
 Het oordeel van de eigenaar wint altijd van dat van het model; het oude
 modeloordeel blijft bewaard in keuring.model_oordeel.
 
@@ -72,10 +73,11 @@ def main() -> int:
                 missing += 1
                 continue
             k = q.setdefault("keuring", {})
-            k.setdefault("model_oordeel", {"oordeel": k.get("oordeel"), "plezier": k.get("plezier")})
-            k["oordeel"] = "afgekeurd" if it["oordeel"] == "afgekeurd" else "goedgekeurd"
-            if it["oordeel"] in PLEZIER:
-                k["plezier"] = PLEZIER[it["oordeel"]]
+            if it["oordeel"] != "opmerking":  # alleen opmerking/labels: oordeel blijft
+                k.setdefault("model_oordeel", {"oordeel": k.get("oordeel"), "plezier": k.get("plezier")})
+                k["oordeel"] = "afgekeurd" if it["oordeel"] == "afgekeurd" else "goedgekeurd"
+                if it["oordeel"] in PLEZIER:
+                    k["plezier"] = PLEZIER[it["oordeel"]]
             k["eigenaar"] = {"oordeel": it["oordeel"], "opmerking": it.get("opmerking", ""), "op": (it.get("op") or "")[:10]}
             if it.get("gok") is not None:
                 k["eigenaar"]["gok"] = it["gok"]
@@ -84,6 +86,8 @@ def main() -> int:
                 k["eigenaar"]["labels"] = labels
             if {"foto", "stippellijn"} & set(labels):
                 q["uitleg_of_foto"] = True
+            if "alleen_nl" in labels:
+                q["alleen_nl"] = True
             changed += 1
             print(f"{it['oordeel']:>11}  {stem}/{it['id']}")
         if not args.droog:
