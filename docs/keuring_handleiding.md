@@ -70,6 +70,11 @@ Nederlander of Europeaan bekend is en een foto of uitleg nodig heeft.
 Top: een bekend ding met een verrassend getal ("Hoeveel centimeter groeit bamboe per dag?").
 Ook kleine antwoorden en bekende merken mogen (Toblerone, aantal Haribo-smaken).
 
+Afkeuren: schoolboekfeiten die je weet of niet weet, maar niet kunt schatten. De eigenaar keurde op
+16-12-2026 alle atoomnummervragen af ("Wat is het atoomnummer van koolstof?"). Hetzelfde geldt voor
+vergelijkbare vragen: aantal landen in een werelddeel, aantal ribben, aantal hoofdstukken van een
+boek. Netto is een schatspel; de speler moet kunnen redeneren naar een getal.
+
 ## Vraagregels van de eigenaar
 
 - **Antwoord = het getal in de bron.** Bron zegt 1898, dan 1898 en nooit 1900. Alleen decimalen
