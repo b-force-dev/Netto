@@ -307,7 +307,16 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Het antwoord klopt niet met de bron: de pagina noemt in de tekst ongeveer 2.300 kamers. Het getal 700 komt alleen voor in een voetnoot. Twee zo verschillende tellingen maken de vraag onbruikbaar.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-15"
+        }
       }
     },
     {
@@ -477,8 +486,8 @@
     },
     {
       "id": "pyramid-base-cm",
-      "question_en": "How long is each side of the Great Pyramid of Giza's base, in metres?",
-      "question_nl": "Hoe lang is elke zijde van de voet van de Grote Piramide van Gizeh, in meter?",
+      "question_en": "How many metres long is one side of the Great Pyramid of Giza?",
+      "question_nl": "Hoeveel meter lang is één zijde van de Grote Piramide van Gizeh?",
       "answer": 230,
       "unit": "m",
       "category": "Bouwwerken",
@@ -489,7 +498,7 @@
       "explanation_en": "Each side measures 230.3 metres; the four sides differ by no more than 20 centimetres.",
       "explanation_nl": "Elke zijde is 230,3 meter; de vier zijden verschillen onderling hooguit 20 centimeter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Base: 230.33 m (756 ft); tekst: about 230.3 metres; zijden 230.252 m, 230.454 m, 230.391 m, 230.357 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -502,7 +511,30 @@
           "unit": "cm",
           "why_uncertain": "De piramide is duizenden jaren oud; de exacte basislengte in centimeters is een verrassend precies getal.",
           "evidence_nl": "Wikipedia: basis 230,33 m, omgerekend 23.033 cm."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "aangepast_op": "2026-12-16T15:50:19Z",
+        "aanpassing": "zin korter, eenheid uit het eind",
+        "claude_mening": {
+          "eens": false,
+          "tekst": "Zin is goed, maar ik twijfel over het getal: de bron zegt 230,33 meter. 230 is dus afgerond, en dat willen we eigenlijk niet."
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang is elke zijde van de voet van de Grote Piramide van Gizeh, in meter?",
+        "en": "How long is each side of the Great Pyramid of Giza's base, in metres?",
+        "herschreven_op": "2026-12-16"
       }
     },
     {

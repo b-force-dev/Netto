@@ -641,8 +641,8 @@
     },
     {
       "id": "zheng-he-first-fleet-ships",
-      "question_en": "How many ships sailed on the first voyage of the Chinese admiral Zheng He in 1405?",
-      "question_nl": "Hoeveel schepen voeren er mee op de eerste reis van de Chinese admiraal Zheng He in 1405?",
+      "question_en": "How many ships sailed in the great Chinese treasure fleet of 1405?",
+      "question_nl": "Hoeveel schepen telde de grote Chinese schatvloot die in 1405 uitvoer?",
       "answer": 317,
       "unit": "schepen",
       "category": "Ontdekkingsreizen",
@@ -656,7 +656,30 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal staat op de pagina (één keer, met drie voetnoten). Verrassend groot; goed te schatten als je weet dat het om een hele vloot ging.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "labels": [
+            "onduidelijk"
+          ]
+        },
+        "aangepast_op": "2026-12-16T15:50:19Z",
+        "aanpassing": "onbekende naam Zheng He weggelaten; nu \"Chinese schatvloot\"",
+        "claude_mening": {
+          "eens": false,
+          "tekst": "Zin is duidelijker, maar ik twijfel of mensen de Chinese schatvloot kennen. Zonder uitleg of foto is het een gok in het donker."
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel schepen voeren er mee op de eerste reis van de Chinese admiraal Zheng He in 1405?",
+        "en": "How many ships sailed on the first voyage of the Chinese admiral Zheng He in 1405?",
+        "herschreven_op": "2026-12-16"
       }
     },
     {

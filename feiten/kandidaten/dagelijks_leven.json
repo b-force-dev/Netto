@@ -27,8 +27,8 @@
     },
     {
       "id": "quarter-reeds",
-      "question_en": "How many reeds (grooves) are on the edge of a US quarter?",
-      "question_nl": "Hoeveel groeven (reeds) heeft de rand van een Amerikaanse kwartdollar (quarter)?",
+      "question_en": "How many grooves are on the edge of a US quarter?",
+      "question_nl": "Hoeveel groeven heeft de rand van een Amerikaanse 25-centmunt?",
       "answer": 119,
       "unit": "groeven",
       "category": "Geld",
@@ -40,12 +40,35 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Edge = 119 reeds",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Exact 119 staat in de infobox. De bijna gelijke munt heeft toch een ander aantal groeven dan de dime.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "aangepast_op": "2026-12-16T15:50:19Z",
+        "aanpassing": "zin korter",
+        "claude_mening": {
+          "eens": true,
+          "tekst": "Eens met de korte zin. De munt blijft wel Amerikaans; Europeanen hebben hem zelden in handen."
+        }
       },
       "explanation_en": "A US dime has 118 grooves.",
-      "explanation_nl": "Een Amerikaans dubbeltje (dime) heeft er 118."
+      "explanation_nl": "Een Amerikaans dubbeltje (dime) heeft er 118.",
+      "vorige_vraag": {
+        "nl": "Hoeveel groeven (reeds) heeft de rand van een Amerikaanse kwartdollar (quarter)?",
+        "en": "How many reeds (grooves) are on the edge of a US quarter?",
+        "herschreven_op": "2026-12-16"
+      }
     },
     {
       "id": "gbp1-sides",

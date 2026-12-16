@@ -353,8 +353,8 @@
     },
     {
       "id": "iguazu_height",
-      "question_en": "How many meters is the longest drop of Iguazu Falls?",
-      "question_nl": "Hoeveel meter is de hoogste val van de Iguaçuwatervallen?",
+      "question_en": "How many metres high is the tallest drop of the Iguazu Falls in South America?",
+      "question_nl": "Hoeveel meter hoog is de hoogste val van de Iguazú-watervallen in Zuid-Amerika?",
       "answer": 82,
       "unit": "meter",
       "category": "berg en rivier",
@@ -364,7 +364,7 @@
       "explanation_en": "The falls vary between 60 and 82 metres in height; the longest drop is 82 metres.",
       "explanation_nl": "De watervallen zijn 60 tot 82 meter hoog; de hoogste val is 82 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Longest drop 82 metres",
         "bron_geopend": true,
         "plezier": 3,
@@ -373,7 +373,30 @@
         "oud": {
           "question_en": "How high is Iguazu Falls?",
           "question_nl": "Hoe hoog is de Iguazu Falls?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "labels": [
+            "onduidelijk"
+          ]
+        },
+        "aangepast_op": "2026-12-16T15:50:19Z",
+        "aanpassing": "uitgelegd waar de Iguazú-watervallen liggen",
+        "claude_mening": {
+          "eens": true,
+          "tekst": "Eens. Bron zegt letterlijk \"Longest drop 82 metres\"."
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter is de hoogste val van de Iguaçuwatervallen?",
+        "en": "How many meters is the longest drop of Iguazu Falls?",
+        "herschreven_op": "2026-12-16"
       }
     },
     {
@@ -529,8 +552,8 @@
     },
     {
       "id": "yosemite_falls",
-      "question_en": "How many meters is the total drop of Yosemite Falls?",
-      "question_nl": "Hoeveel meter valt het water van de Yosemite Falls in totaal naar beneden?",
+      "question_en": "How many metres high is Yosemite Falls in the United States in total?",
+      "question_nl": "Hoeveel meter hoog is de Yosemite-waterval in de Verenigde Staten in totaal?",
       "answer": 739,
       "unit": "meter",
       "category": "berg en rivier",
@@ -540,16 +563,39 @@
       "explanation_en": "From the top of the upper fall to the base of the lower fall the water drops 2,425 feet, or 739 metres.",
       "explanation_nl": "Van de top van de bovenste val tot de voet van de onderste valt het water 2.425 voet, dat is 739 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "2,425 ft (739 m)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina. Vraag verduidelijkt (totale val) en eenheid toegevoegd.",
         "gekeurd_op": "2026-12-12",
         "oud": {
           "question_en": "How high is Yosemite Falls?",
           "question_nl": "Hoe hoog is de Yosemite Falls?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "labels": [
+            "onduidelijk"
+          ]
+        },
+        "aangepast_op": "2026-12-16T15:50:19Z",
+        "aanpassing": "duidelijker: waterval in de VS, totale hoogte",
+        "claude_mening": {
+          "eens": true,
+          "tekst": "Eens. Bron: 739 m in totaal."
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter valt het water van de Yosemite Falls in totaal naar beneden?",
+        "en": "How many meters is the total drop of Yosemite Falls?",
+        "herschreven_op": "2026-12-16"
       }
     },
     {
@@ -1185,7 +1231,16 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duplicaat: staat al in puzzels/legendary/nieuwe_feiten_b.json met antwoord 4879.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-15"
+        }
       }
     },
     {
@@ -1275,12 +1330,21 @@
       "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391780/",
       "checked_on": "2026-12-12",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "around 2 m",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Getal staat op de pagina (totale lengte van het DNA in één cel). Het artikel rekent zelf preciezer: ruim 205 centimeter.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16"
+        }
       }
     },
     {
@@ -1391,7 +1455,7 @@
       "explanation_en": "In 2005 Ken Franklin recorded a falcon stooping at 389 km/h; radar tracks have never confirmed such speeds.",
       "explanation_nl": "In 2005 mat Ken Franklin een slechtvalk in duikvlucht op 389 kilometer per uur; radarmetingen hebben zulke snelheden nooit bevestigd.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "389 km/h (242 mph)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1400,13 +1464,26 @@
         "oud": {
           "question_en": "How many kilometers per hour does a peregrine falcon reach in a dive?",
           "question_nl": "Hoeveel kilometer per uur haalt een slechtvalk in duikvlucht?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "labels": [
+            "foto"
+          ]
         }
       },
       "vorige_vraag": {
         "en": "How many kilometers per hour was the highest speed ever measured for a diving peregrine falcon?",
         "nl": "Hoeveel kilometer per uur was de hoogste snelheid die ooit bij een duikende slechtvalk is gemeten?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "trees",

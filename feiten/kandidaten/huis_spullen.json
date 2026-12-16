@@ -350,7 +350,7 @@
     "explanation_en": "Guinness World Records lists 250 million units; an exact final count does not exist.",
     "explanation_nl": "Guinness World Records noemt 250 miljoen toestellen; een exacte eindtelling bestaat niet.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "goedgekeurd",
       "brongetal": "more than 250 million units; recordwaarde 250000000 unit(s) sold",
       "bron_geopend": true,
       "plezier": 4,
@@ -359,6 +359,15 @@
       "oud": {
         "question_en": "Guinness World Records lists the Nokia 1100 (2003) as the best-selling mobile phone ever, with more than how many units sold (round to millions)?",
         "question_nl": "Guinness World Records noemt de Nokia 1100 (2003) de best verkochte mobiele telefoon ooit, met meer dan hoeveel verkochte toestellen (afgerond op miljoenen)?"
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "goed",
+        "opmerking": "",
+        "op": "2026-12-16"
       }
     },
     "vorige_vraag": {

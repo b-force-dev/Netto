@@ -108,9 +108,18 @@
         "oordeel": "goedgekeurd",
         "brongetal": "He won twenty-two competitive Academy Awards from a total of fifty-nine nominations",
         "bron_geopend": true,
-        "plezier": 2,
+        "plezier": 4,
         "opmerking": "Oscaraantal is een vrij droog feit en competitief vraagt extra onderscheid.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16"
+        }
       }
     },
     {
@@ -308,7 +317,16 @@
         "bron_geopend": true,
         "plezier": 2,
         "opmerking": "De bron noemt 45 afleveringen plus twee extra Duitse tv-afleveringen; de vraag vraagt zonder afbakening naar alle uitgezonden afleveringen, dus 45 is niet eenduidig.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-15"
+        }
       }
     },
     {

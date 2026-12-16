@@ -154,7 +154,17 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-15",
+          "gok": 6000
+        }
       }
     },
     {
@@ -548,9 +558,18 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The results of an archaeological survey have found that the historic structure, comprised of a series of fortifications and built over centuries, is 21,196 kilometers long.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16"
+        }
       }
     }
   ],
