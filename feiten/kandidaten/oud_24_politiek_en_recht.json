@@ -1,0 +1,1027 @@
+{
+  "theme": "Politiek en recht",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 24 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr1253",
+      "question_en": "How many departments does Colombia have, excluding the capital district of Bogotá?",
+      "question_nl": "Hoeveel departementen heeft Colombia, zonder het hoofdstedelijke district Bogotá?",
+      "answer": 32,
+      "unit": "departementen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Bogot? heeft een afzonderlijk bestuur.",
+      "source_url": "https://en.wikipedia.org/wiki/Departments_of_Colombia",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Colombia telt sinds 1991 32 departementen.",
+      "herkomst": {
+        "catalog_id": "text-80cad7b009eb39b9",
+        "plekken": [
+          "connection:11d9b0bf-359c-5cf0-ad9d-5ad1d63cd589",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1162"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Number 32 (as of 1991)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Colombia telt sinds 1991 32 departementen. (en.wikipedia.org)",
+      "explanation_en": "Colombia has had 32 departments since 1991. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1277",
+      "question_en": "How many members does the SAARC organisation have?",
+      "question_nl": "Hoeveel leden telt de SAARC organisatie?",
+      "answer": 8,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Niet alle Aziatische landen zijn lid.",
+      "source_url": "https://www.saarc-sec.org/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De SAARC telt acht leden.",
+      "herkomst": {
+        "catalog_id": "text-82cdc7d514ed83ff",
+        "plekken": [
+          "breinkrakers:bk-22",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1185"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Eight Member States",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De acht leden zijn bevestigd, maar de afkorting SAARC is te onbekend.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/South_Asian_Association_for_Regional_Cooperation"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De acht leden zijn bevestigd, maar de afkorting SAARC is te onbekend. (en.wikipedia.org)",
+      "explanation_en": "Eight members are confirmed, but the acronym is obscure. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr426",
+      "question_en": "How many articles does the United Nations Charter contain?",
+      "question_nl": "Hoeveel artikelen bevat het Handvest van de Verenigde Naties?",
+      "answer": 111,
+      "unit": "artikelen",
+      "category": "Politiek en recht",
+      "why_uncertain": "De lengte van internationale verdragen verschilt sterk.",
+      "source_url": "https://nl.wikipedia.org/wiki/Verenigde_Naties",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het handvest telt 111 artikelen in negentien hoofdstukken.",
+      "herkomst": {
+        "catalog_id": "text-8fef8b4cabf094ed",
+        "plekken": [
+          "race:pool-068",
+          "vragen/vragen_review_compleet.xlsx#Vragen!420"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "111 articles grouped into 19 chapters",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Charter_of_the_United_Nations"
+      },
+      "explanation_nl": "Het handvest telt 111 artikelen in negentien hoofdstukken. (en.wikipedia.org)",
+      "explanation_en": "The Charter contains 111 articles in 19 chapters. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr425",
+      "question_en": "How many articles are in the French Declaration of the Rights of Man and of the Citizen?",
+      "question_nl": "Hoeveel artikelen bevat de Franse Verklaring van de Rechten van de Mens en de Burger?",
+      "answer": 17,
+      "unit": "artikelen",
+      "category": "Politiek en recht",
+      "why_uncertain": "De verklaring bevat ook een inleiding.",
+      "source_url": "https://nl.wikipedia.org/wiki/Verklaring_van_de_rechten_van_de_mens_en_de_burger",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Na de preambule volgen zeventien artikelen.",
+      "herkomst": {
+        "catalog_id": "text-91931497ba8c175f",
+        "plekken": [
+          "race:pool-162",
+          "vragen/vragen_review_compleet.xlsx#Vragen!419"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "17 artikelen",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many articles does the French Declaration of Human Rights and the Citizen contain?",
+          "question_nl": "Hoeveel artikelen bevat de Franse Verklaring van de Rechten van de Mens en de Burger?"
+        }
+      },
+      "explanation_nl": "Na de preambule volgen zeventien artikelen. (nl.wikipedia.org)",
+      "explanation_en": "The preamble is followed by 17 articles. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr177",
+      "question_en": "How many member states does the European Union have?",
+      "question_nl": "Hoeveel lidstaten telt de Europese Unie?",
+      "answer": 27,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Niet alle Europese landen zijn EU-lid.",
+      "source_url": "https://nl.wikipedia.org/wiki/Europese_Unie",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Europese Unie heeft 27 lidstaten.",
+      "herkomst": {
+        "catalog_id": "text-92a1d3b59468186b",
+        "plekken": [
+          "library:f9702261-b2e9-56bd-b372-aaabb1c4acbb",
+          "vragen/vragen_review_compleet.xlsx#Vragen!177"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Lidmaatschap 27 landen",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De Europese Unie heeft 27 lidstaten. (nl.wikipedia.org)",
+      "explanation_en": "The European Union has 27 member states. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1275",
+      "question_en": "How many members do Mercosur have a trading bloc as full members?",
+      "question_nl": "Hoeveel leden telt de Mercosur handelsblok als volwaardige leden?",
+      "answer": 4,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Schorsingen en toetredingen be?nvloeden de telling.",
+      "source_url": "https://en.wikipedia.org/wiki/Mercosur",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The EU and China maintained a nearly balanced merchandise trade with Mercosur in 2010, while the United States reaped a surplus of over US$14 billion; Mercosur, in turn, earned significant surpluses (over US$4 billion each in 2010) in its trade with Chile and Venezuela.",
+      "herkomst": {
+        "catalog_id": "text-93a5b9fd8499ffd5",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1183"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De lijst met volwaardige leden ondersteunt het oude aantal van vier niet.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De lijst met volwaardige leden ondersteunt het oude aantal van vier niet. (en.wikipedia.org)",
+      "explanation_en": "The list of full members no longer supports the old count of four. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr432",
+      "question_en": "How many founding members did NATO have in 1949?",
+      "question_nl": "Hoeveel oprichtende leden had de NAVO in 1949?",
+      "answer": 12,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Het bondgenootschap is meermaals uitgebreid.",
+      "source_url": "https://www.nato.int/cps/en/natolive/topics_52044.htm",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Twaalf landen richtten de NAVO in 1949 op.",
+      "herkomst": {
+        "catalog_id": "text-967d65f819768169",
+        "plekken": [
+          "connection:72f1c215-dffc-57ef-9cd3-f75d298fd28c",
+          "vragen/vragen_review_compleet.xlsx#Vragen!426"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "twelve founding members",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Enlargement_of_NATO"
+      },
+      "explanation_nl": "Twaalf landen richtten de NAVO in 1949 op. (en.wikipedia.org)",
+      "explanation_en": "Twelve countries founded NATO in 1949. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1272",
+      "question_en": "How many member states does the African Union have?",
+      "question_nl": "Hoeveel lidstaten telt de Afrikaanse Unie?",
+      "answer": 55,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Lidmaatschap en internationale erkenning vallen niet altijd samen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Afrikaanse_Unie",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Afrikaanse Unie telt 55 lidstaten.",
+      "herkomst": {
+        "catalog_id": "text-9f2ee7e73349e1cc",
+        "plekken": [
+          "breinkrakers:bk-16",
+          "race:pool-211",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1180"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "55 Afrikaanse staten",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many countries are members of the African Union (2024)?",
+          "question_nl": "Hoeveel landen zijn lid van de Afrikaanse Unie (2024)?"
+        }
+      },
+      "explanation_nl": "De Afrikaanse Unie telt 55 lidstaten. (nl.wikipedia.org)",
+      "explanation_en": "The African Union has 55 member states. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1289",
+      "question_en": "How many states and territories do Australia count together?",
+      "question_nl": "Hoeveel staten en territoria telt Australië samen?",
+      "answer": 8,
+      "unit": "gebieden",
+      "category": "Politiek en recht",
+      "why_uncertain": "Ook overzeese gebieden kunnen meetellen.",
+      "source_url": "https://www.australia.gov.au/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zes staten en twee territoria.",
+      "herkomst": {
+        "catalog_id": "text-a2567c5dfe88c5d4",
+        "plekken": [
+          "breinkrakers:bk-180",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1196"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het antwoord acht is zonder afbakening van de territoria niet controleerbaar.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het antwoord acht is zonder afbakening van de territoria niet controleerbaar. (australia.gov.au)",
+      "explanation_en": "The count of eight depends on which territories are included. (australia.gov.au)"
+    },
+    {
+      "id": "oud-nr1256",
+      "question_en": "How many electoral votes did Texas have in the 2024 US presidential election?",
+      "question_nl": "Hoeveel kiesmannen had Texas bij de Amerikaanse presidentsverkiezingen van 2024?",
+      "answer": 40,
+      "unit": "kiesmannen",
+      "category": "Politiek en recht",
+      "why_uncertain": "De verdeling hangt af van de volkstelling.",
+      "source_url": "https://en.wikipedia.org/wiki/United_States_Electoral_College",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Texas had in 2024 veertig kiesmannen.",
+      "herkomst": {
+        "catalog_id": "text-a2f56f7a0fd7456e",
+        "plekken": [
+          "race:pool-234",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1165"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Texas - 40 votes",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many electoral votes does Texas (2024) have?",
+          "question_nl": "Hoeveel kiesmannen heeft Texas (2024)?"
+        },
+        "bron_gezien_via": "https://www.archives.gov/electoral-college/allocation"
+      },
+      "explanation_nl": "Texas had in 2024 veertig kiesmannen. (archives.gov)",
+      "explanation_en": "Texas had 40 electoral votes in 2024. (archives.gov)"
+    },
+    {
+      "id": "oud-nr1257",
+      "question_en": "How many electoral votes does it take to win the U.S. presidential election?",
+      "question_nl": "Hoeveel kiesmannen zijn er nodig om de Amerikaanse presidentsverkiezing te winnen?",
+      "answer": 270,
+      "unit": "kiesmannen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Precies de helft geeft nog geen meerderheid.",
+      "source_url": "https://www.archives.gov/electoral-college/about",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Voor een meerderheid zijn 270 stemmen nodig.",
+      "herkomst": {
+        "catalog_id": "text-aa459d0e89b98c5d",
+        "plekken": [
+          "breinkrakers:bk-19",
+          "breinkrakers:bk-40",
+          "breinkrakers:bk-94",
+          "breinkrakers:bk-95",
+          "race:pool-035",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1166"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "A majority of 270 electoral votes",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Voor een meerderheid zijn 270 stemmen nodig. (archives.gov)",
+      "explanation_en": "A majority requires 270 electoral votes. (archives.gov)"
+    },
+    {
+      "id": "oud-nr1270",
+      "question_en": "How many countries belong to NATO in 2026?",
+      "question_nl": "Hoeveel landen zijn in 2026 lid van de NAVO?",
+      "answer": 32,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Recente toetredingen veranderden het ledental.",
+      "source_url": "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De NAVO telt 32 lidstaten.",
+      "herkomst": {
+        "catalog_id": "text-b369c5475060e39b",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1178"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was: Hoeveel landen telt de NAVO (2024)?"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "32 member countries",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many countries is NATO (2024)?",
+          "question_nl": "Hoeveel landen telt de NAVO (stand 2026)?"
+        }
+      },
+      "explanation_nl": "De NAVO telt 32 lidstaten. (nato.int)",
+      "explanation_en": "NATO has 32 member countries. (nato.int)"
+    },
+    {
+      "id": "oud-nr1265",
+      "question_en": "How many countries use the West African CFA franc?",
+      "question_nl": "Hoeveel landen gebruiken de West-Afrikaanse CFA-frank?",
+      "answer": 8,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "De Centraal-Afrikaanse variant is een andere munt.",
+      "source_url": "https://en.wikipedia.org/wiki/West_African_CFA_franc",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Acht landen gebruiken de West-Afrikaanse CFA-frank.",
+      "herkomst": {
+        "catalog_id": "text-b92bd399599d8e4e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1173"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "eight independent states",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many countries use the West African CFA franc approximately (in dozens of rounded)?",
+          "question_nl": "Hoeveel landen gebruiken de West-Afrikaanse CFA-frank?"
+        }
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "Acht landen gebruiken de West-Afrikaanse CFA-frank. (en.wikipedia.org)",
+      "explanation_en": "Eight countries use the West African CFA franc. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr928",
+      "question_en": "How many countries are members of the European Union (2024)?",
+      "question_nl": "Hoeveel landen zijn lid van de Europese Unie (2024)?",
+      "answer": 27,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "De EU is geleidelijk uitgebreid.",
+      "source_url": "https://nl.wikipedia.org/wiki/Europese_Unie",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Europese Unie (EU) is een uit 27 Europese landen bestaand statenverband.",
+      "herkomst": {
+        "catalog_id": "text-b9979bcdfd95152f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!883"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "27 landen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_24_politiek_en_recht.json/oud-nr177",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Hetzelfde ledental van 27 is al gevraagd. (nl.wikipedia.org)",
+      "explanation_en": "The same count of 27 is already covered. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr428",
+      "question_en": "How many countries are members of NATO?",
+      "question_nl": "Hoeveel landen zijn lid van de NAVO?",
+      "answer": 32,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Recente toetredingen veranderden de telling.",
+      "source_url": "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "At present, NATO has 32 member countries.",
+      "herkomst": {
+        "catalog_id": "text-c7b6cacad1617d52",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!422"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "32 member countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_24_politiek_en_recht.json/oud-nr1270",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Hetzelfde aantal van 32 is al gevraagd. (nato.int)",
+      "explanation_en": "The same count of 32 is already covered. (nato.int)"
+    },
+    {
+      "id": "oud-nr1207",
+      "question_en": "How many members does the Dutch House of Representatives have?",
+      "question_nl": "Hoeveel leden heeft de Nederlandse Tweede Kamer?",
+      "answer": 150,
+      "unit": "leden",
+      "category": "Politiek en recht",
+      "why_uncertain": "De twee Kamers verschillen in grootte.",
+      "source_url": "https://nl.wikipedia.org/wiki/Tweede_Kamer_der_Staten-Generaal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Tweede Kamer telt sinds 1956 150 leden.",
+      "herkomst": {
+        "catalog_id": "text-ce968c99e41ca4a4",
+        "plekken": [
+          "breinkrakers:bk-142",
+          "breinkrakers:bk-88",
+          "race:pool-247",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1122"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "150 (vanaf 1956)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many members has the Dutch Lower House?",
+          "question_nl": "Hoeveel leden heeft de Nederlandse Tweede Kamer?"
+        },
+        "alleen_nl": true
+      },
+      "explanation_nl": "De Tweede Kamer telt sinds 1956 150 leden. (nl.wikipedia.org)",
+      "explanation_en": "The Dutch House of Representatives has had 150 members since 1956. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr427",
+      "question_en": "How many countries hold permanent seats on the UN Security Council?",
+      "question_nl": "Hoeveel landen hebben een permanente zetel in de VN-Veiligheidsraad?",
+      "answer": 5,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "De meeste zetels wisselen van bezetter.",
+      "source_url": "https://main.un.org/securitycouncil/en/content/current-members",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Vijf van de vijftien zetels zijn permanent.",
+      "herkomst": {
+        "catalog_id": "text-cead1aed117544ff",
+        "plekken": [
+          "connection:d0fc27f3-194a-52d7-9346-87c56bfcfbf5",
+          "vragen/vragen_review_compleet.xlsx#Vragen!421"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "5 permanent",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://www.un.org/en/about-us/main-bodies"
+      },
+      "explanation_nl": "Vijf van de vijftien zetels zijn permanent. (un.org)",
+      "explanation_en": "Five of the fifteen seats are permanent. (un.org)"
+    },
+    {
+      "id": "oud-nr1278",
+      "question_en": "How many voting members does the US House of Representatives have?",
+      "question_nl": "Hoeveel stemgerechtigde leden telt het Amerikaanse Huis van Afgevaardigden?",
+      "answer": 435,
+      "unit": "leden",
+      "category": "Politiek en recht",
+      "why_uncertain": "Sommige afgevaardigden hebben geen volledig stemrecht.",
+      "source_url": "https://nl.wikipedia.org/wiki/Huis_van_Afgevaardigden_%28Verenigde_Staten%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Huis telt 435 stemgerechtigde leden.",
+      "herkomst": {
+        "catalog_id": "text-d1fae6291ede850b",
+        "plekken": [
+          "breinkrakers:bk-57",
+          "connection:61c24111-7bff-546f-a5e8-52a32ed86501",
+          "race:pool-069",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1186"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Aantal leden 435",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many members are there in the United States House of Representatives?",
+          "question_nl": "Hoeveel leden telt het Amerikaanse Huis van Afgevaardigden?"
+        }
+      },
+      "explanation_nl": "Het Huis telt 435 stemgerechtigde leden. (nl.wikipedia.org)",
+      "explanation_en": "The House has 435 voting members. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1252",
+      "question_en": "How many departments does Bolivia have?",
+      "question_nl": "Hoeveel departementen telt Bolivia?",
+      "answer": 9,
+      "unit": "departementen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Provincies zijn een lagere bestuurslaag.",
+      "source_url": "https://nl.wikipedia.org/wiki/Bolivia",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bolivia heeft negen departementen en 112 provincies.",
+      "herkomst": {
+        "catalog_id": "text-d5081dad95f88c34",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1161"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "9 departementen",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Bolivia heeft negen departementen en 112 provincies. (nl.wikipedia.org)",
+      "explanation_en": "Bolivia has nine departments and 112 provinces. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1271",
+      "question_en": "How many countries do the Pacific Islands Forum have approximately (in dozens of rounded)?",
+      "question_nl": "Hoeveel landen zijn lid van het Pacific Islands Forum?",
+      "answer": 18,
+      "unit": "leden",
+      "category": "Politiek en recht",
+      "why_uncertain": "Ook niet-onafhankelijke eilanden zijn aangesloten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Pacific_Islands_Forum",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Pacific Islands Forum of Forum des îles du Pacifique is een intergouvernementele organisatie die de samenwerking bevordert tussen 18 landen uit Oceanië.",
+      "herkomst": {
+        "catalog_id": "text-d7a8c5ba0bd640da",
+        "plekken": [
+          "race:pool-237",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1179"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "18 landen uit Oceani?",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het forum heeft achttien leden, maar leden en onafhankelijke landen zijn niet hetzelfde.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "Het forum heeft achttien leden, maar leden en onafhankelijke landen zijn niet hetzelfde. (nl.wikipedia.org)",
+      "explanation_en": "The forum has 18 members, which include territories. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1251",
+      "question_en": "How many articles are in the Universal Declaration of Human Rights?",
+      "question_nl": "Hoeveel artikelen telt de Universele Verklaring van de Rechten van de Mens?",
+      "answer": 30,
+      "unit": "artikelen",
+      "category": "Politiek en recht",
+      "why_uncertain": "E?n artikel kan meerdere rechten omvatten.",
+      "source_url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De verklaring eindigt met artikel 30.",
+      "herkomst": {
+        "catalog_id": "text-da77d4bbb84c0bf9",
+        "plekken": [
+          "library:ab789406-9c9b-569b-8073-1241c0b3830f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1160"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Article 30",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De verklaring eindigt met artikel 30. (un.org)",
+      "explanation_en": "The declaration ends with Article 30. (un.org)"
+    },
+    {
+      "id": "oud-nr1259",
+      "question_en": "How many years is the maximum term of Australia?s House of Representatives?",
+      "question_nl": "Hoeveel jaar duurt een termijn van het Australische Huis van Afgevaardigden maximaal?",
+      "answer": 3,
+      "unit": "jaar",
+      "category": "Politiek en recht",
+      "why_uncertain": "Verkiezingen kunnen eerder plaatsvinden.",
+      "source_url": "https://www.aph.gov.au/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De termijn duurt maximaal drie jaar vanaf de eerste vergadering.",
+      "herkomst": {
+        "catalog_id": "text-db907b7dca2b8f3c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1167"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "maximum of three years",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many years does a term of the Australian House of Representatives last?",
+          "question_nl": "Hoeveel jaar duurt een termijn van het Australische Huis van Afgevaardigden?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Australian_House_of_Representatives"
+      },
+      "explanation_nl": "De termijn duurt maximaal drie jaar vanaf de eerste vergadering. (en.wikipedia.org)",
+      "explanation_en": "The term lasts up to three years from the first sitting. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1286",
+      "question_en": "How many judges does the European Court of Human Rights have?",
+      "question_nl": "Hoeveel rechters telt het Europees Hof voor de Rechten van de Mens?",
+      "answer": 46,
+      "unit": "rechters",
+      "category": "Politiek en recht",
+      "why_uncertain": "De Raad van Europa heeft meer leden dan de EU.",
+      "source_url": "https://nl.wikipedia.org/wiki/Europees_Hof_voor_de_Rechten_van_de_Mens",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het hof heeft 46 rechters, ??n per lidstaat.",
+      "herkomst": {
+        "catalog_id": "text-df314fb4a72ee473",
+        "plekken": [
+          "race:pool-265",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1194"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "46 rechters",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het hof heeft 46 rechters, ??n per lidstaat. (nl.wikipedia.org)",
+      "explanation_en": "The court has 46 judges, one per member state. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1261",
+      "question_en": "How many years is a full term for a US senator?",
+      "question_nl": "Hoeveel jaar duurt een volledige termijn van een Amerikaanse senator?",
+      "answer": 6,
+      "unit": "jaar",
+      "category": "Politiek en recht",
+      "why_uncertain": "De deelverkiezingen vinden vaker plaats dan een volledige termijn duurt.",
+      "source_url": "https://en.wikipedia.org/wiki/United_States_Senate",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een senator wordt voor zes jaar gekozen.",
+      "herkomst": {
+        "catalog_id": "text-e1eacd3345501526",
+        "plekken": [
+          "library:9986f148-9c57-528b-bffb-e9fe68a24578",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1169"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "six-year terms",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een senator wordt voor zes jaar gekozen. (en.wikipedia.org)",
+      "explanation_en": "A senator is elected for six years. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1262",
+      "question_en": "How many years is a regular term in the US House of Representatives?",
+      "question_nl": "Hoeveel jaar duurt een gewone ambtstermijn in het Amerikaanse Huis van Afgevaardigden?",
+      "answer": 2,
+      "unit": "jaar",
+      "category": "Politiek en recht",
+      "why_uncertain": "Senatoren hebben een andere termijn.",
+      "source_url": "https://www.house.gov/the-house-explained",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Afgevaardigden worden voor twee jaar gekozen.",
+      "herkomst": {
+        "catalog_id": "text-e617756eb988380f",
+        "plekken": [
+          "connection:d1bf2ef9-9ab1-5144-abe9-403ad2248365",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1170"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "two-year term",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Afgevaardigden worden voor twee jaar gekozen. (house.gov)",
+      "explanation_en": "Representatives are elected for two years. (house.gov)"
+    },
+    {
+      "id": "oud-nr1254",
+      "question_en": "How many departments does Peru have?",
+      "question_nl": "Hoeveel departementen heeft Peru?",
+      "answer": 24,
+      "unit": "departementen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Bijzondere provincies hebben een aparte status.",
+      "source_url": "https://en.wikipedia.org/wiki/Regions_of_Peru",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Peru heeft 24 departementen en daarnaast provincies met een bijzondere status.",
+      "herkomst": {
+        "catalog_id": "text-e7fc4e882bcd0935",
+        "plekken": [
+          "race:pool-160",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1163"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "24 departments in total",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many departments does Peru have?",
+          "question_nl": "In hoeveel regio's is Peru bestuurlijk verdeeld?",
+          "answer": 25,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Peru heeft 24 departementen en daarnaast provincies met een bijzondere status. (en.wikipedia.org)",
+      "explanation_en": "Peru has 24 departments alongside provinces with special status. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1295",
+      "question_en": "How many seats does the European Parliament have (2024-2029)?",
+      "question_nl": "Hoeveel zetels telt het Europees Parlement (2024-2029)?",
+      "answer": 720,
+      "unit": "zetels",
+      "category": "Politiek en recht",
+      "why_uncertain": "De samenstelling verandert per periode.",
+      "source_url": "https://nl.wikipedia.org/wiki/Europees_Parlement",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Parlement bestaat in de zittingsperiode 2024-2029 uit 720 parlementsleden en vertegenwoordigt na het parlement van India het op een na grootste electoraat ter wereld.",
+      "herkomst": {
+        "catalog_id": "text-ec62458e7a020ef2",
+        "plekken": [
+          "breinkrakers:bk-137",
+          "breinkrakers:bk-159",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1202"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Aantal leden 720",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_23_politiek_en_recht.json/oud-nr1281",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De 720 zetels zijn al gevraagd. (nl.wikipedia.org)",
+      "explanation_en": "The 720 seats are already covered. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1276",
+      "question_en": "How many countries belong to the Council of Europe?",
+      "question_nl": "Hoeveel landen zijn lid van de Raad van Europa?",
+      "answer": 46,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "De Raad van Europa wordt vaak verward met de EU.",
+      "source_url": "https://nl.wikipedia.org/wiki/Raad_van_Europa",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Raad van Europa omvat 46 lidstaten.",
+      "herkomst": {
+        "catalog_id": "text-ee9b4269aeb330ce",
+        "plekken": [
+          "race:pool-261",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1184"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "46 Europese landen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many members do the Council of Europe have (2024) approximately (in dozens)?",
+          "question_nl": "Hoeveel landen zijn lid van de Raad van Europa?"
+        }
+      },
+      "explanation_nl": "De Raad van Europa omvat 46 lidstaten. (nl.wikipedia.org)",
+      "explanation_en": "The Council of Europe has 46 member states. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr413",
+      "question_en": "How many members does the Dutch Senate have?",
+      "question_nl": "Hoeveel leden heeft de Nederlandse Eerste Kamer?",
+      "answer": 75,
+      "unit": "leden",
+      "category": "Politiek en recht",
+      "why_uncertain": "De Eerste Kamer is kleiner dan de Tweede Kamer.",
+      "source_url": "https://nl.wikipedia.org/wiki/Eerste_Kamer_der_Staten-Generaal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Eerste Kamer telt 75 leden.",
+      "herkomst": {
+        "catalog_id": "text-eefea8574e09a04c",
+        "plekken": [
+          "breinkrakers:bk-115",
+          "breinkrakers:bk-155",
+          "breinkrakers:bk-191",
+          "breinkrakers:bk-60",
+          "race:pool-036",
+          "vragen/vragen_review_compleet.xlsx#Vragen!407"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Aantal leden 75",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many members have the Dutch First Chamber?",
+          "question_nl": "Hoeveel leden heeft de Nederlandse Eerste Kamer?"
+        },
+        "alleen_nl": true
+      },
+      "explanation_nl": "De Eerste Kamer telt 75 leden. (nl.wikipedia.org)",
+      "explanation_en": "The Dutch Senate has 75 members. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1279",
+      "question_en": "How many members does the British House of Commons have?",
+      "question_nl": "Hoeveel leden telt het Britse House of Commons?",
+      "answer": 650,
+      "unit": "leden",
+      "category": "Politiek en recht",
+      "why_uncertain": "De twee Britse kamers verschillen in grootte.",
+      "source_url": "https://en.wikipedia.org/wiki/House_of_Commons_of_the_United_Kingdom",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The House of Commons is an elected body consisting of 650 members known as members of Parliament (MPs), who are elected to represent constituencies by the first-past-the-post system and hold their seats until Parliament is dissolved.",
+      "herkomst": {
+        "catalog_id": "text-f0ff4800c3a8b369",
+        "plekken": [
+          "library:c883a86b-b23a-53ff-84f8-d5a562c9b2c4",
+          "race:pool-141",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1187"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Seats 650",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_23_politiek_en_recht.json/oud-nr1280",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De 650 zetels van het Lagerhuis zijn al gevraagd. (en.wikipedia.org)",
+      "explanation_en": "The 650 Commons seats are already covered. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr410",
+      "question_en": "How many articles does the Dutch Constitution contain?",
+      "question_nl": "Hoeveel artikelen bevat de Nederlandse Grondwet?",
+      "answer": 142,
+      "unit": "artikelen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Artikelen kunnen vervallen of worden toegevoegd.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nederlandse_Grondwet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Nederlandse Grondwet telt 142 artikelen.",
+      "herkomst": {
+        "catalog_id": "text-f11e79c8f20e82da",
+        "plekken": [
+          "breinkrakers:bk-10",
+          "breinkrakers:bk-9",
+          "breinkrakers:bk-92",
+          "race:pool-002",
+          "vragen/vragen_review_compleet.xlsx#Vragen!404"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Een verwijzing naar artikel 142 geeft geen totaal.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "Een verwijzing naar artikel 142 geeft geen totaal. (nl.wikipedia.org)",
+      "explanation_en": "A reference to Article 142 does not establish a total. (nl.wikipedia.org)"
+    }
+  ]
+}
