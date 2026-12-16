@@ -10,6 +10,12 @@ fantastisch-> goedgekeurd, plezier 5
 Labels foto/stippellijn zetten uitleg_of_foto aan; alle labels komen in keuring.eigenaar.labels.
 Het oordeel van de eigenaar wint altijd van dat van het model; het oude
 modeloordeel blijft bewaard in keuring.model_oordeel.
+
+Route in de vragenbank: labels stippellijn, te_lang, herformuleren,
+eenheid_weg, onduidelijk en bron betekenen "Claude past aan". Zet na het
+aanpassen keuring.aangepast_op (ISO-datum) en keuring.aanpassing (korte
+omschrijving); de vraag staat dan in keuren.html bij "Aangepast, opnieuw
+bekijken". Agents die twijfelen zetten keuring.twijfel = "<reden>".
 """
 from __future__ import annotations
 
