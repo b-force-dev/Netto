@@ -1,0 +1,652 @@
+{
+  "theme": "Eten & drinken",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 42 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr709",
+      "question_en": "How many kilocalories does an American McDonald's cheeseburger contain?",
+      "question_nl": "Hoeveel kilocalorieën bevat een Amerikaanse McDonald’s cheeseburger?",
+      "answer": 300,
+      "unit": "kilocalorieën",
+      "category": "Eten & drinken",
+      "why_uncertain": "Het formaat van de burger kan misleiden.",
+      "source_url": "https://en.wikipedia.org/wiki/McDonald%27s",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "McDonald’s VS vermeldt 300 kcal per cheeseburger.",
+      "herkomst": {
+        "catalog_id": "text-90ebd42d95ce88ec",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!689"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "300 calories in a McDonald’s Cheeseburger",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het formaat van de burger kan misleiden.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://www.mcdonalds.com/us/en-us/product/cheeseburger.html"
+      },
+      "explanation_nl": "McDonald’s VS vermeldt 300 kcal per cheeseburger. (Bron: mcdonalds.com.)",
+      "explanation_en": "McDonald’s lists 300 kcal per US cheeseburger. (Source: mcdonalds.com.)"
+    },
+    {
+      "id": "oud-nr718",
+      "question_en": "How many litres of olive oil per person does the 2023 review give Greece?",
+      "question_nl": "Hoeveel liter olijfolie per persoon noemt het overzicht uit 2023 voor Griekenland?",
+      "answer": 20,
+      "unit": "liter",
+      "category": "Eten & drinken",
+      "why_uncertain": "Het verbruik varieert per jaar.",
+      "source_url": "https://en.innovhub-ssi.it/kdocs/2120189/2023_4_risg_keceli.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De 20 liter is een ronde schatting zonder duidelijk verbruiksjaar.",
+      "herkomst": {
+        "catalog_id": "text-9ab025c78e01f638",
+        "plekken": [
+          "breinkrakers:bk-186",
+          "vragen/vragen_review_compleet.xlsx#Vragen!695"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Greece (20 L)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De 20 liter is een ronde schatting zonder duidelijk verbruiksjaar.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De 20 liter is een ronde schatting zonder duidelijk verbruiksjaar. (Bron: en.innovhub-ssi.it.)",
+      "explanation_en": "The 20 litres is a round estimate with no clear consumption year. (Source: en.innovhub-ssi.it.)"
+    },
+    {
+      "id": "oud-nr725",
+      "question_en": "How many varieties of cheese does France produce?",
+      "question_nl": "Hoeveel kaassoorten produceert Frankrijk?",
+      "answer": 300,
+      "unit": "kaassoorten",
+      "category": "Eten & drinken",
+      "why_uncertain": "Dezelfde kaas heeft vaak lokale varianten.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_French_cheeses",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Frankrijk kent enkele honderden kaassoorten; de telling hangt af van de afbakening.",
+      "herkomst": {
+        "catalog_id": "text-9dfbcff6a6fe56a5",
+        "plekken": [
+          "race:pool-098",
+          "vragen/vragen_review_compleet.xlsx#Vragen!701"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Hulpwoorden verwijderd, geen vast aantal.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel kaassoorten produceert Frankrijk ongeveer?",
+          "question_en": "How many types of cheese does France officially produce approximately (in hundreds)?"
+        }
+      },
+      "explanation_nl": "Geen exacte 300 gevonden en de definitie van een soort varieert. (Bron: Wikipedia.)",
+      "explanation_en": "No exact count of 300 was found and definitions vary. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1208",
+      "question_en": "How many litres of milk does a Dutch person drink per year?",
+      "question_nl": "Hoeveel liter melk drinkt een Nederlander per jaar?",
+      "answer": 50,
+      "unit": "liter",
+      "category": "Eten & drinken",
+      "why_uncertain": "Het verbruik verschilt per jaar.",
+      "source_url": "https://www.cbs.nl/nl-nl/cijfers/detail/7425",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het CBS publiceert melkconsumptie per hoofd; het cijfer verschilt per jaargang.",
+      "herkomst": {
+        "catalog_id": "text-9f8fe14932b89b00",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1123"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Vertaling toegevoegd, meetjaar ontbreekt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel liter melk drinkt een Nederlander per jaar?",
+          "question_en": ""
+        }
+      },
+      "explanation_nl": "De CBS-link onderbouwt geen 50 liter voor een bepaald jaar. (Bron: cbs.nl.)",
+      "explanation_en": "The link does not substantiate 50 litres for a specific year. (Source: cbs.nl.)"
+    },
+    {
+      "id": "oud-nr710",
+      "question_en": "How many million bags of coffee does Brazil produce per year?",
+      "question_nl": "Hoeveel miljoen zakken koffie produceert Brazilië per jaar?",
+      "answer": 60,
+      "unit": "miljoen zakken",
+      "category": "Eten & drinken",
+      "why_uncertain": "Oogsten verschillen per jaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_Brazil",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Braziliaanse oogst schommelt sterk per jaar rond de zestig miljoen zakken.",
+      "herkomst": {
+        "catalog_id": "text-a0ab3168e2af1b9b",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!690"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Eenheid hersteld, oogstjaar ontbreekt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel miljoen zakken koffie produceert Brazilië per jaar?",
+          "question_en": "How many kilograms of coffee does Brazil produce annually approximately (in millions of bags rounded to the nearest ten)?"
+        }
+      },
+      "explanation_nl": "Geen vast jaartotaal van 60 miljoen zakken bevestigd. (Bron: Wikipedia.)",
+      "explanation_en": "No fixed annual total of 60 million bags was verified. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr191",
+      "question_en": "How many 4-gram sugar cubes equal the sugar in 330 ml of Coca-Cola?",
+      "question_nl": "Met hoeveel suikerklontjes van 4 gram komt de suiker in 330 ml Coca-Cola overeen?",
+      "answer": 9,
+      "unit": "suikerklontjes",
+      "category": "Eten & drinken",
+      "why_uncertain": "Het gewicht per klontje varieert.",
+      "source_url": "https://en.wikipedia.org/wiki/Coca-Cola",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een blikje Coca-Cola van 330 ml bevat 35 gram suiker; gedeeld door 4 gram per klontje is dat bijna 9 klontjes.",
+      "herkomst": {
+        "catalog_id": "text-a3f22b9a1c86f8a2",
+        "plekken": [
+          "race:pool-243",
+          "vragen/vragen_review_compleet.xlsx#Vragen!189"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Hulpwoord verwijderd, afgeleide uitkomst.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel suikerklontjes van 4 gram komen overeen met de suiker in een blikje cola van 330 ml (afgerond)?",
+          "question_en": "How many sugars are there according to the standard pack in a can of Coca-Cola of 330 ml?"
+        }
+      },
+      "explanation_nl": "Negen is een eigen omrekening zonder letterlijk brongetal. (Bron: Wikipedia.)",
+      "explanation_en": "Nine is a calculation without a direct source figure. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr187",
+      "question_en": "How much kcal has a medium-sized egg?",
+      "question_nl": "Hoeveel kcal heeft een middelgroot ei?",
+      "answer": 70,
+      "unit": "kilocalorieën",
+      "category": "Eten & drinken",
+      "why_uncertain": "Eieren van dezelfde maat verschillen in gewicht.",
+      "source_url": "https://www.voedingscentrum.nl/encyclopedie/ei.aspx",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een middelgroot ei van ongeveer 58 gram levert circa 70 kcal.",
+      "herkomst": {
+        "catalog_id": "text-a75b6e2145f24b5a",
+        "plekken": [
+          "race:pool-056",
+          "vragen/vragen_review_compleet.xlsx#Vragen!187"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bronlink werkt niet en 70 kcal is niet bevestigd voor deze maat.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bronlink werkt niet en 70 kcal is niet bevestigd voor deze maat. (Bron: voedingscentrum.nl.)",
+      "explanation_en": "The link is broken and 70 kcal was not verified for this size. (Source: voedingscentrum.nl.)"
+    },
+    {
+      "id": "oud-nr185",
+      "question_en": "How many grams of carbs does an American McDonald's cheeseburger contain?",
+      "question_nl": "Hoeveel gram koolhydraten bevat een Amerikaanse McDonald’s cheeseburger?",
+      "answer": 31,
+      "unit": "gram",
+      "category": "Eten & drinken",
+      "why_uncertain": "Ook de saus bevat koolhydraten.",
+      "source_url": "https://www.mcdonalds.com/us/en-us/product/cheeseburger.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een Amerikaanse McDonald’s-cheeseburger bevat ongeveer 31 gram koolhydraten.",
+      "herkomst": {
+        "catalog_id": "text-bc07529be0a3bc93",
+        "plekken": [
+          "race:pool-053",
+          "vragen/vragen_review_compleet.xlsx#Vragen!185"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De productpagina toont in de geraadpleegde tekst geen 31 gram koolhydraten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De productpagina toont in de geraadpleegde tekst geen 31 gram koolhydraten. (Bron: mcdonalds.com.)",
+      "explanation_en": "The accessible product text does not show 31 grams of carbohydrate. (Source: mcdonalds.com.)"
+    },
+    {
+      "id": "oud-nr1574",
+      "question_en": "How many litres does a Methuselah champagne bottle hold?",
+      "question_nl": "Hoeveel liter bevat een methusalem-champagnefles?",
+      "answer": 6,
+      "unit": "liter",
+      "category": "Eten & drinken",
+      "why_uncertain": "Flesmaten hebben weinig bekende namen.",
+      "source_url": "https://en.wikipedia.org/wiki/Wine_bottle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De tabel noemt 6 liter, maar de naam is te specialistisch.",
+      "herkomst": {
+        "catalog_id": "text-c32b1587e9061548",
+        "plekken": [
+          "library:ae684205-8e02-54b3-a53e-4715f76b05da",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1450"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "6.0 8 Methuselah",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De tabel noemt 6 liter, maar de naam is te specialistisch.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De tabel noemt 6 liter, maar de naam is te specialistisch. (Bron: Wikipedia.)",
+      "explanation_en": "The table lists 6 litres, but the name is obscure. (Source: Wikipedia.)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr184",
+      "question_en": "How many grams of carbohydrates are in a US McDonald's Big Mac?",
+      "question_nl": "Hoeveel gram koolhydraten bevat een Amerikaanse McDonald's Big Mac?",
+      "answer": 45,
+      "unit": "gram",
+      "category": "Eten & drinken",
+      "why_uncertain": "Ook de saus en het brood tellen mee.",
+      "source_url": "https://en.wikipedia.org/wiki/Big_Mac",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Amerikaanse Big Mac bevat 45 gram koolhydraten.",
+      "herkomst": {
+        "catalog_id": "text-c8c54c4e23ef2306",
+        "plekken": [
+          "breinkrakers:bk-105",
+          "connection:542e42d9-cd87-5c59-8e62-6399ed0f16ed",
+          "race:pool-129",
+          "vragen/vragen_review_compleet.xlsx#Vragen!184"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Carbohydrates 45 g",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Ook de saus en het brood tellen mee.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De Amerikaanse Big Mac bevat 45 gram koolhydraten. (Bron: Wikipedia.)",
+      "explanation_en": "A US Big Mac contains 45 grams of carbohydrates. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr190",
+      "question_en": "How many shots of espresso are in a cappuccino?",
+      "question_nl": "Hoeveel shotjes espresso zitten er klassiek in een cappuccino?",
+      "answer": 1,
+      "unit": "shots",
+      "category": "Eten & drinken",
+      "why_uncertain": "Koffiebars gebruiken verschillende recepten.",
+      "source_url": "https://iei.coffee/en/espresso-italiano-certificato/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een traditionele Italiaanse cappuccino bevat één espresso van ongeveer 25 milliliter. Het Istituto Espresso Italiano specificeert 25 milliliter espresso voor zijn gecertificeerde cappuccino.",
+      "herkomst": {
+        "catalog_id": "text-ca582cbf4495e8fc",
+        "plekken": [
+          "library:fb490c30-99ff-5a1f-ab5a-865366a60f5a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!188"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel shotjes espresso zitten er in een cappuccino?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Eén shot is niet als vaste hoeveelheid bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Eén shot is niet als vaste hoeveelheid bevestigd. (Bron: iei.coffee.)",
+      "explanation_en": "One shot could not be verified as a fixed quantity. (Source: iei.coffee.)"
+    },
+    {
+      "id": "oud-nr1569",
+      "question_en": "How many US teaspoons are in one US tablespoon?",
+      "question_nl": "Hoeveel Amerikaanse theelepels gaan er in één Amerikaanse eetlepel?",
+      "answer": 3,
+      "unit": "theelepels",
+      "category": "Eten & drinken",
+      "why_uncertain": "Lepelmaten verschillen per land.",
+      "source_url": "https://en.wikipedia.org/wiki/Tablespoon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Drie theelepels is een omrekening tussen niet-metrische maten.",
+      "herkomst": {
+        "catalog_id": "text-cd65d38aeaaadc7c",
+        "plekken": [
+          "library:676ee117-a86c-5e49-beee-964a2ed38ed6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1423"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "one tablespoon equals three teaspoons",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Drie theelepels is een omrekening tussen niet-metrische maten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Drie theelepels is een omrekening tussen niet-metrische maten. (Bron: Wikipedia.)",
+      "explanation_en": "Three teaspoons is a conversion between non-metric measures. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr723",
+      "question_en": "How many varieties of sausage are there in German cuisine?",
+      "question_nl": "Hoeveel soorten worst kent de Duitse keuken?",
+      "answer": 300,
+      "unit": "worstsoorten",
+      "category": "Eten & drinken",
+      "why_uncertain": "Streekvarianten worden verschillend ingedeeld.",
+      "source_url": "https://en.wikipedia.org/wiki/German_sausage",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Schattingen lopen van driehonderd tot vijftienhonderd soorten.",
+      "herkomst": {
+        "catalog_id": "text-d0780fd5c8baf36a",
+        "plekken": [
+          "race:pool-062",
+          "vragen/vragen_review_compleet.xlsx#Vragen!700"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Hulpwoorden verwijderd, definitie ontbreekt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel soorten worst kent de Duitse keuken ongeveer?",
+          "question_en": "How many types of German sausages do German cuisine have approximately (in hundreds)?"
+        }
+      },
+      "explanation_nl": "Het ronde aantal 300 is niet bevestigd. (Bron: Wikipedia.)",
+      "explanation_en": "The round figure of 300 was not verified. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1575",
+      "question_en": "How many litres does a Melchizedek champagne bottle hold?",
+      "question_nl": "Hoeveel liter bevat een melchizedek-champagnefles?",
+      "answer": 30,
+      "unit": "liter",
+      "category": "Eten & drinken",
+      "why_uncertain": "De naam zegt niets over het volume.",
+      "source_url": "https://en.wikipedia.org/wiki/Wine_bottle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De tabel vermeldt 30 liter, maar de naam is te specialistisch.",
+      "herkomst": {
+        "catalog_id": "text-d1bad897a5638596",
+        "plekken": [
+          "library:b0591053-1704-5b53-9341-d3065f3f0102",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1429"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "30.0 40 Melchizedek",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De tabel vermeldt 30 liter, maar de naam is te specialistisch.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De tabel vermeldt 30 liter, maar de naam is te specialistisch. (Bron: Wikipedia.)",
+      "explanation_en": "The table lists 30 litres, but the name is obscure. (Source: Wikipedia.)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr715",
+      "question_en": "How many African countries produce coffee?",
+      "question_nl": "Hoeveel Afrikaanse landen produceren koffie?",
+      "answer": 30,
+      "unit": "landen",
+      "category": "Eten & drinken",
+      "why_uncertain": "Kleine oogsten komen niet in elke statistiek terug.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_countries_by_coffee_production",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De lijst is te tellen, maar hoeveel Afrikaanse landen koffie produceren hangt af van de ondergrens die je aanhoudt. De oude bron ging over de Afrikaanse Unie.",
+      "herkomst": {
+        "catalog_id": "text-d3f7a913c6da7512",
+        "plekken": [
+          "breinkrakers:bk-16",
+          "vragen/vragen_review_compleet.xlsx#Vragen!694"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Vertaling hersteld, meetjaar ontbreekt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Afrikaanse landen produceren koffie?",
+          "question_en": "How many countries produce coffee in Africa approximately (in dozens of rounded)?"
+        }
+      },
+      "explanation_nl": "De tabel geeft geen vast totaal van 30 Afrikaanse landen. (Bron: Wikipedia.)",
+      "explanation_en": "The table does not give a fixed count of 30 African countries. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr719",
+      "question_en": "How many grams did the original Quarter Pounder beef patty weigh before cooking?",
+      "question_nl": "Hoeveel gram woog de hamburger van de oorspronkelijke Quarter Pounder vóór het bakken?",
+      "answer": 113,
+      "unit": "gram",
+      "category": "Eten & drinken",
+      "why_uncertain": "Het oorspronkelijke gewicht verschilt van dat van latere burgers.",
+      "source_url": "https://en.wikipedia.org/wiki/Quarter_Pounder",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De oorspronkelijke portie woog 113,4 gram, afgerond 113 gram.",
+      "herkomst": {
+        "catalog_id": "text-f212e420e34e4ed2",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!696"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "four ounces (113.4 g)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De oude vraag verwarde Amerikaanse ounces met Nederlandse ons.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel ons vlees bevat de klassieke Quarter Pounder?",
+          "question_en": "How much of our meat does the classic Quarter Pounder contain?",
+          "answer": 4,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oorspronkelijke portie woog 113,4 gram, afgerond 113 gram. (Bron: Wikipedia.)",
+      "explanation_en": "The original patty weighed 113.4 grams, rounded to 113 grams. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1568",
+      "question_en": "How many United States tablespoons make up one United States customary cup?",
+      "question_nl": "Hoeveel Amerikaanse eetlepels vormen één Amerikaanse customary cup?",
+      "answer": 16,
+      "unit": "eetlepels",
+      "category": "Eten & drinken",
+      "why_uncertain": "Cupmaten verschillen per land.",
+      "source_url": "https://en.wikipedia.org/wiki/Cup_(unit)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De verhouding van 16 eetlepels per cup gebruikt niet-metrische maten.",
+      "herkomst": {
+        "catalog_id": "text-f564273d49acdb2b",
+        "plekken": [
+          "library:632d98bf-9e4d-5b09-914e-ce77e69cf4d3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1446"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "16 US customary tablespoons",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De verhouding van 16 eetlepels per cup gebruikt niet-metrische maten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De verhouding van 16 eetlepels per cup gebruikt niet-metrische maten. (Bron: Wikipedia.)",
+      "explanation_en": "The ratio of 16 tablespoons per cup uses non-metric measures. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1573",
+      "question_en": "How many litres does a Nebuchadnezzar wine bottle hold?",
+      "question_nl": "Hoeveel liter bevat een nebuchadnezzar-wijnfles?",
+      "answer": 15,
+      "unit": "liter",
+      "category": "Eten & drinken",
+      "why_uncertain": "De naam geeft geen maat aan.",
+      "source_url": "https://en.wikipedia.org/wiki/Wine_bottle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De tabel vermeldt 15 liter, maar de naam is te specialistisch.",
+      "herkomst": {
+        "catalog_id": "text-f9f17d52047ac44e",
+        "plekken": [
+          "library:6c044c87-8524-554d-a8bf-8d67b79af569",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1418"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "15.0 20 Nebuchadnezzar",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De tabel vermeldt 15 liter, maar de naam is te specialistisch.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De tabel vermeldt 15 liter, maar de naam is te specialistisch. (Bron: Wikipedia.)",
+      "explanation_en": "The table lists 15 litres, but the name is obscure. (Source: Wikipedia.)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr183",
+      "question_en": "How many grams of coffee does a standard 25 ml espresso use?",
+      "question_nl": "Hoeveel gram koffie gebruikt een standaard espresso van 25 ml?",
+      "answer": 7,
+      "unit": "gram",
+      "category": "Eten & drinken",
+      "why_uncertain": "De dosering hangt af van de zetmethode.",
+      "source_url": "https://nl.wikipedia.org/wiki/Espresso",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Dit proces wordt traditioneel gedefinieerd door de volgende karakteristieken:\n\n6,5 - 7,5 gram\n20 - 30 seconden\n8 - 9 bar\n92 - 96 °C\nDat wil zeggen: voor één espresso (ook wel een shot genoemd of zo'n 30 ml koffie) wordt water van zo'n 95 °C door 6,5-7,5 gram koffie gestuwd bij een druk van tussen 8",
+      "herkomst": {
+        "catalog_id": "text-facbacd9660861e3",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!183"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron geeft een bereik van 6,5 tot 7,5 gram en geen vaste 7 gram.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron geeft een bereik van 6,5 tot 7,5 gram en geen vaste 7 gram. (Bron: Wikipedia.)",
+      "explanation_en": "The source gives a range of 6.5 to 7.5 grams rather than a fixed 7 grams. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr186",
+      "question_en": "How many grams does a standard Mars bar weigh?",
+      "question_nl": "Hoeveel gram weegt een standaard Marsreep?",
+      "answer": 51,
+      "unit": "gram",
+      "category": "Eten & drinken",
+      "why_uncertain": "Repen bestaan in meerdere formaten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mars_%28reep%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De beschreven standaardreep weegt circa 51 gram.",
+      "herkomst": {
+        "catalog_id": "text-ff830849e0778c78",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!186"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "ca. 51 gram",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Nederlandse samenstelling verbeterd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel gram weegt een standaard Mars reep?",
+          "question_en": "How many grams does a standard Mars bar weigh?"
+        }
+      },
+      "explanation_nl": "De beschreven standaardreep weegt circa 51 gram. (Bron: Wikipedia.)",
+      "explanation_en": "The standard bar described weighs about 51 grams. (Source: Wikipedia.)"
+    }
+  ]
+}
