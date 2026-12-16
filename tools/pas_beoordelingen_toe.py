@@ -13,10 +13,13 @@ Het oordeel van de eigenaar wint altijd van dat van het model; het oude
 modeloordeel blijft bewaard in keuring.model_oordeel.
 
 Route in de vragenbank: labels stippellijn, te_lang, herformuleren,
-eenheid_weg, onduidelijk en bron betekenen "Claude past aan". Zet na het
-aanpassen keuring.aangepast_op (ISO-datum) en keuring.aanpassing (korte
-omschrijving); de vraag staat dan in keuren.html bij "Aangepast, opnieuw
-bekijken". Agents die twijfelen zetten keuring.twijfel = "<reden>".
+eenheid_weg, onduidelijk en bron, of een opmerking, betekenen "Claude past
+aan". Elke vraag die de eigenaar bekeken heeft (stap "fix") krijgt een review
+van Claude: keuring.claude_mening = {oordeel: goed|twijfel|afkeuren, eens,
+tekst, op}. Bij een tekstwijziging ook keuring.aangepast_op, keuring.aanpassing
+en vorige_vraag. Daarna staat de vraag in keuren.html in "Final selection" en
+maakt de eigenaar hem definitief (stap "klaar" -> keuring.definitief = true).
+Agents die twijfelen zetten keuring.twijfel = "<reden>".
 """
 from __future__ import annotations
 
@@ -79,6 +82,9 @@ def main() -> int:
                 if it["oordeel"] in PLEZIER:
                     k["plezier"] = PLEZIER[it["oordeel"]]
             k["eigenaar"] = {"oordeel": it["oordeel"], "opmerking": it.get("opmerking", ""), "op": (it.get("op") or "")[:10]}
+            if it.get("stap"):  # todo, fix (bij Claude), herkeur (final selection), klaar (definitief), af
+                k["eigenaar"]["stap"] = it["stap"]
+                k["definitief"] = it["stap"] == "klaar"
             if it.get("gok") is not None:
                 k["eigenaar"]["gok"] = it["gok"]
             labels = it.get("labels") or []

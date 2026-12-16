@@ -111,7 +111,7 @@
       "question_en": "How many grams did the heaviest lemon ever recorded weigh?",
       "question_nl": "Hoeveel gram woog de zwaarste citroen ooit gemeten?",
       "answer": 5265,
-      "unit": "grams",
+      "unit": "gram",
       "category": "Fruit en records",
       "why_uncertain": "Een citroen weegt meestal maar een klein deel van een kilo.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/heaviest-lemon",
@@ -134,6 +134,12 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16"
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens. Bron (Guinness): 5,265 kg. Eenheid verbeterd naar \"gram\".",
+          "op": "2026-12-16T16:06:15Z"
         }
       },
       "vorige_vraag": {

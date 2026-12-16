@@ -390,7 +390,9 @@
         "aanpassing": "uitgelegd waar de Iguazú-watervallen liggen",
         "claude_mening": {
           "eens": true,
-          "tekst": "Eens. Bron zegt letterlijk \"Longest drop 82 metres\"."
+          "tekst": "Eens. Bron zegt letterlijk \"Longest drop 82 metres\".",
+          "oordeel": "goed",
+          "op": "2026-12-16T15:50:19Z"
         }
       },
       "vorige_vraag": {
@@ -589,7 +591,9 @@
         "aanpassing": "duidelijker: waterval in de VS, totale hoogte",
         "claude_mening": {
           "eens": true,
-          "tekst": "Eens. Bron: 739 m in totaal."
+          "tekst": "Eens. Bron: 739 m in totaal.",
+          "oordeel": "goed",
+          "op": "2026-12-16T15:50:19Z"
         }
       },
       "vorige_vraag": {
@@ -1444,8 +1448,8 @@
     },
     {
       "id": "peregrine_speed",
-      "question_en": "What is the highest speed ever measured for a diving peregrine falcon?",
-      "question_nl": "Wat is de hoogste gemeten duiksnelheid van een slechtvalk?",
+      "question_en": "How many kilometres per hour is the highest measured diving speed of a peregrine falcon?",
+      "question_nl": "Hoeveel kilometer per uur is de hoogste gemeten duiksnelheid van een slechtvalk?",
       "answer": 389,
       "unit": "kilometer per uur",
       "category": "plant en dier",
@@ -1476,12 +1480,20 @@
           "labels": [
             "foto"
           ]
+        },
+        "aangepast_op": "2026-12-16T16:06:15Z",
+        "aanpassing": "eenheid vooraan gezet (\"Hoeveel kilometer per uur\")",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, zin begint nu met \"Hoeveel kilometer per uur\". Foto blijft nodig.",
+          "op": "2026-12-16T16:06:15Z"
         }
       },
       "vorige_vraag": {
-        "en": "How many kilometers per hour was the highest speed ever measured for a diving peregrine falcon?",
-        "nl": "Hoeveel kilometer per uur was de hoogste snelheid die ooit bij een duikende slechtvalk is gemeten?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Wat is de hoogste gemeten duiksnelheid van een slechtvalk?",
+        "en": "What is the highest speed ever measured for a diving peregrine falcon?",
+        "herschreven_op": "2026-12-16"
       },
       "uitleg_of_foto": true
     },
