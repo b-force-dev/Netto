@@ -108,7 +108,7 @@
       "answer": 7,
       "unit": "landen",
       "category": "Geografie",
-      "why_uncertain": "Betwiste grenzen be?nvloeden de uitkomst.",
+      "why_uncertain": "Betwiste grenzen beïnvloeden de uitkomst.",
       "source_url": "https://en.wikipedia.org/wiki/India",
       "checked_on": "2026-12-16",
       "evidence_nl": "India is the habitat for 8.6% of all mammals, 13.7% of bird species, 7.9% of reptile species, 6% of amphibian species, 12.2% of fish species, and 6.0% of all flowering plant species.",
@@ -234,7 +234,7 @@
       "question_en": "What is the area of Iceland in square kilometres?",
       "question_nl": "Hoeveel vierkante kilometer groot is IJsland?",
       "answer": 103000,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "Op hoge breedte lijken eilanden op veel kaarten groter.",
       "source_url": "https://nl.wikipedia.org/wiki/IJsland",
@@ -249,11 +249,11 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "IJsland beslaat 103.000 km?. (Wikipedia)",
-      "explanation_en": "Iceland covers 103,000 km?. (Wikipedia)",
+      "explanation_nl": "IJsland beslaat 103.000 km². (Wikipedia)",
+      "explanation_en": "Iceland covers 103,000 km². (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
-        "brongetal": "103.000 km?",
+        "brongetal": "103.000 km²",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Hulpwoorden geschrapt.",
@@ -301,7 +301,7 @@
       "answer": 2525,
       "unit": "kilometer",
       "category": "Geografie",
-      "why_uncertain": "De keuze van de bronrivier be?nvloedt de lengte.",
+      "why_uncertain": "De keuze van de bronrivier beïnvloedt de lengte.",
       "source_url": "https://en.wikipedia.org/wiki/Ganges",
       "checked_on": "2026-12-16",
       "evidence_nl": "The length of the Ganges is frequently said to be slightly over 2,600 km (1,600 mi) long, about 2,601 km (1,616 mi), 2,525 km (1,569 mi) or 2,650 km (1,650 mi).",
@@ -644,7 +644,7 @@
       "question_en": "How many square kilometres is the Arctic sea ice in the summer about minimal?",
       "question_nl": "Hoeveel vierkante kilometer is het Arctische zee-ijs in de zomer ongeveer minimaal?",
       "answer": 4000000,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "Het zomerminimum wisselt sterk per jaar.",
       "source_url": "https://nsidc.org/arcticseaicenews/",
@@ -657,8 +657,8 @@
         ],
         "in_spel": false
       },
-      "explanation_nl": "Zonder meetjaar is vier miljoen km? geen vast zomerminimum. (nsidc.org)",
-      "explanation_en": "Without a year, four million km? is not a fixed summer minimum. (nsidc.org)",
+      "explanation_nl": "Zonder meetjaar is vier miljoen km² geen vast zomerminimum. (nsidc.org)",
+      "explanation_en": "Without a year, four million km² is not a fixed summer minimum. (nsidc.org)",
       "keuring": {
         "oordeel": "afgekeurd",
         "brongetal": "",
@@ -866,7 +866,7 @@
       "question_en": "What is the area of Japan in square kilometres?",
       "question_nl": "Hoeveel vierkante kilometer groot is Japan?",
       "answer": 377974,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "De langgerekte eilandengroep is moeilijk met een compact land te vergelijken.",
       "source_url": "https://en.wikipedia.org/wiki/Geography_of_Japan",
@@ -881,8 +881,8 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "De opgegeven oppervlakte is 377.973,89 km?. (Wikipedia)",
-      "explanation_en": "The listed area is 377,973.89 km?. (Wikipedia)",
+      "explanation_nl": "De opgegeven oppervlakte is 377.973,89 km². (Wikipedia)",
+      "explanation_en": "The listed area is 377,973.89 km². (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "377,973.89 km 2",
@@ -921,7 +921,7 @@
       "explanation_en": "The listed maximum depth is 10,935 metres with an uncertainty of 6 metres. (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "10,935 ? 6 m",
+        "brongetal": "10,935 ± 6 m",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Het getal staat letterlijk in de bron.",
@@ -978,14 +978,14 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "Het aandeel van Brazili? wordt geschat op 60%. (Wikipedia)",
+      "explanation_nl": "Het aandeel van Brazilië wordt geschat op 60%. (Wikipedia)",
       "explanation_en": "Brazil's share is estimated at 60%. (Wikipedia)",
       "keuring": {
         "oordeel": "afgekeurd",
         "brongetal": "60%, is in Brazil",
         "bron_geopend": true,
         "plezier": 2,
-        "opmerking": "Te ronde schatting met ??n significant cijfer.",
+        "opmerking": "Te ronde schatting met één significant cijfer.",
         "gekeurd_op": "2026-12-16"
       }
     },

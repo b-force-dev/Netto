@@ -8,7 +8,7 @@
       "question_en": "What is the area of Antarctica in square kilometres?",
       "question_nl": "Hoeveel vierkante kilometer groot is Antarctica?",
       "answer": 14200000,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "Poolgebieden lijken op veel wereldkaarten veel groter.",
       "source_url": "https://en.wikipedia.org/wiki/Antarctica",
@@ -21,8 +21,8 @@
         ],
         "in_spel": false
       },
-      "explanation_nl": "Antarctica beslaat 14.200.000 km?. (Wikipedia)",
-      "explanation_en": "Antarctica covers 14,200,000 km?. (Wikipedia)",
+      "explanation_nl": "Antarctica beslaat 14.200.000 km². (Wikipedia)",
+      "explanation_en": "Antarctica covers 14,200,000 km². (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "14,200,000 km 2",
@@ -107,9 +107,9 @@
     {
       "id": "oud-nr984",
       "question_en": "What is the area of Australia in square kilometres?",
-      "question_nl": "Hoeveel vierkante kilometer groot is Australi??",
+      "question_nl": "Hoeveel vierkante kilometer groot is Australië?",
       "answer": 7688287,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "Een eiland ter grootte van een continent is lastig te vergelijken.",
       "source_url": "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions",
@@ -126,14 +126,14 @@
         "in_spel": true,
         "oude_waarschuwing": "geen EN-vertaling"
       },
-      "explanation_nl": "De vermelde oppervlakte is 7.688.287 km?. (Wikipedia)",
-      "explanation_en": "The listed area is 7,688,287 km?. (Wikipedia)",
+      "explanation_nl": "De vermelde oppervlakte is 7.688.287 km². (Wikipedia)",
+      "explanation_en": "The listed area is 7,688,287 km². (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "7,688,287 km 2",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Volledige oppervlakte in km? overgenomen.",
+        "opmerking": "Volledige oppervlakte in km² overgenomen.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Australia",
         "oud": {
@@ -179,7 +179,7 @@
       "question_en": "How many million square kilometres does Earth's surface cover, including oceans?",
       "question_nl": "Hoeveel miljoen vierkante kilometer beslaat het aardoppervlak inclusief oceanen?",
       "answer": 510,
-      "unit": "miljoen km?",
+      "unit": "miljoen km²",
       "category": "Geografie",
       "why_uncertain": "Op een wereldkaart zie je nooit de hele bol op schaal.",
       "source_url": "https://www.cia.gov/the-world-factbook/about/archives/2024/static/6c4d9b9a41b27707b6720720df7161d6/Physical_World.pdf",
@@ -194,8 +194,8 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "Land en oceanen beslaan samen zo'n 510 miljoen km?. (Wikipedia)",
-      "explanation_en": "Land and oceans together cover about 510 million km?. (Wikipedia)",
+      "explanation_nl": "Land en oceanen beslaan samen zo'n 510 miljoen km². (Wikipedia)",
+      "explanation_en": "Land and oceans together cover about 510 million km². (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "about 510 million km 2",
@@ -299,7 +299,7 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "De Yangtze is met 6.300 km de langste rivier van Azi?. (Britannica)",
+      "explanation_nl": "De Yangtze is met 6.300 km de langste rivier van Azië. (Britannica)",
       "explanation_en": "At 6,300 km, the Yangtze is Asia's longest river. (Britannica)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
@@ -432,8 +432,8 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "De gevonden 900.000 km? is een oppervlakte en geen breedte. (Wikipedia)",
-      "explanation_en": "The figure of 900,000 km? is an area, not a width. (Wikipedia)",
+      "explanation_nl": "De gevonden 900.000 km² is een oppervlakte en geen breedte. (Wikipedia)",
+      "explanation_en": "The figure of 900,000 km² is an area, not a width. (Wikipedia)",
       "keuring": {
         "oordeel": "afgekeurd",
         "brongetal": "",
@@ -722,7 +722,7 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "Heel India gebruikt ??n tijdzone, UTC+5.30. (Wikipedia)",
+      "explanation_nl": "Heel India gebruikt één tijdzone, UTC+5.30. (Wikipedia)",
       "explanation_en": "All of India uses one time zone, UTC+05:30. (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd",
@@ -874,7 +874,7 @@
       "answer": 5,
       "unit": "miljoen inwoners",
       "category": "Geografie",
-      "why_uncertain": "De peildatum be?nvloedt het bevolkingscijfer.",
+      "why_uncertain": "De peildatum beïnvloedt het bevolkingscijfer.",
       "source_url": "https://www.stats.govt.nz/information-releases/national-population-projections-2024base2078/",
       "checked_on": "2026-12-16",
       "evidence_nl": "De basisbevolking voor de projecties was 5,290 miljoen op 30 juni 2024: afgerond 5 miljoen.",
@@ -1097,7 +1097,7 @@
       "answer": 2900,
       "unit": "riffen",
       "category": "Geografie",
-      "why_uncertain": "De naam klinkt alsof het maar ??n rif is.",
+      "why_uncertain": "De naam klinkt alsof het maar één rif is.",
       "source_url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
       "checked_on": "2026-12-16",
       "evidence_nl": "The Great Barrier Reef is the world's largest coral reef system, composed of over 2,900 individual reefs and 900 islands stretching for over 2,300 kilometres (1,400 mi) over an area of approximately 344,400 square kilometres (133,000 mi2).",
@@ -1167,7 +1167,7 @@
       "answer": 7,
       "unit": "landen",
       "category": "Geografie",
-      "why_uncertain": "De status van de Westelijke Sahara be?nvloedt de telling.",
+      "why_uncertain": "De status van de Westelijke Sahara beïnvloedt de telling.",
       "source_url": "https://nl.wikipedia.org/wiki/Artsen_zonder_Grenzen",
       "checked_on": "2026-12-16",
       "evidence_nl": "Artsen zonder Grenzen Nederland werd op 7 september 1984 opgericht in Amsterdam door een groep van zes mensen: Jacques de Milliano, Roelf Padt, Simon Horenblas, Aswin Meier, Barbara Lopes Cardozo en Janine Osmers.",
@@ -1271,7 +1271,7 @@
       "question_en": "What is the area of Greenland in square kilometres?",
       "question_nl": "Hoeveel vierkante kilometer groot is Groenland?",
       "answer": 2166086,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "Op veel kaarten lijkt Groenland bijna zo groot als Afrika.",
       "source_url": "https://en.wikipedia.org/wiki/Greenland",
@@ -1285,8 +1285,8 @@
         "in_spel": false,
         "oude_waarschuwing": "geen EN-vertaling"
       },
-      "explanation_nl": "Inclusief de omliggende eilanden beslaat Groenland 2.166.086 km?. (Wikipedia)",
-      "explanation_en": "Greenland covers 2,166,086 km? including offshore islands. (Wikipedia)",
+      "explanation_nl": "Inclusief de omliggende eilanden beslaat Groenland 2.166.086 km². (Wikipedia)",
+      "explanation_en": "Greenland covers 2,166,086 km² including offshore islands. (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "2,166,086 km 2",

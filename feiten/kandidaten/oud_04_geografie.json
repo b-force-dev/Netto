@@ -100,7 +100,7 @@
       "question_en": "What was the area of Utrecht province in square kilometres in 2023, including water?",
       "question_nl": "Hoeveel vierkante kilometer groot was de provincie Utrecht in 2023, inclusief water?",
       "answer": 1560,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "Water maakt de provincie groter dan het landoppervlak doet vermoeden.",
       "source_url": "https://spinlab.vu.nl/wp-content/uploads/2016/09/Onderzoek_economische_impact_recreatietoervaart_Def_VU_Romy_Hoogeveen.pdf",
@@ -116,8 +116,8 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "De totale oppervlakte in 2023 was 1.560 km? inclusief water. (Wikipedia)",
-      "explanation_en": "In 2023 the total area was 1,560 km? including water. (Wikipedia)",
+      "explanation_nl": "De totale oppervlakte in 2023 was 1.560 km² inclusief water. (Wikipedia)",
+      "explanation_en": "In 2023 the total area was 1,560 km² including water. (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Total 1,560 km 2",
@@ -172,7 +172,7 @@
       "answer": 2,
       "unit": "landen",
       "category": "Geografie",
-      "why_uncertain": "De status van de Westelijke Jordaanoever be?nvloedt de telling.",
+      "why_uncertain": "De status van de Westelijke Jordaanoever beïnvloedt de telling.",
       "source_url": "https://eros.usgs.gov/earthshots/dead-sea-israel-jordan-west-bank",
       "checked_on": "2026-12-16",
       "evidence_nl": "Israël en Jordanië zijn de twee VN-lidstaten aan de Dode Zee. Ook de bezette Westelijke Jordaanoever grenst aan de zee en is in deze telling uitgesloten.",
@@ -215,7 +215,7 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "Australi? heeft zes staten, elk met een eigen hoofdstad. (Wikipedia)",
+      "explanation_nl": "Australië heeft zes staten, elk met een eigen hoofdstad. (Wikipedia)",
       "explanation_en": "Australia has six states, each with its own capital. (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd",
@@ -315,7 +315,7 @@
         "brongetal": "49 UN members",
         "bron_geopend": true,
         "plezier": 2,
-        "opmerking": "Afhankelijk van ??n infokader en een specifieke telwijze.",
+        "opmerking": "Afhankelijk van één infokader en een specifieke telwijze.",
         "gekeurd_op": "2026-12-16"
       }
     },
@@ -654,7 +654,7 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "Op 30 juni 2024 telde Australi? 27,2 miljoen inwoners. (abs.gov.au)",
+      "explanation_nl": "Op 30 juni 2024 telde Australië 27,2 miljoen inwoners. (abs.gov.au)",
       "explanation_en": "On 30 June 2024 Australia had 27.2 million residents. (abs.gov.au)",
       "keuring": {
         "oordeel": "goedgekeurd",
@@ -686,7 +686,7 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "Indonesi?, Maleisi? en Brunei delen Borneo. (Wikipedia)",
+      "explanation_nl": "Indonesië, Maleisië en Brunei delen Borneo. (Wikipedia)",
       "explanation_en": "Indonesia, Malaysia and Brunei share Borneo. (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
@@ -833,7 +833,7 @@
       "question_en": "How many square kilometres is the Sahara in area?",
       "question_nl": "Hoeveel vierkante kilometer is de Sahara groot?",
       "answer": 9200000,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "De woestijngrens verschuift met het klimaat.",
       "source_url": "https://en.wikipedia.org/wiki/Sahara",
@@ -847,8 +847,8 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "Deze afbakening geeft 9.200.000 km?. (Wikipedia)",
-      "explanation_en": "This definition gives 9,200,000 km?. (Wikipedia)",
+      "explanation_nl": "Deze afbakening geeft 9.200.000 km². (Wikipedia)",
+      "explanation_en": "This definition gives 9,200,000 km². (Wikipedia)",
       "keuring": {
         "oordeel": "afgekeurd",
         "brongetal": "9,200,000 km 2",
@@ -1151,7 +1151,7 @@
       "answer": 6400,
       "unit": "kilometer",
       "category": "Geografie",
-      "why_uncertain": "De keuze van de bronrivier be?nvloedt de uitkomst.",
+      "why_uncertain": "De keuze van de bronrivier beïnvloedt de uitkomst.",
       "source_url": "https://en.wikipedia.org/wiki/Amazon_River",
       "checked_on": "2026-12-16",
       "evidence_nl": "It has a recognized length of 6,400 kilometers (4,000 mi), but according to some reports, its length varies from 6,575 to 7,062 kilometers (4,086 to 4,388 mi).",

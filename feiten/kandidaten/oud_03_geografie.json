@@ -22,7 +22,7 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "De vlag heeft vijf sterren, waarvan ??n grote. (Wikipedia)",
+      "explanation_nl": "De vlag heeft vijf sterren, waarvan één grote. (Wikipedia)",
       "explanation_en": "The flag has five stars, one of them large. (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd",
@@ -133,7 +133,7 @@
       "question_en": "What is the area of the North Sea in square kilometres?",
       "question_nl": "Hoeveel vierkante kilometer groot is de Noordzee?",
       "answer": 575000,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "De noordgrens van de zee is moeilijk voor te stellen.",
       "source_url": "https://nl.wikipedia.org/wiki/Noordzee",
@@ -147,11 +147,11 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "Het zeeoppervlak wordt geschat op 575.000 km?. (Wikipedia)",
-      "explanation_en": "The sea covers an estimated 575,000 km?. (Wikipedia)",
+      "explanation_nl": "Het zeeoppervlak wordt geschat op 575.000 km². (Wikipedia)",
+      "explanation_en": "The sea covers an estimated 575,000 km². (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
-        "brongetal": "ongeveer 575.000 km?",
+        "brongetal": "ongeveer 575.000 km²",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
@@ -210,7 +210,7 @@
         ],
         "in_spel": false
       },
-      "explanation_nl": "De drie landen zijn Belgi?, Nederland en Luxemburg. (Wikipedia)",
+      "explanation_nl": "De drie landen zijn België, Nederland en Luxemburg. (Wikipedia)",
       "explanation_en": "The three countries are Belgium, the Netherlands and Luxembourg. (Wikipedia)",
       "keuring": {
         "oordeel": "afgekeurd",
@@ -257,7 +257,7 @@
       "answer": 2,
       "unit": "landen",
       "category": "Geografie",
-      "why_uncertain": "De naam doet vermoeden dat het meer in ??n land ligt.",
+      "why_uncertain": "De naam doet vermoeden dat het meer in één land ligt.",
       "source_url": "https://en.wikipedia.org/wiki/Lake_Geneva",
       "checked_on": "2026-12-16",
       "evidence_nl": "Het Meer van Geneve ligt in Zwitserland en Frankrijk.",
@@ -354,7 +354,7 @@
       "answer": 1642,
       "unit": "meter",
       "category": "Geografie",
-      "why_uncertain": "Een meer kan dieper zijn dan veel zee?n.",
+      "why_uncertain": "Een meer kan dieper zijn dan veel zeeën.",
       "source_url": "https://en.wikipedia.org/wiki/Lake_Baikal",
       "checked_on": "2026-12-16",
       "evidence_nl": "Het diepste punt ligt op 1642 meter; daarmee is het het diepste meer ter wereld.",
@@ -544,7 +544,7 @@
       "answer": 4,
       "unit": "landen",
       "category": "Geografie",
-      "why_uncertain": "Groot-Brittanni? en het Verenigd Koninkrijk worden vaak verward.",
+      "why_uncertain": "Groot-Brittannië en het Verenigd Koninkrijk worden vaak verward.",
       "source_url": "https://en.wikipedia.org/wiki/United_Kingdom",
       "checked_on": "2026-12-16",
       "evidence_nl": "Engeland, Schotland, Wales en Noord-Ierland vormen samen vier landen.",
@@ -607,7 +607,7 @@
       "question_en": "What is the area of the Sahara in square kilometres?",
       "question_nl": "Hoeveel vierkante kilometer groot is de Sahara?",
       "answer": 9065000,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "De woestijngrens verschuift met het klimaat.",
       "source_url": "https://nl.wikipedia.org/wiki/Sahara",
@@ -620,8 +620,8 @@
         ],
         "in_spel": false
       },
-      "explanation_nl": "De oppervlakte wordt geschat op 9.065.000 km?. (Wikipedia)",
-      "explanation_en": "The estimated area is 9,065,000 km?. (Wikipedia)",
+      "explanation_nl": "De oppervlakte wordt geschat op 9.065.000 km². (Wikipedia)",
+      "explanation_en": "The estimated area is 9,065,000 km². (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "9.065.000 vierkante kilometer",
@@ -643,7 +643,7 @@
       "answer": 2228,
       "unit": "meter",
       "category": "Geografie",
-      "why_uncertain": "Australi? heeft een veel lager hoogste punt dan veel andere continenten.",
+      "why_uncertain": "Australië heeft een veel lager hoogste punt dan veel andere continenten.",
       "source_url": "https://nl.wikipedia.org/wiki/Mount_Kosciuszko",
       "checked_on": "2026-12-16",
       "evidence_nl": "De Mount Kosciuszko bevindt zich in New South Wales en is met 2228 m de hoogste berg van het Australische vasteland.",
@@ -809,7 +809,7 @@
       "answer": 7,
       "unit": "landen",
       "category": "Geografie",
-      "why_uncertain": "De overgang naar aangrenzende zee?n is niet scherp.",
+      "why_uncertain": "De overgang naar aangrenzende zeeën is niet scherp.",
       "source_url": "https://en.wikipedia.org/wiki/North_Sea",
       "checked_on": "2026-12-16",
       "evidence_nl": "Het Verenigd Koninkrijk, Noorwegen, Denemarken, Duitsland, Nederland, Belgie en Frankrijk. Zweden ligt er via het Skagerrak aan, en de vraag zegt \"direct\".",
@@ -837,7 +837,7 @@
       "question_en": "What is the area of Lake Victoria in square kilometres?",
       "question_nl": "Hoeveel vierkante kilometer groot is het Victoriameer?",
       "answer": 59947,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "De onregelmatige kust maakt een schatting lastig.",
       "source_url": "https://en.wikipedia.org/wiki/Lake_Victoria",
@@ -853,8 +853,8 @@
         "in_spel": true,
         "oude_waarschuwing": "geen EN-vertaling"
       },
-      "explanation_nl": "De tabel vermeldt een geschatte oppervlakte van 59.947 km?. (Wikipedia)",
-      "explanation_en": "The table gives an estimated area of 59,947 km?. (Wikipedia)",
+      "explanation_nl": "De tabel vermeldt een geschatte oppervlakte van 59.947 km². (Wikipedia)",
+      "explanation_en": "The table gives an estimated area of 59,947 km². (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Surface area 59,947 km 2",
@@ -908,7 +908,7 @@
       "question_en": "What is the area of Lake Baikal in square kilometres?",
       "question_nl": "Hoeveel vierkante kilometer groot is het Baikalmeer?",
       "answer": 31722,
-      "unit": "km?",
+      "unit": "km²",
       "category": "Geografie",
       "why_uncertain": "Het meer is bijzonder lang maar relatief smal.",
       "source_url": "https://en.wikipedia.org/wiki/Lake_Baikal",
@@ -925,8 +925,8 @@
         "in_spel": true,
         "oude_waarschuwing": "geen EN-vertaling"
       },
-      "explanation_nl": "Het Baikalmeer beslaat 31.722 km?. (Wikipedia)",
-      "explanation_en": "Lake Baikal covers 31,722 km?. (Wikipedia)",
+      "explanation_nl": "Het Baikalmeer beslaat 31.722 km². (Wikipedia)",
+      "explanation_en": "Lake Baikal covers 31,722 km². (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Surface area 31,722 km 2",
@@ -998,7 +998,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "uitleg_of_foto": true,
-      "explanation_nl": "De bron rekent vier landen tot Melanesi?. (Wikipedia)",
+      "explanation_nl": "De bron rekent vier landen tot Melanesië. (Wikipedia)",
       "explanation_en": "The source identifies four countries in Melanesia. (Wikipedia)",
       "keuring": {
         "oordeel": "afgekeurd",
@@ -1251,7 +1251,7 @@
       "answer": 48,
       "unit": "staten",
       "category": "Geografie",
-      "why_uncertain": "Niet alle Amerikaanse staten liggen in ??n aaneengesloten gebied.",
+      "why_uncertain": "Niet alle Amerikaanse staten liggen in één aaneengesloten gebied.",
       "source_url": "https://en.wikipedia.org/wiki/Alaska",
       "checked_on": "2026-12-16",
       "evidence_nl": "It is technically part of the continental U.S., but is not usually included in the colloquial use of the term; Alaska is not part of the contiguous U.S., often called \"the Lower 48\".",
@@ -1265,7 +1265,7 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "De 48 aaneengesloten staten omvatten Alaska en Hawa? niet. (Wikipedia)",
+      "explanation_nl": "De 48 aaneengesloten staten omvatten Alaska en Hawaï niet. (Wikipedia)",
       "explanation_en": "The 48 contiguous states exclude Alaska and Hawaii. (Wikipedia)",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
