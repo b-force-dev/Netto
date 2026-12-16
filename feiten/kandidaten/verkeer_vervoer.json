@@ -115,10 +115,40 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The Lærdal Tunnel is the world's longest road tunnel with a length of 24,509 metres.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Het exacte getal staat op de vegvesen-pagina. De tunnel is ook in 2026 nog de langste wegtunnel. Zeer precies getal (24.509) dat je alleen kunt schatten.",
-        "gekeurd_op": "2026-12-13"
-      }
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "stippellijn",
+            "foto"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn met uitleg toegevoegd en gemerkt voor een foto.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "stippellijn",
+              "foto"
+            ]
+          }
+        }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "route66-miles",

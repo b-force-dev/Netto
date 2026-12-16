@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "cijferblok-toetsen",
-      "question_en": "How many keys does the numeric keypad of a standard keyboard have?",
-      "question_nl": "Hoeveel toetsen heeft het cijferblok van een standaard toetsenbord?",
+      "question_en": "How many keys does the numeric keypad of a standard PC keyboard have?",
+      "question_nl": "Hoeveel toetsen heeft het cijferblok van een standaard pc-toetsenbord?",
       "answer": 17,
       "unit": "toetsen",
       "category": "Toetsenbord",
@@ -22,7 +22,32 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal staat letterlijk op de pagina (Wikipedia, Numeric keypad). Iedereen typt op het cijferblok, bijna niemand telt de toetsen: een mooie schatvraag.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Kan door: iedereen heeft zo'n toetsenbord gezien en je kunt het natellen. Ik heb 'pc-toetsenbord' gezet, want de bron gaat over een pc; bij Apple is het er één meer.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-16T16:50:17Z",
+        "aanpassing": "duidelijker: pc-toetsenbord"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel toetsen heeft het cijferblok van een standaard toetsenbord?",
+        "en": "How many keys does the numeric keypad of a standard keyboard have?",
+        "herschreven_op": "2026-12-16T16:50:17Z"
       }
     },
     {
@@ -104,8 +129,8 @@
     },
     {
       "id": "bijbel-hoofdstukken",
-      "question_en": "How many chapters does the Bible contain in its two testaments?",
-      "question_nl": "Hoeveel hoofdstukken telt de Bijbel in beide testamenten?",
+      "question_en": "How many chapters does the Bible have?",
+      "question_nl": "Hoeveel hoofdstukken telt de Bijbel?",
       "answer": 1189,
       "unit": "hoofdstukken",
       "category": "Bijbel",
@@ -119,9 +144,43 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The Bible contains a total of 1,189 chapters divided between the Old Testament and the New Testament - plus additional chapters in the Apocrypha.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Exact getal in de bron. Iedereen kent de Bijbel, niemand telt de hoofdstukken. De vraag beperkt zich tot de beide testamenten, precies het getal van de bron.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "beide testamenten kan ewg??",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, 'in beide testamenten' kan weg. Gedaan.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "beide testamenten kan ewg??",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T16:50:17Z",
+        "aanpassing": "zin korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel hoofdstukken telt de Bijbel in beide testamenten?",
+        "en": "How many chapters does the Bible contain in its two testaments?",
+        "herschreven_op": "2026-12-16T16:50:17Z"
       }
     },
     {
@@ -185,15 +244,37 @@
         "oordeel": "goedgekeurd",
         "brongetal": "It is organized in 114 chapters (sūrah, pl. suwar) which consist of individual verses (āyah).",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Getal staat op de pagina, neutraal en respectvol geformuleerd. Wereldberoemd boek, onbekend aantal hoofdstukken.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
       "id": "gutenbergbijbel-regels",
-      "question_en": "How many lines did every page of the Gutenberg Bible have?",
-      "question_nl": "Hoeveel regels had elke pagina van de Gutenbergbijbel?",
+      "question_en": "How many lines are on a page of the Gutenberg Bible?",
+      "question_nl": "Hoeveel regels staan er op een pagina van de Gutenbergbijbel?",
       "answer": 42,
       "unit": "regels",
       "category": "Drukwerk",
@@ -207,9 +288,44 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The Gutenberg Bible, also known as the 42-line Bible, the Mazarin Bible or the B42 | the number of lines per page was increased from 40 to 42, presumably to save paper",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Het getal 42 staat twee keer in de bron (bijnaam en regels per pagina). Let op: pagina 1-9 en 256-265 hebben 40 regels en pagina 10 heeft er 41, dus 'elke pagina' is net niet letterlijk juist. Er staat al een goedgekeurde vraag over de 1288 bladzijden van dezelfde bijbel; houd het bij die twee.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn met uitleg toegevoegd. Ook 'elke pagina' veranderd in 'een pagina': volgens de bronzin hadden de eerste pagina's er 40.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T16:50:17Z",
+        "aanpassing": "'elke pagina' klopte niet helemaal"
+      },
+      "uitleg_of_foto": true,
+      "vorige_vraag": {
+        "nl": "Hoeveel regels had elke pagina van de Gutenbergbijbel?",
+        "en": "How many lines did every page of the Gutenberg Bible have?",
+        "herschreven_op": "2026-12-16T16:50:17Z"
       }
     },
     {
@@ -273,9 +389,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The first printed newspapers were published weekly in Germany from 1605.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Jaartal staat in de bron. Kranten zijn bekend, het beginjaar niet.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -350,9 +488,9 @@
           "oordeel": "oke",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -427,9 +565,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The service allows users to send and receive text messages of up to 160 characters | where words are shortened in order to deal with the 160 character limit of SMS messages",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De 160 tekens zijn een harde grens voor één gewoon (7-bit) sms-bericht, geen schatting; de bron noemt het twee keer. Iedereen sms't, bijna niemand kent de grens.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -495,7 +655,29 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Exact getal in de bron (Nederlandse Wikipedia). Iedereen kent het bord, niemand weet dat er 61 gekleurde vakjes zijn. In de bank staan al 'hoeveel vakjes telt een Scrabblebord' (225) en 'hoeveel rode vakjes' (8); zet die niet samen in één dagsom.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {

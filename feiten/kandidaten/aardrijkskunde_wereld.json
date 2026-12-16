@@ -46,9 +46,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "It is 1,086 metres (3,563 ft) above sea level",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Infobox geeft voor de top 1,084.6 m; de tekst noemt 1,086 m voor Maclear's Beacon. Brontekst spreekt elkaar licht tegen; vraag blijft eenduidig genoeg.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hoog boven zeeniveau ligt de Tafelberg bij Kaapstad, in meters?",
@@ -190,9 +212,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "K2, also known as Mount Godwin-Austen, at 8,611 metres (28,251 ft) above sea level, is the second-highest mountain on Earth",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Bekende berg, maar het getal is bij triviafans wel bekend. Bron noemt ook 8,609 m uit een meting van 2014; de gangbare waarde 8,611 m staat voorop.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "wel of niet op een na hooste berg terw ereld er bij zetten>?",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Mijn advies: laten staan. Zonder die toevoeging weet niet iedereen dat K2 een berg is, en het helpt bij het schatten zonder het antwoord weg te geven.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "wel of niet op een na hooste berg terw ereld er bij zetten>?",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hoog is de K2, de op één na hoogste berg ter wereld, in meters?",
@@ -286,9 +330,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The arms stretch 28 metres (92 ft) wide.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Zeer bekende plek en een verrassend klein getal voor de spanwijdte. Vraag is met 84 tekens wel aan de lange kant.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe breed is de spanwijdte van de armen van Christus de Verlosser in Rio, in meters?",
@@ -452,9 +518,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "It is 304 m (997 ft) deep, which makes it the deepest hypersaline lake in the world.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Zeer bekende plek, de diepte verrast. Vraag heeft de eenheid.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe diep is de Dode Zee op het diepste punt, in meters?",
@@ -522,14 +610,42 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The bridge is 170 m (558 ft) above the ground and 58.4 m (192 ft) long, weighing 750 t (830 tons).",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Zeer bekende torens, onbekende hoogte van de loopbrug. Vraag heeft de eenheid.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "foto"
+            ]
+          }
+        }
       },
       "vorige_vraag": {
         "nl": "Op welke hoogte boven de grond hangt de loopbrug tussen de Petronas Towers, in meters?",
         "herschreven_op": "2026-12-15"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "salar-de-uyuni-hoogte",

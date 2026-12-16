@@ -14,7 +14,8 @@ niet inhoudelijk naar. Alle andere vragen moeten in meningen.json staan:
 
   { "<bestand>/<id>": { "oordeel": "goed|twijfel|afkeuren", "tekst": "...",
       "nl": "nieuwe vraag", "en": "new question", "aanpassing": "wat er veranderde",
-      "foto": true, "uitleg_en": "...", "uitleg_nl": "..." } }
+      "foto": true, "uitleg_en": "...", "uitleg_nl": "...",
+      "begrip": { "term": "...", "aliassen": ["..."], "nl": "...", "en": "..." } } }
 
 Alleen "oordeel" en "tekst" zijn verplicht. Bij "nl" of "en" bewaart het script
 de oude zin in vorige_vraag en zet het keuring.aangepast_op.
@@ -103,6 +104,7 @@ def main() -> int:
 
     counts = {"goed": 0, "twijfel": 0, "afkeuren": 0}
     auto = changed = 0
+    new_terms: list[dict] = []
     for it in items:
         q = question(it["vraag_id"])
         if not q:
@@ -131,7 +133,9 @@ def main() -> int:
             k["aangepast_op"] = now
             k["aanpassing"] = m.get("aanpassing", "zin aangepast")
             changed += 1
-        if m.get("foto"):
+        if m.get("begrip"):  # stippellijn: {term, aliassen?, nl, en} komt in feiten/begrippen.json
+            new_terms.append(m["begrip"])
+        if m.get("foto") or m.get("begrip"):
             q["uitleg_of_foto"] = True
         if "uitleg_nl" in m:
             q["explanation_nl"] = m["uitleg_nl"]
@@ -140,6 +144,15 @@ def main() -> int:
 
     for path, data, crlf, _ in files.values():
         save(path, data, crlf)
+    if new_terms:
+        bp = ROOT / "feiten" / "begrippen.json"
+        raw = bp.read_bytes()
+        book = json.loads(raw.decode("utf-8"))
+        have = {t["term"].lower() for t in book["begrippen"]}
+        added = [t for t in new_terms if t["term"].lower() not in have]
+        book["begrippen"].extend(added)
+        save(bp, book, b"\r\n" in raw)
+        print(f"{len(added)} begrippen met stippellijn toegevoegd.")
     print(f"{sum(counts.values())} reviews gezet ({now}): {counts['goed']} goed (waarvan {auto} vanzelf), "
           f"{counts['twijfel']} twijfel, {counts['afkeuren']} afkeuren; {changed} zinnen aangepast.")
     return 0

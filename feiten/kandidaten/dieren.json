@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "dier-001",
-      "question_en": "What is the average weight of an adult male giraffe, in kilograms?",
-      "question_nl": "Wat is het gemiddelde gewicht van een volwassen mannelijke giraffe, in kilo's?",
+      "question_en": "How many kilograms does an adult male giraffe weigh on average?",
+      "question_nl": "Hoeveel kilo weegt een volwassen mannetjesgiraffe gemiddeld?",
       "answer": 1192,
       "unit": "kg",
       "category": "body_structure",
@@ -20,9 +20,43 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The average weight is 1192 kg for an adult male and 828 kg for an adult female.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Getal staat exact in de bron; de bron zin noemt ook het gewicht van het vrouwtje, wat het verschil duidelijk maakt.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "eenheid_weg"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eenheid uit het eind van de zin gehaald.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "eenheid_weg"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T16:50:17Z",
+        "aanpassing": "eenheid vooraan"
+      },
+      "vorige_vraag": {
+        "nl": "Wat is het gemiddelde gewicht van een volwassen mannelijke giraffe, in kilo's?",
+        "en": "What is the average weight of an adult male giraffe, in kilograms?",
+        "herschreven_op": "2026-12-16T16:50:17Z"
       }
     },
     {
@@ -86,9 +120,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The horse skeleton averages 205 bones.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De bron zegt 'averages 205 bones'; 205 is geen rond getal, dus het gemiddelde is hier bruikbaar.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -130,9 +186,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Fertile chicken eggs hatch at the end of the incubation period, about 21 days; the chick uses its egg tooth to break out of the shell.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "'about 21 days' is toegestaan omdat 21 geen rond getal is.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -347,15 +425,37 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The hippo is considered to be a pseudoruminant; it has a complex three-chambered stomach, but does not \"chew cud\".",
         "bron_geopend": true,
-        "plezier": 2,
+        "plezier": 4,
         "opmerking": "Exact in de bron, maar het is een vrij technisch detail over de maag.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
       "id": "dier-016",
-      "question_en": "How old was Bertha, the hippopotamus in Manila Zoo, when she died?",
-      "question_nl": "Hoe oud was Bertha, het nijlpaard uit de Manila Zoo, toen ze stierf?",
+      "question_en": "How many years did the oldest hippo ever live?",
+      "question_nl": "Hoeveel jaar werd het oudste nijlpaard ooit?",
       "answer": 65,
       "unit": "years",
       "category": "zoo_pets",
@@ -371,7 +471,41 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vast jaartal en een met naam genoemd dier; 65 jaar is verrassend oud voor een nijlpaard.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter gemaakt. De naam en de dierentuin zijn weg; het gaat om het oudste nijlpaard ooit (65 jaar).",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T16:50:17Z",
+        "aanpassing": "zin korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe oud was Bertha, het nijlpaard uit de Manila Zoo, toen ze stierf?",
+        "en": "How old was Bertha, the hippopotamus in Manila Zoo, when she died?",
+        "herschreven_op": "2026-12-16T16:50:17Z"
       }
     },
     {
@@ -471,14 +605,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "hier beetej onduidelijk; random blauwe vinvis?",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "eenheid_weg"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -608,7 +739,25 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De vraag ('duidelijk zichtbaar') sluit precies aan op 'readily identifiable at the age of seven months'.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Mijn advies: afkeuren. 'Duidelijk zichtbaar' is vaag, het antwoord is een klein getal (7) en er valt weinig te schatten.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     }
   ],

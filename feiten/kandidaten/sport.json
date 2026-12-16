@@ -677,7 +677,25 @@
         "bron_geopend": true,
         "plezier": 2,
         "opmerking": "Getal staat op de pagina. Cricketstatistiek met een rond getal: liefhebbers weten het, de rest kan zich bij een wicket weinig voorstellen.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Mijn advies: afkeuren. Wie geen cricket volgt, weet niet wat een Test-wicket is en kan niet eens schatten of het er 50 of 5000 zijn. Alleen leuk voor cricketfans.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "en": "How many Test wickets did the cricketer Muttiah Muralitharan take in his career?",
@@ -1173,11 +1191,11 @@
         },
         "eigenaar": {
           "oordeel": "oke",
-          "opmerking": "weet ik niet heel goed",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1305,8 +1323,34 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Getal staat op de pagina (twee keer). Voor Nederlandse wielerliefhebbers bijna een weggever ('de 21 bochten'); internationaal een redelijke schatvraag.",
-        "gekeurd_op": "2026-12-12"
-      }
+        "gekeurd_op": "2026-12-12",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "stippellijn",
+            "foto"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goede vraag: beroemd uit de Tour de France en het getal is exact (21). Stippellijn met uitleg toegevoegd en gemerkt voor een foto.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": [
+              "stippellijn",
+              "foto"
+            ]
+          }
+        }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "monaco-laps",

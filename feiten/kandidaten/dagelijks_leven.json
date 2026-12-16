@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "dime-reeds",
-      "question_en": "How many reeds (grooves) are on the edge of a US dime?",
-      "question_nl": "Hoeveel groeven (reeds) heeft de rand van een Amerikaans dubbeltje (dime)?",
+      "question_en": "How many grooves are on the edge of a US dime?",
+      "question_nl": "Hoeveel groeven heeft de rand van een Amerikaans dubbeltje?",
       "answer": 118,
       "unit": "groeven",
       "category": "Geld",
@@ -18,12 +18,46 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Edge = 118 reeds",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Exact 118 staat in de infobox. Het aantal randgroeven van een dime is verrassend en lastig te raden.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter gemaakt: '(reeds)' en '(dime)' zijn weg, net als bij de 25-centmunt.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T16:50:17Z",
+        "aanpassing": "zin korter"
       },
       "explanation_en": "A US quarter has one more groove, 119.",
-      "explanation_nl": "Een Amerikaanse kwartdollar (quarter) heeft er één meer: 119."
+      "explanation_nl": "Een Amerikaanse kwartdollar (quarter) heeft er één meer: 119.",
+      "vorige_vraag": {
+        "nl": "Hoeveel groeven (reeds) heeft de rand van een Amerikaans dubbeltje (dime)?",
+        "en": "How many reeds (grooves) are on the edge of a US dime?",
+        "herschreven_op": "2026-12-16T16:50:17Z"
+      }
     },
     {
       "id": "quarter-reeds",
@@ -49,12 +83,9 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "Ik zou zeggen haal die reeds en quarter, die haakjes weg",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
         "aangepast_op": "2026-12-16T15:50:19Z",
         "aanpassing": "zin korter",
@@ -71,7 +102,7 @@
             ]
           }
         },
-        "definitief": false
+        "definitief": true
       },
       "explanation_en": "A US dime has 118 grooves.",
       "explanation_nl": "Een Amerikaans dubbeltje (dime) heeft er 118.",
@@ -118,7 +149,29 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De Royal Mint specificeert 12.0 g. Gewicht van een bekende munt is voorstelbaar, maar niet algemeen bekend.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -454,8 +507,8 @@
     },
     {
       "id": "a0-height-mm",
-      "question_en": "How tall is a sheet of A0 paper, in millimetres?",
-      "question_nl": "Hoe hoog is een vel A0-papier, in millimeter?",
+      "question_en": "How many millimetres tall is a sheet of A0 paper?",
+      "question_nl": "Hoeveel millimeter hoog is een vel A0-papier?",
       "answer": 1189,
       "unit": "mm",
       "category": "Kantoor",
@@ -469,10 +522,40 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De tabel geeft voor A0 de maten 841 × 1189 mm. Het grote vel is voorstelbaar, de exacte lange zijde niet.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "of hoeveel mm hoog",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "eenheid_weg"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Aangepast zoals je voorstelde.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "of hoeveel mm hoog",
+            "labels": [
+              "eenheid_weg"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T16:50:17Z",
+        "aanpassing": "eenheid vooraan"
       },
       "explanation_en": "A0 is 841 by 1,189 mm, so the area is one square metre when you look at whole millimetres.",
-      "explanation_nl": "A0 is 841 bij 1.189 mm; samen is dat één vierkante meter op hele millimeters."
+      "explanation_nl": "A0 is 841 bij 1.189 mm; samen is dat één vierkante meter op hele millimeters.",
+      "vorige_vraag": {
+        "nl": "Hoe hoog is een vel A0-papier, in millimeter?",
+        "en": "How tall is a sheet of A0 paper, in millimetres?",
+        "herschreven_op": "2026-12-16T16:50:17Z"
+      }
     },
     {
       "id": "a0-width-mm",
@@ -742,10 +825,29 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De bron bevestigt de sprong van 4 naar 15 oktober 1582, dus 10 overgeslagen dagen. Historisch en voorstelbaar.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "uitleg nodig, ik snap hem, maar ja kijkj hij is wel leuk",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Leuke vraag, eens. Stippellijn met uitleg bij 'Gregoriaanse kalender' toegevoegd en de uitleg na het antwoord duidelijker gemaakt.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "uitleg nodig, ik snap hem, maar ja kijkj hij is wel leuk",
+            "labels": []
+          }
+        }
       },
-      "explanation_en": "This is how it went in the countries that switched in 1582. Other countries switched later and skipped more days.",
-      "explanation_nl": "Zo ging het in de landen die in 1582 overstapten. Andere landen deden het later en sloegen meer dagen over."
+      "explanation_en": "Thursday 4 October 1582 was followed directly by Friday 15 October. That put the calendar back in step with the seasons. Countries that switched later skipped even more days.",
+      "explanation_nl": "Na donderdag 4 oktober 1582 kwam meteen vrijdag 15 oktober. Zo liep de kalender weer gelijk met de seizoenen. Landen die later overstapten, sloegen nog meer dagen over.",
+      "uitleg_of_foto": true
     },
     {
       "id": "easter-possible-dates",
