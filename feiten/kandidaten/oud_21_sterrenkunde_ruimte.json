@@ -71,7 +71,7 @@
     },
     {
       "id": "oud-nr1428",
-      "question_en": "What is the Sun?s diameter in kilometres?",
+      "question_en": "What is the Sun’s diameter in kilometres?",
       "question_nl": "Hoeveel kilometer is de diameter van de zon?",
       "answer": 1391400,
       "unit": "kilometer",
@@ -79,7 +79,7 @@
       "why_uncertain": "De zon heeft geen vast oppervlak.",
       "source_url": "https://en.wikipedia.org/wiki/Sun",
       "checked_on": "2026-12-16",
-      "evidence_nl": "De geschatte diameter is 1.391.400 km, zo?n 109 keer die van de aarde.",
+      "evidence_nl": "De geschatte diameter is 1.391.400 km, zo’n 109 keer die van de aarde.",
       "herkomst": {
         "catalog_id": "text-080700270cf4752f",
         "plekken": [
@@ -102,12 +102,12 @@
           "unit": ""
         }
       },
-      "explanation_nl": "De geschatte diameter is 1.391.400 km, zo?n 109 keer die van de aarde. (en.wikipedia.org)",
-      "explanation_en": "The estimated diameter is 1,391,400 km, about 109 times Earth?s. (en.wikipedia.org)"
+      "explanation_nl": "De geschatte diameter is 1.391.400 km, zo’n 109 keer die van de aarde. (en.wikipedia.org)",
+      "explanation_en": "The estimated diameter is 1,391,400 km, about 109 times Earth’s. (en.wikipedia.org)"
     },
     {
       "id": "oud-nr1443",
-      "question_en": "What is Earth?s mean diameter in kilometres?",
+      "question_en": "What is Earth’s mean diameter in kilometres?",
       "question_nl": "Hoeveel kilometer is de gemiddelde diameter van de aarde?",
       "answer": 12742,
       "unit": "kilometer",
@@ -115,7 +115,7 @@
       "why_uncertain": "De aarde is afgeplat bij de polen.",
       "source_url": "https://nl.wikipedia.org/wiki/Aarde_%28planeet%29",
       "checked_on": "2026-12-16",
-      "evidence_nl": "De gemiddelde diameter van de referentie-ellipso?de is 12.742 km.",
+      "evidence_nl": "De gemiddelde diameter van de referentie-ellipsoïde is 12.742 km.",
       "herkomst": {
         "catalog_id": "text-0b9f5ad0f12105dd",
         "plekken": [
@@ -140,7 +140,7 @@
           "question_nl": "Wat is de diameter van de aarde ongeveer?"
         }
       },
-      "explanation_nl": "De gemiddelde diameter van de referentie-ellipso?de is 12.742 km. (nl.wikipedia.org)",
+      "explanation_nl": "De gemiddelde diameter van de referentie-ellipsoïde is 12.742 km. (nl.wikipedia.org)",
       "explanation_en": "The reference ellipsoid has a mean diameter of 12,742 km. (nl.wikipedia.org)"
     },
     {
@@ -150,10 +150,10 @@
       "answer": 104,
       "unit": "satellieten",
       "category": "Sterrenkunde & ruimte",
-      "why_uncertain": "E?n raket kan veel kleine satellieten meenemen.",
+      "why_uncertain": "Eén raket kan veel kleine satellieten meenemen.",
       "source_url": "https://www.isro.gov.in/SuccessfullyLaunches104.html",
       "checked_on": "2026-12-16",
-      "evidence_nl": "De Indiase raket bracht 104 satellieten in ??n vlucht in de ruimte.",
+      "evidence_nl": "De Indiase raket bracht 104 satellieten in één vlucht in de ruimte.",
       "herkomst": {
         "catalog_id": "text-0c888e7438167ecf",
         "plekken": [
@@ -177,7 +177,7 @@
           "question_nl": "Hoeveel satellieten lanceerde ISRO met PSLV-C37 op 15 februari 2017?"
         }
       },
-      "explanation_nl": "De Indiase raket bracht 104 satellieten in ??n vlucht in de ruimte. (isro.gov.in)",
+      "explanation_nl": "De Indiase raket bracht 104 satellieten in één vlucht in de ruimte. (isro.gov.in)",
       "explanation_en": "The Indian rocket launched 104 satellites in a single flight. (isro.gov.in)"
     },
     {
@@ -246,14 +246,14 @@
     {
       "id": "oud-nr1431",
       "question_en": "How many metres are in one astronomical unit?",
-      "question_nl": "Hoeveel meter is ??n astronomische eenheid?",
+      "question_nl": "Hoeveel meter is één astronomische eenheid?",
       "answer": 149597870700,
       "unit": "meter",
       "category": "Sterrenkunde & ruimte",
       "why_uncertain": "De afstand wordt meestal in kilometers gegeven.",
       "source_url": "https://nl.wikipedia.org/wiki/Astronomische_eenheid",
       "checked_on": "2026-12-16",
-      "evidence_nl": "E?n astronomische eenheid is exact 149.597.870.700 meter.",
+      "evidence_nl": "Eén astronomische eenheid is exact 149.597.870.700 meter.",
       "herkomst": {
         "catalog_id": "text-1065c61ca3f3cd4e",
         "plekken": [
@@ -274,7 +274,7 @@
           "question_nl": "Hoeveel meter is één astronomische eenheid exact gedefinieerd?"
         }
       },
-      "explanation_nl": "E?n astronomische eenheid is exact 149.597.870.700 meter. (nl.wikipedia.org)",
+      "explanation_nl": "Eén astronomische eenheid is exact 149.597.870.700 meter. (nl.wikipedia.org)",
       "explanation_en": "One astronomical unit is exactly 149,597,870,700 metres. (nl.wikipedia.org)"
     },
     {
@@ -349,7 +349,7 @@
       "answer": 1971,
       "unit": "jaar",
       "category": "Sterrenkunde & ruimte",
-      "why_uncertain": "De eerste ruimtestations dateren van ver v??r het ISS.",
+      "why_uncertain": "De eerste ruimtestations dateren van ver vóór het ISS.",
       "source_url": "https://en.wikipedia.org/wiki/Salyut_1",
       "checked_on": "2026-12-16",
       "evidence_nl": "Saljoet 1 werd op 19 april 1971 gelanceerd.",
@@ -457,14 +457,14 @@
       },
       "keuring": {
         "oordeel": "afgekeurd",
-        "brongetal": "4.540 ? 0.001 billion years",
+        "brongetal": "4.540 ± 0.001 billion years",
         "bron_geopend": true,
         "plezier": 1,
         "opmerking": "De geschatte 4.540 miljoen jaar valt buiten de vraagregels voor de ouderdom van de aarde.",
         "gekeurd_op": "2026-12-16"
       },
       "explanation_nl": "De geschatte 4.540 miljoen jaar valt buiten de vraagregels voor de ouderdom van de aarde. (en.wikipedia.org)",
-      "explanation_en": "The estimated 4,540 million years falls outside the quiz rules for Earth?s age. (en.wikipedia.org)"
+      "explanation_en": "The estimated 4,540 million years falls outside the quiz rules for Earth’s age. (en.wikipedia.org)"
     },
     {
       "id": "oud-nr532",
@@ -473,7 +473,7 @@
       "answer": 1957,
       "unit": "jaar",
       "category": "Sterrenkunde & ruimte",
-      "why_uncertain": "De eerste satelliet ging enkele jaren v??r de eerste mens de ruimte in.",
+      "why_uncertain": "De eerste satelliet ging enkele jaren vóór de eerste mens de ruimte in.",
       "source_url": "https://nl.wikipedia.org/wiki/Satelliet_%28kunstmatig%29",
       "checked_on": "2026-12-16",
       "evidence_nl": "Spoetnik 1 werd op 4 oktober 1957 gelanceerd.",
@@ -533,7 +533,7 @@
       "answer": 27600,
       "unit": "kilometer per uur",
       "category": "Sterrenkunde & ruimte",
-      "why_uncertain": "De baanhoogte be?nvloedt de snelheid.",
+      "why_uncertain": "De baanhoogte beïnvloedt de snelheid.",
       "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
       "checked_on": "2026-12-16",
       "evidence_nl": "Zelfde als vraag 1439; dubbel in de bank.",
@@ -666,7 +666,7 @@
     {
       "id": "oud-nr525",
       "question_en": "How many billion kilometres are in one light-year?",
-      "question_nl": "Hoeveel miljard kilometer is ??n lichtjaar?",
+      "question_nl": "Hoeveel miljard kilometer is één lichtjaar?",
       "answer": 9461,
       "unit": "miljard kilometer",
       "category": "Sterrenkunde & ruimte",
@@ -741,7 +741,7 @@
     },
     {
       "id": "oud-nr1429",
-      "question_en": "What is Jupiter?s average distance from the Sun in kilometres?",
+      "question_en": "What is Jupiter’s average distance from the Sun in kilometres?",
       "question_nl": "Hoeveel kilometer is de gemiddelde afstand van Jupiter tot de zon?",
       "answer": 778000000,
       "unit": "kilometer",
@@ -834,7 +834,7 @@
         "gekeurd_op": "2026-12-16"
       },
       "explanation_nl": "De diameter van de maan is 3.474 km, ruim een kwart van die van de aarde. (en.wikipedia.org)",
-      "explanation_en": "The Moon measures 3,474 km across, just over a quarter of Earth?s diameter. (en.wikipedia.org)"
+      "explanation_en": "The Moon measures 3,474 km across, just over a quarter of Earth’s diameter. (en.wikipedia.org)"
     },
     {
       "id": "oud-nr518",
@@ -970,7 +970,7 @@
       "answer": 6779,
       "unit": "kilometer",
       "category": "Sterrenkunde & ruimte",
-      "why_uncertain": "Op foto?s ontbreekt vaak een herkenbare schaal.",
+      "why_uncertain": "Op foto’s ontbreekt vaak een herkenbare schaal.",
       "source_url": "https://en.wikipedia.org/wiki/Mars",
       "checked_on": "2026-12-16",
       "evidence_nl": "Mars heeft een gemiddelde diameter van 6.779 km.",
