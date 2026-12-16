@@ -1,0 +1,665 @@
+{
+  "theme": "Gemengd",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 44 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr1142",
+      "question_en": "How fast does light travel in a vacuum in kilometres per second?",
+      "question_nl": "Hoe snel reist licht in vacuüm in kilometer per seconde?",
+      "answer": 300000,
+      "unit": "kilometer per seconde",
+      "category": "Gemengd",
+      "why_uncertain": "De veelgebruikte waarde is sterk afgerond.",
+      "source_url": "https://en.wikipedia.org/wiki/Speed_of_light",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "300.000 km/s is een grove benadering.",
+      "herkomst": {
+        "catalog_id": "text-99afeb10bb401d4c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1082"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "about 300 000 km/s",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met ruimtevaart.json/ruimte-lichtsnelheid",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Wat is de snelheid van het licht in vacuüm ongeveer?",
+          "question_en": "What is the speed of light in vacuum about?"
+        }
+      },
+      "explanation_nl": "300.000 km/s is een grove benadering. (Bron: Wikipedia.)",
+      "explanation_en": "300,000 km/s is a rough approximation. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr404",
+      "question_en": "What is the top speed of Beaufort force 8 in kilometres per hour?",
+      "question_nl": "Hoeveel kilometer per uur is de bovengrens van windkracht 8?",
+      "answer": 74,
+      "unit": "kilometer per uur",
+      "category": "Gemengd",
+      "why_uncertain": "De grenzen van de schaal lopen niet gelijkmatig op.",
+      "source_url": "https://nl.wikipedia.org/wiki/Schaal_van_Beaufort",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Windkracht 8 loopt van 62 tot 74 km/u.",
+      "herkomst": {
+        "catalog_id": "text-9c96780ad191c25e",
+        "plekken": [
+          "library:e353b715-c48c-5677-92d4-5abc8ee902c4",
+          "race:pool-138",
+          "vragen/vragen_review_compleet.xlsx#Vragen!398"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 75. Windkracht 8 loopt tot 74 kilometer per uur; 75 hoort al bij windkracht 9."
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "62 - 74 km/h",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De grenzen van de schaal lopen niet gelijkmatig op.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Windkracht 8 loopt van 62 tot 74 km/u. (Bron: Wikipedia.)",
+      "explanation_en": "Force 8 ranges from 62 to 74 km/h. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1564",
+      "question_en": "How many years are marked by a diamond wedding anniversary in British tradition?",
+      "question_nl": "Hoeveel huwelijksjaren markeert een diamanten bruiloft in de Britse traditie?",
+      "answer": 60,
+      "unit": "jaar",
+      "category": "Gemengd",
+      "why_uncertain": "Na goud komen verschillende kostbare materialen.",
+      "source_url": "https://en.wikipedia.org/wiki/Wedding_anniversary",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In de Britse traditie hoort diamant bij 60 jaar huwelijk.",
+      "herkomst": {
+        "catalog_id": "text-9d48a8e63340cd57",
+        "plekken": [
+          "library:2dd8fa10-fb57-5f75-80b6-fac100fa7767",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1448"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "60th anniversary: diamond",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Na goud komen verschillende kostbare materialen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "In de Britse traditie hoort diamant bij 60 jaar huwelijk. (Bron: Wikipedia.)",
+      "explanation_en": "In Britain diamond marks 60 years of marriage. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr459",
+      "question_en": "How many theme park resorts does Disney have worldwide?",
+      "question_nl": "Hoeveel resorts met themaparken heeft Disney wereldwijd?",
+      "answer": 6,
+      "unit": "resorts",
+      "category": "Gemengd",
+      "why_uncertain": "Eén resort kan meerdere parken omvatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Disney_Experiences",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Disney heeft zes resortbestemmingen met samen twaalf themaparken.",
+      "herkomst": {
+        "catalog_id": "text-a1d9b2fc000bcbad",
+        "plekken": [
+          "connection:61c24111-7bff-546f-a5e8-52a32ed86501",
+          "vragen/vragen_review_compleet.xlsx#Vragen!450"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "six resort destinations",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Niet elk resort heet Disneyland.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Disneyland-resorts bestaan er wereldwijd?",
+          "question_en": "How many Disneyland resorts exist worldwide?"
+        }
+      },
+      "explanation_nl": "Disney heeft zes resortbestemmingen met samen twaalf themaparken. (Bron: Wikipedia.)",
+      "explanation_en": "Disney has six resort destinations with twelve theme parks in total. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1530",
+      "question_en": "How many items make up one gross?",
+      "question_nl": "Hoeveel stuks vormen één gros?",
+      "answer": 144,
+      "unit": "stuks",
+      "category": "Gemengd",
+      "why_uncertain": "Een gros wordt vaak met een dozijn verward.",
+      "source_url": "https://en.wikipedia.org/wiki/Gross_(unit)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een gros is twaalf dozijn ofwel 144 stuks.",
+      "herkomst": {
+        "catalog_id": "text-a70839e13c0f2f48",
+        "plekken": [
+          "library:2a2519d9-957e-5553-a23f-25454489550e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1466"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Group of 144",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Een gros wordt vaak met een dozijn verward.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een gros is twaalf dozijn ofwel 144 stuks. (Bron: Wikipedia.)",
+      "explanation_en": "A gross is twelve dozen, or 144 items. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr407",
+      "question_en": "What percentage of air is nitrogen?",
+      "question_nl": "Hoeveel procent van de lucht bestaat uit stikstof?",
+      "answer": 78,
+      "unit": "procent",
+      "category": "Gemengd",
+      "why_uncertain": "Zuurstof krijgt meer aandacht dan stikstof.",
+      "source_url": "https://nl.wikipedia.org/wiki/Stikstof_%28element%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Stikstofgas vormt 78% van de lucht.",
+      "herkomst": {
+        "catalog_id": "text-a76055e5233f64d5",
+        "plekken": [
+          "breinkrakers:bk-89",
+          "race:pool-129",
+          "vragen/vragen_review_compleet.xlsx#Vragen!401"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "78% uit distikstof",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Percentage ook expliciet in Engelse zin.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel procent van de lucht bestaat uit stikstof?",
+          "question_en": "How much of the air is nitrogen?"
+        }
+      },
+      "explanation_nl": "Stikstofgas vormt 78% van de lucht. (Bron: Wikipedia.)",
+      "explanation_en": "Nitrogen makes up 78% of air. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1024",
+      "question_en": "How many sheets are in a standard ream of printer paper?",
+      "question_nl": "Hoeveel vellen zitten er in een standaardriem printpapier?",
+      "answer": 500,
+      "unit": "vellen",
+      "category": "Gemengd",
+      "why_uncertain": "Een dun vel geeft weinig houvast voor de stapelhoogte.",
+      "source_url": "https://en.wikipedia.org/wiki/Ream_(unit)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een standaardriem telt 500 vellen.",
+      "herkomst": {
+        "catalog_id": "text-a9ee530a37ead75d",
+        "plekken": [
+          "breinkrakers:bk-183",
+          "race:pool-187",
+          "vragen/vragen_review_compleet.xlsx#Vragen!972"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "500 sheets = 20 quires = 1 ream",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De Engelse vertaling van riem was onjuist.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Units_of_paper_quantity",
+        "oud": {
+          "question_nl": "Hoeveel vel papier zitten er in een standaard riem printpapier?",
+          "question_en": "How many sheets of paper are in a standard belt printed paper?"
+        }
+      },
+      "explanation_nl": "Een standaardriem telt 500 vellen. (Bron: Wikipedia.)",
+      "explanation_en": "A standard ream contains 500 sheets. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1317",
+      "question_en": "How many passengers did Atlanta’s Hartsfield-Jackson airport handle in 2023?",
+      "question_nl": "Hoeveel passagiers verwerkte de luchthaven Hartsfield-Jackson in Atlanta in 2023?",
+      "answer": 104653451,
+      "unit": "passagiers",
+      "category": "Gemengd",
+      "why_uncertain": "Ook overstappers dragen bij aan het drukke verkeer.",
+      "source_url": "https://en.wikipedia.org/wiki/Hartsfield%E2%80%93Jackson_Atlanta_International_Airport",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Atlanta verwerkte in 2023 in totaal 104.653.451 passagiers.",
+      "herkomst": {
+        "catalog_id": "text-ab666c8f24314592",
+        "plekken": [
+          "breinkrakers:bk-30",
+          "race:pool-014",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1224"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "2023 104,653,451",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Exacte jaarwaarde en eenheid hersteld.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Ruim hoeveel miljoen passagiers verwerkte Atlanta Airport, de drukste luchthaven ter wereld, in 2023?",
+          "question_en": "How many million passengers handles Atlanta Airport (Hartsfield-Jackson, the busiest airport in the world) a year?",
+          "answer": 104,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Atlanta verwerkte in 2023 in totaal 104.653.451 passagiers. (Bron: Wikipedia.)",
+      "explanation_en": "Atlanta handled 104,653,451 passengers in 2023. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr385",
+      "question_en": "How many stripes does the classic Adidas logo have?",
+      "question_nl": "Hoeveel strepen heeft het klassieke Adidas-logo?",
+      "answer": 3,
+      "unit": "strepen",
+      "category": "Gemengd",
+      "why_uncertain": "Het beeldmerk is direct herkenbaar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Adidas",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De drie strepen zijn te bekend als schatvraag.",
+      "herkomst": {
+        "catalog_id": "text-b0f83fd149724e89",
+        "plekken": [
+          "race:pool-208",
+          "vragen/vragen_review_compleet.xlsx#Vragen!379"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three parallel lines",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De drie strepen zijn te bekend als schatvraag.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Three_stripes"
+      },
+      "explanation_nl": "De drie strepen zijn te bekend als schatvraag. (Bron: Wikipedia.)",
+      "explanation_en": "The three stripes are too familiar for an estimation question. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr369",
+      "question_en": "How many restaurants did McDonald’s have worldwide at the end of 2024?",
+      "question_nl": "Hoeveel restaurants had McDonald’s wereldwijd eind 2024?",
+      "answer": 43477,
+      "unit": "restaurants",
+      "category": "Gemengd",
+      "why_uncertain": "Het aantal vestigingen groeit ieder jaar.",
+      "source_url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202024.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "McDonald’s telde eind 2024 wereldwijd 43.477 restaurants.",
+      "herkomst": {
+        "catalog_id": "text-babd8a365b930319",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!366"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was 42000: Hoeveel restaurants heeft McDonald’s wereldwijd ongeveer?"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Total 43,477",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Jaar en merknaam in vertaling hersteld.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202024.pdf",
+        "oud": {
+          "question_nl": "Hoeveel restaurants had McDonald’s wereldwijd eind 2024?",
+          "question_en": "How many restaurants does McDonald have around worldwide?"
+        }
+      },
+      "explanation_nl": "McDonald’s telde eind 2024 wereldwijd 43.477 restaurants. (Bron: corporate.mcdonalds.com.)",
+      "explanation_en": "McDonald’s had 43,477 restaurants worldwide at the end of 2024. (Source: corporate.mcdonalds.com.)"
+    },
+    {
+      "id": "oud-nr1228",
+      "question_en": "What percentage of Dutch residents live in a terraced house?",
+      "question_nl": "Hoeveel procent van de Nederlanders woont in een rijtjeshuis?",
+      "answer": 30,
+      "unit": "procent",
+      "category": "Gemengd",
+      "why_uncertain": "Het aandeel huizen is iets anders dan het aandeel bewoners.",
+      "source_url": "https://www.cbs.nl/nl-nl/cijfers/detail/82900NED",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het CBS publiceert de woningvoorraad naar type; het percentage moet je zelf afleiden.",
+      "herkomst": {
+        "catalog_id": "text-bbd139a5f03d5ce7",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1140"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Vertaling hersteld, meetjaar ontbreekt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel procent van de Nederlanders woont in een rijtjeshuis?",
+          "question_en": "How much of the Dutch live in a terraced house about (rounded down to dozens)?"
+        },
+        "alleen_nl": true
+      },
+      "explanation_nl": "De CBS-tabel bevestigt geen 30% van de inwoners voor een bepaald jaar. (Bron: cbs.nl.)",
+      "explanation_en": "The CBS table does not verify 30% of residents for a specific year. (Source: cbs.nl.)"
+    },
+    {
+      "id": "oud-nr408",
+      "question_en": "How many wind turbine blades does a modern wind turbine usually have?",
+      "question_nl": "Hoeveel windturbinebladen heeft een moderne windturbine meestal?",
+      "answer": 3,
+      "unit": "rotorbladen",
+      "category": "Gemengd",
+      "why_uncertain": "Andere ontwerpen komen voor.",
+      "source_url": "https://www.energy.gov/eere/wind/how-do-wind-turbines-work",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gebruikelijke drie bladen zijn direct herkenbaar.",
+      "herkomst": {
+        "catalog_id": "text-bd261892f34efaa7",
+        "plekken": [
+          "race:pool-239",
+          "vragen/vragen_review_compleet.xlsx#Vragen!402"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three blades",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De gebruikelijke drie bladen zijn direct herkenbaar.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De gebruikelijke drie bladen zijn direct herkenbaar. (Bron: energy.gov.)",
+      "explanation_en": "The usual three blades are readily recognisable. (Source: energy.gov.)"
+    },
+    {
+      "id": "oud-nr1087",
+      "question_en": "How many KFC restaurants were there worldwide in 2025?",
+      "question_nl": "Hoeveel KFC-restaurants waren er wereldwijd in 2025?",
+      "answer": 31981,
+      "unit": "restaurants",
+      "category": "Gemengd",
+      "why_uncertain": "De schaal van de keten buiten Amerika is lastig te overzien.",
+      "source_url": "https://en.wikipedia.org/wiki/KFC",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "KFC telde in 2025 wereldwijd 31.981 vestigingen.",
+      "herkomst": {
+        "catalog_id": "text-bdcadb2f24184ffe",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1033"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Number of locations 31,981",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Actuele gedateerde bronwaarde gebruikt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel KFC-restaurants zijn er wereldwijd ongeveer?",
+          "question_en": "How many KFC restaurants are there around the world?",
+          "answer": 30000
+        }
+      },
+      "explanation_nl": "KFC telde in 2025 wereldwijd 31.981 vestigingen. (Bron: Wikipedia.)",
+      "explanation_en": "KFC had 31,981 locations worldwide in 2025. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1566",
+      "question_en": "How many years of marriage mark a golden wedding anniversary?",
+      "question_nl": "Hoeveel huwelijksjaren markeert een gouden bruiloft?",
+      "answer": 50,
+      "unit": "jaar",
+      "category": "Gemengd",
+      "why_uncertain": "Jubileumnamen verschillen per traditie.",
+      "source_url": "https://en.wikipedia.org/wiki/Wedding_anniversary",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het gouden jubileum van 50 jaar is te bekend.",
+      "herkomst": {
+        "catalog_id": "text-d00cd77508773d43",
+        "plekken": [
+          "library:7747ff43-9a65-58b4-a66d-a209b58badc0",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1443"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "50th anniversary: gold",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het gouden jubileum van 50 jaar is te bekend.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het gouden jubileum van 50 jaar is te bekend. (Bron: Wikipedia.)",
+      "explanation_en": "The golden anniversary at 50 years is widely known. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1565",
+      "question_en": "How many years of marriage mark a silver wedding anniversary?",
+      "question_nl": "Hoeveel huwelijksjaren markeert een zilveren bruiloft?",
+      "answer": 25,
+      "unit": "jaar",
+      "category": "Gemengd",
+      "why_uncertain": "Jubileumtradities verschillen per land.",
+      "source_url": "https://en.wikipedia.org/wiki/Wedding_anniversary",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het zilveren jubileum van 25 jaar is te bekend.",
+      "herkomst": {
+        "catalog_id": "text-d07e7f9e2f0edf82",
+        "plekken": [
+          "library:65c1a034-c0ff-59b3-a912-a77f147678f0",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1430"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "25th anniversary: silver",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het zilveren jubileum van 25 jaar is te bekend.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het zilveren jubileum van 25 jaar is te bekend. (Bron: Wikipedia.)",
+      "explanation_en": "The silver anniversary at 25 years is widely known. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1135",
+      "question_en": "How many degrees Celsius can a lightning bolt reach?",
+      "question_nl": "Hoeveel graden Celsius kan een bliksemschicht bereiken?",
+      "answer": 30000,
+      "unit": "graden Celsius",
+      "category": "Gemengd",
+      "why_uncertain": "De verhitting duurt maar kort.",
+      "source_url": "https://en.wikipedia.org/wiki/Lightning",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "30.000 °C is een grove schatting met één significant cijfer.",
+      "herkomst": {
+        "catalog_id": "text-d5455e8ce1898585",
+        "plekken": [
+          "library:3481e430-ef95-5155-916e-06a266dd0b42",
+          "race:pool-173",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1075"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "about 30,000 °C",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "30.000 °C is een grove schatting met één significant cijfer.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "30.000 °C is een grove schatting met één significant cijfer. (Bron: Wikipedia.)",
+      "explanation_en": "30,000 °C is a rough estimate with one significant digit. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1221",
+      "question_en": "How many million tourist overnight stays did Amsterdam forecast for 2023 in the low scenario of its 2023–2025 visitor forecast?",
+      "question_nl": "Hoeveel miljoen toeristenovernachtingen verwachtte Amsterdam voor 2023 in het lage scenario van de bezoekersprognose 2023–2025?",
+      "answer": 20,
+      "unit": "miljoen overnachtingen",
+      "category": "Gemengd",
+      "why_uncertain": "De prognose kende meerdere scenario’s.",
+      "source_url": "https://onderzoek.amsterdam.nl/publicatie/bezoekersprognose-2023-2025",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "20 miljoen was een ronde raming voor het lage scenario.",
+      "herkomst": {
+        "catalog_id": "text-d56e8ef034b67144",
+        "plekken": [
+          "breinkrakers:bk-119",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1134"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "20 miljoen overnachtingen in het lage scenario",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "20 miljoen was een ronde raming voor het lage scenario.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "20 miljoen was een ronde raming voor het lage scenario. (Bron: onderzoek.amsterdam.nl.)",
+      "explanation_en": "20 million was a round estimate for the low scenario. (Source: onderzoek.amsterdam.nl.)"
+    },
+    {
+      "id": "oud-nr746",
+      "question_en": "How many theme parks did Walt Disney World in Florida have in 2025?",
+      "question_nl": "Hoeveel themaparken had Walt Disney World in Florida in 2025?",
+      "answer": 4,
+      "unit": "themaparken",
+      "category": "Gemengd",
+      "why_uncertain": "Waterparken vormen een aparte categorie.",
+      "source_url": "https://en.wikipedia.org/wiki/Walt_Disney_World",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het resort heeft vier themaparken.",
+      "herkomst": {
+        "catalog_id": "text-dc6d6b6090e7180e",
+        "plekken": [
+          "library:365c13cd-b329-523c-8527-e4710b796815",
+          "vragen/vragen_review_compleet.xlsx#Vragen!722"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four theme parks",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_37_overig.json/oud-13b5a7b8110bff26",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het resort heeft vier themaparken. (Bron: Wikipedia.)",
+      "explanation_en": "The resort has four theme parks. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1316",
+      "question_en": "How many properties did hotel group Hilton have worldwide at the end of 2023?",
+      "question_nl": "Hoeveel accommodaties had hotelgroep Hilton wereldwijd eind 2023?",
+      "answer": 7530,
+      "unit": "accommodaties",
+      "category": "Gemengd",
+      "why_uncertain": "Onder Hilton vallen veel verschillende merken.",
+      "source_url": "https://stories.hilton.com/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Hilton rapporteerde eind 2023 wereldwijd 7.530 accommodaties.",
+      "herkomst": {
+        "catalog_id": "text-efbf55e83f8772ae",
+        "plekken": [
+          "breinkrakers:bk-124",
+          "breinkrakers:bk-60",
+          "race:pool-025",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1223"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "7,530 properties",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Exacte waarde en reikwijdte van het jaarverslag gebruikt.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://ir.hilton.com/sec-filings/all-sec-filings/content/0001585689-24-000027/hlt-20231231.htm",
+        "oud": {
+          "question_nl": "Hoeveel hotels had Hilton eind 2023 wereldwijd ongeveer?",
+          "question_en": "How many hotels does Hilton have worldwide?",
+          "answer": 7500
+        }
+      },
+      "explanation_nl": "Hilton rapporteerde eind 2023 wereldwijd 7.530 accommodaties. (Bron: ir.hilton.com.)",
+      "explanation_en": "Hilton reported 7,530 properties worldwide at year-end 2023. (Source: ir.hilton.com.)"
+    },
+    {
+      "id": "oud-nr1141",
+      "question_en": "What is the speed of sound in dry air at 20°C in km/h?",
+      "question_nl": "Wat is de snelheid van het geluid in droge lucht bij 20°C in km/u?",
+      "answer": 1235,
+      "unit": "kilometer per uur",
+      "category": "Gemengd",
+      "why_uncertain": "De temperatuur beïnvloedt de geluidssnelheid.",
+      "source_url": "https://nl.wikipedia.org/wiki/Geluidssnelheid",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In droge lucht bij 20 °C reist geluid met 1.235 km/u.",
+      "herkomst": {
+        "catalog_id": "text-fe096a05f4d1edc0",
+        "plekken": [
+          "breinkrakers:bk-179",
+          "breinkrakers:bk-85",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1081"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1,235",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De temperatuur beïnvloedt de geluidssnelheid.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Speed_of_sound"
+      },
+      "explanation_nl": "In droge lucht bij 20 °C reist geluid met 1.235 km/u. (Bron: Wikipedia.)",
+      "explanation_en": "In dry air at 20 °C sound travels at 1,235 km/h. (Source: Wikipedia.)"
+    }
+  ]
+}
