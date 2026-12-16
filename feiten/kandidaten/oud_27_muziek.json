@@ -1,0 +1,897 @@
+{
+  "theme": "Muziek",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 27 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr1103",
+      "question_en": "How many times had Ireland won Eurovision by the end of 2024?",
+      "question_nl": "Hoeveel keer had Ierland eind 2024 het Eurovisie Songfestival gewonnen?",
+      "answer": 7,
+      "unit": "overwinningen",
+      "category": "Muziek",
+      "why_uncertain": "De Ierse zeges lagen deels dicht bij elkaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Ireland_in_the_Eurovision_Song_Contest",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Ierland had eind 2024 zeven overwinningen.",
+      "herkomst": {
+        "catalog_id": "text-149bc8646ee3be25",
+        "plekken": [
+          "library:65e3db74-1e1c-5add-9045-e4d027379ca6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1048"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "seven wins",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Ierland had eind 2024 zeven overwinningen. (en.wikipedia.org)",
+      "explanation_en": "Ireland had seven wins by the end of 2024. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1125",
+      "question_en": "How many strings does a traditional Japanese koto have?",
+      "question_nl": "Hoeveel snaren heeft een klassieke Japanse koto?",
+      "answer": 13,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "Er bestaan meerdere uitvoeringen van deze citer.",
+      "source_url": "https://en.wikipedia.org/wiki/Koto_(instrument)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De traditionele Japanse koto heeft dertien snaren.",
+      "herkomst": {
+        "catalog_id": "text-159ed6aa15b80f88",
+        "plekken": [
+          "connection:8f5a1912-36b3-5a23-94f4-82e11fedb536",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1066"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "13-stringed koto",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De traditionele koto heeft dertien snaren maar is hier weinig bekend.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De traditionele koto heeft dertien snaren maar is hier weinig bekend. (en.wikipedia.org)",
+      "explanation_en": "The traditional koto has thirteen strings but is little known here. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr55",
+      "question_en": "How many Grammys had Beyoncé won in total by the end of the 2025 ceremony?",
+      "question_nl": "Hoeveel Grammy’s had Beyoncé in totaal gewonnen na de uitreiking van 2025?",
+      "answer": 35,
+      "unit": "prijzen",
+      "category": "Muziek",
+      "why_uncertain": "Nominaties zijn makkelijker te onthouden dan winst.",
+      "source_url": "https://nl.wikipedia.org/wiki/Grammy_Award",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Na de uitreiking van 2025 had Beyoncé 35 Grammy’s.",
+      "herkomst": {
+        "catalog_id": "text-17ae081b3f63f612",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!56"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "35: Beyoncé",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many Grammys did Beyoncé win after the Grammy Awards of 2025?",
+          "question_nl": "Hoeveel Grammy’s heeft Beyoncé volgens de stand na de Grammy Awards van 2025 gewonnen?"
+        }
+      },
+      "explanation_nl": "Na de uitreiking van 2025 had Beyoncé 35 Grammy’s. (nl.wikipedia.org)",
+      "explanation_en": "Beyoncé had won 35 Grammys by the end of the 2025 ceremony. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr396",
+      "question_en": "How many studio albums did Queen release from 1973 through 1995?",
+      "question_nl": "Hoeveel studioalbums bracht Queen uit van 1973 tot en met 1995?",
+      "answer": 15,
+      "unit": "studioalbums",
+      "category": "Muziek",
+      "why_uncertain": "Livealbums en verzamelplaten kunnen de telling vertekenen.",
+      "source_url": "https://en.wikipedia.org/wiki/Queen_discography",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Queen bracht vijftien studioalbums uit.",
+      "herkomst": {
+        "catalog_id": "text-180c23d2784fa087",
+        "plekken": [
+          "library:b85038a2-f0e6-5cf9-aaf9-b2a4ee4451f9",
+          "vragen/vragen_review_compleet.xlsx#Vragen!390"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Studio albums 15",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Queen bracht vijftien studioalbums uit. (en.wikipedia.org)",
+      "explanation_en": "Queen released fifteen studio albums. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr389",
+      "question_en": "How many tracks are on the original 1982 edition of Michael Jackson's Thriller?",
+      "question_nl": "Hoeveel nummers staan op de oorspronkelijke uitgave van Michael Jacksons Thriller uit 1982?",
+      "answer": 9,
+      "unit": "nummers",
+      "category": "Muziek",
+      "why_uncertain": "Bijna alle nummers werden ook singles.",
+      "source_url": "https://en.wikipedia.org/wiki/Thriller_(album)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zeven van de negen nummers verschenen als single.",
+      "herkomst": {
+        "catalog_id": "text-21fb5a5ddb84e563",
+        "plekken": [
+          "library:1aaf5285-02bd-507c-b1b6-6b52e18082ac",
+          "vragen/vragen_review_compleet.xlsx#Vragen!383"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "seven of its nine tracks",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Zeven van de negen nummers verschenen als single. (en.wikipedia.org)",
+      "explanation_en": "Seven of the nine tracks were released as singles. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr391",
+      "question_en": "How many strings does a standard electric guitar have?",
+      "question_nl": "Hoeveel snaren heeft een standaard elektrische gitaar?",
+      "answer": 6,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "Elektrische gitaren bestaan in verschillende uitvoeringen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Gitaar",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Over het algemeen wordt de 7-snarige gitaar gebruikt om de extra bassnaar toe te voegen aan de 6-snarige hals, dus bij de 'normale' stemming komt er een B-snaar bij.",
+      "herkomst": {
+        "catalog_id": "text-22511da47f9bdff3",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!385"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_27_muziek.json/oud-nr392",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron beschrijft gitaren in het algemeen en die vraag staat al in dit pakket. (nl.wikipedia.org)",
+      "explanation_en": "The source covers guitars generally, already addressed in this batch. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1129",
+      "question_en": "How many studio albums had Kylie Minogue released by the end of 2025?",
+      "question_nl": "Hoeveel studioalbums had Kylie Minogue eind 2025 uitgebracht?",
+      "answer": 17,
+      "unit": "studioalbums",
+      "category": "Muziek",
+      "why_uncertain": "Verzamelalbums maken de discografie langer.",
+      "source_url": "https://en.wikipedia.org/wiki/Kylie_Minogue_discography",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De discografie vermeldt zeventien studioalbums.",
+      "herkomst": {
+        "catalog_id": "text-2780bf4fd963ac10",
+        "plekken": [
+          "breinkrakers:bk-193",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1069"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Studio albums 17",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many studio albums did Kylie Minogue release approximately (rounded to the nearest ten)?",
+          "question_nl": "Hoeveel studioalbums bracht Kylie Minogue uit?",
+          "answer": 16,
+          "unit": ""
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Kylie_Minogue_albums_discography"
+      },
+      "explanation_nl": "De discografie vermeldt zeventien studioalbums. (en.wikipedia.org)",
+      "explanation_en": "The discography lists seventeen studio albums. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1105",
+      "question_en": "How many Grammys had rock band AC/DC won by the end of 2025?",
+      "question_nl": "Hoeveel Grammy’s had de rockband AC/DC eind 2025 gewonnen?",
+      "answer": 1,
+      "unit": "prijzen",
+      "category": "Muziek",
+      "why_uncertain": "De bekendheid van de band doet meer prijzen vermoeden.",
+      "source_url": "https://www.grammy.com/artists/acdc/2277",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "AC/DC won één Grammy uit tien nominaties.",
+      "herkomst": {
+        "catalog_id": "text-29d8dce37b480c75",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1050"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Grammy Awards 1 10",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How much Grammy won the Australian band AC/DC approximately (rounded to the nearest ten)?",
+          "question_nl": "Hoeveel Grammy's won AC/DC?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_AC/DC"
+      },
+      "explanation_nl": "AC/DC won één Grammy uit tien nominaties. (en.wikipedia.org)",
+      "explanation_en": "AC/DC won one Grammy from ten nominations. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1110",
+      "question_en": "How many members were in the classic Beatles line-up?",
+      "question_nl": "Hoeveel leden vormden de klassieke bezetting van The Beatles?",
+      "answer": 4,
+      "unit": "leden",
+      "category": "Muziek",
+      "why_uncertain": "Vroege bandleden tellen niet mee bij de bekende bezetting.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Beatles",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De vier waren Lennon, McCartney, Harrison en Starr.",
+      "herkomst": {
+        "catalog_id": "text-2e0f85249c2f2be1",
+        "plekken": [
+          "connection:1c070875-427c-5cd7-83da-c74e29a7b373",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1055"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "four band members",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De vier waren Lennon, McCartney, Harrison en Starr. (en.wikipedia.org)",
+      "explanation_en": "The four were Lennon, McCartney, Harrison and Starr. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr390",
+      "question_en": "What number is Mozart’s last numbered piano concerto?",
+      "question_nl": "Welk nummer heeft het laatste genummerde pianoconcert van Mozart?",
+      "answer": 27,
+      "unit": "pianoconcerten",
+      "category": "Muziek",
+      "why_uncertain": "Vroege bewerkingen maken de telling lastig.",
+      "source_url": "https://en.wikipedia.org/wiki/Piano_concertos_by_Wolfgang_Amadeus_Mozart",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gebruikelijke reeks loopt van 1 tot 27.",
+      "herkomst": {
+        "catalog_id": "text-35fc1241daeddb8e",
+        "plekken": [
+          "connection:261f8709-94af-5fd0-a06d-e3b712433267",
+          "vragen/vragen_review_compleet.xlsx#Vragen!384"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "numbered from 1 to 27",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many numbered piano concertos are in Mozart’s standard concerto numbering?",
+          "question_nl": "Hoeveel genummerde pianoconcerten telt de gebruikelijke nummering van Mozarts pianoconcerten?"
+        }
+      },
+      "explanation_nl": "De gebruikelijke reeks loopt van 1 tot 27. (en.wikipedia.org)",
+      "explanation_en": "The standard sequence runs from 1 to 27. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr56",
+      "question_en": "How many semitones are in an octave on a piano?",
+      "question_nl": "Hoeveel halve tonen telt een octaaf op een piano?",
+      "answer": 12,
+      "unit": "halve tonen",
+      "category": "Muziek",
+      "why_uncertain": "Witte en zwarte toetsen tellen allebei mee.",
+      "source_url": "https://nl.wikipedia.org/wiki/Octaaf_%28muziek%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In de gebruikelijke gelijkzwevende stemming telt een octaaf twaalf halve tonen.",
+      "herkomst": {
+        "catalog_id": "text-381d57cdf195ff9d",
+        "plekken": [
+          "connection:aa3fba76-d7d9-541c-a721-aff8777fcc7f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!57"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "12 semitones",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many semitones make up an octave in twelve-tone equal temperament?",
+          "question_nl": "Hoeveel halve tonen bevat een octaaf in de gelijkzwevende stemming?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Octave"
+      },
+      "explanation_nl": "In de gebruikelijke gelijkzwevende stemming telt een octaaf twaalf halve tonen. (en.wikipedia.org)",
+      "explanation_en": "An octave contains twelve semitones in standard equal temperament. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr386",
+      "question_en": "How many Grammy nominations did Beyoncé have, according to the Grammys, before the award of 2025?",
+      "question_nl": "Hoeveel Grammy-nominaties had Beyoncé in totaal bij de uitreiking van februari 2025?",
+      "answer": 99,
+      "unit": "nominaties",
+      "category": "Muziek",
+      "why_uncertain": "Jaarlijkse en cumulatieve nominaties lopen door elkaar.",
+      "source_url": "https://www.grammy.com/artists/beyonce/13778",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Met elf nieuwe nominaties voor 2025 kwam Beyoncé op 99 Grammy-nominaties, meer dan wie ook.",
+      "herkomst": {
+        "catalog_id": "text-3be9e13865ea6900",
+        "plekken": [
+          "breinkrakers:bk-61",
+          "race:pool-042",
+          "vragen/vragen_review_compleet.xlsx#Vragen!380"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestiging van 99 nominaties op de gevraagde datum gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen bevestiging van 99 nominaties op de gevraagde datum gevonden. (grammy.com)",
+      "explanation_en": "The figure of 99 nominations at that date was not verified. (grammy.com)"
+    },
+    {
+      "id": "oud-nr1107",
+      "question_en": "How many studio albums had AC/DC released by the end of 2024?",
+      "question_nl": "Hoeveel studioalbums had AC/DC eind 2024 uitgebracht?",
+      "answer": 17,
+      "unit": "studioalbums",
+      "category": "Muziek",
+      "why_uncertain": "Australische en internationale uitgaven verschillen.",
+      "source_url": "https://en.wikipedia.org/wiki/AC/DC_discography",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De discografie telt zeventien studioalbums.",
+      "herkomst": {
+        "catalog_id": "text-4075a504066e88d7",
+        "plekken": [
+          "race:pool-209",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1052"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Studio albums 17",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many albums did AC/DC release until 2024 (studio albums)?",
+          "question_nl": "Hoeveel albums bracht AC/DC uit tot 2024 (studioalbums)?"
+        }
+      },
+      "explanation_nl": "De discografie telt zeventien studioalbums. (en.wikipedia.org)",
+      "explanation_en": "The discography lists seventeen studio albums. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1133",
+      "question_en": "What number is Mozart’s final symphony?",
+      "question_nl": "Welk nummer heeft de laatste symfonie van Mozart?",
+      "answer": 41,
+      "unit": "symfonieën",
+      "category": "Muziek",
+      "why_uncertain": "Niet alle werken kregen een nummer.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_symphonies_by_Wolfgang_Amadeus_Mozart",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De traditionele reeks eindigt bij 41 en laat ongenummerde werken buiten beschouwing.",
+      "herkomst": {
+        "catalog_id": "text-442bb5065fa84e92",
+        "plekken": [
+          "breinkrakers:bk-160",
+          "breinkrakers:bk-6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1073"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1-41 sequence",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many symphonies did Mozart write approximately (rounded to the nearest ten)?",
+          "question_nl": "Hoeveel symfonieën schreef Mozart?"
+        }
+      },
+      "explanation_nl": "De traditionele reeks eindigt bij 41 en laat ongenummerde werken buiten beschouwing. (en.wikipedia.org)",
+      "explanation_en": "The traditional series ends at 41 and omits unnumbered works. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr58",
+      "question_en": "How many white keys does a standard 88-key piano have?",
+      "question_nl": "Hoeveel witte toetsen heeft een standaardpiano met 88 toetsen?",
+      "answer": 52,
+      "unit": "toetsen",
+      "category": "Muziek",
+      "why_uncertain": "De zwarte toetsen staan in ongelijke groepjes.",
+      "source_url": "https://en.wikipedia.org/wiki/Piano",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een piano heeft 52 witte en 36 zwarte toetsen.",
+      "herkomst": {
+        "catalog_id": "text-45543a0f5b6b1980",
+        "plekken": [
+          "race:pool-078",
+          "vragen/vragen_review_compleet.xlsx#Vragen!59"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "52 white keys and 36 black keys",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een piano heeft 52 witte en 36 zwarte toetsen. (en.wikipedia.org)",
+      "explanation_en": "A piano has 52 white keys and 36 black keys. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr392",
+      "question_en": "How many strings does a standard guitar have?",
+      "question_nl": "Hoeveel snaren heeft een standaardgitaar?",
+      "answer": 6,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "Er zijn ook modellen met extra snaren.",
+      "source_url": "https://nl.wikipedia.org/wiki/Gitaar",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een gewone gitaar heeft zes snaren.",
+      "herkomst": {
+        "catalog_id": "text-482e59fb85f54d01",
+        "plekken": [
+          "race:pool-227",
+          "vragen/vragen_review_compleet.xlsx#Vragen!386"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "zes snaren",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many strings does a standard guitar have?",
+          "question_nl": "Hoeveel snaren heeft een standaard gitaar?"
+        }
+      },
+      "explanation_nl": "Een gewone gitaar heeft zes snaren. (nl.wikipedia.org)",
+      "explanation_en": "A standard guitar has six strings. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1117",
+      "question_en": "How many strings has the Ethiopian crow approximately (in dozens of rounded)?",
+      "question_nl": "Hoeveel snaren heeft de Ethiopische krar?",
+      "answer": 6,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "De uitvoering verschilt per instrument.",
+      "source_url": "https://en.wikipedia.org/wiki/Krar",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De krar heeft vijf of zes snaren.",
+      "herkomst": {
+        "catalog_id": "text-4e612f2f940db3d6",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1061"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "five-or-six stringed",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Deze weinig bekende lier heeft vijf of zes snaren.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "Deze weinig bekende lier heeft vijf of zes snaren. (en.wikipedia.org)",
+      "explanation_en": "This little-known lyre has five or six strings. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1544",
+      "question_en": "What number is Mozart's famous G minor symphony, K. 550?",
+      "question_nl": "Welk nummer heeft Mozarts bekende symfonie in g-klein, KV 550?",
+      "answer": 40,
+      "unit": "nummer",
+      "category": "Muziek",
+      "why_uncertain": "Mozart schreef meerdere symfonieën in dezelfde toonsoort.",
+      "source_url": "https://en.wikipedia.org/wiki/Symphony_No._40_(Mozart)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Deze symfonie is Mozarts nummer veertig.",
+      "herkomst": {
+        "catalog_id": "text-4e62b40cbcea45bd",
+        "plekken": [
+          "library:1da0a90b-facc-551e-b9f9-1001dde47c16",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1441"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Symphony No. 40",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Nummer 40 klopt, maar de catalogusvraag vergt specialistische kennis.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Nummer 40 klopt, maar de catalogusvraag vergt specialistische kennis. (en.wikipedia.org)",
+      "explanation_en": "Number 40 is correct, but the catalogue question requires specialist knowledge. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr140",
+      "question_en": "How many strings does a standard concert pedal harp have?",
+      "question_nl": "Hoeveel snaren heeft een standaard concertpedaalharp?",
+      "answer": 47,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "De snaren liggen dicht bij elkaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Pedal_harp",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een concertpedaalharp heeft gewoonlijk 47 snaren.",
+      "herkomst": {
+        "catalog_id": "text-54fcc289bbf3a7fe",
+        "plekken": [
+          "breinkrakers:bk-11",
+          "breinkrakers:bk-12",
+          "breinkrakers:bk-80",
+          "breinkrakers:bk-84",
+          "race:pool-037",
+          "vragen/vragen_review_compleet.xlsx#Vragen!140"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "47 strings",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many strings has a standard concert pedal harp?",
+          "question_nl": "Hoeveel snaren heeft een standaard concert-pedaalharp?"
+        }
+      },
+      "explanation_nl": "Een concertpedaalharp heeft gewoonlijk 47 snaren. (en.wikipedia.org)",
+      "explanation_en": "A concert pedal harp typically has 47 strings. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr399",
+      "question_en": "How many tones does a standard marimba have with four octaves?",
+      "question_nl": "Hoeveel toonstaven heeft een standaard marimba met vier octaven?",
+      "answer": 1,
+      "unit": "toonstaven",
+      "category": "Muziek",
+      "why_uncertain": "De uiterste tonen verschillen per model.",
+      "source_url": "https://www.yamaha.com/en/musical_instrument_guide/marimba/structure/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "[Experiment1]Tone plate sanding depth and sound pitch experiment",
+      "herkomst": {
+        "catalog_id": "text-57792efe86aef5eb",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!393"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De bron ondersteunt één toonstaaf voor vier octaven niet.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De bron ondersteunt één toonstaaf voor vier octaven niet. (yamaha.com)",
+      "explanation_en": "The source does not support a single bar for four octaves. (yamaha.com)"
+    },
+    {
+      "id": "oud-nr1131",
+      "question_en": "How many studio albums did the Beatles release in the UK?",
+      "question_nl": "Hoeveel studioalbums brachten The Beatles uit in het Verenigd Koninkrijk?",
+      "answer": 12,
+      "unit": "studioalbums",
+      "category": "Muziek",
+      "why_uncertain": "Amerikaanse en Britse uitgaven verschilden.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Beatles_discography",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Britse reeks telt twaalf oorspronkelijke studioalbums.",
+      "herkomst": {
+        "catalog_id": "text-63c78d71532f7cfb",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1071"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "twelve original UK studio albums",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many studio albums did The Beatles release in the UK?",
+          "question_nl": "Hoeveel studioalbums bracht The Beatles uit in het Verenigd Koninkrijk?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/The_Beatles_discography"
+      },
+      "explanation_nl": "De Britse reeks telt twaalf oorspronkelijke studioalbums. (en.wikipedia.org)",
+      "explanation_en": "There are twelve original UK studio albums. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1109",
+      "question_en": "How many principal traditional styles of Cuban rumba are commonly distinguished?",
+      "question_nl": "Hoeveel traditionele hoofdstijlen van Cubaanse rumba worden gewoonlijk onderscheiden?",
+      "answer": 3,
+      "unit": "stijlen",
+      "category": "Muziek",
+      "why_uncertain": "Lokale varianten maken de indeling lastig.",
+      "source_url": "https://www.pbs.org/buenavista/music/a_rumba.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Yambú, guaguancó en columbia zijn de drie traditionele hoofdstijlen.",
+      "herkomst": {
+        "catalog_id": "text-6d3eef468956a27d",
+        "plekken": [
+          "connection:7a59ebb6-5b93-5e5d-aa50-a9be56c7f308",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1054"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Drie conga’s zijn geen bewijs voor drie hoofdstijlen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Drie conga’s zijn geen bewijs voor drie hoofdstijlen. (pbs.org)",
+      "explanation_en": "Three conga drums do not establish three main styles. (pbs.org)"
+    },
+    {
+      "id": "oud-nr1122",
+      "question_en": "How many strings does the classic Chinese guzheng have approximately (in dozens)?",
+      "question_nl": "Hoeveel snaren heeft een Chinese guzheng?",
+      "answer": 21,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "Het aantal varieert per model.",
+      "source_url": "https://nl.wikipedia.org/wiki/Guzheng",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het instrument heeft meestal 21 snaren (dit aantal varieert tussen 15 en 25).",
+      "herkomst": {
+        "catalog_id": "text-6f02d24ccc8f7fab",
+        "plekken": [
+          "race:pool-238",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1064"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "meestal 21 snaren",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De onbekende guzheng heeft meestal 21 snaren, maar het aantal varieert van 15 tot 25.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De onbekende guzheng heeft meestal 21 snaren, maar het aantal varieert van 15 tot 25. (nl.wikipedia.org)",
+      "explanation_en": "The guzheng commonly has 21 strings but can have 15 to 25. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr394",
+      "question_en": "How many string quartets did Beethoven compose?",
+      "question_nl": "Hoeveel strijkkwartetten componeerde Beethoven?",
+      "answer": 16,
+      "unit": "strijkkwartetten",
+      "category": "Muziek",
+      "why_uncertain": "De werken verschenen soms in bundels.",
+      "source_url": "https://nl.wikipedia.org/wiki/Ludwig_van_Beethoven",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Beethoven schreef zestien strijkkwartetten.",
+      "herkomst": {
+        "catalog_id": "text-70657121a5684f83",
+        "plekken": [
+          "race:pool-266",
+          "vragen/vragen_review_compleet.xlsx#Vragen!388"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "zestien strijkkwartetten",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Beethoven schreef zestien strijkkwartetten. (nl.wikipedia.org)",
+      "explanation_en": "Beethoven wrote sixteen string quartets. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr388",
+      "question_en": "How many tracks are on Bad Bunny’s album Un Verano Sin Ti?",
+      "question_nl": "Hoeveel nummers staan op het album Un Verano Sin Ti van Bad Bunny?",
+      "answer": 23,
+      "unit": "nummers",
+      "category": "Muziek",
+      "why_uncertain": "Ook samenwerkingen staan op het album.",
+      "source_url": "https://en.wikipedia.org/wiki/Un_Verano_Sin_Ti",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het album bevat 23 nummers.",
+      "herkomst": {
+        "catalog_id": "text-797f96f0dc5081ac",
+        "plekken": [
+          "race:pool-230",
+          "vragen/vragen_review_compleet.xlsx#Vragen!382"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "twenty-three tracks",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many songs did the album contain Un Verano Sin Ti from Bad Bunny?",
+          "question_nl": "Hoeveel nummers bevatte het album Un Verano Sin Ti van Bad Bunny?"
+        }
+      },
+      "explanation_nl": "Het album bevat 23 nummers. (en.wikipedia.org)",
+      "explanation_en": "The album contains 23 tracks. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr393",
+      "question_en": "How many strings does a standard violin have?",
+      "question_nl": "Hoeveel snaren heeft een standaardviool?",
+      "answer": 4,
+      "unit": "snaren",
+      "category": "Muziek",
+      "why_uncertain": "Een viool lijkt qua vorm op andere strijkinstrumenten.",
+      "source_url": "https://en.wikipedia.org/wiki/Violin",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een standaardviool heeft vier snaren.",
+      "herkomst": {
+        "catalog_id": "text-7a99dcb47170e441",
+        "plekken": [
+          "library:b74a81c1-a288-599b-ad43-50dce3640b84",
+          "race:pool-148",
+          "vragen/vragen_review_compleet.xlsx#Vragen!387"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "four strings",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many strings does a standard violin have?",
+          "question_nl": "Hoeveel snaren heeft een standaard viool?"
+        }
+      },
+      "explanation_nl": "Een standaardviool heeft vier snaren. (en.wikipedia.org)",
+      "explanation_en": "A standard violin has four strings. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1132",
+      "question_en": "How many symphonies did Johannes Brahms complete?",
+      "question_nl": "Hoeveel symfonieën voltooide Johannes Brahms?",
+      "answer": 4,
+      "unit": "symfonieën",
+      "category": "Muziek",
+      "why_uncertain": "Brahms schreef ook serenades en concerten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Johannes_Brahms",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Brahms voltooide vier symfonieën.",
+      "herkomst": {
+        "catalog_id": "text-7ebef6d0c4f3d9bd",
+        "plekken": [
+          "connection:0a8cb16a-b9ad-5567-a94e-205ce5f59767",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1072"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "vier symfonieën",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Brahms voltooide vier symfonieën. (nl.wikipedia.org)",
+      "explanation_en": "Brahms completed four symphonies. (nl.wikipedia.org)"
+    }
+  ]
+}

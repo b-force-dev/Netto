@@ -1,0 +1,668 @@
+{
+  "theme": "Eten & drinken",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 41 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr713",
+      "question_en": "How many herbs does the classic Chinese Five-Spice contain?",
+      "question_nl": "Hoeveel kruiden bevat de klassieke Chinese Five-Spice?",
+      "answer": 5,
+      "unit": "specerijen",
+      "category": "Eten & drinken",
+      "why_uncertain": "Recepten kunnen verschillen.",
+      "source_url": "https://en.wikipedia.org/wiki/Five-spice_powder",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De naam Five-Spice verraadt het beoogde antwoord.",
+      "herkomst": {
+        "catalog_id": "text-087079b89afea004",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!692"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Five-spice powder",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De naam Five-Spice verraadt het beoogde antwoord.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De naam Five-Spice verraadt het beoogde antwoord. (Bron: Wikipedia.)",
+      "explanation_en": "The name Five-Spice gives the intended answer away. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr12",
+      "question_en": "How many grams of sugar are in a 330 ml can of Coca-Cola Original Taste in Nigeria?",
+      "question_nl": "Hoeveel gram suiker bevat een Nigeriaans blikje Coca-Cola Original Taste van 330 ml?",
+      "answer": 35,
+      "unit": "gram",
+      "category": "Eten & drinken",
+      "why_uncertain": "Opgeloste suiker zie je niet.",
+      "source_url": "https://www.coca-cola.com/ng/en/about-us/faq/how-much-sugar-is-in-cocacola-original-taste",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Coca-Cola vermeldt 35 gram per blikje van 330 ml in Nigeria.",
+      "herkomst": {
+        "catalog_id": "text-0df31c73e0246df9",
+        "plekken": [
+          "connection:046d2bad-b7bc-5a0a-b312-0b0a7843b4ba",
+          "vragen/vragen_review_compleet.xlsx#Vragen!13"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "35 g in a 330 ml can",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Markt en variant vastgelegd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel gram suiker zit er in een blikje Coca-Cola van 330 ml?",
+          "question_en": "How many grams of sugar is there in a can of Coca-Cola of 330 ml?"
+        }
+      },
+      "explanation_nl": "Coca-Cola vermeldt 35 gram per blikje van 330 ml in Nigeria. (Bron: coca-cola.com.)",
+      "explanation_en": "Coca-Cola lists 35 grams per 330 ml can in Nigeria. (Source: coca-cola.com.)"
+    },
+    {
+      "id": "oud-nr721",
+      "question_en": "What percentage of world cocoa did West Africa supply in 2014?",
+      "question_nl": "Hoeveel procent van de wereldcacao leverde West-Afrika in 2014?",
+      "answer": 70,
+      "unit": "procent",
+      "category": "Eten & drinken",
+      "why_uncertain": "De productie is sterk geconcentreerd.",
+      "source_url": "https://www.icco.org/icco-statement-on-ebola-and-the-west-african-cocoa-sector/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De ICCO noemt een grove schatting van 70%, met maar één significant cijfer.",
+      "herkomst": {
+        "catalog_id": "text-299c66bc04ffc7da",
+        "plekken": [
+          "race:pool-240",
+          "vragen/vragen_review_compleet.xlsx#Vragen!698"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "about 70%",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De ICCO noemt een grove schatting van 70%, met maar één significant cijfer.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De ICCO noemt een grove schatting van 70%, met maar één significant cijfer. (Bron: icco.org.)",
+      "explanation_en": "The ICCO gives a rough estimate of 70%, with only one significant digit. (Source: icco.org.)"
+    },
+    {
+      "id": "oud-nr13",
+      "question_en": "How many kilocalories does an American McDonald's Big Mac contain?",
+      "question_nl": "Hoeveel kilocalorieën bevat een Amerikaanse McDonald’s Big Mac?",
+      "answer": 580,
+      "unit": "kilocalorieën",
+      "category": "Eten & drinken",
+      "why_uncertain": "Porties verschillen per land.",
+      "source_url": "https://en.wikipedia.org/wiki/Big_Mac",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Amerikaanse Big Mac levert 580 kcal.",
+      "herkomst": {
+        "catalog_id": "text-31139778de10ee30",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!14"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the Big Mac has 580 kcal",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duidelijke vraag. Porties verschillen per land.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De Amerikaanse Big Mac levert 580 kcal. (Bron: Wikipedia.)",
+      "explanation_en": "The US Big Mac provides 580 kcal. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr11",
+      "question_en": "How many grams of protein are in a US McDonald’s Big Mac?",
+      "question_nl": "Hoeveel gram eiwit bevat een Amerikaanse Big Mac van McDonald’s?",
+      "answer": 25,
+      "unit": "gram",
+      "category": "Eten & drinken",
+      "why_uncertain": "Het gewicht van de burger zegt weinig over het eiwitgehalte.",
+      "source_url": "https://en.wikipedia.org/wiki/Big_Mac",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Amerikaanse Big Mac bevat 25 gram eiwit.",
+      "herkomst": {
+        "catalog_id": "text-351bd9422ed1267f",
+        "plekken": [
+          "breinkrakers:bk-127",
+          "race:pool-075",
+          "vragen/vragen_review_compleet.xlsx#Vragen!12"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Protein 25 g",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Beschadigde Engelse zin hersteld.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel gram eiwit bevat een Amerikaanse McDonald’s Big Mac?",
+          "question_en": "How many grams of protein does an American McDonald... contain Big Mac?"
+        }
+      },
+      "explanation_nl": "De Amerikaanse Big Mac bevat 25 gram eiwit. (Bron: Wikipedia.)",
+      "explanation_en": "The US Big Mac contains 25 grams of protein. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr712",
+      "question_en": "How many kilograms of beef per person were consumed in Argentina in 2020?",
+      "question_nl": "Hoeveel kilogram rundvlees at men in Argentinië per inwoner in 2020?",
+      "answer": 50,
+      "unit": "kilogram",
+      "category": "Eten & drinken",
+      "why_uncertain": "Een jaarverbruik is lastig uit losse porties af te leiden.",
+      "source_url": "https://www.magyp.gob.ar/sitio/areas/aves/informes/boletines/_archivos/000000_Datos%20Hist%C3%B3ricos/000083_Nro%2083%20Anuario%20Avicola%202020.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het jaarverslag vermeldt 50,2 kg per inwoner, afgerond 50 kg.",
+      "herkomst": {
+        "catalog_id": "text-3bbe806eb5b4b538",
+        "plekken": [
+          "race:pool-011",
+          "vragen/vragen_review_compleet.xlsx#Vragen!691"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "50.2 kg/cápita/año",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duidelijke vraag. Een jaarverbruik is lastig uit losse porties af te leiden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het jaarverslag vermeldt 50,2 kg per inwoner, afgerond 50 kg. (Bron: magyp.gob.ar.)",
+      "explanation_en": "The annual report gives 50.2 kg per person, rounded to 50 kg. (Source: magyp.gob.ar.)"
+    },
+    {
+      "id": "oud-nr1222",
+      "question_en": "How many ml does a standard Dutch gin glass contain?",
+      "question_nl": "Hoeveel milliliter gaat er in een standaard Nederlands borrelglas jenever?",
+      "answer": 35,
+      "unit": "milliliter",
+      "category": "Eten & drinken",
+      "why_uncertain": "Glasformaten verschillen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Jenever",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een standaard jeneverglaasje (tulpje) bevat 35 milliliter.",
+      "herkomst": {
+        "catalog_id": "text-3c7aea5e42e26bf6",
+        "plekken": [
+          "breinkrakers:bk-102",
+          "race:pool-092",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1135"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De gevonden 35% slaat op het alcoholgehalte, niet op het volume.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De gevonden 35% slaat op het alcoholgehalte, niet op het volume. (Bron: Wikipedia.)",
+      "explanation_en": "The 35% figure refers to alcohol content, not volume. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr720",
+      "question_en": "What percentage cocoa is in the UK Lindt Excellence Intense Dark bar?",
+      "question_nl": "Hoeveel procent cacao bevat de Britse Lindt Excellence Intense Dark-reep?",
+      "answer": 70,
+      "unit": "procent",
+      "category": "Eten & drinken",
+      "why_uncertain": "Pure chocolade is in veel sterktes verkrijgbaar.",
+      "source_url": "https://www.lindt.co.uk/lindt-excellence-dark-70-bar-100g-10",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Deze Britse Lindt Excellence-reep vermeldt 70% cacao.",
+      "herkomst": {
+        "catalog_id": "text-49a80883eddc6ffb",
+        "plekken": [
+          "race:pool-151",
+          "vragen/vragen_review_compleet.xlsx#Vragen!697"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Dark 70% Cocoa Chocolate Bar",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Pure chocolade is in veel sterktes verkrijgbaar.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Deze Britse Lindt Excellence-reep vermeldt 70% cacao. (Bron: lindt.co.uk.)",
+      "explanation_en": "This UK Lindt Excellence bar is labelled 70% cocoa. (Source: lindt.co.uk.)"
+    },
+    {
+      "id": "oud-nr182",
+      "question_en": "How many basic ingredients does a classic pizza have Margherita?",
+      "question_nl": "Hoeveel basis-ingrediënten heeft een klassieke pizza Margherita?",
+      "answer": 3,
+      "unit": "ingrediënten",
+      "category": "Eten & drinken",
+      "why_uncertain": "Deeg kan als één ingrediënt of als meerdere meetellen.",
+      "source_url": "https://en.wikipedia.org/wiki/Pizza_Margherita",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Tomaat, mozzarella en basilicum zijn het klassieke drietal, maar of deeg en olijfolie meetellen als basisingredient is een keuze, geen feit.",
+      "herkomst": {
+        "catalog_id": "text-49db345c6e0fa9a7",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!182"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron bevestigt geen vast totaal van drie ingrediënten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron bevestigt geen vast totaal van drie ingrediënten. (Bron: Wikipedia.)",
+      "explanation_en": "The source does not establish a fixed total of three ingredients. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr722",
+      "question_en": "What percentage of world coffee production came from Brazil in 2017?",
+      "question_nl": "Hoeveel procent van de wereldwijde koffieproductie kwam in 2017 uit Brazilië?",
+      "answer": 35,
+      "unit": "procent",
+      "category": "Eten & drinken",
+      "why_uncertain": "Het aandeel van Brazilië varieert per oogst.",
+      "source_url": "https://agro.fgv.br/sites/default/files/2023-03/coffe_fgv_ENG.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De FGV-studie noemt voor 2017 een Braziliaans aandeel van 35 procent in de wereldwijde koffieproductie.",
+      "herkomst": {
+        "catalog_id": "text-55ea8b551669391c",
+        "plekken": [
+          "breinkrakers:bk-101",
+          "race:pool-256",
+          "vragen/vragen_review_compleet.xlsx#Vragen!699"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De staaf reikt tot de lijn van 35%, maar een exact gegevenslabel ontbreekt. Alternatieve grafiek op pagina 157 van https://projetos.fgv.br/sites/default/files/2024-04/caderno_agronegocio_low_0.pdf",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De staaf reikt tot de lijn van 35%, maar een exact gegevenslabel ontbreekt. (Bron: agro.fgv.br.)",
+      "explanation_en": "The bar reaches the 35% gridline but lacks a precise data label. (Source: agro.fgv.br.)"
+    },
+    {
+      "id": "oud-nr707",
+      "question_en": "How many grams of sugar are in a 355 ml US can of Coca-Cola?",
+      "question_nl": "Hoeveel gram suiker zit er in een Amerikaans blikje Coca-Cola van 355 ml?",
+      "answer": 39,
+      "unit": "gram",
+      "category": "Eten & drinken",
+      "why_uncertain": "De Amerikaanse verpakking is groter dan de Europese.",
+      "source_url": "https://en.wikipedia.org/wiki/Coca-Cola",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een Amerikaans blikje van 355 ml bevat 39 gram suiker.",
+      "herkomst": {
+        "catalog_id": "text-593ac9b920c1824b",
+        "plekken": [
+          "race:pool-239",
+          "vragen/vragen_review_compleet.xlsx#Vragen!688"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "39 grams of sugar",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Onjuiste afronding en Amerikaanse maateenheid verwijderd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel gram suiker zit er in een Amerikaans blikje Coca-Cola van 355 ml?",
+          "question_en": "How many grams of sugar is there in a can of Coca-Cola of 12 ounces (355 ml) rounded to the nearest ten?"
+        }
+      },
+      "explanation_nl": "Een Amerikaans blikje van 355 ml bevat 39 gram suiker. (Bron: Wikipedia.)",
+      "explanation_en": "A US 355 ml can contains 39 grams of sugar. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1571",
+      "question_en": "How many litres does a Salmanazar wine bottle hold?",
+      "question_nl": "Hoeveel liter bevat een salmanazar-wijnfles?",
+      "answer": 9,
+      "unit": "liter",
+      "category": "Eten & drinken",
+      "why_uncertain": "De naam zegt niets over het formaat.",
+      "source_url": "https://en.wikipedia.org/wiki/Wine_bottle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De tabel geeft 9 liter, maar de naam is te specialistisch.",
+      "herkomst": {
+        "catalog_id": "text-6bf92cc0dc8a4d5d",
+        "plekken": [
+          "library:e925f060-7dba-5799-a2a0-fff5045a33d3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1417"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "9.0 12 Salmanazar",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De tabel geeft 9 liter, maar de naam is te specialistisch.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De tabel geeft 9 liter, maar de naam is te specialistisch. (Bron: Wikipedia.)",
+      "explanation_en": "The table lists 9 litres, but the name is obscure. (Source: Wikipedia.)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr1174",
+      "question_en": "How many cheese markets does the Netherlands have in Alkmaar, Gouda and Edam?",
+      "question_nl": "Hoeveel kaasmarkten telt Nederland klassiek per week in Alkmaar, Gouda en Edam samen?",
+      "answer": 3,
+      "unit": "kaasmarkten",
+      "category": "Eten & drinken",
+      "why_uncertain": "De marktdagen verschillen per seizoen.",
+      "source_url": "https://en.wikipedia.org/wiki/Alkmaar",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "GroenLinks/PvdA – 9 seats\nD66 – 5 seats\nBAS – 5 seats\nVVD – 4 seats\nOPA – 4 seats\nFvD – 3 seats\nCDA – 3 seats\nLeefbaar Alkmaar – 2 seats\nPartij voor de Dieren – 1 seat\nSenior's Party of Alkmaar (Senioren Partij Alkmaar) – 1 seat\nStatus Quo – 1 seat\nSP – 1 seat\n\n\nTransport\n\nThe A9 motorway runs from",
+      "herkomst": {
+        "catalog_id": "text-6dbe2ddf20a264d2",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1100"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Drie plaatsnamen geven de uitkomst weg en de bron gaat alleen over Alkmaar.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "Drie plaatsnamen geven de uitkomst weg en de bron gaat alleen over Alkmaar. (Bron: Wikipedia.)",
+      "explanation_en": "The three place names give away the answer and the source only covers Alkmaar. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr706",
+      "question_en": "How many months must a cheese mature before it can be called Parmigiano Reggiano?",
+      "question_nl": "Hoeveel maanden moet Parmigiano Reggiano rijpen voordat hij die naam mag dragen?",
+      "answer": 12,
+      "unit": "maanden",
+      "category": "Eten & drinken",
+      "why_uncertain": "Verschillende leeftijden liggen naast elkaar in de winkel.",
+      "source_url": "https://en.wikipedia.org/wiki/Parmigiano_Reggiano",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De vereiste rijping is 12 maanden, langer rijpen mag.",
+      "herkomst": {
+        "catalog_id": "text-708a48ef8a2ae16c",
+        "plekken": [
+          "library:f7037e8a-bdb9-586a-b1f2-a688f09653d3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!687"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel dagen rijpt Parmigiano Reggiano minimaal?"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Minimum: 12 months",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De ondergrens als naamvereiste geformuleerd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel maanden rijpt Parmigiano Reggiano minimaal?",
+          "question_en": "For at least how many months must Parmigiano Reggiano cheese mature?"
+        }
+      },
+      "explanation_nl": "De vereiste rijping is 12 maanden, langer rijpen mag. (Bron: Wikipedia.)",
+      "explanation_en": "The required ageing period is 12 months, though cheeses may mature longer. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr714",
+      "question_en": "How many countries have recognised Italian pizza Margherita as cultural heritage?",
+      "question_nl": "Hoeveel landen hebben de Italiaanse pizza Margherita als cultureel erfgoed erkend?",
+      "answer": 1,
+      "unit": "landen",
+      "category": "Eten & drinken",
+      "why_uncertain": "Een erfgoedvermelding gaat over een traditie.",
+      "source_url": "https://ich.unesco.org/en/RL/art-of-neapolitan-pizzaiuolo-00722",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "UNESCO erkende de Napolitaanse pizzabakkerskunst als erfgoed van Italië.",
+      "herkomst": {
+        "catalog_id": "text-7183f2121feafe8e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!693"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "UNESCO beschrijft het Napolitaanse pizzabakkersambacht en geeft geen landentotaal voor deze pizza.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "UNESCO beschrijft het Napolitaanse pizzabakkersambacht en geeft geen landentotaal voor deze pizza. (Bron: ich.unesco.org.)",
+      "explanation_en": "UNESCO describes Neapolitan pizza making and gives no country count for this pizza. (Source: ich.unesco.org.)"
+    },
+    {
+      "id": "oud-nr703",
+      "question_en": "How many McDonald's restaurants were there worldwide at the end of 2023?",
+      "question_nl": "Hoeveel McDonald’s-restaurants waren er wereldwijd aan het einde van 2023?",
+      "answer": 41822,
+      "unit": "restaurants",
+      "category": "Eten & drinken",
+      "why_uncertain": "De keten heeft zeer uiteenlopende aantallen vestigingen per land.",
+      "source_url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202023.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "McDonald’s telde eind 2023 wereldwijd 41.822 restaurants.",
+      "herkomst": {
+        "catalog_id": "text-71beb3c96ef787ae",
+        "plekken": [
+          "breinkrakers:bk-174",
+          "breinkrakers:bk-185",
+          "race:pool-192",
+          "vragen/vragen_review_compleet.xlsx#Vragen!686"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 41198. Het jaarverslag geeft 41.822 restaurants eind 2023."
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Total 41,822",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duidelijke vraag. De keten heeft zeer uiteenlopende aantallen vestigingen per land.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "McDonald’s telde eind 2023 wereldwijd 41.822 restaurants. (Bron: corporate.mcdonalds.com.)",
+      "explanation_en": "McDonald’s counted 41,822 restaurants worldwide at the end of 2023. (Source: corporate.mcdonalds.com.)"
+    },
+    {
+      "id": "oud-nr192",
+      "question_en": "How many eggs are in a typical US retail pack?",
+      "question_nl": "Hoeveel eieren zitten er in een gebruikelijke Amerikaanse winkelverpakking?",
+      "answer": 12,
+      "unit": "eieren",
+      "category": "Eten & drinken",
+      "why_uncertain": "Verpakkingsformaten verschillen per land.",
+      "source_url": "https://www.usaeggs.org/packaging",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gebruikelijke Amerikaanse doos bevat 12 eieren.",
+      "herkomst": {
+        "catalog_id": "text-740bab6300397298",
+        "plekken": [
+          "race:pool-251",
+          "vragen/vragen_review_compleet.xlsx#Vragen!190"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "12 shell eggs",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Verpakkingsformaten verschillen per land.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De gebruikelijke Amerikaanse doos bevat 12 eieren. (Bron: usaeggs.org.)",
+      "explanation_en": "A typical US carton holds 12 eggs. (Source: usaeggs.org.)"
+    },
+    {
+      "id": "oud-nr726",
+      "question_en": "How many types of sushi are classically distinguished in Japan (main types)?",
+      "question_nl": "Hoeveel soorten sushi wordt er klassiek onderscheiden in Japan (hoofdtypes)?",
+      "answer": 5,
+      "unit": "soorten",
+      "category": "Eten & drinken",
+      "why_uncertain": "Sushi wordt op verschillende manieren ingedeeld.",
+      "source_url": "https://nl.wikipedia.org/wiki/Japan",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In 1950 was 5% van de bevolking 65 jaar of ouder, in 2010 was dit aandeel 23% en voor 2050 wordt het aandeel geschat op 37%.",
+      "herkomst": {
+        "catalog_id": "text-7b0afe3d1a7ddb9d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!702"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het landenartikel bevestigt geen vaste indeling in vijf soorten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het landenartikel bevestigt geen vaste indeling in vijf soorten. (Bron: Wikipedia.)",
+      "explanation_en": "The country article does not establish five standard types. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1572",
+      "question_en": "How many litres does a Balthazar wine bottle hold?",
+      "question_nl": "Hoeveel liter bevat een balthazar-wijnfles?",
+      "answer": 12,
+      "unit": "liter",
+      "category": "Eten & drinken",
+      "why_uncertain": "De naam geeft geen aanwijzing over de inhoud.",
+      "source_url": "https://en.wikipedia.org/wiki/Wine_bottle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De tabel vermeldt 12 liter, maar de naam is te specialistisch.",
+      "herkomst": {
+        "catalog_id": "text-7e69a58524c6ee96",
+        "plekken": [
+          "library:2dd8fa10-fb57-5f75-80b6-fac100fa7767",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1449"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12.0 16 Balthazar",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De tabel vermeldt 12 liter, maar de naam is te specialistisch.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De tabel vermeldt 12 liter, maar de naam is te specialistisch. (Bron: Wikipedia.)",
+      "explanation_en": "The table lists 12 litres, but the name is obscure. (Source: Wikipedia.)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr1199",
+      "question_en": "How many cups does the standard Dutch bar board of beers (Pils, Double, Triple, Quadrupel) contain?",
+      "question_nl": "Hoeveel koppen bevat het standaard Nederlands kroegbord van biertjes (Pils, Dubbel, Tripel, Quadrupel)?",
+      "answer": 4,
+      "unit": "koppen",
+      "category": "Eten & drinken",
+      "why_uncertain": "De indeling van menukaarten verschilt.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nederlands",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "België\n\nHet Nederlands is de moedertaal van ongeveer 6.600.000 Belgen; daarnaast zijn er ongeveer 4.700.000 Franstaligen en ook 77.000 mensen die het Duits als voertaal gebruiken.",
+      "herkomst": {
+        "catalog_id": "text-8365fdc5a9cd7d8d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1117"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De opsomming geeft het antwoord weg en de taalpagina onderbouwt geen standaardindeling.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opsomming geeft het antwoord weg en de taalpagina onderbouwt geen standaardindeling. (Bron: Wikipedia.)",
+      "explanation_en": "The list gives away the answer and the language article provides no standard classification. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr727",
+      "question_en": "How many countries did McDonald have restaurants in 2023?",
+      "question_nl": "In hoeveel landen had McDonald’s restaurants in 2023?",
+      "answer": 100,
+      "unit": "landen",
+      "category": "Eten & drinken",
+      "why_uncertain": "Landen en gebieden worden vaak samengenomen.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_countries_with_McDonald%27s_restaurants",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De keten meldt \"meer dan honderd landen\". De lijst is te tellen, maar het exacte getal hangt af van de peildatum.",
+      "herkomst": {
+        "catalog_id": "text-8f9a72621d6b20b0",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!703"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen exact totaal van 100 landen voor 2023 gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen exact totaal van 100 landen voor 2023 gevonden. (Bron: Wikipedia.)",
+      "explanation_en": "No exact total of 100 countries was found for 2023. (Source: Wikipedia.)"
+    }
+  ]
+}

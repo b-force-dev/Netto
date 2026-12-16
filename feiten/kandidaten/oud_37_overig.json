@@ -1,0 +1,695 @@
+{
+  "theme": "Overig",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 37 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-005c58a1a18653fe",
+      "question_en": "How many columns did the Great Hypostyle Hall at Karnak Temple in Egypt have?",
+      "question_nl": "Hoeveel zuilen telde de Grote Zuilenzaal van de tempel van Karnak in Egypte?",
+      "answer": 134,
+      "unit": "zuilen",
+      "category": "Overig",
+      "why_uncertain": "De enorme zaal lijkt op een bos van stenen zuilen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Tempel_van_Amon_%28Karnak%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De zaal telde 134 zuilen.",
+      "herkomst": {
+        "catalog_id": "text-005c58a1a18653fe",
+        "plekken": [
+          "breinkrakers:bk-171",
+          "breinkrakers:bk-8",
+          "race:pool-038"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "134 zuilen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Hulpwoord verwijderd en locatie toegevoegd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel zuilen heeft de Grote Zuilenzaal van de Tempel van Karnak ongeveer?",
+          "question_en": "Roughly how many columns does the Great Hypostyle Hall at the Temple of Karnak have?"
+        }
+      },
+      "explanation_nl": "De zaal telde 134 zuilen. (Bron: Wikipedia.)",
+      "explanation_en": "The hall had 134 columns. (Source: Wikipedia.)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-02b0b656a165774b",
+      "question_en": "How many worlds does the world tree Yggdrasil connect in Norse mythology?",
+      "question_nl": "Hoeveel werelden verbindt de wereldboom Yggdrasil in de Noorse mythologie?",
+      "answer": 9,
+      "unit": "werelden",
+      "category": "Overig",
+      "why_uncertain": "De meeste mensen kennen vooral Asgard en Midgard.",
+      "source_url": "https://en.wikipedia.org/wiki/Yggdrasil",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Yggdrasil verbindt de negen werelden.",
+      "herkomst": {
+        "catalog_id": "text-02b0b656a165774b",
+        "plekken": [
+          "race:pool-163"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Nine Worlds",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De meeste mensen kennen vooral Asgard en Midgard.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Yggdrasil verbindt de negen werelden. (Bron: Wikipedia.)",
+      "explanation_en": "Yggdrasil links the Nine Worlds. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-05c281b60a3f0024",
+      "question_en": "How many electrons does a sodium ion (Na⁺) have?",
+      "question_nl": "Hoeveel elektronen heeft een natriumion, Na⁺?",
+      "answer": 10,
+      "unit": "elektronen",
+      "category": "Overig",
+      "why_uncertain": "De positieve lading betekent dat er een elektron ontbreekt.",
+      "source_url": "https://www.acs.org/middleschoolchemistry/lessonplans/chapter4/lesson5.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Na⁺ heeft 11 protonen en 10 elektronen.",
+      "herkomst": {
+        "catalog_id": "text-05c281b60a3f0024",
+        "plekken": [
+          "breinkrakers:bk-154"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "11 protons and 10 electrons",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De positieve lading betekent dat er een elektron ontbreekt.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/science-learning/chem-nom-1.pdf#page=15"
+      },
+      "explanation_nl": "Na⁺ heeft 11 protonen en 10 elektronen. (Bron: umdearborn.edu.)",
+      "explanation_en": "Na⁺ has 11 protons and 10 electrons. (Source: umdearborn.edu.)"
+    },
+    {
+      "id": "oud-0b0def2e9c8dabea",
+      "question_en": "How many metres long is the Brooklyn Bridge?",
+      "question_nl": "Hoeveel meter lang is de Brooklyn Bridge?",
+      "answer": 1825,
+      "unit": "meter",
+      "category": "Overig",
+      "why_uncertain": "De aanbruggen zijn langer dan je vanaf de rivier ziet.",
+      "source_url": "https://nl.wikipedia.org/wiki/Brooklyn_Bridge",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De totale lengte is 1.825 meter, met een hoofdoverspanning van 486 meter.",
+      "herkomst": {
+        "catalog_id": "text-0b0def2e9c8dabea",
+        "plekken": [
+          "breinkrakers:bk-175",
+          "breinkrakers:bk-176",
+          "race:pool-093"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Lengte totaal = 1825 meter",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De aanbruggen zijn langer dan je vanaf de rivier ziet.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De totale lengte is 1.825 meter, met een hoofdoverspanning van 486 meter. (Bron: Wikipedia.)",
+      "explanation_en": "The bridge is 1,825 metres long, with a main span of 486 metres. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-0e5f0a76d38e1467",
+      "question_en": "How many above-ground floors does the Shanghai Tower have?",
+      "question_nl": "Hoeveel bovengrondse verdiepingen heeft de Shanghai Tower?",
+      "answer": 128,
+      "unit": "verdiepingen",
+      "category": "Overig",
+      "why_uncertain": "De hoogte per verdieping verschilt per wolkenkrabber.",
+      "source_url": "https://nl.wikipedia.org/wiki/Shanghai_Tower",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De toren telt 128 verdiepingen boven en 5 onder de grond.",
+      "herkomst": {
+        "catalog_id": "text-0e5f0a76d38e1467",
+        "plekken": [
+          "breinkrakers:bk-66",
+          "breinkrakers:bk-69",
+          "race:pool-020"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "128 verdiepingen boven de grond",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Ondergrondse etages uitgesloten.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel verdiepingen heeft de Shanghai Tower?",
+          "question_en": "How many floors does the Shanghai Tower have?"
+        }
+      },
+      "explanation_nl": "De toren telt 128 verdiepingen boven en 5 onder de grond. (Bron: Wikipedia.)",
+      "explanation_en": "The tower has 128 floors above ground and 5 below. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-13b5a7b8110bff26",
+      "question_en": "How many theme parks does Walt Disney World have in Florida?",
+      "question_nl": "Hoeveel themaparken telt Walt Disney World in Florida?",
+      "answer": 4,
+      "unit": "themaparken",
+      "category": "Overig",
+      "why_uncertain": "Waterparken en themaparken worden makkelijk door elkaar gehaald.",
+      "source_url": "https://en.wikipedia.org/wiki/Walt_Disney_World",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het resort heeft vier themaparken en daarnaast twee waterparken.",
+      "herkomst": {
+        "catalog_id": "text-13b5a7b8110bff26",
+        "plekken": [
+          "breinkrakers:bk-115"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "four theme parks",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Waterparken en themaparken worden makkelijk door elkaar gehaald.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het resort heeft vier themaparken en daarnaast twee waterparken. (Bron: Wikipedia.)",
+      "explanation_en": "The resort has four theme parks and two separate water parks. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-1ff66877748a45ce",
+      "question_en": "How many chemical elements does the current periodic table have?",
+      "question_nl": "Hoeveel chemische elementen telt het huidige periodiek systeem?",
+      "answer": 118,
+      "unit": "elementen",
+      "category": "Overig",
+      "why_uncertain": "De twee losse rijen onder de tabel maken schatten lastig.",
+      "source_url": "https://nl.wikipedia.org/wiki/Periodiek_systeem",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De reeks loopt van waterstof tot en met element 118, oganesson.",
+      "herkomst": {
+        "catalog_id": "text-1ff66877748a45ce",
+        "plekken": [
+          "breinkrakers:bk-10",
+          "breinkrakers:bk-86",
+          "race:pool-206"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "tot en met 118 ( oganesson )",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De twee losse rijen onder de tabel maken schatten lastig.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De reeks loopt van waterstof tot en met element 118, oganesson. (Bron: Wikipedia.)",
+      "explanation_en": "The table runs from hydrogen to element 118, oganesson. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-2ae398b37c0b64ac",
+      "question_en": "How many numbered pockets does a European roulette wheel have, including 0?",
+      "question_nl": "Hoeveel genummerde vakjes heeft een Europees roulettewiel, inclusief 0?",
+      "answer": 37,
+      "unit": "vakjes",
+      "category": "Overig",
+      "why_uncertain": "De indeling verschilt per variant.",
+      "source_url": "https://nl.wikipedia.org/wiki/Roulette",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een Europees roulettewiel heeft 37 vakjes, inclusief de nul.",
+      "herkomst": {
+        "catalog_id": "text-2ae398b37c0b64ac",
+        "plekken": [
+          "breinkrakers:bk-137",
+          "race:pool-130"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De geraadpleegde tekst bevestigt het totaal van 37 vakjes niet letterlijk.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De geraadpleegde tekst bevestigt het totaal van 37 vakjes niet letterlijk. (Bron: Wikipedia.)",
+      "explanation_en": "The text reviewed does not explicitly confirm a total of 37 pockets. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-312ba5ab4531628d",
+      "question_en": "How many countries border Brazil?",
+      "question_nl": "Hoeveel landen grenzen aan Brazilië?",
+      "answer": 10,
+      "unit": "landen",
+      "category": "Overig",
+      "why_uncertain": "Frans-Guyana maakt de landgrens lastig te tellen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Brazili%C3%AB",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Brazilië grenst aan tien landen: alle Zuid-Amerikaanse landen behalve Chili en Ecuador, plus Frankrijk via Frans-Guyana.",
+      "herkomst": {
+        "catalog_id": "text-312ba5ab4531628d",
+        "plekken": [
+          "race:pool-081"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal van tien buurlanden gevonden in de geografische beschrijving.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk totaal van tien buurlanden gevonden in de geografische beschrijving. (Bron: Wikipedia.)",
+      "explanation_en": "The geography text did not explicitly give a total of ten neighbouring countries. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-3658da095dfbcf28",
+      "question_en": "How many teams are in the NFL?",
+      "question_nl": "Hoeveel teams spelen er in de NFL?",
+      "answer": 32,
+      "unit": "teams",
+      "category": "Overig",
+      "why_uncertain": "Steden kunnen meer dan één team hebben.",
+      "source_url": "https://www.nfl.com/teams/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De NFL vermeldt 32 teams.",
+      "herkomst": {
+        "catalog_id": "text-3658da095dfbcf28",
+        "plekken": [
+          "race:pool-265"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "all 32 NFL Teams",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Steden kunnen meer dan één team hebben.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De NFL vermeldt 32 teams. (Bron: nfl.com.)",
+      "explanation_en": "The NFL lists 32 teams. (Source: nfl.com.)"
+    },
+    {
+      "id": "oud-3bae488f238bf85b",
+      "question_en": "How many letters are in the modern Georgian alphabet?",
+      "question_nl": "Hoeveel letters heeft het moderne Georgische alfabet?",
+      "answer": 33,
+      "unit": "letters",
+      "category": "Overig",
+      "why_uncertain": "De tekens lijken nauwelijks op het Latijnse alfabet.",
+      "source_url": "https://nl.wikipedia.org/wiki/Georgisch_alfabet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het moderne Georgisch gebruikt 33 letters.",
+      "herkomst": {
+        "catalog_id": "text-3bae488f238bf85b",
+        "plekken": [
+          "race:pool-034"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "dezelfde 33 die het Georgisch gebruikt",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Historische alfabetten uitgesloten.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel letters heeft het Georgische alfabet?",
+          "question_en": "How many letters does the Georgian alphabet have?"
+        }
+      },
+      "explanation_nl": "Het moderne Georgisch gebruikt 33 letters. (Bron: Wikipedia.)",
+      "explanation_en": "Modern Georgian uses 33 letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-401500a635735605",
+      "question_en": "How many countries are members of the G20?",
+      "question_nl": "Hoeveel landen zijn lid van de G20?",
+      "answer": 19,
+      "unit": "landen",
+      "category": "Overig",
+      "why_uncertain": "De naam G20 suggereert een ander aantal.",
+      "source_url": "https://en.wikipedia.org/wiki/G20",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De G20 telt 19 landen, de EU en de Afrikaanse Unie.",
+      "herkomst": {
+        "catalog_id": "text-401500a635735605",
+        "plekken": [
+          "breinkrakers:bk-132",
+          "race:pool-269"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "19 sovereign countries",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Uitleg over de twee unies naar het antwoord verplaatst.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel landen zijn lid van de G20 (de EU en de Afrikaanse Unie niet meegeteld)?",
+          "question_en": "How many countries belong to the G20, excluding the EU and African Union?"
+        }
+      },
+      "explanation_nl": "De G20 telt 19 landen, de EU en de Afrikaanse Unie. (Bron: Wikipedia.)",
+      "explanation_en": "The G20 comprises 19 countries, the EU and the African Union. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-550e1f25a149e4ff",
+      "question_en": "How many known rings does Uranus have?",
+      "question_nl": "Hoeveel bekende ringen heeft Uranus?",
+      "answer": 13,
+      "unit": "ringen",
+      "category": "Overig",
+      "why_uncertain": "De ringen van Uranus vallen minder op dan die van Saturnus.",
+      "source_url": "https://en.wikipedia.org/wiki/Rings_of_Uranus",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Er zijn 13 ringen rond Uranus bekend.",
+      "herkomst": {
+        "catalog_id": "text-550e1f25a149e4ff",
+        "plekken": [
+          "race:pool-260"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "13 known rings",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duidelijke vraag. De ringen van Uranus vallen minder op dan die van Saturnus.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Er zijn 13 ringen rond Uranus bekend. (Bron: Wikipedia.)",
+      "explanation_en": "Uranus has 13 known rings. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-5f83ea654f34e2c2",
+      "question_en": "How many bones does an adult human body have?",
+      "question_nl": "Hoeveel botten heeft een volwassen menselijk lichaam?",
+      "answer": 206,
+      "unit": "botten",
+      "category": "Overig",
+      "why_uncertain": "Veel kleine botjes zitten in handen en voeten.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_bones_of_the_human_skeleton",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het gebruikelijke aantal is 206, met individuele verschillen.",
+      "herkomst": {
+        "catalog_id": "text-5f83ea654f34e2c2",
+        "plekken": [
+          "race:pool-146"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "206 bones in the adult skeleton",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Veel kleine botjes zitten in handen en voeten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het gebruikelijke aantal is 206, met individuele verschillen. (Bron: Wikipedia.)",
+      "explanation_en": "The usual count is 206, with some individual variation. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-6214acce032afaef",
+      "question_en": "How many wheels does an Airbus A380 have?",
+      "question_nl": "Hoeveel wielen heeft een Airbus A380?",
+      "answer": 22,
+      "unit": "wielen",
+      "category": "Overig",
+      "why_uncertain": "Een deel van het landingsgestel is vanaf de zijkant verborgen.",
+      "source_url": "https://en.wikipedia.org/wiki/Airbus_A380",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het landingsgestel telt in totaal 22 wielen.",
+      "herkomst": {
+        "catalog_id": "text-6214acce032afaef",
+        "plekken": [
+          "race:pool-116"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "22 wheels",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duidelijke vraag. Een deel van het landingsgestel is vanaf de zijkant verborgen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het landingsgestel telt in totaal 22 wielen. (Bron: Wikipedia.)",
+      "explanation_en": "The landing gear has 22 wheels in total. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-6271817a8f1321ba",
+      "question_en": "How many towers does Notre-Dame de Paris have on its front façade?",
+      "question_nl": "Hoeveel torens heeft de Notre-Dame van Parijs aan de voorzijde?",
+      "answer": 2,
+      "unit": "torens",
+      "category": "Overig",
+      "why_uncertain": "Veel mensen hebben het silhouet al vaak gezien.",
+      "source_url": "https://nl.wikipedia.org/wiki/Notre-Dame_van_Parijs",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De twee torens zijn direct herkenbaar op vrijwel elke foto van de voorgevel.",
+      "herkomst": {
+        "catalog_id": "text-6271817a8f1321ba",
+        "plekken": [
+          "breinkrakers:bk-4"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "twee torens",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De twee torens zijn direct herkenbaar op vrijwel elke foto van de voorgevel.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De twee torens zijn direct herkenbaar op vrijwel elke foto van de voorgevel. (Bron: Wikipedia.)",
+      "explanation_en": "The two towers are immediately recognisable in most pictures of the façade. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-6293ee351a38a853",
+      "question_en": "How many development cards are in the Catan base game?",
+      "question_nl": "Hoeveel ontwikkelingskaarten zitten er in het basisspel van Catan?",
+      "answer": 25,
+      "unit": "ontwikkelingskaarten",
+      "category": "Overig",
+      "why_uncertain": "De stapel bevat verschillende soorten kaarten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Catan",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het basisspel voor drie of vier spelers bevat 25 ontwikkelingskaarten.",
+      "herkomst": {
+        "catalog_id": "text-6293ee351a38a853",
+        "plekken": [
+          "breinkrakers:bk-147",
+          "breinkrakers:bk-194",
+          "race:pool-137"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "25 ontwikkelingskaarten",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De stapel bevat verschillende soorten kaarten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het basisspel voor drie of vier spelers bevat 25 ontwikkelingskaarten. (Bron: Wikipedia.)",
+      "explanation_en": "The base game for three or four players has 25 development cards. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-6bf477b8e68e0986",
+      "question_en": "How many members does the UN Security Council have?",
+      "question_nl": "Hoeveel leden telt de VN-Veiligheidsraad?",
+      "answer": 15,
+      "unit": "leden",
+      "category": "Overig",
+      "why_uncertain": "De permanente leden zijn bekender dan de wisselende leden.",
+      "source_url": "https://www.un.org/securitycouncil/content/current-members",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Van de 15 leden zijn er 5 permanent en 10 tijdelijk.",
+      "herkomst": {
+        "catalog_id": "text-6bf477b8e68e0986",
+        "plekken": [
+          "breinkrakers:bk-3",
+          "breinkrakers:bk-59"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "15 Members",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Engelse grammatica verbeterd en beide zinnen ingekort.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://main.un.org/securitycouncil/en/content/current-members",
+        "oud": {
+          "question_nl": "Uit hoeveel leden bestaat de VN-Veiligheidsraad in totaal?",
+          "question_en": "How many members is the UN Security Council in total?"
+        }
+      },
+      "explanation_nl": "Van de 15 leden zijn er 5 permanent en 10 tijdelijk. (Bron: main.un.org.)",
+      "explanation_en": "Of the 15 members, 5 are permanent and 10 are elected. (Source: main.un.org.)"
+    },
+    {
+      "id": "oud-75339f6fc89eb610",
+      "question_en": "How many resource cards come with the CATAN 3D board game?",
+      "question_nl": "Hoeveel grondstoffenkaarten zitten er in het bordspel CATAN 3D?",
+      "answer": 95,
+      "unit": "grondstoffenkaarten",
+      "category": "Overig",
+      "why_uncertain": "De vijf stapels liggen tijdens het spel vaak apart.",
+      "source_url": "https://www.catan.com/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "CATAN 3D bevat 95 grondstoffenkaarten, 19 per soort.",
+      "herkomst": {
+        "catalog_id": "text-75339f6fc89eb610",
+        "plekken": [
+          "breinkrakers:bk-52"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "95 Resource Cards (19 of each type)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De gevonden officiële regels betreffen de 3D-editie.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://www.catan.com/sites/default/files/2024-01/Rules%203D-CATAN.pdf#page=2",
+        "oud": {
+          "question_nl": "Hoeveel grondstoffenkaarten zitten er in het basisspel van Catan?",
+          "question_en": "How many resource cards are in the Catan base game?"
+        }
+      },
+      "explanation_nl": "CATAN 3D bevat 95 grondstoffenkaarten, 19 per soort. (Bron: catan.com.)",
+      "explanation_en": "CATAN 3D has 95 resource cards, 19 of each type. (Source: catan.com.)"
+    },
+    {
+      "id": "oud-7564e55ebfefced1",
+      "question_en": "How many pairs of chromosomes does a cat have?",
+      "question_nl": "Hoeveel paar chromosomen heeft een kat?",
+      "answer": 19,
+      "unit": "chromosomenparen",
+      "category": "Overig",
+      "why_uncertain": "Het aantal bij mensen is een misleidend referentiepunt.",
+      "source_url": "https://en.wikipedia.org/wiki/Cat",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een huiskat heeft 19 chromosomenparen.",
+      "herkomst": {
+        "catalog_id": "text-7564e55ebfefced1",
+        "plekken": [
+          "race:pool-227"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "19 chromosome pairs",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het aantal bij mensen is een misleidend referentiepunt.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een huiskat heeft 19 chromosomenparen. (Bron: Wikipedia.)",
+      "explanation_en": "A domestic cat has 19 chromosome pairs. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-77ae100b288a63e0",
+      "question_en": "How many dots (including the 4 large power pellets) must Pac-Man eat to complete a level?",
+      "question_nl": "Hoeveel stippen (inclusief de 4 grote power pellets) moet Pac-Man opeten om een level uit te spelen?",
+      "answer": 244,
+      "unit": "stippen",
+      "category": "Overig",
+      "why_uncertain": "De grote stippen zijn makkelijk apart te tellen.",
+      "source_url": "https://en.wikipedia.org/wiki/Pac-Man",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een doolhof bevat 240 stippen plus vier power pellets, samen 244.",
+      "herkomst": {
+        "catalog_id": "text-77ae100b288a63e0",
+        "plekken": [
+          "breinkrakers:bk-155",
+          "breinkrakers:bk-174",
+          "breinkrakers:bk-198",
+          "breinkrakers:bk-44",
+          "race:pool-006"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron vermeldt geen totaal van 244 stippen per level.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron vermeldt geen totaal van 244 stippen per level. (Bron: Wikipedia.)",
+      "explanation_en": "The source does not give a total of 244 dots per level. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-7da1b372ea05759e",
+      "question_en": "How many eyes does a honey bee have?",
+      "question_nl": "Hoeveel ogen heeft een honingbij?",
+      "answer": 5,
+      "unit": "ogen",
+      "category": "Overig",
+      "why_uncertain": "De kleine ogen boven op de kop vallen nauwelijks op.",
+      "source_url": "https://en.wikipedia.org/wiki/Bee",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een honingbij heeft vijf ogen, waarvan er twee groot zijn.",
+      "herkomst": {
+        "catalog_id": "text-7da1b372ea05759e",
+        "plekken": [
+          "race:pool-083"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "five eyes",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Toegespitst op de soort in de bron.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://ask.ifas.ufl.edu/publication/4H419",
+        "oud": {
+          "question_nl": "Hoeveel ogen heeft een bij?",
+          "question_en": "How many eyes does a bee have?"
+        }
+      },
+      "explanation_nl": "Een honingbij heeft vijf ogen, waarvan er twee groot zijn. (Bron: ask.ifas.ufl.edu.)",
+      "explanation_en": "A honey bee has five eyes, two of them large. (Source: ask.ifas.ufl.edu.)"
+    }
+  ]
+}

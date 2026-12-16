@@ -1,0 +1,840 @@
+{
+  "theme": "Dieren",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 19 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr663",
+      "question_en": "How many meters long is an African elephant rounded to whole meters?",
+      "question_nl": "Hoeveel meter lang wordt een Afrikaanse olifant?",
+      "answer": 7,
+      "unit": "meter",
+      "category": "Dieren",
+      "why_uncertain": "De slurf kan meetellen bij de lengte.",
+      "source_url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Kop-romplengte tot ongeveer 7 meter.",
+      "herkomst": {
+        "catalog_id": "text-4caa7139ebafcb8b",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!650"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestiging van zeven meter kop-romplengte.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen bevestiging van zeven meter kop-romplengte. (en.wikipedia.org)",
+      "explanation_en": "The source does not confirm a head-and-body length of seven metres. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr664",
+      "question_en": "How many metres long can a large male saltwater crocodile grow?",
+      "question_nl": "Hoeveel meter lang kan een grote mannelijke zoutwaterkrokodil worden?",
+      "answer": 6,
+      "unit": "meter",
+      "category": "Dieren",
+      "why_uncertain": "Mannetjes worden veel groter dan vrouwtjes.",
+      "source_url": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Grote mannetjes halen 6 meter en komen zelden boven 6,3 meter.",
+      "herkomst": {
+        "catalog_id": "text-4ef70e74ba4fa0f6",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!651"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "a length of 6 m (20 ft)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many meters long is a saltwater crocodile rounded to the nearest meter?",
+          "question_nl": "Hoeveel meter lang wordt een zoutwaterkrokodil maximaal?"
+        }
+      },
+      "explanation_nl": "Grote mannetjes halen 6 meter en komen zelden boven 6,3 meter. (en.wikipedia.org)",
+      "explanation_en": "Large males reach 6 metres and rarely exceed 6.3 metres. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr682",
+      "question_en": "How many teeth does a grown house cat have?",
+      "question_nl": "Hoeveel tanden heeft een volwassen huiskat?",
+      "answer": 30,
+      "unit": "tanden",
+      "category": "Dieren",
+      "why_uncertain": "De kleine snijtanden vallen nauwelijks op.",
+      "source_url": "https://en.wikipedia.org/wiki/Cat_anatomy",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een volwassen kat heeft 30 blijvende tanden en kiezen.",
+      "herkomst": {
+        "catalog_id": "text-50813fbab43e387a",
+        "plekken": [
+          "library:fe6ba2f6-b138-5c35-a445-365b015fd53a",
+          "race:pool-269",
+          "vragen/vragen_review_compleet.xlsx#Vragen!667"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Adult cats have 30 permanent teeth.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://vcahospitals.com/know-your-pet/retained-deciduous-teeth-baby-teeth-in-cats"
+      },
+      "explanation_nl": "Een volwassen kat heeft 30 blijvende tanden en kiezen. (vcahospitals.com)",
+      "explanation_en": "Adult cats have 30 permanent teeth. (vcahospitals.com)"
+    },
+    {
+      "id": "oud-nr683",
+      "question_en": "How many teeth does an adult white shark have in one functional row?",
+      "question_nl": "Hoeveel tanden heeft een volwassen witte haai in de voorste rij van de bovenkaak?",
+      "answer": 24,
+      "unit": "tanden",
+      "category": "Dieren",
+      "why_uncertain": "Haaien vervangen hun tanden voortdurend.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_white_shark",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De voorste functionele rij van de bovenkaak telt 24 tanden. Zonder de kaak te noemen kon het antwoord ook 26 zijn.",
+      "herkomst": {
+        "catalog_id": "text-50959e84610afd6c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!668"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was: Hoeveel tanden heeft een volwassen witte haai in één functionele tandrij?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het aantal per rij in de bovenkaak ontbreekt en de Engelse vraag noemt geen kaak.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het aantal per rij in de bovenkaak ontbreekt en de Engelse vraag noemt geen kaak. (en.wikipedia.org)",
+      "explanation_en": "The source does not specify the count per upper row. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr681",
+      "question_en": "How many muscles does an elephant's trunk contain?",
+      "question_nl": "Hoeveel spieren bevat een olifantenslurf?",
+      "answer": 40000,
+      "unit": "spieren",
+      "category": "Dieren",
+      "why_uncertain": "Je ziet van buiten geen afzonderlijke spieren.",
+      "source_url": "https://sandiegozoowildlifealliance.org/story-hub/2026/understanding-elephant-behavior-interactions",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "San Diego Zoo Wildlife Alliance noemt bijna 40.000 spieren in de slurf. Dit is de publieksgerichte schatting van die bron, niet een telling van afzonderlijke spierbundels.",
+      "herkomst": {
+        "catalog_id": "text-55817c8aac3d6202",
+        "plekken": [
+          "breinkrakers:bk-173",
+          "vragen/vragen_review_compleet.xlsx#Vragen!666"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "nearly 40,000 muscles",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bijna 40.000 is een te ronde schatting.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Bijna 40.000 is een te ronde schatting. (sandiegozoowildlifealliance.org)",
+      "explanation_en": "Nearly 40,000 is a coarse estimate. (sandiegozoowildlifealliance.org)"
+    },
+    {
+      "id": "oud-nr686",
+      "question_en": "How many hours a day can a koala sleep?",
+      "question_nl": "Hoeveel uur per dag kan een koala slapen?",
+      "answer": 20,
+      "unit": "uur",
+      "category": "Dieren",
+      "why_uncertain": "Rusten en slapen lijken bij koala’s op elkaar.",
+      "source_url": "https://animals.sandiegozoo.org/animals/koala",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een koala kan tot 20 uur per dag slapen om energie te sparen.",
+      "herkomst": {
+        "catalog_id": "text-57bdc3b8a842018a",
+        "plekken": [
+          "library:4ebdf3e9-2727-59a3-81b7-33c797b6a9ba",
+          "race:pool-271",
+          "vragen/vragen_review_compleet.xlsx#Vragen!671"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "sleeping as much as 20 hours each day",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een koala kan tot 20 uur per dag slapen om energie te sparen. (animals.sandiegozoo.org)",
+      "explanation_en": "Koalas can sleep up to 20 hours a day to conserve energy. (animals.sandiegozoo.org)"
+    },
+    {
+      "id": "oud-nr656",
+      "question_en": "How many kilometers an hour does a jaguar sprint rounded to the nearest ten?",
+      "question_nl": "Hoeveel kilometer per uur sprint een jaguar?",
+      "answer": 80,
+      "unit": "kilometer per uur",
+      "category": "Dieren",
+      "why_uncertain": "Een korte sprint is moeilijk te meten.",
+      "source_url": "https://en.wikipedia.org/wiki/Jaguar",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Snelheden voor de jaguar worden zelden precies vermeld; 80 km/u is gangbaar.",
+      "herkomst": {
+        "catalog_id": "text-585361c0e80899ad",
+        "plekken": [
+          "race:pool-201",
+          "vragen/vragen_review_compleet.xlsx#Vragen!643"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De vermelde 80 km is een afstand en geen sprintsnelheid.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De vermelde 80 km is een afstand en geen sprintsnelheid. (en.wikipedia.org)",
+      "explanation_en": "The 80 km figure describes distance, not speed. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr153",
+      "question_en": "How many rooms has the heart of a cockroach?",
+      "question_nl": "Hoeveel kamers heeft het hart van een kakkerlak?",
+      "answer": 13,
+      "unit": "kamers",
+      "category": "Dieren",
+      "why_uncertain": "Een insectenhart heeft een heel andere bouw dan een mensenhart.",
+      "source_url": "https://en.wikipedia.org/wiki/Cockroach",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het buisvormige hart van een kakkerlak heeft dertien kamers.",
+      "herkomst": {
+        "catalog_id": "text-599956d562ea4540",
+        "plekken": [
+          "race:pool-161",
+          "vragen/vragen_review_compleet.xlsx#Vragen!153"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestiging van dertien hartkamers gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen bevestiging van dertien hartkamers gevonden. (en.wikipedia.org)",
+      "explanation_en": "The sources do not confirm thirteen heart chambers. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr672",
+      "question_en": "How many species of monkeys do the Amazon have approximately (in dozens of rounded)?",
+      "question_nl": "Hoeveel apensoorten telt het Amazonegebied ongeveer?",
+      "answer": 100,
+      "unit": "soorten",
+      "category": "Dieren",
+      "why_uncertain": "De grenzen van het Amazonegebied verschillen per telling.",
+      "source_url": "https://en.wikipedia.org/wiki/Amazon_rainforest",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Schattingen lopen uiteen; honderd is een gangbare orde van grootte.",
+      "herkomst": {
+        "catalog_id": "text-5c9e3fceac4db391",
+        "plekken": [
+          "race:pool-168",
+          "vragen/vragen_review_compleet.xlsx#Vragen!658"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Geen onderbouwing voor de ronde schatting van 100 soorten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen onderbouwing voor de ronde schatting van 100 soorten. (en.wikipedia.org)",
+      "explanation_en": "The source does not substantiate the estimate of 100 species. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr636",
+      "question_en": "How many days does the carrying time of an elephant last about?",
+      "question_nl": "Hoeveel dagen duurt de draagtijd van een olifant ongeveer?",
+      "answer": 660,
+      "unit": "dagen",
+      "category": "Dieren",
+      "why_uncertain": "De draagtijd verschilt per olifantensoort.",
+      "source_url": "https://en.wikipedia.org/wiki/Elephant",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De draagtijd van een olifant is ongeveer 22 maanden, rond de 660 dagen.",
+      "herkomst": {
+        "catalog_id": "text-607142a619eaf9b7",
+        "plekken": [
+          "race:pool-200",
+          "vragen/vragen_review_compleet.xlsx#Vragen!625"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron geeft een periode in jaren en geen 660 dagen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron geeft een periode in jaren en geen 660 dagen. (en.wikipedia.org)",
+      "explanation_en": "The source gives a range in years and does not specify 660 days. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr665",
+      "question_en": "How many meters per hour do garden snails crawl to maximum?",
+      "question_nl": "Hoeveel meter per uur kruipen tuinslakken maximaal?",
+      "answer": 50,
+      "unit": "meter per uur",
+      "category": "Dieren",
+      "why_uncertain": "Een slak beweegt niet steeds even snel.",
+      "source_url": "https://en.wikipedia.org/wiki/Cornu_aspersum",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gewone tuinslak haalt ongeveer 1,3 centimeter per seconde: bijna vijftig meter per uur.",
+      "herkomst": {
+        "catalog_id": "text-61a655483cbc5e50",
+        "plekken": [
+          "library:b6241295-da59-5818-9626-338c8f8dcedf",
+          "race:pool-079",
+          "vragen/vragen_review_compleet.xlsx#Vragen!652"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De wedstrijdsnelheid van 2,4 mm per seconde ondersteunt het opgegeven antwoord niet.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De wedstrijdsnelheid van 2,4 mm per seconde ondersteunt het opgegeven antwoord niet. (en.wikipedia.org)",
+      "explanation_en": "The race speed of 2.4 mm per second does not support the proposed answer. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr9",
+      "question_en": "How many kilometres an hour does a dolphin swim on average?",
+      "question_nl": "Hoeveel kilometer per uur zwemt een dolfijn op zijn snelst?",
+      "answer": 32,
+      "unit": "kilometer per uur",
+      "category": "Dieren",
+      "why_uncertain": "De snelheid verschilt per dolfijnensoort.",
+      "source_url": "https://www.ifaw.org/international/journal/fastest-whales-dolphins-ocean",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Though they typically cruise at speeds around 8 kilometres per hour (5 miles per hour), they can accelerate to more than 32 kilometres per hour (20 miles per hour) .",
+      "herkomst": {
+        "catalog_id": "text-655a09f5a468a990",
+        "plekken": [
+          "race:pool-020",
+          "vragen/vragen_review_compleet.xlsx#Vragen!10"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron bevestigt 32 niet als topsnelheid voor dolfijnen en de Engelse vraag vraagt een gemiddelde.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron bevestigt 32 niet als topsnelheid voor dolfijnen en de Engelse vraag vraagt een gemiddelde. (ifaw.org)",
+      "explanation_en": "The source does not establish a dolphin top speed of 32 km/h. (ifaw.org)"
+    },
+    {
+      "id": "oud-nr645",
+      "question_en": "How many kilograms does a male bush elephant average under optimal growth?",
+      "question_nl": "Hoeveel kilogram weegt een mannelijke savanneolifant gemiddeld bij optimale groei?",
+      "answer": 6000,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "Het gewicht neemt toe met de leeftijd.",
+      "source_url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Onder optimale groeiomstandigheden is het gemiddelde voor volgroeide mannetjes circa 6 ton: 6000 kilogram.",
+      "herkomst": {
+        "catalog_id": "text-65a1c63a5dd0f69a",
+        "plekken": [
+          "breinkrakers:bk-88",
+          "breinkrakers:bk-89",
+          "breinkrakers:bk-96",
+          "library:2b7c4268-d6db-5948-8184-46312680b919",
+          "race:pool-077",
+          "vragen/vragen_review_compleet.xlsx#Vragen!632"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron bevestigt geen gemiddelde bij optimale groei van 6.000 kg.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron bevestigt geen gemiddelde bij optimale groei van 6.000 kg. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish a mean of 6,000 kg under optimal growth conditions. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr651",
+      "question_en": "How many kilograms does a male jaguar weigh on average in Brazil’s Pantanal wetlands?",
+      "question_nl": "Hoeveel kilogram weegt een mannelijke jaguar gemiddeld in het Braziliaanse moerasgebied de Pantanal?",
+      "answer": 100,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "Jaguars verschillen sterk in grootte per leefgebied.",
+      "source_url": "https://animaldiversity.org/accounts/Panthera_onca/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In de Braziliaanse Pantanal wegen mannetjes gemiddeld 100 kg en vrouwtjes 76 kg.",
+      "herkomst": {
+        "catalog_id": "text-6e0a7a2364ecb9f5",
+        "plekken": [
+          "race:pool-054",
+          "vragen/vragen_review_compleet.xlsx#Vragen!638"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "males average 100 kg and females 76 kg",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilograms does a male jaguar in the Pantanal weigh on average?",
+          "question_nl": "Hoeveel kilogram weegt een mannelijke jaguar in de Pantanal gemiddeld?"
+        }
+      },
+      "explanation_nl": "In de Braziliaanse Pantanal wegen mannetjes gemiddeld 100 kg en vrouwtjes 76 kg. (animaldiversity.org)",
+      "explanation_en": "In the Brazilian Pantanal males average 100 kg and females 76 kg. (animaldiversity.org)"
+    },
+    {
+      "id": "oud-nr647",
+      "question_en": "How many kilograms does an adult male Bengal tiger weigh?",
+      "question_nl": "Hoeveel kilogram weegt een volwassen mannelijke Bengaalse tijger?",
+      "answer": 220,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "Tijgers verschillen sterk in gewicht per ondersoort.",
+      "source_url": "https://seaworld.org/animals/all-about/tiger/characteristics/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "SeaWorld noemt voor een volwassen mannetje zo’n 220 kg.",
+      "herkomst": {
+        "catalog_id": "text-6e2b452ed67d02a6",
+        "plekken": [
+          "breinkrakers:bk-55",
+          "vragen/vragen_review_compleet.xlsx#Vragen!634"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "weigh about 220 kg",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "SeaWorld noemt voor een volwassen mannetje zo’n 220 kg. (seaworld.org)",
+      "explanation_en": "SeaWorld puts an adult male at about 220 kg. (seaworld.org)"
+    },
+    {
+      "id": "oud-nr671",
+      "question_en": "How much of the lion population lives in Sub-Saharan Africa (rounded to the nearest ten)?",
+      "question_nl": "Hoeveel procent van de wilde leeuwen leeft in Sub-Sahara Afrika?",
+      "answer": 95,
+      "unit": "procent",
+      "category": "Dieren",
+      "why_uncertain": "Een klein deel van de wilde leeuwen leeft in Azië.",
+      "source_url": "https://www.iucnredlist.org/species/15951/115130419",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Vrijwel de hele wilde populatie leeft in Sub-Sahara Afrika; alleen in India leeft nog een kleine groep. Het percentage staat er niet als getal.",
+      "herkomst": {
+        "catalog_id": "text-734590c68ddf166e",
+        "plekken": [
+          "race:pool-143",
+          "vragen/vragen_review_compleet.xlsx#Vragen!657"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen controleerbaar aandeel van 95 procent met peiljaar gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen controleerbaar aandeel van 95 procent met peiljaar gevonden. (iucnredlist.org)",
+      "explanation_en": "No dated figure of 95 percent could be verified. (iucnredlist.org)"
+    },
+    {
+      "id": "oud-nr1577",
+      "question_en": "How many hearts does a squid have?",
+      "question_nl": "Hoeveel harten heeft een pijlinktvis?",
+      "answer": 3,
+      "unit": "harten",
+      "category": "Dieren",
+      "why_uncertain": "De kieuwen hebben hun eigen bloedsomloop.",
+      "source_url": "https://en.wikipedia.org/wiki/Squid",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Eén hart pompt bloed door het lichaam en twee pompen het naar de kieuwen.",
+      "herkomst": {
+        "catalog_id": "text-785b82c8c31317c5",
+        "plekken": [
+          "library:d3b2fa6a-2ed3-5c4d-8e0d-28e09119f3cc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1438"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "three hearts",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Eén hart pompt bloed door het lichaam en twee pompen het naar de kieuwen. (en.wikipedia.org)",
+      "explanation_en": "One heart supplies the body and two supply the gills. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr155",
+      "question_en": "How many times per minute can a hummingbird’s heart beat?",
+      "question_nl": "Hoe vaak per minuut kan het hart van een kolibrie kloppen?",
+      "answer": 1260,
+      "unit": "slagen per minuut",
+      "category": "Dieren",
+      "why_uncertain": "Tijdens de vlucht vraagt zweven veel energie.",
+      "source_url": "https://en.wikipedia.org/wiki/Hummingbird",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bij een blauwkeelkolibrie is een hartslag van 1.260 slagen per minuut gemeten.",
+      "herkomst": {
+        "catalog_id": "text-7ab3ae8b510a2671",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!155"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,260 beats per minute",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many times a minute does a hummingbird's heart beat while flying?",
+          "question_nl": "Hoeveel keer per minuut klopt het hart van een kolibrie tijdens het vliegen maximaal?",
+          "answer": 1200,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Bij een blauwkeelkolibrie is een hartslag van 1.260 slagen per minuut gemeten. (en.wikipedia.org)",
+      "explanation_en": "A blue-throated hummingbird was recorded at 1,260 beats per minute. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr691",
+      "question_en": "How many tonnes can a blue whale weigh at the upper end of its weight range?",
+      "question_nl": "Hoeveel ton kan een blauwe vinvis aan de bovenkant van zijn gewichtsbereik wegen?",
+      "answer": 170,
+      "unit": "ton",
+      "category": "Dieren",
+      "why_uncertain": "Gewichten van volwassen dieren lopen sterk uiteen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Blauwe_vinvis",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De bron geeft 150 tot 170 ton als bereik voor zware exemplaren.",
+      "herkomst": {
+        "catalog_id": "text-82b9d87e11f90459",
+        "plekken": [
+          "breinkrakers:bk-83",
+          "library:4423e148-042d-5a1a-a5b1-36d464f1a2a5",
+          "race:pool-110",
+          "vragen/vragen_review_compleet.xlsx#Vragen!674"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "150 tot 170 ton zwaar worden",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What is the weight of the toughest animal on earth (the Blue Finfish) in a thousand kilograms (tons)?",
+          "question_nl": "Hoeveel ton weegt een volwassen blauwe vinvis?",
+          "answer": 150,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De bron geeft 150 tot 170 ton als bereik voor zware exemplaren. (nl.wikipedia.org)",
+      "explanation_en": "The source gives a range of 150 to 170 tonnes for heavy individuals. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr8",
+      "question_en": "How many kilograms does a blue whale’s tongue weigh?",
+      "question_nl": "Hoeveel kilogram weegt de tong van een blauwe vinvis?",
+      "answer": 2700,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "De tong is maar een klein deel van het enorme dier.",
+      "source_url": "https://s3.amazonaws.com/ifaw-pantheon/sites/default/files/legacy/education-publications/ca/cae-aae08-beneath-the-waves-teaching-guide-and-lessons.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "IFAW noemt 2,7 ton voor de tong, oftewel 2.700 kilogram.",
+      "herkomst": {
+        "catalog_id": "text-83587928bcdc6c30",
+        "plekken": [
+          "race:pool-152",
+          "vragen/vragen_review_compleet.xlsx#Vragen!9"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Blue whale tongue weight: 2.7 tonnes",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilograms does a blue whale's tongue weigh?",
+          "question_nl": "Hoeveel kilogram weegt een blauwe-vinvistong?"
+        }
+      },
+      "explanation_nl": "IFAW noemt 2,7 ton voor de tong, oftewel 2.700 kilogram. (s3.amazonaws.com)",
+      "explanation_en": "IFAW gives 2.7 tonnes for the tongue, equivalent to 2,700 kilograms. (s3.amazonaws.com)"
+    },
+    {
+      "id": "oud-nr167",
+      "question_en": "How many times per second can a hummingbird beat its wings in flight?",
+      "question_nl": "Hoeveel vleugelslagen per seconde kan een kolibrie in de vlucht maken?",
+      "answer": 80,
+      "unit": "vleugelslagen per seconde",
+      "category": "Dieren",
+      "why_uncertain": "De vleugels bewegen te snel om te tellen.",
+      "source_url": "https://en.wikipedia.org/wiki/Hummingbird",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Kolibries kunnen in de vlucht tot 80 vleugelslagen per seconde maken.",
+      "herkomst": {
+        "catalog_id": "text-881805258461d192",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!167"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "beat up to 80 times per second",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many wing strokes per second can a hummingbird make in full flight?",
+          "question_nl": "Hoeveel vleugelslagen per seconde kan een kolibrie in volle vlucht maken?"
+        }
+      },
+      "explanation_nl": "Kolibries kunnen in de vlucht tot 80 vleugelslagen per seconde maken. (en.wikipedia.org)",
+      "explanation_en": "Hummingbirds can beat their wings up to 80 times per second. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr648",
+      "question_en": "How many kilograms does an adult male hippopotamus weigh on average?",
+      "question_nl": "Hoeveel kilogram weegt een volwassen mannelijk nijlpaard gemiddeld?",
+      "answer": 1500,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "Een groot deel van het lichaam zit vaak onder water.",
+      "source_url": "https://en.wikipedia.org/wiki/Hippopotamus",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het genoemde gemiddelde voor mannetjes is 1,48 ton: 1480 kilogram, afgerond 1500 kilogram.",
+      "herkomst": {
+        "catalog_id": "text-92d6afb6ff54f681",
+        "plekken": [
+          "race:pool-025",
+          "vragen/vragen_review_compleet.xlsx#Vragen!635"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestiging van het gemiddelde van 1.500 kg voor volwassen mannetjes.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen bevestiging van het gemiddelde van 1.500 kg voor volwassen mannetjes. (en.wikipedia.org)",
+      "explanation_en": "The source does not confirm a mean of 1,500 kg for adult males. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr151",
+      "question_en": "How many hearts does an octopus have?",
+      "question_nl": "Hoeveel harten heeft een octopus?",
+      "answer": 3,
+      "unit": "harten",
+      "category": "Dieren",
+      "why_uncertain": "De bloedsomloop van een octopus verschilt sterk van de onze.",
+      "source_url": "https://en.wikipedia.org/wiki/Octopus",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Twee harten pompen bloed naar de kieuwen en één naar de rest van het lichaam.",
+      "herkomst": {
+        "catalog_id": "text-995fb31f938b38b1",
+        "plekken": [
+          "breinkrakers:bk-98",
+          "library:3be90b3b-101d-5474-b394-b9c98cef8097",
+          "vragen/vragen_review_compleet.xlsx#Vragen!151"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "They have three hearts",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Twee harten pompen bloed naar de kieuwen en één naar de rest van het lichaam. (en.wikipedia.org)",
+      "explanation_en": "Two hearts supply the gills and one supplies the rest of the body. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr644",
+      "question_en": "How many kilograms of vegetation can an adult African bush elephant eat in a day?",
+      "question_nl": "Hoeveel kilogram planten kan een volwassen Afrikaanse savanneolifant per dag eten?",
+      "answer": 150,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "Bladeren en takken bevatten veel water.",
+      "source_url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een volwassen savanneolifant kan per dag 150 kg planten eten.",
+      "herkomst": {
+        "catalog_id": "text-9d850c6368e0e7df",
+        "plekken": [
+          "breinkrakers:bk-166",
+          "race:pool-017",
+          "vragen/vragen_review_compleet.xlsx#Vragen!631"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Adults can consume up to 150 kg (330 lb) of food per day.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilograms of food (leaves, grass, branches) eats an adult African elephant a day?",
+          "question_nl": "Hoeveel kilogram voedsel (bladeren, gras, takken) eet een volwassen Afrikaanse olifant per dag?"
+        }
+      },
+      "explanation_nl": "Een volwassen savanneolifant kan per dag 150 kg planten eten. (en.wikipedia.org)",
+      "explanation_en": "An adult African bush elephant can eat 150 kg of vegetation per day. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr660",
+      "question_en": "How many meters can a blue whale grow about long?",
+      "question_nl": "Hoeveel meter kan een blauwe vinvis ongeveer lang worden?",
+      "answer": 30,
+      "unit": "meter",
+      "category": "Dieren",
+      "why_uncertain": "Op zee ontbreekt een vaste maatstaf.",
+      "source_url": "https://nl.wikipedia.org/wiki/Blauwe_vinvis",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De blauwe vinvis is het grootste dier dat op aarde leeft en wordt gemiddeld ongeveer 26 tot 30 meter lang en kan 150 tot 170 ton zwaar worden.",
+      "herkomst": {
+        "catalog_id": "text-9e088b5fbdeae19b",
+        "plekken": [
+          "race:pool-247",
+          "vragen/vragen_review_compleet.xlsx#Vragen!647"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "gemiddeld ongeveer 26 tot 30 meter",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Dertig meter is de bovengrens van een gemiddeld bereik en geen maximum.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Dertig meter is de bovengrens van een gemiddeld bereik en geen maximum. (nl.wikipedia.org)",
+      "explanation_en": "Thirty metres is the upper end of an average range, not a maximum. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr164",
+      "question_en": "How many teeth does a grown dog have?",
+      "question_nl": "Hoeveel tanden heeft een volwassen hond?",
+      "answer": 42,
+      "unit": "tanden",
+      "category": "Dieren",
+      "why_uncertain": "Een groot deel van het gebit zit achter in de bek.",
+      "source_url": "https://nl.wikipedia.org/wiki/Hond",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een volwassen hond heeft doorgaans 42 tanden en kiezen.",
+      "herkomst": {
+        "catalog_id": "text-9e85366060da7501",
+        "plekken": [
+          "connection:046d2bad-b7bc-5a0a-b312-0b0a7843b4ba",
+          "race:pool-002",
+          "vragen/vragen_review_compleet.xlsx#Vragen!164"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "doorgaans 42 tanden",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een volwassen hond heeft doorgaans 42 tanden en kiezen. (nl.wikipedia.org)",
+      "explanation_en": "An adult dog usually has 42 permanent teeth. (nl.wikipedia.org)"
+    }
+  ]
+}

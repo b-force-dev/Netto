@@ -1,0 +1,978 @@
+{
+  "theme": "Wiskunde",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 48 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr600",
+      "question_en": "How many sides does an octagon have?",
+      "question_nl": "Hoeveel zijden heeft een octagoon?",
+      "answer": 8,
+      "unit": "zijden",
+      "category": "Wiskunde",
+      "why_uncertain": "De naam bevat een telwoord.",
+      "source_url": "https://en.wikipedia.org/wiki/Octagon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Octa betekent acht en verraadt de acht zijden.",
+      "herkomst": {
+        "catalog_id": "text-0357152277fa3402",
+        "plekken": [
+          "race:pool-164",
+          "vragen/vragen_review_compleet.xlsx#Vragen!591"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "eight-sided polygon",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Octa betekent acht en verraadt de acht zijden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Octa betekent acht en verraadt de acht zijden. (Bron: Wikipedia.)",
+      "explanation_en": "Octa means eight and gives away the eight sides. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr350",
+      "question_en": "How many degrees does a full circle have?",
+      "question_nl": "Hoeveel graden heeft een volledige cirkel?",
+      "answer": 360,
+      "unit": "graden",
+      "category": "Wiskunde",
+      "why_uncertain": "Andere hoekmaten gebruiken andere waarden.",
+      "source_url": "https://en.wikipedia.org/wiki/Degree_(angle)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De 360 graden zijn algemene kennis.",
+      "herkomst": {
+        "catalog_id": "text-1020bd722c3cbdc1",
+        "plekken": [
+          "breinkrakers:bk-173",
+          "breinkrakers:bk-73",
+          "breinkrakers:bk-97",
+          "breinkrakers:bk-98",
+          "library:b0954bdb-42b0-597f-ab1d-3e08f5fe039c",
+          "race:pool-019",
+          "vragen/vragen_review_compleet.xlsx#Vragen!347"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a full circle equals 360°",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De 360 graden zijn algemene kennis.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De 360 graden zijn algemene kennis. (Bron: Wikipedia.)",
+      "explanation_en": "The 360 degrees are common knowledge. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr54",
+      "question_en": "How many degrees does a stretched angle have?",
+      "question_nl": "Hoeveel graden heeft een gestrekte hoek?",
+      "answer": 180,
+      "unit": "graden",
+      "category": "Wiskunde",
+      "why_uncertain": "De halve draai is makkelijk te herkennen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Hoek_%28meetkunde%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een gestrekte hoek van 180° is basiskennis.",
+      "herkomst": {
+        "catalog_id": "text-1ffce61f35093220",
+        "plekken": [
+          "breinkrakers:bk-170",
+          "vragen/vragen_review_compleet.xlsx#Vragen!55"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "gestrekte hoek is, wiskundig: α + β = π of 180°",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een gestrekte hoek van 180° is basiskennis.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een gestrekte hoek van 180° is basiskennis. (Bron: Wikipedia.)",
+      "explanation_en": "A straight angle of 180° is elementary knowledge. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr105",
+      "question_en": "In how many ways can eight runners share gold, silver and bronze?",
+      "question_nl": "Op hoeveel manieren kunnen acht renners goud, zilver en brons verdelen?",
+      "answer": 336,
+      "unit": "manieren",
+      "category": "Wiskunde",
+      "why_uncertain": "De volgorde van de medailles telt mee.",
+      "source_url": "https://en.wikipedia.org/wiki/Permutation",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Er zijn 8 keuzes voor goud, daarna 7 voor zilver en 6 voor brons: 8×7×6 = 336.",
+      "herkomst": {
+        "catalog_id": "text-206e2ee6ce18a7d8",
+        "plekken": [
+          "race:pool-119",
+          "vragen/vragen_review_compleet.xlsx#Vragen!105"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk voorbeeld met 336 podiumindelingen gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk voorbeeld met 336 podiumindelingen gevonden. (Bron: Wikipedia.)",
+      "explanation_en": "No explicit example with 336 podium arrangements was found. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr596",
+      "question_en": "How many ordered outcomes are possible in one roll of three standard six-sided dice?",
+      "question_nl": "Hoeveel geordende uitkomsten zijn er bij één worp met drie gewone zeszijdige dobbelstenen?",
+      "answer": 216,
+      "unit": "uitkomsten",
+      "category": "Wiskunde",
+      "why_uncertain": "Verschillende volgordes kunnen dezelfde som geven.",
+      "source_url": "https://en.wikipedia.org/wiki/Dice",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De tabel geeft 6³ = 216 voor de drie opeenvolgende keuzes.",
+      "herkomst": {
+        "catalog_id": "text-2cc37f7427fa8417",
+        "plekken": [
+          "breinkrakers:bk-66",
+          "breinkrakers:bk-69",
+          "breinkrakers:bk-82",
+          "race:pool-104",
+          "vragen/vragen_review_compleet.xlsx#Vragen!587"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "6 216",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Verschillende volgordes kunnen dezelfde som geven.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://oeis.org/A000578/b000578.txt"
+      },
+      "explanation_nl": "De tabel geeft 6³ = 216 voor de drie opeenvolgende keuzes. (Bron: oeis.org.)",
+      "explanation_en": "The table gives 6³ = 216 for three successive choices. (Source: oeis.org.)"
+    },
+    {
+      "id": "oud-nr1509",
+      "question_en": "How many positive divisors does 720 have?",
+      "question_nl": "Hoeveel positieve delers heeft het getal 720?",
+      "answer": 30,
+      "unit": "delers",
+      "category": "Wiskunde",
+      "why_uncertain": "De vele priemfactoren leveren veel combinaties op.",
+      "source_url": "https://en.wikipedia.org/wiki/Divisor",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De delertabel vermeldt 30 positieve delers voor 720.",
+      "herkomst": {
+        "catalog_id": "text-2f2bedfc20a59404",
+        "plekken": [
+          "library:25859376-71b4-519f-afd9-237b171c5c21",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1409"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "720 30",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal leesbaar gemaakt.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://oeis.org/A000005/b000005.txt",
+        "oud": {
+          "question_nl": "Hoeveel positieve delers heeft het getal zevenhonderdtwintig?",
+          "question_en": "How many positive divisors does the number seven hundred and twenty have?"
+        }
+      },
+      "explanation_nl": "De delertabel vermeldt 30 positieve delers voor 720. (Bron: oeis.org.)",
+      "explanation_en": "The table lists 30 positive divisors for 720. (Source: oeis.org.)"
+    },
+    {
+      "id": "oud-nr1510",
+      "question_en": "How many seconds are in one minute?",
+      "question_nl": "Hoeveel seconden zitten er in één minuut?",
+      "answer": 60,
+      "unit": "seconden",
+      "category": "Wiskunde",
+      "why_uncertain": "De indeling in zestigtallen wijkt af van het decimale stelsel.",
+      "source_url": "https://www.bipm.org/en/publications/si-brochure",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De 60 seconden zijn te bekend.",
+      "herkomst": {
+        "catalog_id": "text-31a27680bbd6ff41",
+        "plekken": [
+          "breinkrakers:bk-35",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1410"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "60 seconds",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De 60 seconden zijn te bekend.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Minute"
+      },
+      "explanation_nl": "De 60 seconden zijn te bekend. (Bron: Wikipedia.)",
+      "explanation_en": "The 60 seconds are common knowledge. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1529",
+      "question_en": "How many different digits are used in the hexadecimal numeral system?",
+      "question_nl": "Hoeveel verschillende cijfers gebruikt het hexadecimale getallenstelsel?",
+      "answer": 16,
+      "unit": "cijfers",
+      "category": "Wiskunde",
+      "why_uncertain": "Letters dienen ook als cijfers.",
+      "source_url": "https://en.wikipedia.org/wiki/Hexadecimal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Hexadecimaal gebruikt 16 cijfers, van 0 tot en met F.",
+      "herkomst": {
+        "catalog_id": "text-31b6bea8cc675298",
+        "plekken": [
+          "library:2a2519d9-957e-5553-a23f-25454489550e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1467"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Base-16",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Letters dienen ook als cijfers.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Hexadecimaal gebruikt 16 cijfers, van 0 tot en met F. (Bron: Wikipedia.)",
+      "explanation_en": "Hexadecimal uses 16 digits, from 0 to F. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr598",
+      "question_en": "How many different totals can be rolled with two standard six-sided dice?",
+      "question_nl": "Hoeveel verschillende sommen kun je gooien met twee gewone zeszijdige dobbelstenen?",
+      "answer": 11,
+      "unit": "sommen",
+      "category": "Wiskunde",
+      "why_uncertain": "Het aantal sommen verschilt van het aantal worpen.",
+      "source_url": "https://en.wikipedia.org/wiki/Dice",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De mogelijke sommen lopen van twee tot en met twaalf: elf verschillende uitkomsten.",
+      "herkomst": {
+        "catalog_id": "text-415cd95a59739f41",
+        "plekken": [
+          "library:40e41189-d842-503b-b160-a3a05355d3c6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!589"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel verschillende uitkomsten heeft het gooien met twee gewone dobbelstenen?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het totaal van elf sommen staat niet letterlijk in de geraadpleegde tekst.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het totaal van elf sommen staat niet letterlijk in de geraadpleegde tekst. (Bron: Wikipedia.)",
+      "explanation_en": "The text does not explicitly give eleven totals. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr595",
+      "question_en": "How many degrees is each inner angle of a regular pentagon?",
+      "question_nl": "Hoeveel graden is elke binnenhoek van een regelmatige vijfhoek?",
+      "answer": 108,
+      "unit": "graden",
+      "category": "Wiskunde",
+      "why_uncertain": "Binnenhoek en buitenhoek verschillen.",
+      "source_url": "https://en.wikipedia.org/wiki/Pentagon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een regelmatige vijfhoek heeft binnenhoeken van 108°.",
+      "herkomst": {
+        "catalog_id": "text-4703ff41b2ca73bc",
+        "plekken": [
+          "breinkrakers:bk-149",
+          "breinkrakers:bk-38",
+          "race:pool-163",
+          "vragen/vragen_review_compleet.xlsx#Vragen!586"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "108°",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Binnenhoek en buitenhoek verschillen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een regelmatige vijfhoek heeft binnenhoeken van 108°. (Bron: Wikipedia.)",
+      "explanation_en": "A regular pentagon has interior angles of 108°. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr594",
+      "question_en": "How many subsets does a set with eight elements have?",
+      "question_nl": "Hoeveel deelverzamelingen heeft een verzameling met acht elementen?",
+      "answer": 256,
+      "unit": "deelverzamelingen",
+      "category": "Wiskunde",
+      "why_uncertain": "Ook de lege verzameling telt mee.",
+      "source_url": "https://en.wikipedia.org/wiki/Power_set",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De tabel voor machten van twee geeft 2⁸ = 256.",
+      "herkomst": {
+        "catalog_id": "text-47b15db7fd000c0c",
+        "plekken": [
+          "breinkrakers:bk-147",
+          "breinkrakers:bk-184",
+          "breinkrakers:bk-67",
+          "breinkrakers:bk-68",
+          "race:pool-053",
+          "vragen/vragen_review_compleet.xlsx#Vragen!585"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "8 256",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Ook de lege verzameling telt mee.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://oeis.org/A000079/b000079.txt"
+      },
+      "explanation_nl": "De tabel voor machten van twee geeft 2⁸ = 256. (Bron: oeis.org.)",
+      "explanation_en": "The powers of two table gives 2⁸ = 256. (Source: oeis.org.)"
+    },
+    {
+      "id": "oud-nr104",
+      "question_en": "What is the sum of the numbers 1 to 100?",
+      "question_nl": "Hoeveel is de som van de getallen 1 tot en met 100?",
+      "answer": 5050,
+      "unit": "eenheden",
+      "category": "Wiskunde",
+      "why_uncertain": "Het gemiddelde ligt net boven vijftig.",
+      "source_url": "https://en.wikipedia.org/wiki/Arithmetic_progression",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het honderdste driehoeksgetal is 5.050.",
+      "herkomst": {
+        "catalog_id": "text-571ba565cd72452e",
+        "plekken": [
+          "breinkrakers:bk-110",
+          "breinkrakers:bk-125",
+          "breinkrakers:bk-13",
+          "breinkrakers:bk-148",
+          "race:pool-189",
+          "vragen/vragen_review_compleet.xlsx#Vragen!104"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "100 5050",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het gemiddelde ligt net boven vijftig.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://oeis.org/A000217/b000217.txt"
+      },
+      "explanation_nl": "Het honderdste driehoeksgetal is 5.050. (Bron: oeis.org.)",
+      "explanation_en": "The hundredth triangular number is 5,050. (Source: oeis.org.)"
+    },
+    {
+      "id": "oud-nr1550",
+      "question_en": "How many small squares are in a fourteen-by-fourteen square grid?",
+      "question_nl": "Hoeveel kleine vakjes telt een vierkant raster van veertien bij veertien?",
+      "answer": 196,
+      "unit": "vakjes",
+      "category": "Wiskunde",
+      "why_uncertain": "De uitkomst is direct uit te rekenen.",
+      "source_url": "https://en.wikipedia.org/wiki/Square_number",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Veertien in het kwadraat is 196, een eenvoudige rekensom.",
+      "herkomst": {
+        "catalog_id": "text-610745ebec06c9d5",
+        "plekken": [
+          "library:b2d40f6a-b276-500a-8007-e4c2a0c2998c",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1468"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "14 2 = 196",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Veertien in het kwadraat is 196, een eenvoudige rekensom.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Veertien in het kwadraat is 196, een eenvoudige rekensom. (Bron: Wikipedia.)",
+      "explanation_en": "Fourteen squared is 196, a simple calculation. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr102",
+      "question_en": "How many diagonals does a regular decagon have?",
+      "question_nl": "Hoeveel diagonalen heeft een regelmatige tienhoek?",
+      "answer": 35,
+      "unit": "diagonalen",
+      "category": "Wiskunde",
+      "why_uncertain": "De zijden tellen niet mee als diagonalen.",
+      "source_url": "https://en.wikipedia.org/wiki/Diagonal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De tabel noemt 35 diagonalen voor een tienhoek.",
+      "herkomst": {
+        "catalog_id": "text-61532ed1029022cd",
+        "plekken": [
+          "race:pool-254",
+          "vragen/vragen_review_compleet.xlsx#Vragen!102"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "10 35",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De vertaling vroeg naar een vijfhoek.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel diagonalen heeft een regelmatige tienhoek?",
+          "question_en": "How many diagonals has a regular pentagon?"
+        }
+      },
+      "explanation_nl": "De tabel noemt 35 diagonalen voor een tienhoek. (Bron: Wikipedia.)",
+      "explanation_en": "The table lists 35 diagonals for a decagon. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1505",
+      "question_en": "How many diagonals does a regular dodecagon have?",
+      "question_nl": "Hoeveel diagonalen heeft een regelmatige twaalfhoek?",
+      "answer": 54,
+      "unit": "diagonalen",
+      "category": "Wiskunde",
+      "why_uncertain": "Elke diagonaal verbindt twee hoekpunten.",
+      "source_url": "https://en.wikipedia.org/wiki/Diagonal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een twaalfhoek heeft 54 diagonalen.",
+      "herkomst": {
+        "catalog_id": "text-6a81bbb5a50320d1",
+        "plekken": [
+          "race:pool-237",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1405"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "12 54",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Elke diagonaal verbindt twee hoekpunten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een twaalfhoek heeft 54 diagonalen. (Bron: Wikipedia.)",
+      "explanation_en": "A dodecagon has 54 diagonals. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr597",
+      "question_en": "How many gas giants are in our Solar System?",
+      "question_nl": "Hoeveel gasreuzen telt ons zonnestelsel?",
+      "answer": 2,
+      "unit": "planeten",
+      "category": "Wiskunde",
+      "why_uncertain": "IJsreuzen worden vaak ook bij de gasreuzen gerekend.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zonnestelsel",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Jupiter en Saturnus zijn de twee gasreuzen. Uranus en Neptunus zijn ijsreuzen.",
+      "herkomst": {
+        "catalog_id": "text-6e5d57dc72386129",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!588"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "two gas giants",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron onderscheidt gasreuzen van ijsreuzen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Gas_giant",
+        "oud": {
+          "question_nl": "Hoeveel planeten in ons zonnestelsel zijn gasreuzen?",
+          "question_en": "How many planets in our solar system are gas giants?",
+          "answer": 4
+        }
+      },
+      "explanation_nl": "Jupiter en Saturnus zijn de twee gasreuzen. Uranus en Neptunus zijn ijsreuzen. (Bron: Wikipedia.)",
+      "explanation_en": "Jupiter and Saturn are the two gas giants. Uranus and Neptune are ice giants. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr551",
+      "question_en": "How many sides does a hexagon have?",
+      "question_nl": "Hoeveel zijden heeft een hexagoon?",
+      "answer": 6,
+      "unit": "zijden",
+      "category": "Wiskunde",
+      "why_uncertain": "De naam bevat een telwoord.",
+      "source_url": "https://en.wikipedia.org/wiki/Hexagon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Hexa verraadt het aantal van zes zijden.",
+      "herkomst": {
+        "catalog_id": "text-700f3243d735452b",
+        "plekken": [
+          "race:pool-244",
+          "vragen/vragen_review_compleet.xlsx#Vragen!542"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "six-sided polygon",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Hexa verraadt het aantal van zes zijden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Hexa verraadt het aantal van zes zijden. (Bron: Wikipedia.)",
+      "explanation_en": "Hexa gives away the six sides. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1551",
+      "question_en": "How many minutes make up two hours?",
+      "question_nl": "Hoeveel minuten zijn twee uur?",
+      "answer": 120,
+      "unit": "minuten",
+      "category": "Wiskunde",
+      "why_uncertain": "De factor zestig is algemeen bekend.",
+      "source_url": "https://en.wikipedia.org/wiki/Hour",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een uur telt zestig minuten; twee uur tellen honderdtwintig minuten.",
+      "herkomst": {
+        "catalog_id": "text-84a8886e0cca7f80",
+        "plekken": [
+          "library:85988bb0-dd0d-536d-aa5a-ed7bfc1858b6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1461"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Een eenvoudige omrekening zonder letterlijk bevestigd totaal van 120.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een eenvoudige omrekening zonder letterlijk bevestigd totaal van 120. (Bron: Wikipedia.)",
+      "explanation_en": "A simple conversion without a verified literal total of 120. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1552",
+      "question_en": "How many hours are in two days?",
+      "question_nl": "Hoeveel uur zijn twee dagen?",
+      "answer": 48,
+      "unit": "uur",
+      "category": "Wiskunde",
+      "why_uncertain": "De duur van een dag is algemeen bekend.",
+      "source_url": "https://en.wikipedia.org/wiki/Day",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Twee dagen van vierentwintig uur tellen achtenveertig uur.",
+      "herkomst": {
+        "catalog_id": "text-8d400953a4040ed4",
+        "plekken": [
+          "library:ab789406-9c9b-569b-8073-1241c0b3830f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1456"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Geen letterlijk totaal van 48 uur in deze context gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk totaal van 48 uur in deze context gevonden. (Bron: Wikipedia.)",
+      "explanation_en": "No explicit total of 48 hours was found in context. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1504",
+      "question_en": "How many digits does the largest known prime number have?",
+      "question_nl": "Hoeveel cijfers telt het grootste bekende priemgetal?",
+      "answer": 41024320,
+      "unit": "cijfers",
+      "category": "Wiskunde",
+      "why_uncertain": "Een enorm priemgetal laat zich compact als macht schrijven.",
+      "source_url": "https://en.wikipedia.org/wiki/Mersenne_prime",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het in 2024 ontdekte Mersennepriemgetal heeft 41.024.320 cijfers.",
+      "herkomst": {
+        "catalog_id": "text-940ef9d6c9fba6d4",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1404"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "41 024 320 digits",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Recordjaar naar de uitleg verplaatst en Engels aangevuld.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel cijfers heeft de grootst bekende priem (Mersenne, 2024)?",
+          "question_en": ""
+        }
+      },
+      "explanation_nl": "Het in 2024 ontdekte Mersennepriemgetal heeft 41.024.320 cijfers. (Bron: Wikipedia.)",
+      "explanation_en": "The Mersenne prime discovered in 2024 has 41,024,320 digits. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr367",
+      "question_en": "How many working minutes are in an eight-hour working day, excluding breaks?",
+      "question_nl": "Hoeveel werkminuten telt een werkdag van acht uur, zonder pauzes?",
+      "answer": 480,
+      "unit": "minuten",
+      "category": "Wiskunde",
+      "why_uncertain": "Het gaat om een directe tijdsomrekening.",
+      "source_url": "https://www.bipm.org/en/publications/si-brochure",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een uur telt zestig minuten; acht werkuren zijn 480 werkminuten.",
+      "herkomst": {
+        "catalog_id": "text-95a13c0e3a17e117",
+        "plekken": [
+          "breinkrakers:bk-183",
+          "breinkrakers:bk-200",
+          "breinkrakers:bk-48",
+          "race:pool-069",
+          "vragen/vragen_review_compleet.xlsx#Vragen!364"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Geen letterlijk dagtotaal van 480 minuten gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk dagtotaal van 480 minuten gevonden. (Bron: bipm.org.)",
+      "explanation_en": "No explicit workday total of 480 minutes was found. (Source: bipm.org.)"
+    },
+    {
+      "id": "oud-nr1597",
+      "question_en": "How many edges does a tetrahedron, a pyramid with a triangular base, have?",
+      "question_nl": "Hoeveel ribben heeft een tetraëder, een piramide met een driehoekig grondvlak?",
+      "answer": 6,
+      "unit": "ribben",
+      "category": "Wiskunde",
+      "why_uncertain": "Iedere ribbe grenst aan twee vlakken.",
+      "source_url": "https://en.wikipedia.org/wiki/Tetrahedron",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een tetraëder heeft zes ribben.",
+      "herkomst": {
+        "catalog_id": "text-9f22e2103ca3d301",
+        "plekken": [
+          "connection:639386a1-5862-594d-b432-87c57f1f3b0f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1474"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "six straight edges",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vorm kort uitgelegd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel ribben heeft een tetraëder?",
+          "question_en": "How many edges does a tetrahedron have?"
+        }
+      },
+      "explanation_nl": "Een tetraëder heeft zes ribben. (Bron: Wikipedia.)",
+      "explanation_en": "A tetrahedron has six edges. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1506",
+      "question_en": "How many degrees is each inner angle of a regular hexagon?",
+      "question_nl": "Hoeveel graden is elke binnenhoek van een regelmatige zeshoek?",
+      "answer": 120,
+      "unit": "graden",
+      "category": "Wiskunde",
+      "why_uncertain": "De draai aan een hoekpunt is kleiner dan de binnenhoek.",
+      "source_url": "https://en.wikipedia.org/wiki/Hexagon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een regelmatige zeshoek heeft binnenhoeken van 120°.",
+      "herkomst": {
+        "catalog_id": "text-ae570e52893e112f",
+        "plekken": [
+          "breinkrakers:bk-162",
+          "race:pool-210",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1406"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "120°",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De draai aan een hoekpunt is kleiner dan de binnenhoek.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een regelmatige zeshoek heeft binnenhoeken van 120°. (Bron: Wikipedia.)",
+      "explanation_en": "A regular hexagon has interior angles of 120°. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr599",
+      "question_en": "How many sides does a icosaeder have?",
+      "question_nl": "Hoeveel zijvlakken heeft een icosaeder?",
+      "answer": 20,
+      "unit": "zijvlakken",
+      "category": "Wiskunde",
+      "why_uncertain": "De vaknaam is weinig bekend.",
+      "source_url": "https://nl.wikipedia.org/wiki/Icosa%C3%ABder",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een icosaëder heeft twintig zijvlakken, wat ook in de naam besloten ligt.",
+      "herkomst": {
+        "catalog_id": "text-af076bc622d08b4c",
+        "plekken": [
+          "race:pool-055",
+          "vragen/vragen_review_compleet.xlsx#Vragen!590"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel zijden heeft een icosaeder?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Zijvlakken 20",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een icosaëder heeft twintig zijvlakken, wat ook in de naam besloten ligt.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een icosaëder heeft twintig zijvlakken, wat ook in de naam besloten ligt. (Bron: Wikipedia.)",
+      "explanation_en": "An icosahedron has twenty faces, as its name implies. (Source: Wikipedia.)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr1023",
+      "question_en": "How many hours are in a 365-day year?",
+      "question_nl": "Hoeveel uur telt een jaar van 365 dagen?",
+      "answer": 8760,
+      "unit": "uur",
+      "category": "Wiskunde",
+      "why_uncertain": "Het omrekenen van een heel jaar leidt snel tot een afrondingsfout.",
+      "source_url": "https://en.wikipedia.org/wiki/Year",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een gewoon jaar telt 8.760 uur.",
+      "herkomst": {
+        "catalog_id": "text-b5dcf88eaac33e5f",
+        "plekken": [
+          "breinkrakers:bk-133",
+          "vragen/vragen_review_compleet.xlsx#Vragen!971"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "8760 hours",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Schrikkeljaren uitgesloten.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel uren zitten er in een standaard kalenderjaar?",
+          "question_en": "How many hours are there in a standard calendar year?"
+        }
+      },
+      "explanation_nl": "Een gewoon jaar telt 8.760 uur. (Bron: Wikipedia.)",
+      "explanation_en": "A common year contains 8,760 hours. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1507",
+      "question_en": "How many millimetres make up one centimetre?",
+      "question_nl": "Hoeveel millimeter is één centimeter?",
+      "answer": 10,
+      "unit": "millimeter",
+      "category": "Wiskunde",
+      "why_uncertain": "De voorvoegsels bepalen de verhouding.",
+      "source_url": "https://en.wikipedia.org/wiki/Centimetre",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De verhouding van 10 mm per centimeter is basiskennis.",
+      "herkomst": {
+        "catalog_id": "text-c6c5978763170083",
+        "plekken": [
+          "library:7747ff43-9a65-58b4-a66d-a209b58badc0",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1407"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "10 mm",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De verhouding van 10 mm per centimeter is basiskennis.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De verhouding van 10 mm per centimeter is basiskennis. (Bron: Wikipedia.)",
+      "explanation_en": "The ratio of 10 mm per centimetre is elementary knowledge. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1596",
+      "question_en": "How many vertices does a cube have?",
+      "question_nl": "Hoeveel hoekpunten heeft een kubus?",
+      "answer": 8,
+      "unit": "hoekpunten",
+      "category": "Wiskunde",
+      "why_uncertain": "Op een tekening is een hoekpunt vaak verborgen.",
+      "source_url": "https://en.wikipedia.org/wiki/Cube",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De acht hoekpunten zijn eenvoudig te tellen.",
+      "herkomst": {
+        "catalog_id": "text-e9286a9b885132c8",
+        "plekken": [
+          "connection:2b17b020-4bbb-5ded-aed2-c3cd58de945a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1476"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Vertices 8",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De acht hoekpunten zijn eenvoudig te tellen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De acht hoekpunten zijn eenvoudig te tellen. (Bron: Wikipedia.)",
+      "explanation_en": "The eight vertices are easy to count. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1508",
+      "question_en": "How many positive divisors does 360 have?",
+      "question_nl": "Hoeveel positieve delers heeft 360?",
+      "answer": 24,
+      "unit": "delers",
+      "category": "Wiskunde",
+      "why_uncertain": "Delers komen in paren voor.",
+      "source_url": "https://mathworld.wolfram.com/Divisor.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De delertabel geeft 24 positieve delers voor 360.",
+      "herkomst": {
+        "catalog_id": "text-fa842f88f4312342",
+        "plekken": [
+          "library:989c84e9-8a85-530a-b339-1d2926b6b7f4",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1408"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "360 24",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal leesbaar gemaakt.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://oeis.org/A000005/b000005.txt",
+        "oud": {
+          "question_nl": "Hoeveel positieve delers heeft het getal driehonderdzestig?",
+          "question_en": "How many positive divisors does the number three hundred and sixty have?"
+        }
+      },
+      "explanation_nl": "De delertabel geeft 24 positieve delers voor 360. (Bron: oeis.org.)",
+      "explanation_en": "The table lists 24 positive divisors for 360. (Source: oeis.org.)"
+    },
+    {
+      "id": "oud-nr103",
+      "question_en": "How many diagonals does a regular 20-sided polygon have?",
+      "question_nl": "Hoeveel diagonalen heeft een regelmatige twintighoek?",
+      "answer": 170,
+      "unit": "diagonalen",
+      "category": "Wiskunde",
+      "why_uncertain": "Het aantal verbindingen groeit sneller dan het aantal zijden.",
+      "source_url": "https://en.wikipedia.org/wiki/Diagonal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De tabel geeft 170 diagonalen voor een twintighoek.",
+      "herkomst": {
+        "catalog_id": "text-ffa2625e2adb07dd",
+        "plekken": [
+          "breinkrakers:bk-174",
+          "race:pool-060",
+          "vragen/vragen_review_compleet.xlsx#Vragen!103"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "20 170",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Engelse term hersteld.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel diagonalen heeft een regelmatige twintighoek?",
+          "question_en": "How many diagonals has a regular 20-angle?"
+        }
+      },
+      "explanation_nl": "De tabel geeft 170 diagonalen voor een twintighoek. (Bron: Wikipedia.)",
+      "explanation_en": "The table gives 170 diagonals for a 20-sided polygon. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1061",
+      "question_en": "How many degrees does a right angle have?",
+      "question_nl": "Hoeveel graden heeft een rechte hoek?",
+      "answer": 90,
+      "unit": "graden",
+      "category": "Wiskunde",
+      "why_uncertain": "De hoek is direct herkenbaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Right_angle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een rechte hoek van 90° is basiskennis.",
+      "herkomst": {
+        "catalog_id": "text-ffe0c8bd4fe77b1a",
+        "plekken": [
+          "breinkrakers:bk-41",
+          "race:pool-118",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1009"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "90° angle",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Een rechte hoek van 90° is basiskennis.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een rechte hoek van 90° is basiskennis. (Bron: Wikipedia.)",
+      "explanation_en": "A right angle of 90° is elementary knowledge. (Source: Wikipedia.)"
+    }
+  ]
+}

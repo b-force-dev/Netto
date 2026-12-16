@@ -1,0 +1,1072 @@
+{
+  "theme": "Politiek en recht",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 23 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr286",
+      "question_en": "How many countries is the Schengen area?",
+      "question_nl": "Hoeveel landen telt de Schengenzone?",
+      "answer": 29,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "De grenzen van de EU en Schengen verschillen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Verdragen_van_Schengen",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De verdragen zijn voor 29 landen in werking getreden.",
+      "herkomst": {
+        "catalog_id": "text-010b4af72aba7a3b",
+        "plekken": [
+          "breinkrakers:bk-7",
+          "vragen/vragen_review_compleet.xlsx#Vragen!283"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "29 landen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_23_politiek_en_recht.json/oud-nr1266",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Hetzelfde aantal van 29 komt terug in de gedateerde vraag. (nl.wikipedia.org)",
+      "explanation_en": "The dated question covers the same 29 countries. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1273",
+      "question_en": "How many members does the ASEAN organisation have (2024)?",
+      "question_nl": "Hoeveel leden telt de ASEAN-organisatie (2024)?",
+      "answer": 10,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Het ledenaantal is sinds 2024 veranderd.",
+      "source_url": "https://asean.org/member-states/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De ASEAN telt tien leden.",
+      "herkomst": {
+        "catalog_id": "text-0236dd026b138dfb",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1181"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De doorverwijzing leverde geen controleerbaar ledental voor 2024 op.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De doorverwijzing leverde geen controleerbaar ledental voor 2024 op. (asean.org)",
+      "explanation_en": "The redirect did not yield a verifiable membership count for 2024. (asean.org)"
+    },
+    {
+      "id": "oud-nr1283",
+      "question_en": "How many provinces and federal districts does Argentina have in total?",
+      "question_nl": "Hoeveel provincies en federale districten heeft Argentinië samen?",
+      "answer": 24,
+      "unit": "bestuursgebieden",
+      "category": "Politiek en recht",
+      "why_uncertain": "De hoofdstad heeft een aparte status.",
+      "source_url": "https://www.argentina.gob.ar/pais/provincias",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Argentinië telt 23 provincies en een federaal district, samen 24 gebieden.",
+      "herkomst": {
+        "catalog_id": "text-02b4ecfcface0fe7",
+        "plekken": [
+          "breinkrakers:bk-64",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1191"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "24 jurisdicciones",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many first-level administrative areas does Argentina have, including Buenos Aires city?",
+          "question_nl": "Hoeveel eerstelijnsbestuursgebieden heeft Argentinië, inclusief de stad Buenos Aires?"
+        }
+      },
+      "explanation_nl": "Argentinië telt 23 provincies en een federaal district, samen 24 gebieden. (argentina.gob.ar)",
+      "explanation_en": "Argentina has 24 jurisdictions comprising 23 provinces and one federal district. (argentina.gob.ar)"
+    },
+    {
+      "id": "oud-nr1267",
+      "question_en": "How many countries took part in the UN founding conference in San Francisco?",
+      "question_nl": "Hoeveel landen deden mee aan de oprichtingsconferentie van de VN in San Francisco?",
+      "answer": 50,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Niet alle oprichters tekenden op dezelfde dag.",
+      "source_url": "https://www.un.org/en/about-us/history-of-the-un",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Vijftig landen waren vertegenwoordigd op de conferentie in San Francisco.",
+      "herkomst": {
+        "catalog_id": "text-08268b2df7503609",
+        "plekken": [
+          "breinkrakers:bk-26",
+          "connection:542e42d9-cd87-5c59-8e62-6399ed0f16ed",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1175"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Representatives of 50 countries",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many countries originally signed the United Nations Charter?",
+          "question_nl": "Hoeveel landen ondertekenden oorspronkelijk het Handvest van de Verenigde Naties?"
+        }
+      },
+      "explanation_nl": "Vijftig landen waren vertegenwoordigd op de conferentie in San Francisco. (un.org)",
+      "explanation_en": "Fifty countries were represented at the San Francisco conference. (un.org)"
+    },
+    {
+      "id": "oud-nr1260",
+      "question_en": "How many years is a normal term of New Zealand’s Parliament?",
+      "question_nl": "Hoeveel jaar duurt een normale zittingsperiode van het Nieuw-Zeelandse parlement?",
+      "answer": 3,
+      "unit": "jaar",
+      "category": "Politiek en recht",
+      "why_uncertain": "Verkiezingen kunnen vervroegd worden.",
+      "source_url": "https://www.parliament.nz/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Normaal volgen na drie jaar verkiezingen.",
+      "herkomst": {
+        "catalog_id": "text-0cc0247085d2cc68",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1168"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "every three years Parliament is dissolved",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many years does a deadline of the New Zealand Parliament last?",
+          "question_nl": "Hoeveel jaar duurt een termijn van het Nieuw-Zeelandse parlement?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/New_Zealand_Parliament"
+      },
+      "explanation_nl": "Normaal volgen na drie jaar verkiezingen. (en.wikipedia.org)",
+      "explanation_en": "Elections normally take place after three years. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1293",
+      "question_en": "How many seats does New Zealand’s Parliament normally have?",
+      "question_nl": "Hoeveel zetels telt het Nieuw-Zeelandse parlement normaal?",
+      "answer": 120,
+      "unit": "zetels",
+      "category": "Politiek en recht",
+      "why_uncertain": "Door extra zetels kan het totaal wisselen.",
+      "source_url": "https://www.parliament.nz/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het parlement heeft normaal 120 leden, met soms extra zetels.",
+      "herkomst": {
+        "catalog_id": "text-1950ac602a5b95ea",
+        "plekken": [
+          "breinkrakers:bk-161",
+          "breinkrakers:bk-58",
+          "breinkrakers:bk-61",
+          "race:pool-112",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1200"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "There are normally 120 MPs",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many seats does the New Zealand Chamber of Representatives have?",
+          "question_nl": "Hoeveel zetels telt het Nieuw-Zeelandse parlement normaal, zonder overhangzetels?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/New_Zealand_House_of_Representatives"
+      },
+      "explanation_nl": "Het parlement heeft normaal 120 leden, met soms extra zetels. (en.wikipedia.org)",
+      "explanation_en": "Parliament normally has 120 members but can have extra seats. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1285",
+      "question_en": "How many provinces does Ecuador have?",
+      "question_nl": "Hoeveel provincies telt Ecuador?",
+      "answer": 24,
+      "unit": "provincies",
+      "category": "Politiek en recht",
+      "why_uncertain": "Ook de Galapagoseilanden vormen een provincie.",
+      "source_url": "https://nl.wikipedia.org/wiki/Ecuador",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Ecuador is verdeeld in 24 provincies.",
+      "herkomst": {
+        "catalog_id": "text-1ea5a8a97a0ed887",
+        "plekken": [
+          "breinkrakers:bk-65",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1193"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "24 provincies",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Ecuador is verdeeld in 24 provincies. (nl.wikipedia.org)",
+      "explanation_en": "Ecuador is divided into 24 provinces. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr64",
+      "question_en": "How many electors does the U.S. electoral college have?",
+      "question_nl": "Hoeveel kiesmannen telt het Amerikaanse Electoral College?",
+      "answer": 538,
+      "unit": "kiesmannen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Het totaal is hoger dan het aantal congresleden.",
+      "source_url": "https://nl.wikipedia.org/wiki/Amerikaanse_presidentsverkiezingen_2028",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Voor een meerderheid zijn 270 van de 538 stemmen nodig.",
+      "herkomst": {
+        "catalog_id": "text-20c1256530940089",
+        "plekken": [
+          "race:pool-175",
+          "vragen/vragen_review_compleet.xlsx#Vragen!65"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "538 kiesmannen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Voor een meerderheid zijn 270 van de 538 stemmen nodig. (nl.wikipedia.org)",
+      "explanation_en": "A majority requires 270 of the 538 votes. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1294",
+      "question_en": "How many seats were in Australia’s House of Representatives at the 2022 election?",
+      "question_nl": "Hoeveel zetels telde het Australische Huis van Afgevaardigden bij de verkiezingen van 2022?",
+      "answer": 151,
+      "unit": "zetels",
+      "category": "Politiek en recht",
+      "why_uncertain": "Kiesdistrictgrenzen kunnen bij verkiezingen veranderen.",
+      "source_url": "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/FlagPost/2025/August/2025_Australian_Federal_Election",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In 2022 stonden alle 151 zetels op het spel.",
+      "herkomst": {
+        "catalog_id": "text-29095ad1b9f23e4f",
+        "plekken": [
+          "race:pool-085",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1201"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "All 151 seats in the House of Representatives",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many seats does the Australian House of Representatives (House of Representatives) have approximately (finished in dozens)?",
+          "question_nl": "Hoeveel zetels telde het Australische Huis van Afgevaardigden na de verkiezingen van 2022?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/2022_Australian_federal_election"
+      },
+      "explanation_nl": "In 2022 stonden alle 151 zetels op het spel. (en.wikipedia.org)",
+      "explanation_en": "All 151 seats were contested in 2022. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr431",
+      "question_en": "How many countries signed the Treaty of Rome establishing the EEC?",
+      "question_nl": "Hoeveel landen ondertekenden het Verdrag van Rome waarmee de EEG werd opgericht?",
+      "answer": 6,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "De Europese samenwerking begon met een kleine groep.",
+      "source_url": "https://nl.wikipedia.org/wiki/Verdrag_tot_oprichting_van_de_Europese_Economische_Gemeenschap",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zes landen tekenden het EEG-verdrag in Rome in 1957.",
+      "herkomst": {
+        "catalog_id": "text-2accf88045c0c1ee",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!425"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "De zes landen die het verdrag sloten",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many signatory countries had the Treaty of Rome at the time of its signature in 1957?",
+          "question_nl": "Hoeveel ondertekenende landen telde het Verdrag van Rome bij de ondertekening in 1957?",
+          "answer": 1,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Zes landen tekenden het EEG-verdrag in Rome in 1957. (nl.wikipedia.org)",
+      "explanation_en": "Six countries signed the treaty establishing the EEC in Rome in 1957. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1274",
+      "question_en": "How many members does the European Commission have?",
+      "question_nl": "Hoeveel leden telt de Europese Commissie?",
+      "answer": 27,
+      "unit": "leden",
+      "category": "Politiek en recht",
+      "why_uncertain": "De voorzitter telt mee als commissielid.",
+      "source_url": "https://nl.wikipedia.org/wiki/Europese_Commissie",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Europese Commissie telt 27 leden.",
+      "herkomst": {
+        "catalog_id": "text-2d1862ecafd9c407",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1182"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Aantal leden 27",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De Europese Commissie telt 27 leden. (nl.wikipedia.org)",
+      "explanation_en": "The European Commission has 27 members. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1266",
+      "question_en": "How many countries are in the Schengen Area in 2026?",
+      "question_nl": "Hoeveel landen horen in 2026 bij de Schengenzone?",
+      "answer": 29,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Ook enkele landen buiten de EU doen mee.",
+      "source_url": "https://nl.wikipedia.org/wiki/Verdragen_van_Schengen",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Schengen omvat 29 landen, waaronder vier buiten de EU.",
+      "herkomst": {
+        "catalog_id": "text-30ded1a4846a6dea",
+        "plekken": [
+          "breinkrakers:bk-20",
+          "race:pool-195",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1174"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "29 landen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many countries participate in the Schengen area (2024)?",
+          "question_nl": "Hoeveel landen horen bij de Schengenzone (2026)?"
+        }
+      },
+      "explanation_nl": "Schengen omvat 29 landen, waaronder vier buiten de EU. (nl.wikipedia.org)",
+      "explanation_en": "Schengen covers 29 countries, including four outside the EU. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1269",
+      "question_en": "How many countries does the CELAC organisation have approximately (in dozens of rounded)?",
+      "question_nl": "Hoeveel landen zijn lid van de CELAC?",
+      "answer": 33,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Ook kleine eilandstaten zijn aangesloten.",
+      "source_url": "https://en.wikipedia.org/wiki/Community_of_Latin_American_and_Caribbean_States",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De CELAC telt 33 lidstaten.",
+      "herkomst": {
+        "catalog_id": "text-37434db2ceab6e66",
+        "plekken": [
+          "race:pool-229",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1177"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "33 member states",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De 33 leden zijn bevestigd, maar CELAC biedt weinig herkenning.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De 33 leden zijn bevestigd, maar CELAC biedt weinig herkenning. (en.wikipedia.org)",
+      "explanation_en": "The 33 members are confirmed, but CELAC is little known. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1292",
+      "question_en": "How many seats does the U.S. Senate have?",
+      "question_nl": "Hoeveel zetels telt de Amerikaanse Senaat?",
+      "answer": 100,
+      "unit": "zetels",
+      "category": "Politiek en recht",
+      "why_uncertain": "In de Senaat weegt iedere staat even zwaar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Senaat_%28Verenigde_Staten%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Elke staat heeft twee van de 100 zetels.",
+      "herkomst": {
+        "catalog_id": "text-3c735202cb25a4a1",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1199"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "100 zetels",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Elke staat heeft twee van de 100 zetels. (nl.wikipedia.org)",
+      "explanation_en": "Each state holds two of the 100 seats. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1264",
+      "question_en": "How many countries use the Central African CFA franc?",
+      "question_nl": "Hoeveel landen gebruiken de Centraal-Afrikaanse CFA-frank?",
+      "answer": 6,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Er bestaat ook een West-Afrikaanse CFA-frank.",
+      "source_url": "https://en.wikipedia.org/wiki/Central_African_CFA_franc",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zes landen gebruiken de Centraal-Afrikaanse CFA-frank.",
+      "herkomst": {
+        "catalog_id": "text-41cbd80b15379e75",
+        "plekken": [
+          "connection:14a9153a-a16f-52f3-b839-380742d3b311",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1172"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "six independent states",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many countries used the Central African CFA franc in 2024?",
+          "question_nl": "Hoeveel landen gebruikten de Centraal-Afrikaanse CFA-frank in 2024?"
+        }
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "Zes landen gebruiken de Centraal-Afrikaanse CFA-frank. (en.wikipedia.org)",
+      "explanation_en": "Six countries use the Central African CFA franc. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr433",
+      "question_en": "How many countries sit on the UN Security Council?",
+      "question_nl": "Hoeveel landen zitten er in de VN-Veiligheidsraad?",
+      "answer": 15,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Naast de vaste leden zijn er tijdelijke leden.",
+      "source_url": "https://main.un.org/securitycouncil/en/content/current-members",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De raad heeft vijf vaste en tien tijdelijke leden, samen vijftien.",
+      "herkomst": {
+        "catalog_id": "text-46920ad371b30f86",
+        "plekken": [
+          "library:e925f060-7dba-5799-a2a0-fff5045a33d3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!427"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "15 Members",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://www.un.org/en/about-us/main-bodies"
+      },
+      "explanation_nl": "De raad heeft vijf vaste en tien tijdelijke leden, samen vijftien. (un.org)",
+      "explanation_en": "The council has 15 members, five permanent and ten non-permanent. (un.org)"
+    },
+    {
+      "id": "oud-nr1281",
+      "question_en": "How many members does the European Parliament have in the 2024–2029 term?",
+      "question_nl": "Hoeveel leden telt het Europees Parlement in de zittingsperiode 2024–2029?",
+      "answer": 720,
+      "unit": "leden",
+      "category": "Politiek en recht",
+      "why_uncertain": "De zetelverdeling verandert per zittingsperiode.",
+      "source_url": "https://nl.wikipedia.org/wiki/Europees_Parlement",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De periode 2024–2029 telt 720 Europarlementariërs.",
+      "herkomst": {
+        "catalog_id": "text-48824dc3eab5960c",
+        "plekken": [
+          "breinkrakers:bk-133",
+          "breinkrakers:bk-50",
+          "library:24b45fad-4bd6-5fab-a70d-ee0a835df9f7",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1189"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "720 parlementsleden",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many Members do the European Parliament have in the 2024th parliamentary term?",
+          "question_nl": "Hoeveel leden telt het Europees Parlement in de zittingsperiode 2024–2029?"
+        }
+      },
+      "explanation_nl": "De periode 2024–2029 telt 720 Europarlementariërs. (nl.wikipedia.org)",
+      "explanation_en": "The 2024–2029 term has 720 MEPs. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1205",
+      "question_en": "How many countries are there besides the Netherlands?",
+      "question_nl": "Hoeveel landen van het Koninkrijk der Nederlanden zijn er naast Nederland zelf?",
+      "answer": 3,
+      "unit": "landen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Niet elk Caribisch eiland is een zelfstandig land binnen het Koninkrijk.",
+      "source_url": "https://nl.wikipedia.org/wiki/Verenigd_Koninkrijk",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Verenigd Koninkrijk omvat in totaal vier constituerende landen: Engeland in het midden en zuiden (56.286.961 inwoners, 2019), Schotland in het noorden (5.439.842 inwoners, 2022), Wales in het westen (3.153.000 inwoners, 2022) en Noord-Ierland in het noordwesten (2.050.025 inwoners, 2019).",
+      "herkomst": {
+        "catalog_id": "text-4cc079f16e8ffdf9",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1120"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron gaat over het Verenigd Koninkrijk en onderbouwt het antwoord niet.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De bron gaat over het Verenigd Koninkrijk en onderbouwt het antwoord niet. (nl.wikipedia.org)",
+      "explanation_en": "The source concerns the United Kingdom and fails to support the answer. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr65",
+      "question_en": "How many judges make up the International Court of Justice?",
+      "question_nl": "Hoeveel rechters telt het Internationaal Gerechtshof?",
+      "answer": 15,
+      "unit": "rechters",
+      "category": "Politiek en recht",
+      "why_uncertain": "Dit hof wordt vaak verward met het Strafhof.",
+      "source_url": "https://www.icj-cij.org/court",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het hof heeft vijftien rechters met een termijn van negen jaar.",
+      "herkomst": {
+        "catalog_id": "text-4d1489cc3484e88b",
+        "plekken": [
+          "library:1661a4b1-d272-581b-8809-e9ede5b1a361",
+          "race:pool-233",
+          "vragen/vragen_review_compleet.xlsx#Vragen!66"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "composed of 15 judges",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het hof heeft vijftien rechters met een termijn van negen jaar. (icj-cij.org)",
+      "explanation_en": "The court has 15 judges serving nine-year terms. (icj-cij.org)"
+    },
+    {
+      "id": "oud-nr424",
+      "question_en": "How many amendments does the US Constitution contain?",
+      "question_nl": "Hoeveel amendementen bevat de Amerikaanse Grondwet?",
+      "answer": 27,
+      "unit": "amendementen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Veel voorgestelde wijzigingen zijn nooit bekrachtigd.",
+      "source_url": "https://nl.wikipedia.org/wiki/Grondwet_van_de_Verenigde_Staten",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Grondwet is met 27 amendementen aangevuld.",
+      "herkomst": {
+        "catalog_id": "text-4dc5cc3e416d5fcb",
+        "plekken": [
+          "connection:6af861a1-ff1f-5b70-a466-1e68d050b194",
+          "race:pool-273",
+          "vragen/vragen_review_compleet.xlsx#Vragen!418"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "27 amendementen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De Grondwet is met 27 amendementen aangevuld. (nl.wikipedia.org)",
+      "explanation_en": "The Constitution has been amended 27 times. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr429",
+      "question_en": "How many seats does Germany’s Bundestag have following electoral reform?",
+      "question_nl": "Hoeveel zetels telt de Duitse Bondsdag sinds de kieshervorming?",
+      "answer": 630,
+      "unit": "zetels",
+      "category": "Politiek en recht",
+      "why_uncertain": "De hervorming veranderde de omvang van het parlement.",
+      "source_url": "https://nl.wikipedia.org/wiki/Bondsdag",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Na de hervorming telt de Bondsdag 630 zetels.",
+      "herkomst": {
+        "catalog_id": "text-4fd7cf13d33ef8af",
+        "plekken": [
+          "breinkrakers:bk-110",
+          "breinkrakers:bk-158",
+          "breinkrakers:bk-181",
+          "race:pool-040",
+          "vragen/vragen_review_compleet.xlsx#Vragen!423"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "630 afgevaardigden",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many members of the German Bundestag have the legal size since the reform?",
+          "question_nl": "Hoeveel leden telt de Duitse Bondsdag volgens de wettelijke omvang sinds de hervorming?"
+        }
+      },
+      "explanation_nl": "Na de hervorming telt de Bondsdag 630 zetels. (nl.wikipedia.org)",
+      "explanation_en": "Following the reform the Bundestag has 630 seats. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1296",
+      "question_en": "How many seats are in South Africa’s National Assembly?",
+      "question_nl": "Hoeveel zetels telt de Nationale Vergadering van Zuid-Afrika?",
+      "answer": 400,
+      "unit": "zetels",
+      "category": "Politiek en recht",
+      "why_uncertain": "Het parlement heeft twee kamers.",
+      "source_url": "https://nl.wikipedia.org/wiki/Parlement_van_Zuid-Afrika",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Nationale Vergadering heeft 400 leden.",
+      "herkomst": {
+        "catalog_id": "text-5145115e8e9a7444",
+        "plekken": [
+          "breinkrakers:bk-53",
+          "breinkrakers:bk-56",
+          "breinkrakers:bk-6",
+          "race:pool-076",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1203"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "400 leden",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many seats are there in South Africa's National Assembly?",
+          "question_nl": "Hoeveel zetels telt het Zuid-Afrikaanse parlement (National Assembly)?"
+        }
+      },
+      "explanation_nl": "De Nationale Vergadering heeft 400 leden. (nl.wikipedia.org)",
+      "explanation_en": "The National Assembly has 400 members. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1219",
+      "question_en": "How many billion euros did the Netherlands budget in 2023 for 2024 defence?",
+      "question_nl": "Hoeveel miljard euro begrootte Nederland in 2023 voor defensie in 2024?",
+      "answer": 21,
+      "unit": "miljard euro",
+      "category": "Politiek en recht",
+      "why_uncertain": "Begroting en uitgaven kunnen verschillen.",
+      "source_url": "https://www.defensie.nl/actueel/nieuws/2023/09/19/prinsjesdag-2023-dreigingen-wereldwijd-onderstrepen-noodzaak-van-een-sterke-krijgsmacht",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Defensie meldde op Prinsjesdag 2023 een begroting van 21,4 miljard euro voor 2024: afgerond 21 miljard.",
+      "herkomst": {
+        "catalog_id": "text-59528daf70dfceac",
+        "plekken": [
+          "breinkrakers:bk-8",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1132"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron is verdwenen en de begrotingswaarde is niet bevestigd.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De bron is verdwenen en de begrotingswaarde is niet bevestigd. (defensie.nl)",
+      "explanation_en": "The link is broken and the budget figure remains unverified. (defensie.nl)"
+    },
+    {
+      "id": "oud-nr1255",
+      "question_en": "How many electoral votes did California have in the 2024 US presidential election?",
+      "question_nl": "Hoeveel kiesmannen had Californië bij de Amerikaanse presidentsverkiezingen van 2024?",
+      "answer": 54,
+      "unit": "kiesmannen",
+      "category": "Politiek en recht",
+      "why_uncertain": "Bevolkingsgroei verandert de verdeling.",
+      "source_url": "https://www.archives.gov/electoral-college/allocation",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Californië had in 2024 54 kiesmannen.",
+      "herkomst": {
+        "catalog_id": "text-5c87bbe98bb0e221",
+        "plekken": [
+          "breinkrakers:bk-126",
+          "race:pool-235",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1164"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "California - 54 votes",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many electoral votes has California (2024)?",
+          "question_nl": "Hoeveel kiesmannen heeft Californië (2024)?"
+        }
+      },
+      "explanation_nl": "Californië had in 2024 54 kiesmannen. (archives.gov)",
+      "explanation_en": "California had 54 electoral votes in 2024. (archives.gov)"
+    },
+    {
+      "id": "oud-nr1153",
+      "question_en": "How many billiards has the Binnenhof in The Hague traditionally?",
+      "question_nl": "Hoeveel biljarten heeft het Binnenhof te Den Haag traditioneel?",
+      "answer": 3,
+      "unit": "biljarttafels",
+      "category": "Politiek en recht",
+      "why_uncertain": "Een inventaris kan veranderen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Binnenhof_%28Den_Haag%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Op 21 april 1906 werd de eerste paardentramlijn door het Binnenhof vervangen door de elektrische tramlijn 3.",
+      "herkomst": {
+        "catalog_id": "text-65066c7b81ede4bc",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1092"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Geen bewijs gevonden voor drie traditionele biljarttafels.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "Geen bewijs gevonden voor drie traditionele biljarttafels. (nl.wikipedia.org)",
+      "explanation_en": "No evidence was found for three traditional billiard tables. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1263",
+      "question_en": "How many years is an American president in two terms?",
+      "question_nl": "Hoeveel jaren zit een Amerikaanse president maximaal in twee termijnen?",
+      "answer": 8,
+      "unit": "jaar",
+      "category": "Politiek en recht",
+      "why_uncertain": "Opvolging kan de totale ambtsduur beïnvloeden.",
+      "source_url": "https://nl.wikipedia.org/wiki/Amerikaanse_Burgeroorlog",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Dit schip leverde op 8 en 9 maart 1862 de eerste slag tussen twee ijzeren schepen met de CSS Virginia en won nipt.",
+      "herkomst": {
+        "catalog_id": "text-69ae02aa4953bfff",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1171"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De gekoppelde pagina gaat over de Amerikaanse Burgeroorlog en bevestigt geen ambtsduur.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De gekoppelde pagina gaat over de Amerikaanse Burgeroorlog en bevestigt geen ambtsduur. (nl.wikipedia.org)",
+      "explanation_en": "The linked page covers the American Civil War and does not establish a term length. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr423",
+      "question_en": "How many Advocates General did the Court of Justice of the European Union have in 2024?",
+      "question_nl": "Hoeveel advocaten-generaal telde het Hof van Justitie van de Europese Unie in 2024?",
+      "answer": 11,
+      "unit": "advocaten-generaal",
+      "category": "Politiek en recht",
+      "why_uncertain": "Rechters en advocaten-generaal hebben verschillende taken.",
+      "source_url": "https://curia.europa.eu/jcms/jcms/Jo2_7024/en/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Hof telde in 2024 elf advocaten-generaal.",
+      "herkomst": {
+        "catalog_id": "text-6a53c735df3ff738",
+        "plekken": [
+          "connection:00006e28-ac22-538b-b580-d84b6b5a6612",
+          "vragen/vragen_review_compleet.xlsx#Vragen!417"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "11 Advocates General",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het aantal van elf klopt, maar de functie is te specialistisch.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "Het aantal van elf klopt, maar de functie is te specialistisch. (curia.europa.eu)",
+      "explanation_en": "The count of eleven is correct, but the role is highly specialised. (curia.europa.eu)"
+    },
+    {
+      "id": "oud-nr1288",
+      "question_en": "How many senators are in the U.S. Senate?",
+      "question_nl": "Hoeveel senatoren zitten er in de Amerikaanse Senaat?",
+      "answer": 100,
+      "unit": "senatoren",
+      "category": "Politiek en recht",
+      "why_uncertain": "De grootte van de staten verschilt sterk.",
+      "source_url": "https://nl.wikipedia.org/wiki/Senaat_%28Verenigde_Staten%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Senatoren\nDe Senaat omvat 100 zetels, twee voor elke Amerikaanse staat.",
+      "herkomst": {
+        "catalog_id": "text-6c952db7da55120f",
+        "plekken": [
+          "library:682fe651-6940-5a7d-a329-b2775eafbd6e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1195"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "100 zetels",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_23_politiek_en_recht.json/oud-nr1292",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Dezelfde honderd zetels zijn al gevraagd. (nl.wikipedia.org)",
+      "explanation_en": "The same hundred seats are already covered. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1291",
+      "question_en": "How many states make up Mexico?",
+      "question_nl": "Hoeveel deelstaten telt Mexico?",
+      "answer": 31,
+      "unit": "staten",
+      "category": "Politiek en recht",
+      "why_uncertain": "Mexico-Stad heeft een aparte status.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mexico_%28land%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Mexico heeft 31 staten en daarnaast Mexico-Stad.",
+      "herkomst": {
+        "catalog_id": "text-6cb858397f7dc5ef",
+        "plekken": [
+          "breinkrakers:bk-34",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1198"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "31 staten en Mexico-Stad",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many states does Mexico have?",
+          "question_nl": "Hoeveel staten heeft Mexico?",
+          "answer": 32,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Mexico heeft 31 staten en daarnaast Mexico-Stad. (nl.wikipedia.org)",
+      "explanation_en": "Mexico has 31 states plus Mexico City. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1290",
+      "question_en": "How many states does Brazil have?",
+      "question_nl": "Hoeveel staten heeft Brazilië?",
+      "answer": 26,
+      "unit": "staten",
+      "category": "Politiek en recht",
+      "why_uncertain": "Het federale district is geen staat.",
+      "source_url": "https://nl.wikipedia.org/wiki/Brazili%C3%AB",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Brazilië heeft 26 staten en één federaal district.",
+      "herkomst": {
+        "catalog_id": "text-6e38b85ae17cf182",
+        "plekken": [
+          "race:pool-133",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1197"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "26 staten en 1 federaal district",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Brazilië heeft 26 staten en één federaal district. (nl.wikipedia.org)",
+      "explanation_en": "Brazil has 26 states and one federal district. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1280",
+      "question_en": "How many members does the UK House of Commons have?",
+      "question_nl": "Hoeveel leden telt het Britse Lagerhuis?",
+      "answer": 650,
+      "unit": "leden",
+      "category": "Politiek en recht",
+      "why_uncertain": "Elk kiesdistrict levert één vertegenwoordiger.",
+      "source_url": "https://nl.wikipedia.org/wiki/Lagerhuis_%28Verenigd_Koninkrijk%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Lagerhuis heeft 650 leden.",
+      "herkomst": {
+        "catalog_id": "text-77055c97aa14c21e",
+        "plekken": [
+          "breinkrakers:bk-123",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1188"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "650 leden",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many members do the House of Commons have?",
+          "question_nl": "Hoeveel leden telt het Britse Lagerhuis?"
+        }
+      },
+      "explanation_nl": "Het Lagerhuis heeft 650 leden. (nl.wikipedia.org)",
+      "explanation_en": "The House of Commons has 650 members. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1284",
+      "question_en": "How many provinces did Indonesia have in 2024?",
+      "question_nl": "Hoeveel provincies telde Indonesië in 2024?",
+      "answer": 38,
+      "unit": "provincies",
+      "category": "Politiek en recht",
+      "why_uncertain": "De bestuurlijke indeling is meermaals veranderd.",
+      "source_url": "https://nl.wikipedia.org/wiki/Indonesi%C3%AB",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Indonesië telt sinds november 2022 38 provincies.",
+      "herkomst": {
+        "catalog_id": "text-7d138a393d080a3b",
+        "plekken": [
+          "breinkrakers:bk-104",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1192"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "38 provincies",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many provinces has Indonesia (2024)?",
+          "question_nl": "Hoeveel provincies heeft Indonesië (2024)?"
+        }
+      },
+      "explanation_nl": "Indonesië telt sinds november 2022 38 provincies. (nl.wikipedia.org)",
+      "explanation_en": "Indonesia has had 38 provinces since November 2022. (nl.wikipedia.org)"
+    }
+  ]
+}
