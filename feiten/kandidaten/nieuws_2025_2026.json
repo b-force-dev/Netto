@@ -584,7 +584,9 @@
         "aanpassing": "bijgewerkt naar 2026 (meest recent); Bazel weggelaten",
         "claude_mening": {
           "eens": true,
-          "tekst": "Eens. Let op: antwoord is nu 35 (was 37 in 2025), bron opnieuw gecontroleerd."
+          "tekst": "Eens. Let op: antwoord is nu 35 (was 37 in 2025), bron opnieuw gecontroleerd.",
+          "oordeel": "goed",
+          "op": "2026-12-16T15:50:19Z"
         }
       },
       "vorige_vraag": {
@@ -1059,8 +1061,8 @@
     },
     {
       "id": "gem-ramesses-tonnes",
-      "question_en": "How many tonnes does the Ramesses II statue at the Grand Egyptian Museum weigh?",
-      "question_nl": "Hoeveel weegt het standbeeld van Ramses II in het Grand Egyptian Museum?",
+      "question_en": "How many tonnes does the statue of Ramesses II in the Grand Egyptian Museum weigh?",
+      "question_nl": "Hoeveel ton weegt het standbeeld van Ramses II in het Grand Egyptian Museum?",
       "answer": 83,
       "unit": "ton",
       "category": "Bouwwerken",
@@ -1088,12 +1090,20 @@
           "labels": [
             "foto"
           ]
+        },
+        "aangepast_op": "2026-12-16T16:06:15Z",
+        "aanpassing": "eenheid vooraan gezet (\"Hoeveel ton\")",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, zin begint nu met \"Hoeveel ton\". Foto blijft nodig.",
+          "op": "2026-12-16T16:06:15Z"
         }
       },
       "vorige_vraag": {
-        "en": "How many tonnes does the statue of Pharaoh Ramesses II in the entrance hall of the Grand Egyptian Museum weigh?",
-        "nl": "Hoeveel ton weegt het standbeeld van farao Ramses II in de ontvangsthal van het Grand Egyptian Museum?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel weegt het standbeeld van Ramses II in het Grand Egyptian Museum?",
+        "en": "How many tonnes does the Ramesses II statue at the Grand Egyptian Museum weigh?",
+        "herschreven_op": "2026-12-16"
       },
       "uitleg_of_foto": true
     },

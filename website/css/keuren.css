@@ -121,7 +121,7 @@ kbd {
 .expl { color: var(--muted); margin: 8px 0 0; }
 .expl:empty { display: none; }
 
-.rate { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+.rate { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 20px; }
 .rate button, .bulk-btns button, .row-rate button {
   display: flex; justify-content: center; align-items: center; gap: 8px;
   border: 1.5px solid var(--line); background: #fff; border-radius: 11px; font-weight: 650;
@@ -160,7 +160,7 @@ kbd {
 .bulk select { margin-left: auto; border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 6px 8px; font-size: 13px; }
 .rows { list-style: none; margin: 0; padding: 0; }
 .row {
-  display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: start;
   padding: 14px 16px; border-bottom: 1px solid var(--line); border-left: 3px solid transparent;
 }
 .row:last-child { border-bottom: 0; border-radius: 0 0 18px 18px; }
@@ -168,7 +168,9 @@ kbd {
 .row.sel-on { background: #f3faf8; }
 .row.s-klaar { border-left-color: var(--goed); }
 .row.s-af { border-left-color: var(--af); }
-.row.s-fix, .row.s-herkeur { border-left-color: var(--fan); }
+.row.s-fix { border-left-color: var(--fan); }
+.row.s-herkeur { border-left-color: #3b4a8c; }
+.row.s-nee { border-left-color: #d9930b; }
 .row.dim { opacity: .55; padding-top: 8px; padding-bottom: 8px; }
 .row.dim:hover { opacity: 1; }
 .row.dim .row-q { font-size: 14px; }
@@ -225,7 +227,9 @@ kbd {
 .pill.st { background: var(--ink); color: #fff; }
 .pill.st-klaar { background: var(--goed); }
 .pill.st-af { background: var(--af); }
-.pill.st-fix, .pill.st-herkeur { background: var(--fan); }
+.pill.st-fix { background: var(--fan); }
+.pill.st-herkeur { background: #3b4a8c; }
+.pill.st-nee { background: #c27c00; }
 .fixed { margin: 0 0 10px; padding: 8px 12px; border-radius: 9px; background: #eef1fb; color: #3b4a8c; font-size: 14px; }
 .fixed .fx { display: grid; grid-template-columns: 74px 1fr; gap: 8px; margin-top: 5px; color: var(--ink); }
 .fixed .fx i { font-style: normal; color: #3b4a8c; font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .03em; padding-top: 2px; }
@@ -300,8 +304,8 @@ kbd {
   .card { padding: 22px 18px; }
   .rate { grid-template-columns: 1fr 1fr; }
   .rate kbd, .labels kbd, .keys { display: none; }
-  .row { grid-template-columns: 22px minmax(0, 1fr); }
-  .row-rate { grid-column: 2; grid-template-columns: repeat(4, auto); justify-content: start; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row-rate { grid-template-columns: repeat(4, auto); justify-content: start; }
   .tabs { order: 2; }
   .chips-gap { display: none; }
   .bulk { top: 92px; }
@@ -335,3 +339,20 @@ kbd {
   letter-spacing: 0; text-align: left; white-space: normal; box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
 }
 .pill.p-quiet { background: none; color: var(--muted); font-weight: 400; padding-left: 0; }
+
+/* route: review aanvragen, final selection */
+.news.ask { background: #fff4e0; color: #6b4a00; }
+.news.ask .plain { background: var(--fan); color: #fff; border-color: var(--fan); }
+.list-title { font-size: 15px; }
+.bulk .plain.go { padding: 8px 16px; font-size: 14px; }
+.row-rate.two { grid-template-columns: 1fr; min-width: 132px; }
+.row-rate .big { padding: 9px 12px; font-size: 13.5px; background: var(--goed); color: #fff; border-color: var(--goed); justify-content: center; }
+.row-rate .big:hover { background: var(--goed); filter: brightness(1.08); }
+.chips button.warn:not(.on) { border-color: #e6c47a; color: var(--doubt); background: #fff8e8; font-weight: 650; }
+.chips button.warn:not(.on) b { color: var(--doubt); }
+.chips button.warn.on { background: #c27c00; border-color: #c27c00; }
+.hint b { font-weight: 700; }
+.r-twijfel { color: var(--doubt); }
+.r-twijfel:hover, .r-twijfel.on { border-color: #d9930b; background: #fff4e0; }
+.row-rate .wide { grid-column: 1 / -1; justify-content: center; background: #fffaf0; }
+.row-rate .r-twijfel.on { background: #c27c00; color: #fff; border-color: #c27c00; }
