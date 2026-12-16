@@ -908,7 +908,7 @@
     if (list.length) {
       const no = list.filter(claudeNo).length;
       $('newsText').textContent = `Claude heeft ${list.length} ${list.length === 1 ? 'vraag' : 'vragen'} nagekeken: ${list.length - no} in Final selection`
-        + (no ? `, bij ${no} twijfelt Claude.` : '.');
+        + (no ? `, bij ${no} twijfelt Claude of keurt hij af.` : '.');
     }
     // 2. Vragen die op Claude wachten
     const waiting = state.all.filter(q => status(q) === 'fix').length;
