@@ -580,6 +580,8 @@
         // Claude heeft gekeken, of je staat in Final selection: jij beslist.
         rateBox.classList.add('two');
         btn('r-goed big', '✅ Definitief', () => finalize([q.key]), 'Deze vraag is klaar voor het spel');
+        btn('r-twijfel', '🔧 Naar Claude', () => doubtIt(q, note.value.trim(), [...tags]),
+          'Toch niet zeker: stuur deze vraag (terug) naar Claude. Hij gaat dan niet mee met "Hele pagina definitief". Typ er een opmerking bij als je wilt.');
         btn('r-af', '✕ Afkeuren', () => rateKeys([q.key], 'afgekeurd'));
       } else if (st === 'klaar') {
         rateBox.classList.add('two');

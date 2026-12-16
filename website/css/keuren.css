@@ -366,3 +366,7 @@ kbd {
   .row-rate .side { grid-column: auto; grid-row: auto; }
   .route { border-radius: 16px; }
 }
+/* Final selection: Definitief breed, daaronder Naar Claude en Afkeuren naast elkaar */
+.row-rate.two { grid-template-columns: 1fr 1fr; min-width: 190px; }
+.row-rate.two .big { grid-column: 1 / -1; }
+.row-rate.two button { justify-content: center; }
