@@ -95,6 +95,24 @@
         "oud": {
           "question_en": "How many Grammys did Beyoncé win after the Grammy Awards of 2025?",
           "question_nl": "Hoeveel Grammy’s heeft Beyoncé volgens de stand na de Grammy Awards van 2025 gewonnen?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. Beyoncé heeft de meeste Grammy's ooit; dat maakt het leuk. Door 'na de uitreiking van 2025' blijft het antwoord kloppen, ook als ze er later meer wint.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       },
       "explanation_nl": "Na de uitreiking van 2025 had Beyoncé 35 Grammy’s. (nl.wikipedia.org)",

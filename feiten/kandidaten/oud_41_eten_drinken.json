@@ -130,8 +130,8 @@
     },
     {
       "id": "oud-nr11",
-      "question_en": "How many grams of protein are in a US McDonald’s Big Mac?",
-      "question_nl": "Hoeveel gram eiwit bevat een Amerikaanse Big Mac van McDonald’s?",
+      "question_en": "How many grams of protein are in a Big Mac?",
+      "question_nl": "Hoeveel gram eiwit zit er in een Big Mac?",
       "answer": 25,
       "unit": "gram",
       "category": "Eten & drinken",
@@ -149,7 +149,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Protein 25 g",
         "bron_geopend": true,
         "plezier": 3,
@@ -158,10 +158,44 @@
         "oud": {
           "question_nl": "Hoeveel gram eiwit bevat een Amerikaanse McDonald’s Big Mac?",
           "question_en": "How many grams of protein does an American McDonald... contain Big Mac?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt. Het getal is van de Amerikaanse Big Mac; dat staat nu in de uitleg. In Europa scheelt het hooguit een paar gram.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "oke",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T21:54:45Z",
+        "aanpassing": "zin korter, 'Amerikaanse' naar de uitleg"
       },
-      "explanation_nl": "De Amerikaanse Big Mac bevat 25 gram eiwit. (Bron: Wikipedia.)",
-      "explanation_en": "The US Big Mac contains 25 grams of protein. (Source: Wikipedia.)"
+      "explanation_nl": "Dit is de Amerikaanse Big Mac; in andere landen scheelt het een paar gram.",
+      "explanation_en": "This is the US Big Mac; in other countries it differs by a few grams.",
+      "vorige_vraag": {
+        "nl": "Hoeveel gram eiwit bevat een Amerikaanse Big Mac van McDonald’s?",
+        "en": "How many grams of protein are in a US McDonald’s Big Mac?",
+        "herschreven_op": "2026-12-16T21:54:45Z"
+      }
     },
     {
       "id": "oud-nr712",

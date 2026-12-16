@@ -96,8 +96,8 @@
     },
     {
       "id": "oud-nr259",
-      "question_en": "How many potentially active volcanoes are there on Earth outside the mid-ocean ridges?",
-      "question_nl": "Hoeveel potentieel actieve vulkanen zijn er op aarde buiten de mid-oceanische ruggen?",
+      "question_en": "How many potentially active volcanoes does Earth have, not counting those on the ocean floor?",
+      "question_nl": "Hoeveel mogelijk actieve vulkanen telt de aarde, zonder die op de oceaanbodem?",
       "answer": 1350,
       "unit": "vulkanen",
       "category": "Geografie",
@@ -125,7 +125,37 @@
         "oud": {
           "question_en": "How many active volcanoes are estimated on Earth?",
           "question_nl": "Hoeveel actieve vulkanen zijn er op aarde naar schatting?"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "herformuleren"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin begrijpelijker gemaakt: 'mid-oceanische ruggen' is vervangen door 'op de oceaanbodem'.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "",
+            "labels": [
+              "herformuleren"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T21:54:45Z",
+        "aanpassing": "'buiten de mid-oceanische ruggen' werd 'zonder die op de oceaanbodem'"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel potentieel actieve vulkanen zijn er op aarde buiten de mid-oceanische ruggen?",
+        "en": "How many potentially active volcanoes are there on Earth outside the mid-ocean ridges?",
+        "herschreven_op": "2026-12-16T21:54:45Z"
       }
     },
     {
@@ -856,18 +886,46 @@
       "explanation_nl": "De tabel vermeldt een geschatte oppervlakte van 59.947 km². (Wikipedia)",
       "explanation_en": "The table gives an estimated area of 59,947 km². (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Surface area 59,947 km 2",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Tabel geeft een andere oppervlakte dan de oude vraag.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many square kilometres is Lake Victoria in area, approximately?",
           "question_nl": "Hoeveel vierkante kilometer is het Victoriameer ongeveer?",
           "answer": 69500
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn gezet onder Victoriameer.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
         }
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr258",

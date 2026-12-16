@@ -439,16 +439,27 @@
       "explanation_nl": "Het metalen geraamte weegt 7.300 ton en het geheel 10.100 ton. (toureiffel.paris)",
       "explanation_en": "The metal frame weighs 7,300 tonnes and the whole structure 10,100 tonnes. (toureiffel.paris)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Weight of the metal frame 7,300 tons",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Beide talen vragen nu naar het gewicht van het geraamte.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many tons of steel was used for the Eiffel Tower?",
           "question_nl": "Hoeveel ton ijzer werd gebruikt voor de Eiffeltoren?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {

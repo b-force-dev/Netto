@@ -316,8 +316,8 @@
     },
     {
       "id": "oud-nr120",
-      "question_en": "How many pairs of ribs does a human normally have?",
-      "question_nl": "Hoeveel paar ribben heeft een mens normaal?",
+      "question_en": "How many pairs of ribs does a human have?",
+      "question_nl": "Hoeveel paar ribben heeft een mens?",
       "answer": 12,
       "unit": "paren",
       "category": "Biologie & gezondheid",
@@ -335,19 +335,53 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "12 pairs of ribs",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many pairs of ribs does a person have normal?",
           "question_nl": "Hoeveel paar ribben heeft een mens normaal?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt. Let op: dit is een weetvraag (je weet 12 of je gokt), net als de atoomnummers. Wil je die soort niet, keur hem dan af.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T21:54:45Z",
+        "aanpassing": "'normaal' weggehaald"
       },
       "explanation_nl": "De borstkas telt normaal twaalf paar ribben. (en.wikipedia.org)",
-      "explanation_en": "A typical rib cage has twelve pairs of ribs. (en.wikipedia.org)"
+      "explanation_en": "A typical rib cage has twelve pairs of ribs. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel paar ribben heeft een mens normaal?",
+        "en": "How many pairs of ribs does a human normally have?",
+        "herschreven_op": "2026-12-16T21:54:45Z"
+      }
     },
     {
       "id": "oud-nr402",
@@ -745,9 +779,20 @@
         "oordeel": "goedgekeurd",
         "brongetal": "24 (12 pairs)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De normale telling is 24 ribben in twaalf paren. (en.wikipedia.org)",
       "explanation_en": "The usual count is 24 ribs in twelve pairs. (en.wikipedia.org)"

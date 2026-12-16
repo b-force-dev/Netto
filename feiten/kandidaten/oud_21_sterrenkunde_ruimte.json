@@ -145,8 +145,8 @@
     },
     {
       "id": "oud-nr1435",
-      "question_en": "How many satellites did India launch together on the PSLV-C37 rocket?",
-      "question_nl": "Hoeveel satellieten lanceerde India tegelijk met de raket PSLV-C37?",
+      "question_en": "How many satellites did India launch at once on a single rocket in 2017?",
+      "question_nl": "Hoeveel satellieten lanceerde India in 2017 tegelijk met één raket?",
       "answer": 104,
       "unit": "satellieten",
       "category": "Sterrenkunde & ruimte",
@@ -166,19 +166,48 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "104 Satellites in a Single Flight",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many satellites did ISRO launch on PSLV-C37 on 15 February 2017?",
           "question_nl": "Hoeveel satellieten lanceerde ISRO met PSLV-C37 op 15 februari 2017?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden, mooi getal. Wel de raketnaam eruit (kent niemand) en het verhaal erin: het was een wereldrecord in 2017.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "oke",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-16T21:54:45Z",
+        "aanpassing": "raketnaam PSLV-C37 weg, jaartal 2017 erbij"
       },
-      "explanation_nl": "De Indiase raket bracht 104 satellieten in één vlucht in de ruimte. (isro.gov.in)",
-      "explanation_en": "The Indian rocket launched 104 satellites in a single flight. (isro.gov.in)"
+      "explanation_nl": "De raket PSLV-C37 bracht op 15 februari 2017 104 satellieten in een baan om de aarde. Dat was toen een wereldrecord.",
+      "explanation_en": "The PSLV-C37 rocket put 104 satellites into orbit on 15 February 2017. That was a world record at the time.",
+      "vorige_vraag": {
+        "nl": "Hoeveel satellieten lanceerde India tegelijk met de raket PSLV-C37?",
+        "en": "How many satellites did India launch together on the PSLV-C37 rocket?",
+        "herschreven_op": "2026-12-16T21:54:45Z"
+      }
     },
     {
       "id": "oud-nr528",
@@ -581,15 +610,37 @@
         "oude_waarschuwing": "was 146: Hoeveel bekende manen heeft de planeet Saturnus officieel?"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "285 confirmed moons",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many known moons has the planet Saturn officially?",
           "question_nl": "Hoeveel bekende manen had Saturnus in maart 2026?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "kan datum eruit, veranderd dat?",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De datum moet blijven: er worden steeds nieuwe manen ontdekt (in 2023 waren het er nog 146). Zonder datum is het antwoord over een paar maanden fout. Advies: houden, 285 manen verrast iedereen.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "kan datum eruit, veranderd dat?",
+            "labels": []
+          }
         }
       },
       "explanation_nl": "In maart 2026 stond de teller op 285 bevestigde manen. (earthsky.org)",

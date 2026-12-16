@@ -217,9 +217,20 @@
         "oordeel": "goedgekeurd",
         "brongetal": "tot en met 118 ( oganesson )",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Duidelijke vraag. De twee losse rijen onder de tabel maken schatten lastig.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De reeks loopt van waterstof tot en met element 118, oganesson. (Bron: Wikipedia.)",
       "explanation_en": "The table runs from hydrogen to element 118, oganesson. (Source: Wikipedia.)"

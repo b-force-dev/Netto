@@ -349,7 +349,29 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Het antwoord is 2: dan is het een gok tussen 1 en 6, geen schatting. Het verrassende (zo'n drukke luchthaven met maar twee banen) is wel leuk, maar te klein om op te schatten.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "Heathrow heeft twee banen. (nl.wikipedia.org)",
       "explanation_en": "Heathrow has two runways. (nl.wikipedia.org)"

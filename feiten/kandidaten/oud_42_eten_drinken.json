@@ -634,16 +634,27 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "ca. 51 gram",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Nederlandse samenstelling verbeterd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel gram weegt een standaard Mars reep?",
           "question_en": "How many grams does a standard Mars bar weigh?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De beschreven standaardreep weegt circa 51 gram. (Bron: Wikipedia.)",
       "explanation_en": "The standard bar described weighs about 51 grams. (Source: Wikipedia.)"

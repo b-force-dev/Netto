@@ -46,30 +46,34 @@
         "opmerking": "General Sherman is een wereldberoemde mammoetboom; het houtvolume is een verrassend groot getal.",
         "gekeurd_op": "2026-12-15",
         "eigenaar": {
-          "oordeel": "opmerking",
+          "oordeel": "goed",
           "opmerking": "🤔 twijfel",
           "op": "2026-12-16",
-          "stap": "herkeur",
+          "stap": "fix",
           "labels": [
-            "stippellijn"
+            "foto"
           ]
         },
         "definitief": false,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Advies: houden. Bron geopend: 1.487 kubieke meter klopt, en het is de grootste levende boom met één stam. Het getal is wel een schatting van de stam alleen, dus 'in de stam' staat nu in de zin. De Engelse zin noemde de eenheid niet; dat is hersteld. Stippellijn gezet onder General Sherman.",
-          "op": "2026-12-16T20:21:46Z",
+          "tekst": "Advies: houden, met foto. Het getal klopt (bron eerder nagekeken) en het is de grootste levende boom ter wereld. Zwak punt: 1.487 kubieke meter kun je je slecht voorstellen, maar daardoor zit je er ook flink naast, en dat maakt het juist leuk.",
+          "op": "2026-12-16T21:54:45Z",
           "voor": {
-            "oordeel": "opmerking",
+            "oordeel": "goed",
             "opmerking": "🤔 twijfel",
             "labels": [
-              "stippellijn"
+              "foto"
             ]
           }
         },
         "aangepast_op": "2026-12-16T20:21:46Z",
-        "aanpassing": "'in de stam' erbij; Engelse zin noemt nu de eenheid"
+        "aanpassing": "'in de stam' erbij; Engelse zin noemt nu de eenheid",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "uitleg_of_foto": true,
       "vorige_vraag": {

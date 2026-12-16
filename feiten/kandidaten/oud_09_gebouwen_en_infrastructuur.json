@@ -101,7 +101,25 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. Bekende torens en je kunt redeneren: 452 meter hoog, ongeveer 4 à 5 meter per verdieping. Past ook naast de vraag over de loopbrug (170 m), maar niet in dezelfde puzzel.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {

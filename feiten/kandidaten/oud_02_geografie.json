@@ -838,13 +838,13 @@
     },
     {
       "id": "oud-nr1249",
-      "question_en": "How many million people lived in China in 2023?",
-      "question_nl": "Hoeveel miljoen inwoners had China in 2023?",
-      "answer": 1410,
+      "question_en": "How many million people lived in China at the end of 2025?",
+      "question_nl": "Hoeveel miljoen inwoners had China eind 2025?",
+      "answer": 1405,
       "unit": "miljoen inwoners",
       "category": "Geografie",
       "why_uncertain": "Kleine procentuele verschillen betekenen hier miljoenen mensen.",
-      "source_url": "https://nl.wikipedia.org/wiki/Bevolking_van_China",
+      "source_url": "https://en.wikipedia.org/wiki/Demographics_of_China",
       "checked_on": "2026-12-16",
       "evidence_nl": "Het naslagwerk vermeldt 1410 miljoen inwoners voor 2023.",
       "herkomst": {
@@ -856,15 +856,49 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "De vermelde bevolking in 2023 is 1.410 miljoen. (Wikipedia)",
-      "explanation_en": "The reported population in 2023 was 1,410 million. (Wikipedia)",
+      "explanation_nl": "Volgens het Chinese statistiekbureau woonden er eind 2025 1.404.890.000 mensen in China, drie miljoen minder dan een jaar eerder. India heeft inmiddels meer inwoners.",
+      "explanation_en": "According to China's statistics bureau, 1,404,890,000 people lived in China at the end of 2025, three million fewer than a year earlier. India now has more people.",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "1410 miljoen personen (2023)",
+        "brongetal": "1,404,890,000 (31 December 2025, National Bureau of Statistics of China)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Het getal staat letterlijk in de bron.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "kan je updaten ?",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Bijgewerkt naar het nieuwste officiële cijfer: eind 2025 had China 1.404.890.000 inwoners, dus 1.405 miljoen (was 1.410 miljoen in 2023). De bevolking krimpt; ook dat staat in de uitleg.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "kan je updaten ?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-16T21:54:45Z",
+        "aanpassing": "bijgewerkt van 2023 (1.410) naar eind 2025 (1.405)",
+        "oud": {
+          "answer": 1410,
+          "source_url": "https://nl.wikipedia.org/wiki/Bevolking_van_China",
+          "brongetal": "1410 miljoen personen (2023)"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel miljoen inwoners had China in 2023?",
+        "en": "How many million people lived in China in 2023?",
+        "herschreven_op": "2026-12-16T21:54:45Z"
       }
     },
     {
@@ -1288,17 +1322,28 @@
       "explanation_nl": "Inclusief de omliggende eilanden beslaat Groenland 2.166.086 km². (Wikipedia)",
       "explanation_en": "Greenland covers 2,166,086 km² including offshore islands. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "2,166,086 km 2",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Engels toegevoegd en exacte oppervlakte gebruikt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "",
           "question_nl": "Hoeveel vierkante kilometer is Groenland ongeveer groot?",
           "answer": 2166000
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     }
   ]

@@ -53,12 +53,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "231.93 °C",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Tin smelt veel eerder dan veel andere metalen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Het smeltpunt is 231,93 °C, afgerond 232 °C. (Bron: Wikipedia.)",
       "explanation_en": "Tin melts at 231.93 °C, rounded to 232 °C. (Source: Wikipedia.)"
@@ -83,12 +94,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "atomic number 20",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Het symbool Ca verraadt de plaats in de tabel niet.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Calcium (Ca) heeft atoomnummer 20. (Bron: Wikipedia.)",
       "explanation_en": "Calcium (Ca) has atomic number 20. (Source: Wikipedia.)"
@@ -113,7 +135,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "7 being neutral",
         "bron_geopend": true,
         "plezier": 3,
@@ -122,7 +144,18 @@
         "oud": {
           "question_nl": "Welke pH-waarde heeft zuiver water bij kamertemperatuur ongeveer?",
           "question_en": "What pH value does pure water have at room temperature about?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Bij 25 °C is zuiver water neutraal met een pH van 7. (Bron: usgs.gov.)",
       "explanation_en": "At 25 °C pure water is neutral at pH 7. (Source: usgs.gov.)"
@@ -148,12 +181,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "660.32 °C",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Duidelijke vraag. Aluminiumfolie lijkt kwetsbaar maar verdraagt hoge temperaturen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Aluminium smelt bij 660,32 °C, afgerond 660 °C. (Bron: Wikipedia.)",
       "explanation_en": "Aluminium melts at 660.32 °C, rounded to 660 °C. (Source: Wikipedia.)"
@@ -178,12 +222,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "atomic number 47",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Het symbool Ag verraadt de plaats in de tabel niet.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Zilver (Ag) heeft atoomnummer 47. (Bron: Wikipedia.)",
       "explanation_en": "Silver (Ag) has atomic number 47. (Source: Wikipedia.)"
@@ -210,12 +265,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "atomic number 79",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duidelijke vraag. De massa van een atoom telt ook neutronen mee.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Het atoomnummer 79 geeft het aantal protonen van goud aan. (Bron: Wikipedia.)",
       "explanation_en": "Gold’s atomic number of 79 gives its proton count. (Source: Wikipedia.)"
@@ -240,12 +306,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "atomic number 78",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Het symbool Pt verraadt de plaats in de tabel niet.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Platina (Pt) heeft atoomnummer 78. (Bron: Wikipedia.)",
       "explanation_en": "Platinum (Pt) has atomic number 78. (Source: Wikipedia.)"
@@ -301,12 +378,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "atomic number 36",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Het symbool Kr verraadt de plaats in de tabel niet.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Krypton (Kr) heeft atoomnummer 36. (Bron: Wikipedia.)",
       "explanation_en": "Krypton (Kr) has atomic number 36. (Source: Wikipedia.)",
@@ -362,7 +450,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "water heeft een massa van 1 gram",
         "bron_geopend": true,
         "plezier": 3,
@@ -371,7 +459,18 @@
         "oud": {
           "question_nl": "Hoeveel gram per kubieke centimeter is de dichtheid van water?",
           "question_en": "How many grams per cubic centimetre is water's density?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Een kubieke centimeter water weegt bij 4 °C vrijwel precies 1 gram. (Bron: Wikipedia.)",
       "explanation_en": "At 4 °C a cubic centimetre of water weighs almost exactly 1 gram. (Source: Wikipedia.)"
@@ -396,12 +495,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "atomic number 54",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Het symbool Xe verraadt de plaats in de tabel niet.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Xenon (Xe) heeft atoomnummer 54. (Bron: Wikipedia.)",
       "explanation_en": "Xenon (Xe) has atomic number 54. (Source: Wikipedia.)",
@@ -458,12 +568,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "atomic number 14",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Het symbool Si verraadt de plaats in de tabel niet.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Silicium (Si) heeft atoomnummer 14. (Bron: Wikipedia.)",
       "explanation_en": "Silicon (Si) has atomic number 14. (Source: Wikipedia.)"
@@ -488,12 +609,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "atomic number 30",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Het symbool Zn verraadt de plaats in de tabel niet.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Zink (Zn) heeft atoomnummer 30. (Bron: Wikipedia.)",
       "explanation_en": "Zinc (Zn) has atomic number 30. (Source: Wikipedia.)"
@@ -611,12 +743,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "atomic number 12",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Het symbool Mg verraadt de plaats in de tabel niet.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Magnesium (Mg) heeft atoomnummer 12. (Bron: Wikipedia.)",
       "explanation_en": "Magnesium (Mg) has atomic number 12. (Source: Wikipedia.)"
@@ -641,7 +784,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "17 protons and 18 electrons",
         "bron_geopend": true,
         "plezier": 3,
@@ -651,7 +794,18 @@
         "oud": {
           "question_nl": "Hoeveel elektronen heeft een chloride-ion, Cl⁻?",
           "question_en": "How many electrons does a chloride ion have, Cl?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Cl⁻ heeft 17 protonen en 18 elektronen. (Bron: umdearborn.edu.)",
       "explanation_en": "Cl⁻ has 17 protons and 18 electrons. (Source: umdearborn.edu.)"

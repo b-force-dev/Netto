@@ -84,12 +84,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -126,17 +123,17 @@
       "explanation_en": "Even an elderly cheetah in captivity was still clocked at 61 miles per hour.",
       "explanation_nl": "Zelfs een oude cheeta in gevangenschap werd nog gemeten op 98 km/u.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "An 11 year old cheetah from the Cincinnati Zoo was measured at a speed of 98 km/h (61 mph).",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Mooie, concrete meting bij een oud dier; het getal is geen schatting en staat exact in de bron.",
         "gekeurd_op": "2026-12-13",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: beetje random, maar zit hier iets achters?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -149,6 +146,10 @@
             "opmerking": "🤔 twijfel: beetje random, maar zit hier iets achters?",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -312,9 +313,9 @@
           "oordeel": "oke",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -400,9 +401,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -626,9 +627,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -675,12 +676,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -806,12 +804,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -862,9 +857,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -928,9 +923,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

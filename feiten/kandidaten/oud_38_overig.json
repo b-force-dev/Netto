@@ -112,12 +112,23 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "192 minutes",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Duidelijke vraag. Het verhaal beslaat meer dan drie uur.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "De speelduur is 192 minuten. (Bron: Wikipedia.)",
       "explanation_en": "The running time is 192 minutes. (Source: Wikipedia.)"

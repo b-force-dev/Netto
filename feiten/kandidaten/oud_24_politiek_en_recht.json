@@ -312,7 +312,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Texas - 40 votes",
         "bron_geopend": true,
         "plezier": 3,
@@ -322,7 +322,29 @@
           "question_en": "How many electoral votes does Texas (2024) have?",
           "question_nl": "Hoeveel kiesmannen heeft Texas (2024)?"
         },
-        "bron_gezien_via": "https://www.archives.gov/electoral-college/allocation"
+        "bron_gezien_via": "https://www.archives.gov/electoral-college/allocation",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Kiesmannen zijn een Amerikaans systeem; een Nederlander of Europeaan kan hier niet naar redeneren, alleen gokken. Het getal verandert ook na elke volkstelling.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "oke",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "Texas had in 2024 veertig kiesmannen. (archives.gov)",
       "explanation_en": "Texas had 40 electoral votes in 2024. (archives.gov)"

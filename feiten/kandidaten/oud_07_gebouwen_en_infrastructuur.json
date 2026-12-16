@@ -303,8 +303,8 @@
     },
     {
       "id": "oud-nr789",
-      "question_en": "How many metres tall is Christ the Redeemer in Rio de Janeiro including its pedestal?",
-      "question_nl": "Hoeveel meter hoog is het Christusbeeld in Rio de Janeiro inclusief sokkel?",
+      "question_en": "How many metres tall is Christ the Redeemer in Rio, pedestal included?",
+      "question_nl": "Hoeveel meter hoog is het Christusbeeld in Rio, met sokkel?",
       "answer": 38,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -323,7 +323,7 @@
       "explanation_nl": "Het beeld is 30 meter hoog en meet met sokkel 38 meter. (Wikipedia)",
       "explanation_en": "The statue is 30 metres tall and reaches 38 metres with its pedestal. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "38 metres (125 ft) with its pedestal",
         "bron_geopend": true,
         "plezier": 4,
@@ -332,7 +332,41 @@
         "oud": {
           "question_en": "How many meters high is the Christ Redendor statue (with pedestal)?",
           "question_nl": "Hoeveel meter hoog is de Christus Redentor standbeeld (met sokkel)?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt. Let op: niet samen in een puzzel met de definitieve vraag over de armen van hetzelfde beeld (28 meter).",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T21:54:45Z",
+        "aanpassing": "zin korter gemaakt"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is het Christusbeeld in Rio de Janeiro inclusief sokkel?",
+        "en": "How many metres tall is Christ the Redeemer in Rio de Janeiro including its pedestal?",
+        "herschreven_op": "2026-12-16T21:54:45Z"
       }
     },
     {

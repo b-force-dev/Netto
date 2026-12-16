@@ -389,7 +389,25 @@
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Het gemiddelde ligt net boven vijftig.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://oeis.org/A000217/b000217.txt"
+        "bron_gezien_via": "https://oeis.org/A000217/b000217.txt",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: idk?",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Het is een bekend wiskundetrucje (het verhaal van Gauss): wie het kent weet het exact, de rest gokt. Geen feit uit de wereld, en de eenheid 'eenheden' klopt ook niet.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: idk?",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "Het honderdste driehoeksgetal is 5.050. (Bron: oeis.org.)",
       "explanation_en": "The hundredth triangular number is 5,050. (Source: oeis.org.)"
@@ -903,6 +921,24 @@
         "oud": {
           "question_nl": "Hoeveel positieve delers heeft het getal driehonderdzestig?",
           "question_en": "How many positive divisors does the number three hundred and sixty have?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Dit is een rekensom, geen feit uit de wereld. Wie wiskunde kan rekent het uit, de rest gokt.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       },
       "explanation_nl": "De delertabel geeft 24 positieve delers voor 360. (Bron: oeis.org.)",

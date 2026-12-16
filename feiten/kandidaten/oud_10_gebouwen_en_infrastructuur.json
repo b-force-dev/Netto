@@ -635,8 +635,8 @@
     },
     {
       "id": "oud-nr232",
-      "question_en": "How many meters high is the Empire State Building including antenna?",
-      "question_nl": "Hoeveel meter hoog is het Empire State Building inclusief antenne?",
+      "question_en": "How many metres tall is the Empire State Building, antenna included?",
+      "question_nl": "Hoeveel meter hoog is het Empire State Building, met antenne?",
       "answer": 443,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -662,9 +662,43 @@
         "oordeel": "goedgekeurd",
         "brongetal": "443.2 m) tall including its antenna",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "herformuleren"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin netter gemaakt ('meters' werd 'metres', zoals in de rest van de bank).",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "herformuleren"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T21:54:45Z",
+        "aanpassing": "zin netter gemaakt"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is het Empire State Building inclusief antenne?",
+        "en": "How many meters high is the Empire State Building including antenna?",
+        "herschreven_op": "2026-12-16T21:54:45Z"
       }
     },
     {

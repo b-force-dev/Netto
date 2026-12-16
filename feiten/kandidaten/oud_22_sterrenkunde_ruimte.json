@@ -952,10 +952,34 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Het antwoord is 2 (Uranus en Neptunus) en een stippellijn bij 'ijsreus' zou het meteen weggeven. Zonder uitleg is het een weetvraag.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        }
       },
       "explanation_nl": "Uranus en Neptunus zijn de twee ijsreuzen. (en.wikipedia.org)",
-      "explanation_en": "Uranus and Neptune are the two ice giants. (en.wikipedia.org)"
+      "explanation_en": "Uranus and Neptune are the two ice giants. (en.wikipedia.org)",
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr1434",

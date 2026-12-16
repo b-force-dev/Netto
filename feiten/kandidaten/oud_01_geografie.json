@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "oud-nr870",
-      "question_en": "How many kilometres long is Lake Tanganyika?",
-      "question_nl": "Hoeveel kilometer lang is het Tanganyikameer?",
+      "question_en": "How many kilometres long is Lake Tanganyika, the longest freshwater lake in the world?",
+      "question_nl": "Hoeveel kilometer lang is het Tanganyikameer, het langste zoetwatermeer ter wereld?",
       "answer": 660,
       "unit": "kilometer",
       "category": "Geografie",
@@ -35,7 +35,32 @@
         "oud": {
           "question_en": "How long is Lake Tanganyika about?",
           "question_nl": "Hoeveel kilometer lang is het Tanganyikameer ongeveer?"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. Het meer kent niet iedereen, dus de haak staat er nu bij: het langste zoetwatermeer ter wereld.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-16T21:54:45Z",
+        "aanpassing": "'het langste zoetwatermeer ter wereld' erbij"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer lang is het Tanganyikameer?",
+        "en": "How many kilometres long is Lake Tanganyika?",
+        "herschreven_op": "2026-12-16T21:54:45Z"
       }
     },
     {

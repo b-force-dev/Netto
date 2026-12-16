@@ -100,6 +100,24 @@
         "oud": {
           "question_nl": "Hoeveel genummerde hoofdstukken telt Dracula van Bram Stoker, zonder de afsluitende notitie?",
           "question_en": "How many numbered chapters does Bram Stoker’s Dracula have, excluding its closing note?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: wat is dat??",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Dracula is het beroemde vampierboek van Bram Stoker uit 1897, maar het aantal hoofdstukken van een boek weet niemand en kun je niet schatten.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wat is dat??",
+            "labels": []
+          }
         }
       },
       "explanation_nl": "Dracula telt 27 hoofdstukken. (Bron: gutenberg.org.)",
