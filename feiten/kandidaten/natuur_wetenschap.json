@@ -191,9 +191,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -389,7 +389,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Longest drop 82 metres",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina als hoogste val. Vraag verduidelijkt en eenheid toegevoegd.",
         "gekeurd_op": "2026-12-12",
         "oud": {
@@ -401,10 +401,13 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "oke",
-          "opmerking": "kennen mensen de iguacauwatervallen, plaatje nodig",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
         },
         "aangepast_op": "2026-12-16T15:50:19Z",
         "aanpassing": "uitgelegd waar de Iguazú-watervallen liggen",
@@ -419,7 +422,7 @@
             "labels": []
           }
         },
-        "definitief": false
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter is de hoogste val van de Iguaçuwatervallen?",
@@ -608,11 +611,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "ik weet iet of yosemite falls bekend genoeg zijn",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
+          "stap": "klaar",
           "labels": [
-            "onduidelijk"
+            "foto"
           ]
         },
         "aangepast_op": "2026-12-16T15:50:19Z",
@@ -630,13 +633,14 @@
             ]
           }
         },
-        "definitief": false
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter valt het water van de Yosemite Falls in totaal naar beneden?",
         "en": "How many meters is the total drop of Yosemite Falls?",
         "herschreven_op": "2026-12-16"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "iguazu_width",
@@ -946,20 +950,20 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "fantastisch",
-          "opmerking": "",
+          "oordeel": "opmerking",
+          "opmerking": "final advies?",
           "op": "2026-12-16",
           "stap": "fix"
         },
         "definitief": false,
         "claude_mening": {
           "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Ik twijfel: het getal is omstreden. Wikipedia noemt 486 km/u, een andere lijst 484, en na een herberekening 517. In 2024 is bij een tornado in Iowa zelfs meer gemeten. Leuke vraag, maar het antwoord staat niet vast.",
-          "op": "2026-12-16T16:20:15Z",
+          "oordeel": "afkeuren",
+          "tekst": "Mijn advies: afkeuren. Voor 'de sterkste tornado ooit' bestaan drie getallen (484, 486 en 517 km/u). Een speler kan dus gelijk hebben en toch fout zitten.",
+          "op": "2026-12-16T16:50:17Z",
           "voor": {
-            "oordeel": "fantastisch",
-            "opmerking": "",
+            "oordeel": "opmerking",
+            "opmerking": "final advies?",
             "labels": []
           }
         }
@@ -1340,10 +1344,38 @@
         "oordeel": "goedgekeurd",
         "brongetal": "approximately 540 kilometers",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Getal staat letterlijk op de pagina.",
-        "gekeurd_op": "2026-12-12"
-      }
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn met uitleg toegevoegd.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "gps_altitude",
@@ -1389,9 +1421,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

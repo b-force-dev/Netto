@@ -97,9 +97,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1183,7 +1183,25 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Kan door: een bekende wereldtentoonstelling en een exact getal in de bron (29.017.924 bezoeken).",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {

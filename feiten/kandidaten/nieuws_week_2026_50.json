@@ -227,8 +227,8 @@
     },
     {
       "id": "n50-phillips-top-lot",
-      "question_en": "For how many dollars, fees included, did the priciest watch sell at Phillips New York in December 2026?",
-      "question_nl": "Hoeveel dollar bracht het duurste horloge bij Phillips New York in december 2026 op, inclusief kosten?",
+      "question_en": "For how many dollars did the priciest watch sell at auction house Phillips in New York in December 2026?",
+      "question_nl": "Hoeveel dollar bracht het duurste horloge op bij veilinghuis Phillips in New York in december 2026?",
       "answer": 8832000,
       "unit": "dollar",
       "category": "Veilingen",
@@ -246,12 +246,32 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "8.832.000 dollar staat exact op de geopende resultatenpagina en is inclusief koperspremie; veiling is afgerond. Vraag is te lang. Alleen Race/Live (13-12): veilingtotaal is zonder \"inclusief kosten\" dubbelzinnig en past in geen som.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Kan door: een horloge van miljoenen is leuk om te schatten. Zin korter gemaakt ('inclusief kosten' weg, 'veilinghuis' erbij).",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-16T16:50:17Z",
+        "aanpassing": "zin korter, uitgelegd dat Phillips een veilinghuis is"
       },
       "vorige_vraag": {
-        "en": "How many US dollars did the most expensive watch fetch at the Phillips New York Watch Auction XV on 5 and 6 December 2026, buyer's premium included?",
-        "nl": "Hoeveel dollar bracht het duurste horloge op tijdens de Phillips-veiling van horloges in New York op 5 en 6 december 2026, inclusief veilingkosten?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel dollar bracht het duurste horloge bij Phillips New York in december 2026 op, inclusief kosten?",
+        "en": "For how many dollars, fees included, did the priciest watch sell at Phillips New York in December 2026?",
+        "herschreven_op": "2026-12-16T16:50:17Z"
       },
       "alleen_race": true
     },

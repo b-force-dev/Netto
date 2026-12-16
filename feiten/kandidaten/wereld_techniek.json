@@ -1174,10 +1174,10 @@
       "explanation_en": "It takes 66 active satellites, eleven in each of six orbits. The first plan called for 77, the atomic number of iridium, which gave the network its name.",
       "explanation_nl": "Er zijn 66 actieve satellieten nodig, elf in elk van zes banen. Het eerste plan ging uit van 77, het atoomnummer van iridium; daar komt de naam vandaan.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "The constellation consists of 66 active satellites in orbit, required for global coverage; original concept was to have 77 satellites",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina, maar 'de oorspronkelijke constellatie' klopt niet: het oorspronkelijke plan was 77 satellieten (vandaar de naam Iridium). Vraag omgezet naar het aantal dat nodig is voor wereldwijde dekking; dat ligt vast door het ontwerp.",
         "gekeurd_op": "2026-12-12",
         "oud": {
@@ -1185,12 +1185,12 @@
           "question_nl": "Hoeveel satellieten telde de oorspronkelijke Iridium-constellatie?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "wat is iridium netwerk",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": false,
           "oordeel": "twijfel",
@@ -1201,6 +1201,10 @@
             "opmerking": "wat is iridium netwerk",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
         }
       },
       "uitleg_of_foto": true
@@ -1384,9 +1388,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1513,12 +1517,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1627,9 +1628,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1716,12 +1717,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

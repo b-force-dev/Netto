@@ -191,12 +191,12 @@
           "oordeel": "oke",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
+          "stap": "klaar",
           "labels": [
             "alleen_nl"
           ]
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -254,8 +254,34 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De bron noemt 1.092 meter exact als totale lengte van de hoofdoverspanning. De vraag is lang (meer dan 70 tekens), maar blijft duidelijk.",
-        "gekeurd_op": "2026-12-14"
-      }
+        "gekeurd_op": "2026-12-14",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: kenenne mensen het",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "stippellijn",
+            "foto"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Mijn advies: afkeuren. De bronzin noemt zelf twee getallen: 490 meter tussen de pylonen en 1092 meter. Met 'hoofdoverspanning' bedoelen de meeste mensen die 490. Het woord is ook erg technisch.",
+          "op": "2026-12-16T16:50:17Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: kenenne mensen het",
+            "labels": [
+              "stippellijn",
+              "foto"
+            ]
+          }
+        }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "arc-de-triomphe-avenues",

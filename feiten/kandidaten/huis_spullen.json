@@ -172,12 +172,9 @@
         "oordeel": "fantastisch",
         "opmerking": "",
         "op": "2026-12-16",
-        "stap": "fix",
-        "labels": [
-          "te_lang"
-        ]
+        "stap": "klaar"
       },
-      "definitief": false,
+      "definitief": true,
       "claude_mening": {
         "eens": true,
         "oordeel": "goed",
@@ -399,10 +396,10 @@
         "plezier": 4
       },
       "eigenaar": {
-        "oordeel": "opmerking",
-        "opmerking": "het is wel eecht een lueke vraag idk",
+        "oordeel": "goed",
+        "opmerking": "",
         "op": "2026-12-16",
-        "stap": "fix"
+        "stap": "klaar"
       },
       "claude_mening": {
         "eens": true,
@@ -415,7 +412,7 @@
           "labels": []
         }
       },
-      "definitief": false
+      "definitief": true
     },
     "vorige_vraag": {
       "en": "How many units of the Nokia 1100 (2003), the best-selling mobile phone ever, were sold?",
@@ -539,7 +536,7 @@
     "explanation_en": "A home microwave oven operates at 2.45 gigahertz, which is 2,450 megahertz.",
     "explanation_nl": "Een magnetron in huis werkt op 2,45 gigahertz, dat is 2450 megahertz.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "home microwave oven operating at 2.45 GHz",
       "bron_geopend": true,
       "plezier": 2,
@@ -548,7 +545,18 @@
       "oud": {
         "question_en": "At what frequency does a household microwave oven operate, in megahertz (the centre of the ITU's ISM band)?",
         "question_nl": "Op welke frequentie werkt een magnetron in huis, in megahertz (het midden van de ISM-band van de ITU)?"
-      }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 2
+      },
+      "eigenaar": {
+        "oordeel": "afgekeurd",
+        "opmerking": "",
+        "op": "2026-12-16",
+        "stap": "af"
+      },
+      "definitief": false
     }
   },
   {
