@@ -217,12 +217,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -706,9 +703,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       },
       "explanation_en": "There are exceptions: military pilots and graduates of approved programmes can get a restricted ATP with fewer hours.",
       "explanation_nl": "Er zijn uitzonderingen: militaire piloten en afgestudeerden van erkende opleidingen kunnen met minder uren een beperkt ATP krijgen.",
@@ -930,17 +927,17 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Pasen valt altijd van 22 maart t/m 25 april; dat zijn 10 + 25 = 35 mogelijke data (\"35 possible ordinary dates\", volgens zoekresultaat). Zie ook Wikipedia: List of dates for Easter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Since Easter happens on the Sunday following the Paschal Full Moon, it can fall on any date between March 22 and April 25.",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "De bron noemt 22 maart tot 25 april (1753-2400): 35 kalenderdata. De beweeglijke feestdag heeft een onverwacht begrensd bereik.",
         "gekeurd_op": "2026-12-13",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: klopt dat, en  misschien greogriaanse kalendaer gewoon weg??",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -955,7 +952,11 @@
           }
         },
         "aangepast_op": "2026-12-16T20:14:01Z",
-        "aanpassing": "'in de Gregoriaanse kalender' weggehaald"
+        "aanpassing": "'in de Gregoriaanse kalender' weggehaald",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "explanation_en": "Easter is always between 22 March and 25 April inclusive. The Orthodox churches use another calendar.",
       "explanation_nl": "Pasen valt altijd tussen 22 maart en 25 april (beide inbegrepen). De orthodoxe kerken gebruiken een andere kalender.",
