@@ -38,20 +38,25 @@
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "🤔 twijfel: stippellijn?",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
         },
         "definitief": false,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Advies: houden. Het meer kent niet iedereen, dus de haak staat er nu bij: het langste zoetwatermeer ter wereld.",
-          "op": "2026-12-16T21:54:45Z",
+          "tekst": "Advies: geen stippellijn nodig. De zin zegt al wat het is (het langste zoetwatermeer ter wereld), en in een Daily wil je zo min mogelijk stippellijnen.",
+          "op": "2026-12-16T22:02:36Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel",
-            "labels": []
+            "opmerking": "🤔 twijfel: stippellijn?",
+            "labels": [
+              "stippellijn"
+            ]
           }
         },
         "aangepast_op": "2026-12-16T21:54:45Z",
@@ -61,7 +66,8 @@
         "nl": "Hoeveel kilometer lang is het Tanganyikameer?",
         "en": "How many kilometres long is Lake Tanganyika?",
         "herschreven_op": "2026-12-16T21:54:45Z"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr958",

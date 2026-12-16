@@ -91,7 +91,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "CHAPTER XXVII. Mina Harker’s Journal",
         "bron_geopend": true,
         "plezier": 3,
@@ -102,10 +102,10 @@
           "question_en": "How many numbered chapters does Bram Stoker’s Dracula have, excluding its closing note?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: wat is dat??",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -118,6 +118,10 @@
             "opmerking": "🤔 twijfel: wat is dat??",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
         }
       },
       "explanation_nl": "Dracula telt 27 hoofdstukken. (Bron: gutenberg.org.)",

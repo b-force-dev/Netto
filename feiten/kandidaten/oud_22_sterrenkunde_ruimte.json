@@ -947,20 +947,17 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "two ice giants in the Solar System",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "eigenaar": {
-          "oordeel": "opmerking",
+          "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -975,6 +972,10 @@
               "stippellijn"
             ]
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       },
       "explanation_nl": "Uranus en Neptunus zijn de twee ijsreuzen. (en.wikipedia.org)",

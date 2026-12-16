@@ -312,7 +312,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Texas - 40 votes",
         "bron_geopend": true,
         "plezier": 3,
@@ -328,10 +328,10 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "oke",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {

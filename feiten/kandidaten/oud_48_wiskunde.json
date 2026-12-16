@@ -383,7 +383,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "100 5050",
         "bron_geopend": true,
         "plezier": 3,
@@ -391,10 +391,10 @@
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://oeis.org/A000217/b000217.txt",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: idk?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -407,6 +407,10 @@
             "opmerking": "🤔 twijfel: idk?",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       },
       "explanation_nl": "Het honderdste driehoeksgetal is 5.050. (Bron: oeis.org.)",
@@ -911,7 +915,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "360 24",
         "bron_geopend": true,
         "plezier": 3,
@@ -923,10 +927,10 @@
           "question_en": "How many positive divisors does the number three hundred and sixty have?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -939,6 +943,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
         }
       },
       "explanation_nl": "De delertabel geeft 24 positieve delers voor 360. (Bron: oeis.org.)",

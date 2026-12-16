@@ -96,8 +96,8 @@
     },
     {
       "id": "oud-nr259",
-      "question_en": "How many potentially active volcanoes does Earth have, not counting those on the ocean floor?",
-      "question_nl": "Hoeveel mogelijk actieve vulkanen telt de aarde, zonder die op de oceaanbodem?",
+      "question_en": "How many volcanoes on Earth could still erupt, not counting those on the ocean floor?",
+      "question_nl": "Hoeveel vulkanen op aarde kunnen nog uitbarsten, zonder die op de oceaanbodem?",
       "answer": 1350,
       "unit": "vulkanen",
       "category": "Geografie",
@@ -113,10 +113,10 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "De USGS schat het aantal op 1.350, zonder de vulkaangordels op de oceaanruggen. (usgs.gov)",
-      "explanation_en": "The USGS estimates 1,350, excluding volcanic belts on mid-ocean ridges. (usgs.gov)",
+      "explanation_nl": "De Amerikaanse geologische dienst (USGS) telt zo'n 1.350 vulkanen die nog kunnen uitbarsten. Daarnaast liggen er veel vulkanen op de oceaanbodem.",
+      "explanation_en": "The US Geological Survey counts about 1,350 volcanoes that could still erupt. Many more lie on the ocean floor.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "about 1,350 potentially active volcanoes",
         "bron_geopend": true,
         "plezier": 4,
@@ -127,35 +127,34 @@
           "question_nl": "Hoeveel actieve vulkanen zijn er op aarde naar schatting?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "",
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: wrm is het mogelijke",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "herformuleren"
-          ]
+          "stap": "fix"
         },
         "definitief": false,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Zin begrijpelijker gemaakt: 'mid-oceanische ruggen' is vervangen door 'op de oceaanbodem'.",
-          "op": "2026-12-16T21:54:45Z",
+          "tekst": "'Mogelijk actief' betekent: de vulkaan kan nog uitbarsten, ook al doet hij dat nu niet. Zo telt de Amerikaanse geologische dienst (USGS) ze. Dat staat nu gewoon zo in de zin. Advies: houden.",
+          "op": "2026-12-16T22:02:36Z",
           "voor": {
-            "oordeel": "opmerking",
-            "opmerking": "",
-            "labels": [
-              "herformuleren"
-            ]
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: wrm is het mogelijke",
+            "labels": []
           }
         },
-        "aangepast_op": "2026-12-16T21:54:45Z",
-        "aanpassing": "'buiten de mid-oceanische ruggen' werd 'zonder die op de oceaanbodem'"
+        "aangepast_op": "2026-12-16T22:02:36Z",
+        "aanpassing": "'mogelijk actieve vulkanen' werd 'vulkanen die nog kunnen uitbarsten'",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel potentieel actieve vulkanen zijn er op aarde buiten de mid-oceanische ruggen?",
-        "en": "How many potentially active volcanoes are there on Earth outside the mid-ocean ridges?",
-        "herschreven_op": "2026-12-16T21:54:45Z"
+        "nl": "Hoeveel mogelijk actieve vulkanen telt de aarde, zonder die op de oceaanbodem?",
+        "en": "How many potentially active volcanoes does Earth have, not counting those on the ocean floor?",
+        "herschreven_op": "2026-12-16T22:02:36Z"
       }
     },
     {
@@ -905,12 +904,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

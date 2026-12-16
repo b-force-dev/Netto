@@ -344,7 +344,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "twee landingsbanen",
         "bron_geopend": true,
         "plezier": 4,
@@ -355,10 +355,10 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {

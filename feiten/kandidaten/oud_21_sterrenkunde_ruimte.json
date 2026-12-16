@@ -182,11 +182,11 @@
         },
         "eigenaar": {
           "oordeel": "oke",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -626,7 +626,7 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "kan datum eruit, veranderd dat?",
+          "opmerking": "🤔 twijfel",
           "op": "2026-12-16",
           "stap": "fix"
         },
@@ -634,11 +634,11 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "De datum moet blijven: er worden steeds nieuwe manen ontdekt (in 2023 waren het er nog 146). Zonder datum is het antwoord over een paar maanden fout. Advies: houden, 285 manen verrast iedereen.",
-          "op": "2026-12-16T21:54:45Z",
+          "tekst": "Advies: houden. 285 manen verrast iedereen (de meeste mensen denken aan een stuk of twintig). Het enige nadeel is de datum in de zin, maar die is nodig omdat er steeds manen bij komen.",
+          "op": "2026-12-16T22:02:36Z",
           "voor": {
             "oordeel": "goed",
-            "opmerking": "kan datum eruit, veranderd dat?",
+            "opmerking": "🤔 twijfel",
             "labels": []
           }
         }
