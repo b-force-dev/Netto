@@ -249,19 +249,18 @@
       "explanation_en": "The pylons that carry the cables are 203.5 m tall.",
       "explanation_nl": "De pijlers die de kabels dragen zijn 203,5 meter hoog.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The distance between the pylons is 490 m (1,610 ft) and the total length of the main span is 1,092 m (3,583 ft).",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De bron noemt 1.092 meter exact als totale lengte van de hoofdoverspanning. De vraag is lang (meer dan 70 tekens), maar blijft duidelijk.",
         "gekeurd_op": "2026-12-14",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: kenenne mensen het",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
+          "stap": "af",
           "labels": [
-            "stippellijn",
             "foto"
           ]
         },
@@ -279,6 +278,10 @@
               "foto"
             ]
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "uitleg_of_foto": true

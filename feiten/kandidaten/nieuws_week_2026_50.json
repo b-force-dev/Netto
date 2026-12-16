@@ -244,12 +244,12 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Top lot: F.P. Journe Souscription No. 13 at $8,832,000",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "8.832.000 dollar staat exact op de geopende resultatenpagina en is inclusief koperspremie; veiling is afgerond. Vraag is te lang. Alleen Race/Live (13-12): veilingtotaal is zonder \"inclusief kosten\" dubbelzinnig en past in geen som.",
         "gekeurd_op": "2026-12-13",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel opnieuw",
           "op": "2026-12-16",
           "stap": "fix"
         },
@@ -257,16 +257,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Kan door: een horloge van miljoenen is leuk om te schatten. Zin korter gemaakt ('inclusief kosten' weg, 'veilinghuis' erbij).",
-          "op": "2026-12-16T16:50:17Z",
+          "tekst": "Advies: houden, maar alleen als nieuwsvraag. Bron nu geopend: 8.832.000 dollar klopt (inclusief koperspremie), veiling was 5 en 6 december 2026, geen duurder horloge op die veiling. Twee zwakke punten: de bron is een horlogesite en niet Phillips zelf, en de vraag is over een paar weken oud nieuws.",
+          "op": "2026-12-16T20:14:01Z",
           "voor": {
-            "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel",
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel opnieuw",
             "labels": []
           }
         },
         "aangepast_op": "2026-12-16T16:50:17Z",
-        "aanpassing": "zin korter, uitgelegd dat Phillips een veilinghuis is"
+        "aanpassing": "zin korter, uitgelegd dat Phillips een veilinghuis is",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel dollar bracht het duurste horloge bij Phillips New York in december 2026 op, inclusief kosten?",

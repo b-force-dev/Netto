@@ -944,7 +944,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "486 ± 32 km/h",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de opgegeven pagina. Let op: de Wikipedia-lijst met weerrecords noemt voor dezelfde tornado 484 km/h en een latere bijstelling naar 516,6 km/h. Het antwoord is dus betwistbaar; dat moet in de uitleg staan.",
         "gekeurd_op": "2026-12-12",
         "model_oordeel": {
@@ -952,12 +952,12 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "final advies?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": false,
           "oordeel": "afkeuren",
@@ -1357,12 +1357,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

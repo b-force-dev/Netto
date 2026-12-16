@@ -1175,8 +1175,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Expo_2025",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The total visitor count was 29,017,924 (paid attendance 25,578,986).\"",
-      "explanation_en": "The paid attendance, which leaves out free entries, was 25,578,986. The question asks for the total.",
-      "explanation_nl": "Het aantal betaalde bezoeken, zonder gratis toegang, was 25.578.986. De vraag vraagt naar het totaal.",
+      "explanation_en": "This is the total of all visits. The paid attendance was 25,578,986.",
+      "explanation_nl": "Dit is het totaal van alle bezoeken. Het aantal betaalde bezoeken was 25.578.986.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The total visitor count was 29,017,924 (paid attendance 25,578,986).",
@@ -1186,19 +1186,19 @@
         "gekeurd_op": "2026-12-13",
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "🤔 twijfel opnieuw",
           "op": "2026-12-16",
           "stap": "fix"
         },
         "definitief": false,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Kan door: een bekende wereldtentoonstelling en een exact getal in de bron (29.017.924 bezoeken).",
-          "op": "2026-12-16T16:50:17Z",
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Er zijn twee officiële getallen: 29.017.924 (totaal) en 25.578.986 (betaald). In het nieuws stond vooral 'ruim 25 miljoen'; wie dat weet, zit er hier 3,5 miljoen naast. De bron legt het verschil niet uit; voor zover ik weet telt het hoge getal ook medewerkers mee. Ik heb de uitleg neutraal gemaakt, want 'zonder gratis toegang' stond niet in de bron.",
+          "op": "2026-12-16T20:14:01Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel",
+            "opmerking": "🤔 twijfel opnieuw",
             "labels": []
           }
         }

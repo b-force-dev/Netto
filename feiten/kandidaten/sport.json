@@ -672,17 +672,17 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"He is the only bowler to take 800 Test wickets\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "He is the only bowler to take 800 Test wickets",
         "bron_geopend": true,
         "plezier": 2,
         "opmerking": "Getal staat op de pagina. Cricketstatistiek met een rond getal: liefhebbers weten het, de rest kan zich bij een wicket weinig voorstellen.",
         "gekeurd_op": "2026-12-12",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -695,6 +695,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 2
         }
       },
       "vorige_vraag": {
@@ -1318,17 +1322,17 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"13.8 km, with an average gradient of 8.1%, with 21 hairpin bends\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "13.8 km (8.6 mi), with an average gradient of 8.1%, with 21 hairpin bends",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Getal staat op de pagina (twee keer). Voor Nederlandse wielerliefhebbers bijna een weggever ('de 21 bochten'); internationaal een redelijke schatvraag.",
         "gekeurd_op": "2026-12-12",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
+          "stap": "af",
           "labels": [
             "stippellijn",
             "foto"
@@ -1348,6 +1352,10 @@
               "foto"
             ]
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       },
       "uitleg_of_foto": true
