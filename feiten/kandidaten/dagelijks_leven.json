@@ -29,12 +29,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -158,9 +155,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -196,8 +193,8 @@
     },
     {
       "id": "euro10-length-mm",
-      "question_en": "How long is a 10-euro banknote, in millimetres?",
-      "question_nl": "Hoe lang is een eurobiljet van 10 euro, in millimeter?",
+      "question_en": "How many millimetres long is a 10-euro banknote?",
+      "question_nl": "Hoeveel millimeter lang is een biljet van 10 euro?",
       "answer": 127,
       "unit": "mm",
       "category": "Geld",
@@ -211,10 +208,44 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De tabel geeft 127 mm als lengte. Het biljet is bekend, maar de exacte maat is lastig te schatten.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt.",
+          "op": "2026-12-16T20:14:01Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T20:14:01Z",
+        "aanpassing": "zin korter gemaakt"
       },
       "explanation_en": "The note is 127 mm long and 67 mm wide.",
-      "explanation_nl": "Het biljet is 127 mm lang en 67 mm breed."
+      "explanation_nl": "Het biljet is 127 mm lang en 67 mm breed.",
+      "vorige_vraag": {
+        "nl": "Hoe lang is een eurobiljet van 10 euro, in millimeter?",
+        "en": "How long is a 10-euro banknote, in millimetres?",
+        "herschreven_op": "2026-12-16T20:14:01Z"
+      }
     },
     {
       "id": "euro50-length-mm",
@@ -524,15 +555,12 @@
         "opmerking": "De tabel geeft voor A0 de maten 841 × 1189 mm. Het grote vel is voorstelbaar, de exacte lange zijde niet.",
         "gekeurd_op": "2026-12-13",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "of hoeveel mm hoog",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "eenheid_weg"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -547,7 +575,11 @@
           }
         },
         "aangepast_op": "2026-12-16T16:50:17Z",
-        "aanpassing": "eenheid vooraan"
+        "aanpassing": "eenheid vooraan",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "explanation_en": "A0 is 841 by 1,189 mm, so the area is one square metre when you look at whole millimetres.",
       "explanation_nl": "A0 is 841 bij 1.189 mm; samen is dat één vierkante meter op hele millimeters.",
@@ -665,7 +697,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De regelgeving noemt 1.500 uur; uitzonderingen zijn in de toelichting genoemd. Hoge, verrassende drempel die je kunt voorstellen. Nacontrole (Claude): te lang (120 tekens), inkorten.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "explanation_en": "There are exceptions: military pilots and graduates of approved programmes can get a restricted ATP with fewer hours.",
       "explanation_nl": "Er zijn uitzonderingen: militaire piloten en afgestudeerden van erkende opleidingen kunnen met minder uren een beperkt ATP krijgen.",
@@ -692,12 +735,23 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Richtlijn 2003/88/EG, artikel 6: \"the average working time for each seven-day period, including overtime, does not exceed 48 hours\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the average working time for each seven-day period, including overtime, does not exceed 48 hours",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Nacontrole (Claude): goedgekeurd. Vaste wettelijke grens (48 uur). Te lang en noemt de richtlijn: inkorten.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_en": "This limit comes from the EU Working Time Directive. The average is calculated over a reference period of normally 4 months. In some cases other rules apply.",
       "explanation_nl": "Deze grens staat in de Europese werktijdenrichtlijn. Het gemiddelde wordt over een referteperiode berekend (normaal 4 maanden). In sommige gevallen gelden andere afspraken.",
@@ -719,12 +773,23 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Richtlijn 2003/88/EG, artikel 3: \"every worker is entitled to a minimum daily rest period of 11 consecutive hours per 24-hour period\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "every worker is entitled to a minimum daily rest period of 11 consecutive hours per 24-hour period",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Artikel 3 noemt 11 aaneengesloten uren. De dagelijkse rust is voorstelbaar, maar de exacte grens is weinig bekend.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many consecutive hours of daily rest per 24 hours is an EU employee entitled to?",
@@ -827,12 +892,12 @@
         "opmerking": "De bron bevestigt de sprong van 4 naar 15 oktober 1582, dus 10 overgeslagen dagen. Historisch en voorstelbaar.",
         "gekeurd_op": "2026-12-13",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "uitleg nodig, ik snap hem, maar ja kijkj hij is wel leuk",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -843,6 +908,10 @@
             "opmerking": "uitleg nodig, ik snap hem, maar ja kijkj hij is wel leuk",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "explanation_en": "Thursday 4 October 1582 was followed directly by Friday 15 October. That put the calendar back in step with the seasons. Countries that switched later skipped even more days.",
@@ -851,8 +920,8 @@
     },
     {
       "id": "easter-possible-dates",
-      "question_en": "On how many different calendar dates can Easter fall in the Gregorian calendar?",
-      "question_nl": "Op hoeveel verschillende kalenderdata kan Pasen in de Gregoriaanse kalender vallen?",
+      "question_en": "On how many different dates can Easter fall?",
+      "question_nl": "Op hoeveel verschillende data kan Pasen vallen?",
       "answer": 35,
       "unit": "data",
       "category": "Feestdagen",
@@ -866,10 +935,35 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "De bron noemt 22 maart tot 25 april (1753-2400): 35 kalenderdata. De beweeglijke feestdag heeft een onverwacht begrensd bereik.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: klopt dat, en  misschien greogriaanse kalendaer gewoon weg??",
+          "op": "2026-12-16",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, het klopt: 22 maart tot en met 25 april is 10 + 25 = 35 data. 'In de Gregoriaanse kalender' is weg. Dat kan, want de uitleg noemt de data, en ook de orthodoxe Pasen heeft 35 mogelijke data (alleen andere).",
+          "op": "2026-12-16T20:14:01Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: klopt dat, en  misschien greogriaanse kalendaer gewoon weg??",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-16T20:14:01Z",
+        "aanpassing": "'in de Gregoriaanse kalender' weggehaald"
       },
       "explanation_en": "Easter is always between 22 March and 25 April inclusive. The Orthodox churches use another calendar.",
-      "explanation_nl": "Pasen valt altijd tussen 22 maart en 25 april (beide inbegrepen). De orthodoxe kerken gebruiken een andere kalender."
+      "explanation_nl": "Pasen valt altijd tussen 22 maart en 25 april (beide inbegrepen). De orthodoxe kerken gebruiken een andere kalender.",
+      "vorige_vraag": {
+        "nl": "Op hoeveel verschillende kalenderdata kan Pasen in de Gregoriaanse kalender vallen?",
+        "en": "On how many different calendar dates can Easter fall in the Gregorian calendar?",
+        "herschreven_op": "2026-12-16T20:14:01Z"
+      }
     },
     {
       "id": "birthday-50",

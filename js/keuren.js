@@ -35,6 +35,7 @@
   const STATUS_NAMES = { todo: 'Nog te bekijken', fix: '🔧 Bij Claude', herkeur: '⭐ Final selection', klaar: '✅ Definitief', af: '✕ Door jou afgekeurd' };
   const ASK_KEY = 'netto-keuren-review-gevraagd';
   const SEEN_KEY = 'netto-keuren-gezien';
+  const LOOK_KEY = 'netto-keuren-meekijken-gevraagd';
   const REFRESH_MS = 10 * 60 * 1000;
   const state = {
     all: [], puzzles: [], dailies: null, tab: 'vragen', mine: new Map(), cat: '', bak: 'alles', search: '',
@@ -230,7 +231,9 @@
     if (!m) return 'todo';
     const rv = reviewAt(q);
     const older = stamp(m.op) < rv;
-    if (isDone(m)) return older ? 'herkeur' : 'klaar';
+    // Definitief blijft definitief, tenzij Claude daarna de zin aanpaste of bezwaar maakte.
+    const rewritten = Math.max(stamp(q.keuring?.aangepast_op), stamp(q.vorige_vraag?.herschreven_op)) > stamp(m.op);
+    if (isDone(m)) return older && (rewritten || claudeVerdict(q) !== 'goed') ? 'herkeur' : 'klaar';
     const no = m.oordeel === 'afgekeurd';
     const cm = q.keuring?.claude_mening;
     const snap = cm?.voor && stamp(cm.op) >= rv ? cm.voor : null;
@@ -622,6 +625,10 @@
     const ready = items.filter(inFinal);
     $('pageFinal').hidden = !(state.bak === 'final' && ready.length);
     $('pageFinal').textContent = `✅ Hele pagina definitief (${ready.length})`;
+    const look = unseenFinal();
+    const asked = look.length && localStorage.getItem(LOOK_KEY) === look.join(',');
+    $('lookBtn').hidden = !(state.bak === 'final' && look.length);
+    $('lookBtn').textContent = asked ? `📨 Meekijken aangevraagd (${look.length})` : `🔍 Laat Claude meekijken (${look.length})`;
     $('listTitle').textContent = `${document.querySelector('#bakken button.on')?.firstChild.textContent.trim() || ''} · ${state.queue.length}`;
   }
 
@@ -687,6 +694,16 @@
   // Welke vragen wachten op Claude, en met welke vraag van jou erbij.
   const waitingSig = () => state.all.filter(q => status(q) === 'fix')
     .map(q => { const m = state.mine.get(q.key); return `${q.key}=${m.oordeel}|${ask(m)}`; }).sort().join('\n');
+  // Final selection: vragen waar Claude nog niet naar keek. Op verzoek leest hij ze snel na.
+  const unseenFinal = () => state.all.filter(q => inFinal(q) && !reviewed(q)).map(q => q.key).sort();
+  function requestLook() {
+    const keys = unseenFinal();
+    if (!keys.length) return;
+    exportJson(keys);
+    localStorage.setItem(LOOK_KEY, keys.join(','));
+    if (state.view === 'lijst') renderList();
+    toast(`Bestand gedownload. Claude leest ${keys.length} ${keys.length === 1 ? 'vraag' : 'vragen'} snel na (of typ in de chat: review)`);
+  }
   function requestReview() {
     exportJson();
     localStorage.setItem(ASK_KEY, JSON.stringify({ op: new Date().toISOString(), sig: waitingSig() }));
@@ -800,13 +817,13 @@
     render();
   }
 
-  function exportJson() {
+  function exportJson(meekijken = []) {
     const byKey = new Map(state.all.map(q => [q.key, q]));
     const items = [...state.mine].map(([key, m]) => {
       const q = byKey.get(key);
       return { vraag_id: key, bestand: q?.file, vraag_nl: q?.question_nl, antwoord: q?.answer, stap: q ? status(q) : '', ...m };
     });
-    const blob = new Blob([JSON.stringify({ versie: 2, gemaakt_op: new Date().toISOString(), beoordelingen: items }, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ versie: 2, gemaakt_op: new Date().toISOString(), meekijken, beoordelingen: items }, null, 2)], { type: 'application/json' });
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `netto-beoordelingen-${today()}.json` });
     a.click();
     URL.revokeObjectURL(a.href);
@@ -1005,6 +1022,7 @@
     };
     $('newsGo').onclick = () => { const all = fresh(); markSeen(); state.bak = all.some(inFinal) ? 'final' : 'nee'; state.cat = ''; reset(); };
     $('askBtn').onclick = requestReview;
+    $('lookBtn').onclick = requestLook;
     $('pageFinal').onclick = () => finalize(pageItems().filter(inFinal).map(q => q.key));
     $('newsClose').onclick = () => { markSeen(); renderNews(); };
     $('pgPrev').onclick = () => goPage(-1);
@@ -1019,7 +1037,7 @@
     $('labels').onclick = e => { const b = e.target.closest('button'); if (b) toggleTag(b.dataset.l); };
     $('prevBtn').onclick = () => move(-1);
     $('nextBtn').onclick = () => move(1);
-    $('exportBtn').onclick = exportJson;
+    $('exportBtn').onclick = () => exportJson();
     // Opmerking: bewaren tijdens het typen (na een korte pauze) en bij verlaten.
     let noteTimer;
     $('cNote').addEventListener('input', () => {

@@ -25,7 +25,7 @@
         "gekeurd_op": "2026-12-15",
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "🤔 twijfel opnieuw",
           "op": "2026-12-16",
           "stap": "fix"
         },
@@ -33,11 +33,11 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Kan door: iedereen heeft zo'n toetsenbord gezien en je kunt het natellen. Ik heb 'pc-toetsenbord' gezet, want de bron gaat over een pc; bij Apple is het er één meer.",
-          "op": "2026-12-16T16:50:17Z",
+          "tekst": "Advies: houden. Ik heb ze nageteld: Num Lock, delen, keer, min (4), 7 8 9 en plus (4), 4 5 6 (3), 1 2 3 en Enter (4), 0 en de punt (2) = 17. Het enige zwakke punt: niet elk toetsenbord is gelijk (laptop zonder cijferblok, Apple met één toets meer); 'standaard pc-toetsenbord' vangt dat op.",
+          "op": "2026-12-16T20:14:01Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel",
+            "opmerking": "🤔 twijfel opnieuw",
             "labels": []
           }
         },
@@ -153,14 +153,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "beide testamenten kan ewg??",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -255,9 +252,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -299,12 +296,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -400,9 +394,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -576,9 +570,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -664,9 +658,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
