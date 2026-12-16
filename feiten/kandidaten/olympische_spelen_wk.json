@@ -225,8 +225,8 @@
     },
     {
       "id": "ol-1936-fakkel-km",
-      "question_en": "How many kilometres did the first Olympic torch relay cover in 1936?",
-      "question_nl": "Hoeveel kilometer legde de eerste Olympische fakkelestafette in 1936 af?",
+      "question_en": "How many kilometres was the Olympic flame carried from Olympia to Berlin in 1936?",
+      "question_nl": "Hoeveel kilometer werd het olympisch vuur in 1936 van Olympia naar Berlijn gedragen?",
       "answer": 3187,
       "unit": "kilometer",
       "category": "Olympische Spelen",
@@ -242,7 +242,28 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Eerste van de twee fakkelvragen die ik houd.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "Wat is fakkelestaffete",
+          "op": "2026-12-16",
+          "gok": 200
+        },
+        "aangepast_op": "2026-12-16T15:50:19Z",
+        "aanpassing": "fakkelestafette uitgelegd: het olympisch vuur van Olympia naar Berlijn",
+        "claude_mening": {
+          "eens": true,
+          "tekst": "Eens. Nu staat er wat het is zonder het woord fakkelestafette."
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer legde de eerste Olympische fakkelestafette in 1936 af?",
+        "en": "How many kilometres did the first Olympic torch relay cover in 1936?",
+        "herschreven_op": "2026-12-16"
       }
     },
     {

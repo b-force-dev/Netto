@@ -32,11 +32,13 @@
   // Labels die betekenen dat Claude de vraag eerst moet aanpassen (foto niet:
   // die komt later bij de uitleg en houdt de vraag niet tegen).
   const FIX_TAGS = new Set(['stippellijn', 'te_lang', 'herformuleren', 'eenheid_weg', 'onduidelijk', 'bron']);
-  const STATUS_NAMES = { todo: 'Nog niet bekeken', fix: 'Aanpassen', herkeur: 'Aangepast, opnieuw bekijken', klaar: 'Goed', af: 'Afgekeurd' };
+  const STATUS_NAMES = { todo: 'Nog te bekijken', fix: '🔧 Naar Claude', herkeur: '✏️ Opnieuw bekijken', klaar: '✅ In de bank', af: '✕ Afgekeurd' };
+  const SEEN_KEY = 'netto-keuren-gezien';
+  const REFRESH_MS = 10 * 60 * 1000;
   const state = {
-    all: [], puzzles: [], dailies: null, tab: 'vragen', mine: new Map(), cat: '', status: 'all', agent: 'actief', extra: '', search: '',
+    all: [], puzzles: [], dailies: null, tab: 'vragen', mine: new Map(), cat: '', bak: 'alles', search: '',
     queue: [], index: 0, client: null, useDb: false, tags: new Set(), busy: false,
-    view: localStorage.getItem(VIEW_KEY) === 'kaart' ? 'kaart' : 'lijst', page: 0, pageSize: 25,
+    view: localStorage.getItem(VIEW_KEY) === 'kaart' ? 'kaart' : 'lijst', offset: 0, frozen: null, pageSize: 25,
     selected: new Set(), rowTags: new Map(),
   };
 
@@ -52,11 +54,11 @@
   }
   function renderDay() {
     const n = day.day === today() ? day.count : 0;
-    $('todayText').textContent = `👤 ${n} vandaag`;
+    $('todayText').textContent = `${n} vandaag`;
     $('todayFill').style.width = `${Math.min(100, (100 * n) / DAILY_GOAL)}%`;
     document.querySelector('.today').classList.toggle('done', n >= DAILY_GOAL);
     const alive = day.lastDay === today() || day.lastDay === yesterday();
-    $('streak').textContent = `🔥 ${alive ? day.streak : 0} ${alive && day.streak === 1 ? 'dag' : 'dagen'}`;
+    $('streak').textContent = alive && day.streak > 1 ? `🔥 ${day.streak} dagen` : '';
   }
 
   // ---------- opslag ----------
@@ -118,8 +120,21 @@
   }
   const modelVerdict = q => (q.keuring?.oordeel || '').startsWith('goedgekeurd') ? 'goedgekeurd' : (q.keuring?.oordeel || 'geen');
   const doubt = q => { const t = q.keuring?.twijfel; return t ? (typeof t === 'string' ? t : 'geen reden opgegeven') : ''; };
-  const agentOk = (q, a = state.agent) => (a === 'actief' ? modelVerdict(q) !== 'afgekeurd'
-    : a === 'twijfel' ? !!doubt(q) : modelVerdict(q) === a);
+  // Wat Claude zelf van de vraag vindt na een aanpassing:
+  // keuring.claude_mening = { eens: true|false, tekst: "..." }.
+  const opinion = q => q.keuring?.claude_mening || null;
+  // Vond de agent hem goed? (na verwerken staat zijn oordeel in model_oordeel)
+  const agentApproved = q => String(q.keuring?.model_oordeel?.oordeel ?? q.keuring?.oordeel ?? '').startsWith('goedgekeurd');
+  const unsure = q => !!doubt(q) || opinion(q)?.eens === false || (status(q) === 'klaar' && !agentApproved(q));
+  // Definitief = jij vindt hem goed, de agent ook, en Claude twijfelt niet meer.
+  const isFinal = q => status(q) === 'klaar' && agentApproved(q) && opinion(q)?.eens !== false;
+  function opinionEl(q, tag = 'p') {
+    const o = opinion(q);
+    if (!o) return null;
+    const box = el(tag, 'mening ' + (o.eens ? 'm-ok' : 'm-twijfel'));
+    box.append(el('b', '', o.eens ? '🤖 Claude: ✅ eens' : '🤖 Claude: ⚠️ twijfelt nog'), document.createTextNode(o.tekst ? ' — ' + o.tekst : ''));
+    return box;
+  }
   // Waar staat de vraag in de route? Claude zet keuring.aangepast_op na een
   // aanpassing; is jouw oordeel ouder, dan moet je hem opnieuw keuren.
   // Een opmerking of label zonder oordeel heeft oordeel 'opmerking'.
@@ -129,7 +144,8 @@
     if (!m) return 'todo';
     const fixedAt = q.keuring?.aangepast_op;
     if (fixedAt && new Date(m.op || 0) < new Date(fixedAt)) return 'herkeur';
-    const needsFix = (m.labels || []).some(l => FIX_TAGS.has(l));
+    // Een aanpas-label of een opmerking stuurt de vraag eerst naar Claude.
+    const needsFix = (m.labels || []).some(l => FIX_TAGS.has(l)) || (!!m.opmerking && m.oordeel !== 'afgekeurd');
     if (!hasVerdict(m)) return needsFix ? 'fix' : fixedAt ? 'herkeur' : 'todo';
     if (m.oordeel === 'afgekeurd') return 'af';
     return needsFix ? 'fix' : 'klaar';
@@ -146,12 +162,35 @@
   }
   const oldText = q => q.vorige_vraag?.nl || q.keuring?.oud?.question_nl || '';
   const isNl = q => !!q.alleen_nl || (state.mine.get(q.key)?.labels || []).includes('alleen_nl');
-  const extraOk = (q, x = state.extra) => !x || (x === 'nl' ? isNl(q) : changeKind(q) === x);
+  // Afgekeurd = jouw oordeel als je er een gaf, anders dat van de agent.
+  function rejected(q) {
+    const m = state.mine.get(q.key);
+    return hasVerdict(m) && status(q) !== 'herkeur' ? m.oordeel === 'afgekeurd' : modelVerdict(q) === 'afgekeurd';
+  }
+  // De bakken bovenaan: precies één tegelijk.
+  function bakOk(q, bak = state.bak) {
+    if (bak === 'afgekeurd') return rejected(q);
+    if (rejected(q)) return false;
+    switch (bak) {
+      case 'todo': return status(q) === 'todo';
+      case 'herkeur': return status(q) === 'herkeur';
+      case 'fix': return status(q) === 'fix';
+      case 'mijn': return isFinal(q);
+      case 'twijfel': return unsure(q);
+      case 'geen': return modelVerdict(q) === 'geen';
+      case 'nl': return isNl(q);
+      case 'herschreven': return !!changeKind(q);
+      default: return true;
+    }
+  }
   const statusText = q => {
     const s = status(q);
+    if (s === 'klaar') return isFinal(q) ? '✅ Definitief' : '👤 Jij: goed';
     if (s !== 'fix') return STATUS_NAMES[s];
-    const todo = state.mine.get(q.key).labels.filter(l => FIX_TAGS.has(l)).map(l => TAG_NAMES[l]);
-    return `Aanpassen: ${todo.join(', ')}`;
+    const m = state.mine.get(q.key);
+    const todo = (m.labels || []).filter(l => FIX_TAGS.has(l)).map(l => TAG_NAMES[l]);
+    if (m.opmerking) todo.push('opmerking');
+    return `${STATUS_NAMES.fix}: ${todo.join(', ')}`;
   };
   const matches = q => {
     if (!state.search) return true;
@@ -160,23 +199,21 @@
   };
 
   function rebuild(keepKey) {
-    const pre = state.all.filter(q => (!state.cat || q.theme === state.cat) && matches(q)
-      && (state.status === 'all' || status(q) === state.status));
-    const base = pre.filter(q => extraOk(q));
+    const base = state.all.filter(q => (!state.cat || q.theme === state.cat) && matches(q));
     const prevKey = state.queue[state.index]?.key;
-    document.querySelectorAll('#extraChips button').forEach(b => {
-      b.querySelector('b').textContent = pre.filter(q => agentOk(q) && extraOk(q, b.dataset.x)).length;
-      b.classList.toggle('on', b.dataset.x === state.extra);
+    document.querySelectorAll('#bakken button').forEach(b => {
+      const n = base.filter(q => bakOk(q, b.dataset.b)).length;
+      b.querySelector('b').textContent = n;
+      b.classList.toggle('on', b.dataset.b === state.bak);
+      // lege bakken die je zelden nodig hebt verbergen
+      b.hidden = b.hasAttribute('data-hide-empty') && !n && b.dataset.b !== state.bak;
     });
-    document.querySelectorAll('#agentChips button').forEach(b => {
-      b.querySelector('b').textContent = base.filter(q => agentOk(q, b.dataset.a)).length;
-      b.classList.toggle('on', b.dataset.a === state.agent);
-    });
-    state.queue = order(base.filter(q => agentOk(q)));
+    state.queue = order(base.filter(q => bakOk(q)));
     const i = keepKey ? state.queue.findIndex(q => q.key === keepKey) : -1;
     state.index = i >= 0 ? i : Math.min(state.index, Math.max(state.queue.length - 1, 0));
-    const inQueue = new Set(state.queue.map(q => q.key));
+    const inQueue = new Set([...state.queue, ...(state.frozen || [])].map(q => q.key));
     for (const k of state.selected) if (!inQueue.has(k)) state.selected.delete(k);
+    renderNews();
     renderCats();
     renderView(state.queue[state.index]?.key !== prevKey);
   }
@@ -204,7 +241,7 @@
       const t = themes.get(q.theme) || { all: 0, ok: 0, shown: 0 };
       t.all++; sum.all++;
       if (modelVerdict(q) === 'goedgekeurd') { t.ok++; sum.ok++; }
-      if (agentOk(q)) { t.shown++; sum.shown++; }
+      if (bakOk(q)) { t.shown++; sum.shown++; }
       if (state.mine.has(q.key)) mineCount++;
       themes.set(q.theme, t);
     }
@@ -222,7 +259,7 @@
       fill.style.width = `${pct(t.ok, t.all)}%`;
       bar.append(fill);
       b.append(el('span', 'cat-name', `${name ? themeIcon(name) : '📋'} ${label}`), el('span', 'pct', `${t.shown} · ${pct(t.ok, t.all)}%`), bar);
-      b.onclick = () => { state.cat = state.cat === name ? '' : name; state.index = 0; state.page = 0; rebuild(); };
+      b.onclick = () => { state.cat = state.cat === name ? '' : name; state.index = 0; state.offset = 0; state.frozen = null; rebuild(); };
       const li = el('li');
       li.append(b);
       return li;
@@ -249,7 +286,7 @@
     if (empty) {
       $('card').hidden = true;
       $('list').hidden = true;
-      $('empty').innerHTML = state.status === 'todo' || state.status === 'herkeur'
+      $('empty').innerHTML = state.bak === 'todo' || state.bak === 'herkeur'
         ? '<strong>Alles bekeken in deze selectie 🎉</strong>Lekker bezig! Kies een andere categorie of filter.'
         : '<strong>Hier staat (nog) niets 🌱</strong>Kies een ander filter, een andere categorie of zoekterm.';
       return;
@@ -277,8 +314,8 @@
     const again = status(q) === 'herkeur';
     document.querySelectorAll('#rate button').forEach(b => b.classList.toggle('on', !again && mine?.oordeel === b.dataset.o));
     renderTags();
-    $('cNote').value = mine?.opmerking || '';
-    $('cMine').textContent = mine && status(q) !== 'todo' ? `👤 ${statusText(q)}` : '';
+    $('cNote').value = again ? '' : mine?.opmerking || '';
+    $('cMine').textContent = mine && status(q) !== 'todo' ? statusText(q) : '';
   }
 
   // Bij opnieuw keuren beginnen de aanpas-labels leeg; foto blijft staan.
@@ -319,18 +356,36 @@
     $('cFixed').replaceChildren();
     if (kind) {
       const when = String(k.aangepast_op || q.vorige_vraag?.herschreven_op || '').slice(0, 10);
-      $('cFixed').append(el('b', '', CHANGE_NAMES[kind]), document.createTextNode(
-        `${k.aanpassing ? ': ' + k.aanpassing : ''}${when ? ' (' + when + ')' : ''}`));
-      if (oldText(q)) $('cFixed').append(el('span', 'was', oldText(q)));
+      $('cFixed').append(el('b', '', CHANGE_NAMES[kind]), document.createTextNode(when ? ` · ${when}` : ''));
+      const line = (label, text, cls) => {
+        const row = el('span', 'fx ' + (cls || ''));
+        row.append(el('i', '', label), el('span', '', text));
+        $('cFixed').append(row);
+      };
+      if (oldText(q)) line('Was', oldText(q), 'fx-was');
+      if (oldText(q)) line('Nu', q.question_nl || q.question_en, 'fx-nu');
+      if (q.vorige_vraag?.answer != null && q.vorige_vraag.answer !== q.answer) line('Antwoord', `${fmt(q.vorige_vraag.answer)} → ${fmt(q.answer)}`);
+      if (k.aanpassing) line('Wat', k.aanpassing);
+      const said = state.mine.get(q.key);
+      if (status(q) === 'herkeur' && said?.opmerking) line('Jij zei', said.opmerking);
+      const o = opinionEl(q, 'span');
+      if (o) $('cFixed').append(o);
     }
   }
 
   // ---------- lijst ----------
-  const pageItems = () => state.queue.slice(state.page * state.pageSize, (state.page + 1) * state.pageSize);
+  // De pagina blijft staan terwijl je keurt (ook als een vraag daardoor uit de
+  // bak valt); pas bij Volgende/Vorige of een ander filter komt er een nieuwe.
+  function pageItems() {
+    if (!state.frozen) {
+      state.offset = Math.max(0, Math.min(state.offset, Math.max(0, state.queue.length - 1)));
+      state.frozen = state.queue.slice(state.offset, state.offset + state.pageSize);
+    }
+    return state.frozen;
+  }
+  const stillQueued = () => { const keys = new Set(state.queue.map(q => q.key)); return pageItems().filter(q => keys.has(q.key)).length; };
 
   function renderList() {
-    const pages = Math.max(1, Math.ceil(state.queue.length / state.pageSize));
-    state.page = Math.max(0, Math.min(state.page, pages - 1));
     const items = pageItems();
     $('rows').replaceChildren(...items.map(q => {
       const mine = state.mine.get(q.key);
@@ -338,7 +393,7 @@
       const again = st === 'herkeur';
       if (!state.rowTags.has(q.key)) state.rowTags.set(q.key, startTags(q));
       const tags = state.rowTags.get(q.key);
-      const li = el('li', `row s-${st}` + (modelVerdict(q) === 'afgekeurd' ? ' dim' : '') + (state.selected.has(q.key) ? ' sel-on' : ''));
+      const li = el('li', `row s-${st}` + (rejected(q) && state.bak !== 'afgekeurd' ? ' dim' : '') + (state.selected.has(q.key) ? ' sel-on' : ''));
       const cb = Object.assign(document.createElement('input'), { type: 'checkbox', checked: state.selected.has(q.key) });
       cb.setAttribute('aria-label', 'Selecteer vraag');
       cb.onchange = () => {
@@ -351,10 +406,13 @@
       const head = el('div', 'row-head');
       const agent = agentText(q);
       head.append(el('span', agent.cls, agent.text));
-      if (mine && st !== 'todo') head.append(el('span', `pill st st-${st}`, `👤 ${statusText(q)}`));
+      if (mine && st !== 'todo' && st !== 'herkeur') head.append(el('span', `pill st st-${st}`, statusText(q)));
       const kind = changeKind(q);
-      if (kind) head.append(el('span', `pill p-chg chg-${kind}`, CHANGE_NAMES[kind]));
+      const showChange = kind === 'eigenaar' || (kind && state.bak === 'herschreven');
+      if (showChange) head.append(el('span', `pill p-chg chg-${kind}`, CHANGE_NAMES[kind]));
       if (isNl(q)) head.append(el('span', 'pill p-nl', '🇳🇱 alleen NL'));
+      const op = opinion(q);
+      if (op) head.append(el('span', 'pill ' + (op.eens ? 'p-ok' : 'p-warn'), op.eens ? '🤖 Claude eens' : '🤖 Claude twijfelt'));
       const k = q.keuring || {};
       if (k.plezier) head.append(el('span', 'stars', '★'.repeat(k.plezier) + '☆'.repeat(5 - k.plezier)));
       if (!state.cat) head.append(el('span', 'row-theme', `${themeIcon(q.theme)} ${q.theme}`));
@@ -375,13 +433,14 @@
       }
       if (doubt(q)) sub.append(el('span', 'row-doubt', doubt(q)));
       if (k.aanpassing) sub.append(el('span', 'row-fixed', k.aanpassing));
-      if (kind && oldText(q)) sub.append(el('span', 'row-was', oldText(q)));
-      if (mine?.opmerking) sub.append(el('span', 'row-comment', mine.opmerking));
+      if (showChange && oldText(q)) sub.append(el('span', 'row-was', oldText(q)));
+      if (op?.tekst) sub.append(el('span', 'row-mening ' + (op.eens ? 'm-ok' : 'm-twijfel'), op.tekst));
+      if (mine?.opmerking) sub.append(el('span', 'row-comment', (again ? 'Jij zei: ' : '') + mine.opmerking));
       body.append(sub);
 
       const tagBox = el('div', 'row-tags');
       const note = Object.assign(document.createElement('input'), {
-        type: 'text', className: 'row-note', value: mine?.opmerking || '', maxLength: 1000, placeholder: '💬 Opmerking… (Enter)',
+        type: 'text', className: 'row-note', value: again ? '' : mine?.opmerking || '', maxLength: 1000, placeholder: '💬 Opmerking… (Enter)',
       });
       for (const [tag, name] of Object.entries(TAG_NAMES)) {
         const b = el('button', tags.has(tag) ? 'on' : '', name);
@@ -412,9 +471,23 @@
       li.append(cb, body, rateBox);
       return li;
     }));
-    $('pgText').textContent = `Pagina ${state.page + 1} van ${pages} · ${state.queue.length} vragen`;
-    $('pgPrev').disabled = state.page === 0;
-    $('pgNext').disabled = state.page >= pages - 1;
+    // Samenvatting: waar gaan de vragen van deze pagina heen?
+    const tally = { klaar: 0, fix: 0, af: 0, open: 0 };
+    for (const q of items) { const t = status(q); tally[t === 'todo' || t === 'herkeur' ? 'open' : t]++; }
+    const sum = $('pgText');
+    sum.replaceChildren();
+    const part = (n, cls, text) => { if (n) sum.append(el('span', 'tl ' + cls, `${n} ${text}`)); };
+    part(tally.klaar, 'tl-ok', 'definitief');
+    part(tally.fix, 'tl-fix', 'naar Claude');
+    part(tally.af, 'tl-af', 'afgekeurd');
+    part(tally.open, 'tl-open', 'nog te doen');
+    const left = state.queue.length - stillQueued();
+    sum.append(el('span', 'tl', `· ${state.queue.length} in deze bak`));
+    $('pgPrev').disabled = state.offset === 0;
+    $('pgNext').disabled = state.offset + stillQueued() >= state.queue.length;
+    $('pgNext').textContent = tally.open ? 'Volgende →' : 'Klaar, volgende →';
+    $('pgNext').classList.toggle('go', !tally.open && !$('pgNext').disabled);
+    void left;
     renderBulk(items);
   }
 
@@ -436,7 +509,8 @@
       const q = byKey.get(key);
       if (!hasVerdict(had) || (q && status(q) === 'herkeur')) countToday();
       const labels = [...(state.rowTags.get(key) || (q ? startTags(q) : new Set()))];
-      return persist(key, { oordeel, opmerking: had?.opmerking || '', op: new Date().toISOString(), gok: had?.gok ?? null, labels }, true);
+      const again = q && status(q) === 'herkeur';
+      return persist(key, { oordeel, opmerking: again ? '' : had?.opmerking || '', op: new Date().toISOString(), gok: had?.gok ?? null, labels }, true);
     }));
     state.busy = false;
     keys.forEach(k => { state.selected.delete(k); state.rowTags.delete(k); });
@@ -481,11 +555,11 @@
       : null;
     state.busy = true;
     if (entry && (!hasVerdict(had) || status(q) === 'herkeur')) countToday();
-    if (entry && state.status !== 'all') { $('card').classList.add('leave'); await new Promise(r => setTimeout(r, 120)); }
+    if (entry && (state.bak !== 'alles' || oordeel === 'afgekeurd')) { $('card').classList.add('leave'); await new Promise(r => setTimeout(r, 120)); }
     await persist(q.key, entry);
     state.busy = false;
     if (!entry) toast('Oordeel gewist');
-    const stays = state.status === 'all' || status(q) === state.status;
+    const stays = bakOk(q);
     if (!stays) rebuild();
     else {
       if (entry) state.index = Math.min(state.index + 1, state.queue.length - 1);
@@ -600,6 +674,38 @@
     if (!list.length) $('dailies').append(el('div', 'empty', 'Niets gevonden.'));
   }
 
+  // ---------- melding: aangepast door Claude ----------
+  const seen = () => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}'); } catch { return {}; } };
+  const fresh = () => { const sn = seen(); return state.all.filter(q => status(q) === 'herkeur' && sn[q.key] !== q.keuring.aangepast_op); };
+  function markSeen() {
+    const sn = seen();
+    for (const q of state.all) if (status(q) === 'herkeur') sn[q.key] = q.keuring.aangepast_op;
+    localStorage.setItem(SEEN_KEY, JSON.stringify(sn));
+  }
+  function renderNews() {
+    const list = fresh();
+    $('news').hidden = !list.length || state.bak === 'herkeur';
+    if (!list.length) { document.title = 'Netto · Vragenbank'; return; }
+    const twijfel = list.filter(q => opinion(q)?.eens === false).length;
+    $('newsText').textContent = `Claude heeft ${list.length} ${list.length === 1 ? 'vraag' : 'vragen'} aangepast na jouw opmerkingen`
+      + (twijfel ? ` (bij ${twijfel} twijfelt Claude nog).` : '.');
+    document.title = `(${list.length}) Netto · Vragenbank`;
+  }
+
+  // Elke 10 minuten opnieuw kijken of er iets is aangepast (alleen als het tabblad open staat).
+  async function refresh() {
+    if (document.hidden || state.busy) return;
+    try {
+      const before = fresh().length;
+      state.puzzles = [];
+      state.all = await loadQuestions();
+      const byKey = new Map(state.all.map(q => [q.key, q]));
+      if (state.frozen) state.frozen = state.frozen.map(q => byKey.get(q.key) || q);
+      rebuild(state.queue[state.index]?.key);
+      if (fresh().length > before) toast('✏️ Claude heeft vragen voor je aangepast');
+    } catch { /* volgende keer beter */ }
+  }
+
   // ---------- kleine effecten ----------
   let toastTimer;
   function toast(text, error = false) {
@@ -633,12 +739,12 @@
 
   // ---------- bediening ----------
   function bind() {
-    const reset = () => { state.index = 0; state.page = 0; rebuild(); };
-    $('agentChips').onclick = e => {
+    const reset = () => { state.index = 0; state.offset = 0; state.frozen = null; rebuild(); };
+    // Nog een keer klikken op de actieve bak zet hem weer uit (terug naar Alles).
+    $('bakken').onclick = e => {
       const b = e.target.closest('button');
-      if (b) { state.agent = b.dataset.a; state.selected.clear(); reset(); }
+      if (b) { state.bak = state.bak === b.dataset.b ? 'alles' : b.dataset.b; state.selected.clear(); reset(); }
     };
-    $('mineSelect').onchange = e => { state.status = e.target.value; state.selected.clear(); reset(); };
     $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.t); };
     $('pSearch').oninput = renderPuzzles;
     $('dSearch').oninput = renderDailies;
@@ -650,7 +756,7 @@
       if (!b || b.dataset.v === state.view) return;
       state.view = b.dataset.v;
       localStorage.setItem(VIEW_KEY, state.view);
-      if (state.view === 'lijst') state.page = Math.floor(state.index / state.pageSize);
+      if (state.view === 'lijst') { state.offset = Math.floor(state.index / state.pageSize) * state.pageSize; state.frozen = null; }
       renderView();
     };
     $('checkAll').onchange = e => {
@@ -661,8 +767,17 @@
       const b = e.target.closest('button');
       if (b && !b.disabled) rateKeys([...state.selected], b.dataset.bulk);
     };
-    $('pageSize').onchange = e => { state.pageSize = Number(e.target.value); state.page = 0; renderList(); };
-    const goPage = step => { state.page += step; renderList(); $('list').scrollIntoView({ block: 'start' }); };
+    $('pageSize').onchange = e => { state.pageSize = Number(e.target.value); state.offset = 0; state.frozen = null; renderList(); };
+    const goPage = step => {
+      // vooruit: alleen de vragen overslaan die nog in de bak zitten
+      state.offset = step > 0 ? state.offset + stillQueued() : Math.max(0, state.offset - state.pageSize);
+      state.frozen = null;
+      state.selected.clear();
+      renderList();
+      $('list').scrollIntoView({ block: 'start' });
+    };
+    $('newsGo').onclick = () => { markSeen(); state.bak = 'herkeur'; state.cat = ''; reset(); };
+    $('newsClose').onclick = () => { markSeen(); renderNews(); };
     $('pgPrev').onclick = () => goPage(-1);
     $('pgNext').onclick = () => goPage(1);
 
@@ -684,14 +799,10 @@
       if (!q) return;
       const err = await saveExtra(q, $('cNote').value.trim(), [...state.tags]);
       if (!err) toast($('cNote').value.trim() ? 'Opmerking bewaard' : 'Opmerking gewist');
-      $('cMine').textContent = status(q) !== 'todo' ? `👤 ${statusText(q)}` : '';
+      $('cMine').textContent = status(q) !== 'todo' ? statusText(q) : '';
     });
     if (localStorage.getItem('netto-keuren-hint') === 'weg') $('hint').hidden = true;
     $('hintClose').onclick = () => { $('hint').hidden = true; localStorage.setItem('netto-keuren-hint', 'weg'); };
-    $('extraChips').onclick = e => {
-      const b = e.target.closest('button');
-      if (b) { state.extra = state.extra === b.dataset.x ? '' : b.dataset.x; state.selected.clear(); reset(); }
-    };
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target.matches('input, textarea, select')) {
@@ -724,10 +835,11 @@
       state.all = questions;
       state.useDb = db;
       const badge = $('storeBadge');
-      badge.textContent = db ? 'Opslag: database' : 'Opslag: deze browser';
+      badge.textContent = db ? 'Bewaard in database' : 'Alleen in deze browser';
       badge.classList.toggle('local', !db);
       badge.title = db ? 'Ingelogd als admin; oordelen gaan naar Supabase.' : 'Niet ingelogd: oordelen blijven in deze browser. Log in via Admin.';
       rebuild();
+      setInterval(refresh, REFRESH_MS);
     } catch (err) {
       $('empty').hidden = false;
       $('empty').innerHTML = '<strong>Kon de vragen niet laden</strong>';

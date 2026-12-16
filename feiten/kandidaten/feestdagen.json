@@ -44,7 +44,16 @@
         "bron_geopend": true,
         "plezier": 1,
         "opmerking": "Te makkelijk: het klassieke aantal rendieren is algemeen bekend.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 1
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-15"
+        }
       }
     },
     {
@@ -154,8 +163,22 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Relevant Nederlands feestfeit met een eenduidig jaartal.",
-        "gekeurd_op": "2026-12-14"
-      }
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "Slecht voor mensen die niet nederlands zijn",
+          "op": "2026-12-16",
+          "gok": 1902,
+          "labels": [
+            "alleen_nl"
+          ]
+        }
+      },
+      "alleen_nl": true
     },
     {
       "id": "koningsdag-jaren-zonder-koning",
@@ -374,7 +397,16 @@
         "bron_geopend": true,
         "plezier": 1,
         "opmerking": "Niche historisch jaartal van een specifieke attractie.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 1
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-15"
+        }
       }
     },
     {

@@ -265,7 +265,16 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Het getal staat exact in de geopende bron; het alledaagse onderwerp leent zich goed voor schatten.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16"
+        }
       }
     },
     {
@@ -397,7 +406,16 @@
         "bron_geopend": true,
         "plezier": 2,
         "opmerking": "Technische lijnspecificatie en een zeer kleine maat.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-15"
+        }
       }
     },
     {
@@ -441,7 +459,16 @@
         "bron_geopend": true,
         "plezier": 2,
         "opmerking": "De bron zegt ?up to 4 hours?: dit is een maximum, geen eenduidige exacte duur.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-15"
+        }
       }
     },
     {

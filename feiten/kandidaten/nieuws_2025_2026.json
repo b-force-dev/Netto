@@ -83,12 +83,21 @@
       "explanation_en": "The 11 saves were a record for a World Cup final.",
       "explanation_nl": "De 11 reddingen waren een record voor een WK-finale.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Emiliano Martínez's 11 saves set a record for the most saves by a goalkeeper in a World Cup final.",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Finaleverslag bevestigt 11 reddingen van Argentijn Mart?nez; Spanje won met 1?0. Geen verwisseling van keeper of wedstrijd.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16"
+        }
       },
       "vorige_vraag": {
         "en": "How many saves did Argentina goalkeeper Emiliano Martínez make in the 2026 World Cup final?",
@@ -544,24 +553,45 @@
     },
     {
       "id": "eurovision2025-countries",
-      "question_en": "How many countries took part in the 2025 Eurovision Song Contest in Basel?",
-      "question_nl": "Hoeveel landen deden mee aan het Eurovisie Songfestival 2025 in Bazel?",
-      "answer": 37,
+      "question_en": "How many countries took part in the 2026 Eurovision Song Contest?",
+      "question_nl": "Hoeveel landen deden mee aan het Eurovisie Songfestival van 2026?",
+      "answer": 35,
       "unit": "landen",
       "category": "Muziek en film",
       "why_uncertain": "Je kent de show, maar het aantal deelnemende landen verschilt per jaar.",
-      "source_url": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2025",
-      "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: \"Broadcasters from thirty-seven countries participated in the contest, the same number as the previous two editions.\"",
-      "explanation_en": "Thirty-seven countries took part, the same as in the two years before.",
-      "explanation_nl": "Zevenendertig landen deden mee, evenveel als in de twee jaar daarvoor.",
+      "source_url": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2026",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Wikipedia: \"Broadcasters from thirty-five countries participated in the contest, two fewer than in 2025 and the smallest number of participants since 2003.\"",
+      "explanation_en": "Thirty-five countries took part in Vienna: two fewer than in 2025 and the smallest number since 2003.",
+      "explanation_nl": "Vijfendertig landen deden mee in Wenen: twee minder dan in 2025 en het kleinste aantal sinds 2003.",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "Broadcasters from thirty-seven countries participated in the contest, the same number as the previous two editions.",
+        "brongetal": "Broadcasters from thirty-five countries participated in the contest, two fewer than in 2025 and the smallest number of participants since 2003.",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "Kan je deze updaten naar 2026 of meest recente, in bazel hoeft er niet bij",
+          "op": "2026-12-16"
+        },
+        "aangepast_op": "2026-12-16T15:50:19Z",
+        "aanpassing": "bijgewerkt naar 2026 (meest recent); Bazel weggelaten",
+        "claude_mening": {
+          "eens": true,
+          "tekst": "Eens. Let op: antwoord is nu 35 (was 37 in 2025), bron opnieuw gecontroleerd."
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel landen deden mee aan het Eurovisie Songfestival 2025 in Bazel?",
+        "en": "How many countries took part in the 2025 Eurovision Song Contest in Basel?",
+        "answer": 37,
+        "herschreven_op": "2026-12-16"
       }
     },
     {
@@ -578,12 +608,21 @@
       "explanation_en": "No film had ever received more Oscar nominations.",
       "explanation_nl": "Nog nooit kreeg een film meer Oscar-nominaties.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Sinners received a record sixteen nominations and won four awards.",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16"
+        }
       },
       "vorige_vraag": {
         "en": "How many Oscar nominations did the film Sinners receive at the 98th Academy Awards in 2026?",
@@ -1035,15 +1074,28 @@
         "oordeel": "goedgekeurd",
         "brongetal": "It houses the statue of Pharaoh Ramesses II (11 meters, 83 t (183,000 lb))",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "foto",
+          "op": "2026-12-16",
+          "labels": [
+            "foto"
+          ]
+        }
       },
       "vorige_vraag": {
         "en": "How many tonnes does the statue of Pharaoh Ramesses II in the entrance hall of the Grand Egyptian Museum weigh?",
         "nl": "Hoeveel ton weegt het standbeeld van farao Ramses II in de ontvangsthal van het Grand Egyptian Museum?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "gem-halls",

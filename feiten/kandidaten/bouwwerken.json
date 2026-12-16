@@ -93,8 +93,8 @@
     },
     {
       "id": "carcassonne-towers",
-      "question_en": "How many towers has the walled city of Carcassonne?",
-      "question_nl": "Hoeveel torens telt de ommuurde stad Carcassonne?",
+      "question_en": "How many towers stand on the medieval walls of Carcassonne in France?",
+      "question_nl": "Hoeveel torens staan er op de middeleeuwse stadsmuren van Carcassonne in Frankrijk?",
       "answer": 52,
       "unit": "torens",
       "category": "Kasteel",
@@ -108,9 +108,34 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Founded during the Gallo-Roman period, the citadel derives its reputation from its 3 kilometres (1.9 mi) long double surrounding walls interspersed by 52 towers.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "52 torens staat exact. De 3 kilometer ernaast is een lengte, niet het antwoord.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "labels": [
+            "onduidelijk",
+            "foto"
+          ]
+        },
+        "aangepast_op": "2026-12-16T15:50:19Z",
+        "aanpassing": "uitgelegd wat Carcassonne is (middeleeuwse stad in Frankrijk)",
+        "claude_mening": {
+          "eens": true,
+          "tekst": "Eens. Met \"middeleeuwse stadsmuren in Frankrijk\" is het duidelijk; een foto maakt hem nog leuker."
+        }
+      },
+      "uitleg_of_foto": true,
+      "vorige_vraag": {
+        "nl": "Hoeveel torens telt de ommuurde stad Carcassonne?",
+        "en": "How many towers has the walled city of Carcassonne?",
+        "herschreven_op": "2026-12-16"
       }
     },
     {
