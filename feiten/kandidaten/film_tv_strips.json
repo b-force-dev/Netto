@@ -97,21 +97,27 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "klaar"
+          "stap": "herkeur",
+          "labels": [
+            "stippellijn"
+          ]
         },
-        "definitief": true,
+        "definitief": false,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Klopt: 1928.",
-          "op": "2026-12-16T16:20:15Z",
+          "tekst": "Stippellijn gezet onder Steamboat Willie.",
+          "op": "2026-12-16T20:21:46Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
-            "labels": []
+            "labels": [
+              "stippellijn"
+            ]
           }
         }
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "walt-disney-competitive-oscars",
@@ -177,7 +183,7 @@
     {
       "id": "asterix-first-album-year",
       "question_en": "In what year was the first Asterix album published?",
-      "question_nl": "In welk jaar verscheen het eerste Asterix-album?",
+      "question_nl": "In welk jaar verscheen het eerste album van Asterix en Obelix?",
       "answer": 1961,
       "unit": "jaar",
       "category": "Strip",
@@ -191,9 +197,44 @@
         "oordeel": "goedgekeurd",
         "brongetal": "First album edition: 1961",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Populaire strip; het onderscheid tussen eerste tijdschriftverschijning en album maakt dit schatbaar.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "Niet asterisk obelix",
+          "op": "2026-12-16",
+          "stap": "herkeur",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ik las je opmerking als: moet het niet 'Asterix en Obelix' zijn? De reeks heet officieel alleen 'Asterix' en het eerste album is 'Asterix de Galliër'. Omdat iedereen in Nederland 'Asterix en Obelix' zegt, staat dat nu in de Nederlandse zin. De Engelse zin laat ik op 'Asterix'. Bedoelde je iets anders, zet het er dan bij. Foto-label blijft staan.",
+          "op": "2026-12-16T20:21:46Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "Niet asterisk obelix",
+            "labels": [
+              "foto"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T20:21:46Z",
+        "aanpassing": "'Asterix-album' werd 'album van Asterix en Obelix'"
+      },
+      "uitleg_of_foto": true,
+      "vorige_vraag": {
+        "nl": "In welk jaar verscheen het eerste Asterix-album?",
+        "en": "In what year was the first Asterix album published?",
+        "herschreven_op": "2026-12-16T20:21:46Z"
       }
     },
     {

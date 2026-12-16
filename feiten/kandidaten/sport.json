@@ -207,8 +207,8 @@
     },
     {
       "id": "sudoku-clues",
-      "question_en": "What is the fewest clues a sudoku with one solution can have?",
-      "question_nl": "Wat is het kleinste aantal gegeven cijfers van een sudoku met één oplossing?",
+      "question_en": "How few clues can a sudoku with one solution have?",
+      "question_nl": "Met hoe weinig cijfers kan een sudoku één oplossing hebben?",
       "answer": 17,
       "unit": "cijfers",
       "category": "Spellen",
@@ -222,14 +222,43 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The fewest clues possible for a proper sudoku is 17.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Getal staat op de pagina. Leuk voor puzzelaars; de vraagzin is wel lang en de spreiding is klein.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "Leuk kan zin iets minder of niet",
+          "op": "2026-12-16",
+          "stap": "herkeur",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt, van 13 naar 10 woorden. Korter lukt niet zonder dat 'één oplossing' wegvalt, en dat heeft de vraag nodig.",
+          "op": "2026-12-16T20:21:46Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "Leuk kan zin iets minder of niet",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T20:21:46Z",
+        "aanpassing": "zin korter gemaakt"
       },
       "vorige_vraag": {
-        "en": "What is the smallest number of given digits with which a 9×9 sudoku can still have only one solution?",
-        "nl": "Wat is het kleinste aantal gegeven cijfers waarmee een sudoku van 9×9 nog maar één oplossing kan hebben?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Wat is het kleinste aantal gegeven cijfers van een sudoku met één oplossing?",
+        "en": "What is the fewest clues a sudoku with one solution can have?",
+        "herschreven_op": "2026-12-16T20:21:46Z"
       }
     },
     {
@@ -1429,9 +1458,20 @@
         "oordeel": "goedgekeurd",
         "brongetal": "79 cyclists signed up for the race, of whom 60 actually started the race",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina. Niet samen plannen met tour1903-finish.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {

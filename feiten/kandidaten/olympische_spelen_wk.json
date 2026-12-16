@@ -382,8 +382,8 @@
     },
     {
       "id": "ol-amsterdam-stadion",
-      "question_en": "How many seats did the 1928 Olympic Stadium in Amsterdam have when finished?",
-      "question_nl": "Hoeveel plaatsen had het Olympisch Stadion in Amsterdam toen het klaar was?",
+      "question_en": "How many spectators could the Olympic Stadium in Amsterdam hold when it was finished in 1928?",
+      "question_nl": "Hoeveel toeschouwers pasten er in het Olympisch Stadion in Amsterdam toen het in 1928 klaar was?",
       "answer": 31600,
       "unit": "plaatsen",
       "category": "Olympische Spelen",
@@ -406,22 +406,34 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "",
+          "opmerking": "🤔 twijfel",
           "op": "2026-12-16",
-          "stap": "klaar"
+          "stap": "herkeur",
+          "labels": [
+            "herformuleren"
+          ]
         },
-        "definitief": true,
+        "definitief": false,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Klopt: 31.600 plaatsen toen het klaar was.",
-          "op": "2026-12-16T16:20:15Z",
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Bron nu geopend: die geeft voor 1928 vier verschillende getallen (31.600, 33.255, 35.025 en 41.433) en noemt 31.600 zelf 'ergens rond'. Het is dus geen vast getal. Ook waren het geen zitplaatsen: er waren veel staanplaatsen bij. Ik heb de zin wel aangepast (toeschouwers in plaats van plaatsen), voor als je hem toch houdt.",
+          "op": "2026-12-16T20:21:46Z",
           "voor": {
             "oordeel": "goed",
-            "opmerking": "",
-            "labels": []
+            "opmerking": "🤔 twijfel",
+            "labels": [
+              "herformuleren"
+            ]
           }
-        }
+        },
+        "aangepast_op": "2026-12-16T20:21:46Z",
+        "aanpassing": "'plaatsen' werd 'toeschouwers' (er waren ook staanplaatsen); 1928 erbij"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel plaatsen had het Olympisch Stadion in Amsterdam toen het klaar was?",
+        "en": "How many seats did the 1928 Olympic Stadium in Amsterdam have when finished?",
+        "herschreven_op": "2026-12-16T20:21:46Z"
       }
     },
     {

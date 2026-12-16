@@ -17,17 +17,17 @@
       "explanation_en": "Ten digits plus the four arithmetic operators, the decimal point, Num Lock and Enter.",
       "explanation_nl": "Tien cijfers, de vier rekenkundige bewerkingen, het decimaalteken, Num Lock en Enter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On a standard IBM PC keyboard, numpad has 17 keys, including digits 0 to 9, + (addition), - (subtraction), * (multiplication), and / (division) symbols, . (decimal point), Num Lock, and Enter keys.",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal staat letterlijk op de pagina (Wikipedia, Numeric keypad). Iedereen typt op het cijferblok, bijna niemand telt de toetsen: een mooie schatvraag.",
         "gekeurd_op": "2026-12-15",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel opnieuw",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -42,7 +42,11 @@
           }
         },
         "aangepast_op": "2026-12-16T16:50:17Z",
-        "aanpassing": "duidelijker: pc-toetsenbord"
+        "aanpassing": "duidelijker: pc-toetsenbord",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel toetsen heeft het cijferblok van een standaard toetsenbord?",

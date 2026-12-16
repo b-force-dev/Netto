@@ -58,15 +58,37 @@
       "source_url": "https://en.wikipedia.org/wiki/Geography_of_Norway",
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"there are a total of 320,249 islands and islets (239,057 islands and 81,192 islets) along its much-indented coastline\"",
-      "explanation_en": "Most of those islands are small and uninhabited, but together they shape much of Norway's coast.",
-      "explanation_nl": "De meeste van die eilanden zijn klein en onbewoond, maar samen bepalen ze een groot deel van de Noorse kust.",
+      "explanation_en": "Most of those islands are small and uninhabited. On top of that come 81,192 skerries: bare rocks in the sea.",
+      "explanation_nl": "De meeste van die eilanden zijn klein en onbewoond. Daar komen nog 81.192 scheren bij: kale rotsjes in zee.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Vi har 239.057 øyer totalt i Norge og 81.192 skjær.",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De uitleg moet ook de 81.192 skj?r noemen.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. Bron geopend: 239.057 eilanden langs de kust, volgens de Noorse kaartendienst. 'Langs de Noorse kustlijn' moet blijven staan, want zo zegt de bron het. De 81.192 scheren uit de bron staan nu in de uitleg.",
+          "op": "2026-12-16T20:21:46Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -547,9 +569,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Crete has an area of 8,450 km2 (3,260 sq mi) and a coastline of 1,046 km (650 mi).",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-16",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. Bron geopend: 1.046 kilometer staat er twee keer en er staat geen ander getal voor de kust. Wel een zwak punt van elke kustvraag: een kustlijn hangt af van hoe fijn je meet, dus andere bronnen kunnen iets anders geven.",
+          "op": "2026-12-16T20:21:46Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -576,8 +620,8 @@
     },
     {
       "id": "japan-eilanden-2023",
-      "question_en": "How many islands does Japan have in its 2023 count?",
-      "question_nl": "Hoeveel eilanden telt Japan in de telling van 2023?",
+      "question_en": "How many islands does Japan have?",
+      "question_nl": "Hoeveel eilanden telt Japan?",
       "answer": 14125,
       "unit": "eilanden",
       "category": "eilanden en kusten",
@@ -585,15 +629,44 @@
       "source_url": "https://www.gsi.go.jp/kihonjohochousa/pressrelease20230228.html",
       "checked_on": "2026-12-13",
       "evidence_nl": "Geospatial Information Authority of Japan: \"我が国の島を一定の条件のもと数えました。その結果、14,125島となりましたので、お知らせいたします。\"",
-      "explanation_en": "The new count used detailed digital maps, so many small islands were separated that older charts had merged.",
-      "explanation_nl": "De nieuwe telling gebruikte gedetailleerde digitale kaarten, waardoor veel kleine eilanden apart kwamen die oude kaarten hadden samengevoegd.",
+      "explanation_en": "Japan recounted its islands in 2023 using detailed digital maps. Many small islands that older charts had merged now count separately.",
+      "explanation_nl": "Japan telde zijn eilanden in 2023 opnieuw, met gedetailleerde digitale kaarten. Veel kleine eilanden die op oude kaarten waren samengevoegd, tellen nu apart.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "我が国の島を一定の条件のもと数えました。その結果、14,125島となりましたので、お知らせいたします。",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "kan je upaten gwn hoeveel eilanden telt japan?",
+          "op": "2026-12-16",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Aangepast naar 'Hoeveel eilanden telt Japan?'. Dat de telling uit 2023 is, staat nu in de uitleg.",
+          "op": "2026-12-16T20:21:46Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "kan je upaten gwn hoeveel eilanden telt japan?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-16T20:21:46Z",
+        "aanpassing": "'in de telling van 2023' weggehaald"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel eilanden telt Japan in de telling van 2023?",
+        "en": "How many islands does Japan have in its 2023 count?",
+        "herschreven_op": "2026-12-16T20:21:46Z"
       }
     },
     {

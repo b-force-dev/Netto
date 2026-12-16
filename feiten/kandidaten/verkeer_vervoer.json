@@ -519,10 +519,25 @@
         "oordeel": "goedgekeurd",
         "brongetal": "production = 1938–2003, 21,529,464 produced",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Het exacte getal staat in de infobox. De Kever is beroemd, maar het enorme totaal is bijna niet te raden.",
-        "gekeurd_op": "2026-12-13"
-      }
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": true
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "zeeland-bridge-m",

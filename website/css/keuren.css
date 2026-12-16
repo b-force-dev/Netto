@@ -300,7 +300,7 @@ kbd {
   .top { flex-wrap: wrap; padding: 10px 14px; gap: 8px 14px; }
   .today { order: 3; flex-basis: 100%; margin-left: 0; }
   .today-bar { flex: 1; }
-  .store { display: none; }
+  .store, #bellBtn { display: none; }
   .card { padding: 22px 18px; }
   .rate { grid-template-columns: 1fr 1fr; }
   .rate kbd, .labels kbd, .keys { display: none; }
