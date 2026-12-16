@@ -295,7 +295,7 @@
     },
     {
       "id": "oud-nr931",
-      "question_en": "",
+      "question_en": "How many metres high is K2?",
       "question_nl": "Hoeveel meter hoog is de K2?",
       "answer": 8611,
       "unit": "meter",
@@ -320,7 +320,11 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "dubbel met aardrijkskunde_wereld.json/k2-hoogte",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "",
+          "question_nl": "Hoeveel meter hoog is de K2?"
+        }
       }
     },
     {
