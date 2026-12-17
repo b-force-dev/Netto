@@ -17,7 +17,7 @@
       "explanation_en": "A standard Scrabble board has 8 TWS (triple word score) squares among its premium squares.",
       "explanation_nl": "Een standaard Scrabblebord heeft 8 TWS-squares (triple word score) bij de premium squares.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Certain squares are premium squares: eight red triple word score (TWS) squares.",
         "bron_geopend": true,
         "plezier": 4,
@@ -29,7 +29,10 @@
           "reden_a": "Scrabble is herkenbaar, al vraagt dit om kennis van de bordindeling.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een telling op het Scrabblebord voegt weinig toe naast het totale aantal vakjes.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many red triple word score (TWS) squares does a Scrabble set have?",
@@ -245,7 +248,7 @@
       "explanation_en": "The standard Go board has 361 points in total.",
       "explanation_nl": "Het standaard Go-bord heeft in totaal 361 punten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The standard Go board has a 19?19 grid of lines, containing 361 points.",
         "bron_geopend": true,
         "plezier": 3,
@@ -258,7 +261,10 @@
           "reden_a": "Go is een boeiend spel, maar het precieze bordpuntental is niche spelkennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De snijpunten op een Go-bord tellen komt neer op een rekensom.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many points are on a standard Go board?",

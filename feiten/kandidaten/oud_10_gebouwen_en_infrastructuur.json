@@ -24,7 +24,7 @@
       "explanation_nl": "De 94e bovengrondse verdieping draagt nummer 104. (Wikipedia)",
       "explanation_en": "The 94th above-ground storey is numbered 104. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Floor count 94 (+5 below ground)",
         "bron_geopend": true,
         "plezier": 3,
@@ -42,7 +42,10 @@
           "reden_a": "Ik schat vanaf de skyline.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De telling van bovengrondse verdiepingen is minder aansprekend dan die van de Burj Khalifa.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -104,7 +107,7 @@
       "explanation_nl": "De CN Tower in Toronto is 553,3 meter hoog. (Wikipedia)",
       "explanation_en": "Toronto's CN Tower stands 553.3 metres tall. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "553.3-metre-high",
         "bron_geopend": true,
         "plezier": 3,
@@ -117,7 +120,10 @@
           "reden_a": "Ik zie de skyline van Toronto.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron geeft 553,3 meter en het antwoord is afgerond naar 553.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -299,7 +305,7 @@
       "explanation_nl": "Van het traject ligt 37,9 km onder zee. (Wikipedia)",
       "explanation_en": "The undersea section measures 37.9 km. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "37.9 km (23.5 mi) under the sea",
         "bron_geopend": true,
         "plezier": 4,
@@ -316,7 +322,10 @@
           "reden_a": "Ik schat de tijd onder water.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 37,9 kilometer en het antwoord is afgerond naar 38.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -481,7 +490,7 @@
       "explanation_nl": "Het hoogste punt reikt tot 343 meter boven de grond. (Wikipedia)",
       "explanation_en": "The highest point reaches 343 metres above ground. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "343 m (1,125 ft) (max pylon above ground)",
         "bron_geopend": true,
         "plezier": 4,
@@ -498,7 +507,10 @@
           "reden_a": "Ik zie de duizelingwekkende hoogte.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De hoogte van een specifieke brugpijler is een technisch detail.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -673,8 +685,8 @@
     },
     {
       "id": "oud-nr787",
-      "question_en": "How many metres tall is Christ the Redeemer in Rio de Janeiro without its pedestal?",
-      "question_nl": "Hoeveel meter hoog is het Christusbeeld in Rio de Janeiro zonder sokkel?",
+      "question_en": "How tall is Christ the Redeemer in Rio de Janeiro without its pedestal?",
+      "question_nl": "Hoe hoog is het Christusbeeld in Rio de Janeiro zonder sokkel?",
       "answer": 30,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -711,7 +723,13 @@
           "reden_a": "Het Christusbeeld is bekend en de hoogte zonder sokkel is een concrete schatting.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is het Christusbeeld in Rio de Janeiro zonder sokkel?",
+        "en": "How many metres tall is Christ the Redeemer in Rio de Janeiro without its pedestal?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -841,7 +859,7 @@
       "explanation_nl": "De architectonische hoogte bedraagt 828 meter. (Wikipedia)",
       "explanation_en": "The architectural height is 828 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "828 meter",
         "bron_geopend": true,
         "plezier": 4,
@@ -854,7 +872,10 @@
           "reden_a": "De Burj Khalifa is een bekend hoogterecord en de hoogte is een leuke schatting.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Dezelfde wolkenkrabber komt al terug in de beter te schatten verdiepingsvraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1109,7 +1130,7 @@
       "explanation_nl": "De wolkenkrabber telt 102 verdiepingen. (Wikipedia)",
       "explanation_en": "The skyscraper has 102 floors. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "102 verdiepingen",
         "bron_geopend": true,
         "plezier": 4,
@@ -1122,7 +1143,10 @@
           "reden_a": "Een iconische wolkenkrabber en zijn aantal verdiepingen zijn makkelijk voor te stellen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een verdiepingsvraag voegt weinig toe naast de Burj Khalifa.",
+        "opgeruimd_op": "2026-12-17"
       }
     }
   ]

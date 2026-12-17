@@ -17,7 +17,7 @@
       "explanation_en": "Linh Mai weighed 140 kilograms at birth, within the Smithsonian's stated range for newborn Asian elephants.",
       "explanation_nl": "Linh Mai woog bij de geboorte 140 kilo, binnen de bandbreedte die het Smithsonian noemt voor pasgeboren Aziatische olifanten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Newborn Asian elephants weigh between 150 and 350 pounds (68 to 158 kilograms). Linh Mai weighed 308 pounds (140 kilograms) and measured 38.5 inches tall at birth.",
         "bron_geopend": true,
         "plezier": 4,
@@ -29,7 +29,10 @@
           "reden_a": "Een pasgeboren olifant is vertederend, maar het precieze gewicht is lastig te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het geboortegewicht van één specifiek kalf is willekeurig binnen een brede bandbreedte.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -113,8 +116,8 @@
     },
     {
       "id": "giraf-tong",
-      "question_en": "How many centimetres long can a giraffe's tongue grow?",
-      "question_nl": "Hoeveel centimeter lang kan de tong van een giraf worden?",
+      "question_en": "How long can a giraffe’s tongue grow?",
+      "question_nl": "Hoe lang kan de tong van een giraf worden?",
       "answer": 45,
       "unit": "cm",
       "category": "dieren",
@@ -137,13 +140,24 @@
           "reden_a": "Een lange giraffentong is een leuk en goed visualiseerbaar dierfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt de tong vergelijken met je onderarm en de lengte verrast."
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter lang kan de tong van een giraf worden?",
+        "en": "How many centimetres long can a giraffe's tongue grow?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "giraf-voedsel",
-      "question_en": "How many kilograms of food can an adult male giraffe eat daily?",
-      "question_nl": "Hoeveel kilo voedsel kan een volwassen mannetjesgiraf per dag eten?",
+      "question_en": "How much food can an adult male giraffe eat in a day?",
+      "question_nl": "Hoeveel kan een volwassen mannetjesgiraf per dag eten?",
       "answer": 34,
       "unit": "kg per dag",
       "category": "dieren",
@@ -166,13 +180,19 @@
           "reden_a": "Ik zie stapels bladeren.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilo voedsel kan een volwassen mannetjesgiraf per dag eten?",
+        "en": "How many kilograms of food can an adult male giraffe eat daily?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "blauwe-vinvis-duikduur",
-      "question_en": "How many minutes did the longest recorded blue whale dive last?",
-      "question_nl": "Hoeveel minuten duurde de langste gemeten duik van een blauwe vinvis?",
+      "question_en": "How long was the longest recorded blue whale dive?",
+      "question_nl": "Hoe lang duurde de langste gemeten duik van een blauwe vinvis?",
       "answer": 36,
       "unit": "minuten",
       "category": "dieren",
@@ -195,17 +215,19 @@
           "reden_a": "Een indrukwekkend dier en een antwoord dat ik graag wil weten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord."
       },
       "vorige_vraag": {
-        "nl": "Hoe lang duurde de langste gedocumenteerde duik van een blauwe vinvis?",
-        "herschreven_op": "2026-12-15"
+        "nl": "Hoeveel minuten duurde de langste gemeten duik van een blauwe vinvis?",
+        "en": "How many minutes did the longest recorded blue whale dive last?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "giraf-slaap",
-      "question_en": "How many minutes does a giraffe usually sleep standing at a time?",
-      "question_nl": "Hoeveel minuten slaapt een giraf meestal staand achter elkaar?",
+      "question_en": "How long does a giraffe usually sleep at a time while standing?",
+      "question_nl": "Hoe lang slaapt een giraf meestal achter elkaar als hij staat?",
       "answer": 10,
       "unit": "minuten",
       "category": "dieren",
@@ -228,7 +250,13 @@
           "reden_a": "Een giraffe die maar minuten achter elkaar slaapt is een verrassend dierfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De slaaphouding en de duur per keer natuurlijker verwoord."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel minuten slaapt een giraf meestal staand achter elkaar?",
+        "en": "How many minutes does a giraffe usually sleep standing at a time?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -373,7 +401,12 @@
           "reden_a": "Vijf ogen op een bij vertel ik door.",
           "reden_b": "Ik wil meteen weten waar die drie extra ogen zitten."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Iedereen denkt eerst aan de twee grote ogen en mist de drie kleine."
+        }
       }
     },
     {
@@ -412,7 +445,7 @@
       "explanation_en": "The source notes that this weight was later reported for Sampson.",
       "explanation_nl": "De bron vermeldt dat dit gewicht later over Sampson werd gemeld.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "This horse, foaled in 1846, measured 21.25 hands or 2.19 m (7 ft 2.5 in) in 1850 and was later said to have weighed 1,524 kg (3,359 lb).",
         "bron_geopend": true,
         "plezier": 5,
@@ -424,7 +457,10 @@
           "reden_a": "Een paard zo zwaar als een auto vertel ik door.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron noemt een gemeld gewicht en bevestigt geen gemeten gewichtsrecord.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilo zou het Shire-paard Sampson later hebben gewogen?",
@@ -539,8 +575,8 @@
     },
     {
       "id": "kat-grootste-nest",
-      "question_en": "How many kittens were born in the largest recorded domestic-cat litter?",
-      "question_nl": "Hoeveel kittens werden geboren in het grootste geregistreerde nest huiskatten?",
+      "question_en": "How many kittens were in the largest recorded litter of domestic cats?",
+      "question_nl": "Hoeveel kittens kreeg een huiskat in het grootste nest ooit?",
       "answer": 19,
       "unit": "kittens",
       "category": "dieren",
@@ -563,7 +599,18 @@
           "reden_a": "Negentien kittens in één nest is een schattig en verrassend record.",
           "reden_b": "Negentien kittens in ??n nest is ongelooflijk."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De omslachtige omschrijving van het nest vereenvoudigd.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een gewoon nestje geeft houvast en negentien kittens verrast."
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kittens werden geboren in het grootste geregistreerde nest huiskatten?",
+        "en": "How many kittens were born in the largest recorded domestic-cat litter?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
