@@ -455,7 +455,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Number of locations 31,981",
         "bron_geopend": true,
         "plezier": 3,
@@ -473,7 +473,10 @@
           "reden_a": "Een actuele restauranttelling is bedrijfsstatistiek die snel veroudert.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het aantal vestigingen van nog een fastfoodketen herhaalt de McDonald’s-vraag.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "KFC telde in 2025 wereldwijd 31.981 vestigingen. (Bron: Wikipedia.)",
       "explanation_en": "KFC had 31,981 locations worldwide in 2025. (Source: Wikipedia.)"

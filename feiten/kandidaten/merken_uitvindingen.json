@@ -17,7 +17,7 @@
       "explanation_en": "The count comes from a mathematical analysis; most combinations are irregular stacks, not neat walls.",
       "explanation_nl": "Het getal komt uit een wiskundige analyse; de meeste combinaties zijn rommelige stapels, geen nette muurtjes.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Six bricks of 2×4 studs can be combined in 915,103,765 ways.",
         "bron_geopend": true,
         "plezier": 5,
@@ -29,13 +29,16 @@
           "reden_a": "Bijna een miljard met zes blokjes vertel ik door.",
           "reden_b": "Zo veel mogelijkheden met zes steentjes had ik nooit bedacht."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal combinaties is een wiskundig telprobleem dat afhangt van de spelregels.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "playmobil-hoogte",
-      "question_en": "How many millimetres tall is a classic Playmobil figure?",
-      "question_nl": "Hoeveel millimeter is een klassiek Playmobil-poppetje hoog?",
+      "question_en": "How tall is a classic Playmobil figure?",
+      "question_nl": "Hoe groot is een klassiek Playmobil-poppetje?",
       "answer": 75,
       "unit": "mm",
       "category": "speelgoed",
@@ -58,7 +61,13 @@
           "reden_a": "Ik zie het poppetje zo voor me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel millimeter is een klassiek Playmobil-poppetje hoog?",
+        "en": "How many millimetres tall is a classic Playmobil figure?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -97,7 +106,7 @@
       "explanation_en": "Standard CDs were later extended to 80 minutes by packing the data tracks closer.",
       "explanation_nl": "Standaard-cd's werden later uitgebreid naar 80 minuten door de datasporen dichter op elkaar te zetten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Standard CDs have a diameter of 120 mm (4.7 in) and typically hold up to 74 minutes of audio.",
         "bron_geopend": true,
         "plezier": 4,
@@ -109,7 +118,10 @@
           "reden_a": "De CD is nostalgisch, al is de standaardduur vooral productkennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zowel cd’s van 74 als van 80 minuten zijn gangbaar.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -144,7 +156,7 @@
     {
       "id": "piano-zwarte-toetsen",
       "question_en": "How many black keys does a standard piano have?",
-      "question_nl": "Hoeveel zwarte toetsen heeft een standaard piano?",
+      "question_nl": "Hoeveel zwarte toetsen heeft een standaardpiano?",
       "answer": 36,
       "unit": "toetsen",
       "category": "muziek",
@@ -167,7 +179,13 @@
           "reden_a": "Ik tel groepjes van twee en drie.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "aanpassing": "De samenstelling standaardpiano aaneengeschreven."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel zwarte toetsen heeft een standaard piano?",
+        "en": "How many black keys does a standard piano have?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -184,7 +202,7 @@
       "explanation_en": "The 4004, released in 1971, put 2,300 transistors on a single chip.",
       "explanation_nl": "De 4004 kwam in 1971 uit en had 2.300 transistors op één chip.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Together, these innovations doubled the circuit density, and thus halved cost, allowing a single chip to contain 2,300 transistors.",
         "bron_geopend": true,
         "plezier": 3,
@@ -196,7 +214,10 @@
           "reden_a": "Een vroege microprocessor is een leuke technologiegeschiedenisvraag met een verrassend klein getal.",
           "reden_b": "Ik mis een vergelijking met een moderne chip."
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal transistors op een specifieke chip vraagt vakkennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -242,7 +263,7 @@
       "explanation_en": "ENIAC used 18,000 vacuum tubes, weighed about 27 tonnes and filled a large room.",
       "explanation_nl": "ENIAC gebruikte 18.000 buizen, woog zo'n 27 ton en vulde een flinke zaal.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "By the end of its operation in 1955, ENIAC contained 18,000 vacuum tubes.",
         "bron_geopend": true,
         "plezier": 4,
@@ -254,7 +275,10 @@
           "reden_a": "Tienduizenden vacuümbuizen in een vroege computer vormen een leuk technisch beeld.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal buizen in deze vroege computer is een technisch detail zonder schaal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -271,7 +295,7 @@
       "explanation_en": "The adhesive was found in 1968; the yellow notes reached US shops in 1980 and Europe a year later.",
       "explanation_nl": "De lijm werd in 1968 ontdekt; in 1980 lagen de briefjes in Amerikaanse winkels, een jaar later in Europa.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Post-its were launched across the United States in 1980.",
         "bron_geopend": true,
         "plezier": 4,
@@ -283,13 +307,16 @@
           "reden_a": "Ik herinner me die gele briefjes overal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het Amerikaanse introductiejaar van Post-its is weinig verrassend.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "coca-cola-flesje",
-      "question_en": "In what year did the Coca-Cola contour bottle appear?",
-      "question_nl": "In welk jaar verscheen het contoufflesje van Coca-Cola?",
+      "question_en": "In what year did Coca-Cola’s distinctive curved bottle appear?",
+      "question_nl": "In welk jaar verscheen het bekende getailleerde Coca-Cola-flesje?",
       "answer": 1915,
       "unit": "jaar",
       "category": "eten en drinken",
@@ -312,7 +339,13 @@
           "reden_a": "De herkenbare contourfles heeft een interessant ontstaansjaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De typefout hersteld en de flesvorm herkenbaar beschreven."
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar verscheen het contoufflesje van Coca-Cola?",
+        "en": "In what year did the Coca-Cola contour bottle appear?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -329,7 +362,7 @@
       "explanation_en": "Enric Bernat founded the Spanish lollipop brand in 1958.",
       "explanation_nl": "Enric Bernat richtte het Spaanse lollymerk in 1958 op.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Chupa Chups is een Spaans lollymerk, dat in 1958 is opgericht door de zakenman Enric Bernat.",
         "bron_geopend": true,
         "plezier": 3,
@@ -341,7 +374,10 @@
           "reden_a": "Een herkenbaar snoepmerk, maar het oprichtingsjaar is een standaard weetje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het oprichtingsjaar van een lollymerk is een kaal merkfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -449,7 +485,7 @@
       "explanation_en": "Richard James demonstrated the Slinky at Gimbels in Philadelphia on 27 November 1945.",
       "explanation_nl": "Richard James toonde de Slinky op 27 november 1945 bij Gimbels in Philadelphia.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Slinky is a helical spring toy invented and developed by American naval engineer Richard T. James in 1943 and successfully demonstrated at Gimbels department store in Philadelphia on November 27, 1945.",
         "bron_geopend": true,
         "plezier": 4,
@@ -461,7 +497,10 @@
           "reden_a": "De Slinky is herkenbaar speelgoed en het demonstratiejaar is een leuk weetje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De eerste demonstratie van dit speelgoed is een obscure mijlpaal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -478,7 +517,7 @@
       "explanation_en": "The chocolate ball is divided into twenty segments like a real orange.",
       "explanation_nl": "De chocoladebol is in twintig stukjes verdeeld, net als een echte sinaasappel.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Terry's Chocolate Orange comprises an orange-shaped ball of chocolate mixed with orange oil, divided into twenty segments, similar to a real orange.",
         "bron_geopend": true,
         "plezier": 4,
@@ -490,7 +529,10 @@
           "reden_a": "Ik denk aan sinaasappelpartjes.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Dit specifieke Britse chocoladeproduct biedt internationaal te weinig houvast.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -619,7 +661,7 @@
       "explanation_en": "Gerard Philips and his father started in Eindhoven in 1891 making incandescent bulbs.",
       "explanation_nl": "Gerard Philips en zijn vader begonnen in 1891 in Eindhoven met gloeilampen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The company was founded in Eindhoven in 1891 by Gerard Philips and his father Frederik Philips to manufacture incandescent light bulbs.",
         "bron_geopend": true,
         "plezier": 3,
@@ -631,7 +673,10 @@
           "reden_a": "Philips is herkenbaar, maar het startjaar van de lampenproductie is nogal bedrijfsniche.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het productiejaar van één lampenmerk is weinig onderscheidend.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -648,7 +693,7 @@
       "explanation_en": "The high-density 3½-inch floppy holds 1,440 KB, sold as '1.44 MB'.",
       "explanation_nl": "De 3,5-inch diskette met hoge dichtheid bevat 1.440 kB, verkocht als '1,44 MB'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "3½-inch HD ... 1,440 KB (512 bytes sectors, 18 sectors/track, 160 tracks)\".",
         "bron_geopend": true,
         "plezier": 3,
@@ -660,7 +705,10 @@
           "reden_a": "Een nostalgisch geheugensteuntje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De opslagcapaciteit van dit disketteformaat is een technisch weetje.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -689,7 +737,12 @@
           "reden_a": "Ik vergelijk met een gewoon rolletje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een oud fotorolletje biedt houvast en honderd opnamen is onverwacht veel."
+        }
       }
     },
     {
@@ -706,7 +759,7 @@
       "explanation_en": "George Blaisdell founded Zippo in Bradford, Pennsylvania.",
       "explanation_nl": "George Blaisdell richtte Zippo op in Bradford, Pennsylvania.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Since the company's inception in 1932, Zippo lighters have been primarily manufactured in the United States.",
         "bron_geopend": true,
         "plezier": 3,
@@ -718,7 +771,10 @@
           "reden_a": "Zippo is herkenbaar, maar de oprichtingsdatum is een los merkfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het oprichtingsjaar van een aanstekermerk nodigt nauwelijks uit tot schatten.",
+        "opgeruimd_op": "2026-12-17"
       }
     }
   ],

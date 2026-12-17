@@ -564,7 +564,7 @@
         "oude_waarschuwing": "geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "42,195 km",
         "bron_geopend": true,
         "plezier": 3,
@@ -576,7 +576,10 @@
           "reden_a": "Een bekend sportfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De exacte marathonafstand is een vast sportfeit dat je kent of opzoekt.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De marathonafstand is 42,195 kilometer, oftewel 42.195 meter. (nl.wikipedia.org)",
       "explanation_en": "A marathon covers 42.195 kilometres, or 42,195 metres. (nl.wikipedia.org)"
@@ -602,7 +605,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "record ten Australian Open titles",
         "bron_geopend": true,
         "plezier": 3,
@@ -618,7 +621,10 @@
           "reden_a": "Djokovic is bekend, maar het aantal titels is een vrij voorspelbare sportstatistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het aantal titels op één toernooi tot een willekeurige peildatum is fantrivia.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Djokovic won tien keer het enkelspel in Melbourne. (en.wikipedia.org)",
       "explanation_en": "Djokovic won ten singles titles in Melbourne. (en.wikipedia.org)"
@@ -674,7 +680,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Netherlands 102 ( 50 )",
         "bron_geopend": true,
         "plezier": 3,
@@ -690,7 +696,10 @@
           "reden_a": "Een doelpuntentotaal van een Nederlandse speler is lokaal en droge sportstatistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het doelpuntentotaal van één Nederlandse international is vooral voor fans.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Van Persie scoorde 50 keer in 102 interlands. (en.wikipedia.org)",
       "explanation_en": "Van Persie scored 50 goals in 102 international appearances. (en.wikipedia.org)"
@@ -716,7 +725,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "vijftien officieel erkende Elfstedentochten van de 20e eeuw",
         "bron_geopend": true,
         "plezier": 3,
@@ -733,7 +742,10 @@
           "reden_a": "De Elfstedentocht is erg Nederlands en het precieze aantal voelt als quizkennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Deze Nederlandse schaatswedstrijd mist voor buitenlandse spelers een duidelijke ingang.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "In de twintigste eeuw kon de tocht maar vijftien keer doorgaan. (nl.wikipedia.org)",
       "explanation_en": "The skating race could be held just 15 times in the 20th century. (nl.wikipedia.org)"
@@ -1003,7 +1015,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In 2024, they won a record-extending 15th Champions League title",
         "bron_geopend": true,
         "plezier": 3,
@@ -1015,7 +1027,10 @@
           "reden_a": "Ik ken hun reputatie.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De titeltelling tot eind 2024 is vooral iets voor voetbalfans.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "In 2024 behaalde Real Madrid de vijftiende titel. (en.wikipedia.org)",
       "explanation_en": "Real Madrid won its 15th title in 2024. (en.wikipedia.org)"

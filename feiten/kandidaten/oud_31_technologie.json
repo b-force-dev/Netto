@@ -95,7 +95,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "December 3, 1994",
         "bron_geopend": true,
         "plezier": 4,
@@ -108,7 +108,10 @@
           "reden_a": "PlayStation is wereldwijd herkenbaar en de generatiegeschiedenis helpt bij schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een introductiejaar van een spelcomputer voegt weinig toe.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De eerste PlayStation verscheen op 3 december 1994 in Japan. (en.wikipedia.org)",
       "explanation_en": "The first PlayStation launched in Japan on 3 December 1994. (en.wikipedia.org)"
@@ -399,7 +402,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Rond 1450",
         "bron_geopend": true,
         "plezier": 4,
@@ -416,7 +419,10 @@
           "reden_a": "De introductie van losse drukletters in Europa is een grote technologische verandering.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron zegt rond 1450 en geeft geen vast beginjaar.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De bron plaatst het eerste Europese gebruik rond 1450 in Zuid-Duitsland. (nl.wikipedia.org)",
       "explanation_en": "The source places early European use around 1450 in southern Germany. (nl.wikipedia.org)"
@@ -477,7 +483,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "June 29, 2007",
         "bron_geopend": true,
         "plezier": 4,
@@ -491,7 +497,10 @@
           "reden_a": "De eerste iPhone is een herkenbare technologische mijlpaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het jaartal staat al in de vraag over de introductieprijs van de iPhone.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De eerste iPhone verscheen op 29 juni 2007. (en.wikipedia.org)",
       "explanation_en": "The first iPhone went on sale on 29 June 2007. (en.wikipedia.org)"
@@ -535,7 +544,12 @@
           "reden_a": "De eerste digitale camera is een herkenbare technologische doorbraak.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De eerste digitale camera blijkt veel ouder dan de meeste spelers verwachten."
+        }
       },
       "explanation_nl": "Steven Sasson bouwde de zelfstandige digitale camera in 1975 bij Kodak. (en.wikipedia.org)",
       "explanation_en": "Steven Sasson built the self-contained digital camera at Kodak in 1975. (en.wikipedia.org)"
@@ -782,7 +796,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "over 1.5 million kilometers",
         "bron_geopend": true,
         "plezier": 4,
@@ -802,7 +816,10 @@
           "reden_a": "De enorme afstand maakt indruk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron vermeldt meer dan 1,5 miljoen kilometer en geeft geen exact totaal.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "TeleGeography schat de actieve kabellengte begin 2026 op ruim 1,5 miljoen km. (www2.telegeography.com)",
       "explanation_en": "TeleGeography estimates over 1.5 million km of active cables in early 2026. (www2.telegeography.com)"

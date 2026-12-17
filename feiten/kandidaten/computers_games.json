@@ -27,8 +27,8 @@
     },
     {
       "id": "gameboy-gewicht",
-      "question_en": "How much does the original Game Boy weigh, in grams?",
-      "question_nl": "Hoeveel gram weegt de originele Game Boy?",
+      "question_en": "How much does the original Game Boy weigh?",
+      "question_nl": "Hoe zwaar is de originele Game Boy?",
       "answer": 220,
       "unit": "gram",
       "category": "Games",
@@ -51,7 +51,13 @@
           "reden_a": "Nostalgisch voor veel spelers en gewicht is goed te benaderen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel gram weegt de originele Game Boy?",
+        "en": "How much does the original Game Boy weigh, in grams?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -122,8 +128,8 @@
     },
     {
       "id": "iphone-gewicht",
-      "question_en": "How much did the very first iPhone weigh, in grams?",
-      "question_nl": "Hoeveel gram woog de allereerste iPhone?",
+      "question_en": "How much did the very first iPhone weigh?",
+      "question_nl": "Hoe zwaar was de allereerste iPhone?",
       "answer": 135,
       "unit": "gram",
       "category": "Telefoons",
@@ -146,7 +152,13 @@
           "reden_a": "Ik vergelijk met mijn mobiel.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel gram woog de allereerste iPhone?",
+        "en": "How much did the very first iPhone weigh, in grams?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -306,8 +318,8 @@
     },
     {
       "id": "windows95-floppies",
-      "question_en": "How many floppy disks did the retail floppy version of Windows 95 need?",
-      "question_nl": "Hoeveel floppy's telde de floppy-versie van Windows 95?",
+      "question_en": "How many floppy disks came in the retail diskette edition of Windows 95?",
+      "question_nl": "Op hoeveel diskettes werd Windows 95 in de winkel verkocht?",
       "answer": 13,
       "unit": "floppy's",
       "category": "Computers",
@@ -330,7 +342,18 @@
           "reden_a": "Windows 95 op floppy's roept nostalgie op en het aantal schijven is leuk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De winkelversie in beide talen benoemd en de herhaling geschrapt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De stapel diskettes maakt de omvang van een vertrouwd programma tastbaar."
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel floppy's telde de floppy-versie van Windows 95?",
+        "en": "How many floppy disks did the retail floppy version of Windows 95 need?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -611,7 +634,12 @@
           "reden_a": "Dat Nintendo al in de negentiende eeuw begon is een verrassende gamegeschiedenis-onthulling.",
           "reden_b": "Nintendo in de negentiende eeuw is een prachtige verrassing."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Nintendo blijkt al een eeuw voor de Game Boy te zijn opgericht."
+        }
       }
     },
     {
@@ -628,7 +656,7 @@
       "explanation_en": "It first came out on 10 December 1993.",
       "explanation_nl": "Het verscheen voor het eerst op 10 december 1993.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "released = December 10, 1993",
         "bron_geopend": true,
         "plezier": 3,
@@ -640,7 +668,10 @@
           "reden_a": "Ik denk aan oude computers.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het verschijningsjaar van Doom is vooral kennis voor fans.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

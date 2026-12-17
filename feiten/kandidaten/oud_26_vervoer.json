@@ -414,7 +414,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "gemiddeld 1065 kilometer",
         "bron_geopend": true,
         "plezier": 4,
@@ -427,7 +427,10 @@
           "reden_a": "Ik reken mijn eigen fietsweek om.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De leeftijdsgrens en het peiljaar maken dit een erg specifieke Nederlandse statistiek.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De gemiddelde afstand was 1.065 km in 96 uur. (cbs.nl)",
       "explanation_en": "The average distance was 1,065 km in 96 hours. (cbs.nl)"
@@ -814,8 +817,8 @@
     },
     {
       "id": "oud-nr1180",
-      "question_en": "How many thousands of kilometres of cycle paths are there in the Netherlands?",
-      "question_nl": "Hoeveel duizend kilometer fietspad heeft Nederland?",
+      "question_en": "What is the total length of all cycle paths in the Netherlands?",
+      "question_nl": "Hoe lang zijn alle fietspaden in Nederland samen?",
       "answer": 35,
       "unit": "duizend kilometer",
       "category": "Vervoer",
@@ -852,10 +855,16 @@
           "reden_a": "Ik vergelijk met de omtrek van de aarde.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord."
       },
       "explanation_nl": "Het netwerk beslaat zo’n 35.000 km aan fietspaden. (en.wikipedia.org)",
-      "explanation_en": "The network includes about 35,000 km of cycle paths. (en.wikipedia.org)"
+      "explanation_en": "The network includes about 35,000 km of cycle paths. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel duizend kilometer fietspad heeft Nederland?",
+        "en": "How many thousands of kilometres of cycle paths are there in the Netherlands?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr1181",
