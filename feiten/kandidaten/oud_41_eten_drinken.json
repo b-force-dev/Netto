@@ -57,14 +57,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "35 g in a 330 ml can",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Markt en variant vastgelegd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel gram suiker zit er in een blikje Coca-Cola van 330 ml?",
           "question_en": "How many grams of sugar is there in a can of Coca-Cola of 330 ml?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik denk aan suikerklontjes.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Coca-Cola vermeldt 35 gram per blikje van 330 ml in Nigeria. (Bron: coca-cola.com.)",
       "explanation_en": "Coca-Cola lists 35 grams per 330 ml can in Nigeria. (Source: coca-cola.com.)"
@@ -122,10 +129,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "the Big Mac has 580 kcal",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Duidelijke vraag. Porties verschillen per land.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Net als de Big Mac calorieën elders is dit droge menu-informatie.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "De Amerikaanse Big Mac levert 580 kcal. (Bron: Wikipedia.)",
       "explanation_en": "The US Big Mac provides 580 kcal. (Source: Wikipedia.)"
@@ -186,7 +200,13 @@
           }
         },
         "aangepast_op": "2026-12-16T21:54:45Z",
-        "aanpassing": "zin korter, 'Amerikaanse' naar de uitleg"
+        "aanpassing": "zin korter, 'Amerikaanse' naar de uitleg",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik denk aan de burgers.",
+          "reden_b": ""
+        }
       },
       "explanation_nl": "Dit is de Amerikaanse Big Mac; in andere landen scheelt het een paar gram.",
       "explanation_en": "This is the US Big Mac; in other countries it differs by a few grams.",
@@ -223,7 +243,14 @@
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Een jaarverbruik is lastig uit losse porties af te leiden.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "Rundvleesconsumptie per persoon is droge en regionaal specifieke statistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Het jaarverslag vermeldt 50,2 kg per inwoner, afgerond 50 kg. (Bron: magyp.gob.ar.)",
       "explanation_en": "The annual report gives 50.2 kg per person, rounded to 50 kg. (Source: magyp.gob.ar.)"
@@ -378,14 +405,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "39 grams of sugar",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Onjuiste afronding en Amerikaanse maateenheid verwijderd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel gram suiker zit er in een Amerikaans blikje Coca-Cola van 355 ml?",
           "question_en": "How many grams of sugar is there in a can of Coca-Cola of 12 ounces (355 ml) rounded to the nearest ten?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "Een suikergehalte in een frisdrank is droge voedingslabelinformatie.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Een Amerikaans blikje van 355 ml bevat 39 gram suiker. (Bron: Wikipedia.)",
       "explanation_en": "A US 355 ml can contains 39 grams of sugar. (Source: Wikipedia.)"
@@ -545,10 +579,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Total 41,822",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Duidelijke vraag. De keten heeft zeer uiteenlopende aantallen vestigingen per land.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "Het aantal filialen is een droge bedrijfsstatistiek die snel veroudert.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "McDonald’s telde eind 2023 wereldwijd 41.822 restaurants. (Bron: corporate.mcdonalds.com.)",
       "explanation_en": "McDonald’s counted 41,822 restaurants worldwide at the end of 2023. (Source: corporate.mcdonalds.com.)"

@@ -60,14 +60,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "55 to 90 kg",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many pounds does an adult male kangaroo weigh rounded to the nearest ten?",
           "question_nl": "Hoeveel kilogram weegt een volwassen mannelijke rode reuzenkangoeroe maximaal?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Zo zwaar als een mens verrast me.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Voor mannetjes ligt het gebruikelijke bereik tussen 55 en 90 kg. (en.wikipedia.org)",
       "explanation_en": "Males typically weigh 55 to 90 kg. (en.wikipedia.org)"
@@ -264,10 +271,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "1600 - 2000 kg",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een neushoorn is indrukwekkend, maar het maximumgewicht is moeilijk te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "EAZA geeft voor vrouwtjes een gewichtsbereik van 1.600 tot 2.000 kg. (eazawebsite-prod.s3.nl-ams.scw.cloud)",
       "explanation_en": "EAZA gives a weight range of 1,600 to 2,000 kg for females. (eazawebsite-prod.s3.nl-ams.scw.cloud)"
@@ -367,7 +381,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "150 to 190 cm",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -376,7 +390,14 @@
           "answer": 170,
           "unit": ""
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Zo'n vogel kijkt me recht aan.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "uitleg_of_foto": true,
       "explanation_nl": "De grootste emoes bereiken een hoogte van 190 cm. (en.wikipedia.org)",
@@ -414,7 +435,14 @@
           "answer": 80,
           "unit": ""
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een sprintende leeuw is boeiend, maar topsnelheden van dieren blijven lastig te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Bij een leeuw werd 74,1 km/u gemeten, afgerond 74 km/u. (en.wikipedia.org)",
       "explanation_en": "A lion was recorded at 74.1 km/h, which rounds to 74 km/h. (en.wikipedia.org)"
@@ -439,7 +467,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "eight legs of a spider",
         "bron_geopend": true,
         "plezier": 3,
@@ -450,12 +478,18 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "oke",
+          "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "klaar"
+          "stap": "af"
         },
-        "definitief": true
+        "definitief": false,
+        "speler": {
+          "a": 2,
+          "b": 1,
+          "reden_a": "Hoeveel poten een spin heeft is te makkelijk en voelt als toetsvraag.",
+          "reden_b": "Hier valt voor mij niets te schatten."
+        }
       },
       "explanation_nl": "Spinnen hebben acht poten en insecten zes. (en.wikipedia.org)",
       "explanation_en": "Spiders have eight legs and insects have six. (en.wikipedia.org)"
@@ -618,7 +652,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "weighs from 9.3 to 18 kg",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -627,7 +661,14 @@
           "answer": 15,
           "unit": ""
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik stel me een flinke pingu?n voor.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "uitleg_of_foto": true,
       "explanation_nl": "Het normale bereik is 9,3 tot 18 kg. Vóór de rui kan het gewicht hoger zijn. (en.wikipedia.org)",

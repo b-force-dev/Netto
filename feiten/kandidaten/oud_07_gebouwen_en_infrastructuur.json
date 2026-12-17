@@ -62,14 +62,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "2,460 metres",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters long is the Millauviaduct in France?",
           "question_nl": "Hoeveel meter lang is het Millauviaduct in Frankrijk?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Het Millauviaduct is spectaculair en zijn lengte is goed te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -98,14 +105,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "height of Taipei 101 as 508 m",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many metres tall is Taipei 101?",
           "question_nl": "Hoeveel meter hoog is Taipei 101?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Taipei 101 is een bekend hoog gebouw en de hoogte is goed voorstelbaar.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -226,11 +240,18 @@
         "oordeel": "goedgekeurd",
         "brongetal": "35 bathrooms",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Engelstalige bron bevestigt badkamers in plaats van toiletten.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/White_House",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De hoeveelheid badkamers in het Witte Huis is een verrassend maar wat droog detail.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       }
     },
     {
@@ -255,10 +276,10 @@
       "explanation_nl": "De tunnel is 6.600 meter lang. (Wikipedia)",
       "explanation_en": "The tunnel is 6,600 metres long. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Lengte totaal 6600 m",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Volledige meterlengte gebruikt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -267,7 +288,18 @@
           "answer": 6
         },
         "alleen_nl": true,
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een lokale tunnellengte zegt me weinig.",
+          "reden_b": "Zonder lokale kennis blijft deze tunnel een gok."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Een lokale tunnellengte zegt me weinig. / B: Zonder lokale kennis blijft deze tunnel een gok.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De lengte van deze Nederlandse tunnel vraagt lokale kennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -303,7 +335,14 @@
           "question_nl": "Hoeveel meter hoog is de Euromast vanaf de grond tot de top van de Space Tower?"
         },
         "alleen_nl": true,
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een herkenbaar gebouw met een aardig voorstelbare hoogte.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -363,7 +402,13 @@
           }
         },
         "aangepast_op": "2026-12-16T21:54:45Z",
-        "aanpassing": "zin korter gemaakt"
+        "aanpassing": "zin korter gemaakt",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Christus de Verlosser is herkenbaar; met sokkel vormt dit een duidelijke vergelijking.",
+          "reden_b": ""
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is het Christusbeeld in Rio de Janeiro inclusief sokkel?",
@@ -432,7 +477,14 @@
         "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "Een kathedraal die eeuwenlang gebouwd werd is een verrassend historisch verhaal.",
+          "reden_b": "Zes eeuwen bouwen is een geweldig verhaal."
+        },
+        "plezier_voor_spelers": 5
       }
     },
     {
@@ -458,10 +510,10 @@
       "explanation_nl": "De totale lengte is 226,5 km, waarvan 200,9 km voor reizigersvervoer. (Wikipedia)",
       "explanation_en": "The total length is 226.5 km, including 200.9 km in passenger service. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "226.5 km (140.7 mi) total",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Totale lengte gespecificeerd en decimaal afgerond.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -469,7 +521,18 @@
           "question_nl": "Hoeveel kilometer lang is het metronet van Mexico-Stad?",
           "answer": 226
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "De totale metrolengte van Mexico-Stad is een abstract en weinig herkenbaar netwerkcijfer.",
+          "reden_b": "Ik ken dat metronet onvoldoende."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: De totale metrolengte van Mexico-Stad is een abstract en weinig herkenbaar netwerkcijfer. / B: Ik ken dat metronet onvoldoende.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De totale lengte van dit metronet is zonder beeld van de lijnen een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -499,10 +562,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "96.3 m",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik zie die Londense toren voor me.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -533,7 +603,14 @@
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een herkenbaar gebouw en een verrassend concrete fysieke uitdaging.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -632,14 +709,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "five years after construction had begun",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Jaartallen gaven het antwoord weg.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many years separate the start of Hagia Sophia’s construction in 532 from its completion in 537?",
           "question_nl": "Hoeveel jaar liggen tussen de bouwstart van de Hagia Sophia in 532 en de voltooiing in 537?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Zo'n gebouw in vijf jaar verbaast me.",
+          "reden_b": "Zo'n enorm gebouw in vijf jaar verbaast me."
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -667,14 +751,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "50.46-kilometre",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres is the Channel Tunnel?",
           "question_nl": "Hoeveel kilometer lang is de Kanaaltunnel?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De Kanaaltunnel is een indrukwekkend project en de lengte is voorstelbaar.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -881,7 +972,14 @@
           "question_en": "How many metres high is the Tokyo Tower rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog is de Tokyo Tower?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Tokyo Tower is herkenbaar, maar de hoogte is een standaard gebouwmaat.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -1013,7 +1111,14 @@
           "question_en": "How many steps does the staircase of the CN Tower have about?",
           "question_nl": "Hoeveel treden heeft de trap van de CN Tower ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Ik stel me de klim voor.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -1039,7 +1144,7 @@
       "explanation_nl": "De beheerder vermeldt 129.000 km staaldraad in beide hoofdkabels samen. (goldengate.org)",
       "explanation_en": "The operator lists 129,000 km of steel wire in the two main cables combined. (goldengate.org)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "80,000 mi (129,000 km)",
         "bron_geopend": true,
         "plezier": 5,
@@ -1050,8 +1155,29 @@
           "question_nl": "Hoeveel kilometer staaldraad zit er in de hoofdkabels van de Golden Gate Bridge?",
           "answer": 128000
         },
-        "plezier_herkeurd": "2026-12-17"
-      }
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": true,
+        "speler": {
+          "a": 1,
+          "b": 5,
+          "reden_a": "De opgegeven kabellengte in kilometers klinkt verwarrend en bijna niet te beredeneren.",
+          "reden_b": "Dat draad kan meermaals om de aarde."
+        }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr794",
@@ -1075,17 +1201,28 @@
       "explanation_nl": "De Shanghai Tower is 632 meter hoog. (Wikipedia)",
       "explanation_en": "Shanghai Tower is 632 metres tall. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "632-meter-tall",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters high is the Shanghai Tower rounded to the nearest hundred?",
           "question_nl": "Hoeveel meter hoog is de Shanghai Tower?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Ik ben wat torenmoe.",
+          "reden_b": "Na de verdiepingen heb ik die toren wel gehad."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Ik ben wat torenmoe. / B: Na de verdiepingen heb ik die toren wel gehad.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De hoogte herhaalt vrijwel dezelfde schatting als de vraag over de verdiepingen van deze toren.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

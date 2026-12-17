@@ -29,7 +29,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "517 cm",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Op foto’s lijkt David vaak levensgroot omdat er niemand naast staat.",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -37,7 +37,14 @@
           "question_en": "How many centimeters tall is Michelangelo picnic David?",
           "answer": 517,
           "unit": ""
-        }
+        },
+        "speler": {
+          "a": 5,
+          "b": 4,
+          "reden_a": "Ik wist niet dat David ruim vijf meter hoog is.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "De David in Florence meet 517 centimeter, ruim vijf meter. (Wikipedia)",
       "explanation_en": "The David in Florence stands 517 centimetres tall, just over five metres. (Wikipedia)"
@@ -170,10 +177,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "8.9 million visitors",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Je kunt je de wachtrij bij de Mona Lisa voorstellen, maar hoeveel mensen passeren er in een jaar?",
         "gekeurd_op": "2026-12-17",
-        "bron_gezien_via": "https://presse.louvre.fr/8-9-million-visitors-to-the-louvre-in-2023/?lang=en"
+        "bron_gezien_via": "https://presse.louvre.fr/8-9-million-visitors-to-the-louvre-in-2023/?lang=en",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Het Louvre is bekend, maar het bezoekersaantal is droge jaarlijkse statistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Het Louvre meldde 8,9 miljoen bezoekers in 2023. (presse.louvre.fr)",
       "explanation_en": "The Louvre reported 8.9 million visitors in 2023. (presse.louvre.fr)"
@@ -599,7 +613,14 @@
           "question_en": "How many kilograms does a moai on Easter Island weigh?",
           "answer": 12500,
           "unit": ""
-        }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De moai zijn iconisch en het gewicht geeft hun schaal een verrassend gevoel.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Het gebruikelijke gewicht van een moai is 12,5 ton, oftewel 12.500 kilogram. (Wikipedia)",
       "explanation_en": "A typical moai weighs 12.5 metric tonnes, or 12,500 kilograms. (Wikipedia)"
@@ -679,8 +700,8 @@
     },
     {
       "id": "oud-nr1072",
-      "question_en": "How many US dollars did Leonardo da Vinci’s Salvator Mundi sell for at auction?",
-      "question_nl": "Voor hoeveel Amerikaanse dollar werd Leonardo da Vinci’s Salvator Mundi op een veiling verkocht?",
+      "question_en": "How many US dollars did the most expensive painting ever, Leonardo da Vinci's Salvator Mundi, sell for at auction?",
+      "question_nl": "Voor hoeveel dollar werd het duurste schilderij ooit, Leonardo da Vinci's Salvator Mundi, geveild?",
       "answer": 450312500,
       "unit": "dollar",
       "category": "Kunst en cultuur",
@@ -697,10 +718,10 @@
         "oude_waarschuwing": "geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "$450,312,500",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 3,
         "opmerking": "Een meesterwerk kost miljoenen, maar hoe ver gingen de bieders voor deze Leonardo?",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://www.christies.com/en/stories/2017-highlight-leonardo-salvator-mundi-6f32f4dd4b274ec1b0d99037a7c6d97e",
@@ -709,10 +730,51 @@
           "question_en": "",
           "answer": 450312500,
           "unit": ""
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "🤔 twijfel: kan je niet zeggen duurste schilderij ooit ofzo want dit zegt me neit heel veel fto erbij is misschien wel grappig id",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Het duurste schilderij ooit' staat nu in de vraag, met foto. Dan is het een goede vraag: houden.",
+          "op": "2026-12-17T14:14:01Z",
+          "voor": {
+            "oordeel": "oke",
+            "opmerking": "🤔 twijfel: kan je niet zeggen duurste schilderij ooit ofzo want dit zegt me neit heel veel fto erbij is misschien wel grappig id",
+            "labels": [
+              "foto"
+            ]
+          }
+        },
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Die prijs voor ??n schilderij vertel ik door.",
+          "reden_b": "Bijna een half miljard voor één schilderij is verbijsterend."
+        },
+        "aangepast_op": "2026-12-17T14:14:01Z",
+        "aanpassing": "'het duurste schilderij ooit' erbij"
       },
       "explanation_nl": "De verkoopprijs bij Christie’s in 2017 was 450.312.500 dollar inclusief koperspremie. (christies.com)",
-      "explanation_en": "The 2017 sale price at Christie’s was $450,312,500 including the buyer’s premium. (christies.com)"
+      "explanation_en": "The 2017 sale price at Christie’s was $450,312,500 including the buyer’s premium. (christies.com)",
+      "uitleg_of_foto": true,
+      "vorige_vraag": {
+        "nl": "Voor hoeveel Amerikaanse dollar werd Leonardo da Vinci’s Salvator Mundi op een veiling verkocht?",
+        "en": "How many US dollars did Leonardo da Vinci’s Salvator Mundi sell for at auction?",
+        "herschreven_op": "2026-12-17T14:14:01Z"
+      }
     },
     {
       "id": "oud-nr354",

@@ -22,7 +22,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Leuk raadfeit over een herkenbaar instrument; het exacte aantal is verrassend.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik wist amper dat een harp pedalen had.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -44,7 +51,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Het antwoord klopt exact; wel een vrij gespecialiseerd pianomodel.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik vergelijk met een gewone piano.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -64,9 +78,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The most common type of harmonica is a diatonic Richter-tuned instrument with ten air passages and twenty reeds, often called a blues harp.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Een bekend klein instrument met een verrassend telbaar detail.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Ik weet amper wat die rietjes doen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -88,7 +109,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Het getal staat exact vermeld; de lengte van dit specifieke model is wel specialistisch.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik schat vanaf de pianokruk.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -110,7 +138,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Exact jaartal, maar de viool is vooral interessant voor liefhebbers.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Een beroemde viool heeft een interessant verleden, maar het jaartal is niche.",
+          "reden_b": "Het bouwjaar van ??n viool is specialistisch."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -132,7 +167,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Heldere vraag met een exact jaartal en een bekend instrument.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een herkenbaar instrument, maar een patentjaar blijft vooral een jaartalfeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -154,7 +196,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De uitvinding is een leuk weetje; precieze datum is wel vrij niche.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Ik ken het instrument nauwelijks.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -174,9 +223,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Finally, the Stratocaster was introduced in spring 1954 as Fender’s new top-line guitar, in tremolo and non-tremolo versions.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bekende gitaar en exact introductiejaar; prima schatvraag.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "De Stratocaster is iconisch en het introductiejaar spreekt muziekliefhebbers aan.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -198,7 +254,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Bijzonder oud bedrijf, al is de bedrijfsnaam niet bij iedereen bekend.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Een eeuwenoud cymbalenmerk heeft een aardig verleden, maar is niche.",
+          "reden_b": "Ik mis wat dit bedrijf eigenlijk maakt."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -215,12 +278,23 @@
       "explanation_en": "The organ accompanies the Tabernacle Choir and is one of the largest in the world.",
       "explanation_nl": "Het orgel begeleidt het Tabernacle Choir en is een van de grootste ter wereld.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The organ as it stands today contains 11,623 pipes, 147 speaking stops and 206 ranks (sets of pipes).",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Het enorme aantal is verrassend, maar het orgel zelf is vooral regionaal bekend.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Ik ken dit orgel niet.",
+          "reden_b": "Dit orgel ken ik te slecht om pijpen te schatten."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Ik ken dit orgel niet. / B: Dit orgel ken ik te slecht om pijpen te schatten.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder beeld van dit specifieke orgel blijft het aantal pijpen een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -282,7 +356,13 @@
           "tekst": "Eens. Bron: \"The dials are 7m in diameter.\" Tip: bijna iedereen zegt Big Ben; de naam Elizabeth Tower kennen weinig mensen (stippellijn toegevoegd).",
           "op": "2026-12-16T16:06:15Z"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik vergelijk met een kamerbreedte.",
+          "reden_b": ""
+        }
       }
     },
     {
@@ -302,9 +382,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "281 steps to the clock faces and 334 steps to the Belfry where Big Ben, the Great Bell, hangs.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "De bron noemt 334 precies voor de klim tot de Belfry; de vraag sluit daarop aan.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een bekend monument helpt, maar traptreden tellen is een vrij willekeurig detail.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -321,12 +408,22 @@
       "explanation_en": "It has never been rung and has stood in the Moscow Kremlin since 1836.",
       "explanation_nl": "De klok heeft nooit geklonken en staat sinds 1836 in het Kremlin van Moskou.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The bell is the largest bell in the world, weighing 201,924 kilograms (445,166 lb), with a height of 6.14 metres (20.1 ft) and diameter of 6.6 metres (22 ft), and thickness of up to 61 centimetres (24 in).",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "De enorme klok is voorstelbaar en het precieze gewicht verrast.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "Die klok ken ik inmiddels.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De andere vraag over hetzelfde klokgewicht geeft Moskou als herkenningspunt.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -348,7 +445,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Het onderscheid zonder klepel is duidelijk en het getal staat exact in de bron.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Een enorme klok is indrukwekkend, maar het precieze gewicht is detailgericht.",
+          "reden_b": "Waarom moet de klepel eraf."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -368,9 +472,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "It was built in 1410 by Mikuláš of Kadaň, and perfected at the end of the 15th century by master Hanuš of Růže.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Een bekende Europese bezienswaardigheid met een exact bouwjaar.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Een eeuwenoude astronomische klok is fascinerend en heeft een leuk jaartal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -387,12 +498,23 @@
       "explanation_en": "The current clock is the third one on the site and was built by Jean-Baptiste Schwilgué.",
       "explanation_nl": "De huidige klok is de derde op die plek en werd gebouwd door Jean-Baptiste Schwilgué.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Then, construction lasted from 1838 until 24 June 1843.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "De vraag maakt duidelijk dat het om de huidige klok gaat; voltooiingsjaar is exact.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een lokale klokdatering boeit me weinig.",
+          "reden_b": "Het bouwjaar van precies deze klok zegt me niks."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Een lokale klokdatering boeit me weinig. / B: Het bouwjaar van precies deze klok zegt me niks.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het voltooiingsjaar van deze versie van de klok is lokale geschiedkennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -412,9 +534,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The bell weighed 2,080 lbs. at order.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "De Liberty Bell is herkenbaar; gewicht bij bestelling is een onverwacht detail.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "De Liberty Bell is herkenbaar, maar het gewicht bij bestelling is detailgericht.",
+          "reden_b": "Het bestelgewicht in ponden boeit me weinig."
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -431,12 +560,23 @@
       "explanation_en": "Britten wrote the piece in 1945 around a theme by Henry Purcell.",
       "explanation_nl": "Britten schreef het werk in 1945 rond een thema van Henry Purcell.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Through the performance we see how the 13 variations get to the essence of each instrument's characteristics, showing each section of the orchestra at its individual best.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 1,
         "opmerking": "Het getal klopt en de muziek is een bekende introductie tot het orkest.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 1,
+          "b": 1,
+          "reden_a": "Dit muziekstuk ken ik helemaal niet.",
+          "reden_b": "Bij het tellen van variaties in een onbekend stuk haak ik af."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Dit muziekstuk ken ik helemaal niet. / B: Bij het tellen van variaties in een onbekend stuk haak ik af.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal variaties in dit orkestwerk vraagt kennis van de compositie.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -458,7 +598,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Een bekend muziekstuk en een verrassend telbaar patroon.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Een beroemd muziekstuk met herhaling maakt het antwoord vermakelijk.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -475,12 +622,23 @@
       "explanation_en": "Only The Swan was published during Saint-Saëns's lifetime.",
       "explanation_nl": "Alleen The Swan werd tijdens Saint-Saëns' leven uitgegeven.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Carnival of the Animals (French: Le Carnaval des animaux) is a humorous musical suite of 14 movements, including \"The Swan\", by the French composer Camille Saint-Saëns.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "The Swan is herkenbaar; het aantal delen is een prima weetje.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Het aantal delen van een klassieke compositie is vrij obscure muziekkennis.",
+          "reden_b": "De indeling van dit muziekstuk zegt me weinig."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Het aantal delen van een klassieke compositie is vrij obscure muziekkennis. / B: De indeling van dit muziekstuk zegt me weinig.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal delen van dit muziekstuk is een schoolse telvraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -546,7 +704,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Bekende compositie met een exact aantal delen.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "The Planets is bekend, maar het aantal delen is vooral muziektrivia.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -566,9 +731,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The largest orchestra consists of 8,573 musicians and was achieved by El Sistema Nacional de Orquestas y Coros Juveniles e Infantiles de Venezuela (Venezuela), in Caracas, Venezuela, on 13 November 2021.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Recordvraag met datum en exact aantal; de context maakt het antwoord controleerbaar.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 5,
+          "b": 4,
+          "reden_a": "Hoe houdt ??n dirigent zoveel mensen bij elkaar.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     }
   ],

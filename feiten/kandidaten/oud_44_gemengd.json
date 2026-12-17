@@ -268,10 +268,10 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "2023 104,653,451",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "Exacte jaarwaarde en eenheid hersteld.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -280,7 +280,18 @@
           "answer": 104,
           "unit": ""
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een luchthavenaantal uit 2023 is droge en snel verouderende statistiek.",
+          "reden_b": "Een jaartotaal van een vliegveld is droog."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Een luchthavenaantal uit 2023 is droge en snel verouderende statistiek. / B: Een jaartotaal van een vliegveld is droog.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het passagierstotaal van één luchthaven in één jaar mist een herkenbaar vergelijkingspunt.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Atlanta verwerkte in 2023 in totaal 104.653.451 passagiers. (Bron: Wikipedia.)",
       "explanation_en": "Atlanta handled 104,653,451 passengers in 2023. (Source: Wikipedia.)"
@@ -348,7 +359,14 @@
           "question_nl": "Hoeveel restaurants had McDonald’s wereldwijd eind 2024?",
           "question_en": "How many restaurants does McDonald have around worldwide?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik zie die gele bogen overal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "McDonald’s telde eind 2024 wereldwijd 43.477 restaurants. (Bron: corporate.mcdonalds.com.)",
       "explanation_en": "McDonald’s had 43,477 restaurants worldwide at the end of 2024. (Source: corporate.mcdonalds.com.)"
@@ -440,7 +458,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Number of locations 31,981",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Actuele gedateerde bronwaarde gebruikt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -448,7 +466,14 @@
           "question_en": "How many KFC restaurants are there around the world?",
           "answer": 30000
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een actuele restauranttelling is bedrijfsstatistiek die snel veroudert.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "KFC telde in 2025 wereldwijd 31.981 vestigingen. (Bron: Wikipedia.)",
       "explanation_en": "KFC had 31,981 locations worldwide in 2025. (Source: Wikipedia.)"
@@ -628,10 +653,10 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "7,530 properties",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Exacte waarde en reikwijdte van het jaarverslag gebruikt.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://ir.hilton.com/sec-filings/all-sec-filings/content/0001585689-24-000027/hlt-20231231.htm",
@@ -640,7 +665,18 @@
           "question_en": "How many hotels does Hilton have worldwide?",
           "answer": 7500
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een hotelketen-aantal is bedrijfsstatistiek en lastig betekenisvol te schatten.",
+          "reden_b": "Dit klinkt als een jaarverslag."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Een hotelketen-aantal is bedrijfsstatistiek en lastig betekenisvol te schatten. / B: Dit klinkt als een jaarverslag.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het aantal accommodaties van de hotelgroep is een droog jaarverslagcijfer.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Hilton rapporteerde eind 2023 wereldwijd 7.530 accommodaties. (Bron: ir.hilton.com.)",
       "explanation_en": "Hilton reported 7,530 properties worldwide at year-end 2023. (Source: ir.hilton.com.)"

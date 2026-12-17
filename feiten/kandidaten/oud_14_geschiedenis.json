@@ -332,14 +332,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "156,115 soldiers",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "De bron noemt 156.115 in plaats van de oude afronding. De schaal van één dag verrast.",
         "gekeurd_op": "2026-12-17",
         "oud": {
           "question_nl": "Hoeveel soldaten namen deel aan de landing in Normandië op D-Day?",
           "question_en": "How many soldiers took part in the Normandy landings on D-Day?",
           "answer": 156000
-        }
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik denk aan de landingsstranden.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "De geallieerde troepensterkte op D-Day was 156.115 soldaten, exclusief marinepersoneel. (en.wikipedia.org)",
       "explanation_en": "Allied strength on D-Day was 156,115 soldiers, excluding naval personnel. (en.wikipedia.org)"
@@ -649,7 +656,14 @@
         "oud": {
           "question_nl": "Hoeveel jaar duurde de regering van Elizabeth II?",
           "question_en": "How many years did the government of Elizabeth II last?"
-        }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Elizabeths zeventigjarige regeerperiode is een indrukwekkende en bekende mijlpaal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Elizabeth II regeerde 70 jaar en 214 dagen. (en.wikipedia.org)",
       "explanation_en": "Elizabeth II reigned for 70 years and 214 days. (en.wikipedia.org)"
@@ -827,13 +841,20 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "102 men, women and children",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Het scheepstype helpt om de capaciteit te schatten.",
         "gekeurd_op": "2026-12-17",
         "oud": {
           "question_nl": "Hoeveel passagiers voeren met de Mayflower naar Amerika?",
           "question_en": "How many passengers sailed to America on the Mayflower?"
-        }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik stel me het volle schip voor.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De Mayflower vervoerde 102 passagiers, inclusief kinderen. (plimoth.org)",
       "explanation_en": "The Mayflower carried 102 passengers, including children. (plimoth.org)"
@@ -862,9 +883,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "11 February 1990",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De verkiezingen in Zuid-Afrika bieden houvast.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Mandela's vrijlating is een bekend historisch moment en het jaar is betekenisvol.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Mandela kwam op 11 februari 1990 vrij. (en.wikipedia.org)",
       "explanation_en": "Mandela was released on 11 February 1990. (en.wikipedia.org)"

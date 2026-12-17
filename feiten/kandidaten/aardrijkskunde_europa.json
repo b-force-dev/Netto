@@ -22,7 +22,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik stel me het meer voor.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -44,7 +51,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik denk aan alle bruggetjes.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -88,6 +102,12 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 3,
+          "b": 5,
+          "reden_a": "De Noorse kust is fascinerend, maar honderdduizenden eilanden zijn abstract.",
+          "reden_b": "Zoveel eilanden langs ??n kust overrompelt me."
         }
       }
     },
@@ -108,9 +128,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The fjord reaches a maximum depth of 1,308 metres (4,291 ft) below sea level",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een fjord die meer dan een kilometer diep is, is een verrassende natuurschaal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -127,12 +154,22 @@
       "explanation_en": "Its four steep faces meet at a sharp summit on the border between Switzerland and Italy.",
       "explanation_nl": "De vier steile wanden komen samen in een scherpe top op de grens tussen Zwitserland en Italië.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "whose summit is 4,478 metres (14,692 ft) above sea level",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik herken de bergvorm.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De andere Matterhornvraag is korter en vraagt dezelfde hoogte.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -154,7 +191,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een bekende Alpenpiek is voorstelbaar, maar de exacte hoogte is lastig te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -194,7 +238,13 @@
           "tekst": "Eens. Bron zegt 3.776 meter.",
           "op": "2026-12-16T16:06:15Z"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Mount Fuji is wereldwijd bekend en zijn hoogte is een leuke schatting.",
+          "reden_b": ""
+        }
       }
     },
     {
@@ -216,7 +266,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een bergtop op Mallorca is een aardig reisweetje, maar de precieze hoogte is lastig.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -260,6 +317,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Vesuvius is een bekende vulkaan en de hoogte geeft een concreet beeld.",
+          "reden_b": ""
         }
       }
     },
@@ -282,7 +345,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Loire is bekend in Frankrijk, maar de exacte lengte is moeilijk te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -304,7 +374,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Po is bekend in Italië, al blijft een rivierlengte lastig te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -321,12 +398,23 @@
       "explanation_en": "The Elbe rises in the Giant Mountains in Czechia and reaches the North Sea at Cuxhaven.",
       "explanation_nl": "De Elbe ontspringt in het Reuzengebergte in Tsjechië en bereikt bij Cuxhaven de Noordzee.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Sie ist 1.094 km lang.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Weer een rivierlengte uit de atlas.",
+          "reden_b": "Rivierlengtes haal ik altijd door elkaar."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Weer een rivierlengte uit de atlas. / B: Rivierlengtes haal ik altijd door elkaar.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van de Elbe is een atlasfeit zonder herkenbare afstand als houvast.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -348,7 +436,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Ik schat vanaf de kaart.",
+          "reden_b": "Weer een rivierlengte voelt als huiswerk."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -370,7 +465,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Het Comomeer is herkenbaar, maar de diepte is lastig intuïtief te gokken.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -392,7 +494,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik denk aan een diep meer.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -438,6 +547,12 @@
               "stippellijn"
             ]
           }
+        },
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De Kaspische Zee is groot en bekend, maar diepte is lastig voor te stellen.",
+          "reden_b": ""
         }
       },
       "uitleg_of_foto": true
@@ -461,7 +576,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De zee is bekend, maar de diepte is lastig te visualiseren.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -483,7 +605,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Een meer zo hoog in de bergen spreekt aan.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -500,12 +629,23 @@
       "explanation_en": "Lake Michigan is the only Great Lake lying entirely within the United States.",
       "explanation_nl": "Het Michiganmeer is het enige Grote Meer dat volledig binnen de Verenigde Staten ligt.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is 307 miles (494 km) long by 118 miles (190 km) wide",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een droge kaartvraag.",
+          "reden_b": "De lengte van dit meer zegt me weinig."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Een droge kaartvraag. / B: De lengte van dit meer zegt me weinig.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder kaart valt de lengte van het Michiganmeer lastig te schatten.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -522,12 +662,23 @@
       "explanation_en": "Sicily's roughly triangular shape earned it the ancient name Trinacria.",
       "explanation_nl": "De ruwweg driehoekige vorm van Sicilië gaf het eiland de oude naam Trinacria.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The total area of the island is 25,711 km2 (9,927 sq mi)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een eilandoppervlak zegt me weinig.",
+          "reden_b": "Oppervlaktes van eilanden voelen als toetsstof."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Een eilandoppervlak zegt me weinig. / B: Oppervlaktes van eilanden voelen als toetsstof.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De oppervlakte van Sicilië vraagt vooral uit het hoofd geleerde topografie.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -549,7 +700,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Het eilandrijke Denemarken is interessant, maar het exacte aantal is lastig te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -593,6 +751,12 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een kronkelkust is lastig te schatten.",
+          "reden_b": "De kronkels van Kreta maken dit een blinde gok."
         }
       }
     },
@@ -613,9 +777,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "and 187,888 lakes larger than five ares (500 square metres / 5,382 sq.ft.)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een opvallend landschapsfeit, al is zo'n enorm aantal meren lastig intuïtief te gokken.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -661,7 +832,13 @@
           }
         },
         "aangepast_op": "2026-12-16T20:21:46Z",
-        "aanpassing": "'in de telling van 2023' weggehaald"
+        "aanpassing": "'in de telling van 2023' weggehaald",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Ik dacht vooral aan vier grote eilanden.",
+          "reden_b": "Naast die paar grote eilanden verwachtte ik er nooit zoveel."
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel eilanden telt Japan in de telling van 2023?",
@@ -705,7 +882,13 @@
           "tekst": "Eens. Bron: 21.196 kilometer volgens de officiële telling.",
           "op": "2026-12-16T16:06:15Z"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De totale lengte van de Chinese Muur is een indrukwekkende schaalvraag.",
+          "reden_b": ""
+        }
       }
     }
   ],

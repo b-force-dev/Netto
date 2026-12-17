@@ -20,9 +20,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The 1896 Summer Olympics programme featured 9 sports encompassing 10 disciplines and 43 events.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Exact in de bron; mooi contrast met 329 in 2024.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De eerste moderne Spelen bieden een mooi vergelijkingspunt met vandaag.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -42,9 +49,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The final took place in front of 96,924 supporters, with an estimated 32.3 million watching on television, and was refereed by Gottfried Dienst from Switzerland.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Beste van de drie toeschouwersvragen; exact en niet rond.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Ik schat een vol Wembley.",
+          "reden_b": "Het precieze publiek van die oude finale boeit me weinig."
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -66,7 +80,14 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Grootste publiek ooit, exact getal; vraag is 89 tekens, net aan de grens van 90.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 5,
+          "b": 4,
+          "reden_a": "Zo'n mensenmassa in ??n stadion vertel ik door.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       }
     },
     {
@@ -88,7 +109,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Enige toernooitotalen-vraag die ik houd (1930-doelpunten afgekeurd); hoogste gemiddelde ooit.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Een WK-totaal van decennia geleden is droge sporthistorische statistiek.",
+          "reden_b": "Ik mis het aantal wedstrijden als houvast."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -149,12 +177,22 @@
       "explanation_en": "Egypt, Japan and Siam withdrew before the tournament.",
       "explanation_nl": "Egypte, Japan en Siam trokken zich terug voor het toernooi.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "However, only 13 teams participated because Egypt, Japan, and Siam withdrew.",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Verrassend kleine 13; bron bevestigt exact.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Leuk om met nu te vergelijken.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De andere vraag over het eerste WK noemt de sport expliciet.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -171,12 +209,22 @@
       "explanation_en": "Winners only lift the real trophy briefly and keep a gold-plated copy.",
       "explanation_nl": "Winnaars tillen de echte beker kort op en houden een verguld exemplaar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Made of 18 karat gold with bands of malachite on its base, it stands 36.8 centimetres (14.5 in) high and weighs 6.175 kilograms (13.61 lb).",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Wereldberoemde beker, niemand weet het gewicht; 6.175 gram exact en niet rond.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Deze herhaalt het gewicht van dezelfde WK-trofee dat eerder in dit blok staat.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De eigenaar heeft dezelfde vraag over het gewicht van de WK-beker al beoordeeld.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -220,7 +268,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Bron zegt nog steeds dat dit de grootste WK-zege ooit is (gecontroleerd dec 2026).",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Tien goals in één WK-wedstrijd is een spectaculair en makkelijk voorstelbaar feit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -262,7 +317,13 @@
           "oordeel": "goed",
           "op": "2026-12-16T15:50:19Z"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De olympische fakkeltocht heeft een sterk verhaal, maar afstand is moeilijk te schatten.",
+          "reden_b": ""
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer legde de eerste Olympische fakkelestafette in 1936 af?",
@@ -289,7 +350,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Tweede fakkelvraag (bijna één loper per kilometer); de derde, over Krupp, is afgekeurd.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik schat de afstand per loper.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -328,12 +396,22 @@
       "explanation_en": "The 2024 Games had 32 sports; in 1896 there were 9.",
       "explanation_nl": "De Spelen van 2024 hadden 32 sporten; in 1896 waren het er 9.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The programme of the 2024 Summer Olympics featured 329 medal events in 32 sports, encompassing a total of 48 disciplines.",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "329 exact; lijkt op de 1896-vraag maar gaat over een andere periode.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een droge telling van onderdelen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De eigenaar heeft dezelfde vraag over de medailleonderdelen in Parijs al beoordeeld.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -353,9 +431,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Athletes from 16 nations competed in the first Winter Olympic Games.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Eerste Winterspelen, exact getal in bron.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Het kleine deelnemersveld bij de eerste Winterspelen is leuk om met nu te vergelijken.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -450,9 +535,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Four years later, at the age of 42, Milla broke his own record as the oldest goalscorer in World Cup history by scoring against Russia in the 1994 FIFA World Cup.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Record oudste WK-doelpuntenmaker staat nog steeds op Milla (gecontroleerd dec 2026).",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "Op die leeftijd nog scoren maakt indruk.",
+          "reden_b": "Milla scoren op 42-jarige leeftijd is een heerlijk onverwacht sportmoment dat meteen een gesprek oplevert."
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -474,7 +566,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Precies getal in bron; één van de twee deelnemerstellingen die ik houd.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Het exacte aantal olympische deelnemers is droge statistiek zonder schatbasis.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -496,7 +595,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Leuke knipoog naar het jaartal; het getal is deels af te leiden maar verrast toch.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Het jaartal geeft een grappige hint.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -538,9 +644,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Fastest goal: 11 seconds – Hakan Şükür, for Turkey v South Korea, 2002",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Record na het WK van 2026 nog steeds 11 seconden (snelste in 2026: 64 seconden); gecontroleerd.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een recorddoelpunt in elf seconden is een leuk en snel sportmoment.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       }
     },
     {
@@ -584,7 +697,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "85 mm exact in bron.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "De exacte diameter van een olympische medaille voelt als droge productspecificatie.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {

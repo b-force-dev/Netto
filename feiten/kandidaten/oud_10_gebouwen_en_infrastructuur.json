@@ -35,7 +35,14 @@
           "question_nl": "Hoeveel verdiepingen heeft One World Trade Center?",
           "answer": 104
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik schat vanaf de skyline.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -103,7 +110,14 @@
         "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik zie de skyline van Toronto.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -203,14 +217,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "approximately 91 steps",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many steps does the Mayapyramid El Castillo have per side?",
           "question_nl": "Hoeveel stappen telt de Mayapyramide El Castillo per zijde?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik denk aan de kalender.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -235,13 +256,23 @@
       "explanation_nl": "De toren telt 128 verdiepingen boven en vijf onder de grond. (Wikipedia)",
       "explanation_en": "The tower has 128 floors above ground and five below. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "128 verdiepingen boven de grond",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik vergelijk wolkenkrabbers.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De andere vraag over de bovengrondse verdiepingen van de Shanghai Tower is compacter.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -271,14 +302,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "37.9 km (23.5 mi) under the sea",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres long is the Eurotunnel between England and France under the sea (in tens of km)?",
           "question_nl": "Hoeveel kilometer van de Kanaaltunnel ligt onder zee?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik schat de tijd onder water.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -410,7 +448,14 @@
           "question_nl": "Hoeveel treden telt de wenteltrap in het Vrijheidsbeeld naar de kroon?",
           "answer": 354
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik voel de klim al.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -446,7 +491,14 @@
           "question_en": "How many meters high is the highest point of the Millauviaduct?",
           "question_nl": "Hoeveel meter hoog is het hoogste punt van het Millauviaduct?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik zie de duizelingwekkende hoogte.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -609,7 +661,14 @@
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik reken met verdiepingshoogte.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -645,7 +704,14 @@
           "question_en": "How many meters high is Christ Redendor including pedestal rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog is het Christus Verlosser-beeld zonder sokkel?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Het Christusbeeld is bekend en de hoogte zonder sokkel is een concrete schatting.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -705,7 +771,13 @@
           }
         },
         "aangepast_op": "2026-12-16T21:54:45Z",
-        "aanpassing": "zin netter gemaakt"
+        "aanpassing": "zin netter gemaakt",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik schat vanaf de skyline.",
+          "reden_b": ""
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is het Empire State Building inclusief antenne?",
@@ -775,7 +847,14 @@
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De Burj Khalifa is een bekend hoogterecord en de hoogte is een leuke schatting.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -932,6 +1011,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 5,
+          "b": 4,
+          "reden_a": "Miljoenen blokken stapelen lijkt me onvoorstelbaar.",
+          "reden_b": ""
         }
       }
     },
@@ -1027,10 +1112,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "102 verdiepingen",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Een iconische wolkenkrabber en zijn aantal verdiepingen zijn makkelijk voor te stellen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     }
   ]

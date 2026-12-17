@@ -139,7 +139,13 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Het Spaanse alfabet is herkenbaar, al voelt het exacte aantal als schoolkennis.",
+          "reden_b": ""
+        }
       }
     },
     {
@@ -187,7 +193,13 @@
           }
         },
         "aangepast_op": "2026-12-16T16:50:17Z",
-        "aanpassing": "zin korter"
+        "aanpassing": "zin korter",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Hoofdstukken tellen trekt me weinig.",
+          "reden_b": "Hoofdstukken tellen voelt als huiswerk."
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel hoofdstukken telt de Bijbel in beide testamenten?",
@@ -236,6 +248,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 3
+        },
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een versenaantal uit de Bijbel voelt als obscure toetskennis.",
+          "reden_b": ""
         }
       }
     },
@@ -302,6 +320,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een basisfeit over de Koran is duidelijk, maar voelt als religieuze toetskennis.",
+          "reden_b": ""
         }
       }
     },
@@ -350,7 +374,13 @@
           }
         },
         "aangepast_op": "2026-12-16T16:50:17Z",
-        "aanpassing": "'elke pagina' klopte niet helemaal"
+        "aanpassing": "'elke pagina' klopte niet helemaal",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Regels per bladzijde boeien me weinig.",
+          "reden_b": "Regels per Bijbelpagina vind ik een stoffig detail."
+        }
       },
       "uitleg_of_foto": true,
       "vorige_vraag": {
@@ -444,6 +474,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Ik kan de eeuw gokken.",
+          "reden_b": ""
         }
       }
     },
@@ -532,6 +568,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Harry Potter spreekt aan, maar het precieze paginatal hangt af van de editie.",
+          "reden_b": ""
         }
       }
     },
@@ -620,6 +662,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik denk aan vroeger afkorten.",
+          "reden_b": ""
         }
       }
     },
@@ -668,7 +716,13 @@
           }
         },
         "aangepast_op": "2026-12-17T06:56:03Z",
-        "aanpassing": "zin korter gemaakt"
+        "aanpassing": "zin korter gemaakt",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Het grote woordenboek begon als een lang project; de vroege publicatiedatum is interessant.",
+          "reden_b": ""
+        }
       },
       "vorige_vraag": {
         "nl": "In welk jaar begon de uitgave van het Oxford English Dictionary?",
@@ -739,6 +793,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Scrabble is bekend, maar het aantal gekleurde vakjes zegt weinig zonder het bord voor je.",
+          "reden_b": ""
         }
       }
     },
@@ -853,7 +913,13 @@
           }
         },
         "aangepast_op": "2026-12-17T06:56:03Z",
-        "aanpassing": "zin korter gemaakt"
+        "aanpassing": "zin korter gemaakt",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De lengte van een extreem lang woord is speels en verrassend.",
+          "reden_b": ""
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel letters heeft het langste woord in de grote Engelse woordenboeken?",

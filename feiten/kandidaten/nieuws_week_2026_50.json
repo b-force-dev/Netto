@@ -22,9 +22,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "A total of 32 world records were established during the championships, the highest ever at a short-course event",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "32 staat letterlijk in de AP-bron en het eindtotaal is afgesloten. Vraag is kort genoeg.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "E?n zwemtoernooi volg ik onvoldoende.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How many world records were set at the short-course swimming world championships in Beijing in December 2026?",
@@ -50,9 +57,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "is the 10th player on record to dunk in a game in Division I women's basketball history",
         "bron_geopend": false,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "10 staat in de aangeleverde ESPN-bronnotitie; de ESPN-pagina zelf kon niet worden geopend. Vraag is te lang en bevat hedge: “Voor zover bekend”. Nacontrole (Claude): \"As far as records show\" is een hedge; moet weg bij het inkorten.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Een zeldzame basketbalprestatie is interessant, maar de formulering is erg specialistisch.",
+          "reden_b": "Die Amerikaanse competitie ken ik amper."
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "As far as records show, how many players have dunked in a Division I women's college basketball game, as of 12 December 2026?",
@@ -81,12 +95,23 @@
       "explanation_en": "Mbappé's goals at Arsenal took him to 78 in the Champions League, a record for a player under 28.",
       "explanation_nl": "Mbappés doelpunten bij Arsenal brachten hem op 78 in de Champions League, een record voor spelers jonger dan 28.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "That was Mbappe’s 78th career goal in the Champions League, breaking his former Paris Saint-Germain teammate Messi’s record for goals in the competition before a player’s 28th birthday",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "78 staat letterlijk in Al Jazeera; wedstrijd op 9 december is afgesloten. Vraag is te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een tussenstand voor fans.",
+          "reden_b": "Zo'n tussenstand voelt willekeurig."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Een tussenstand voor fans. / B: Zo'n tussenstand voelt willekeurig.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De gekozen tussenstand in de loopbaan van Mbappé voelt willekeurig.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many Champions League goals had Kylian Mbappé scored in his career after Real Madrid's 4-2 win at Arsenal on 9 December 2026?",
@@ -118,9 +143,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "As of 13 September, the astonishing 24,776 items he owns were recognized as the world’s largest collection of sugar packets",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "24.776 staat exact in de tekst; de registratiepeildatum staat erbij. Vraag is te lang en noemt Guinness als bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een verzameling van bijna 25.000 suikerzakjes is eigenaardig en memorabel.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       },
       "vorige_vraag": {
         "en": "How many different sugar packets does Stefano Clerici of Italy own, in the collection that Guinness World Records recognised as the world's largest in December 2026?",
@@ -152,9 +184,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The most vinyl records smashed in 30 seconds (team) is 313 and was achieved by David Rush and Fisher's Technology (all USA) in Boise, Idaho, USA, on 21 February 2026.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "313 staat exact op de recordpagina; afgeronde recordpoging uit februari. Vraag is te lang en noemt Guinness als bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Ik vind het vooral zonde van de platen.",
+          "reden_b": "Platen slopen vind ik een flauw record."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Ik vind het vooral zonde van de platen. / B: Platen slopen vind ik een flauw record."
       },
       "vorige_vraag": {
         "en": "How many vinyl records did a team of eight smash in 30 seconds in Boise, Idaho, in February 2026, for a Guinness World Record?",
@@ -188,7 +228,14 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "43 jaar staat letterlijk in de bron; de teruggave is afgerond. Vraag is te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Ik wil meteen weten hoe hoog de boete was.",
+          "reden_b": "Ik vraag me direct af waar dat boek al die tijd lag."
+        },
+        "plezier_voor_spelers": 5
       },
       "vorige_vraag": {
         "en": "How many years overdue was the library book that was returned to the Burlington Public Library in Massachusetts in late 2026?",
@@ -220,9 +267,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The zoo said the 11 Komodo dragons that hatched in early September are only the second of their species to ever hatch at the zoo and the first to hatch this century.",
         "bron_geopend": false,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "11 staat in de aangeleverde UPI-bronnotitie; de opgegeven UPI-pagina was niet rechtstreeks te openen. Vraag is kort genoeg.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 2,
+          "reden_a": "Elf jonge Komodovaranen uit één dierentuin is een onverwacht natuurverhaal.",
+          "reden_b": "Dit ene nest voelt willekeurig."
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -320,12 +374,23 @@
       "explanation_en": "Turner's 'Rome, from Mount Aventine' sold for a hammer price of £33 million, £35 million with fees.",
       "explanation_nl": "Turners 'Rome, from Mount Aventine' ging weg voor een hamerprijs van 33 miljoen pond, 35 miljoen met kosten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "“hammered at £33m (£35m with fees)”",
         "bron_geopend": false,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "33 miljoen pond is de exacte hamerprijs; de bronpagina was niet bereikbaar, de tweede bronnotitie bevestigt het onderscheid met 35 miljoen inclusief kosten. Vraag is te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een veilingprijs voor een specifieke schilderij is extreem niche en abstract.",
+          "reden_b": "Zonder schilderij voelt de prijs willekeurig."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Een veilingprijs voor een specifieke schilderij is extreem niche en abstract. / B: Zonder schilderij voelt de prijs willekeurig.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder beeld of context bij dit specifieke schilderij is de veilingprijs een gok.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "For how many pounds (hammer price, without fees) did J.M.W. Turner's painting 'Rome, from Mount Aventine' sell at Sotheby's in London on 9 December 2026?",
@@ -354,12 +419,23 @@
       "explanation_en": "The evening sale realised £77,857,202 including commission.",
       "explanation_nl": "De avondveiling bracht 77.857.202 pond op, inclusief commissie.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "realised a total of £77,857,202 tonight (all prices inc. commission)",
         "bron_geopend": false,
-        "plezier": 4,
+        "plezier": 1,
         "opmerking": "77.857.202 pond inclusief commissie staat in de aangeleverde bronnotitie; de opgegeven resultatenpagina kon niet worden geopend. Vraag is te lang. Alleen Race/Live (13-12): veilingtotaal is zonder \"inclusief kosten\" dubbelzinnig en past in geen som.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 1,
+          "b": 1,
+          "reden_a": "Een veilingtotaal inclusief kosten boeit me totaal niet.",
+          "reden_b": "Bij een veilingtotaal inclusief kosten haak ik af."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Een veilingtotaal inclusief kosten boeit me totaal niet. / B: Bij een veilingtotaal inclusief kosten haak ik af.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De opbrengst van één veilingavond hangt af van een onbekend aanbod.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many pounds, fees included, did Sotheby's London Old Master & 19th Century Paintings evening sale of 9 December 2026 bring in?",
@@ -408,12 +484,23 @@
       "explanation_en": "Beta Carinae lies 113 light-years from Earth, close by in astronomical terms.",
       "explanation_nl": "Beta Carinae staat 113 lichtjaar van de aarde, dichtbij voor astronomen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Beta Carinae or Beta Car, just 113 light-years from Earth.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "NASA noemt exact 113 lichtjaar voor Beta Carinae. Vraag is te lang en noemt NASA als bron; feit is minder verrassend.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een weinig bekende ster en lichtjaren zijn voor mij lastig voor te stellen.",
+          "reden_b": "Ik heb geen referentie voor juist deze ster."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Een weinig bekende ster en lichtjaren zijn voor mij lastig voor te stellen. / B: Ik heb geen referentie voor juist deze ster.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De afstand tot deze weinig bekende ster vraagt specialistische sterrenkennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many light-years from Earth is the star Beta Carinae, which appears in one of the first images from NASA's Roman Space Telescope, released in December 2026?",
@@ -445,9 +532,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Roman assembled this mini mosaic in 9 hours;",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "De geopende NASA-pagina zegt expliciet dat de Carinanevel-mozaïek 9 uur kostte. De waarschuwing over Fornax A en Orion past niet bij de huidige tekst. Vraag is te lang en noemt NASA als bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Een ruimtebeeld maken van een nevel klinkt interessant, al is het specifieke verhaal niche.",
+          "reden_b": "Zonder het moza?ek zegt de opnameduur me weinig."
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How many hours did NASA's Roman Space Telescope need to assemble its mini mosaic of the Carina Nebula region, one of its first images released in December 2026?",
@@ -470,12 +564,22 @@
       "explanation_en": "Roman arrived at L2 on 8 December 2026 after a 6-second orbital insertion maneuver.",
       "explanation_nl": "Roman kwam op 8 december 2026 aan bij L2 na een manoeuvre van 6 seconden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "following a successful 6-second orbital insertion maneuver.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 2,
         "opmerking": "6 seconden staat exact in NASA’s bericht; de aankomst op 8 december is afgerond. Vraag is te lang en noemt NASA als bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 1,
+          "reden_a": "Een korte raketmotorbrand is boeiend, maar het specifieke missiegetal is niche.",
+          "reden_b": "Bij zo?n technische manoeuvre haak ik af."
+        },
+        "plezier_voor_spelers": 5,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De duur van één motorstoot naar L2 vraagt specialistische kennis van de missie.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many seconds did the engine burn last with which NASA's Roman Space Telescope entered its orbit at the L2 point on 8 December 2026?",
@@ -490,8 +594,8 @@
     },
     {
       "id": "n50-pullups-24h",
-      "question_en": "How many pull-ups did Enrique Zapata of Mexico do in 24 hours for a world record?",
-      "question_nl": "Hoeveel pull-ups deed Enrique Zapata uit Mexico in 24 uur voor een wereldrecord?",
+      "question_en": "How many pull-ups did a Mexican athlete do in 24 hours for a world record?",
+      "question_nl": "Hoeveel pull-ups deed een Mexicaanse sporter in 24 uur voor een wereldrecord?",
       "answer": 12345,
       "unit": "pull-ups",
       "category": "Records",
@@ -507,14 +611,44 @@
         "oordeel": "goedgekeurd",
         "brongetal": "after finishing an insane amount of 12,345 pull ups in just one day.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "12.345 staat exact in Guinness’ bron; recordpoging is op 31 januari voltooid. Vraag is kort genoeg en noemt Guinness als bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De naam doet er niet toe, dus die is eruit; zo blijft het een record van 'een Mexicaanse sporter'.",
+          "op": "2026-12-17T14:10:09Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "goeie vraag alelen ken ik enrique zapata niet",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T14:06:34Z",
+        "aanpassing": "naam Enrique Zapata vervangen door 'een Mexicaanse sporter'",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Twaalfduizend pull-ups op een dag klinkt absurd en is een record om door te vertellen.",
+          "reden_b": "Die enorme prestatie met precies 12345 blijft hangen."
+        }
       },
       "vorige_vraag": {
-        "en": "How many pull-ups did Enrique Zapata of Mexico do in 24 hours on 31 January 2026, a Guinness World Record?",
-        "nl": "Hoeveel pull-ups deed Enrique Zapata uit Mexico op 31 januari 2026 in 24 uur voor een Guinness-record?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel pull-ups deed Enrique Zapata uit Mexico in 24 uur voor een wereldrecord?",
+        "en": "How many pull-ups did Enrique Zapata of Mexico do in 24 hours for a world record?",
+        "herschreven_op": "2026-12-17T14:06:34Z"
       }
     },
     {
@@ -536,9 +670,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Her stunning raven tresses measure an unbelievable 271.50 cm (8 ft 10 in) long.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "271,50 cm is exact op de pagina; 2.715 mm is de correcte omrekening naar de gevraagde eenheid. Vraag is te lang en noemt Guinness als bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 5,
+          "b": 4,
+          "reden_a": "Dat haar is langer dan mijn kamer hoog is.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How long is the hair of Renu Dhariyal of India, whom Guinness World Records measured in April 2026 as the woman with the longest hair, in millimetres?",
@@ -567,7 +708,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "613 gram staat exact in Guinness’ tekst; poging op 4 augustus is afgerond. Vraag is te lang en noemt Guinness als bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik zie een vol bakje aardbeien.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How many grams of strawberries did Leah Shutkever of the UK eat in one minute on 4 August 2026, a Guinness World Record for women?",
@@ -599,9 +747,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "a 55.27-metre long old-style train.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "55,27 meter staat exact in Guinness’ artikel; dat is 5.527 cm. Vraag is te lang (119 tekens) en noemt Guinness als bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Een chocoladetrein van ruim vijftig meter zie ik zo voor me.",
+          "reden_b": "Een half voetbalveld aan chocolade is onweerstaanbaar."
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How long is the chocolate train that Guinness World Records recognised in 2026 as the longest chocolate sculpture, in centimetres?",
@@ -630,7 +785,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "22 verschillende ontwerpen staat exact in Guinness’ tekst; bevestiging was op 21 januari. Vraag is te lang en noemt Guinness als bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Wat een toegewijde fan.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How many different Prince designs has Lisa Marshall of Canada had tattooed on her body, a Guinness World Record verified on 21 January 2026?",
@@ -659,12 +821,29 @@
       "explanation_en": "Lena Adams caught swords 300 times in a row while skateboarding.",
       "explanation_nl": "Lena Adams ving 300 keer achter elkaar zwaarden terwijl ze skateboardde.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "taking the title on 23 April for the most consecutive sword juggling catches while skateboarding with 300.",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "300 staat exact in Guinness’ tekst; recordpoging was op 23 april afgerond. Vraag is te lang (119 tekens) en noemt Guinness als bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false,
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "De combinatie van zwaarden en skateboard is al een verhaal.",
+          "reden_b": "Driehonderd zwaarden op een skateboard klinkt haast onmogelijk."
+        }
       },
       "vorige_vraag": {
         "en": "How many sword catches in a row did Lena Adams make while riding a skateboard on 23 April 2026, a Guinness World Record?",

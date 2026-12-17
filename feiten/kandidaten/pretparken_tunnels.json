@@ -64,9 +64,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Tokyo Disneyland, which opened in April 1983, was the first Disney theme park built outside of the U.S.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bekend park, openingsjaar exact in de bron. De exacte openingsdatum is 15 april 1983; de vraag vraagt alleen het jaar.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Tokyo Disneyland is wereldwijd bekend en het openingsjaar is een leuke mijlpaal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -86,9 +93,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "On 12 April 1992, Disneyland Paris officially opens its doors to the public.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bekend park, openingsjaar staat exact in de bron.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Een bekende bestemming met een leuk herkenbaar openingsjaar.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -154,7 +168,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Bekend resort, aantal Disney-hotels is niet algemeen bekend; zeven staat exact in de bron.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Disney-hotels zijn herkenbaar, maar het aantal is een willekeurig resortdetail.",
+          "reden_b": "Een hotellijst vind ik weinig spannend."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -306,9 +327,37 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Each cable is composed of 27,572 wires.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Iedereen kent de Golden Gate Bridge, bijna niemand kent dit aantal draden; getal staat exact in de bron.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, duidelijk: een dikke kabel is opgebouwd uit dunne draden. Het getal is verrassend groot.",
+          "op": "2026-12-17T14:10:09Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "is dit duidelijk denk je?",
+            "labels": []
+          }
+        },
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Zoveel draadjes in ??n kabel verbaast me.",
+          "reden_b": "Zoveel losse draden in één kabel verbazen me."
+        }
       }
     },
     {
@@ -330,7 +379,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Bekende brug, getal exact; de vraag noemt de aanbruggen zodat de totale lengte eenduidig is.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "De beroemde brug is herkenbaar, maar de lengte met aanlopen is een technisch detail.",
+          "reden_b": "De aanloopwegen maken de lengte lastig voorstelbaar."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -352,7 +408,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Bekend reuzenrad, hoogte exact in de bron. 'about' hoort bij de vergelijking met een flatgebouw, niet bij 165.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een reuzenrad is leuk, maar de hoogte is een standaard meetfeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -482,9 +545,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The Great Pyramid, the tomb of King Khufu (c.2589–2566 BC), with its original height of 146.5 meters, was the tallest structure in the world for 3,800 years.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Bekend bouwwerk en verrassend lang record; getal staat exact in de bron zonder 'ongeveer'. Wel een historisch afgerond getal.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Bijna vier millennia recordhouder vertel ik door.",
+          "reden_b": "Bijna vier millennia aan de top vind ik ongelooflijk."
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {

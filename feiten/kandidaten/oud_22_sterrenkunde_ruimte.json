@@ -121,10 +121,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Rotatietijd 243 aardse dagen",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "Venus draait zó langzaam dat een rotatie meer dan 200 dagen duurt; verrassend.",
+          "reden_b": "Zo lang voor ??n rondje vind ik verbluffend."
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Eén draai duurt 243 aardse dagen, langer dan een Venusjaar. (nl.wikipedia.org)",
       "explanation_en": "One rotation takes 243 Earth days, longer than a Venusian year. (nl.wikipedia.org)"
@@ -153,10 +160,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "12 human beings to walk on the Moon",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik tel maanlandingen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Tijdens het Apolloprogramma liepen twaalf mensen op de maan. (science.nasa.gov)",
       "explanation_en": "Twelve people walked on the Moon during the Apollo programme. (science.nasa.gov)"
@@ -201,8 +215,8 @@
     },
     {
       "id": "oud-nr508",
-      "question_en": "How many times Earth’s volume is the Sun’s volume?",
-      "question_nl": "Hoeveel keer zo groot als de aarde is de zon qua volume?",
+      "question_en": "How many Earths would fit inside the Sun?",
+      "question_nl": "Hoeveel aardes passen er in de zon?",
       "answer": 1300000,
       "unit": "aardes",
       "category": "Sterrenkunde & ruimte",
@@ -220,20 +234,57 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "1,300,000 × Earth volume",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many Earths do the Sun fit in volume?",
           "question_nl": "Hoeveel Aardes passen er qua volume in de Zon?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Herschreven naar 'hoeveel aardes passen erin': zelfde getal, veel beeldender.",
+          "op": "2026-12-17T13:54:56Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "herformuleren"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-17T13:54:56Z",
+        "aanpassing": "'hoeveel keer zo groot qua volume' werd 'hoeveel aardes passen erin'",
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "De zon is zo enorm dat de vergelijking met aardes een verrassend beeld oplevert.",
+          "reden_b": "Een miljoen aardes in de zon blijft duizelingwekkend."
+        }
       },
       "explanation_nl": "Het volume van de zon is zo’n 1,3 miljoen keer dat van de aarde. (en.wikipedia.org)",
-      "explanation_en": "The Sun has about 1.3 million times Earth’s volume. (en.wikipedia.org)"
+      "explanation_en": "The Sun has about 1.3 million times Earth’s volume. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel keer zo groot als de aarde is de zon qua volume?",
+        "en": "How many times Earth’s volume is the Sun’s volume?",
+        "herschreven_op": "2026-12-17T13:54:56Z"
+      }
     },
     {
       "id": "oud-nr515",
@@ -388,14 +439,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "100 kilometer boven de Aarde",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres above Earth is the Kármán line?",
           "question_nl": "Hoeveel kilometer boven de aarde ligt de Kármánlijn?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De grens van de ruimte heeft een bekend en verrassend concreet getal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De FAI legt deze grens van de ruimte op 100 km hoogte. (nl.wikipedia.org)",
       "explanation_en": "The FAI places this boundary of space at 100 km. (nl.wikipedia.org)"
@@ -423,10 +481,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "384,400 kilometers",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik vergelijk met rondjes om de aarde.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "NASA noemt gemiddeld 384.400 kilometer. (science.nasa.gov)",
       "explanation_en": "NASA gives an average distance of 384,400 kilometres. (science.nasa.gov)"
@@ -453,10 +518,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "28,000 kilometers per hour",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 5,
+          "b": 4,
+          "reden_a": "Die snelheid boven ons hoofd blijft spectaculair.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "De snelheid bedraagt zo’n 28.000 km/u. (nasa.gov)",
       "explanation_en": "The station travels at about 28,000 km/h. (nasa.gov)"
@@ -484,14 +556,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "687 (aardse) dagen",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many days does the planet Mars take to orbit the sun?",
           "question_nl": "Hoeveel dagen doet de planeet Mars erover om rond de zon te draaien?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik vergelijk met ons jaar.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Mars draait in 687 aardse dagen rond de zon. (nl.wikipedia.org)",
       "explanation_en": "Mars orbits the Sun in 687 Earth days. (nl.wikipedia.org)"
@@ -518,10 +597,27 @@
         "oordeel": "goedgekeurd",
         "brongetal": "July 16, 1969",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een heel bekend jaartal.",
+          "reden_b": ""
+        }
       },
       "explanation_nl": "Apollo 11 bracht in 1969 de eerste mensen op de maan. (nasa.gov)",
       "explanation_en": "Apollo 11 landed the first humans on the Moon in 1969. (nasa.gov)"
@@ -815,10 +911,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "about 165 Earth years",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Daar zou niemand zijn eerste verjaardag halen.",
+          "reden_b": "Een mensenleven is daar nog geen jaar."
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Neptunus doet zo’n 165 aardse jaren over één baan. (science.nasa.gov)",
       "explanation_en": "Neptune completes one orbit in about 165 Earth years. (science.nasa.gov)"

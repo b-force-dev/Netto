@@ -215,7 +215,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "40,199 stores",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "Rond getal vervangen door exact eindtotaal.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -223,7 +223,15 @@
           "question_en": "How many Starbucks stores existed at fiscal year-end 2024?",
           "answer": 40000
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Weer een keten met een jaartotaal.",
+          "reden_b": "Alweer filialen tellen verveelt me."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Weer een keten met een jaartotaal. / B: Alweer filialen tellen verveelt me."
       },
       "explanation_nl": "Starbucks sloot het boekjaar af met 40.199 winkels. (Bron: investor.starbucks.com.)",
       "explanation_en": "Starbucks ended the fiscal year with 40,199 stores. (Source: investor.starbucks.com.)"
@@ -352,17 +360,28 @@
         "oude_waarschuwing": "was 12500. Lidl passeerde dertienduizend filialen."
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "13.000. Lidl-Filiale",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Vraag aan het exacte openingsmoment gekoppeld.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel winkels had Lidl wereldwijd in september 2026?",
           "question_en": "How many stores did Lidl have worldwide in September 2026?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 1,
+          "reden_a": "Dit klinkt als een bedrijfsbericht.",
+          "reden_b": "Dit winkelnummer voelt als een reclamequiz."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Dit klinkt als een bedrijfsbericht. / B: Dit winkelnummer voelt als een reclamequiz.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het volgnummer van één winkelopening klinkt als een bedrijfsbericht.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "In Raunheim opende Lidl zijn 13.000ste winkel wereldwijd. (Bron: unternehmen.lidl.de.)",
       "explanation_en": "Lidl opened its 13,000th store worldwide in Raunheim. (Source: unternehmen.lidl.de.)"
@@ -490,10 +509,10 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "1,902 stores (2025)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Jaartal toegevoegd en bronwaarde overgenomen.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -501,7 +520,18 @@
           "question_en": "How many branches does Decathlon have worldwide?",
           "answer": 1700
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een winkeltotaal interesseert me weinig.",
+          "reden_b": "Een winkelbestand klinkt als een jaarverslag."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Een winkeltotaal interesseert me weinig. / B: Een winkelbestand klinkt als een jaarverslag.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Nog een wereldwijd winkeltotaal voegt weinig toe aan de vragen over winkelketens.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Voor 2025 staan 1.902 winkels vermeld. (Bron: Wikipedia.)",
       "explanation_en": "The 2025 figure is 1,902 stores. (Source: Wikipedia.)"
@@ -695,17 +725,45 @@
         "oude_waarschuwing": "was 8100, grof afgerond terwijl de bron het exacte getal geeft"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "8,095.40 metre(s)",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Bron naar de uitleg verplaatst en vakterm verbeterd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel meter lang was de langste trouwjurkstaart volgens Guinness World Records?",
           "question_en": "How many meters long was the longest wedding dress tail according to Guinness World Records?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: ruim 8 km sleep is een gek beeld en een verrassend getal. Bron zegt 8095,40 m; alleen de decimalen zijn weg.",
+          "op": "2026-12-17T14:10:09Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Een bruidssleep van acht kilometer is zo absurd dat ik het zou doorvertellen.",
+          "reden_b": "Een sleep van acht kilometer is heerlijk absurd."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        }
       },
       "explanation_nl": "Guinness vermeldt 8.095,40 meter, afgerond 8.095 meter. (Bron: guinnessworldrecords.com.)",
       "explanation_en": "Guinness lists 8,095.40 metres, rounded to 8,095 metres. (Source: guinnessworldrecords.com.)"

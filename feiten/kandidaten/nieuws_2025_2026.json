@@ -33,7 +33,13 @@
           "op": "2026-12-16",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een toekomstig totaal aan WK-toeschouwers is droge evenementstatistiek.",
+          "reden_b": ""
+        }
       }
     },
     {
@@ -55,7 +61,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een eindtotaal aan WK-doelpunten is een droge sportuitslagstatistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -75,9 +88,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Attendance: 80,663",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Het publiekstal van een toekomstige finale is een droge, willekeurige statistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -121,6 +141,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Ik onthoud geen losse reddingen.",
+          "reden_b": "Reddingen in één wedstrijd zijn een losse statistiek."
         }
       },
       "vorige_vraag": {
@@ -148,7 +174,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik tel gastlanden mee.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -170,7 +203,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik reken in speelweken.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -192,7 +232,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Het aantal wedstrijden per gastland is een planningsfeit en lastig te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -209,12 +256,23 @@
       "explanation_en": "No other venue hosted as many matches.",
       "explanation_nl": "Geen enkel ander stadion kreeg zoveel wedstrijden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "AT&T Stadium in Arlington hosted the most matches of any venue, with nine.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Het aantal wedstrijden in één stadion is een droge planningsstatistiek.",
+          "reden_b": "De wedstrijdplanning per stadion is saai."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Het aantal wedstrijden in één stadion is een droge planningsstatistiek. / B: De wedstrijdplanning per stadion is saai.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het wedstrijdschema van één WK-stadion is een willekeurig toernooidetail.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many matches of the 2026 FIFA World Cup were played at AT&T Stadium in Arlington?",
@@ -241,7 +299,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Onderdelen optellen wordt saai.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "vorige_vraag": {
         "en": "How many medal events were held at the 2026 Winter Olympics in Milan and Cortina?",
@@ -268,7 +333,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een telling van nationale olympische comités is droge evenementadministratie.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "vorige_vraag": {
         "en": "How many National Olympic Committees had athletes at the 2026 Winter Olympics?",
@@ -290,12 +362,23 @@
       "explanation_en": "It was a new record for the most medals won at a single Winter Olympics.",
       "explanation_nl": "Het was een nieuw record voor de meeste medailles op één Winterspelen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Norway finished at the top of the medal table for the fourth successive Winter Olympics with 18 gold and 41 medals overall, setting a new record for the largest number of gold and total medals won at a single Winter Olympics.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Alweer Noorse medailles.",
+          "reden_b": "Nog een Noorse medaillestand verveelt me."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Alweer Noorse medailles. / B: Nog een Noorse medaillestand verveelt me.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Opnieuw Noorse medailles tellen op dezelfde Winterspelen biedt weinig afwisseling.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -315,9 +398,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Norway finished at the top of the medal table for the fourth successive Winter Olympics with 18 gold and 41 medals overall, setting a new record for the largest number of gold and total medals won at a single Winter Olympics.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Duplicaatwaarschuwing met speelbank nagezien: geen inhoudelijk dezelfde vraag.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een losse medaillestand vergeet ik direct.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -339,7 +429,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een landentotaal aan gouden medailles is droge sportstatistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -359,9 +456,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Its farthest distance from Earth was 252,756 miles (406,771 km; 219,639 nmi) at 23:02 UTC, and it surpassed Apollo 13's 248,655 miles (400,171 km; 216,075 nmi) record as the farthest crewed mission from Earth",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De maan geeft me houvast.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       },
       "vorige_vraag": {
         "en": "How far from Earth did the Artemis II crew travel at their farthest point during the Moon flyby in April 2026, in kilometres?",
@@ -371,7 +475,7 @@
     },
     {
       "id": "duplantis-630",
-      "question_en": "How high did Duplantis jump for his 2025 world record in Tokyo?",
+      "question_en": "How high did pole vaulter Duplantis jump for his 2025 world record in Tokyo?",
       "question_nl": "Hoe hoog sprong Duplantis voor zijn polsstokrecord in Tokio in 2025?",
       "answer": 630,
       "unit": "cm",
@@ -383,17 +487,47 @@
       "explanation_en": "6.30 metres is 630 centimetres.",
       "explanation_nl": "6,30 meter is 630 centimeter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the Swedish supremo broke yet another barrier, becoming the first man to clear 6.30m* as he claimed his third world title in four years.",
         "bron_geopend": false,
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Bronpagina kon niet worden geopend; evidence_nl gebruikt als hulp, dus bron_geopend=false. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: Duplantis is de bekendste polsstokspringer en je kunt redeneren (iets boven 6 m). Wel stond 'polsstok' niet in de Engelse zin; dat heb ik toegevoegd.",
+          "op": "2026-12-17T14:10:09Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T14:06:34Z",
+        "aanpassing": "EN: 'pole vaulter' erbij",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een polsstokhoogspringrecord van 6,30 meter is concreet en indrukwekkend.",
+          "reden_b": ""
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
-        "en": "How high did Armand Duplantis jump when he set a pole vault world record at the 2025 World Championships in Tokyo, in centimetres?",
-        "nl": "Hoe hoog sprong Armand Duplantis bij zijn wereldrecord polsstokhoogspringen op het WK van 2025 in Tokio, in centimeter?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe hoog sprong Duplantis voor zijn polsstokrecord in Tokio in 2025?",
+        "en": "How high did Duplantis jump for his 2025 world record in Tokyo?",
+        "herschreven_op": "2026-12-17T14:06:34Z"
       },
       "vorige_vraag_2": {
         "en": "How high did Duplantis jump for his pole vault world record in Tokyo in 2025, in centimetres?",
@@ -420,7 +554,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ruim vijf uur tennis maakt indruk.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -440,9 +581,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "the 2025 TCS London Marathon has broken the record title for the Largest number of finishers in a marathon with a total of 56,640, beating 55,646 set by the TCS New York City marathon in November 2024.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een exact deelnemersaantal van een marathon is droge statistiek zonder leuke schatbasis.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       }
     },
     {
@@ -462,9 +610,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "the final at Twickenham Stadium drew an attendance of 81,885 spectators, a new world record for any women's rugby match",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een exacte stadionbezetting is droge sportevenementstatistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -481,12 +636,23 @@
       "explanation_en": "It was the biggest crowd at the tournament before the final.",
       "explanation_nl": "Het was de grootste opkomst op het toernooi vóór de finale.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "This opening match saw the highest attendance of any in Women's Rugby World Cup history, with a crowd of 42,723.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "E?n bezoekersaantal onthoud ik niet.",
+          "reden_b": "Die ene rugbywedstrijd zegt me weinig."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: E?n bezoekersaantal onthoud ik niet. / B: Die ene rugbywedstrijd zegt me weinig.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het bezoekersaantal van één rugbywedstrijd is zonder stadioncapaciteit een gok.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many spectators watched the opening match of the 2025 Women's Rugby World Cup between England and the United States at the Stadium of Light in Sunderland?",
@@ -513,12 +679,23 @@
       "explanation_en": "That was three times the attendance of the previous tournament.",
       "explanation_nl": "Dat was drie keer zoveel als bij het vorige toernooi.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A total of 444,465 tickets were sold across all 32 matches, three times the attendance of the previous Women's Rugby World Cup",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Kaartverkoop is een droog toernooicijfer.",
+          "reden_b": "Kaartverkoop is een droge eindstand."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Kaartverkoop is een droog toernooicijfer. / B: Kaartverkoop is een droge eindstand.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De totale kaartverkoop van dit toernooi is een weinig verrassend eindcijfer.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many tickets were sold for the 32 matches of the 2025 Women's Rugby World Cup in England?",
@@ -543,9 +720,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The tournament broke the total attendance record, previously held by England in 2022, with 657,291 spectators.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Ik schat volle stadions.",
+          "reden_b": "Een toernooitotaal aan bezoekers blijft abstract."
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How many spectators attended the matches of the 2025 UEFA Women's Euro in Switzerland in total?",
@@ -567,12 +751,23 @@
       "explanation_en": "Austria won with 'Wasted Love' by JJ.",
       "explanation_nl": "Oostenrijk won met 'Wasted Love' van JJ.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Austria won with 436 points, also winning the jury vote.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Die punten vergeet ik meteen.",
+          "reden_b": "De puntentelling van één editie vergeet ik direct."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Die punten vergeet ik meteen. / B: De puntentelling van één editie vergeet ik direct.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De precieze winnende puntenscore van één editie vraagt vooral een goed geheugen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -613,7 +808,13 @@
           "oordeel": "goed",
           "op": "2026-12-16T15:50:19Z"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Eurovisie is bekend, maar het deelnemersaantal voelt als een jaarlijkse uitslagstatistiek.",
+          "reden_b": ""
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel landen deden mee aan het Eurovisie Songfestival 2025 in Bazel?",
@@ -677,9 +878,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Clair Obscur: Expedition 33 led the ceremony with thirteen nominations and nine wins, the most in a single year, including Game of the Year, the first debut game to win this accolade.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Dit sluit direct aan op de nominatievraag over hetzelfde spel en evenement.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -696,12 +904,23 @@
       "explanation_en": "It led the ceremony with thirteen nominations.",
       "explanation_nl": "Het spel voerde de lijst aan met dertien nominaties.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Clair Obscur: Expedition 33 led the ceremony with thirteen nominations and nine wins, the most in a single year, including Game of the Year, the first debut game to win this accolade.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een nominatieaantal bij een specifieke game-award is vluchtige niche-statistiek.",
+          "reden_b": "Nominaties voor ??n game vind ik weinig spannend."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Een nominatieaantal bij een specifieke game-award is vluchtige niche-statistiek. / B: Nominaties voor ??n game vind ik weinig spannend.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal nominaties voor één spel is een vluchtig detail voor fans.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -721,9 +940,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The tour grossed $525,282,160 (almost £397.7 million) and was attended by over two million people, making it the second-highest-grossing and third-most-attended tour of 2025.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "De totale tourinkomsten zijn een onvoorstelbare en snel verouderende geldstatistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       }
     },
     {
@@ -745,7 +971,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Ik deel door vier avonden.",
+          "reden_b": "Die specifieke concertreeks zegt me weinig."
+        },
+        "plezier_voor_spelers": 3
       },
       "vorige_vraag": {
         "en": "How many people in total attended Coldplay's four concerts at Kai Tak Stadium in Hong Kong in April 2025?",
@@ -789,12 +1022,23 @@
       "explanation_en": "The camera also has a few extra sensors for guiding and focus, which are not counted here.",
       "explanation_nl": "De camera heeft ook enkele extra sensoren voor sturing en scherpstellen; die tellen hier niet mee.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The main imaging is performed by a mosaic of 189 16-megapixel CCD detectors.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 1,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 1,
+          "b": 1,
+          "reden_a": "Bij CCD-sensoren ben ik weg.",
+          "reden_b": "Bij sensoren in een cameramozaïek ben ik de draad kwijt."
+        },
+        "plezier_voor_spelers": 5,
+        "twijfel": "Spelerstest: A: Bij CCD-sensoren ben ik weg. / B: Bij sensoren in een cameramozaïek ben ik de draad kwijt.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De termen CCD en beeldmozaïek vragen te veel technische voorkennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "From how many separate CCD image sensors does the main imaging mosaic of the Rubin Observatory camera consist?",
@@ -821,7 +1065,14 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "32 beklimmingen van de Everest is een buitensporig en memorabel record.",
+          "reden_b": "Zelfs ??n beklimming lijkt me al onmogelijk."
+        },
+        "plezier_voor_spelers": 5
       },
       "vorige_vraag": {
         "en": "How many times had Kami Rita Sherpa reached the summit of Mount Everest after his climb on 17 May 2026?",
@@ -846,9 +1097,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The pair returns home after a momentous 286 days in space—an astronomical increase from the mere eight days that were initially planned for their mission.",
         "bron_geopend": false,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Bronpagina kon niet worden geopend; evidence_nl gebruikt als hulp, dus bron_geopend=false. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een onverwacht lange ruimtemissie geeft dit actuele verhaal een concreet tijdsgetal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       },
       "vorige_vraag": {
         "en": "How many days did NASA astronauts Butch Wilmore and Suni Williams spend in space on their flight that ended in March 2025?",
@@ -880,7 +1138,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik reken minuten om.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "vorige_vraag": {
         "en": "How many seconds did the New Shepard NS-31 spaceflight with an all-female crew last on 14 April 2025?",
@@ -912,7 +1177,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Ik herinner me de groepsfoto.",
+          "reden_b": "Die vluchtcode roept weinig bij me op."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -970,9 +1242,42 @@
         "oordeel": "goedgekeurd",
         "brongetal": "is the world's highest bridge, measuring 625 metres (2,051 ft) from the bridge deck to the bottom of the gorge.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden met foto: het is sinds 2025 de hoogste brug ter wereld; met het beeld kun je goed schatten.",
+          "op": "2026-12-17T14:10:09Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ik ken hem niet maar met foto beetje",
+            "labels": [
+              "foto"
+            ]
+          }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een brugdek 625 meter boven een kloof is een duizelingwekkend beeld.",
+          "reden_b": ""
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "en": "How many metres above the bottom of the gorge is the deck of the Huajiang Canyon Bridge in China, which opened in 2025?",
@@ -983,7 +1288,8 @@
         "en": "How many metres above the gorge floor is the deck of the Huajiang Canyon Bridge in China?",
         "nl": "Hoeveel meter boven de bodem van de kloof ligt het brugdek van de Huajiang-kloofbrug in China?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "huajiang-span",
@@ -1002,9 +1308,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The bridge has a total length of 2,890 metres (9,480 ft), including a main span of 1,420 metres (4,660 ft).",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een enorme brug is boeiend, maar deze minder bekende brug is niche.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       },
       "vorige_vraag": {
         "en": "How long is the main span of the Huajiang Canyon Bridge in China, which opened in 2025, in metres?",
@@ -1031,7 +1344,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Ik stel me de kloof voor.",
+          "reden_b": "Zonder beeld kan ik die brug moeilijk plaatsen."
+        },
+        "plezier_voor_spelers": 3
       },
       "vorige_vraag": {
         "en": "How long is the Huajiang Canyon Bridge in China, which opened in 2025, in total, in metres?",
@@ -1053,12 +1373,23 @@
       "explanation_en": "The tower on the south side is 205 metres tall.",
       "explanation_nl": "De toren aan de zuidkant is 205 meter hoog.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is supported by one 262-metre-tall (860 ft) tower on the north side and a 205-meter-tall (673 ft) tower on the south side.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Ik ken die brug amper.",
+          "reden_b": "Nog een maat van die brug doet me weinig."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Ik ken die brug amper. / B: Nog een maat van die brug doet me weinig.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De vraag geeft geen beeld van de torens van deze weinig bekende brug.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How tall is the highest tower of the Huajiang Canyon Bridge in China, which opened in 2025, in metres?",
@@ -1083,9 +1414,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "such as the complete King Tutankhamun collection comprising 5,398 pieces, on display in a 7,500 m2 (81,000 ft2) section of the museum.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Zoveel schatten uit ??n graf verrassen me.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       },
       "vorige_vraag": {
         "en": "How many pieces of the complete Tutankhamun collection are on display in the Grand Egyptian Museum, which opened in November 2025?",
@@ -1139,7 +1477,13 @@
           "tekst": "Eens, zin begint nu met \"Hoeveel ton\". Foto blijft nodig.",
           "op": "2026-12-16T16:06:15Z"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik stel me een steenblok voor.",
+          "reden_b": ""
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel weegt het standbeeld van Ramses II in het Grand Egyptian Museum?",
@@ -1162,12 +1506,23 @@
       "explanation_en": "The halls are connected by the Grand Staircase.",
       "explanation_nl": "De zalen zijn verbonden door de Grote Trap.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Grand Staircase connects the 12 main exhibition halls.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Zaalindelingen interesseren me weinig.",
+          "reden_b": "Het aantal museumzalen laat me koud."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Zaalindelingen interesseren me weinig. / B: Het aantal museumzalen laat me koud.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal grote museumhallen is een willekeurig detail van de plattegrond.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many main exhibition halls does the Grand Egyptian Museum, which opened in November 2025, have?",
@@ -1233,12 +1588,23 @@
       "explanation_en": "The site lay on the artificial island Yumeshima.",
       "explanation_nl": "Het terrein lag op het kunstmatige eiland Yumeshima.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The main site of Expo 2025 was a 155 hectare area (383 acres) located in Yumeshima Island, Konohana-ku, Osaka.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "De oppervlakte van een wereldexpo is een droge evenementmaat.",
+          "reden_b": "Een expoterrein in hectares zegt me weinig."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: De oppervlakte van een wereldexpo is een droge evenementmaat. / B: Een expoterrein in hectares zegt me weinig.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De omvang van dit expoterrein in hectare is zonder vergelijking lastig te plaatsen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1260,7 +1626,14 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Twaalf miljoen voor een wc vertel ik door.",
+          "reden_b": "Twaalf miljoen voor een wc vertel ik door."
+        },
+        "plezier_voor_spelers": 5
       },
       "vorige_vraag": {
         "en": "How many US dollars did the golden toilet 'America' by Maurizio Cattelan sell for at Sotheby's in New York in November 2025?",
@@ -1290,9 +1663,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The official population of the critically endangered kākāpō has reached a recovery-era high of 325 birds.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "DOC meldt 325 vogels op 1 september 2026; peildatum maakt de telling vast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een zeldzame papegaaiensoort met een kleine populatie maakt de inzet voelbaar.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       },
       "vorige_vraag": {
         "en": "How many kākāpō parrots were counted in the population of the New Zealand recovery programme on 1 September 2026?",
@@ -1317,9 +1697,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Ninety chicks from the 2026 breeding season were officially added to the population today (1 September), after the youngest surviving chick reached 150 days of age",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 3,
         "opmerking": "DOC meldt 90 kuikens officieel toegevoegd op 1 september 2026; aantal staat vast. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 2,
+          "reden_a": "Negentig zeldzame kakapokuikens is hoopvol en een onverwacht natuurverhaal.",
+          "reden_b": "Bij die telling mis ik de populatiegrootte."
+        },
+        "plezier_voor_spelers": 5
       },
       "vorige_vraag": {
         "en": "How many chicks from the 2026 breeding season were added to the kākāpō population count on 1 September 2026?",

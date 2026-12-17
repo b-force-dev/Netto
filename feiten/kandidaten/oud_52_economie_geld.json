@@ -216,7 +216,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Je kunt de beurs plaatsen in de geschiedenis van de VS, maar zo vroeg verwachten weinig spelers haar.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "Een oprichtingsjaar uit de financi?le geschiedenis trekt me weinig.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De New York Stock Exchange dateert van 17 mei 1792. (Wikipedia)",
       "explanation_en": "The New York Stock Exchange dates back to 17 May 1792. (Wikipedia)"
@@ -527,7 +534,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "78%",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Je eigen betaalgewoonten geven houvast, maar niet iedereen betaalt even vaak contactloos.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://www.dnb.nl/media/mjsfjw0h/betalen-aan-de-kassa-2025-def.pdf#page=4",
@@ -537,7 +544,14 @@
           "answer": 80,
           "unit": "",
           "evidence_nl": "DNB publiceert het aandeel pin- en contactloze betalingen; rond de 80 procent."
-        }
+        },
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik vergelijk met mijn eigen betaalgedrag.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "DNB telt zowel de betaalpas als de telefoon en het horloge mee en komt uit op 78 procent. (dnb.nl)",
       "explanation_en": "DNB includes contactless payments by card, phone and watch in the 78% share. (dnb.nl)"

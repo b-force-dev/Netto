@@ -17,12 +17,23 @@
       "explanation_en": "Standard gauge is the most widely used track gauge in the world.",
       "explanation_nl": "Normaalspoor is de meestgebruikte spoorwijdte ter wereld.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A standard-gauge railway is a railway with a track gauge of 1,435 mm (4 ft 8+1⁄2 in).",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "Het exacte getal staat in de eerste zin van de pagina. Iedereen kent treinsporen, bijna niemand de breedte; 1435 is een verrassend precies getal.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een spoorbreedte in millimeters voelt als een droge technische toetsvraag.",
+          "reden_b": "Een technische spoorstandaard vind ik droog."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Een spoorbreedte in millimeters voelt als een droge technische toetsvraag. / B: Een technische spoorstandaard vind ik droog.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De exacte spoorwijdte in millimeters is een technische norm uit het hoofd.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -44,7 +55,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De pagina bevestigt 1863. De directe Britannica-pagina geeft 403; daarom via het webarchief geopend. De aangeleverde evidence-zin staat niet letterlijk op de pagina, maar de opening in 1863 staat er wel.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De eerste ondergrondse spoorlijn is een belangrijke en goed herkenbare mijlpaal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -64,9 +82,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "lasted 12 seconds for a total distance of 120 feet (37 m)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Het exacte getal staat in de bron. De speelbank heeft al een vraag over de duur (12 seconden) van dezelfde vlucht; deze vraag gaat over de afstand en is dus geen duplicaat. Omgezet naar metrisch (Claude, 13-12): bron geeft dit getal zelf.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "De eerste gemotoriseerde vlucht was verrassend kort; een mooi luchtvaartbegin.",
+          "reden_b": "Die eerste vlucht past op een voetbalveld."
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How many feet did the Wright Flyer fly on its first powered flight in 1903?",
@@ -93,9 +118,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Spanning a length of over 9,289 kilometers (5,772 miles), it is the longest railway line in the world.; infobox: linelength_km = 9289.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Het exacte getal 9.289 staat in de infobox. De tekst zegt 'over 9.289', maar het getal is niet rond, dus dat is geen probleem.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een beroemde treinroute en een enorme afstand maken dit leuk om te raden.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -145,6 +177,12 @@
               "foto"
             ]
           }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik schat hoe lang je ondergronds rijdt.",
+          "reden_b": ""
         }
       },
       "uitleg_of_foto": true
@@ -188,9 +226,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Number of decks 10",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Het exacte getal staat in de lijst met scheepsgegevens. Titanic is beroemd, het aantal dekken minder; 10 is een rond getal, maar de bron noemt het zonder twijfelwoord.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "De Titanic is een iconisch schip en het aantal dekken is een leuk detail.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -210,9 +255,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "specified a turning circle of just 25ft (dictated by the circular turning area at the entrance to London's Savoy hotel)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "25 voet is de eis uit de Conditions of Fitness; de werkelijke draaicirkel kan iets kleiner zijn. Het verhaal van het Savoy Hotel maakt de vraag leuk. Metrisch gemaakt (Claude, 13-12): bronmaat omgerekend en afgerond op een heel getal.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een draaicirkel in centimeters is een technische vervoersmaat en lastig te raden.",
+          "reden_b": "De draaicirkel in centimeters is me te technisch."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Een draaicirkel in centimeters is een technische vervoersmaat en lastig te raden. / B: De draaicirkel in centimeters is me te technisch."
       },
       "vorige_vraag": {
         "en": "What is the turning circle of a London black cab, in feet?",
@@ -239,9 +292,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Length: 345.03 metres / 1,132 feet.",
         "bron_geopend": true,
-        "plezier": 2,
+        "plezier": 3,
         "opmerking": "Het exacte getal staat in de specificaties. Een groot schip, maar de lengte in voet is lastig te schatten. Metrisch gemaakt (Claude, 13-12): bronmaat omgerekend en afgerond op een heel getal. Onbekend onderwerp (eigenaar, 13-12): in Daily/Puzzels alleen met stippellijn-uitleg (vraagBegrippen in js/core.js) of een foto van het ding; anders alleen Race/Live.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "Dit herhaalt de Queen Mary 2-lengte uit blok 10 vrijwel identiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 2
       },
       "vorige_vraag": {
         "en": "How many feet long is the ocean liner Queen Mary 2?",
@@ -269,9 +329,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The unique eight-sided shape of the sign allows drivers facing the back of the sign to identify that oncoming drivers have a stop sign and prevent confusion with other traffic signs.",
         "bron_geopend": true,
-        "plezier": 2,
+        "plezier": 4,
         "opmerking": "De bron noemt de achtzijdige vorm. Iedereen kent het stopbord en bijna iedereen weet dat het acht zijden heeft, dus weinig verrassing.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Grappig dat ik ineens twijfel.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 2
       }
     },
     {
@@ -293,7 +360,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Het exacte getal staat in de bron en het aantal is in 2026 nog steeds zes. Nederlandse spelers kennen Schiphol, maar niet iedereen het aantal banen.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik denk aan landende vliegtuigen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -313,9 +387,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Length: 963 feet.",
         "bron_geopend": true,
-        "plezier": 2,
+        "plezier": 3,
         "opmerking": "Het exacte getal staat in de specificaties. De Nederlandse vraag zegt 'het oceaanlijner'; dat is een taalfoutje, maar het feit klopt. Metrisch gemaakt (Claude, 13-12): bronmaat omgerekend en afgerond op een heel getal. Onbekend onderwerp (eigenaar, 13-12): in Daily/Puzzels alleen met stippellijn-uitleg (vraagBegrippen in js/core.js) of een foto van het ding; anders alleen Race/Live.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een oceaanstomer is een interessant beeld, maar lengte is lastig zonder vergelijkingsschaal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 2
       },
       "vorige_vraag": {
         "en": "How many feet long is the ocean liner Queen Elizabeth 2 (QE2)?",
@@ -345,7 +426,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Het exacte getal staat in de Guinness-bron. Een trein van 682 ertswagons is goed voorstelbaar en verrassend.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een recordlange goederentrein is een sterk beeld en het aantal wagons verrast.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -367,7 +455,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Het exacte getal staat op de pagina (bijgewerkt 4 september 2026). De Jumbo Jet is iconisch; het totale aantal is verrassend.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De 747 is iconisch, maar het totale productiecijfer is droge industriegeschiedenis.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -389,7 +484,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Het exacte getal staat in de infobox en de vraag noemt de testtoestellen, net als de bron.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik zie ze zelden vliegen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -409,9 +511,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "When Ford Motor Company introduced its new Model T automobile in 1908, the car was the culmination of Henry Ford's quest to develop an inexpensive, efficient, and reliable vehicle.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Het jaartal 1908 staat in de eerste zin. De aangeleverde evidence noemt oktober 1908, maar de pagina zelf zegt alleen 1908; dat is voor deze vraag genoeg.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "De Model T is een bekend auto-icoon en het introductiejaar spreekt aan.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -431,9 +540,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Only 20 were ever produced, and just 14 of those flew with airlines",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Het exacte getal staat in de tekst. Iedereen kent de Concorde, bijna niemand weet dat er maar 20 zijn gebouwd; dat verrast.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Slechts twintig Concordes gebouwd geeft het iconische vliegtuig extra bijzonderheid.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       }
     },
     {
@@ -453,9 +569,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The road extends west-east between the Pacific and Atlantic coasts across the breadth of the country for 4,860 miles (7,821 km), between Victoria (Vancouver Island, British Columbia) and St. John's (Newfoundland, Newfoundland and Labrador).",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Het exacte getal staat op de Britannica-pagina; die geeft direct 403, daarom via het webarchief geopend. De aangeleverde evidence zegt 'via zoekresultaat', maar het getal staat echt op de pagina.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een snelweg van kust tot kust geeft een groot en voorstelbaar reisbeeld.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -475,9 +598,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "infobox: first = 4 June 1883; tekst: created in 1883",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Het jaar 1883 staat in de infobox en in de tekst. De Oriëntexpres is beroemd; het eerste jaar is minder bekend.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik denk aan ouderwetse treinreizen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -535,7 +665,13 @@
             "foto"
           ]
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De Kever is iconisch en tientallen miljoenen exemplaren geven het succes schaal.",
+          "reden_b": ""
+        }
       },
       "uitleg_of_foto": true
     },
@@ -558,7 +694,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Het exacte getal staat in de infobox en de tekst. De Zeelandbrug is bekend in Nederland; de lengte is redelijk te schatten.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik schat de rijtijd.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -600,9 +743,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The longest bicycle is 55.16 m (180 ft 11 in), achieved by Ivan Schalk, Joost Sweep, Jimmy Vermeeren, Sander Vissers, Bas Zuidema, Steffie van de Riet, Daan Husson, Toine Kleemans, Jasper Korving and Op De Beek Hebben We De Langste (all Netherlands) in Prinsenbeek, Netherlands, on 30 April 2024.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "55,16 meter is 5516 centimeter; het exacte getal staat op de Guinness-pagina. De vraag noemt het jaar 2024, dus een later record maakt het antwoord niet fout.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Een fiets van ruim 55 meter is zo absurd dat het antwoord blijft hangen.",
+          "reden_b": "Hoe neem je met zo?n fiets een bocht."
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How many centimetres long was the world's longest bicycle when it set the 2024 Guinness record?",
@@ -629,7 +779,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Het exacte jaartal staat in de bron. Spoorweggeschiedenis is wat droog, maar het jaartal is goed te schatten.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "De vroege spoorweggeschiedenis is interessant, maar het precieze jaar is schools.",
+          "reden_b": "Ik mis wat deze spoorlijn bijzonder maakt."
+        },
+        "plezier_voor_spelers": 3
       }
     }
   ],

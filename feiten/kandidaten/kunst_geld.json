@@ -30,9 +30,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -43,6 +43,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De Mona Lisa is herkenbaar, maar de kleine schilderijmaat is niet heel verrassend.",
+          "reden_b": ""
         }
       },
       "vorige_vraag": {
@@ -78,9 +84,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -91,6 +97,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Dit vormt samen met de Mona Lisa-hoogtevraag een aardig, maar herhaald maatweetje.",
+          "reden_b": ""
         }
       },
       "vorige_vraag": {
@@ -262,9 +274,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Size: 120 x 62 mm",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "ECB vermeldt dit letterlijk; gekozen als kleinste bankbiljetmaat als leuke schatvraag.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Dit herhaalt de eerdere lengtevragen over eurobiljetten en voelt als weinig nieuwe inhoud.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -325,9 +344,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Size: 160 x 82 mm",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "ECB vermeldt dit letterlijk; gekozen als grootste coupure/maat voor wat variatie in de reeks.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "De lengte van een specifieke bankbiljetvariant is een droog meetfeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -441,12 +467,12 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur",
+          "stap": "klaar",
           "labels": [
             "alleen_nl"
           ]
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -459,6 +485,12 @@
               "alleen_nl"
             ]
           }
+        },
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "De eerste Nederlandse postzegel is een aardig verleden, al is het jaartal lokaal.",
+          "reden_b": "Nederlandse postgeschiedenis is wel erg lokaal."
         }
       },
       "alleen_nl": true
@@ -476,12 +508,23 @@
       "explanation_en": "The first Dutch stamp emission featured sheets containing 100 stamps, divided into four panes of 25 stamps each.",
       "explanation_nl": "De eerste Nederlandse postzegel-emissie had velletjes met 100 postzegels, verdeeld in vier velden van 25 postzegels elk.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A sheet contained 100 stamps, divided into four blocks of 25 with blank interpanneau.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "Bronzin ondersteunt het aantal exact.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 1,
+          "b": 2,
+          "reden_a": "Een oud Nederlands postzegelvel zegt me niets.",
+          "reden_b": "Het aantal zegels op een historisch Nederlands vel is erg specifiek en weinig aansprekend buiten filatelie."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Een oud Nederlands postzegelvel zegt me niets. / B: Het aantal zegels op een historisch Nederlands vel is erg specifiek en weinig aansprekend buiten filatelie.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De indeling van een oud Nederlands postzegelvel is verzamelaarskennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -544,7 +587,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Eenduidige zin op de Mauritshuis-pagina; voorkeur boven de onzekere 34/35-bron. Lengte 54 tekens.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Zo weinig voor zo'n bekende schilder verrast me.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How many paintings are known by Johannes Vermeer?",

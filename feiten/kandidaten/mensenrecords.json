@@ -20,9 +20,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "He also holds the record for tallest teenager ever (male) as he measured 2.45 m (8 ft 0.5 in) at the age of 17.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "The tallest man ever page states: \"He also holds the record for tallest teenager ever (male) as he measured 2.45 m (8 ft 0.5 in) at the age of 17.\" Bekende recordhouder en een opvallende lengte; de eenheid staat in de vraag.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Op zijn zeventiende al zo lang vind ik ongelooflijk.",
+          "reden_b": "Op zijn zeventiende al zo groot vind ik onvoorstelbaar."
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How tall was Robert Wadlow at age 17, in centimetres?",
@@ -285,8 +292,8 @@
     },
     {
       "id": "hotdogs-male",
-      "question_en": "How many hot dogs did Joey Chestnut eat at the 2021 contest?",
-      "question_nl": "Hoeveel hotdogs at Joey Chestnut bij de wedstrijd van 2021?",
+      "question_en": "How many hot dogs did Joey Chestnut eat at Nathan's hot dog eating contest in 2021?",
+      "question_nl": "Hoeveel hotdogs at Joey Chestnut bij de hotdog-eetwedstrijd van Nathan's in 2021?",
       "answer": 76,
       "unit": "hotdogs",
       "category": "eetrecords",
@@ -297,12 +304,47 @@
       "explanation_en": "Joey achieved the total at Nathan?s Hot Dog Eating Contest.",
       "explanation_nl": "Joey behaalde dit aantal bij Nathan?s Hot Dog Eating Contest.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "To secure the title, Joey managed to eat an impressive total number of 76 hot dogs at the event that took place in Coney Island, New York, USA.",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "The source states: \"To secure the title, Joey managed to eat an impressive total number of 76 hot dogs at the event that took place in Coney Island, New York, USA.\" Een bekend soort wedstrijd met een verrassend hoog aantal; de eenheid staat in de vraag.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden, maar 'de wedstrijd van 2021' was onduidelijk: nu staat erbij welke wedstrijd.",
+          "op": "2026-12-17T14:10:09Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T14:10:09Z",
+        "aanpassing": "'de wedstrijd' werd 'de hotdog-eetwedstrijd van Nathan's'",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Joey Chestnuts hotdogrecord is een absurd eetwedstrijdfeit dat nieuwsgierig maakt.",
+          "reden_b": ""
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel hotdogs at Joey Chestnut bij de wedstrijd van 2021?",
+        "en": "How many hot dogs did Joey Chestnut eat at the 2021 contest?",
+        "herschreven_op": "2026-12-17T14:10:09Z"
       }
     },
     {
@@ -478,7 +520,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "The source states: \"The greatest fully authenticated age to which any human has ever lived is 122 years 164 days by Jeanne Louise Calment (France).\" Een duidelijk en voor te stellen record met een verrassend getal; de vraag zegt dat het om hele jaren gaat.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik denk aan hoeveel generaties dat zijn.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How old was Jeanne Calment when she died, in whole years?",
@@ -525,9 +574,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "But then came Vitomir Mari?i? (Croatia), who achieved a breath hold of 29 min 3 sec in June 2025.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "The source states: \"But then came Vitomir Mari?i? (Croatia), who achieved a breath hold of 29 min 3 sec in June 2025.\" Bijna een halfuur de adem inhouden is verrassend en goed voorstelbaar. De vraag noemt seconden en fixeert het jaar.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Ruim 29 minuten adem inhouden klinkt ongelooflijk en is echt een vertelwaardig record.",
+          "reden_b": "Bijna een halfuur onder water klinkt onvoorstelbaar."
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How many seconds did Vitomir Mari?i? hold his breath underwater in 2025?",

@@ -44,7 +44,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Elf klokken staat exact in de bron. De dom is bekend, het aantal klokken niet.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "De kathedraal is indrukwekkend, maar het aantal klokken is een detailfeit.",
+          "reden_b": "Klokken tellen in ??n kerk boeit me weinig."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -66,7 +73,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De adoptiecampagne van de Duomo noemt exact 135 spitsen. Bekend gebouw, verrassend getal.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik zie die wirwar van torentjes.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -88,7 +102,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De bron noemt exact 30 beelden en beeldengroepen langs de brug, zonder ongeveer. Dat is het vaste aantal.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De brug is mooi en bekend, maar beelden tellen is nogal willekeurig.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -132,7 +153,13 @@
           "oordeel": "goed",
           "op": "2026-12-16T15:50:19Z"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik zie de stadsmuren.",
+          "reden_b": ""
+        }
       },
       "uitleg_of_foto": true,
       "vorige_vraag": {
@@ -187,6 +214,12 @@
               "alleen_nl"
             ]
           }
+        },
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "De Nederlandse waterkering is internationaal onbekend en het aantal pijlers is droog.",
+          "reden_b": "Zonder beeld van de kering gok ik blind."
         }
       },
       "alleen_nl": true
@@ -237,6 +270,12 @@
               "alleen_nl"
             ]
           }
+        },
+        "speler": {
+          "a": 1,
+          "b": 1,
+          "reden_a": "Een lokale sluizentelling sla ik over.",
+          "reden_b": "Bij sluizen tellen op een onbekende dam ben ik weg."
         }
       },
       "alleen_nl": true
@@ -258,9 +297,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The tunnel is 11.611 km (7.215 mi) in length, 8.6 m (28 ft) in width, and 4.35 m (14.3 ft) in height.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "11,611 km is exact 11611 meter, geen afronding. De tunnel is bekend, de meterlengte niet.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een lange tunnel door de Alpen is interessant, maar de exacte lengte is lastig te raden.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -333,7 +379,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De bron zegt dat twaalf lanen samenkomen rond het plein; dat is eenduidig en een verrassend detail.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Twaalf lanen die samenkomen bij een bekend monument is een leuk stadsbeeld.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -369,7 +422,13 @@
             "alleen_nl"
           ]
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Ik schat de oversteek.",
+          "reden_b": "Deze lokale bruglengte geeft me weinig houvast."
+        }
       },
       "alleen_nl": true
     },
@@ -392,7 +451,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "856 meter staat exact in de infobox als langste overspanning. De bron noemt elders ook de afstand tussen de twee pijlers.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Een grote brug is interessant, al is deze specifieke overspanning minder herkenbaar.",
+          "reden_b": "Deze overspanning zegt me zonder beeld weinig."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -446,6 +512,12 @@
               "alleen_nl"
             ]
           }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een paleis dat op duizenden houten palen staat is een verrassend bouwverhaal.",
+          "reden_b": ""
         }
       },
       "alleen_nl": true
@@ -464,12 +536,23 @@
       "explanation_en": "The tiles form a mosaic of a double-headed eagle above the choir.",
       "explanation_nl": "De tegels vormen boven het koor een mozaïek van een dubbele adelaar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The glory of St. Stephen's Cathedral is its ornately patterned, richly coloured roof, 111 metres (364 ft) long, and covered by 230,000 glazed tiles.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "230.000 tegels staat exact in de bron. Het kleurrijke dak maakt dit een aansprekend detail.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Honderdduizenden dakpannen tellen in een kerk is een droog architectuurdetail.",
+          "reden_b": "Zonder zicht op het dak blijft het gokken."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Honderdduizenden dakpannen tellen in een kerk is een droog architectuurdetail. / B: Zonder zicht op het dak blijft het gokken.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder beeld van het dak of de tegels blijft het aantal een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -489,9 +572,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The château features 440 rooms, 282 fireplaces, and 84 staircases.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "282 haarden staat exact tussen twee andere aantallen. De vraag kiest één daarvan helder.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Wat een klus om die allemaal te stoken.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -511,9 +601,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The 1,441-room Baroque palace is one of the most important architectural, cultural, and historic monuments in the country.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "1.441 kamers staat exact in de bron; het getal is geen benadering.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik denk aan de eindeloze gangen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -530,12 +627,23 @@
       "explanation_en": "The column was completed in 1873.",
       "explanation_nl": "De zuil was in 1873 klaar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Height 67 m",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "De infobox geeft de hoogte exact als 67 meter.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Ik herken deze zuil nauwelijks.",
+          "reden_b": "De hoogte van die zuil laat me koud."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Ik herken deze zuil nauwelijks. / B: De hoogte van die zuil laat me koud.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Te weinig spelers kennen de Berlijnse zuil om de hoogte te schatten.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -557,7 +665,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "375 meter staat exact in de infobox bij de totale lengte.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Ik schat de rivierbreedte.",
+          "reden_b": "Die bruglengte vind ik een droog stadsfeit."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -579,7 +694,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De bron koppelt 1.074 meter expliciet aan de hoofdoverspanning tussen de torens.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De brug is interessant, maar een exacte overspanning voelt als een detailfeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -601,7 +723,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De bron noemt de totale lengte exact als 2.467 meter.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een lange brug is indrukwekkend, maar dit specifieke bouwwerk is minder herkenbaar.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -645,6 +774,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik schat de klim.",
+          "reden_b": ""
         }
       }
     },
@@ -667,7 +802,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "368 meter inclusief antenne staat exact in de bron.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Berlijnse toren is herkenbaar, maar de hoogte is een gewone maatvraag.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -689,7 +831,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "7.919 meter staat exact in de infobox, zonder benaderingswoord.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een enorme dam is indrukwekkend, maar deze specifieke lengte is lastig te visualiseren.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -710,9 +859,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The 19-arched stone and cast iron structure is for use by narrowboats and was completed in 1805 having taken ten years to design and build.",
         "bron_geopend": true,
-        "plezier": 2,
+        "plezier": 3,
         "opmerking": "19 bogen staat exact in de bron. Dit specifieke aquaduct is weinig bekend; een foto of korte uitleg helpt.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Een aquaduct is een leuk bouwwerk, maar het aantal bogen is weinig herkenbaar.",
+          "reden_b": "Ik heb geen beeld van dit aquaduct."
+        },
+        "plezier_voor_spelers": 2
       }
     },
     {
@@ -729,12 +885,23 @@
       "explanation_en": "The dam is 111 m high and was opened in 1970.",
       "explanation_nl": "De dam is 111 meter hoog en werd in 1970 geopend.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Length 3,830 m (12,570 ft)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "3.830 meter staat exact in de infobox, zonder benaderingswoord.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Ik ken die dam nauwelijks.",
+          "reden_b": "Die damlengte is een kaal atlasfeit."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Ik ken die dam nauwelijks. / B: Die damlengte is een kaal atlasfeit.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De vraag geeft geen beeld van de breedte van het dal dat de dam afsluit.",
+        "opgeruimd_op": "2026-12-17"
       }
     }
   ],

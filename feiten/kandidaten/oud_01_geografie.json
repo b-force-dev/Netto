@@ -61,6 +61,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 4
+        },
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Tanganyika is een indrukwekkend meer, maar de lengte herhaalt een eerder meerfeit.",
+          "reden_b": ""
         }
       },
       "vorige_vraag": {
@@ -190,17 +196,28 @@
       "explanation_nl": "De geschatte kustlengte is 46.000 km en hangt af van de schaal van de kaart. (Wikipedia)",
       "explanation_en": "The coastline is estimated at 46,000 km and varies with map scale. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "about 46,000 km",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "Het getal staat letterlijk in de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres long is the coastline of the Mediterranean?",
           "question_nl": "Hoeveel kilometer lang is de kustlijn van de Middellandse Zee ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Die kust is te grillig voor mij.",
+          "reden_b": "Die grillige kust kan ik nergens aan afmeten."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Die kust is te grillig voor mij. / B: Die grillige kust kan ik nergens aan afmeten.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De grillige kustlijn biedt nauwelijks houvast voor een zinvolle schatting.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -299,7 +316,14 @@
           "question_en": "How many square kilometres is the area of Iceland about?",
           "question_nl": "Hoeveel vierkante kilometer is de oppervlakte van IJsland ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een kale oppervlakte blijft lastig.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -485,7 +509,14 @@
           "question_en": "How many time zones does Russia span its entire territory?",
           "question_nl": "Hoeveel tijdzones overspant Rusland over zijn gehele grondgebied?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ruslands enorme breedte maakt het aantal tijdzones verrassend en voorstelbaar.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -643,7 +674,14 @@
           "question_en": "How many meters high is the Aconcagua (highest peak of the Andes and outside Asia) rounded to the nearest hundred?",
           "question_nl": "Hoeveel meter hoog is de Aconcagua?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De berg is indrukwekkend, maar de exacte hoogte is moeilijk te benaderen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -670,14 +708,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "6,76 m onder NAP",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Referentiepeil verduidelijkt en decimaal afgerond.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters below sea level is the deepest point in the Netherlands?",
           "question_nl": "Hoeveel meter onder zeeniveau ligt het diepste punt van Nederland?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een Nederlands laagtepunt is voorstelbaar, maar het NAP is lokaal en minder internationaal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -772,7 +817,14 @@
           "question_en": "How many kilometers long is the Danube river approximately (finished in thousands of km)?",
           "question_nl": "Hoeveel kilometer lang is de Donau?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik volg de rivier door Europa.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -869,7 +921,14 @@
           "question_en": "How many kilometres long is the Rhine river approximately (rounded to the nearest hundred of km)?",
           "question_nl": "Hoeveel kilometer lang is de Rijn?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Rijn is bekend, maar een exacte rivierlengte is moeilijk te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -940,13 +999,20 @@
           "question_nl": "Hoeveel vierkante kilometer is de oppervlakte van Japan ongeveer?",
           "answer": 378000
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Japan is bekend, maar de oppervlakte van een land is lastig exact in te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
       "id": "oud-nr1138",
-      "question_en": "How many metres deep is Challenger Deep in the Mariana Trench?",
-      "question_nl": "Hoeveel meter diep is de Challengerdiepte in de Marianentrog?",
+      "question_en": "How many metres deep is the deepest point of the Mariana Trench?",
+      "question_nl": "Hoeveel meter diep is het diepste punt van de Marianentrog?",
       "answer": 10935,
       "unit": "meter",
       "category": "Geografie",
@@ -963,8 +1029,8 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
-      "explanation_nl": "De maximale diepte wordt opgegeven als 10.935 meter met een onzekerheid van 6 meter. (Wikipedia)",
-      "explanation_en": "The listed maximum depth is 10,935 metres with an uncertainty of 6 metres. (Wikipedia)",
+      "explanation_nl": "Het diepste punt van de oceaan heet de Challengerdiepte, in de Grote Oceaan bij Guam. De Mount Everest zou er ruim in passen.",
+      "explanation_en": "The deepest point of the ocean is called Challenger Deep, in the Pacific Ocean near Guam. Mount Everest would fit inside with room to spare.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "10,935 ± 6 m",
@@ -972,7 +1038,45 @@
         "plezier": 5,
         "opmerking": "Het getal staat letterlijk in de bron.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, het is het diepste punt van de Marianentrog. Vraag zo herschreven dat je de naam Challengerdiepte niet hoeft te kennen; die staat nu in de uitleg. Het label 'alleen NL' is daardoor niet meer nodig: zet het uit als je wilt.",
+          "op": "2026-12-17T13:54:56Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "Wat is challengerdiepte is dit like hoe diep is marianentrog of",
+            "labels": [
+              "alleen_nl",
+              "onduidelijk"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-17T13:54:56Z",
+        "aanpassing": "'de Challengerdiepte in de Marianentrog' werd 'het diepste punt van de Marianentrog'",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De diepste plek in de oceaan is een extreme en fascinerende schaalvraag.",
+          "reden_b": ""
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter diep is de Challengerdiepte in de Marianentrog?",
+        "en": "How many metres deep is Challenger Deep in the Mariana Trench?",
+        "herschreven_op": "2026-12-17T13:54:56Z"
       }
     },
     {
@@ -1099,7 +1203,14 @@
         "plezier": 4,
         "opmerking": "Het getal staat letterlijk in de bron.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Ik denk aan de Andes.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {

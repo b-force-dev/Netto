@@ -125,7 +125,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "53.9%",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "China is een grote producent, maar maakt het echt meer dan de rest bij elkaar?",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2024-infographic.pdf#page=1",
@@ -134,7 +134,14 @@
           "question_en": "What percentage of global steel is produced in China?",
           "answer": 54,
           "unit": ""
-        }
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een relevant wereldfeit, maar het voelt vooral als een economische statistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "China maakte 53,9 procent van het ruwe staal ter wereld. (worldsteel.org)",
       "explanation_en": "China accounted for 53.9% of global crude steel production. (worldsteel.org)"
@@ -291,7 +298,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "147 days",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Je kunt vergelijken met een mens, maar een lam kan al meteen staan.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://animalrangeextension.montana.edu/sheep/reproduction.html",
@@ -300,7 +307,14 @@
           "question_en": "How many days does a sheep's pregnancy last?",
           "answer": 147,
           "unit": ""
-        }
+        },
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Ik denk aan lentelammetjes.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Bij schapen duurt de dracht gemiddeld 147 dagen, met een gebruikelijke spreiding van 144 tot 151 dagen. (animalrangeextension.montana.edu)",
       "explanation_en": "Sheep pregnancies average 147 days and usually last between 144 and 151 days. (animalrangeextension.montana.edu)"
@@ -406,7 +420,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "283 days",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De vergelijking met een menselijke zwangerschap geeft houvast, maar het kalf is veel groter.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://www.k-state.edu/news/beef-tips/articles/2026/07/when-is-she-due-understanding-gestation-length-in-modern-beef-cattle.html",
@@ -415,7 +429,14 @@
           "question_en": "How many days does a cow's pregnancy take?",
           "answer": 283,
           "unit": ""
-        }
+        },
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een koeienzwangerschap is herkenbaar, maar de duur is vooral een droog weetje.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Bij koeien geldt 283 dagen als gebruikelijk gemiddelde. De duur verschilt per ras. (k-state.edu)",
       "explanation_en": "The usual average for cattle is 283 days. Gestation varies by breed. (k-state.edu)"
@@ -442,7 +463,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "26.1 percent of total employment",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "In veel Europese steden zie je zelden boeren, maar wereldwijd ligt de verhouding heel anders.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://www.fao.org/statistics/highlights-archive/highlights-detail/employment-indicators-2000-2023-%28july-2025-update%29/",
@@ -451,7 +472,14 @@
           "question_en": "How many percent of the world's population work directly or indirectly in agriculture?",
           "answer": 26,
           "unit": ""
-        }
+        },
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een wereldwijd werkgelegenheidspercentage is abstracte economische statistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "De FAO rekent bosbouw en visserij mee en komt uit op 26,1 procent van alle werkenden. (fao.org)",
       "explanation_en": "The FAO includes forestry and fishing and puts the share at 26.1% of all workers. (fao.org)"
@@ -490,7 +518,14 @@
           "question_en": "How many days does a pig's pregnancy take?",
           "answer": 114,
           "unit": ""
-        }
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik vergelijk met andere dieren.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De dracht van een zeug duurt doorgaans 114 dagen. (msdvetmanual.com)",
       "explanation_en": "A sow’s pregnancy typically lasts 114 days. (msdvetmanual.com)"
@@ -582,10 +617,10 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "52%",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Auto’s en machines vallen op, terwijl veel staal in gebouwen en bruggen verborgen zit.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf#page=16",
@@ -595,7 +630,18 @@
           "answer": 50,
           "unit": "",
           "evidence_nl": "Ruim de helft van al het staal gaat naar gebouwen en infrastructuur."
-        }
+        },
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een staalstatistiek boeit me weinig.",
+          "reden_b": "De verdeling van staalverbruik klinkt als een sectorrapport."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Een staalstatistiek boeit me weinig. / B: De verdeling van staalverbruik klinkt als een sectorrapport.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De verdeling van wereldwijd staalgebruik vraagt vooral sectorkennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Gebouwen en infrastructuur waren in 2025 samen goed voor 52 procent van het staalgebruik. (worldsteel.org)",
       "explanation_en": "Buildings and infrastructure accounted for 52% of steel use in 2025. (worldsteel.org)"
@@ -852,7 +898,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "205",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Aluminium voelt licht, maar al die velgen en motoronderdelen tellen op.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://european-aluminium.eu/wp-content/uploads/2023/05/2023_04_Aluminum-Content_Ducker-Study_EA-Public-Summary_190423.pdf#page=14",
@@ -862,7 +908,14 @@
           "answer": 200,
           "unit": "",
           "evidence_nl": "Een gemiddelde nieuwe Europese auto bevatte in 2022 ongeveer 200 kilo aluminium."
-        }
+        },
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Aluminium in een gemiddelde auto is een droge industriële materiaalstatistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "De Europese studie vermeldt voor 2022 een nettogewicht van 205 kilogram per auto. (european-aluminium.eu)",
       "explanation_en": "The European study reports a net aluminium weight of 205 kg per car in 2022. (european-aluminium.eu)"

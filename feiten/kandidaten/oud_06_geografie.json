@@ -61,10 +61,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "2,500 km",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Himalaya is indrukwekkend, maar de lengte is lastig met gevoel te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -130,7 +137,14 @@
           "question_en": "How many kilometres is the Mississippi about?",
           "question_nl": "Hoeveel kilometer lang is de Mississippi ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Mississippi is bekend, maar de exacte rivierlengte is lastig te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -157,14 +171,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "636 km (395 mi) long",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres is Lake Baikal?",
           "question_nl": "Hoeveel kilometer lang is het Baikalmeer ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Baikal is indrukwekkend, maar de lengte herhaalt het eerdere Baikal-oppervlaktefeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -262,7 +283,14 @@
           "question_nl": "Hoeveel meter diep is het Victoriameer op het diepste punt ongeveer?",
           "answer": 84
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Lake Victoria is groot en bekend, maar de maximumdiepte is lastig te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -367,7 +395,14 @@
           "question_nl": "Hoeveel miljoen inwoners heeft Mexico?",
           "answer": 130
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "In duizenden raak ik de tel kwijt.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -460,10 +495,10 @@
       "explanation_nl": "De Kaspische Zee beslaat 371.000 km² zonder de zoute lagune. (Wikipedia)",
       "explanation_en": "The Caspian Sea covers 371,000 km² excluding the saline lagoon. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "surface area of 371,000 km 2",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "Oude vraag vroeg naar een naam in plaats van een getal.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -471,7 +506,18 @@
           "question_nl": "Wat is het grootste binnenlandse waterlichaam ter wereld naar oppervlakte?",
           "answer": 371000
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Oppervlaktes zeggen me weinig.",
+          "reden_b": "Deze oppervlakte voelt als een atlasvraag."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Oppervlaktes zeggen me weinig. / B: Deze oppervlakte voelt als een atlasvraag.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De oppervlakte van de Kaspische Zee blijft een abstract atlasfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -764,7 +810,14 @@
           "question_nl": "Hoeveel miljoen inwoners had Argentinië in 2025?",
           "answer": 46
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Die duizenden maken het onnodig omslachtig.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -853,7 +906,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "6,7 miljoen km²",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Decimaal afgerond in de gevraagde eenheid.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -861,7 +914,14 @@
           "question_nl": "Hoeveel miljoen vierkante kilometer beslaat het Amazoneregenwoud?",
           "answer": 6
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een bekende aardrijkskundevraag.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -958,7 +1018,14 @@
           "question_en": "How many kilometres of mapped passages did Mammoth Cave have in 2024?",
           "question_nl": "Hoeveel kilometer gekarteerde gangen had Mammoth Cave in 2024?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een enorm grottenstelsel is fascinerend, maar de lengte is lastig voor te stellen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -1016,11 +1083,18 @@
         "oordeel": "goedgekeurd",
         "brongetal": "probably first seen in 1820",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Antarctica",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De ontdekking van Antarctica is een avontuurlijk verhaal met een interessant jaartal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
