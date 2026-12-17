@@ -212,16 +212,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Psalm 119 in the Old Testament is the longest chapter in the Bible, with 176 verses.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Klopt. Zelfde bronpagina als de hoofstukkenvraag; zet die twee niet in dezelfde dagsom. Omdat de vraag zelf zegt dat het om het langste hoofdstuk gaat, is geen uitleg of foto nodig.",
         "gekeurd_op": "2026-12-15",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "fantastisch",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -232,6 +232,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       }
     },
@@ -647,12 +651,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -835,12 +836,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

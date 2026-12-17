@@ -174,7 +174,20 @@
             "alleen_nl"
           ]
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:02:10Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "alleen_nl"
+            ]
+          }
+        }
       },
       "alleen_nl": true
     },
@@ -351,12 +364,12 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur",
+          "stap": "klaar",
           "labels": [
             "alleen_nl"
           ]
         },
-        "definitief": false
+        "definitief": true
       },
       "alleen_nl": true
     },
@@ -420,7 +433,20 @@
             "alleen_nl"
           ]
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:02:10Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "alleen_nl"
+            ]
+          }
+        }
       },
       "alleen_nl": true
     },
@@ -608,7 +634,18 @@
           "op": "2026-12-17",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:02:10Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {

@@ -286,7 +286,7 @@
     {
       "id": "oud-nr450",
       "question_en": "How many kilograms does an average stone block of the Great Pyramid of Giza weigh?",
-      "question_nl": "Hoeveel kilogram weegt een blok van de Piramide van Cheops gemiddeld?",
+      "question_nl": "Hoeveel kilogram weegt een blok van de Grote Piramide van Gizeh gemiddeld?",
       "answer": 2500,
       "unit": "kilogram",
       "category": "Gebouwen en infrastructuur",
@@ -327,8 +327,27 @@
           "op": "2026-12-17",
           "stap": "herkeur"
         },
-        "definitief": false
-      }
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed, maar de Nederlandse zin zei 'Piramide van Cheops' en de andere vragen 'Grote Piramide van Gizeh'. Dat is dezelfde piramide; nu overal dezelfde naam, met een stippellijn die uitlegt welke het is. Niet samen in een puzzel met de vraag over het aantal blokken.",
+          "op": "2026-12-17T07:02:10Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T07:02:10Z",
+        "aanpassing": "'Piramide van Cheops' werd 'Grote Piramide van Gizeh', zoals in de Engelse zin en de andere vragen"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram weegt een blok van de Piramide van Cheops gemiddeld?",
+        "en": "How many kilograms does an average stone block of the Great Pyramid of Giza weigh?",
+        "herschreven_op": "2026-12-17T07:02:10Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr240",
