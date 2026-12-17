@@ -775,7 +775,25 @@
         "reden_a": "Een keizerspinguïn die uitzonderlijk diep duikt is een leuk en onverwacht dierfeit.",
         "reden_b": "Een pingu?n die zo diep duikt verbaast me."
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "eigenaar": {
+        "oordeel": "opmerking",
+        "opmerking": "is dit niet een dubbele?",
+        "op": "2026-12-17",
+        "stap": "fix"
+      },
+      "definitief": false,
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Geen dubbele: deze gaat over de diepte (564 m), de vraag in dieren_2 over de duur in minuten. Wel nooit samen in één puzzel.",
+        "op": "2026-12-17T15:16:30Z",
+        "voor": {
+          "oordeel": "opmerking",
+          "opmerking": "is dit niet een dubbele?",
+          "labels": []
+        }
+      }
     }
   }
 ]

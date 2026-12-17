@@ -258,7 +258,25 @@
           "reden_a": "Duizend kazen op ??n pizza klinkt hilarisch.",
           "reden_b": "Duizend kazen op één pizza is heerlijk absurd."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: opzich wel grappig toch",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: 1001 kazen is grappig en absurd. Beide testspelers gaven een 5.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: opzich wel grappig toch",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "en": "How many cheese varieties topped the record pizza in 2023?",
@@ -462,7 +480,25 @@
           "reden_a": "Een druiventros van ruim tien kilo is verrassend en heerlijk absurd.",
           "reden_b": "Tien kilo aan ??n druiventros wil ik zien."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "is dit leuk",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, leuk: een tros van ruim 10 kilo kun je je voorstellen en verrast. Beide testspelers gaven een 5.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "is dit leuk",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "en": "How many grams did the largest bunch of grapes recorded in 2018 weigh?",

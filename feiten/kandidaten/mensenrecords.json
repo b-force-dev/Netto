@@ -559,8 +559,8 @@
     },
     {
       "id": "breath-2025",
-      "question_en": "How many seconds did the world record holder hold his breath underwater in 2025?",
-      "question_nl": "Hoeveel seconden hield de wereldrecordhouder in 2025 zijn adem in onder water?",
+      "question_en": "How many seconds did Croatian Vitomir Maričić hold his breath underwater in 2025, a world record?",
+      "question_nl": "Hoeveel seconden hield de Kroaat Vitomir Maričić in 2025 zijn adem in onder water, een wereldrecord?",
       "answer": 1743,
       "unit": "seconden",
       "category": "ademrecords",
@@ -583,12 +583,36 @@
           "reden_a": "Ruim 29 minuten adem inhouden klinkt ongelooflijk en is echt een vertelwaardig record.",
           "reden_b": "Bijna een halfuur onder water klinkt onvoorstelbaar."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "is dit nog steesd zo of datum in vraag yk",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het record kan veranderen. Daarom staan de naam en het jaar nu in de vraag, dan klopt hij altijd.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "is dit nog steesd zo of datum in vraag yk",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T15:16:30Z",
+        "aanpassing": "naam en jaar in de vraag, zodat hij niet veroudert"
       },
       "vorige_vraag": {
-        "en": "How many seconds did Vitomir Mari?i? hold his breath underwater in 2025?",
-        "nl": "Hoeveel seconden hield Vitomir Mari?i? in 2025 zijn adem onder water in?",
-        "herschreven_op": "2026-12-15"
+        "nl": "Hoeveel seconden hield de wereldrecordhouder in 2025 zijn adem in onder water?",
+        "en": "How many seconds did the world record holder hold his breath underwater in 2025?",
+        "herschreven_op": "2026-12-17T15:16:30Z"
       }
     },
     {

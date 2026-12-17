@@ -921,7 +921,18 @@
           "reden_a": "Daar zou niemand zijn eerste verjaardag halen.",
           "reden_b": "Een mensenleven is daar nog geen jaar."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Neptunus doet zo’n 165 aardse jaren over één baan. (science.nasa.gov)",
       "explanation_en": "Neptune completes one orbit in about 165 Earth years. (science.nasa.gov)"

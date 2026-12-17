@@ -445,10 +445,10 @@
     },
     {
       "id": "oud-nr1299",
-      "question_en": "How long was the longest beard ever in metres?",
-      "question_nl": "Hoe lang was de langste baard ooit in meters?",
-      "answer": 5,
-      "unit": "meter",
+      "question_en": "How long was the longest beard ever, in centimetres?",
+      "question_nl": "Hoe lang was de langste baard ooit, in centimeters?",
+      "answer": 533,
+      "unit": "centimeter",
       "category": "Records en vergelijkingen",
       "why_uncertain": "Een baard tot de grond is al lang en toch nog ver van het record.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/longest-beard",
@@ -476,10 +476,35 @@
           "reden_a": "Een baard van vijf meter is een bizar record en leuk om te onthullen.",
           "reden_b": "Hoe loop je met vijf meter baard."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "5,33 volgnes mij, dus kan je cm maken en dan 533",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt: 5,33 m. Antwoord is nu 533 cm, zodat het exacte getal blijft.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "5,33 volgnes mij, dus kan je cm maken en dan 533",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T15:16:30Z",
+        "aanpassing": "antwoord 5 m wordt 533 cm"
       },
       "explanation_nl": "De baard van Hans Langseth was bij zijn begrafenis 5,33 meter lang. (Guinness World Records)",
-      "explanation_en": "Hans Langseth’s beard measured 5.33 metres at his burial. (Guinness World Records)"
+      "explanation_en": "Hans Langseth’s beard measured 5.33 metres at his burial. (Guinness World Records)",
+      "vorige_vraag": {
+        "nl": "Hoe lang was de langste baard ooit in meters?",
+        "en": "How long was the longest beard ever in metres?",
+        "herschreven_op": "2026-12-17T15:16:30Z"
+      }
     },
     {
       "id": "oud-nr1297",
@@ -611,10 +636,29 @@
           "reden_a": "Een paard op kniehoogte vertel ik door.",
           "reden_b": "Een paard op kniehoogte zie ik meteen voor me."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "goeie vraag maar wat is dbji de schotft is dat bij geboorte of",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De schoft is de hoogste plek van de rug, net achter de nek; zo meet je paarden altijd. Het gaat om het volwassen paard (Thumbelina). Stippellijn met die uitleg erbij gezet.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "goeie vraag maar wat is dbji de schotft is dat bij geboorte of",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "Het miniatuurpaard Thumbelina mat 44,5 centimeter bij de schoft. (Guinness World Records)",
-      "explanation_en": "Thumbelina the miniature horse stood 44.5 cm at the withers. (Guinness World Records)"
+      "explanation_en": "Thumbelina the miniature horse stood 44.5 cm at the withers. (Guinness World Records)",
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr72",

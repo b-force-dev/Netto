@@ -626,7 +626,18 @@
         "twijfel": "Spelerstest: A: Een receptmaat is vooral stampwerk. / B: Een receptmaat vind ik weinig spannend.",
         "oordeel_voor_opruimen": "goedgekeurd",
         "opruim_reden": "Deze vaste receptmaat vraagt vooral om onthouden.",
-        "opgeruimd_op": "2026-12-17"
+        "opgeruimd_op": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -681,7 +692,18 @@
         "twijfel": "Spelerstest: A: Een rijpingsregel voelt als vakkennis. / B: Een rijpingsregel voelt als vakkennis.",
         "oordeel_voor_opruimen": "goedgekeurd",
         "opruim_reden": "De minimale rijpingstijd van deze categorie is specialistische regelkennis.",
-        "opgeruimd_op": "2026-12-17"
+        "opgeruimd_op": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

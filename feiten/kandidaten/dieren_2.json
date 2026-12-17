@@ -457,7 +457,29 @@
           "reden_a": "Een nest van twee dozijn puppy's is een hartverwarmend record.",
           "reden_b": "Twee dozijn pups in ??n keer is ongelofelijk."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "peak zo blijven of anders stellen?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zo laten: kort en duidelijk.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "peak zo blijven of anders stellen?",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -465,7 +487,7 @@
       "question_en": "How old was Creme Puff, the oldest cat ever, in years?",
       "question_nl": "Hoeveel jaar oud werd Creme Puff, de oudste kat ooit?",
       "answer": 38,
-      "unit": "volle jaren",
+      "unit": "jaar",
       "category": "dieren",
       "why_uncertain": "Een kat kan oud worden, maar bijna vier decennia is uitzonderlijk.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/oldest-cat-ever",
@@ -486,7 +508,29 @@
           "reden_a": "Een kat van 38 jaar is een verrassend en sympathiek record.",
           "reden_b": "Een kat van 38 zou ik meteen doorvertellen."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "kan volle niet weg uit eenheid of ja idk",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, 'volle' kan weg: eenheid is nu 'jaar'. Ze werd 38 jaar en 3 dagen, dus 38 klopt.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "kan volle niet weg uit eenheid of ja idk",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel volle jaren oud was Creme Puff toen ze stierf?",
@@ -524,10 +568,10 @@
     },
     {
       "id": "koe-big-bertha-leeftijd",
-      "question_en": "How old was Big Bertha the cow in years?",
-      "question_nl": "Hoeveel jaar oud werd de koe Big Bertha?",
+      "question_en": "How old was Big Bertha, the oldest cow ever, in years?",
+      "question_nl": "Hoeveel jaar oud werd Big Bertha, de oudste koe ooit?",
       "answer": 48,
-      "unit": "volle jaren",
+      "unit": "jaar",
       "category": "dieren",
       "why_uncertain": "Een koe kan tientallen jaren oud worden, maar zo'n hoge leeftijd is zeldzaam.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/70843-oldest-cow-ever",
@@ -548,11 +592,32 @@
           "reden_a": "Een koe van bijna vijftig vertel ik door.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "is dit bekend ik ken haar niet",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Nee, niet bekend, maar dat hoeft niet als er staat dat ze de oudste koe ooit is. Zo herschreven, zoals bij Creme Puff. Eenheid is nu 'jaar' in plaats van 'volle jaren'.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "is dit bekend ik ken haar niet",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T15:16:30Z",
+        "aanpassing": "'de oudste koe ooit' erbij; eenheid 'jaar'"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel volle jaren oud werd de koe Big Bertha?",
-        "herschreven_op": "2026-12-15"
+        "nl": "Hoeveel jaar oud werd de koe Big Bertha?",
+        "en": "How old was Big Bertha the cow in years?",
+        "herschreven_op": "2026-12-17T15:16:30Z"
       }
     },
     {

@@ -715,7 +715,25 @@
         "twijfel": "Spelerstest: A: Zonder foto zeggen die bogen weinig. / B: Zonder zicht op het aquaduct gok ik maar wat.",
         "oordeel_voor_opruimen": "goedgekeurd",
         "opruim_reden": "Zonder beeld van het aquaduct is het aantal bogen nauwelijks te schatten.",
-        "opgeruimd_op": "2026-12-17"
+        "opgeruimd_op": "2026-12-17",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Afkeuren: weinig mensen kennen dit aquaduct en zonder beeld is 167 bogen gokken. Beide testspelers gaven een 2.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {

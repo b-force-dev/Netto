@@ -91,7 +91,25 @@
           "reden_a": "De eerste gemotoriseerde vlucht was verrassend kort; een mooi luchtvaartbegin.",
           "reden_b": "Die eerste vlucht past op een voetbalveld."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "moet gemotiriseerde erbij?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, laten staan: vóór 1903 vlogen er al zweefvliegtuigen en ballonnen. Zonder 'gemotoriseerde' klopt de vraag niet.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "moet gemotiriseerde erbij?",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "en": "How many feet did the Wright Flyer fly on its first powered flight in 1903?",

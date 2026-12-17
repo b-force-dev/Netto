@@ -500,7 +500,18 @@
         "twijfel": "Spelerstest: A: Een weinig bekende ster en lichtjaren zijn voor mij lastig voor te stellen. / B: Ik heb geen referentie voor juist deze ster.",
         "oordeel_voor_opruimen": "goedgekeurd",
         "opruim_reden": "De afstand tot deze weinig bekende ster vraagt specialistische sterrenkennis.",
-        "opgeruimd_op": "2026-12-17"
+        "opgeruimd_op": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many light-years from Earth is the star Beta Carinae, which appears in one of the first images from NASA's Roman Space Telescope, released in December 2026?",
@@ -667,7 +678,7 @@
       "explanation_en": "Renu Dhariyal's hair measures 271.50 centimetres, which is 2,715 millimetres.",
       "explanation_nl": "Het haar van Renu Dhariyal meet 271,50 centimeter, dat is 2.715 millimeter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Her stunning raven tresses measure an unbelievable 271.50 cm (8 ft 10 in) long.",
         "bron_geopend": true,
         "plezier": 5,
@@ -679,7 +690,18 @@
           "reden_a": "Dat haar is langer dan mijn kamer hoog is.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How long is the hair of Renu Dhariyal of India, whom Guinness World Records measured in April 2026 as the woman with the longest hair, in millimetres?",
