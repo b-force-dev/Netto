@@ -307,16 +307,27 @@
       "explanation_nl": "Een steen van de piramide weegt gemiddeld 2.500 kg. (Wikipedia)",
       "explanation_en": "A block of the pyramid weighs 2,500 kg on average. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "gemiddeld gewicht van 2500 kilogram",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilograms does an average stone block of the Great Pyramid weigh?",
           "question_nl": "Hoeveel kilogram weegt een blok van de Piramide van Cheops gemiddeld?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -498,8 +509,19 @@
         "oud": {
           "question_en": "How many metres high is the Great Pyramid of Giza rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh nu?"
-        }
-      }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "todo",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": false
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr250",

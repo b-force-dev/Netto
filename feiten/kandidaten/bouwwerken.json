@@ -158,10 +158,25 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The dam is based on 65 concrete pillars with 62 steel doors, each 42 meters wide.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "65 pijlers staat exact. De kering is bekend, dit constructiegetal niet.",
-        "gekeurd_op": "2026-12-13"
-      }
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur",
+          "labels": [
+            "alleen_nl"
+          ]
+        },
+        "definitief": false
+      },
+      "alleen_nl": true
     },
     {
       "id": "haringvlietdam-sluices",
@@ -325,10 +340,25 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The 802-metre-long (2,631 ft) bridge across the New Meuse was designed by Ben van Berkel and completed in 1996.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "802 meter staat exact in de bron. Een prima, herkenbare schattingsvraag.",
-        "gekeurd_op": "2026-12-14"
-      }
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur",
+          "labels": [
+            "alleen_nl"
+          ]
+        },
+        "definitief": false
+      },
+      "alleen_nl": true
     },
     {
       "id": "pont-de-normandie-span",
@@ -376,8 +406,23 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "13.659 palen staat exact in de bron. Een sterk verrassend getal bij een bekend Amsterdams gebouw.",
-        "gekeurd_op": "2026-12-14"
-      }
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur",
+          "labels": [
+            "alleen_nl"
+          ]
+        },
+        "definitief": false
+      },
+      "alleen_nl": true
     },
     {
       "id": "stephansdom-roof-tiles",
@@ -550,9 +595,20 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The stairway has 387 steps, and has a stop at the Gothic hall at the level of the rose window, where visitors could look over the parvis and see a collection of paintings and sculpture from earlier periods of the cathedral's history.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "387 treden staat exact in de bron. Het detail is concreet en goed te schatten.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {

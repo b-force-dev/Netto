@@ -478,8 +478,8 @@
     },
     {
       "id": "email-eerste-jaar",
-      "question_en": "In what year was the first network email sent?",
-      "question_nl": "In welk jaar werd de eerste e-mail over een netwerk verstuurd?",
+      "question_en": "In what year was the first email with an @ sent?",
+      "question_nl": "In welk jaar werd de eerste e-mail met een @ verstuurd?",
       "answer": 1971,
       "unit": "jaar",
       "category": "Internet",
@@ -493,9 +493,43 @@
         "oordeel": "goedgekeurd",
         "brongetal": "In 1971 the first ARPANET network mail was sent, introducing the now-familiar address syntax with the '@' symbol",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "E-mail is alledaags en het jaartal ligt ver terug, wat een leuke schatting oplevert. De vraag vraagt expliciet naar het jaar.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "herformuleren"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Herschreven met een haak die iedereen kent: het @-teken. Volgens de bron kwam dat met deze eerste netwerkmail.",
+          "op": "2026-12-17T06:56:03Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "herformuleren"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-17T06:56:03Z",
+        "aanpassing": "'over een netwerk' werd 'met een @'"
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar werd de eerste e-mail over een netwerk verstuurd?",
+        "en": "In what year was the first network email sent?",
+        "herschreven_op": "2026-12-17T06:56:03Z"
       }
     },
     {

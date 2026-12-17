@@ -126,9 +126,20 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The Spanish language is written using the Spanish alphabet, which is the ISO Latin script with one additional letter, eñe ⟨ñ⟩, for a total of 27 letters.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Klopt. Klein getal, maar wel een echte verrassing voor wie 26 verwacht. Geen uitleg of foto nodig.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {
@@ -195,15 +206,33 @@
       "source_url": "https://www.biblegateway.com/learn/bible-101/about-the-bible/bible-verses-and-chapters",
       "checked_on": "2026-12-15",
       "evidence_nl": "Bible Gateway: \"Psalm 119 in the Old Testament is the longest chapter in the Bible, with 176 verses.\"",
-      "explanation_en": "The psalm is an acrostic: each block of eight verses starts with a letter of the Hebrew alphabet.",
-      "explanation_nl": "De psalm is een acrostichon: elk blok van acht verzen begint met een letter van het Hebreeuwse alfabet.",
+      "explanation_en": "Psalm 119 has 22 sections of 8 verses: one section for each letter of the Hebrew alphabet.",
+      "explanation_nl": "Psalm 119 bestaat uit 22 stukken van 8 verzen: één stuk voor elke letter van het Hebreeuwse alfabet.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Psalm 119 in the Old Testament is the longest chapter in the Bible, with 176 verses.",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Klopt. Zelfde bronpagina als de hoofstukkenvraag; zet die twee niet in dezelfde dagsom. Omdat de vraag zelf zegt dat het om het langste hoofdstuk gaat, is geen uitleg of foto nodig.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. De meeste psalmen zijn kort, dus 176 verrast. En er zit een mooi verhaal achter, dat nu in de uitleg staat: 22 stukken van 8 verzen, één stuk voor elke letter van het Hebreeuwse alfabet.",
+          "op": "2026-12-17T06:56:03Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -592,8 +621,8 @@
     },
     {
       "id": "oed-eerste-uitgave-jaar",
-      "question_en": "In what year did the Oxford English Dictionary begin publication?",
-      "question_nl": "In welk jaar begon de uitgave van het Oxford English Dictionary?",
+      "question_en": "In what year was the Oxford English Dictionary first published?",
+      "question_nl": "In welk jaar verscheen de Oxford English Dictionary voor het eerst?",
       "answer": 1884,
       "unit": "jaar",
       "category": "Woordenboek",
@@ -601,15 +630,49 @@
       "source_url": "https://en.wikipedia.org/wiki/Oxford_English_Dictionary",
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The dictionary, which began publication in 1884, traces the historical development of the English language, providing a comprehensive resource to scholars and academic researchers.\"",
-      "explanation_en": "The first instalment covered the letters A to Ant and took decades to finish.",
-      "explanation_nl": "Het eerste deel besloeg de letters A tot en met Ant en duurde decennia voor het af was.",
+      "explanation_en": "The first part appeared in 1884. The complete dictionary was only finished in 1928.",
+      "explanation_nl": "In 1884 verscheen het eerste deel. Het hele woordenboek was pas in 1928 af.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The dictionary, which began publication in 1884, traces the historical development of the English language | 1884–1928 (first edition)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Jaartal staat twee keer in de bron (tekst en infobox). De OED is ook buiten Engeland bekend; wanneer de uitgave begon niet.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt. In 1884 verscheen het eerste deel; de uitleg zegt dat het hele woordenboek pas in 1928 af was.",
+          "op": "2026-12-17T06:56:03Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-17T06:56:03Z",
+        "aanpassing": "zin korter gemaakt"
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar begon de uitgave van het Oxford English Dictionary?",
+        "en": "In what year did the Oxford English Dictionary begin publication?",
+        "herschreven_op": "2026-12-17T06:56:03Z"
       }
     },
     {
@@ -746,8 +809,8 @@
     },
     {
       "id": "langste-engelse-woord",
-      "question_en": "How many letters does the longest word in the major English dictionaries have?",
-      "question_nl": "Hoeveel letters heeft het langste woord in de grote Engelse woordenboeken?",
+      "question_en": "How many letters does the longest English word in the dictionary have?",
+      "question_nl": "Hoeveel letters heeft het langste Engelse woord in het woordenboek?",
       "answer": 45,
       "unit": "letters",
       "category": "Woordenschat",
@@ -761,9 +824,43 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The longest word in any of the major English dictionaries is pneumonoultramicroscopicsilicovolcanoconiosis (45 letters), a word that refers to a lung disease contracted from the inhalation of very fine silica particles.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Getal staat in de bron. Het verschijnsel 'langste woord' is bekend, 45 letters verrast. De vraag beperkt zich tot de grote Engelse woordenboeken, zodat nog langere chemische namen niet meetellen.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt.",
+          "op": "2026-12-17T06:56:03Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-17T06:56:03Z",
+        "aanpassing": "zin korter gemaakt"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel letters heeft het langste woord in de grote Engelse woordenboeken?",
+        "en": "How many letters does the longest word in the major English dictionaries have?",
+        "herschreven_op": "2026-12-17T06:56:03Z"
       }
     }
   ],

@@ -882,17 +882,28 @@
       "explanation_nl": "De schatting is 2,3 miljoen steenblokken van verschillende steensoorten. (Wikipedia)",
       "explanation_en": "The estimate is 2.3 million blocks of different types of stone. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "estimated 2.3 million blocks",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "De schatting betreft alle steenblokken.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many limestone blocks were used to build the Great Pyramid of Giza?",
           "question_nl": "Hoeveel kalksteenblokken zijn gebruikt voor de Grote Piramide van Gizeh?",
           "answer": 2300000
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {

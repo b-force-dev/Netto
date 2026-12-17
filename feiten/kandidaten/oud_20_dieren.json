@@ -434,7 +434,18 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "explanation_nl": "Spinnen hebben acht poten en insecten zes. (en.wikipedia.org)",
       "explanation_en": "Spiders have eight legs and insects have six. (en.wikipedia.org)"

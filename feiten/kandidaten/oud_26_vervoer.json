@@ -697,7 +697,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "11 lines",
         "bron_geopend": true,
         "plezier": 4,
@@ -707,7 +707,18 @@
           "question_en": "How many lines did the London Underground have in 2025?",
           "question_nl": "Hoeveel lijnen had de London Underground in 2025?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/London_Underground"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/London_Underground",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "explanation_nl": "De Underground heeft elf lijnen. (en.wikipedia.org)",
       "explanation_en": "The Underground has eleven lines. (en.wikipedia.org)"
