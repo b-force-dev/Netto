@@ -26,12 +26,14 @@
       "explanation_nl": "De aaneengesloten staten gebruiken vier standaardtijdzones. (Wikipedia)",
       "explanation_en": "The contiguous states use four standard time zones. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "four standard time zones for the contiguous United States",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De Amerikaanse tijdzone-indeling is een kleine geheugenvraag. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -126,7 +128,8 @@
           "question_en": "How many million inhabitants has Colombia (2024, rounded to the nearest ten)?",
           "question_nl": "Hoeveel miljoen inwoners heeft Colombia?",
           "answer": 52
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -156,14 +159,15 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "In 2025 the elevation increased to 4807.3 m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Meetjaar toegevoegd en op hele meters afgerond.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "What is the altitude of Mont Blanc in the Alps in meters?",
           "question_nl": "Wat is de hoogte van de Mont Blanc in de Alpen in meters?",
           "answer": 4808
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -188,16 +192,18 @@
       "explanation_nl": "De Donau stroomt door of langs tien landen. (Wikipedia)",
       "explanation_en": "The Danube flows through or along the borders of ten countries. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "touches the borders of 10 countries",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Grenslanden expliciet meegenomen.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De precieze lijst van Donauoeverstaten is topografiekennis. Grenslanden expliciet meegenomen.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries does the Danube flow through?",
           "question_nl": "Door hoeveel landen stroomt de Donau?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -225,16 +231,18 @@
       "explanation_nl": "De Murray is met 2.508 km de langste rivier van Australië. (Wikipedia)",
       "explanation_en": "At 2,508 km the Murray is Australia's longest river. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "2.508 kilometer",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De loop van de Murray is te onbekend om de afstand te ramen. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometers long is the Murray River approximately (finished in thousands of km)?",
           "question_nl": "Hoeveel kilometer lang is de Murray?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -322,12 +330,14 @@
       "explanation_nl": "Vlaanderen, Wallonië en Brussel vormen de drie gewesten. (Wikipedia)",
       "explanation_en": "Flanders, Wallonia and Brussels are the three regions. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "drie gewesten",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De Belgische gewesten vormen een vast bestuurlijk rijtje. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -358,7 +368,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -396,7 +407,8 @@
           "question_en": "How many million inhabitants has Brazil (2024, rounded to the nearest hundred)?",
           "question_nl": "Hoeveel miljoen inwoners had Brazilië in 2024?",
           "answer": 212
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -423,16 +435,18 @@
       "explanation_nl": "De Niger is 4.200 km lang. (Wikipedia)",
       "explanation_en": "The Niger River is 4,200 km long. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Length 4,200 km",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De rivierloop is voor de meeste spelers te onbekend. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres long is the Niger River approximately (rounded to the nearest thousand of km)?",
           "question_nl": "Hoeveel kilometer lang is de Niger?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -490,10 +504,11 @@
         "oordeel": "goedgekeurd",
         "brongetal": "covering 98% of the Antarctic continent",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -619,7 +634,8 @@
           "question_en": "How many kilometres is Lake Victoria?",
           "question_nl": "Hoeveel kilometer lang is het Victoriameer ongeveer?",
           "answer": 337
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -674,13 +690,15 @@
       "explanation_nl": "Nederland telt twaalf provincies. (Wikipedia)",
       "explanation_en": "The Netherlands has twelve provinces. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "12 provinces",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De Nederlandse provincies zijn een bekend schoolrijtje. Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -708,13 +726,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "only one time zone",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Hulpwoord verwijderd en landelijke tijd verduidelijkt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many official civil time zones does mainland China use?",
           "question_nl": "Hoeveel officiële burgerlijke tijdzones gebruikt het Chinese vasteland?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -750,7 +769,8 @@
           "question_en": "What is the average depth of all world seas and oceans in meters?",
           "question_nl": "Wat is de gemiddelde diepte van alle wereldzeeën en oceanen in meters?",
           "answer": 3688
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -776,12 +796,14 @@
       "explanation_nl": "De federatie bestaat uit zeven emiraten. (Wikipedia)",
       "explanation_en": "The federation consists of seven emirates. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "zeven emiraten",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het aantal emiraten is een bestuurlijk leerfeit. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -847,7 +869,8 @@
           "question_en": "How many thousand inhabitants does Luxembourg have?",
           "question_nl": "Ruim hoeveel duizend inwoners had Luxemburg op 1 januari 2023?",
           "answer": 660
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -872,12 +895,14 @@
       "explanation_nl": "De vlag combineert zes kleuren in het ontwerp. (Wikipedia)",
       "explanation_en": "The flag combines six colours in its design. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "six colours in its primary design",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Dit kleine aantal vergt kennis van het precieze vlagontwerp. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -1126,7 +1151,8 @@
         "oud": {
           "question_en": "How many kilometres long is the Dutch coastline about?",
           "question_nl": "Hoeveel kilometer lang is de Nederlandse kustlijn ongeveer?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -1162,7 +1188,8 @@
           "question_en": "How many litres of water flow over Niagara Falls per second?",
           "question_nl": "Hoeveel liter water stroomt per seconde over de Niagarawatervallen?",
           "answer": 2400000
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -1246,12 +1273,14 @@
       "explanation_nl": "Vijf landen delen de kust van de Kaspische Zee. (Wikipedia)",
       "explanation_en": "Five countries share the Caspian Sea coastline. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "five littoral states",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De oeverstaten van de Kaspische Zee moet je opnoemen. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     }
   ]
