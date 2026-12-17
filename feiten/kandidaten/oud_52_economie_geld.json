@@ -40,7 +40,7 @@
       "answer": 19,
       "unit": "landen",
       "category": "Economie & geld",
-      "why_uncertain": "dubbel met oud_37_overig.json/oud-401500a635735605",
+      "why_uncertain": "Deze vraag komt al elders in de vragenbank voor en levert geen nieuwe schatting op.",
       "source_url": "https://www.consilium.europa.eu/en/policies/g20/",
       "checked_on": "2026-12-17",
       "evidence_nl": "Zelfde vraag als 171; een van beide kan weg.",
@@ -218,8 +218,8 @@
         "opmerking": "Je kunt de beurs plaatsen in de geschiedenis van de VS, maar zo vroeg verwachten weinig spelers haar.",
         "gekeurd_op": "2026-12-17"
       },
-      "explanation_nl": "Wikipedia vermeldt “Founded May 17, 1792”.",
-      "explanation_en": "Wikipedia gives the figure as “Founded May 17, 1792”."
+      "explanation_nl": "De New York Stock Exchange dateert van 17 mei 1792. (Wikipedia)",
+      "explanation_en": "The New York Stock Exchange dates back to 17 May 1792. (Wikipedia)"
     },
     {
       "id": "oud-nr694",
@@ -514,7 +514,7 @@
       "why_uncertain": "Je eigen betaalgewoonten geven houvast, maar niet iedereen betaalt even vaak contactloos.",
       "source_url": "https://www.dnb.nl/betalen/",
       "checked_on": "2026-12-17",
-      "evidence_nl": "DNB publiceert het aandeel pin- en contactloze betalingen; rond de 80 procent.",
+      "evidence_nl": "DNB telt zowel de betaalpas als de telefoon en het horloge mee en komt uit op 78 procent. (dnb.nl)",
       "herkomst": {
         "catalog_id": "text-937a034195de05cd",
         "plekken": [
@@ -535,7 +535,8 @@
           "question_nl": "Hoeveel procent van de Nederlandse betalingen verloopt contactloos of via pin volgens recente cijfers?",
           "question_en": "How many percent of Dutch payments are made without contact or via pin according to recent figures?",
           "answer": 80,
-          "unit": ""
+          "unit": "",
+          "evidence_nl": "DNB publiceert het aandeel pin- en contactloze betalingen; rond de 80 procent."
         }
       },
       "explanation_nl": "DNB telt zowel de betaalpas als de telefoon en het horloge mee en komt uit op 78 procent. (dnb.nl)",
@@ -548,7 +549,7 @@
       "answer": 19,
       "unit": "landen",
       "category": "Economie & geld",
-      "why_uncertain": "dubbel met oud_37_overig.json/oud-401500a635735605",
+      "why_uncertain": "Deze vraag komt al elders in de vragenbank voor en levert geen nieuwe schatting op.",
       "source_url": "https://www.consilium.europa.eu/en/policies/g20/",
       "checked_on": "2026-12-17",
       "evidence_nl": "De G20 telt negentien landen, plus de EU en sinds 2023 de Afrikaanse Unie. Bijna-duplicaat van vraag 174.",
@@ -652,7 +653,7 @@
       "answer": 7,
       "unit": "landen",
       "category": "Economie & geld",
-      "why_uncertain": "dubbel met oud_52_economie_geld.json/oud-nr699",
+      "why_uncertain": "Deze vraag komt al elders in de vragenbank voor en levert geen nieuwe schatting op.",
       "source_url": "https://www.g7italy.it/en/about-g7/",
       "checked_on": "2026-12-17",
       "evidence_nl": "The Group of Seven (G7) is an informal forum that brings together Italy, Canada, France, Germany, Japan, the United Kingdom, and the United States of America.",
@@ -682,7 +683,7 @@
       "answer": 8,
       "unit": "muntwaarden",
       "category": "Economie & geld",
-      "why_uncertain": "dubbel met oud_52_economie_geld.json/oud-nr700",
+      "why_uncertain": "Deze vraag komt al elders in de vragenbank voor en levert geen nieuwe schatting op.",
       "source_url": "https://en.wikipedia.org/wiki/Euro_coins",
       "checked_on": "2026-12-17",
       "evidence_nl": "Er zijn acht munten: 1, 2, 5, 10, 20 en 50 cent plus 1 en 2 euro.",
@@ -803,7 +804,7 @@
       "answer": 19,
       "unit": "landen",
       "category": "Economie & geld",
-      "why_uncertain": "dubbel met oud_37_overig.json/oud-401500a635735605",
+      "why_uncertain": "Deze vraag komt al elders in de vragenbank voor en levert geen nieuwe schatting op.",
       "source_url": "https://en.wikipedia.org/wiki/G20",
       "checked_on": "2026-12-17",
       "evidence_nl": "De G20 bestaat uit negentien landen plus de Europese Unie en de Afrikaanse Unie.",
