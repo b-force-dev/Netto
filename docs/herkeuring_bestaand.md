@@ -35,6 +35,9 @@ Gebruik bij twijfel ook `keuring.speler` (cijfers 1-5 van twee testspelers: `a` 
 
 Bronnen open je alleen als het getal je verdacht lijkt. Is het getal fout of niet exact het brongetal
 (bijv. 300 terwijl de bron 299,79 zegt): afkeuren met die reden.
+Let op: alleen decimalen wegronden mag wél (bron 58,5 m → 59; 1164,2 kg → 1164). Afkeuren alleen als
+het antwoord echt afwijkt: hele getallen veranderd (299,79 → 300), een grovere eenheid (7,353 km → 7),
+of de bron zegt "meer dan" of "ongeveer" bij een rond getal.
 
 ## Techniek
 

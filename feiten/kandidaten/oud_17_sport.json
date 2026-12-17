@@ -928,7 +928,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Exit Altitude (#16670) 38,969.4 metres",
         "bron_geopend": true,
         "plezier": 5,
@@ -946,10 +946,7 @@
           "reden_a": "Een sprong vanaf bijna 39 kilometer is adembenemend en het antwoord is vertelwaardig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5,
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "De bron geeft 38.969,4 meter en het antwoord is afgerond op 38.969.",
-        "opgeruimd_op": "2026-12-17"
+        "plezier_voor_spelers": 5
       },
       "explanation_nl": "Het recordoverzicht vermeldt 38.969,4 meter als uitstaphoogte, niet als vrije valafstand. (en.wikipedia.org)",
       "explanation_en": "The record listing gives an exit altitude of 38,969.4 metres, distinct from the freefall distance. (en.wikipedia.org)"
