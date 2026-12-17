@@ -25,9 +25,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "in 1804 door Richard Trevithick",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Richard Trevithick bouwde de locomotief in 1804. (nl.wikipedia.org)",
       "explanation_en": "Richard Trevithick built the locomotive in 1804. (nl.wikipedia.org)"
@@ -114,9 +115,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "a total of 22 wheels",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De A380 verdeelt zijn gewicht over 22 wielen. (en.wikipedia.org)",
       "explanation_en": "The A380 spreads its weight over 22 wheels. (en.wikipedia.org)"
@@ -172,16 +174,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "four passenger terminals",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal gebouwen of pieren op deze luchthaven is een blinde gok. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many passenger terminals were in use at London Heathrow in 2024?",
           "question_nl": "Hoeveel passagiersterminals waren op London Heathrow in gebruik in 2024?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De vier passagiersterminals zijn genummerd van 2 tot en met 5. (en.wikipedia.org)",
       "explanation_en": "The four passenger terminals are numbered 2 to 5. (en.wikipedia.org)"
@@ -206,13 +210,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Aantal lijnen 5",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Het aantal lijnen hangt af van de lokale indeling van het vervoersnet. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Rotterdam heeft vijf lijnen, van A tot en met E. (nl.wikipedia.org)",
       "explanation_en": "Rotterdam has five lines, A to E. (nl.wikipedia.org)"
@@ -239,11 +245,11 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Lengte trajecten 103,1 km",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Dit lokale spoortraject is te onbekend om de lengte te schatten. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometers long is the Rotterdam Metro network in total (rounded to the nearest ten)?",
@@ -252,7 +258,9 @@
           "unit": ""
         },
         "bron_gezien_via": "https://nl.wikipedia.org/wiki/Rotterdamse_metro",
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De trajecten meten samen 103,1 km, afgerond 103. (nl.wikipedia.org)",
       "explanation_en": "The routes total 103.1 km, rounding to 103. (nl.wikipedia.org)"
@@ -377,7 +385,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De gemiddelde afstand was 1.065 km in 96 uur. (cbs.nl)",
       "explanation_en": "The average distance was 1,065 km in 96 hours. (cbs.nl)"
@@ -404,11 +413,11 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Totale lengte 9,7 km",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Dit lokale spoortraject is te onbekend om de lengte te schatten. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres long is the North-South Amsterdam line?",
@@ -417,7 +426,9 @@
           "unit": ""
         },
         "bron_gezien_via": "https://nl.wikipedia.org/wiki/Noord/Zuidlijn",
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De lijn is 9,7 km lang, afgerond 10 km. (nl.wikipedia.org)",
       "explanation_en": "The line measures 9.7 km, rounding to 10 km. (nl.wikipedia.org)"
@@ -447,9 +458,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "1924 aviation feat",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Amerikaanse vliegers voltooiden de reis in 1924. (en.wikipedia.org)",
       "explanation_en": "American aviators completed the trip in 1924. (en.wikipedia.org)"
@@ -603,17 +615,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Line length 125 km",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Dit lokale spoortraject is te onbekend om de lengte te schatten. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres long is the HSL-South high-speed line?",
           "question_nl": "Hoeveel kilometer lang is de HSL-Zuid hogesnelheidslijn?"
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Nederlandse hogesnelheidslijn meet 125 km. (en.wikipedia.org)",
       "explanation_en": "The Dutch high-speed line measures 125 km. (en.wikipedia.org)"
@@ -697,17 +711,19 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "11 lines",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal lijnen hangt af van de lokale indeling van het vervoersnet. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many lines did the London Underground have in 2025?",
           "question_nl": "Hoeveel lijnen had de London Underground in 2025?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/London_Underground"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/London_Underground",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Underground heeft elf lijnen. (en.wikipedia.org)",
       "explanation_en": "The Underground has eleven lines. (en.wikipedia.org)"
@@ -744,7 +760,8 @@
           "question_en": "How many kilometres of cycling path does the Netherlands have approximately in thousands of kilometres?",
           "question_nl": "Hoeveel duizend kilometer fietspad telt Nederland?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Cycling_in_the_Netherlands"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Cycling_in_the_Netherlands",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Het netwerk beslaat zo’n 35.000 km aan fietspaden. (en.wikipedia.org)",
       "explanation_en": "The network includes about 35,000 km of cycle paths. (en.wikipedia.org)"
@@ -770,17 +787,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "ongeveer 160 kilometer",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Dit lokale spoortraject is te onbekend om de lengte te schatten. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometers is the Betuweroute freight line?",
           "question_nl": "Hoeveel kilometer lang is de Betuweroute goederenspoorlijn?"
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De goederenspoorlijn is zo’n 160 km lang. (nl.wikipedia.org)",
       "explanation_en": "The freight railway is about 160 km long. (nl.wikipedia.org)"
@@ -810,7 +829,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De metro bedient 272 stations en bezit er 262. (en.wikipedia.org)",
       "explanation_en": "The Underground serves 272 stations and owns 262. (en.wikipedia.org)"
@@ -835,13 +855,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "16 cars per unit",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Dit specifieke model is te onbekend om het aantal rijtuigen af te leiden. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/British_Rail_Class_374"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/British_Rail_Class_374",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Eén e320-treinstel bestaat uit zestien rijtuigen. (en.wikipedia.org)",
       "explanation_en": "One e320 trainset consists of sixteen carriages. (en.wikipedia.org)"
@@ -872,7 +894,8 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Het vermelde bereik loopt van 305 tot 550 stoelen. (nl.wikipedia.org)",
       "explanation_en": "The listed seating range is 305 to 550. (nl.wikipedia.org)"
@@ -903,7 +926,8 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Bij uitsluitend economyclass passen er 853 passagiers in. (nl.wikipedia.org)",
       "explanation_en": "An all-economy layout seats 853 passengers. (nl.wikipedia.org)"
@@ -928,12 +952,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Aantal lijnen 5",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lijnen hangt af van de lokale indeling van het vervoersnet. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Amsterdam heeft vijf metrolijnen. (nl.wikipedia.org)",
       "explanation_en": "Amsterdam has five metro lines. (nl.wikipedia.org)"
@@ -960,9 +986,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "1903 Wright Flyer",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De Wright Flyer vloog in 1903. (airandspace.si.edu)",
       "explanation_en": "The Wright Flyer flew in 1903. (airandspace.si.edu)"
