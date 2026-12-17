@@ -28,10 +28,11 @@
         "oordeel": "goedgekeurd",
         "brongetal": "announced in 1956",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/History_of_hard_disk_drives"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/History_of_hard_disk_drives",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "IBM kondigde de schijf in 1956 aan bij de RAMAC-computer. (en.wikipedia.org)",
       "explanation_en": "IBM announced the drive in 1956 with its RAMAC computer. (en.wikipedia.org)"
@@ -55,12 +56,14 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "October 25, 1983",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit introductiejaar is een productweetje met weinig verrassing. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Word verscheen op 25 oktober 1983. (en.wikipedia.org)",
       "explanation_en": "Word debuted on 25 October 1983. (en.wikipedia.org)"
@@ -85,12 +88,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "8 bits",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal bits of adressen volgt uit een technische definitie of rekensom. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een standaardbyte bevat acht bits. (nl.wikipedia.org)",
       "explanation_en": "A standard byte contains eight bits. (nl.wikipedia.org)"
@@ -150,17 +155,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "naar 230 volt",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: De vraag test alleen of je een vaste norm of richtwaarde kent. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How much volt does a standard plug socket in the Netherlands?",
           "question_nl": "Hoeveel volt heeft een standaard stopcontact in Nederland?"
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Europese standaardspanning is 230 volt. (nl.wikipedia.org)",
       "explanation_en": "The standard European supply voltage is 230 volts. (nl.wikipedia.org)"
@@ -252,9 +259,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "approximately 99,000 search queries every second",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De raming is 99.000 zoekopdrachten per seconde. (mediafederation.org.au)",
       "explanation_en": "The estimate is 99,000 searches per second. (mediafederation.org.au)"
@@ -279,16 +287,18 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "4,294,967,296",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal bits of adressen volgt uit een technische definitie of rekensom. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "",
           "question_nl": "Hoeveel adressen kan IPv4 theoretisch bevatten?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "IPv4 biedt 4.294.967.296 adressen, inclusief gereserveerde blokken. (en.wikipedia.org)",
       "explanation_en": "IPv4 provides 4,294,967,296 addresses including reserved blocks. (en.wikipedia.org)"
@@ -342,12 +352,14 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "30 september 1985",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit introductiejaar is een productweetje met weinig verrassing. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De eerste Excel-versie verscheen op 30 september 1985. (nl.wikipedia.org)",
       "explanation_en": "The first version of Excel came out on 30 September 1985. (nl.wikipedia.org)"
@@ -403,12 +415,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "commercially available portable computer in 1981",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit introductiejaar is een productweetje met weinig verrassing. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "uitleg_of_foto": true,
       "explanation_nl": "De draagbare Osborne 1 verscheen in 1981. (computerhistory.org)",
@@ -470,9 +484,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "October 1982",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De cd verscheen in oktober 1982 in Japan en in 1983 in Europa. (en.wikipedia.org)",
       "explanation_en": "The CD debuted in Japan in October 1982 and in Europe in 1983. (en.wikipedia.org)"
@@ -496,16 +511,18 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "IBM began selling floppy disk drives in 1971",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Dit introductiejaar is een productweetje met weinig verrassing. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "What year was the first floppy disk introduced?",
           "question_nl": "In welk jaar werd de eerste floppy disk geïntroduceerd?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "IBM begon in 1971 met de verkoop van diskettestations. (ibm.com)",
       "explanation_en": "IBM started selling floppy disk drives in 1971. (ibm.com)"
@@ -565,12 +582,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "3840 × 2160",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: De vraag test alleen of je een vaste norm of richtwaarde kent. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een UHD-scherm heeft 3.840 bij 2.160 pixels. (en.wikipedia.org)",
       "explanation_en": "A UHD display measures 3,840 by 2,160 pixels. (en.wikipedia.org)"
@@ -661,9 +680,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "2008 Android smartphone",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De HTC Dream verscheen in 2008. (en.wikipedia.org)",
       "explanation_en": "The HTC Dream was released in 2008. (en.wikipedia.org)"
@@ -688,16 +708,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "In 1816, using paper coated with silver chloride",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "In what year did Niépce make his first non-permanent camera photos?",
           "question_nl": "In welk jaar maakte Niépce zijn eerste niet-permanente camerafoto's?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Niépce maakte in 1816 beelden op papier die later vervaagden. (en.wikipedia.org)",
       "explanation_en": "Niépce made images on paper in 1816 that later faded. (en.wikipedia.org)"
@@ -754,16 +776,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "uitgebracht op 15 november 1971",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Dit introductiejaar is een productweetje met weinig verrassing. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "In what year was the first computer developed with a microprocessor?",
           "question_nl": "In welk jaar kwam de eerste commerciële microprocessor, de Intel 4004, uit?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Intel 4004 verscheen op 15 november 1971. (nl.wikipedia.org)",
       "explanation_en": "The Intel 4004 came out on 15 November 1971. (nl.wikipedia.org)"
@@ -788,12 +812,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "128 bits",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal bits of adressen volgt uit een technische definitie of rekensom. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "IPv6 gebruikt 128 bits per adres tegenover 32 bij IPv4. (rfc-editor.org)",
       "explanation_en": "IPv6 uses 128 bits per address compared with 32 for IPv4. (rfc-editor.org)"
