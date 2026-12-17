@@ -1,7 +1,7 @@
 {
   "theme": "Film, muziek en popcultuur",
   "checked_on": "2026-12-17",
-  "source_note": "Gemaakt door GPT-6.3 Astra op 17-12-2026; nog niet gekeurd.",
+  "source_note": "Gemaakt door GPT-6.3 Astra op 17-12-2026; onafhankelijk gekeurd op 17-12-2026.",
   "puzzles": [],
   "questions": [
     {
@@ -16,7 +16,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“sells the little tramp a flower in the mistaken belief he is a wealthy tycoon, took 342 takes.”",
       "explanation_en": "Chaplin finally used the sound of a limousine door closing to make the blind flower seller think he was rich.",
-      "explanation_nl": "Uiteindelijk liet Chaplin een limousinedeur dichtvallen zodat de blinde bloemenverkoopster dacht dat hij rijk was."
+      "explanation_nl": "Uiteindelijk liet Chaplin een limousinedeur dichtvallen zodat de blinde bloemenverkoopster dacht dat hij rijk was.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "sells the little tramp a flower in the mistaken belief he is a wealthy tycoon, took 342 takes.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Voor één bloem verwacht je een paar pogingen. De 342 takes maken Chaplins perfectionisme tastbaar.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "up-liftoff-balloons",
@@ -30,12 +38,20 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“We ended up using 10,297 for most of the floating scenes, and 20,622 when it actually lifts off.”",
       "explanation_en": "Once the house was airborne, Pixar used just 10,297 balloons in most shots.",
-      "explanation_nl": "Toen het huis eenmaal in de lucht hing, gebruikte Pixar voor de meeste beelden nog maar 10.297 ballonnen."
+      "explanation_nl": "Toen het huis eenmaal in de lucht hing, gebruikte Pixar voor de meeste beelden nog maar 10.297 ballonnen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "We ended up using 10,297 for most of the floating scenes, and 20,622 when it actually lifts off.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "De tros naast het huis geeft houvast. De bron onderscheidt het opstijgen uitdrukkelijk van het zweven.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "rap-god-words",
-      "question_en": "How many words are in Eminem’s six-minute song ‘Rap God’, including the intro?",
-      "question_nl": "Hoeveel woorden telt Eminems zes minuten durende nummer ‘Rap God’, inclusief de intro?",
+      "question_en": "How many words are in Eminem’s 6-minute, 4-second song ‘Rap God’, including the intro?",
+      "question_nl": "Hoeveel woorden telt Eminems 6 minuten en 4 seconden durende nummer ‘Rap God’, inclusief de intro?",
       "answer": 1560,
       "unit": "woorden",
       "category": "muziek",
@@ -43,8 +59,20 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/112754-most-words-in-a-hit-single",
       "checked_on": "2026-12-17",
       "evidence_nl": "“\"Rap God\" by Eminem (USA) packs 1,560 words into a fast and furious 6 min 4 sec”",
-      "explanation_en": "In one burst, Eminem fits 97 words into just 15 seconds.",
-      "explanation_nl": "In één uitbarsting perst Eminem 97 woorden in slechts 15 seconden."
+      "explanation_en": "Guinness counts 1,560 words including the intro, of which 1,460 are in the verses and choruses. In one burst, Eminem fits 97 words into just 15 seconds.",
+      "explanation_nl": "Guinness telt 1.560 woorden inclusief de intro, waarvan 1.460 in de coupletten en refreinen. In één uitbarsting perst Eminem 97 woorden in slechts 15 seconden.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "\"Rap God\" by Eminem (USA) packs 1,560 words into a fast and furious 6 min 4 sec",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De exacte speelduur helpt bij het schatten. Guinness telt ook de intro mee.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "How many words are in Eminem’s six-minute song ‘Rap God’, including the intro?",
+          "question_nl": "Hoeveel woorden telt Eminems zes minuten durende nummer ‘Rap God’, inclusief de intro?"
+        }
+      }
     },
     {
       "id": "lego-bugatti-motors",
@@ -58,7 +86,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“Packed with 2,304 motors and 4,032 LEGO Technic gear wheels, the engine of this 1.5 tonnes car is generating 5.3 horse power”",
       "explanation_en": "The tiny motors worked together through 4,032 LEGO gears to move the 1.5-tonne car.",
-      "explanation_nl": "Via 4.032 LEGO-tandwielen brachten de kleine motortjes de auto van 1,5 ton in beweging."
+      "explanation_nl": "Via 4.032 LEGO-tandwielen brachten de kleine motortjes de auto van 1,5 ton in beweging.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Packed with 2,304 motors and 4,032 LEGO Technic gear wheels, the engine of this 1.5 tonnes car is generating 5.3 horse power",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "De speler kan de kracht van een speelgoedmotortje vergelijken met het gewicht van een echte auto.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "cruise-burning-parachute",
@@ -72,12 +108,20 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“With so many moving pieces in play, Tom and the Mission: Impossible crew completed fiery 16 drops in the quest for the perfect action shot.”",
       "explanation_en": "For some of the jumps, Cruise even wore a camera rig to film his face in close-up.",
-      "explanation_nl": "Bij sommige sprongen droeg Cruise zelfs een camera om zijn gezicht van dichtbij te filmen."
+      "explanation_nl": "Bij sommige sprongen droeg Cruise zelfs een camera om zijn gezicht van dichtbij te filmen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The star leapt out of a helicopter 16 times while strapped to a parachute pre-soaked in fuel and lit ablaze",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Juist bij zo’n gevaarlijke stunt verrast het dat Cruise zelf zo vaak sprong.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "barbie-doll-collection",
-      "question_en": "How many Barbie dolls are in the world’s largest Barbie collection?",
-      "question_nl": "Hoeveel Barbiepoppen telt de grootste Barbieverzameling ter wereld?",
+      "question_en": "How many Barbie dolls did the world’s largest Barbie collection contain when it set the record?",
+      "question_nl": "Hoeveel Barbiepoppen telde de grootste Barbieverzameling ter wereld bij de recordmeting?",
       "answer": 18500,
       "unit": "poppen",
       "category": "speelgoed",
@@ -85,8 +129,20 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/68617-largest-collection-of-barbie-dolls",
       "checked_on": "2026-12-17",
       "evidence_nl": "“The largest collection of Barbie dolls is 18,500, and was achieved by Bettina Dorfmann (Germany), in Düsseldorf, Germany, as verified on 22 December 2022.”",
-      "explanation_en": "Bettina Dorfmann already had 2,500 dolls when she first broke the record in 2005.",
-      "explanation_nl": "Bettina Dorfmann had al 2.500 poppen toen ze in 2005 voor het eerst het record brak."
+      "explanation_en": "Guinness verified Bettina Dorfmann’s collection of 18,500 Barbies in December 2022. Bettina Dorfmann already had 2,500 dolls when she first broke the record in 2005.",
+      "explanation_nl": "Guinness telde in december 2022 bij Bettina Dorfmann 18.500 Barbies. Bettina Dorfmann had al 2.500 poppen toen ze in 2005 voor het eerst het record brak.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The largest collection of Barbie dolls is 18,500, and was achieved by Bettina Dorfmann (Germany), in Düsseldorf, Germany, as verified on 22 December 2022.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Gevraagd naar de omvang bij de recordmeting, want de verzameling kan verder groeien. Stel je al die planken voor.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "How many Barbie dolls are in the world’s largest Barbie collection?",
+          "question_nl": "Hoeveel Barbiepoppen telt de grootste Barbieverzameling ter wereld?"
+        }
+      }
     },
     {
       "id": "adele-hello-billion-days",
@@ -100,7 +156,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“Adele - Hello - 88 days”",
       "explanation_en": "‘Hello’ beat both ‘Despacito’ and ‘Shape of You’ to a billion views by nine days.",
-      "explanation_nl": "‘Hello’ haalde de miljard negen dagen sneller dan zowel ‘Despacito’ als ‘Shape of You’."
+      "explanation_nl": "‘Hello’ haalde de miljard negen dagen sneller dan zowel ‘Despacito’ als ‘Shape of You’.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Adele - Hello - 88 days",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bij een wereldhit kun je vanuit het dagelijkse aantal kijkers naar de mijlpaal redeneren.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "dalmatians-spots-film",
@@ -114,7 +178,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“In all, there are exactly 6,469,952 spots on the back of 101 heart-warming dogs and puppies as they appear in 113,760 frames”",
       "explanation_en": "Pongo sports 72 spots and Perdita has 68, so even a short walk together adds up fast.",
-      "explanation_nl": "Pongo heeft 72 vlekken en Perdita 68, dus zelfs een korte wandeling samen tikt flink aan."
+      "explanation_nl": "Pongo heeft 72 vlekken en Perdita 68, dus zelfs een korte wandeling samen tikt flink aan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "In all, there are exactly 6,469,952 spots on the back of 101 heart-warming dogs and puppies as they appear in 113,760 frames",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Hetzelfde stipje telt beeldje na beeldje mee. Dat maakt het enorme totaal begrijpelijk.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "minecraft-survival-tunnel",
@@ -128,7 +200,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“The longest Minecraft tunnel made in survival mode is 432,100 blocks long and was achieved by Li Chengyuan (Taiwan, China)”",
       "explanation_en": "Li Chengyuan dug the record tunnel in Survival mode, where even your tools wear out.",
-      "explanation_nl": "Li Chengyuan groef de recordtunnel in de overlevingsmodus, waarin zelfs je gereedschap slijt."
+      "explanation_nl": "Li Chengyuan groef de recordtunnel in de overlevingsmodus, waarin zelfs je gereedschap slijt.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The longest Minecraft tunnel made in survival mode is 432,100 blocks long and was achieved by Li Chengyuan (Taiwan, China)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Zonder speeltijd of aantal graafsessies is de lengte van deze ene tunnel vrijwel blind gokken.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "evita-costume-changes",
@@ -142,7 +222,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“Madonna (USA) (b.16 August 1958) changed costume 85 times in Evita (USA 1996) as well as donning 39 hats, 45 pairs of shoes”",
       "explanation_en": "Madonna’s wardrobe included 39 hats and 45 pairs of shoes.",
-      "explanation_nl": "Madonna droeg voor de film onder meer 39 hoeden en 45 paar schoenen."
+      "explanation_nl": "Madonna droeg voor de film onder meer 39 hoeden en 45 paar schoenen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Madonna (USA) (b.16 August 1958) changed costume 85 times in Evita (USA 1996) as well as donning 39 hats, 45 pairs of shoes",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De speelduur van een film geeft houvast en zelfs dan zijn 85 wissels verrassend veel.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "garfield-debut-papers",
@@ -156,21 +244,42 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“It was first published in the USA in June 1978, printed in just 41 publications.”",
       "explanation_en": "By 2015, Garfield had made his way into print in 80 countries.",
-      "explanation_nl": "In 2015 stond Garfield al in bladen in 80 landen."
+      "explanation_nl": "In 2015 stond Garfield al in bladen in 80 landen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "It was first published in the USA in June 1978, printed in just 41 publications.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het aantal bladen bij de lancering is een willekeurig distributiecijfer. Garfields bekendheid helpt hier nauwelijks.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "let-it-go-singers",
-      "question_en": "How many languages can you hear in Disney’s multilingual ‘Let It Go’ video from Frozen released in 2014?",
-      "question_nl": "Hoeveel talen hoor je in Disney’s meertalige videoclip uit 2014 van ‘Let It Go’ uit Frozen?",
+      "question_en": "How many language versions do you hear in Disney’s 2014 multilingual ‘Let It Go’ video from Frozen?",
+      "question_nl": "Hoeveel taalversies hoor je in Disney’s meertalige videoclip uit 2014 van ‘Let It Go’ uit Frozen?",
       "answer": 25,
-      "unit": "talen",
+      "unit": "taalversies",
       "category": "muziek",
       "why_uncertain": "Het liedje duurt maar een paar minuten en de taal wisselt soms al na één regel.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/118911-most-languages-featured-on-a-single-multiple-singers",
       "checked_on": "2026-12-17",
       "evidence_nl": "“A 25-language version of \"Let It Go\", the award-winning song from Disney's Frozen”",
-      "explanation_en": "Just 22 singers performed all the parts, with Dutch and Flemish counted separately.",
-      "explanation_nl": "Slechts 22 zangeressen zongen alle stukjes in, waarbij Nederlands en Vlaams apart meetelden."
+      "explanation_en": "Guinness lists 25 versions sung by 22 women, counting Dutch and Flemish separately.",
+      "explanation_nl": "Guinness noemt 25 versies van 22 zangeressen en telt Nederlands en Vlaams apart.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "A 25-language version of \"Let It Go\", the award-winning song from Disney's Frozen",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Taalversies dekt ook regionale varianten. Je kunt je voorstellen hoeveel stukjes zang in het lied passen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "How many languages can you hear in Disney’s multilingual ‘Let It Go’ video from Frozen released in 2014?",
+          "question_nl": "Hoeveel talen hoor je in Disney’s meertalige videoclip uit 2014 van ‘Let It Go’ uit Frozen?",
+          "unit": "talen"
+        }
+      }
     },
     {
       "id": "transformers-wrecked-cars",
@@ -183,8 +292,16 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/101993-most-vehicles-destroyed-in-a-film",
       "checked_on": "2026-12-17",
       "evidence_nl": "“532 cars were reportedly destroyed in the making of Transformers: Dark of the Moon (2011), easily surpassing the record of 150”",
-      "explanation_en": "Director Michael Bay said the cars had already been damaged in a flood and came from the film’s insurer.",
-      "explanation_nl": "Volgens regisseur Michael Bay kwamen de auto’s van de filmverzekeraar en hadden ze al waterschade."
+      "explanation_en": "Guinness reports that 532 cars were destroyed. Director Michael Bay said the cars had already been damaged in a flood and came from the film’s insurer.",
+      "explanation_nl": "Guinness meldt dat er 532 auto’s werden vernield. Volgens regisseur Michael Bay kwamen de auto’s van de filmverzekeraar en hadden ze al waterschade.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "532 cars were reportedly destroyed in the making of Transformers: Dark of the Moon (2011), easily surpassing the record of 150",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een straat vol auto's geeft een goede maatstaf. De bron presenteert het aantal als gemeld cijfer.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "eras-tour-attendance",
@@ -197,8 +314,16 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/775987-highest-attendance-for-a-music-tour-by-a-female-artist",
       "checked_on": "2026-12-17",
       "evidence_nl": "“Taylor Swift (USA) presented her Eras Tour to 10,168,008 fans in 21 countries and 51 cities across five continents”",
-      "explanation_en": "Swift took the show to 51 cities on five continents in less than two years.",
-      "explanation_nl": "Swift trad in minder dan twee jaar op in 51 steden op vijf continenten."
+      "explanation_en": "Guinness puts total attendance at 10,168,008 across the 149 shows. Swift took the show to 51 cities on five continents in less than two years.",
+      "explanation_nl": "Guinness vermeldt 10.168.008 bezoeken aan de 149 shows samen. Swift trad in minder dan twee jaar op in 51 steden op vijf continenten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Taylor Swift (USA) presented her Eras Tour to 10,168,008 fans in 21 countries and 51 cities across five continents",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De 149 optredens en de capaciteit van een stadion geven een bruikbaar vertrekpunt voor de totale opkomst.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "zelda-hidden-koroks",
@@ -212,7 +337,16 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“Koroks are hiding everywhere in the land of Hyrule (900 to be exact!)”",
       "explanation_en": "There’s even a special mask that shakes when a Korok is nearby.",
-      "explanation_nl": "Er is zelfs een speciaal masker dat begint te schudden als er een Korok in de buurt is."
+      "explanation_nl": "Er is zelfs een speciaal masker dat begint te schudden als er een Korok in de buurt is.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Koroks are hiding everywhere in the land of Hyrule (900 to be exact!)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Hoeveel verstopplekken de makers kozen is vooral spelkennis. Zonder ervaring met deze kaart ontbreekt houvast.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "sulley-blue-hairs",
@@ -226,7 +360,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“his 2,320,413 blue hairs were all rendered in the physics engine Fitz, which Pixar created specifically to animate Sulley.”",
       "explanation_en": "Pixar built a special system called Fitz to make Sulley’s fur move.",
-      "explanation_nl": "Pixar bouwde speciaal voor de beweging van Sulleys vacht een systeem dat Fitz heette."
+      "explanation_nl": "Pixar bouwde speciaal voor de beweging van Sulleys vacht een systeem dat Fitz heette.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "his 2,320,413 blue hairs were all rendered in the physics engine Fitz, which Pixar created specifically to animate Sulley.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een eigen haardos biedt vergelijkingsmateriaal en de precisie van de digitale vacht verrast.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "hot-wheels-track-length",
@@ -240,7 +382,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“The longest Hot Wheels track is 794.58 m (2,606 ft 10.68 in)”",
       "explanation_en": "During hundreds of practice runs on the 794.58-metre track in Shanghai, only one car made it to the end.",
-      "explanation_nl": "Bij honderden proefritten op de baan van 794,58 meter in Shanghai haalde maar één autootje de finish."
+      "explanation_nl": "Bij honderden proefritten op de baan van 794,58 meter in Shanghai haalde maar één autootje de finish.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The longest Hot Wheels track is 794.58 m (2,606 ft 10.68 in)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een speelgoedautootje dat bijna een kilometer aflegt spreekt tot de verbeelding. De bronwaarde is 794,58 meter.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "cobain-unplugged-guitar",
@@ -254,12 +404,20 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“A guitar once played by Nirvana frontman Kurt Cobain has achieved a Guinness World Records title for most expensive guitar sold at auction - $6,010,000.”",
       "explanation_en": "The Nirvana singer played the 1959 guitar at the band’s acoustic show in New York in 1993.",
-      "explanation_nl": "De zanger van Nirvana bespeelde de gitaar uit 1959 tijdens het akoestische optreden in New York in 1993."
+      "explanation_nl": "De zanger van Nirvana bespeelde de gitaar uit 1959 tijdens het akoestische optreden in New York in 1993.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "A guitar once played by Nirvana frontman Kurt Cobain has achieved a Guinness World Records title for most expensive guitar sold at auction - $6,010,000.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De prijs hangt af van wat één verzamelaar wilde bieden. Zelfs wie het optreden kent heeft weinig houvast.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "tetris-tower-lights",
-      "question_en": "How many LED lights lit up each of the two faces of a 29-storey tower used to play Tetris in Philadelphia?",
-      "question_nl": "Hoeveel ledlampen per gevel vormden het Tetris-spel op een toren van 29 verdiepingen in Philadelphia?",
+      "question_en": "How many LEDs lit up each of the two Tetris screens on a 29-storey tower in Philadelphia?",
+      "question_nl": "Hoeveel leds per scherm verlichtten de twee Tetris-schermen op een toren van 29 verdiepingen in Philadelphia?",
       "answer": 460,
       "unit": "ledlampen",
       "category": "games",
@@ -268,7 +426,19 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“The light grid on each side of the office building was made up of 460 LED lights creating a 20 by 23 pixel screen”",
       "explanation_en": "Each side of the office tower became a screen just 20 pixels wide and 23 pixels high.",
-      "explanation_nl": "Op elke gevel was het speelscherm maar 20 pixels breed en 23 pixels hoog."
+      "explanation_nl": "Op elke gevel was het speelscherm maar 20 pixels breed en 23 pixels hoog.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The light grid on each side of the office building was made up of 460 LED lights creating a 20 by 23 pixel screen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De hoogte van de toren helpt om het grove Tetris-raster te schatten. De vraag noemt nu in beide talen twee gevels.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "How many LED lights lit up each of the two faces of a 29-storey tower used to play Tetris in Philadelphia?",
+          "question_nl": "Hoeveel ledlampen per gevel vormden het Tetris-spel op een toren van 29 verdiepingen in Philadelphia?"
+        }
+      }
     },
     {
       "id": "smurfs-gathering",
@@ -282,12 +452,20 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“The most people dressed as Smurfs is 3,076, and was achieved by Association Pays de Landerneau-Daoulas (France) in Landerneau, France, on 17 May 2025”",
       "explanation_en": "The French town of Landerneau finally turned blue in record numbers on its third try.",
-      "explanation_nl": "Het Franse stadje Landerneau kleurde bij de derde poging eindelijk blauw met een recordaantal Smurfen."
+      "explanation_nl": "Het Franse stadje Landerneau kleurde bij de derde poging eindelijk blauw met een recordaantal Smurfen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The most people dressed as Smurfs is 3,076, and was achieved by Association Pays de Landerneau-Daoulas (France) in Landerneau, France, on 17 May 2025",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een plein vol blauwe Smurfen is een sterk beeld en een menigte van die omvang is voor te stellen.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "cartoon-voice-characters",
-      "question_en": "What’s the record for the most different TV cartoon characters voiced by one person?",
-      "question_nl": "Wat is het record voor het aantal tekenfilmfiguren op tv dat door één persoon is ingesproken?",
+      "question_en": "What’s the record for the most characters voiced by one person in animated TV series?",
+      "question_nl": "Wat is het record voor het aantal personages dat één persoon insprak voor tekenfilmseries op tv?",
       "answer": 1382,
       "unit": "personages",
       "category": "televisie",
@@ -295,8 +473,20 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/most-characters-voiced-by-one-artist-tv-cartoon-series",
       "checked_on": "2026-12-17",
       "evidence_nl": "“The most characters voiced by one artist in TV cartoon series is 1,382, and was achieved by Trey Parker (USA)”",
-      "explanation_en": "The record belongs to Trey Parker, who also writes and directs South Park.",
-      "explanation_nl": "Het record staat op naam van Trey Parker, die South Park ook schrijft en regisseert."
+      "explanation_en": "In 2019, Guinness verified 1,382 characters for Trey Parker, who also writes and directs South Park.",
+      "explanation_nl": "Guinness bevestigde in 2019 het record van 1.382 personages voor Trey Parker, ook schrijver en regisseur van South Park.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The most characters voiced by one artist in TV cartoon series is 1,382, and was achieved by Trey Parker (USA)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron beperkt het record tot tekenfilmseries op tv. Het aantal rollen van één stemacteur verrast.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "What’s the record for the most different TV cartoon characters voiced by one person?",
+          "question_nl": "Wat is het record voor het aantal tekenfilmfiguren op tv dat door één persoon is ingesproken?"
+        }
+      }
     },
     {
       "id": "thriller-dance-crowd",
@@ -310,7 +500,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“The largest thriller dance is achieved by 13,597 participants in an event organised by the Instituto de la Juventud del Gobierno del Distrito Federal”",
       "explanation_en": "Organisers in Mexico City used logbooks to keep count of the dancers.",
-      "explanation_nl": "In Mexico-Stad hielden de organisatoren het aantal dansers bij in logboeken."
+      "explanation_nl": "In Mexico-Stad hielden de organisatoren het aantal dansers bij in logboeken.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The largest thriller dance is achieved by 13,597 participants in an event organised by the Instituto de la Juventud del Gobierno del Distrito Federal",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Zonder zicht op de grootte van de dansvloer blijft dit een willekeurig deelnemersaantal. De bron vermeldt deelnemers, geen aparte telling van gelijktijdige dansers.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "pokemon-card-collection",
@@ -324,7 +522,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“The largest collection of Pokémon cards is 60,500 and was achieved by Jorge Medina Moratalla (Spain) in Villamalea, Albacete, Spain”",
       "explanation_en": "The Spanish collector’s cards come from as far away as China and include Italian and English editions too.",
-      "explanation_nl": "De Spaanse verzamelaar heeft zelfs kaarten uit China en ook Italiaanse en Engelse uitgaven."
+      "explanation_nl": "De Spaanse verzamelaar heeft zelfs kaarten uit China en ook Italiaanse en Engelse uitgaven.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The largest collection of Pokémon cards is 60,500 and was achieved by Jorge Medina Moratalla (Spain) in Villamalea, Albacete, Spain",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Kaarten nemen weinig ruimte in en het aantal mappen is onbekend. Daardoor blijft de omvang van deze privécollectie een gok.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "scream-music-video",
@@ -338,7 +544,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“Directed by Mark Romanek (USA), the video for Michael and Janet Jackson's hit single Scream (1995) cost $7 million (£4.4 million) to make.”",
       "explanation_en": "The shoot took place on seven sound stages and even featured flying electric guitars.",
-      "explanation_nl": "Voor de clip waren zeven filmstudio’s nodig en er vlogen zelfs elektrische gitaren door de lucht."
+      "explanation_nl": "Voor de clip waren zeven filmstudio’s nodig en er vlogen zelfs elektrische gitaren door de lucht.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "7000000 US dollar(s)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt zeven miljoen dollar, maar de clip biedt te weinig houvast om het productiebudget te schatten.",
+        "gekeurd_op": "2026-12-17"
+      }
     }
   ]
 }
