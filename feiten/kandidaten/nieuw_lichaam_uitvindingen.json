@@ -1,7 +1,7 @@
 {
   "theme": "Lichaam en uitvindingen",
   "checked_on": "2026-12-17",
-  "source_note": "Gemaakt door DeepSeek V4.1 Flash op 17-12-2026; nog niet gekeurd.",
+  "source_note": "Gemaakt door DeepSeek V4.1 Flash op 17-12-2026; onafhankelijk gekeurd door Codex op 17-12-2026.",
   "puzzles": [],
   "questions": [
     {
@@ -16,7 +16,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "surpassed the 10 billion annual zipper unit sales mark for FY2024 (April 2024 to March 2025). Ten billion zippers are equivalent to more than three million kilometers in length, or about 80 trips around the world.",
       "explanation_en": "YKK says the ten billion zippers sold in its 2024 fiscal year would stretch over three million kilometres, enough to circle the Earth about 80 times.",
-      "explanation_nl": "YKK zegt dat de tien miljard ritsen uit boekjaar 2024 samen meer dan drie miljoen kilometer lang zijn, genoeg om de aarde tachtig keer rond te gaan."
+      "explanation_nl": "YKK zegt dat de tien miljard ritsen uit boekjaar 2024 samen meer dan drie miljoen kilometer lang zijn, genoeg om de aarde tachtig keer rond te gaan.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "surpassed the 10 billion annual zipper unit sales mark",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een sterk beeld, maar YKK verkocht méér dan 10 miljard ritsen. De exacte verkoop staat er niet.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "bank-card-thickness-micrometre",
@@ -30,7 +38,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "All card sizes have a thickness of 760±80 μm, i.e. minimum 0.68 millimetres (0.027 in) and maximum 0.84 millimetres (0.033 in).",
       "explanation_en": "The ID-1 standard behind bank cards and credit cards sets a nominal thickness of 760 micrometres, a little under one millimetre.",
-      "explanation_nl": "De ID-1-norm achter bankpassen en creditcards legt een nominale dikte van 760 micrometer vast, iets minder dan één millimeter."
+      "explanation_nl": "De ID-1-norm achter bankpassen en creditcards legt een nominale dikte van 760 micrometer vast, iets minder dan één millimeter.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "760±80 μm",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "760 is de nominale dikte. De norm laat 680 tot 840 micrometer toe en de maat verrast weinig.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "led-lamp-lifetime-hours",
@@ -44,7 +60,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "A typical domestic LED lamp is stated to have an \"average life\" of 15,000 hours (15 years at 3 hours/day), and to support 50,000 switch cycles.",
       "explanation_en": "At three hours of use per day, a 15,000-hour LED lamp would last about 15 years.",
-      "explanation_nl": "Bij drie branduren per dag gaat een ledlamp met een levensduur van 15.000 uur ongeveer vijftien jaar mee."
+      "explanation_nl": "Bij drie branduren per dag gaat een ledlamp met een levensduur van 15.000 uur ongeveer vijftien jaar mee.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "\"average life\" of 15,000 hours",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De levensduur in branduren verrast, maar de bron verwijst naar één Philips-lamp van 9,5 watt. Voor een doorsnee ledlamp is er geen vaste opgave.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "hdmi-connector-pins",
@@ -58,7 +82,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "There are 19 pins, with bandwidth to carry all SDTV, EDTV, HDTV, UHD, and 4K modes.",
       "explanation_en": "The 19 pins carry video, audio and control signals together through a single cable.",
-      "explanation_nl": "De 19 pinnen vervoeren beeld, geluid en stuursignalen samen door één kabel."
+      "explanation_nl": "De 19 pinnen vervoeren beeld, geluid en stuursignalen samen door één kabel.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "There are 19 pins",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "19 geldt voor type A, terwijl type B er 29 heeft. Ook met het type erbij blijft het pinnen tellen.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "usb-c-connector-pins",
@@ -72,7 +104,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "USB‑C, or USB Type‑C, is a 24-pin reversible connector (not a protocol) that supersedes all previous USB connectors, which were designated legacy in 2014.",
       "explanation_en": "Because the plug is reversible, the 24 pins are arranged in two mirrored rows so either orientation works.",
-      "explanation_nl": "Omdat de stekker omkeerbaar is, staan de 24 pinnen in twee gespiegelde rijen zodat hij in beide richtingen past."
+      "explanation_nl": "Omdat de stekker omkeerbaar is, staan de 24 pinnen in twee gespiegelde rijen zodat hij in beide richtingen past.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "24-pin reversible connector",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt 24, maar bij de stekker kunnen contacten B6 en B7 ontbreken. Bovendien is het een technische gokvraag.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "blu-ray-layer-gigabyte",
@@ -86,7 +126,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Conventional (or \"pre-BDXL\") Blu-ray discs contain 25 GB per layer, with dual-layer discs (50 GB) being the industry standard for feature-length video discs.",
       "explanation_en": "A standard film Blu-ray has two layers, which is why most discs hold 50 gigabytes.",
-      "explanation_nl": "Een gewone speelfilm op Blu-ray gebruikt twee lagen, daarom bevatten de meeste schijven 50 gigabyte."
+      "explanation_nl": "Een gewone speelfilm op Blu-ray gebruikt twee lagen, daarom bevatten de meeste schijven 50 gigabyte.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "25 GB per layer",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Dit geldt voor gewone Blu-ray-schijven. Andere uitvoeringen wijken af en de opslag per laag is vooral een specificatie die je moet kennen.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "sd-card-width-mm",
@@ -100,7 +148,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "SD (SDSC), SDHC, SDXC, SDIO, SDUC 32 mm × 24 mm × 2.1 mm (1+17⁄64 in × 15⁄16 in × 5⁄64 in).",
       "explanation_en": "The SD card is 32 millimetres wide, which is about the width of a postage stamp.",
-      "explanation_nl": "De SD-kaart is 32 millimeter breed, ongeveer zo breed als een postzegel."
+      "explanation_nl": "De SD-kaart is 32 millimeter breed, ongeveer zo breed als een postzegel.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "32 mm × 24 mm × 2.1 mm",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De maten staan er, maar de bron wijst 32 mm niet aan als breedte. De langste zijde van een kaartje verrast weinig.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "microsd-card-width-mm",
@@ -114,7 +170,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "microSD, microSDHC, microSDXC, microSDUC 15 mm × 11 mm × 1 mm (19⁄32 in × 7⁄16 in × 3⁄64 in).",
       "explanation_en": "A microSD card is 15 millimetres wide, less than half the width of a full-size SD card.",
-      "explanation_nl": "Een microSD-kaart is 15 millimeter breed, minder dan de helft van een gewone SD-kaart."
+      "explanation_nl": "Een microSD-kaart is 15 millimeter breed, minder dan de helft van een gewone SD-kaart.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "15 mm × 11 mm × 1 mm",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt 15 mm als langste maat zonder die breedte te noemen. Weinig verrassend en dezelfde vraag als bij de SD-kaart.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "vga-connector-pins",
@@ -128,7 +192,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The VGA connector is a three-row, 15-pin D-subminiature connector referred to variously as DE-15, HD-15 or commonly DB-15(HD).",
       "explanation_en": "The 15 pins are arranged in three rows of five inside the wide D-shaped plug.",
-      "explanation_nl": "De 15 pinnen staan in drie rijen van vijf in de brede D-vormige stekker."
+      "explanation_nl": "De 15 pinnen staan in drie rijen van vijf in de brede D-vormige stekker.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three-row, 15-pin",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Zonder de oude monitorstekker voor je is het aantal pinnen vooral gokken.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "scart-connector-pins",
@@ -142,7 +214,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "SCART (also known as Péritel or Péritélévision, especially in France, 21-pin EuroSCART in marketing by Sharp in Asia, Euroconector in Spain, EuroAV or EXT, or EIA Multiport in the United States, as an EIA interface) is a French-originated standard and associated 21-pin connector for connecting audio-visual (AV) equipment.",
       "explanation_en": "SCART was developed in France and its 21 pins carry both picture and sound in one plug.",
-      "explanation_nl": "SCART is in Frankrijk ontwikkeld en de 21 pinnen vervoeren beeld en geluid samen in één stekker."
+      "explanation_nl": "SCART is in Frankrijk ontwikkeld en de 21 pinnen vervoeren beeld en geluid samen in één stekker.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "associated 21-pin connector",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De brede tv-stekker is herkenbaar voor wie hem nog kent, maar het aantal pinnen heeft geen verrassend verhaal.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "rj45-connector-contacts",
@@ -156,7 +236,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "An 8P8C modular connection consists of a male plug and a female jack, each with eight equally spaced contacts.",
       "explanation_en": "The RJ45 plug uses the 8P8C shape, with eight evenly spaced gold contacts for Ethernet cables.",
-      "explanation_nl": "De RJ45-stekker gebruikt de 8P8C-vorm met acht gelijkmatig verdeelde contactjes voor netwerkkabels."
+      "explanation_nl": "De RJ45-stekker gebruikt de 8P8C-vorm met acht gelijkmatig verdeelde contactjes voor netwerkkabels.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "eight equally spaced contacts",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "RJ45 is vakjargon. Het kleine aantal contactpunten is een gok zonder verrassende uitkomst.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "atx-main-connector-pins",
@@ -170,7 +258,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "An ATX power supply provides a number of peripheral power connectors and (in modern systems) two connectors for the motherboard: an 8-pin (or 4+4-pin) auxiliary connector providing additional power to the CPU and a main 24-pin power supply connector, an extension of the original 20-pin version.",
       "explanation_en": "The main ATX connector grew from 20 to 24 pins to deliver more power to modern motherboards.",
-      "explanation_nl": "De hoofdstekker van ATX groeide van 20 naar 24 pinnen om moderne moederborden meer stroom te geven."
+      "explanation_nl": "De hoofdstekker van ATX groeide van 20 naar 24 pinnen om moderne moederborden meer stroom te geven.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a main 24-pin power supply connector, an extension of the original 20-pin version",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De versie bepaalt of het er 20 of 24 zijn. De hoofdstekker van een ATX-voeding is te specialistisch.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "sneeze-droplets",
@@ -184,7 +280,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "A sneeze can produce 40,000 droplets.",
       "explanation_en": "A sneeze can throw out up to 40,000 droplets, which is why covering your mouth matters.",
-      "explanation_nl": "Een nies kan tot 40.000 druppels wegblazen, daarom is je mond bedekken belangrijk."
+      "explanation_nl": "Een nies kan tot 40.000 druppels wegblazen, daarom is je mond bedekken belangrijk.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "A sneeze can produce 40,000 droplets",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Sterk beeld, maar ‘can produce’ noemt een mogelijkheid. De bron geeft geen vast aantal per nies en noemt 40.000 ook geen bewezen maximum.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "nerve-signal-top-speed",
@@ -198,7 +302,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Nerve impulses are extremely slow compared to the speed of electricity, where the electric field can propagate with a speed on the order of 50–99% of the speed of light; however, it is very fast compared to the speed of blood flow, with some myelinated neurons conducting at speeds up to 120 m/s.",
       "explanation_en": "Only the thickest, myelinated nerve fibres reach about 120 metres per second.",
-      "explanation_nl": "Alleen de dikste zenuwvezels met een myeline-laag halen ongeveer 120 meter per seconde."
+      "explanation_nl": "Alleen de dikste zenuwvezels met een myeline-laag halen ongeveer 120 meter per seconde.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "from about 0.5 m/s to over 120 m/s",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron noemt tot 120 m/s voor sommige zenuwcellen en elders zelfs meer dan 120 m/s. Geen vaste topsnelheid.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "taste-bud-lifespan-days",
@@ -212,7 +324,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The average lifespan of these is estimated to be 10 days.",
       "explanation_en": "Taste buds are replaced about every ten days, which helps them recover from hot food and other damage.",
-      "explanation_nl": "Smaakknopjes worden ongeveer elke tien dagen vervangen, wat ze helpt te herstellen van heet eten en andere schade."
+      "explanation_nl": "Smaakknopjes worden ongeveer elke tien dagen vervangen, wat ze helpt te herstellen van heet eten en andere schade.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The average lifespan of these is estimated to be 10 days.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Tien dagen is een ronde schatting van een gemiddelde. De vraag doet alsof de levensduur vaststaat.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "right-lung-lobes",
@@ -226,7 +346,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The right lung has three lobes and the left has two.",
       "explanation_en": "The right lung has three lobes and the left lung only two, because the heart takes up space on the left.",
-      "explanation_nl": "De rechterlong heeft drie kwabben en de linkerlong maar twee, omdat het hart links ruimte inneemt."
+      "explanation_nl": "De rechterlong heeft drie kwabben en de linkerlong maar twee, omdat het hart links ruimte inneemt.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The right lung has three lobes and the left has two.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het verschil tussen links en rechts is interessant, maar het losse aantal kwabben is een kleine anatomiegok.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "parathyroid-glands",
@@ -240,7 +368,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Humans usually have four parathyroid glands, located on the back of the thyroid gland in variable locations.",
       "explanation_en": "Most people have four pea-sized parathyroid glands on the back of the thyroid that control calcium in the blood.",
-      "explanation_nl": "De meeste mensen hebben vier erwtgrote bijschildklieren achter de schildklier die het calcium in het bloed regelen."
+      "explanation_nl": "De meeste mensen hebben vier erwtgrote bijschildklieren achter de schildklier die het calcium in het bloed regelen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Humans usually have four parathyroid glands",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het aantal varieert en de meeste spelers kunnen het aantal bijschildklieren alleen gokken.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "wisdom-teeth",
@@ -254,7 +390,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Most adults have four wisdom teeth, one in each of the four quadrants, but it is possible to have none, fewer, or more, in which case the extras are called supernumerary teeth.",
       "explanation_en": "Wisdom teeth are the four last molars, one in each corner of the mouth, and they often have to be removed.",
-      "explanation_nl": "Verstandskiezen zijn de vier achterste kiezen, één in elke hoek van de mond, en ze moeten vaak worden getrokken."
+      "explanation_nl": "Verstandskiezen zijn de vier achterste kiezen, één in elke hoek van de mond, en ze moeten vaak worden getrokken.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Most adults have four wisdom teeth",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het aantal verschilt per volwassene. Bij een volledig gebit ligt één per hoek te veel voor de hand.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "intervertebral-discs",
@@ -268,7 +412,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "There are 23 discs in the human spine: 6 in the neck (cervical) region, 12 in the middle back (thoracic) region, and 5 in the lower back (lumbar) region.",
       "explanation_en": "There are fewer discs than vertebrae: six in the neck, twelve in the mid-back and five in the lower back.",
-      "explanation_nl": "Er zijn minder schijven dan wervels: zes in de nek, twaalf in de borst en vijf in de onderrug."
+      "explanation_nl": "Er zijn minder schijven dan wervels: zes in de nek, twaalf in de borst en vijf in de onderrug.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "There are 23 discs in the human spine",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Weer een anatomietelling over de wervelkolom. In oud_29_biologie_gezondheid.json staan al oud-nr123, oud-nr1584 en oud-nr1585 over de wervels.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "major-salivary-gland-pairs",
@@ -282,7 +434,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Humans have three paired major salivary glands (parotid, submandibular, and sublingual), as well as hundreds of minor salivary glands.",
       "explanation_en": "The three pairs are the parotid, submandibular and sublingual glands, with the parotid being the largest.",
-      "explanation_nl": "De drie paren zijn de oorspeekselklier, de onderkaakspeekselklier en de tongspeekselklier, waarbij de eerste de grootste is."
+      "explanation_nl": "De drie paren zijn de oorspeekselklier, de onderkaakspeekselklier en de tongspeekselklier, waarbij de eerste de grootste is.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Humans have three paired major salivary glands",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het onderscheid tussen grote en kleine speekselklieren is vakkennis. Het aantal paren is een kleine gok.",
+        "gekeurd_op": "2026-12-17"
+      }
     }
   ]
 }
