@@ -380,24 +380,24 @@
   function renderCats() {
     const themes = new Map();
     const sum = { all: 0, ok: 0, shown: 0 };
-    let mineCount = 0, done = 0, usable = 0, todo = 0;
+    let mineCount = 0, done = 0, todo = 0;
     for (const q of state.all) {
       const t = themes.get(q.theme) || { all: 0, ok: 0, shown: 0 };
       t.all++; sum.all++;
       if (modelVerdict(q) === 'goedgekeurd') { t.ok++; sum.ok++; }
       if (bakOk(q)) { t.shown++; sum.shown++; }
       if (state.mine.has(q.key)) mineCount++;
-      if (!rejected(q)) { usable++; if (status(q) === 'klaar') done++; if (status(q) === 'todo') todo++; }
+      if (!rejected(q)) { if (status(q) === 'klaar') done++; if (status(q) === 'todo') todo++; }
       themes.set(q.theme, t);
     }
     $('totalLabel').textContent = 'Goedgekeurd door agents';
     $('totalPct').textContent = fmt(sum.ok);
     $('totalFill').style.width = `${pct(sum.ok, sum.all)}%`;
-    $('totalText').textContent = `${pct(sum.ok, sum.all)}% van ${fmt(sum.all)} vragen · ${fmt(sum.all - sum.ok)} door agents afgekeurd`;
-    // Tweede balk: hoeveel bruikbare vragen jij al definitief hebt gemaakt.
-    $('doneCount').textContent = fmt(done);
-    $('doneFill').style.width = `${pct(done, usable)}%`;
-    $('doneText').textContent = `${pct(done, usable)}% van ${fmt(usable)} bruikbare vragen · 👀 ${fmt(todo)} nog te bekijken · 👤 ${mineCount} door jou bekeken`;
+    // In dezelfde balk, donkerder: wat jij al definitief hebt gemaakt.
+    $('doneFill').style.width = `${pct(done, sum.all)}%`;
+    const txt = $('totalText');
+    txt.textContent = `${pct(sum.ok, sum.all)}% van ${fmt(sum.all)} vragen · `;
+    txt.append(el('span', 'done-dot', `✅ ${fmt(done)} definitief`), ` · 👀 ${fmt(todo)} nog te bekijken · 👤 ${mineCount} door jou bekeken`);
 
     const row = (name, label, t) => {
       const b = el('button', state.cat === name ? 'on' : '');
