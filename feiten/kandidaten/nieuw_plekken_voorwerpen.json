@@ -1,7 +1,7 @@
 {
   "theme": "Beroemde plekken en voorwerpen",
   "checked_on": "2026-12-17",
-  "source_note": "Gemaakt door GPT-6.3 Astra op 17-12-2026; nog niet gekeurd.",
+  "source_note": "Gemaakt door GPT-6.3 Astra op 17-12-2026; gekeurd op 17-12-2026 door Sonnet 5.5.",
   "puzzles": [],
   "questions": [
     {
@@ -16,7 +16,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“With 20 Clydesdale horses ahead of the dray, Titanic's anchor makes its way towards Dudley Railway Station”",
       "explanation_en": "The carrier sent eight horses. Two more teams of six joined them for the hilly trip to Dudley station.",
-      "explanation_nl": "De vervoerder stuurde acht paarden. Voor de heuvelachtige rit naar het station van Dudley kwamen er twee keer zes bij."
+      "explanation_nl": "De vervoerder stuurde acht paarden. Voor de heuvelachtige rit naar het station van Dudley kwamen er twee keer zes bij.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "With 20 Clydesdale horses ahead of the dray (bron niet te openen; zoekresultaten)",
+        "bron_geopend": false,
+        "bron_gezien_via": "zoekresultaten: Express & Star, BCLM, Globetrotting",
+        "opmerking": "Bronnen spreken elkaar tegen: sommige noemen 20 paarden, andere 16 (8 + 6 + 6 reserve). Geen betrouwbaar exact getal; bron geeft 403.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "liberty-index-finger",
@@ -30,7 +38,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“Index finger 8'0\" 2.44m”",
       "explanation_en": "The National Park Service lists a hand length of five metres. The index finger alone measures 2.44 metres.",
-      "explanation_nl": "Volgens de Amerikaanse parkdienst is de hand vijf meter lang. Alleen de wijsvinger meet al 2,44 meter."
+      "explanation_nl": "Volgens de Amerikaanse parkdienst is de hand vijf meter lang. Alleen de wijsvinger meet al 2,44 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Index finger 8'0\" 2.44m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "244 cm staat letterlijk in de NPS-tabel (2.44m). Vraag kort en metrisch. Bekend beeld, wauw-getal.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "big-ben-hour-hand-weight",
@@ -44,7 +60,16 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“Weight: 300kg including counterweights”",
       "explanation_en": "The UK Parliament includes the counterweights in the 300 kg. The longer minute hand weighs just 100 kg with its counterweights.",
-      "explanation_nl": "Het Britse parlement telt de contragewichten mee in die 300 kilo. De langere minutenwijzer weegt met contragewichten maar 100 kilo."
+      "explanation_nl": "Het Britse parlement telt de contragewichten mee in die 300 kilo. De langere minutenwijzer weegt met contragewichten maar 100 kilo.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Weight: 300kg including counterweights",
+        "bron_geopend": false,
+        "bron_gezien_via": "zoekresultaten die parliament.uk-pagina's citeren (bron zelf geeft 403)",
+        "plezier": 3,
+        "opmerking": "Getal is 300 kg voor één wijzer incl. contragewichten (uitleg noemt dit). Bron zelf niet geopend; bevestigd via Parliament-pagina's in zoekresultaten. Plezier 3: wijzers lijken licht.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "versailles-mirror-count",
@@ -58,7 +83,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“Economic prosperity is revealed in the number and size of the 357 mirrors bedecking the 17 arches opposite the windows”",
       "explanation_en": "The 357 mirrors fill 17 arches facing the windows. The gallery stretches for 73 metres.",
-      "explanation_nl": "De 357 spiegels vullen 17 bogen tegenover de ramen. De zaal is 73 meter lang."
+      "explanation_nl": "De 357 spiegels vullen 17 bogen tegenover de ramen. De zaal is 73 meter lang.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the number and size of the 357 mirrors bedecking the 17 arches opposite the windows",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "357 staat letterlijk op de officiele Versailles-pagina. Bekende zaal, je zit er ver naast.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "buckingham-palace-doors",
@@ -72,7 +105,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“1,514 doors”",
       "explanation_en": "The Royal Household lists 1,514 doors for 775 rooms. The palace also has 760 windows.",
-      "explanation_nl": "Het Britse hof telt 1.514 deuren voor 775 kamers. Het paleis heeft ook 760 ramen."
+      "explanation_nl": "Het Britse hof telt 1.514 deuren voor 775 kamers. Het paleis heeft ook 760 ramen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "775 rooms 19 state rooms 1,514 doors 760 windows",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "1.514 staat letterlijk op royal.uk. Verwant aan de goedgekeurde vraag over 775 kamers; liever niet in dezelfde puzzel.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "imperial-state-crown-diamonds",
@@ -86,7 +127,16 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“The Imperial State Crown is set with 2,868 diamonds, as well as several famous jewels.”",
       "explanation_en": "The crown was made for George VI in 1937. One of its 2,868 diamonds is Cullinan II, the second largest cut from the Cullinan diamond.",
-      "explanation_nl": "De kroon werd in 1937 gemaakt voor George VI. Een van de 2.868 diamanten is Cullinan II, de op één na grootste steen uit de Cullinan-diamant."
+      "explanation_nl": "De kroon werd in 1937 gemaakt voor George VI. Een van de 2.868 diamanten is Cullinan II, de op één na grootste steen uit de Cullinan-diamant.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "2,868 diamonds (rct.uk geeft 403; bevestigd door zoekresultaten rct.uk en hrp.org.uk)",
+        "bron_geopend": false,
+        "bron_gezien_via": "zoekresultaten: rct.uk en hrp.org.uk noemen beide 2.868",
+        "plezier": 3,
+        "opmerking": "Getal 2.868 consistent in meerdere officiele bronnen. Bron zelf niet geopend (403). Plezier 3.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "picasso-guernica-width",
@@ -100,11 +150,19 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“349,3 x 776,6 cm”",
       "explanation_en": "Madrid’s Reina Sofía museum lists the canvas as 776.6 cm wide and 349.3 cm high. It takes up nearly eight metres of wall.",
-      "explanation_nl": "Volgens het Reina Sofía in Madrid is het doek 776,6 cm breed en 349,3 cm hoog. Het neemt bijna acht meter muur in beslag."
+      "explanation_nl": "Volgens het Reina Sofía in Madrid is het doek 776,6 cm breed en 349,3 cm hoog. Het neemt bijna acht meter muur in beslag.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Dimensiones 349,3 x 776,6 cm",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Museum geeft 776,6 cm; 777 is afronding van een decimaal en dat mag. Vraag kort en metrisch.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "classic-mini-crowd",
-      "question_en": "What’s the record for the most people squeezed into a classic Mini at once?",
+      "question_en": "How many people were squeezed into a classic Mini at once for the world record?",
       "question_nl": "Hoeveel mensen pasten er bij het wereldrecord tegelijk in een klassieke Mini?",
       "answer": 27,
       "unit": "mensen",
@@ -114,7 +172,19 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“The 27 people crammed into the Mini were all female and included a mother and daughter and a pair of twins.”",
       "explanation_en": "All 27 were women, including a mother and daughter and a pair of twins. They set the record in Brighton in 2014.",
-      "explanation_nl": "Alle 27 waren vrouwen, onder wie een moeder en dochter en een tweeling. Ze vestigden het record in 2014 in Brighton."
+      "explanation_nl": "Alle 27 waren vrouwen, onder wie een moeder en dochter en een tweeling. Ze vestigden het record in 2014 in Brighton.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The most people crammed in a Mini (Classic model) is 27",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "27 klopt met Guinness. Engelse zin klonk onhandig (\"What's the record for...\"); nu duidelijk een telvraag, gelijk aan de Nederlandse zin.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "What’s the record for the most people squeezed into a classic Mini at once?",
+          "question_nl": "Hoeveel mensen pasten er bij het wereldrecord tegelijk in een klassieke Mini?"
+        }
+      }
     },
     {
       "id": "london-eye-pod-capacity",
@@ -128,7 +198,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“Each capsule on the London Eye can hold up to 25 people.”",
       "explanation_en": "Each of the wheel’s 32 capsules has room for 25 people. That’s 800 people on a full wheel.",
-      "explanation_nl": "In elk van de 32 cabines passen 25 mensen. In een vol reuzenrad zijn dat 800 mensen."
+      "explanation_nl": "In elk van de 32 cabines passen 25 mensen. In een vol reuzenrad zijn dat 800 mensen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Each capsule ... up to 25 people (bevestigd via zoekresultaten; bron geeft 403)",
+        "bron_geopend": false,
+        "bron_gezien_via": "zoekresultaten: londoneye.com",
+        "opmerking": "Getal klopt (25) maar kleine gok zonder wauw; de London Eye-feiten (32 cabines, hoogte) staan al in de bank. Twijfel tussen 3 en afkeuren = afkeuren.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "white-house-fireplaces",
@@ -142,7 +220,14 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“There are also 412 doors, 147 windows, 28 fireplaces, 8 staircases, and 3 elevators.”",
       "explanation_en": "The White House lists 28 fireplaces in a residence with 132 rooms and 35 bathrooms.",
-      "explanation_nl": "Het Witte Huis telt 28 open haarden in een residentie met 132 kamers en 35 badkamers."
+      "explanation_nl": "Het Witte Huis telt 28 open haarden in een residentie met 132 kamers en 35 badkamers.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "There are also 412 doors, 147 windows, 28 fireplaces, 8 staircases, and 3 elevators.",
+        "bron_geopend": true,
+        "opmerking": "Bron klopt (28), maar kleine gok zonder verhaal of wauw en het Witte Huis zit al vol (132 kamers, 35 badkamers goedgekeurd). Plezier 2.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "disneyland-paris-dragon-length",
@@ -156,7 +241,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“It is 24 meters (79 feet) long and it weighs more than 2 tons.”",
       "explanation_en": "The mechanical dragon lives under Sleeping Beauty Castle. At 24 metres long, it weighs more than two tonnes.",
-      "explanation_nl": "De mechanische draak woont onder het kasteel van Doornroosje. Hij is 24 meter lang en weegt meer dan twee ton."
+      "explanation_nl": "De mechanische draak woont onder het kasteel van Doornroosje. Hij is 24 meter lang en weegt meer dan twee ton.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is 24 meters (79 feet) long and it weighs more than 2 tons.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "24 m staat letterlijk in de bron. Verborgen draak onder een beroemd kasteel; grote verrassing.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "iss-assembly-flights",
@@ -170,7 +263,14 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“The large modules and other pieces of the station were delivered on 42 assembly flights”",
       "explanation_en": "NASA counts 37 flights by US space shuttles and five by Russian rockets. These were the flights that brought up the parts for assembly.",
-      "explanation_nl": "NASA telt 37 vluchten met Amerikaanse spaceshuttles en vijf met Russische raketten. Die brachten de onderdelen voor de bouw naar boven."
+      "explanation_nl": "NASA telt 37 vluchten met Amerikaanse spaceshuttles en vijf met Russische raketten. Die brachten de onderdelen voor de bouw naar boven.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "delivered on 42 assembly flights, 37 on the U.S. space shuttles and five on Russian Proton/Soyuz rockets",
+        "bron_geopend": true,
+        "opmerking": "Bron klopt, maar een gewone speler kan hier niet naartoe redeneren (technisch gok-getal) en telwijzen verschillen per bron. Plezier 2.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "paris-medal-eiffel-iron",
@@ -184,7 +284,16 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“18g of iron from the Eiffel Tower”",
       "explanation_en": "A hexagon at the centre of each medal holds 18 grams of iron from the tower. The gold medal weighs 529 grams in all.",
-      "explanation_nl": "Midden in elke medaille zit een zeshoek met 18 gram ijzer van de toren. De gouden medaille weegt in totaal 529 gram."
+      "explanation_nl": "Midden in elke medaille zit een zeshoek met 18 gram ijzer van de toren. De gouden medaille weegt in totaal 529 gram.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "18g of iron from the Eiffel Tower",
+        "bron_geopend": false,
+        "bron_gezien_via": "zoekresultaten: olympics.com, NPR, paris.fr (olympics.com-pagina zelf gaf time-out)",
+        "plezier": 4,
+        "opmerking": "18 gram in elke medaille bevestigd door meerdere bronnen. Leuk beeld, klein getal verrast.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "lego-eiffel-tower-pieces",
@@ -198,7 +307,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“the 10,001 piece set is designed to authentically replicate the momentous wrought iron tower”",
       "explanation_en": "LEGO’s 149 cm tower comes in at just one piece over ten thousand. The model even has lifts and a French flag at the top.",
-      "explanation_nl": "De toren van 149 cm telt precies één onderdeel meer dan tienduizend. Het model heeft zelfs liften en een Franse vlag in de top."
+      "explanation_nl": "De toren van 149 cm telt precies één onderdeel meer dan tienduizend. Het model heeft zelfs liften en een Franse vlag in de top.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the 10,001 piece set",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "10.001 staat letterlijk op LEGO.com. Kort, bekend, grappig getal.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "vatican-colonnade-statues",
@@ -212,7 +329,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“On top of the colonnade, consisting of 284 columns in four rows, 16 metres high, stand 140 statues, more than three metres high.”",
       "explanation_en": "The 140 statues stand above four rows of columns. Each statue is more than three metres tall.",
-      "explanation_nl": "De 140 beelden staan boven vier rijen zuilen. Elk beeld is meer dan drie meter hoog."
+      "explanation_nl": "De 140 beelden staan boven vier rijen zuilen. Elk beeld is meer dan drie meter hoog.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "On top of the colonnade, consisting of 284 columns in four rows, 16 metres high, stand 140 statues",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "140 staat letterlijk op de officiele Sint-Pieterspagina. Bekend plein; plezier 3.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "alcatraz-prison-capacity",
@@ -226,7 +351,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“the prison never once reached its capacity of 336”",
       "explanation_en": "Alcatraz never filled all 336 places. It typically held 260 to 275 prisoners, each in his own cell.",
-      "explanation_nl": "De gevangenis zat nooit helemaal vol. Meestal zaten er 260 tot 275 gevangenen, ieder in een eigen cel."
+      "explanation_nl": "De gevangenis zat nooit helemaal vol. Meestal zaten er 260 tot 275 gevangenen, ieder in een eigen cel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the prison never once reached its capacity of 336",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "336 staat letterlijk bij het Bureau of Prisons. Beroemde gevangenis, je verwacht veel meer.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "apollo-11-lunar-samples",
@@ -240,7 +373,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“the collected samples totaled 47.51 pounds (21.55 kg).”",
       "explanation_en": "The laboratory in Houston recorded 21.55 kg of samples. The astronauts spent just over two and a half hours outside the lunar module.",
-      "explanation_nl": "Het laboratorium in Houston noteerde 21,55 kilo aan monsters. De astronauten waren iets meer dan tweeënhalf uur buiten de maanlander."
+      "explanation_nl": "Het laboratorium in Houston noteerde 21,55 kilo aan monsters. De astronauten waren iets meer dan tweeënhalf uur buiten de maanlander.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the collected samples totaled 47.51 pounds (21.55 kg)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "NASA geeft 21,55 kg; 22 is afronding van een decimaal en mag. Verrassend weinig.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "emirates-a380-paint-weight",
@@ -254,7 +395,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“Seven coats of paint weighing 1,100 kilograms were applied on ‘Echo Delta Delta’, covering an area of 3,076 square meters.”",
       "explanation_en": "The crew applied seven coats across 3,076 square metres. On this A380 the paint alone weighed more than a tonne.",
-      "explanation_nl": "De schilders brachten zeven lagen aan op 3.076 vierkante meter. Alleen al de verf woog bij deze A380 meer dan een ton."
+      "explanation_nl": "De schilders brachten zeven lagen aan op 3.076 vierkante meter. Alleen al de verf woog bij deze A380 meer dan een ton.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Seven coats of paint weighing 1,100 kilograms were applied on 'Echo Delta Delta'",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "1.100 kg staat letterlijk in de Emirates-bron (vierde A380). Plezier 3: beeld klopt, vraag wat specifiek.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "statue-liberty-shipping-crates",
@@ -268,7 +417,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“For its trans-Atlantic voyage aboard the frigate Isère, the Statue was reduced to 350 individual pieces and packed in 214 crates.”",
       "explanation_en": "The statue crossed the Atlantic in 350 pieces packed into 214 crates. The ship reached New York in June 1885.",
-      "explanation_nl": "Het beeld stak de oceaan over in 350 stukken, verdeeld over 214 kisten. Het schip kwam in juni 1885 aan in New York."
+      "explanation_nl": "Het beeld stak de oceaan over in 350 stukken, verdeeld over 214 kisten. Het schip kwam in juni 1885 aan in New York.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "reduced to 350 individual pieces and packed in 214 crates",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "214 staat letterlijk op statueofliberty.org. Bekend beeld met een mooi verhaal.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "disneyland-paris-castle-pink",
@@ -282,7 +439,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "“Sleeping Beauty Castle’s color scheme is made up of 14 shades of pink.”",
       "explanation_en": "Disney lists 14 shades of pink. The painters used 1,200 litres of paint to repaint the castle by hand.",
-      "explanation_nl": "Disney telt 14 tinten roze. De schilders gebruikten 1.200 liter verf om het kasteel met de hand opnieuw te schilderen."
+      "explanation_nl": "Disney telt 14 tinten roze. De schilders gebruikten 1.200 liter verf om het kasteel met de hand opnieuw te schilderen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Sleeping Beauty Castle's color scheme is made up of 14 shades of pink.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "14 staat letterlijk in de Disneyland Paris-bron. Je zou maar 2 of 3 tinten roze verwachten.",
+        "gekeurd_op": "2026-12-17"
+      }
     }
   ]
 }
