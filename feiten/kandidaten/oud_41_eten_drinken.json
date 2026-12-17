@@ -54,7 +54,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "35 g in a 330 ml can",
         "bron_geopend": true,
         "plezier": 3,
@@ -71,7 +71,10 @@
           "reden_a": "Ik denk aan suikerklontjes.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Bijna dezelfde suikervraag als bij het Amerikaanse blikje.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Coca-Cola vermeldt 35 gram per blikje van 330 ml in Nigeria. (Bron: coca-cola.com.)",
       "explanation_en": "Coca-Cola lists 35 grams per 330 ml can in Nigeria. (Source: coca-cola.com.)"
@@ -109,8 +112,8 @@
     },
     {
       "id": "oud-nr13",
-      "question_en": "How many kilocalories does an American McDonald's Big Mac contain?",
-      "question_nl": "Hoeveel kilocalorieën bevat een Amerikaanse McDonald’s Big Mac?",
+      "question_en": "How much energy does a McDonald's Big Mac provide in the US?",
+      "question_nl": "Hoeveel energie levert een Big Mac van McDonald's in de VS?",
       "answer": 580,
       "unit": "kilocalorieën",
       "category": "Eten & drinken",
@@ -139,10 +142,16 @@
           "reden_a": "Net als de Big Mac calorieën elders is dit droge menu-informatie.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
       },
       "explanation_nl": "De Amerikaanse Big Mac levert 580 kcal. (Bron: Wikipedia.)",
-      "explanation_en": "The US Big Mac provides 580 kcal. (Source: Wikipedia.)"
+      "explanation_en": "The US Big Mac provides 580 kcal. (Source: Wikipedia.)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilocalorieën bevat een Amerikaanse McDonald’s Big Mac?",
+        "en": "How many kilocalories does an American McDonald's Big Mac contain?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr11",
@@ -237,7 +246,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "50.2 kg/cápita/año",
         "bron_geopend": true,
         "plezier": 3,
@@ -250,7 +259,10 @@
           "reden_a": "Rundvleesconsumptie per persoon is droge en regionaal specifieke statistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron vermeldt 50,2 kilo en geen 50.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Het jaarverslag vermeldt 50,2 kg per inwoner, afgerond 50 kg. (Bron: magyp.gob.ar.)",
       "explanation_en": "The annual report gives 50.2 kg per person, rounded to 50 kg. (Source: magyp.gob.ar.)"
@@ -383,8 +395,8 @@
     },
     {
       "id": "oud-nr707",
-      "question_en": "How many grams of sugar are in a 355 ml US can of Coca-Cola?",
-      "question_nl": "Hoeveel gram suiker zit er in een Amerikaans blikje Coca-Cola van 355 ml?",
+      "question_en": "How much sugar is in a 355 ml US can of Coca-Cola?",
+      "question_nl": "Hoeveel suiker zit er in een Amerikaans blikje Coca-Cola van 355 ml?",
       "answer": 39,
       "unit": "gram",
       "category": "Eten & drinken",
@@ -419,10 +431,16 @@
           "reden_a": "Een suikergehalte in een frisdrank is droge voedingslabelinformatie.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
       },
       "explanation_nl": "Een Amerikaans blikje van 355 ml bevat 39 gram suiker. (Bron: Wikipedia.)",
-      "explanation_en": "A US 355 ml can contains 39 grams of sugar. (Source: Wikipedia.)"
+      "explanation_en": "A US 355 ml can contains 39 grams of sugar. (Source: Wikipedia.)",
+      "vorige_vraag": {
+        "nl": "Hoeveel gram suiker zit er in een Amerikaans blikje Coca-Cola van 355 ml?",
+        "en": "How many grams of sugar are in a 355 ml US can of Coca-Cola?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr1571",

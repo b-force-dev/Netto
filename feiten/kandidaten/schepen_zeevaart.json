@@ -68,7 +68,7 @@
       "explanation_en": "The canal cuts across the narrowest part of the Isthmus of Panama.",
       "explanation_nl": "Het kanaal doorsnijdt het smalste deel van de landengte van Panama.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Canal began operations on 15 August, 1914.",
         "bron_geopend": true,
         "plezier": 4,
@@ -80,7 +80,10 @@
           "reden_a": "De opening van het Panamakanaal was een wereldwijde mijlpaal met een bekend jaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Een tweede openingsjaar van een scheepvaartkanaal voegt weinig toe.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -217,8 +220,8 @@
     },
     {
       "id": "ship-titanic-height-bridge-32m",
-      "question_en": "How many metres tall was the Titanic, from keel to bridge?",
-      "question_nl": "Hoeveel meter hoog was de Titanic, van kiel tot brug?",
+      "question_en": "How tall was the Titanic from keel to bridge?",
+      "question_nl": "Hoe hoog was de Titanic van de kiel tot de brug?",
       "answer": 32,
       "unit": "meter",
       "category": "Schepen",
@@ -241,12 +244,13 @@
           "reden_a": "Een Titanic van 32 meter hoog geeft een indrukwekkende maat aan het beroemde schip.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
       },
       "vorige_vraag": {
-        "en": "How tall was the RMS Titanic from keel to the top of the bridge, in metres?",
-        "nl": "Hoe hoog was de RMS Titanic van kiel tot de bovenkant van de brug, in meter?",
-        "herschreven_op": "2026-12-15"
+        "nl": "Hoeveel meter hoog was de Titanic, van kiel tot brug?",
+        "en": "How many metres tall was the Titanic, from keel to bridge?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -295,8 +299,8 @@
     },
     {
       "id": "ship-carpathia-rescued-710",
-      "question_en": "How many survivors of the Titanic disaster were rescued by the RMS Carpathia?",
-      "question_nl": "Hoeveel overlevenden van de Titanic-ramp werden gered door de RMS Carpathia?",
+      "question_en": "How many Titanic survivors did the ship Carpathia rescue?",
+      "question_nl": "Hoeveel overlevenden van de Titanic-ramp redde het schip Carpathia?",
       "answer": 710,
       "unit": "overlevenden",
       "category": "Zeereizen",
@@ -319,7 +323,13 @@
           "reden_a": "Dit geeft het verhaal een menselijke schaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De Carpathia als schip benoemd en de zin actief gemaakt."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel overlevenden van de Titanic-ramp werden gered door de RMS Carpathia?",
+        "en": "How many survivors of the Titanic disaster were rescued by the RMS Carpathia?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -346,8 +356,8 @@
     },
     {
       "id": "canal-panama-length-82km",
-      "question_en": "How many kilometres long is the Panama Canal?",
-      "question_nl": "Hoeveel kilometer lang is het Panamakanaal?",
+      "question_en": "How long is the Panama Canal?",
+      "question_nl": "Hoe lang is het Panamakanaal?",
       "answer": 82,
       "unit": "kilometer",
       "category": "Kanalen",
@@ -370,12 +380,13 @@
           "reden_a": "Ik denk aan de kaart.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
       },
       "vorige_vraag": {
-        "en": "How long is the Panama Canal, in kilometres?",
-        "nl": "Hoe lang is het Panamakanaal, in kilometer?",
-        "herschreven_op": "2026-12-15"
+        "nl": "Hoeveel kilometer lang is het Panamakanaal?",
+        "en": "How many kilometres long is the Panama Canal?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {

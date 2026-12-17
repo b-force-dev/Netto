@@ -61,7 +61,7 @@
       "explanation_en": "It was the first Disney theme park built outside the United States.",
       "explanation_nl": "Het was het eerste Disney-pretpark dat buiten de Verenigde Staten werd gebouwd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Tokyo Disneyland, which opened in April 1983, was the first Disney theme park built outside of the U.S.",
         "bron_geopend": true,
         "plezier": 4,
@@ -73,7 +73,10 @@
           "reden_a": "Tokyo Disneyland is wereldwijd bekend en het openingsjaar is een leuke mijlpaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Dit openingsjaar is een merkfeit zonder verrassende invalshoek.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -90,7 +93,7 @@
       "explanation_en": "The resort opened with one theme park and several hotels.",
       "explanation_nl": "Het resort opende met één themapark en meerdere hotels.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On 12 April 1992, Disneyland Paris officially opens its doors to the public.",
         "bron_geopend": true,
         "plezier": 4,
@@ -102,7 +105,10 @@
           "reden_a": "Een bekende bestemming met een leuk herkenbaar openingsjaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een openingsjaar van een Disneypark zonder verhaal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -163,7 +169,7 @@
       "explanation_en": "The hotels each have their own Disney-themed setting.",
       "explanation_nl": "Elk hotel heeft een eigen Disney-thema.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Today, Disneyland Paris is a destination that encourages extended stays, with two theme parks, seven Disney Hotels, and the Disney Village® entertainment complex.",
         "bron_geopend": true,
         "plezier": 3,
@@ -175,7 +181,10 @@
           "reden_a": "Disney-hotels zijn herkenbaar, maar het aantal is een willekeurig resortdetail.",
           "reden_b": "Een hotellijst vind ik weinig spannend."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal eigen hotels bij één park is een kleine gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -374,7 +383,7 @@
       "explanation_en": "The total includes the approach spans on both sides of the arch.",
       "explanation_nl": "De totale lengte telt ook de aanbruggen aan weerszijden van de boog mee.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The total length of the bridge, including the approach spans, is 1149 metres.",
         "bron_geopend": true,
         "plezier": 3,
@@ -386,7 +395,10 @@
           "reden_a": "De beroemde brug is herkenbaar, maar de lengte met aanlopen is een technisch detail.",
           "reden_b": "De aanloopwegen maken de lengte lastig voorstelbaar."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte inclusief aanbruggen is zonder schaal moeilijk in te schatten.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -403,7 +415,7 @@
       "explanation_en": "The attraction opened in 2008 and overlooks Marina Bay.",
       "explanation_nl": "De attractie opende in 2008 en kijkt uit over Marina Bay.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Singapore Flyer measures 165 metres in height – about the height of a 42-storey building.",
         "bron_geopend": true,
         "plezier": 3,
@@ -415,7 +427,10 @@
           "reden_a": "Een reuzenrad is leuk, maar de hoogte is een standaard meetfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Dit minder bekende reuzenrad lijkt te veel op de vraag over het London Eye.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -530,8 +545,8 @@
     },
     {
       "id": "great-pyramid-years-tallest",
-      "question_en": "How many years was the Great Pyramid the world's tallest structure?",
-      "question_nl": "Hoeveel jaar was de Grote Piramide het hoogste bouwwerk ter wereld?",
+      "question_en": "How long was the Great Pyramid of Giza the world's tallest structure?",
+      "question_nl": "Hoe lang was de Grote Piramide van Gizeh het hoogste bouwwerk ter wereld?",
       "answer": 3800,
       "unit": "jaar",
       "category": "monumenten",
@@ -554,7 +569,18 @@
           "reden_a": "Bijna vier millennia recordhouder vertel ik door.",
           "reden_b": "Bijna vier millennia aan de top vind ik ongelooflijk."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Gizeh toegevoegd en de tijdseenheid weggelaten.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De piramide hield het hoogterecord duizenden jaren vast."
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel jaar was de Grote Piramide het hoogste bouwwerk ter wereld?",
+        "en": "How many years was the Great Pyramid the world's tallest structure?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {

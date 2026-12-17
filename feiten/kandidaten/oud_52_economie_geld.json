@@ -211,7 +211,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Founded May 17, 1792",
         "bron_geopend": true,
         "plezier": 3,
@@ -223,7 +223,10 @@
           "reden_a": "Een oprichtingsjaar uit de financi?le geschiedenis trekt me weinig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Dit oprichtingsjaar is vooral beursgeschiedenis zonder verhaal.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De New York Stock Exchange dateert van 17 mei 1792. (Wikipedia)",
       "explanation_en": "The New York Stock Exchange dates back to 17 May 1792. (Wikipedia)"
@@ -531,7 +534,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "78%",
         "bron_geopend": true,
         "plezier": 4,
@@ -551,7 +554,10 @@
           "reden_a": "Ik vergelijk met mijn eigen betaalgedrag.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De betaalstatistiek van één land is te lokaal.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "DNB telt zowel de betaalpas als de telefoon en het horloge mee en komt uit op 78 procent. (dnb.nl)",
       "explanation_en": "DNB includes contactless payments by card, phone and watch in the 78% share. (dnb.nl)"
