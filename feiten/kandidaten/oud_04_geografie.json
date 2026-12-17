@@ -28,9 +28,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "dertien strepen",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -58,12 +59,14 @@
       "explanation_nl": "Mexico telt 31 staten naast Mexico-Stad. (Wikipedia)",
       "explanation_en": "Mexico has 31 states in addition to Mexico City. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "31 staten en Mexico-Stad",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De Mexicaanse staatsindeling is een leerfeit. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -119,11 +122,11 @@
       "explanation_nl": "De totale oppervlakte in 2023 was 1.560 km² inclusief water. (Wikipedia)",
       "explanation_en": "In 2023 the total area was 1,560 km² including water. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Total 1,560 km 2",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "De oude pdf is onbereikbaar en de nieuwe tabel telt water mee.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De provinciegrens inclusief water is te lokaal en abstract. De oude pdf is onbereikbaar en de nieuwe tabel telt water mee.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Utrecht_(province)",
         "oud": {
@@ -131,7 +134,9 @@
           "question_nl": "Hoeveel vierkante kilometer groot is de provincie Utrecht, inclusief water?",
           "answer": 1449
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -218,12 +223,14 @@
       "explanation_nl": "Australië heeft zes staten, elk met een eigen hoofdstad. (Wikipedia)",
       "explanation_en": "Australia has six states, each with its own capital. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "six states",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het onderscheid tussen staten en territoria is een bestuurskundig weetje. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -346,7 +353,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -444,7 +452,8 @@
         "oud": {
           "question_en": "How many meters high is Uluru (Ayers Rock) rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog is Uluru?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -631,7 +640,8 @@
           "question_en": "How many million people lived in Chile in 2025?",
           "question_nl": "Hoeveel miljoen inwoners had Chili in 2025?",
           "answer": 20
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -660,9 +670,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "27.2 million people",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -689,16 +700,18 @@
       "explanation_nl": "Indonesië, Maleisië en Brunei delen Borneo. (Wikipedia)",
       "explanation_en": "Indonesia, Malaysia and Brunei share Borneo. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "three countries",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De kleine verdeling van Borneo moet je op de kaart kennen. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries do the island of Borneo share?",
           "question_nl": "Hoeveel landen delen het eiland Borneo?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -825,7 +838,8 @@
           "question_en": "How many million people lived in China in 2025?",
           "question_nl": "Hoeveel miljoen inwoners had China in 2025?",
           "answer": 1416
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -911,16 +925,18 @@
       "explanation_nl": "Van Belize en Guatemala tot Panama telt de regio zeven landen. (Wikipedia)",
       "explanation_en": "From Belize and Guatemala to Panama the region comprises seven countries. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "seven countries",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Dit vraagt om het opnoemen van landen in een regio. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries do Central America (including Mexico at some counts) have approximately (rounded to the nearest ten)?",
           "question_nl": "Hoeveel landen telt Midden-Amerika?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -958,7 +974,8 @@
         "oud": {
           "question_en": "How many kilometres is the Grand Canyon about?",
           "question_nl": "Hoeveel kilometer lang is de Grand Canyon ongeveer?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -1171,9 +1188,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "recognized length of 6,400 kilometers",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -1198,12 +1216,14 @@
       "explanation_nl": "Zes landen hebben een kust aan de Zwarte Zee. (Wikipedia)",
       "explanation_en": "Six countries have a Black Sea coastline. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "six countries have a coastline",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Dit is een rijtje kustlanden uit het hoofd. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
