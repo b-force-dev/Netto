@@ -28,7 +28,8 @@
         "plezier": 3,
         "opmerking": "Duidelijke vraag. Het formaat van de burger kan misleiden.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://www.mcdonalds.com/us/en-us/product/cheeseburger.html"
+        "bron_gezien_via": "https://www.mcdonalds.com/us/en-us/product/cheeseburger.html",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "McDonald’s VS vermeldt 300 kcal per cheeseburger. (Bron: mcdonalds.com.)",
       "explanation_en": "McDonald’s lists 300 kcal per US cheeseburger. (Source: mcdonalds.com.)"
@@ -315,12 +316,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Carbohydrates 45 g",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Ook de saus en het brood tellen mee.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Voor deze voedingswaarde van een specifiek product ontbreekt voldoende houvast. Duidelijke vraag. Ook de saus en het brood tellen mee.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De Amerikaanse Big Mac bevat 45 gram koolhydraten. (Bron: Wikipedia.)",
       "explanation_en": "A US Big Mac contains 45 grams of carbohydrates. (Source: Wikipedia.)"
@@ -507,18 +510,20 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "four ounces (113.4 g)",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "De oude vraag verwarde Amerikaanse ounces met Nederlandse ons.",
+        "opmerking": "Herkeuring plezier: Deze hoeveelheid volgt uit de naam en een eenhedenomrekening. De oude vraag verwarde Amerikaanse ounces met Nederlandse ons.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel ons vlees bevat de klassieke Quarter Pounder?",
           "question_en": "How much of our meat does the classic Quarter Pounder contain?",
           "answer": 4,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De oorspronkelijke portie woog 113,4 gram, afgerond 113 gram. (Bron: Wikipedia.)",
       "explanation_en": "The original patty weighed 113.4 grams, rounded to 113 grams. (Source: Wikipedia.)"

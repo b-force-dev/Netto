@@ -23,12 +23,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "206 bones",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De gebruikelijke telling voor volwassenen is 206 botten. (en.wikipedia.org)",
       "explanation_en": "The usual adult count is 206 bones. (en.wikipedia.org)"
@@ -54,16 +56,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "4 main blood groups",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: De telling volgt uit een indeling die je uit je hoofd moet kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many blood types does the ABO system know?",
           "question_nl": "Hoeveel bloedgroepen kent het ABO-systeem?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Het ABO-systeem onderscheidt vier groepen, A, B, AB en O. (nhs.uk)",
       "explanation_en": "The ABO system has four groups, A, B, AB and O. (nhs.uk)"
@@ -88,12 +92,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "12 pairs of nerves",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De gangbare indeling telt twaalf paar hersenzenuwen. (en.wikipedia.org)",
       "explanation_en": "The standard classification includes twelve pairs of cranial nerves. (en.wikipedia.org)"
@@ -150,12 +156,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "26 bones",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De voet en enkel omvatten samen 26 botten. (en.wikipedia.org)",
       "explanation_en": "The foot and ankle contain 26 bones. (en.wikipedia.org)"
@@ -210,12 +218,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "four valves",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De vier kleppen sturen het bloed in de juiste richting. (en.wikipedia.org)",
       "explanation_en": "Four valves keep blood moving in the right direction. (en.wikipedia.org)"
@@ -243,10 +253,11 @@
         "oordeel": "goedgekeurd",
         "brongetal": "First person conceived by IVF (born 1978)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Louise_Brown"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Louise_Brown",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Louise Brown werd in 1978 geboren. (en.wikipedia.org)",
       "explanation_en": "Louise Brown was born in 1978. (en.wikipedia.org)"
@@ -300,16 +311,18 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "successfully transfused human blood in 1818",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "What year was the first blood transfusion successfully performed?",
           "question_nl": "In welk jaar werd de eerste bloedtransfusie met succes uitgevoerd?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "James Blundell voerde in 1818 een succesvolle transfusie met menselijk bloed uit. (en.wikipedia.org)",
       "explanation_en": "James Blundell successfully transfused human blood in 1818. (en.wikipedia.org)"
@@ -491,13 +504,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "four types of nitrogen bases",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Dit is een biologisch schoolboekfeit zonder aanknopingspunt voor een schatting. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet"
+        "bron_gezien_via": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "DNA gebruikt vier basen, A, C, G en T. (genome.gov)",
       "explanation_en": "DNA uses four bases, A, C, G and T. (genome.gov)"
@@ -553,12 +568,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Each human hand has 27 bones",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De standaardtelling geeft 27 botten zonder variabele sesambeentjes. (en.wikipedia.org)",
       "explanation_en": "The standard count is 27 bones excluding variable sesamoid bones. (en.wikipedia.org)"
@@ -586,14 +603,15 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "X-rays were discovered in 1895",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "What year was the first X-ray taken?",
           "question_nl": "In welk jaar werd de eerste röntgenfoto gemaakt?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/X-ray"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/X-ray",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Wilhelm Röntgen ontdekte de straling in 1895. (en.wikipedia.org)",
       "explanation_en": "Wilhelm Röntgen discovered X-rays in 1895. (en.wikipedia.org)"
@@ -646,18 +664,20 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "On March 31, 2022",
         "bron_geopend": true,
         "plezier": 5,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "In what year was the first complete sequence of the human genome published?",
           "question_nl": "In welk jaar werd de eerste volledige sequentie van het menselijke genoom gepubliceerd?",
           "answer": 2003,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "In 2003 bleven gaten over en in 2022 volgde de eerste volledige sequentie. (genome.gov)",
       "explanation_en": "Gaps remained in 2003 and the first complete sequence followed in 2022. (genome.gov)"
@@ -712,13 +732,15 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "23 pairs of chromosomes",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Dit is een biologisch schoolboekfeit zonder aanknopingspunt voor een schatting. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet"
+        "bron_gezien_via": "https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een mens heeft normaal 23 paar chromosomen, samen 46. (genome.gov)",
       "explanation_en": "Humans normally have 23 pairs, making 46 chromosomes. (genome.gov)"
@@ -743,12 +765,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Eight bones that make up the wrist",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De handwortel bestaat uit acht botjes. (en.wikipedia.org)",
       "explanation_en": "Eight carpal bones make up the wrist. (en.wikipedia.org)"

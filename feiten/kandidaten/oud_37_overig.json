@@ -24,16 +24,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "134 zuilen",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Hulpwoord verwijderd en locatie toegevoegd.",
+        "opmerking": "Herkeuring plezier: Voor deze specifieke telling ontbreekt een herkenbare schaal. Hulpwoord verwijderd en locatie toegevoegd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel zuilen heeft de Grote Zuilenzaal van de Tempel van Karnak ongeveer?",
           "question_en": "Roughly how many columns does the Great Hypostyle Hall at the Temple of Karnak have?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De zaal telde 134 zuilen. (Bron: Wikipedia.)",
       "explanation_en": "The hall had 134 columns. (Source: Wikipedia.)",
@@ -58,12 +60,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Nine Worlds",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De meeste mensen kennen vooral Asgard en Midgard.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit getal ligt vast in het verhaal en is alleen uit het hoofd te beantwoorden. Duidelijke vraag. De meeste mensen kennen vooral Asgard en Midgard.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Yggdrasil verbindt de negen werelden. (Bron: Wikipedia.)",
       "explanation_en": "Yggdrasil links the Nine Worlds. (Source: Wikipedia.)"
@@ -87,13 +91,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "11 protons and 10 electrons",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De positieve lading betekent dat er een elektron ontbreekt.",
+        "opmerking": "Herkeuring plezier: Dit is een scheikundevraag die alleen vakkennis toetst. Duidelijke vraag. De positieve lading betekent dat er een elektron ontbreekt.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/science-learning/chem-nom-1.pdf#page=15"
+        "bron_gezien_via": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/science-learning/chem-nom-1.pdf#page=15",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Na⁺ heeft 11 protonen en 10 elektronen. (Bron: umdearborn.edu.)",
       "explanation_en": "Na⁺ has 11 protons and 10 electrons. (Source: umdearborn.edu.)"
@@ -124,7 +130,8 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Duidelijke vraag. De aanbruggen zijn langer dan je vanaf de rivier ziet.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De totale lengte is 1.825 meter, met een hoofdoverspanning van 486 meter. (Bron: Wikipedia.)",
       "explanation_en": "The bridge is 1,825 metres long, with a main span of 486 metres. (Source: Wikipedia.)"
@@ -153,13 +160,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "128 verdiepingen boven de grond",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Ondergrondse etages uitgesloten.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel verdiepingen heeft de Shanghai Tower?",
           "question_en": "How many floors does the Shanghai Tower have?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De toren telt 128 verdiepingen boven en 5 onder de grond. (Bron: Wikipedia.)",
       "explanation_en": "The tower has 128 floors above ground and 5 below. (Source: Wikipedia.)"
@@ -183,12 +191,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "four theme parks",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Waterparken en themaparken worden makkelijk door elkaar gehaald.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit kleine aantal kun je alleen uit je hoofd weten of gokken. Duidelijke vraag. Waterparken en themaparken worden makkelijk door elkaar gehaald.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Het resort heeft vier themaparken en daarnaast twee waterparken. (Bron: Wikipedia.)",
       "explanation_en": "The resort has four theme parks and two separate water parks. (Source: Wikipedia.)"
@@ -313,12 +323,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "all 32 NFL Teams",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Steden kunnen meer dan één team hebben.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: De omvang van deze Amerikaanse competitie is vooral feitenkennis voor fans. Duidelijke vraag. Steden kunnen meer dan één team hebben.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De NFL vermeldt 32 teams. (Bron: nfl.com.)",
       "explanation_en": "The NFL lists 32 teams. (Source: nfl.com.)"
@@ -342,16 +354,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "dezelfde 33 die het Georgisch gebruikt",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Historische alfabetten uitgesloten.",
+        "opmerking": "Herkeuring plezier: Het aantal letters in dit schrift biedt een doorsnee speler weinig houvast. Historische alfabetten uitgesloten.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel letters heeft het Georgische alfabet?",
           "question_en": "How many letters does the Georgian alphabet have?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Het moderne Georgisch gebruikt 33 letters. (Bron: Wikipedia.)",
       "explanation_en": "Modern Georgian uses 33 letters. (Source: Wikipedia.)"
@@ -376,16 +390,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "19 sovereign countries",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Uitleg over de twee unies naar het antwoord verplaatst.",
+        "opmerking": "Herkeuring plezier: De groepsnaam stuurt je naar twintig en de uitzondering moet je kennen. Uitleg over de twee unies naar het antwoord verplaatst.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel landen zijn lid van de G20 (de EU en de Afrikaanse Unie niet meegeteld)?",
           "question_en": "How many countries belong to the G20, excluding the EU and African Union?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De G20 telt 19 landen, de EU en de Afrikaanse Unie. (Bron: Wikipedia.)",
       "explanation_en": "The G20 comprises 19 countries, the EU and the African Union. (Source: Wikipedia.)"
@@ -449,12 +465,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "206 bones in the adult skeleton",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Veel kleine botjes zitten in handen en voeten.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Duidelijke vraag. Veel kleine botjes zitten in handen en voeten.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Het gebruikelijke aantal is 206, met individuele verschillen. (Bron: Wikipedia.)",
       "explanation_en": "The usual count is 206, with some individual variation. (Source: Wikipedia.)"
@@ -483,7 +501,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Duidelijke vraag. Een deel van het landingsgestel is vanaf de zijkant verborgen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Het landingsgestel telt in totaal 22 wielen. (Bron: Wikipedia.)",
       "explanation_en": "The landing gear has 22 wheels in total. (Source: Wikipedia.)"
@@ -538,12 +557,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "25 ontwikkelingskaarten",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De stapel bevat verschillende soorten kaarten.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit is een vast spelgegeven dat je moet kennen. Duidelijke vraag. De stapel bevat verschillende soorten kaarten.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Het basisspel voor drie of vier spelers bevat 25 ontwikkelingskaarten. (Bron: Wikipedia.)",
       "explanation_en": "The base game for three or four players has 25 development cards. (Source: Wikipedia.)"
@@ -568,17 +589,19 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "15 Members",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Engelse grammatica verbeterd en beide zinnen ingekort.",
+        "opmerking": "Herkeuring plezier: Je moet de samenstelling van de Veiligheidsraad uit je hoofd kennen. Engelse grammatica verbeterd en beide zinnen ingekort.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://main.un.org/securitycouncil/en/content/current-members",
         "oud": {
           "question_nl": "Uit hoeveel leden bestaat de VN-Veiligheidsraad in totaal?",
           "question_en": "How many members is the UN Security Council in total?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Van de 15 leden zijn er 5 permanent en 10 tijdelijk. (Bron: main.un.org.)",
       "explanation_en": "Of the 15 members, 5 are permanent and 10 are elected. (Source: main.un.org.)"
@@ -602,17 +625,19 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "95 Resource Cards (19 of each type)",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "De gevonden officiële regels betreffen de 3D-editie.",
+        "opmerking": "Herkeuring plezier: Dit is een vast spelgegeven dat je moet kennen. De gevonden officiële regels betreffen de 3D-editie.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://www.catan.com/sites/default/files/2024-01/Rules%203D-CATAN.pdf#page=2",
         "oud": {
           "question_nl": "Hoeveel grondstoffenkaarten zitten er in het basisspel van Catan?",
           "question_en": "How many resource cards are in the Catan base game?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "CATAN 3D bevat 95 grondstoffenkaarten, 19 per soort. (Bron: catan.com.)",
       "explanation_en": "CATAN 3D has 95 resource cards, 19 of each type. (Source: catan.com.)"
@@ -636,12 +661,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "19 chromosome pairs",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Het aantal bij mensen is een misleidend referentiepunt.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit is een biologisch schoolboekfeit zonder aanknopingspunt voor een schatting. Duidelijke vraag. Het aantal bij mensen is een misleidend referentiepunt.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een huiskat heeft 19 chromosomenparen. (Bron: Wikipedia.)",
       "explanation_en": "A domestic cat has 19 chromosome pairs. (Source: Wikipedia.)"
@@ -698,17 +725,19 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "five eyes",
         "bron_geopend": true,
         "plezier": 5,
-        "opmerking": "Toegespitst op de soort in de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Toegespitst op de soort in de bron.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://ask.ifas.ufl.edu/publication/4H419",
         "oud": {
           "question_nl": "Hoeveel ogen heeft een bij?",
           "question_en": "How many eyes does a bee have?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Een honingbij heeft vijf ogen, waarvan er twee groot zijn. (Bron: ask.ifas.ufl.edu.)",
       "explanation_en": "A honey bee has five eyes, two of them large. (Source: ask.ifas.ufl.edu.)"

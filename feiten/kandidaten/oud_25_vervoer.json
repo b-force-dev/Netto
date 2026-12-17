@@ -87,13 +87,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Prior to May 2021: 431 km/h",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres per hour did the Shanghai Maglev reach in regular service before 2021?",
           "question_nl": "Hoeveel kilometer per uur haalde de Shanghai Maglev in de reguliere dienst tot 2021?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Tot mei 2021 haalde de trein 431 km/u. (en.wikipedia.org)",
       "explanation_en": "Before May 2021 the train reached 431 km/h. (en.wikipedia.org)"
@@ -118,16 +119,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "36 rail lines",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal lijnen hangt af van de lokale indeling van het vervoersnet. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many subway lines does the New York City Subway have?",
           "question_nl": "Hoeveel fysieke spoorlijnen telt de New York City Subway volgens de gangbare indeling?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Het netwerk telt 36 fysieke spoorlijnen, los van de metrodiensten. (en.wikipedia.org)",
       "explanation_en": "The network has 36 physical rail lines, distinct from train services. (en.wikipedia.org)"
@@ -155,9 +158,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "January 29, 1886",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Benz vroeg op 29 januari 1886 patent aan. (group.mercedes-benz.com)",
       "explanation_en": "Benz applied for the patent on 29 January 1886. (group.mercedes-benz.com)"
@@ -214,13 +218,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "1964 Tokyo Summer Olympics",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "In what year was the first high-speed train in commercial service?",
           "question_nl": "In welk jaar reed de eerste hogesnelheidstrein in commerciële dienst?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De Japanse Shinkansen opende vlak voor de Olympische Spelen van 1964. (en.wikipedia.org)",
       "explanation_en": "Japan’s Shinkansen opened just before the 1964 Olympics. (en.wikipedia.org)"
@@ -278,16 +283,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "design from 1835",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "In which year did Sibrandus Stratingh build his early electric model vehicle?",
           "question_nl": "In welk jaar bouwde Sibrandus Stratingh zijn vroege elektrische modelwagentje?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Het elektrische model van Stratingh dateert uit 1835. (rug.nl)",
       "explanation_en": "Stratingh’s electric model dates from 1835. (rug.nl)"
@@ -401,13 +408,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "up to 320 km/h",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres per hour does a high-speed train such as TGV run in regular service?",
           "question_nl": "Hoeveel kilometer per uur rijdt een hogesnelheidstrein zoals de TGV maximaal in reguliere dienst?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Op nieuwere lijnen rijdt de TGV tot 320 km/u. (en.wikipedia.org)",
       "explanation_en": "On newer lines the TGV runs at up to 320 km/h. (en.wikipedia.org)"
@@ -432,17 +440,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "one large terminal",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal gebouwen of pieren op deze luchthaven is een blinde gok. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many terminals does Schiphol have as main terminal building?",
           "question_nl": "Hoeveel terminals heeft Schiphol als hoofdterminalgebouw?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Amsterdam_Airport_Schiphol"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Amsterdam_Airport_Schiphol",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De vertrekhallen delen één groot terminalgebouw. (en.wikipedia.org)",
       "explanation_en": "The departure halls share one large terminal building. (en.wikipedia.org)"
@@ -475,7 +485,8 @@
         "oud": {
           "question_en": "In what year was the first transatlantic flight completed?",
           "question_nl": "In welk jaar werd de eerste trans-Atlantische vlucht voltooid?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Alcock en Brown begonnen hun non-stopvlucht in juni 1919. (nl.wikipedia.org)",
       "explanation_en": "Alcock and Brown began their nonstop crossing in June 1919. (nl.wikipedia.org)"
@@ -510,7 +521,8 @@
           "question_nl": "Hoeveel metrostations heeft de Parijse metro?",
           "answer": 308,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Het netwerk telt 321 stations, waarvan 61 overstapstations. (en.wikipedia.org)",
       "explanation_en": "The network has 321 stations, including 61 interchanges. (en.wikipedia.org)"
@@ -535,12 +547,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "three-wheeled vehicle",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit kleine aantal kun je alleen uit je hoofd weten of gokken. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een traditionele tuktuk heeft drie wielen. (en.wikipedia.org)",
       "explanation_en": "A conventional tuk-tuk has three wheels. (en.wikipedia.org)"
@@ -565,11 +579,11 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Totale lengte 45,9 km",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Dit lokale spoortraject is te onbekend om de lengte te schatten. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many km has the Lelystad-Zwolle railway been rounded?",
@@ -578,7 +592,9 @@
           "unit": ""
         },
         "bron_gezien_via": "https://nl.wikipedia.org/wiki/Hanzelijn",
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Hanzelijn tot de aansluiting bij Hattemerbroek meet 45,9 km, afgerond 46. (nl.wikipedia.org)",
       "explanation_en": "The Hanzelijn to the Hattemerbroek junction measures 45.9 km, rounding to 46. (nl.wikipedia.org)"
@@ -607,14 +623,15 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Length 299.79 m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters long is the largest Dutch cruise ship Rotterdam (in hundreds of metres)?",
           "question_nl": "Hoeveel meter lang is het cruiseschip Rotterdam?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/MS_Rotterdam_(2021)"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/MS_Rotterdam_(2021)",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De Rotterdam uit 2021 is 299,79 meter lang, afgerond 300. (en.wikipedia.org)",
       "explanation_en": "The 2021 Rotterdam is 299.79 metres long, rounding to 300. (en.wikipedia.org)"
@@ -648,7 +665,8 @@
         "oud": {
           "question_en": "How many hours does the Amsterdam-Paris Thalys train journey take (in whole hours)?",
           "question_nl": "Hoeveel uur duurt de treinreis Amsterdam-Paris Thalys ongeveer (in hele uren)?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De rit duurde 3 uur en 18 minuten, afgerond 3 uur. (nl.wikipedia.org)",
       "explanation_en": "The journey took 3 hours and 18 minutes, rounding to 3 hours. (nl.wikipedia.org)"
@@ -686,7 +704,8 @@
           "question_nl": "Hoeveel standaard 20-voet zeecontainers (TEU) kan het grootste containerschip ter wereld in één keer vervoeren?",
           "answer": 24000,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "uitleg_of_foto": true,
       "explanation_nl": "De MSC Irina-klasse heeft een capaciteit van 24.346 standaardcontainereenheden. (en.wikipedia.org)",
@@ -718,7 +737,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De MTA telt 472 stations, of 423 als verbonden stations samen tellen. (en.wikipedia.org)",
       "explanation_en": "The MTA counts 472 stations, or 423 if station complexes count as one. (en.wikipedia.org)"
@@ -813,7 +833,8 @@
         "oud": {
           "question_en": "What year did the first commercial passenger flight leave?",
           "question_nl": "In welk jaar vertrok de eerste commerciële passagiersvlucht?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De lijndienst in Florida begon op 1 januari 1914. (en.wikipedia.org)",
       "explanation_en": "The Florida service began on 1 January 1914. (en.wikipedia.org)"
@@ -872,17 +893,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "seven concourses",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal gebouwen of pieren op deze luchthaven is een blinde gok. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many gate areas does Atlanta Airport have?",
           "question_nl": "Hoeveel gategebieden heeft Atlanta Airport?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Hartsfield%E2%80%93Jackson_Atlanta_International_Airport"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Hartsfield%E2%80%93Jackson_Atlanta_International_Airport",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De luchthaven heeft twee terminals en zeven pieren. (en.wikipedia.org)",
       "explanation_en": "The airport has two terminals and seven concourses. (en.wikipedia.org)"
@@ -970,9 +993,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "73 metres long",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De A380 is 73 meter lang en bijna 80 meter breed. (airbus.com)",
       "explanation_en": "The A380 is 73 metres long with a wingspan of nearly 80 metres. (airbus.com)"
@@ -999,7 +1023,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "maximum speed of 2,370 km/h",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -1008,7 +1032,8 @@
           "answer": 2179,
           "unit": ""
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Concorde"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Concorde",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De hoogste gemeten snelheid was 2.370 km/u, boven de normale kruissnelheid. (en.wikipedia.org)",
       "explanation_en": "The peak speed of 2,370 km/h exceeded normal cruising speed. (en.wikipedia.org)"
@@ -1034,16 +1059,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Aantal lijnen 16",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal lijnen hangt af van de lokale indeling van het vervoersnet. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many subway lines does the Paris subway have?",
           "question_nl": "Hoeveel metrolijnen had de Parijse metro in 2025?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Het Parijse metronet omvat zestien lijnen. (nl.wikipedia.org)",
       "explanation_en": "The Paris Métro has sixteen lines. (nl.wikipedia.org)"

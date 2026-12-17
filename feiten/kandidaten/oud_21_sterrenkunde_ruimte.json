@@ -57,14 +57,15 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "soft landing on Mars, on December 2, 1971",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "What year did the first space probe land on Mars?",
           "question_nl": "In welk jaar landde de eerste ruimtesonde op Mars?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Mars_3"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Mars_3",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Mars 3 maakte op 2 december 1971 de eerste zachte landing. (en.wikipedia.org)",
       "explanation_en": "Mars 3 made the first soft landing on 2 December 1971. (en.wikipedia.org)"
@@ -89,18 +90,20 @@
         "oude_waarschuwing": "geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "its diameter is about 1,391,400 km",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "",
           "question_nl": "Hoeveel kilometer is de diameter van de zon ongeveer?",
           "answer": 1392700,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De geschatte diameter is 1.391.400 km, zo’n 109 keer die van de aarde. (en.wikipedia.org)",
       "explanation_en": "The estimated diameter is 1,391,400 km, about 109 times Earth’s. (en.wikipedia.org)"
@@ -129,16 +132,18 @@
         "oude_waarschuwing": "geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "12 742 km",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "",
           "question_nl": "Wat is de diameter van de aarde ongeveer?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De gemiddelde diameter van de referentie-ellipsoïde is 12.742 km. (nl.wikipedia.org)",
       "explanation_en": "The reference ellipsoid has a mean diameter of 12,742 km. (nl.wikipedia.org)"
@@ -265,9 +270,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "tot wel 2100 km/h",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Op Neptunus halen winden tot 2.100 km/u. (nl.wikipedia.org)",
       "explanation_en": "Winds on Neptune reach 2,100 km/h. (nl.wikipedia.org)"
@@ -292,16 +298,18 @@
         "oude_waarschuwing": "geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "exact 149 597 870 700 meter",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Dit is een definitie of een omrekening uit de natuurkundeles. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "",
           "question_nl": "Hoeveel meter is één astronomische eenheid exact gedefinieerd?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Eén astronomische eenheid is exact 149.597.870.700 meter. (nl.wikipedia.org)",
       "explanation_en": "One astronomical unit is exactly 149,597,870,700 metres. (nl.wikipedia.org)"
@@ -332,7 +340,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De gemiddelde baansnelheid is 29,783 km/s, afgerond 30. (nl.wikipedia.org)",
       "explanation_en": "Earth averages 29.783 km/s, which rounds to 30. (nl.wikipedia.org)"
@@ -364,9 +373,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "one rotation every 24.6 hours",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "NASA geeft 24,6 uur per draai, afgerond 25. (science.nasa.gov)",
       "explanation_en": "NASA gives 24.6 hours per rotation, which rounds to 25. (science.nasa.gov)"
@@ -392,16 +402,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Launch April 19, 1971",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "In what year was the first space station module launched?",
           "question_nl": "In welk jaar werd de eerste ruimtestationmodule gelanceerd?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Saljoet 1 werd op 19 april 1971 gelanceerd. (en.wikipedia.org)",
       "explanation_en": "Salyut 1 launched on 19 April 1971. (en.wikipedia.org)"
@@ -455,13 +467,15 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "228 million kilometers",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://science.nasa.gov/mars/facts/"
+        "bron_gezien_via": "https://science.nasa.gov/mars/facts/",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "NASA noemt gemiddeld 228 miljoen kilometer. (science.nasa.gov)",
       "explanation_en": "NASA gives an average of 228 million kilometres. (science.nasa.gov)"
@@ -665,16 +679,18 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "8 Planets",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: De telling volgt uit een indeling die je uit je hoofd moet kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many recognized planets does our solar system have?",
           "question_nl": "Hoeveel erkende planeten telt ons zonnestelsel?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "NASA vermeldt acht planeten en telt dwergplaneten apart. (science.nasa.gov)",
       "explanation_en": "NASA lists eight planets and counts dwarf planets separately. (science.nasa.gov)"
@@ -738,18 +754,20 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "9 460 730 472 580 .8 km",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Dit is een definitie of een omrekening uit de natuurkundeles. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many billion kilometers goes light in one light year, rounded?",
           "question_nl": "Hoeveel miljard kilometer legt licht af in één lichtjaar, afgerond?",
           "answer": 9460,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Een lichtjaar is 9.460.730.472.580,8 km, afgerond 9.461 miljard km. (en.wikipedia.org)",
       "explanation_en": "One light-year is 9,460,730,472,580.8 km, or 9,461 billion km to the nearest billion. (en.wikipedia.org)"
@@ -776,16 +794,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "225 Earth days",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: De baanperiode van Venus is een schoolboekfeit zonder herkenbare tijdschaal. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many earthly days on Venus last about a year?",
           "question_nl": "Hoeveel aardse dagen duurt een jaar op Venus ongeveer?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Venus draait in 225 aardse dagen om de zon. (science.nasa.gov)",
       "explanation_en": "Venus orbits the Sun in 225 Earth days. (science.nasa.gov)"
@@ -810,17 +830,19 @@
         "oude_waarschuwing": "geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "778 million kilometers",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "",
           "question_nl": "Hoeveel kilometer is de gemiddelde afstand van Jupiter tot de zon?"
         },
-        "bron_gezien_via": "https://science.nasa.gov/jupiter/facts/"
+        "bron_gezien_via": "https://science.nasa.gov/jupiter/facts/",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "NASA vermeldt gemiddeld 778 miljoen kilometer. (science.nasa.gov)",
       "explanation_en": "NASA gives an average of 778 million kilometres. (science.nasa.gov)"
@@ -844,12 +866,14 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "4.5 billion kilometres",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Neptunus staat gemiddeld 4,5 miljard kilometer van de zon. (en.wikipedia.org)",
       "explanation_en": "Neptune averages 4.5 billion kilometres from the Sun. (en.wikipedia.org)"
@@ -877,12 +901,14 @@
         "oude_waarschuwing": "geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "3,474 km",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De diameter van de maan is 3.474 km, ruim een kwart van die van de aarde. (en.wikipedia.org)",
       "explanation_en": "The Moon measures 3,474 km across, just over a quarter of Earth’s diameter. (en.wikipedia.org)"
@@ -907,16 +933,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "seven main rings",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: De telling volgt uit een indeling die je uit je hoofd moet kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many main ring groups does NASA distinguish around Saturn?",
           "question_nl": "Hoeveel hoofdgroepen onderscheidt NASA in de ringen van Saturnus?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "NASA beschrijft zeven hoofdringen. (science.nasa.gov)",
       "explanation_en": "NASA describes seven main rings. (science.nasa.gov)"
@@ -971,13 +999,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Two Men Walk on the Moon",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Dit kleine aantal kun je alleen uit je hoofd weten of gokken. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Apollo_11"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Apollo_11",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Armstrong en Aldrin liepen op de maan terwijl Collins in een baan bleef. (en.wikipedia.org)",
       "explanation_en": "Armstrong and Aldrin walked on the Moon while Collins stayed in orbit. (en.wikipedia.org)"
@@ -1035,16 +1065,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "mean diameter, 6,779 km",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres is the diameter of Mars about?",
           "question_nl": "Hoeveel kilometer is de diameter van Mars ongeveer?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Mars heeft een gemiddelde diameter van 6.779 km. (en.wikipedia.org)",
       "explanation_en": "Mars has a mean diameter of 6,779 km. (en.wikipedia.org)"
@@ -1069,17 +1101,19 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "An international crew of seven people",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: De vaste ISS-bezetting is een klein aantal dat je moet kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many astronauts can stay in the ISS approximately simultaneously during a normal mission?",
           "question_nl": "Hoeveel astronauten kunnen tijdens een normale missie ongeveer tegelijk in het ISS verblijven?"
         },
-        "bron_gezien_via": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+        "bron_gezien_via": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "NASA noemt zeven vaste bemanningsleden. (nasa.gov)",
       "explanation_en": "NASA lists a regular crew of seven. (nasa.gov)"
@@ -1108,12 +1142,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "in 1995 door de Zwitserse astronoom Michel Mayor",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De eerste ontdekking bij een zonachtige ster volgde in 1995. (nl.wikipedia.org)",
       "explanation_en": "The first discovery around a Sun-like star came in 1995. (nl.wikipedia.org)"
@@ -1171,10 +1207,11 @@
         "oordeel": "goedgekeurd",
         "brongetal": "12 April 1961",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Joeri Gagarin vloog op 12 april 1961 om de aarde. (en.wikipedia.org)",
       "explanation_en": "Yuri Gagarin orbited Earth on 12 April 1961. (en.wikipedia.org)"
@@ -1199,12 +1236,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "gemiddeld bijna 150 miljoen km",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De gemiddelde afstand is bijna 150 miljoen kilometer. (nl.wikipedia.org)",
       "explanation_en": "The average distance is nearly 150 million kilometres. (nl.wikipedia.org)"

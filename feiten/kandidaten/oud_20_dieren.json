@@ -23,12 +23,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "eight arms , and two tentacles",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De acht armen houden de prooi vast die de twee tentakels grijpen. (en.wikipedia.org)",
       "explanation_en": "The two tentacles catch prey and the eight arms hold it. (en.wikipedia.org)"
@@ -64,7 +66,8 @@
         "oud": {
           "question_en": "How many pounds does an adult male kangaroo weigh rounded to the nearest ten?",
           "question_nl": "Hoeveel kilogram weegt een volwassen mannelijke rode reuzenkangoeroe maximaal?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Voor mannetjes ligt het gebruikelijke bereik tussen 55 en 90 kg. (en.wikipedia.org)",
       "explanation_en": "Males typically weigh 55 to 90 kg. (en.wikipedia.org)"
@@ -123,16 +126,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "over 830 species",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Voor deze soortentelling heeft een speler geen bruikbaar referentiepunt. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "Over how many bird species did Australia have in 2024?",
           "question_nl": "Meer dan hoeveel vogelsoorten telde Australië in 2024?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Royal Society of Victoria vermeldt meer dan 830 soorten in 2024. (rsv.org.au)",
       "explanation_en": "The Royal Society of Victoria reported more than 830 species in 2024. (rsv.org.au)"
@@ -157,13 +162,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "four toes on each hind paw",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Polydactyl_cat"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Polydactyl_cat",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een kat heeft normaal vier tenen per achterpoot en vijf per voorpoot. (en.wikipedia.org)",
       "explanation_en": "Cats normally have four toes on each hind paw and five on each front paw. (en.wikipedia.org)"
@@ -259,7 +266,8 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "EAZA geeft voor vrouwtjes een gewichtsbereik van 1.600 tot 2.000 kg. (eazawebsite-prod.s3.nl-ams.scw.cloud)",
       "explanation_en": "EAZA gives a weight range of 1,600 to 2,000 kg for females. (eazawebsite-prod.s3.nl-ams.scw.cloud)"
@@ -367,7 +375,8 @@
           "question_nl": "Hoeveel centimeter hoog wordt een volwassen emoe?",
           "answer": 170,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "uitleg_of_foto": true,
       "explanation_nl": "De grootste emoes bereiken een hoogte van 190 cm. (en.wikipedia.org)",
@@ -404,7 +413,8 @@
           "question_nl": "Hoeveel kilometer per uur sprint een leeuw?",
           "answer": 80,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Bij een leeuw werd 74,1 km/u gemeten, afgerond 74 km/u. (en.wikipedia.org)",
       "explanation_en": "A lion was recorded at 74.1 km/h, which rounds to 74 km/h. (en.wikipedia.org)"
@@ -472,18 +482,20 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "1,294 birds",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Voor deze soortentelling heeft een speler geen bruikbaar referentiepunt. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many bird species have been counted in the Amazon rainforest?",
           "question_nl": "Hoeveel vogelsoorten zijn er geteld in het Amazoneregenwoud?",
           "answer": 1300,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "In het Amazonewoud zijn 1.294 vogelsoorten beschreven. (en.wikipedia.org)",
       "explanation_en": "Researchers have classified 1,294 bird species in the Amazon rainforest. (en.wikipedia.org)"
@@ -508,12 +520,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Insect : Six legs",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een volwassen insect heeft doorgaans zes poten aan het borststuk. (en.wikipedia.org)",
       "explanation_en": "A typical adult insect has six legs attached to its thorax. (en.wikipedia.org)"
@@ -538,13 +552,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "five toes on each fore paw",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Polydactyl_cat"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Polydactyl_cat",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een kat heeft normaal vijf tenen per voorpoot en vier per achterpoot. (en.wikipedia.org)",
       "explanation_en": "Cats normally have five toes on each front paw and four on each hind paw. (en.wikipedia.org)"
@@ -610,7 +626,8 @@
           "question_nl": "Hoeveel kilo weegt een koningspinguin?",
           "answer": 15,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "uitleg_of_foto": true,
       "explanation_nl": "Het normale bereik is 9,3 tot 18 kg. Vóór de rui kan het gewicht hoger zijn. (en.wikipedia.org)",
@@ -699,12 +716,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "five arms (rarely 4-8)",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De gewone zeester heeft meestal vijf armen, met zeldzame afwijkingen. (marlin.ac.uk)",
       "explanation_en": "A common starfish usually has five arms, with rare exceptions. (marlin.ac.uk)"
@@ -794,17 +813,19 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "two humps on its back",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Dit kleine aantal kun je alleen uit je hoofd weten of gokken. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many bumps does a camel have?",
           "question_nl": "Hoeveel bulten heeft een Bactrische kameel?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Bactrian_camel"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Bactrian_camel",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Een Bactrische kameel heeft twee vetbulten en een dromedaris één. (en.wikipedia.org)",
       "explanation_en": "A Bactrian camel has two fat-storing humps and a dromedary has one. (en.wikipedia.org)"

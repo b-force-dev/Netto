@@ -152,13 +152,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "6 216",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Verschillende volgordes kunnen dezelfde som geven.",
+        "opmerking": "Herkeuring plezier: Het antwoord volgt uit een rekenopgave of een meetkunderegel. Duidelijke vraag. Verschillende volgordes kunnen dezelfde som geven.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://oeis.org/A000578/b000578.txt"
+        "bron_gezien_via": "https://oeis.org/A000578/b000578.txt",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De tabel geeft 6³ = 216 voor de drie opeenvolgende keuzes. (Bron: oeis.org.)",
       "explanation_en": "The table gives 6³ = 216 for three successive choices. (Source: oeis.org.)"
@@ -183,17 +185,19 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "720 30",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Getal leesbaar gemaakt.",
+        "opmerking": "Herkeuring plezier: Het antwoord volgt uit een rekenopgave of een meetkunderegel. Getal leesbaar gemaakt.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://oeis.org/A000005/b000005.txt",
         "oud": {
           "question_nl": "Hoeveel positieve delers heeft het getal zevenhonderdtwintig?",
           "question_en": "How many positive divisors does the number seven hundred and twenty have?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De delertabel vermeldt 30 positieve delers voor 720. (Bron: oeis.org.)",
       "explanation_en": "The table lists 30 positive divisors for 720. (Source: oeis.org.)"
@@ -249,12 +253,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Base-16",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Letters dienen ook als cijfers.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: De telling volgt uit een indeling die je uit je hoofd moet kennen. Duidelijke vraag. Letters dienen ook als cijfers.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Hexadecimaal gebruikt 16 cijfers, van 0 tot en met F. (Bron: Wikipedia.)",
       "explanation_en": "Hexadecimal uses 16 digits, from 0 to F. (Source: Wikipedia.)"
@@ -313,12 +319,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "108°",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Binnenhoek en buitenhoek verschillen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het antwoord volgt uit een rekenopgave of een meetkunderegel. Duidelijke vraag. Binnenhoek en buitenhoek verschillen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een regelmatige vijfhoek heeft binnenhoeken van 108°. (Bron: Wikipedia.)",
       "explanation_en": "A regular pentagon has interior angles of 108°. (Source: Wikipedia.)"
@@ -347,13 +355,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "8 256",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Ook de lege verzameling telt mee.",
+        "opmerking": "Herkeuring plezier: Het antwoord volgt uit een rekenopgave of een meetkunderegel. Duidelijke vraag. Ook de lege verzameling telt mee.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://oeis.org/A000079/b000079.txt"
+        "bron_gezien_via": "https://oeis.org/A000079/b000079.txt",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De tabel voor machten van twee geeft 2⁸ = 256. (Bron: oeis.org.)",
       "explanation_en": "The powers of two table gives 2⁸ = 256. (Source: oeis.org.)"
@@ -466,16 +476,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "10 35",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "De vertaling vroeg naar een vijfhoek.",
+        "opmerking": "Herkeuring plezier: Het antwoord volgt uit een rekenopgave of een meetkunderegel. De vertaling vroeg naar een vijfhoek.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel diagonalen heeft een regelmatige tienhoek?",
           "question_en": "How many diagonals has a regular pentagon?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De tabel noemt 35 diagonalen voor een tienhoek. (Bron: Wikipedia.)",
       "explanation_en": "The table lists 35 diagonals for a decagon. (Source: Wikipedia.)"
@@ -500,12 +512,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "12 54",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Elke diagonaal verbindt twee hoekpunten.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het antwoord volgt uit een rekenopgave of een meetkunderegel. Duidelijke vraag. Elke diagonaal verbindt twee hoekpunten.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een twaalfhoek heeft 54 diagonalen. (Bron: Wikipedia.)",
       "explanation_en": "A dodecagon has 54 diagonals. (Source: Wikipedia.)"
@@ -529,18 +543,20 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "two gas giants",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "De bron onderscheidt gasreuzen van ijsreuzen.",
+        "opmerking": "Herkeuring plezier: Dit kleine aantal kun je alleen uit je hoofd weten of gokken. De bron onderscheidt gasreuzen van ijsreuzen.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Gas_giant",
         "oud": {
           "question_nl": "Hoeveel planeten in ons zonnestelsel zijn gasreuzen?",
           "question_en": "How many planets in our solar system are gas giants?",
           "answer": 4
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Jupiter en Saturnus zijn de twee gasreuzen. Uranus en Neptunus zijn ijsreuzen. (Bron: Wikipedia.)",
       "explanation_en": "Jupiter and Saturn are the two gas giants. Uranus and Neptune are ice giants. (Source: Wikipedia.)"
@@ -655,16 +671,18 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "41 024 320 digits",
         "bron_geopend": true,
         "plezier": 5,
-        "opmerking": "Recordjaar naar de uitleg verplaatst en Engels aangevuld.",
+        "opmerking": "Herkeuring plezier: Dit is een wiskundig record zonder bruikbaar referentiepunt. Recordjaar naar de uitleg verplaatst en Engels aangevuld.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel cijfers heeft de grootst bekende priem (Mersenne, 2024)?",
           "question_en": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Het in 2024 ontdekte Mersennepriemgetal heeft 41.024.320 cijfers. (Bron: Wikipedia.)",
       "explanation_en": "The Mersenne prime discovered in 2024 has 41,024,320 digits. (Source: Wikipedia.)"
@@ -722,16 +740,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "six straight edges",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vorm kort uitgelegd.",
+        "opmerking": "Herkeuring plezier: Het antwoord volgt uit een rekenopgave of een meetkunderegel. Vorm kort uitgelegd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel ribben heeft een tetraëder?",
           "question_en": "How many edges does a tetrahedron have?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Een tetraëder heeft zes ribben. (Bron: Wikipedia.)",
       "explanation_en": "A tetrahedron has six edges. (Source: Wikipedia.)"
@@ -758,12 +778,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "120°",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De draai aan een hoekpunt is kleiner dan de binnenhoek.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het antwoord volgt uit een rekenopgave of een meetkunderegel. Duidelijke vraag. De draai aan een hoekpunt is kleiner dan de binnenhoek.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een regelmatige zeshoek heeft binnenhoeken van 120°. (Bron: Wikipedia.)",
       "explanation_en": "A regular hexagon has interior angles of 120°. (Source: Wikipedia.)"
@@ -821,16 +843,18 @@
         "oude_waarschuwing": "geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "8760 hours",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Schrikkeljaren uitgesloten.",
+        "opmerking": "Herkeuring plezier: Het antwoord volgt uit een rekenopgave of een meetkunderegel. Schrikkeljaren uitgesloten.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel uren zitten er in een standaard kalenderjaar?",
           "question_en": "How many hours are there in a standard calendar year?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Een gewoon jaar telt 8.760 uur. (Bron: Wikipedia.)",
       "explanation_en": "A common year contains 8,760 hours. (Source: Wikipedia.)"
@@ -973,16 +997,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "20 170",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Engelse term hersteld.",
+        "opmerking": "Herkeuring plezier: Het antwoord volgt uit een rekenopgave of een meetkunderegel. Engelse term hersteld.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel diagonalen heeft een regelmatige twintighoek?",
           "question_en": "How many diagonals has a regular 20-angle?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De tabel geeft 170 diagonalen voor een twintighoek. (Bron: Wikipedia.)",
       "explanation_en": "The table gives 170 diagonals for a 20-sided polygon. (Source: Wikipedia.)"

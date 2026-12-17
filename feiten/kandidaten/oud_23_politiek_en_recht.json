@@ -85,16 +85,18 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "24 jurisdicciones",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal bestuurlijke gebieden is een aardrijkskundeweetje. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many first-level administrative areas does Argentina have, including Buenos Aires city?",
           "question_nl": "Hoeveel eerstelijnsbestuursgebieden heeft Argentinië, inclusief de stad Buenos Aires?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Argentinië telt 23 provincies en een federaal district, samen 24 gebieden. (argentina.gob.ar)",
       "explanation_en": "Argentina has 24 jurisdictions comprising 23 provinces and one federal district. (argentina.gob.ar)"
@@ -120,16 +122,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Representatives of 50 countries",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries originally signed the United Nations Charter?",
           "question_nl": "Hoeveel landen ondertekenden oorspronkelijk het Handvest van de Verenigde Naties?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Vijftig landen waren vertegenwoordigd op de conferentie in San Francisco. (un.org)",
       "explanation_en": "Fifty countries were represented at the San Francisco conference. (un.org)"
@@ -154,17 +158,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "every three years Parliament is dissolved",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze zittingsduur is een regel uit een buitenlands politiek stelsel. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many years does a deadline of the New Zealand Parliament last?",
           "question_nl": "Hoeveel jaar duurt een termijn van het Nieuw-Zeelandse parlement?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/New_Zealand_Parliament"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/New_Zealand_Parliament",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Normaal volgen na drie jaar verkiezingen. (en.wikipedia.org)",
       "explanation_en": "Elections normally take place after three years. (en.wikipedia.org)"
@@ -193,17 +199,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "There are normally 120 MPs",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het zetelaantal is een vast politiek weetje zonder logische schatting. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many seats does the New Zealand Chamber of Representatives have?",
           "question_nl": "Hoeveel zetels telt het Nieuw-Zeelandse parlement normaal, zonder overhangzetels?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/New_Zealand_House_of_Representatives"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/New_Zealand_House_of_Representatives",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Het parlement heeft normaal 120 leden, met soms extra zetels. (en.wikipedia.org)",
       "explanation_en": "Parliament normally has 120 members but can have extra seats. (en.wikipedia.org)"
@@ -229,12 +237,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "24 provincies",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal bestuurlijke gebieden is een aardrijkskundeweetje. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Ecuador is verdeeld in 24 provincies. (nl.wikipedia.org)",
       "explanation_en": "Ecuador is divided into 24 provinces. (nl.wikipedia.org)"
@@ -259,12 +269,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "538 kiesmannen",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Deze zittingsduur is een regel uit een buitenlands politiek stelsel. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Voor een meerderheid zijn 270 van de 538 stemmen nodig. (nl.wikipedia.org)",
       "explanation_en": "A majority requires 270 of the 538 votes. (nl.wikipedia.org)"
@@ -290,17 +302,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "All 151 seats in the House of Representatives",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het zetelaantal is een vast politiek weetje zonder logische schatting. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many seats does the Australian House of Representatives (House of Representatives) have approximately (finished in dozens)?",
           "question_nl": "Hoeveel zetels telde het Australische Huis van Afgevaardigden na de verkiezingen van 2022?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/2022_Australian_federal_election"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/2022_Australian_federal_election",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "In 2022 stonden alle 151 zetels op het spel. (en.wikipedia.org)",
       "explanation_en": "All 151 seats were contested in 2022. (en.wikipedia.org)"
@@ -324,18 +338,20 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "De zes landen die het verdrag sloten",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many signatory countries had the Treaty of Rome at the time of its signature in 1957?",
           "question_nl": "Hoeveel ondertekenende landen telde het Verdrag van Rome bij de ondertekening in 1957?",
           "answer": 1,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Zes landen tekenden het EEG-verdrag in Rome in 1957. (nl.wikipedia.org)",
       "explanation_en": "Six countries signed the treaty establishing the EEC in Rome in 1957. (nl.wikipedia.org)"
@@ -360,12 +376,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Aantal leden 27",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal commissarissen volgt uit een benoemingsregel die je moet kennen. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De Europese Commissie telt 27 leden. (nl.wikipedia.org)",
       "explanation_en": "The European Commission has 27 members. (nl.wikipedia.org)"
@@ -392,16 +410,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "29 landen",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries participate in the Schengen area (2024)?",
           "question_nl": "Hoeveel landen horen bij de Schengenzone (2026)?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Schengen omvat 29 landen, waaronder vier buiten de EU. (nl.wikipedia.org)",
       "explanation_en": "Schengen covers 29 countries, including four outside the EU. (nl.wikipedia.org)"
@@ -458,12 +478,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "100 zetels",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het zetelaantal is een vast politiek weetje zonder logische schatting. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Elke staat heeft twee van de 100 zetels. (nl.wikipedia.org)",
       "explanation_en": "Each state holds two of the 100 seats. (nl.wikipedia.org)"
@@ -489,16 +511,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "six independent states",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries used the Central African CFA franc in 2024?",
           "question_nl": "Hoeveel landen gebruikten de Centraal-Afrikaanse CFA-frank in 2024?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "uitleg_of_foto": true,
       "explanation_nl": "Zes landen gebruiken de Centraal-Afrikaanse CFA-frank. (en.wikipedia.org)",
@@ -524,13 +548,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "15 Members",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Je moet de samenstelling van de Veiligheidsraad uit je hoofd kennen. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://www.un.org/en/about-us/main-bodies"
+        "bron_gezien_via": "https://www.un.org/en/about-us/main-bodies",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De raad heeft vijf vaste en tien tijdelijke leden, samen vijftien. (un.org)",
       "explanation_en": "The council has 15 members, five permanent and ten non-permanent. (un.org)"
@@ -557,16 +583,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "720 parlementsleden",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het zetelaantal is een vast politiek weetje zonder logische schatting. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many Members do the European Parliament have in the 2024th parliamentary term?",
           "question_nl": "Hoeveel leden telt het Europees Parlement in de zittingsperiode 2024–2029?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De periode 2024–2029 telt 720 Europarlementariërs. (nl.wikipedia.org)",
       "explanation_en": "The 2024–2029 term has 720 MEPs. (nl.wikipedia.org)"
@@ -624,12 +652,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "composed of 15 judges",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit vaste aantal functies volgt uit institutionele regels die je moet kennen. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Het hof heeft vijftien rechters met een termijn van negen jaar. (icj-cij.org)",
       "explanation_en": "The court has 15 judges serving nine-year terms. (icj-cij.org)"
@@ -655,12 +685,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "27 amendementen",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal grondwetswijzigingen is een Amerikaans staatsrechtelijk weetje. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De Grondwet is met 27 amendementen aangevuld. (nl.wikipedia.org)",
       "explanation_en": "The Constitution has been amended 27 times. (nl.wikipedia.org)"
@@ -688,16 +720,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "630 afgevaardigden",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het zetelaantal is een vast politiek weetje zonder logische schatting. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many members of the German Bundestag have the legal size since the reform?",
           "question_nl": "Hoeveel leden telt de Duitse Bondsdag volgens de wettelijke omvang sinds de hervorming?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Na de hervorming telt de Bondsdag 630 zetels. (nl.wikipedia.org)",
       "explanation_en": "Following the reform the Bundestag has 630 seats. (nl.wikipedia.org)"
@@ -726,16 +760,18 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "400 leden",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het zetelaantal is een vast politiek weetje zonder logische schatting. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many seats are there in South Africa's National Assembly?",
           "question_nl": "Hoeveel zetels telt het Zuid-Afrikaanse parlement (National Assembly)?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Nationale Vergadering heeft 400 leden. (nl.wikipedia.org)",
       "explanation_en": "The National Assembly has 400 members. (nl.wikipedia.org)"
@@ -794,16 +830,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "California - 54 votes",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Dit vraagt kennis van het Amerikaanse kiesstelsel. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many electoral votes has California (2024)?",
           "question_nl": "Hoeveel kiesmannen heeft Californië (2024)?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Californië had in 2024 54 kiesmannen. (archives.gov)",
       "explanation_en": "California had 54 electoral votes in 2024. (archives.gov)"
@@ -951,18 +989,20 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "31 staten en Mexico-Stad",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal bestuurlijke gebieden is een aardrijkskundeweetje. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many states does Mexico have?",
           "question_nl": "Hoeveel staten heeft Mexico?",
           "answer": 32,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Mexico heeft 31 staten en daarnaast Mexico-Stad. (nl.wikipedia.org)",
       "explanation_en": "Mexico has 31 states plus Mexico City. (nl.wikipedia.org)"
@@ -988,12 +1028,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "26 staten en 1 federaal district",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal bestuurlijke gebieden is een aardrijkskundeweetje. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Brazilië heeft 26 staten en één federaal district. (nl.wikipedia.org)",
       "explanation_en": "Brazil has 26 states and one federal district. (nl.wikipedia.org)"
@@ -1019,16 +1061,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "650 leden",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het zetelaantal is een vast politiek weetje zonder logische schatting. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many members do the House of Commons have?",
           "question_nl": "Hoeveel leden telt het Britse Lagerhuis?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Het Lagerhuis heeft 650 leden. (nl.wikipedia.org)",
       "explanation_en": "The House of Commons has 650 members. (nl.wikipedia.org)"
@@ -1054,16 +1098,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "38 provincies",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal bestuurlijke gebieden is een aardrijkskundeweetje. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many provinces has Indonesia (2024)?",
           "question_nl": "Hoeveel provincies heeft Indonesië (2024)?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Indonesië telt sinds november 2022 38 provincies. (nl.wikipedia.org)",
       "explanation_en": "Indonesia has had 38 provinces since November 2022. (nl.wikipedia.org)"
