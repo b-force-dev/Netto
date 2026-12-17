@@ -1,0 +1,856 @@
+{
+  "theme": "Dieren",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 18 (uit docs/audit/content_catalog.json); gecontroleerd op bron, formulering en spelplezier.",
+  "questions": [
+    {
+      "id": "oud-nr649",
+      "question_en": "How many kilograms can an emu weigh?",
+      "question_nl": "Hoeveel kilogram kan een emoe wegen?",
+      "answer": 45,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "Door zijn verenkleed en lange poten is het gewicht moeilijk te zien.",
+      "source_url": "https://perthzoo.wa.gov.au/animal/emu",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Perth Zoo vermeldt een gewichtsbereik van 30–45 kilogram: de bovengrens is 45.",
+      "herkomst": {
+        "catalog_id": "text-02de6885739248fd",
+        "plekken": [
+          "race:pool-206",
+          "vragen/vragen_review_compleet.xlsx#Vragen!636"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Weight 30–45 kg",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een bekende grote loopvogel waarvan je de bouw kunt vergelijken met een struisvogel.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Perth Zoo geeft voor de emoe een gewicht van 30 tot 45 kilogram. (perthzoo.wa.gov.au)",
+      "explanation_en": "Perth Zoo gives a weight range of 30 to 45 kilograms for emus. (perthzoo.wa.gov.au)"
+    },
+    {
+      "id": "oud-nr642",
+      "question_en": "How many compartments does a goat's stomach have?",
+      "question_nl": "Hoeveel compartimenten heeft de maag van een geit?",
+      "answer": 4,
+      "unit": "maagcompartimenten",
+      "category": "Dieren",
+      "why_uncertain": "Dit is een vaste anatomische indeling.",
+      "source_url": "https://en.wikipedia.org/wiki/Ruminant",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De maag van een geit heeft vier compartimenten: pens, netmaag, boekmaag en lebmaag.",
+      "herkomst": {
+        "catalog_id": "text-05d43166a1e6298c",
+        "plekken": [
+          "library:84872707-2389-5c5c-be88-9b07b9669211",
+          "vragen/vragen_review_compleet.xlsx#Vragen!629"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four compartments",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Dit is een vaste anatomische indeling.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De maag van een herkauwer bestaat uit vier delen. (en.wikipedia.org)",
+      "explanation_en": "A ruminant’s stomach has four compartments. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr690",
+      "question_en": "How much can a male American bison weigh in kilograms?",
+      "question_nl": "Hoeveel kilogram kan een mannelijke Amerikaanse bizon wegen?",
+      "answer": 907,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "De zware kop en schouders maken een bizon veel massiever dan een rund lijkt.",
+      "source_url": "https://www.nps.gov/articles/15-facts-about-bison.htm",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De NPS noemt tot 2000 pond voor mannetjes: circa 907 kilogram, afgerond op honderdtallen 900.",
+      "herkomst": {
+        "catalog_id": "text-10cfe1516320bfed",
+        "plekken": [
+          "breinkrakers:bk-8",
+          "library:a09f0c33-1f65-55b5-be39-7056bbed31f2",
+          "race:pool-074",
+          "vragen/vragen_review_compleet.xlsx#Vragen!673"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "2,000 pounds",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bijna een ton is verrassend. De bronwaarde is naar hele kilo’s omgerekend.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel kilogram kan een mannelijke Amerikaanse bizon wegen?",
+          "question_en": "How many kilograms can a male American bison weigh?",
+          "answer": 900
+        }
+      },
+      "explanation_nl": "De Amerikaanse parkdienst noemt 2.000 pond, omgerekend 907,18474 kilogram. (nps.gov)",
+      "explanation_en": "The National Park Service lists 2,000 pounds, equivalent to 907.18474 kilograms. (nps.gov)"
+    },
+    {
+      "id": "oud-nr168",
+      "question_en": "What weighs the heart of an adult blue whale in kilograms?",
+      "question_nl": "Wat weegt het hart van een volwassen Blauwe Vinvis in kilogram?",
+      "answer": 180,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "De bron beschrijft één dier en geen gemiddeld hart.",
+      "source_url": "https://en.wikipedia.org/wiki/Blue_whale",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het gewogen hart van een gestrande blauwe vinvis kwam uit op ongeveer 180 kilo.",
+      "herkomst": {
+        "catalog_id": "text-1194b906f3b8113b",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!168"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the heart of a stranded North Atlantic blue whale was 180 kg",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met dieren.json/dier-020",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Het hart van een gestrande blauwe vinvis woog 180 kilogram. (en.wikipedia.org)",
+      "explanation_en": "The heart of a stranded blue whale weighed 180 kilograms. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr639",
+      "question_en": "How many eggs can a honey bee queen lay per day as the colony grows in spring?",
+      "question_nl": "Hoeveel eitjes kan een honingbijenkoningin per dag leggen als het volk in het voorjaar groeit?",
+      "answer": 1500,
+      "unit": "eitjes",
+      "category": "Dieren",
+      "why_uncertain": "De koningin kan op één dag meer dan haar eigen gewicht aan eitjes leggen.",
+      "source_url": "https://en.wikipedia.org/wiki/Queen_bee",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een koningin legt op het hoogtepunt van het seizoen tot tweeduizend eitjes per dag.",
+      "herkomst": {
+        "catalog_id": "text-129c32a469b21cca",
+        "plekken": [
+          "library:53570bca-80e7-5554-9711-1247ad5264cc",
+          "race:pool-153",
+          "vragen/vragen_review_compleet.xlsx#Vragen!627"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "about 1,500 eggs per day",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Het enorme aantal verrast. De bron noemt 1.500 tijdens de voorjaarsgroei.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel eitjes kan een koninginnenbij per dag leggen?",
+          "question_en": "How many eggs can a queen bee lay a day?",
+          "answer": 2000
+        }
+      },
+      "explanation_nl": "Tijdens de groei van het volk in het voorjaar kan een goede koningin zo’n 1.500 eitjes per dag leggen. (en.wikipedia.org)",
+      "explanation_en": "During spring colony growth, a healthy queen can lay about 1,500 eggs per day. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr659",
+      "question_en": "How many stomachs does a cow have?",
+      "question_nl": "Hoeveel magen heeft een koe?",
+      "answer": 4,
+      "unit": "magen",
+      "category": "Dieren",
+      "why_uncertain": "Het onderscheid tussen één maag en vier compartimenten is een strikvraag.",
+      "source_url": "https://en.wikipedia.org/wiki/Ruminant",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Vier magen. Duplicaat van vraag 152.",
+      "herkomst": {
+        "catalog_id": "text-13aae8871d49b4a3",
+        "plekken": [
+          "breinkrakers:bk-139",
+          "vragen/vragen_review_compleet.xlsx#Vragen!646"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het onderscheid tussen één maag en vier compartimenten is een strikvraag.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een koe heeft één maag met vier compartimenten. (en.wikipedia.org)",
+      "explanation_en": "A cow has one stomach with four compartments. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr149",
+      "question_en": "How many humps does a dromedary have?",
+      "question_nl": "Hoeveel bulten heeft een dromedaris?",
+      "answer": 1,
+      "unit": "bulten",
+      "category": "Dieren",
+      "why_uncertain": "Er zijn maar twee voor de hand liggende keuzes.",
+      "source_url": "https://animals.sandiegozoo.org/animals/camel",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bestaande bron opgehaald; het antwoord staat op de pagina.",
+      "herkomst": {
+        "catalog_id": "text-19ff015b6bf0b8d5",
+        "plekken": [
+          "library:3a94b13e-8992-5f9d-8d2b-b8e88c490ad4",
+          "vragen/vragen_review_compleet.xlsx#Vragen!149"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "dromedary camel has one hump",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Er zijn maar twee voor de hand liggende keuzes.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De dromedaris heeft één bult. (animals.sandiegozoo.org)",
+      "explanation_en": "The dromedary has one hump. (animals.sandiegozoo.org)"
+    },
+    {
+      "id": "oud-nr670",
+      "question_en": "How many legs does a lobster have?",
+      "question_nl": "Hoeveel poten heeft een kreeft?",
+      "answer": 10,
+      "unit": "poten",
+      "category": "Dieren",
+      "why_uncertain": "Of de scharen meetellen is een anatomische weetvraag.",
+      "source_url": "https://www.fisheries.noaa.gov/species/american-lobster",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "American lobster is a crustacean with a large shrimp-like body and 10 legs, two of which are large, strong claws.",
+      "herkomst": {
+        "catalog_id": "text-1cce8ce604d5c04c",
+        "plekken": [
+          "race:pool-166",
+          "vragen/vragen_review_compleet.xlsx#Vragen!656"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "10 legs",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Of de scharen meetellen is een anatomische weetvraag.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De Amerikaanse kreeft heeft tien poten, inclusief de twee scharen. (fisheries.noaa.gov)",
+      "explanation_en": "The American lobster has ten legs, including its two claws. (fisheries.noaa.gov)"
+    },
+    {
+      "id": "oud-nr677",
+      "question_en": "How many lemurs does Madagascar have approximately (in dozens)?",
+      "question_nl": "Hoeveel lemuursoorten telt Madagaskar ongeveer?",
+      "answer": 100,
+      "unit": "soorten",
+      "category": "Dieren",
+      "why_uncertain": "De telling verandert door de indeling in soorten.",
+      "source_url": "https://en.wikipedia.org/wiki/Lemur",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Madagaskar telt ruim honderd soorten lemuren; ze leven nergens anders in het wild.",
+      "herkomst": {
+        "catalog_id": "text-1dcba088e725abe3",
+        "plekken": [
+          "race:pool-181",
+          "vragen/vragen_review_compleet.xlsx#Vragen!662"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "About 100 living species",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te ronde schatting en de Engelse vraag telt dieren.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron noemt ongeveer honderd levende soorten. (en.wikipedia.org)",
+      "explanation_en": "The source estimates about 100 living species. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1244",
+      "question_en": "How many species of butterflies occur in the Netherlands approximately (in dozens)?",
+      "question_nl": "Hoeveel dagvlindersoorten komen voor in Nederland?",
+      "answer": 53,
+      "unit": "soorten",
+      "category": "Dieren",
+      "why_uncertain": "Zeldzame dwaalgasten maken een landelijk soortentotaal lastig af te bakenen.",
+      "source_url": "https://www.vlinderstichting.nl/vlinders/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Vlinderstichting houdt de Nederlandse dagvlindersoorten bij; rond de 53 soorten.",
+      "herkomst": {
+        "catalog_id": "text-21d82b0e9c51405f",
+        "plekken": [
+          "race:pool-131",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1154"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Zeldzame dwaalgasten maken een landelijk soortentotaal lastig af te bakenen.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (vlinderstichting.nl)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (vlinderstichting.nl)"
+    },
+    {
+      "id": "oud-nr161",
+      "question_en": "How many pairs of chromosomes does a domestic cat normally have?",
+      "question_nl": "Hoeveel chromosomenparen heeft een huiskat normaal?",
+      "answer": 19,
+      "unit": "chromosomenparen",
+      "category": "Dieren",
+      "why_uncertain": "Een chromosoomaantal kun je niet afleiden uit het dier.",
+      "source_url": "https://en.wikipedia.org/wiki/Cat",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een huiskat heeft normaal 38 chromosomen, oftewel negentien paren.",
+      "herkomst": {
+        "catalog_id": "text-23be0f3bca045119",
+        "plekken": [
+          "library:43b8ea8c-c54d-5c97-b826-31a7a6f97d6f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!161"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "dubbel met oud_37_overig.json/oud-7564e55ebfefced1",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr666",
+      "question_en": "How many chromosome pairs does a fruit fly have?",
+      "question_nl": "Hoeveel paar chromosomen heeft een fruitvlieg?",
+      "answer": 4,
+      "unit": "chromosomenparen",
+      "category": "Dieren",
+      "why_uncertain": "Genetische detailkennis biedt geen schathouvast.",
+      "source_url": "https://en.wikipedia.org/wiki/Drosophila_melanogaster",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Drosophila melanogaster heeft acht chromosomen, oftewel vier paren.",
+      "herkomst": {
+        "catalog_id": "text-23d6c18d762117bd",
+        "plekken": [
+          "breinkrakers:bk-140",
+          "connection:7012c4bc-3ba3-5e52-9529-c151516e75d2",
+          "vragen/vragen_review_compleet.xlsx#Vragen!653"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four pairs of chromosomes",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Genetische detailkennis biedt geen schathouvast.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De fruitvlieg heeft vier paar chromosomen. (en.wikipedia.org)",
+      "explanation_en": "The fruit fly has four pairs of chromosomes. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr661",
+      "question_en": "How many meters long can a green anaconda be rounded to whole meters?",
+      "question_nl": "Hoeveel meter lang kan een groene anaconda worden?",
+      "answer": 6,
+      "unit": "meter",
+      "category": "Dieren",
+      "why_uncertain": "De lengte verschilt sterk tussen mannetjes en vrouwtjes.",
+      "source_url": "https://nl.wikipedia.org/wiki/Anaconda_%28slang%29",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De gemiddelde lengte van de anaconda is 3 tot 6 meter.",
+      "herkomst": {
+        "catalog_id": "text-25067ac9ab510ba5",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!648"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Zes meter is geen bovengrens.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron noemt gemiddeld vijf tot zes meter voor vrouwtjes en ook langere exemplaren. (nl.wikipedia.org)",
+      "explanation_en": "Females average five to six metres, with longer specimens also reported. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr679",
+      "question_en": "Over how many bird species did Colombia's ProAves inventory list?",
+      "question_nl": "Meer dan hoeveel vogelsoorten telde Colombia in de ProAves-inventaris?",
+      "answer": 1900,
+      "unit": "soorten",
+      "category": "Dieren",
+      "why_uncertain": "Dit is een momentopname van een specialistische vogellijst.",
+      "source_url": "https://proaves.org/blog/colombia-officially-the-nation-with-the-greatest-diversity-of-birds-and-a-new-world-record/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "ProAves meldde meer dan 1900 vogelsoorten; het artikel maakt onderscheid tussen totale en met foto’s of exemplaren bevestigde soorten.",
+      "herkomst": {
+        "catalog_id": "text-371c3fe4ce347138",
+        "plekken": [
+          "race:pool-026",
+          "vragen/vragen_review_compleet.xlsx#Vragen!664"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "over 1,900 Bird Species",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een willekeurige drempel in een inventaris is geen schatvraag.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "ProAves registreerde 1.903 soorten en gebruikte 1.900 als drempel in de kop. (proaves.org)",
+      "explanation_en": "ProAves recorded 1,903 species and used 1,900 as a threshold in the headline. (proaves.org)"
+    },
+    {
+      "id": "oud-nr685",
+      "question_en": "How many tentacles does an octopus have?",
+      "question_nl": "Hoeveel armen heeft een octopus?",
+      "answer": 8,
+      "unit": "armen",
+      "category": "Dieren",
+      "why_uncertain": "De naam octopus geeft het aantal al weg.",
+      "source_url": "https://en.wikipedia.org/wiki/Octopus",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een octopus heeft acht armen. Tentakels is het verkeerde woord: die hebben inktvissen, octopussen niet.",
+      "herkomst": {
+        "catalog_id": "text-38669c6617d8f6f7",
+        "plekken": [
+          "breinkrakers:bk-2",
+          "connection:ae8a5568-85e1-537e-b473-8c72e8ae2296",
+          "race:pool-165",
+          "vragen/vragen_review_compleet.xlsx#Vragen!670"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel tentakels heeft een octopus?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "eight arms",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De naam octopus geeft het aantal al weg.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een octopus heeft acht armen. (en.wikipedia.org)",
+      "explanation_en": "An octopus has eight arms. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr154",
+      "question_en": "How many chambers does a crocodile's heart have?",
+      "question_nl": "Hoeveel kamers heeft het hart van een krokodil?",
+      "answer": 4,
+      "unit": "hartkamers",
+      "category": "Dieren",
+      "why_uncertain": "De bouw van het krokodillenhart is schoolbiologie.",
+      "source_url": "https://en.wikipedia.org/wiki/Crocodilia",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het hart van een krokodil heeft vier kamers.",
+      "herkomst": {
+        "catalog_id": "text-39752cddb95c729c",
+        "plekken": [
+          "library:fb4e832e-7e33-5c9a-9360-deb3bdb6e9ce",
+          "vragen/vragen_review_compleet.xlsx#Vragen!154"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four-chambered heart",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De bouw van het krokodillenhart is schoolbiologie.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Krokodilachtigen hebben een hart met vier kamers. (en.wikipedia.org)",
+      "explanation_en": "Crocodilians have a four-chambered heart. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr156",
+      "question_en": "How many kilometres down can the sperm whale dive?",
+      "question_nl": "Hoeveel meter diep kan de potvis duiken?",
+      "answer": 2000,
+      "unit": "meter",
+      "category": "Dieren",
+      "why_uncertain": "De normale jachtdiepte is iets anders dan de diepste duik.",
+      "source_url": "https://nl.wikipedia.org/wiki/Potvis",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Potvissen duiken tot meer dan 2000 meter diep, op jacht naar inktvissen.",
+      "herkomst": {
+        "catalog_id": "text-3b0af399d69de5f7",
+        "plekken": [
+          "race:pool-106",
+          "vragen/vragen_review_compleet.xlsx#Vragen!156"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel kilometer diep kan de potvis duiken?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestiging van 2.000 meter als maximum. De talen gebruiken verschillende eenheden.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron noemt 300 tot 600 meter als gebruikelijke jachtdiepte. (nl.wikipedia.org)",
+      "explanation_en": "The source gives 300 to 600 metres as the usual hunting depth. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr668",
+      "question_en": "How many legs have adult crustaceans of the order Decapoda by the name?",
+      "question_nl": "Hoeveel poten hebben volwassen kreeftachtigen van de orde Decapoda volgens de naam?",
+      "answer": 10,
+      "unit": "poten",
+      "category": "Dieren",
+      "why_uncertain": "De Griekse naam geeft het aantal weg.",
+      "source_url": "http://web.archive.org/web/20260215041118/https://www.britannica.com/animal/decapod",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The presence of five pairs of thoracic legs (pereiopods) is the basis for the name decapod (from the Greek meaning “10 legs”).",
+      "herkomst": {
+        "catalog_id": "text-3d9b16cf59fcff2e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!654"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "10 legs",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De Griekse naam geeft het aantal weg.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Decapoda betekent tienpotigen. (web.archive.org)",
+      "explanation_en": "Decapoda means ten-footed. (web.archive.org)"
+    },
+    {
+      "id": "oud-nr165",
+      "question_en": "How many wings does a bee have?",
+      "question_nl": "Hoeveel vleugels heeft een bij?",
+      "answer": 4,
+      "unit": "vleugels",
+      "category": "Dieren",
+      "why_uncertain": "De anatomie van gekoppelde vleugels is een klein weetfeit.",
+      "source_url": "https://en.wikipedia.org/wiki/Honey_bee",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een bij heeft twee paar vleugels, samen vier.",
+      "herkomst": {
+        "catalog_id": "text-3f195cd2afb07f94",
+        "plekken": [
+          "race:pool-139",
+          "vragen/vragen_review_compleet.xlsx#Vragen!165"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De anatomie van gekoppelde vleugels is een klein weetfeit.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr658",
+      "question_en": "How many liters of water can a camel drink at once?",
+      "question_nl": "Hoeveel liter water kan een kameel in één keer drinken?",
+      "answer": 100,
+      "unit": "liter",
+      "category": "Dieren",
+      "why_uncertain": "Het watertekort van de kameel bepaalt hoeveel hij drinkt.",
+      "source_url": "https://nl.wikipedia.org/wiki/Kameel",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Als een kameel drinkt, drinkt hij bijzonder veel, meer dan 100 liter achter elkaar, tot 60 liter per minuut.",
+      "herkomst": {
+        "catalog_id": "text-423f0108a71897bb",
+        "plekken": [
+          "race:pool-136",
+          "vragen/vragen_review_compleet.xlsx#Vragen!645"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Ronde ondergrens in plaats van een maximum.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron zegt meer dan 100 liter achter elkaar en geeft geen bovengrens. (nl.wikipedia.org)",
+      "explanation_en": "The source says over 100 litres in one go and gives no upper limit. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1581",
+      "question_en": "How many eyelids does a typical owl have on each eye?",
+      "question_nl": "Hoeveel oogleden heeft een gewone uil per oog?",
+      "answer": 3,
+      "unit": "oogleden",
+      "category": "Dieren",
+      "why_uncertain": "Je moet het extra knipvlies kennen om dit kleine aantal te raden.",
+      "source_url": "https://www.owlresearchinstitute.org/adaptations",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Uilen hebben een bovenste ooglid, een onderste ooglid en een knipvlies.",
+      "herkomst": {
+        "catalog_id": "text-42db36c4ea83710f",
+        "plekken": [
+          "library:25859376-71b4-519f-afd9-237b171c5c21",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1427"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "third set of eyelids",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Je moet het extra knipvlies kennen om dit kleine aantal te raden.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een uil heeft naast het bovenste en onderste ooglid een derde ooglid. (owlresearchinstitute.org)",
+      "explanation_en": "An owl has a third eyelid in addition to the upper and lower lids. (owlresearchinstitute.org)"
+    },
+    {
+      "id": "oud-nr653",
+      "question_en": "How many kilograms does a southern hairy-nosed wombat weigh on average?",
+      "question_nl": "Hoeveel kilogram weegt een zuidelijke breedneuswombat gemiddeld?",
+      "answer": 30,
+      "unit": "kilogram",
+      "category": "Dieren",
+      "why_uncertain": "De lichaamsbouw van deze specifieke wombat is nauwelijks bekend.",
+      "source_url": "https://redzzoo.com.au/animal/southern-hairy-nosed-wombat/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Redz Zoo vermeldt een gemiddeld gewicht van 30 kilogram voor de zuidelijke breedneuswombat.",
+      "herkomst": {
+        "catalog_id": "text-45b636700c8eba79",
+        "plekken": [
+          "race:pool-056",
+          "vragen/vragen_review_compleet.xlsx#Vragen!640"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Average Weight : 30 kg",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De lichaamsbouw van deze specifieke wombat is nauwelijks bekend.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De dierentuin vermeldt een gemiddeld gewicht van 30 kilogram. (redzzoo.com.au)",
+      "explanation_en": "The zoo lists an average weight of 30 kilograms. (redzzoo.com.au)"
+    },
+    {
+      "id": "oud-nr641",
+      "question_en": "How many years can a giant tortoise from Aldabra Island live?",
+      "question_nl": "Hoe oud kan een reuzenschildpad van het eiland Aldabra worden, in jaren?",
+      "answer": 150,
+      "unit": "jaar",
+      "category": "Dieren",
+      "why_uncertain": "De levensduur kan die van een mens ruimschoots overtreffen.",
+      "source_url": "https://nationalzoo.si.edu/animals/aldabra-tortoise",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "One of the world's largest land tortoises, Aldabra tortoises can reach sizes of up to 550 pounds and ages of up to 150 years old.",
+      "herkomst": {
+        "catalog_id": "text-486c119f59dc0737",
+        "plekken": [
+          "race:pool-107",
+          "vragen/vragen_review_compleet.xlsx#Vragen!628"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "up to 150 years old",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron gaat over één soort. De leeftijd is verrassend in vergelijking met mensen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel jaar kan een reuzenschildpad ongeveer oud worden?",
+          "question_en": "How many years can a giant turtle grow about old?"
+        }
+      },
+      "explanation_nl": "Smithsonian’s National Zoo noemt voor de Aldabra-reuzenschildpad een leeftijd tot 150 jaar. (nationalzoo.si.edu)",
+      "explanation_en": "Smithsonian’s National Zoo gives a lifespan of up to 150 years for the Aldabra giant tortoise. (nationalzoo.si.edu)"
+    },
+    {
+      "id": "oud-nr675",
+      "question_en": "How many species of kangaroos contains the macropod family approximately (rounded to the nearest ten)?",
+      "question_nl": "Hoeveel soorten telt de kangoeroefamilie (Macropodidae)?",
+      "answer": 65,
+      "unit": "soorten",
+      "category": "Dieren",
+      "why_uncertain": "Het aantal hangt af van de taxonomische afbakening van de familie.",
+      "source_url": "https://en.wikipedia.org/wiki/Macropodidae",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De familie Macropodidae telt ongeveer 65 soorten.",
+      "herkomst": {
+        "catalog_id": "text-48e5a497b7251002",
+        "plekken": [
+          "breinkrakers:bk-120",
+          "breinkrakers:bk-45",
+          "race:pool-043",
+          "vragen/vragen_review_compleet.xlsx#Vragen!660"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het aantal hangt af van de taxonomische afbakening van de familie.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr158",
+      "question_en": "How many stomach compartments does a sheep have?",
+      "question_nl": "Hoeveel maagcompartimenten heeft een schaap?",
+      "answer": 4,
+      "unit": "maagcompartimenten",
+      "category": "Dieren",
+      "why_uncertain": "Dezelfde anatomische indeling wordt al bij andere herkauwers gevraagd.",
+      "source_url": "https://en.wikipedia.org/wiki/Ruminant",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Ook een schaap is een herkauwer met vier maagcompartimenten.",
+      "herkomst": {
+        "catalog_id": "text-49cafd4c47494bb5",
+        "plekken": [
+          "breinkrakers:bk-4",
+          "race:pool-067",
+          "vragen/vragen_review_compleet.xlsx#Vragen!158"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four compartments",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Dezelfde anatomische indeling wordt al bij andere herkauwers gevraagd.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Schapen hebben vier maagcompartimenten. (en.wikipedia.org)",
+      "explanation_en": "Sheep have four stomach compartments. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr662",
+      "question_en": "How many metres long was the longest accurately measured male Nile crocodile?",
+      "question_nl": "Hoeveel meter lang was de langste nauwkeurig gemeten mannelijke nijlkrokodil?",
+      "answer": 6,
+      "unit": "meter",
+      "category": "Dieren",
+      "why_uncertain": "De lengte van kop en staart is in het water lastig te overzien.",
+      "source_url": "https://en.wikipedia.org/wiki/Nile_crocodile",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Nijlkrokodillen worden gemiddeld 4 tot 5 meter lang.",
+      "herkomst": {
+        "catalog_id": "text-4b84a873f8395a6e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!649"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "measured 6.45 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een krokodil langer dan een auto verrast. De gewone lengterange is geen record.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel meter lang kan een volwassen nijlkrokodil worden?",
+          "question_en": "How many meters long can an adult Nile crocodile are rounded to half a meter?",
+          "answer": 5
+        }
+      },
+      "explanation_nl": "Het bij Mwanza in Tanzania gemeten mannetje was 6,45 meter lang. (en.wikipedia.org)",
+      "explanation_en": "The male measured near Mwanza in Tanzania was 6.45 metres long. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr152",
+      "question_en": "How many rooms does a cow's stomach have?",
+      "question_nl": "Hoeveel kamers heeft de maag van een koe?",
+      "answer": 4,
+      "unit": "maagkamers",
+      "category": "Dieren",
+      "why_uncertain": "De indeling van een koeienmaag is een schoolboekfeit.",
+      "source_url": "https://en.wikipedia.org/wiki/Ruminant",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een koeienmaag heeft vier compartimenten.",
+      "herkomst": {
+        "catalog_id": "text-4c261261b5137fd5",
+        "plekken": [
+          "connection:2fc5e871-a463-52c4-b6aa-624c92622005",
+          "race:pool-082",
+          "vragen/vragen_review_compleet.xlsx#Vragen!152"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four compartments",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De indeling van een koeienmaag is een schoolboekfeit.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een koe heeft vier maagcompartimenten. (en.wikipedia.org)",
+      "explanation_en": "A cow has four stomach compartments. (en.wikipedia.org)"
+    }
+  ]
+}
