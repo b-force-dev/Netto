@@ -438,7 +438,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "a top speed of 74.1 km/h",
         "bron_geopend": true,
         "plezier": 4,
@@ -457,10 +457,7 @@
           "reden_a": "Een sprintende leeuw is boeiend, maar topsnelheden van dieren blijven lastig te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4,
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "De bron vermeldt 74,1 km/u en het antwoord is afgerond naar 74.",
-        "opgeruimd_op": "2026-12-17"
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Bij een leeuw werd 74,1 km/u gemeten, afgerond 74 km/u. (en.wikipedia.org)",
       "explanation_en": "A lion was recorded at 74.1 km/h, which rounds to 74 km/h. (en.wikipedia.org)"
