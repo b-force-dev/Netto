@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "wadlow-teen-height",
-      "question_en": "How many centimetres tall was Robert Wadlow, the tallest man ever, at age 17?",
-      "question_nl": "Hoeveel centimeter lang was Robert Wadlow, de langste man ooit, op zijn 17e?",
+      "question_en": "How tall was Robert Wadlow, the tallest man ever, at age 17?",
+      "question_nl": "Hoe lang was Robert Wadlow, de langste man ooit, op zijn zeventiende?",
       "answer": 245,
       "unit": "centimeter",
       "category": "lichaamsrecords",
@@ -29,9 +29,20 @@
           "reden_a": "Op zijn zeventiende al zo lang vind ik ongelooflijk.",
           "reden_b": "Op zijn zeventiende al zo groot vind ik onvoorstelbaar."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Door de leeftijd vergelijk je deze reus vanzelf met gewone tieners."
+        },
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "vorige_vraag": {
+        "nl": "Hoeveel centimeter lang was Robert Wadlow, de langste man ooit, op zijn 17e?",
+        "en": "How many centimetres tall was Robert Wadlow, the tallest man ever, at age 17?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How tall was Robert Wadlow at age 17, in centimetres?",
         "nl": "Hoe lang was Robert Wadlow op zijn 17e, in centimeters?",
         "herschreven_op": "2026-12-15"
@@ -503,8 +514,8 @@
     },
     {
       "id": "oldest-age",
-      "question_en": "How old was Jeanne Calment, the oldest person ever, in years?",
-      "question_nl": "Hoe oud werd Jeanne Calment, de oudste mens ooit, in jaren?",
+      "question_en": "How old was Jeanne Calment, the oldest person ever, when she died?",
+      "question_nl": "Hoe oud werd Jeanne Calment, de oudste mens ooit?",
       "answer": 122,
       "unit": "jaar",
       "category": "levensduurrecords",
@@ -527,9 +538,15 @@
           "reden_a": "Ik denk aan hoeveel generaties dat zijn.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "vorige_vraag": {
+        "nl": "Hoe oud werd Jeanne Calment, de oudste mens ooit, in jaren?",
+        "en": "How old was Jeanne Calment, the oldest person ever, in years?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How old was Jeanne Calment when she died, in whole years?",
         "nl": "Hoe oud was Jeanne Calment toen ze stierf, in hele jaren?",
         "herschreven_op": "2026-12-15"

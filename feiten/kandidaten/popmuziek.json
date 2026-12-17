@@ -173,8 +173,8 @@
     },
     {
       "id": "bohemian-rhapsody-length-seconds",
-      "question_en": "How many seconds long is Queen's song Bohemian Rhapsody?",
-      "question_nl": "Hoeveel seconden duurt het nummer Bohemian Rhapsody van Queen?",
+      "question_en": "How long is Queen’s song Bohemian Rhapsody?",
+      "question_nl": "Hoe lang duurt het nummer Bohemian Rhapsody van Queen?",
       "answer": 355,
       "unit": "seconden",
       "category": "nummers",
@@ -197,7 +197,13 @@
           "reden_a": "Een beroemd nummer dat bijna zes minuten duurt is een leuke popcultuurvraag.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel seconden duurt het nummer Bohemian Rhapsody van Queen?",
+        "en": "How many seconds long is Queen's song Bohemian Rhapsody?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -497,7 +503,7 @@
       "explanation_en": "ABBA won the 19th edition of the Eurovision Song Contest in 1974.",
       "explanation_nl": "ABBA won in 1974 de 19e editie van het Eurovisiesongfestival.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Eurovision Song Contest 1974 was the 19th edition of the Eurovision Song Contest, held on 6 April 1974 at the Brighton Dome in Brighton, United Kingdom, and presented by Katie Boyle.",
         "bron_geopend": true,
         "plezier": 3,
@@ -509,7 +515,10 @@
           "reden_a": "Het editienummer boeit me amper.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het editienummer van een liedjeswedstrijd is een administratief detail.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

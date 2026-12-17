@@ -97,8 +97,8 @@
     },
     {
       "id": "oud-nr80",
-      "question_en": "How many Earth days does one full rotation of Venus take?",
-      "question_nl": "Hoeveel aardse dagen duurt één volledige draai van Venus?",
+      "question_en": "How long does Venus take to spin once on its axis?",
+      "question_nl": "Hoe lang doet Venus over één draai om haar as?",
       "answer": 243,
       "unit": "dagen",
       "category": "Sterrenkunde & ruimte",
@@ -131,10 +131,21 @@
           "reden_a": "Venus draait zó langzaam dat een rotatie meer dan 200 dagen duurt; verrassend.",
           "reden_b": "Zo lang voor ??n rondje vind ik verbluffend."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een enkele draai duurt op Venus verrassend veel langer dan op aarde."
+        },
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "explanation_nl": "Eén draai duurt 243 aardse dagen, langer dan een Venusjaar. (nl.wikipedia.org)",
-      "explanation_en": "One rotation takes 243 Earth days, longer than a Venusian year. (nl.wikipedia.org)"
+      "explanation_en": "One rotation takes 243 Earth days, longer than a Venusian year. (nl.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel aardse dagen duurt één volledige draai van Venus?",
+        "en": "How many Earth days does one full rotation of Venus take?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr1419",
@@ -417,8 +428,8 @@
     },
     {
       "id": "oud-nr1137",
-      "question_en": "How many kilometres above Earth is the Kármán line, the boundary of space?",
-      "question_nl": "Hoeveel kilometer boven de aarde ligt de Kármánlijn, de grens met de ruimte?",
+      "question_en": "How high above Earth is the Kármán line, the boundary of space?",
+      "question_nl": "Hoe hoog boven de aarde ligt de Kármánlijn, de grens met de ruimte?",
       "answer": 100,
       "unit": "kilometer",
       "category": "Sterrenkunde & ruimte",
@@ -453,10 +464,16 @@
           "reden_a": "De grens van de ruimte heeft een bekend en verrassend concreet getal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "explanation_nl": "De FAI legt deze grens van de ruimte op 100 km hoogte. (nl.wikipedia.org)",
-      "explanation_en": "The FAI places this boundary of space at 100 km. (nl.wikipedia.org)"
+      "explanation_en": "The FAI places this boundary of space at 100 km. (nl.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer boven de aarde ligt de Kármánlijn, de grens met de ruimte?",
+        "en": "How many kilometres above Earth is the Kármán line, the boundary of space?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr535",
@@ -478,7 +495,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "384,400 kilometers",
         "bron_geopend": true,
         "plezier": 4,
@@ -491,15 +508,18 @@
           "reden_a": "Ik vergelijk met rondjes om de aarde.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De afstand van de aarde tot de maan is een veelgevraagd schoolboekfeit.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "NASA noemt gemiddeld 384.400 kilometer. (science.nasa.gov)",
       "explanation_en": "NASA gives an average distance of 384,400 kilometres. (science.nasa.gov)"
     },
     {
       "id": "oud-q1439",
-      "question_en": "How many kilometres per hour is the ISS's orbital speed?",
-      "question_nl": "Hoeveel kilometer per uur is de baansnelheid van het ISS?",
+      "question_en": "How fast does the International Space Station (ISS) orbit Earth?",
+      "question_nl": "Hoe snel vliegt het internationale ruimtestation ISS rond de aarde?",
       "answer": 28000,
       "unit": "kilometer per uur",
       "category": "Sterrenkunde & ruimte",
@@ -528,10 +548,16 @@
           "reden_a": "Die snelheid boven ons hoofd blijft spectaculair.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De afkorting uitgelegd en de dubbele snelheidseenheid weggehaald."
       },
       "explanation_nl": "De snelheid bedraagt zo’n 28.000 km/u. (nasa.gov)",
-      "explanation_en": "The station travels at about 28,000 km/h. (nasa.gov)"
+      "explanation_en": "The station travels at about 28,000 km/h. (nasa.gov)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer per uur is de baansnelheid van het ISS?",
+        "en": "How many kilometres per hour is the ISS's orbital speed?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr82",
@@ -553,7 +579,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "687 (aardse) dagen",
         "bron_geopend": true,
         "plezier": 4,
@@ -570,7 +596,10 @@
           "reden_a": "Ik vergelijk met ons jaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Nog een omlooptijd naast de verrassendere draai van Venus voelt als een toetsvraag.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Mars draait in 687 aardse dagen rond de zon. (nl.wikipedia.org)",
       "explanation_en": "Mars orbits the Sun in 687 Earth days. (nl.wikipedia.org)"

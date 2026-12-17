@@ -630,8 +630,8 @@
     },
     {
       "id": "oud-nr318",
-      "question_en": "How many years did Queen Elizabeth II reign in the UK?",
-      "question_nl": "Hoeveel jaar zat de Britse koningin Elizabeth II op de troon?",
+      "question_en": "How long did Queen Elizabeth II reign in the UK?",
+      "question_nl": "Hoe lang regeerde de Britse koningin Elizabeth II?",
       "answer": 70,
       "unit": "jaar",
       "category": "Geschiedenis",
@@ -663,10 +663,16 @@
           "reden_a": "Elizabeths zeventigjarige regeerperiode is een indrukwekkende en bekende mijlpaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "explanation_nl": "Elizabeth II regeerde 70 jaar en 214 dagen. (en.wikipedia.org)",
-      "explanation_en": "Elizabeth II reigned for 70 years and 214 days. (en.wikipedia.org)"
+      "explanation_en": "Elizabeth II reigned for 70 years and 214 days. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel jaar zat de Britse koningin Elizabeth II op de troon?",
+        "en": "How many years did Queen Elizabeth II reign in the UK?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr1041",

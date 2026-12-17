@@ -338,7 +338,7 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "199 km: Leeuwarden",
         "bron_geopend": true,
         "plezier": 3,
@@ -355,7 +355,10 @@
           "reden_a": "De Elfstedentocht is erg Nederlands en de routeafstand voelt als een quizfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De lengte van de schaatsroute in één editie is te lokaal.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De route van 1997 eindigde na 199 kilometer in Leeuwarden. (en.wikipedia.org)",
       "explanation_en": "The 1997 route finished in Leeuwarden after 199 kilometres. (en.wikipedia.org)"
@@ -684,7 +687,7 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "99.354 plaatsen",
         "bron_geopend": true,
         "plezier": 3,
@@ -700,7 +703,10 @@
           "reden_a": "Een specifiek oud stadioncapaciteitscijfer voelt als een toetsfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De capaciteit na één specifieke verbouwing is een willekeurig stadionfeit.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Na de verbouwing van 1994 had Camp Nou 99.354 plaatsen. (nl.wikipedia.org)",
       "explanation_en": "After the 1994 renovation, Camp Nou had 99,354 seats. (nl.wikipedia.org)"
@@ -786,7 +792,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Lengte: 50 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -798,7 +804,10 @@
           "reden_a": "Een vertrouwde zwemafstand.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De standaardlengte van een olympisch zwembad is een eenvoudige kennisvraag.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Een olympisch zwembad is 50 meter lang en 25 meter breed. (nl.wikipedia.org)",
       "explanation_en": "An Olympic pool is 50 metres long and 25 metres wide. (nl.wikipedia.org)"
@@ -919,7 +928,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Exit Altitude (#16670) 38,969.4 metres",
         "bron_geopend": true,
         "plezier": 5,
@@ -937,7 +946,10 @@
           "reden_a": "Een sprong vanaf bijna 39 kilometer is adembenemend en het antwoord is vertelwaardig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 38.969,4 meter en het antwoord is afgerond op 38.969.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Het recordoverzicht vermeldt 38.969,4 meter als uitstaphoogte, niet als vrije valafstand. (en.wikipedia.org)",
       "explanation_en": "The record listing gives an exit altitude of 38,969.4 metres, distinct from the freefall distance. (en.wikipedia.org)"

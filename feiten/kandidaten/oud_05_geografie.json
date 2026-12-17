@@ -118,7 +118,7 @@
       "explanation_nl": "DANE vermeldt voor 2025 een bevolking van 52.695.952. (dane.gov.co)",
       "explanation_en": "DANE reports a population of 52,695,952 for 2025. (dane.gov.co)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Año 2025 Población total 52.695.952",
         "bron_geopend": true,
         "plezier": 3,
@@ -136,7 +136,10 @@
           "reden_a": "Ik vergelijk met buurlanden.",
           "reden_b": "Een actueel exact bevolkingscijfer voor Colombia is groot, droog en moeilijk te schatten."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het inwonertal van Colombia in één jaar is een atlasfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -163,7 +166,7 @@
       "explanation_nl": "De meting uit 2025 gaf 4.807,3 meter. (Wikipedia)",
       "explanation_en": "The 2025 measurement was 4,807.3 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "In 2025 the elevation increased to 4807.3 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -181,7 +184,10 @@
           "reden_a": "Mont Blanc is beroemd, maar de actuele hoogte is een feitje zonder veel schatplezier.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 4807,3 meter en het antwoord is afgerond op 4807.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -377,7 +383,7 @@
       "explanation_nl": "Het rif strekt zich uit over ruim 2.300 km. (Wikipedia)",
       "explanation_en": "The reef stretches for over 2,300 km. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "over 2,300 kilometres",
         "bron_geopend": true,
         "plezier": 4,
@@ -390,7 +396,10 @@
           "reden_a": "Het Great Barrier Reef is wereldberoemd en zijn lengte is indrukwekkend.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron zegt meer dan 2300 kilometer en geeft dus geen exacte lengte van 2300.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -418,7 +427,7 @@
       "explanation_nl": "De bevolking bedroeg in 2024 ruim 212,6 miljoen. (Wikipedia)",
       "explanation_en": "The population was just over 212.6 million in 2024. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "meer dan 212,6 miljoen in 2024",
         "bron_geopend": true,
         "plezier": 3,
@@ -436,7 +445,10 @@
           "reden_a": "Een actuele bevolkingsomvang van Brazilië is droog en moeilijk te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron noemt meer dan 212,6 miljoen en het antwoord maakt daar 213 miljoen van.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -786,13 +798,18 @@
           "reden_a": "Dat China officieel maar één tijdzone gebruikt is een verrassende onthulling.",
           "reden_b": "E?n tijdzone voor zo?n enorm land verrast me."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De enorme breedte van China zet je op het verkeerde been."
+        }
       }
     },
     {
       "id": "oud-nr980",
-      "question_en": "What is the average depth of the oceans in metres?",
-      "question_nl": "Hoeveel meter diep zijn de oceanen gemiddeld?",
+      "question_en": "What is the average depth of the oceans?",
+      "question_nl": "Hoe diep zijn de oceanen gemiddeld?",
       "answer": 3682,
       "unit": "meter",
       "category": "Geografie",
@@ -830,7 +847,13 @@
           "reden_a": "De gemiddelde oceaandiepte is interessant, maar lastig in te schatten zonder houvast.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter diep zijn de oceanen gemiddeld?",
+        "en": "What is the average depth of the oceans in metres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1213,7 +1236,7 @@
       "explanation_nl": "De vermelde lengte van de Nederlandse kust is 451 km. (Wikipedia)",
       "explanation_en": "The listed length of the Dutch coastline is 451 km. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "kustlijn 451 km lang",
         "bron_geopend": true,
         "plezier": 3,
@@ -1230,13 +1253,16 @@
           "reden_a": "Ik volg de kust in gedachten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De Nederlandse kustlengte is een lokaal topografiefeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "oud-nr288",
-      "question_en": "How many cubic metres of water flow over Niagara Falls per second on average?",
-      "question_nl": "Hoeveel kubieke meter water stroomt er gemiddeld per seconde over de Niagarawatervallen?",
+      "question_en": "How much water flows over Niagara Falls per second on average?",
+      "question_nl": "Hoeveel water stroomt er gemiddeld per seconde over de Niagarawatervallen?",
       "answer": 2400,
       "unit": "kubieke meter",
       "category": "Geografie",
@@ -1274,7 +1300,13 @@
           "reden_a": "De hoeveelheid water die over Niagara stroomt is een indrukwekkende natuurschaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kubieke meter water stroomt er gemiddeld per seconde over de Niagarawatervallen?",
+        "en": "How many cubic metres of water flow over Niagara Falls per second on average?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
