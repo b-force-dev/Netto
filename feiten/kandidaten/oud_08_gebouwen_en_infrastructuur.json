@@ -56,7 +56,7 @@
       "explanation_nl": "Het Suezkanaal is 193 km lang. (Wikipedia)",
       "explanation_en": "The Suez Canal is 193 km long. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "193 km lang kanaal",
         "bron_geopend": true,
         "plezier": 3,
@@ -69,7 +69,10 @@
           "reden_a": "Ik volg de kaart.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van het Suezkanaal is een standaard atlasvraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -298,7 +301,12 @@
           "reden_a": "Buckingham Palace is herkenbaar en het aantal kamers is verrassend groot.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt de paleisgevel voor je zien en toch het aantal kamers flink onderschatten."
+        }
       }
     },
     {
@@ -408,8 +416,8 @@
     },
     {
       "id": "oud-nr254",
-      "question_en": "What is the height of the Eiffel Tower in meters (with antenna)?",
-      "question_nl": "Wat is de hoogte van de Eiffeltoren in meters (met antenne)?",
+      "question_en": "How tall is the Eiffel Tower including its antenna?",
+      "question_nl": "Hoe hoog is de Eiffeltoren inclusief antenne?",
       "answer": 330,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -440,7 +448,13 @@
           "reden_a": "Ik ken het silhouet goed.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Wat is de hoogte van de Eiffeltoren in meters (met antenne)?",
+        "en": "What is the height of the Eiffel Tower in meters (with antenna)?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -643,7 +657,7 @@
       "explanation_nl": "Van de tachtig ingangen waren er 76 voor gewone bezoekers. (Wikipedia)",
       "explanation_en": "Of the eighty entrances, 76 served ordinary spectators. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "76 of which were used by ordinary spectators",
         "bron_geopend": true,
         "plezier": 4,
@@ -660,7 +674,10 @@
           "reden_a": "Het Colosseum is iconisch, al is het aantal ingangen wat detailgericht.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De telling van publieksingangen lijkt te veel op de vraag over alle ingangen van het Colosseum.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -716,7 +733,7 @@
       "explanation_nl": "Bij Kinderdijk staan negentien windmolens. (Wikipedia)",
       "explanation_en": "Kinderdijk has nineteen windmills. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "19 windmolens",
         "bron_geopend": true,
         "plezier": 3,
@@ -729,7 +746,10 @@
           "reden_a": "Ik zie de rij molens.",
           "reden_b": "Zonder foto zegt dat molenpark me weinig."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal molens bij Kinderdijk is vooral een lokaal weetje.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -824,7 +844,7 @@
       "explanation_nl": "Naar het dek op de 102e verdieping zijn het 1.860 treden. (esbnyc.com)",
       "explanation_en": "There are 1,860 steps to the 102nd-floor observatory. (esbnyc.com)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "1,860 steps between street level and the 102nd Floor",
         "bron_geopend": true,
         "plezier": 3,
@@ -841,7 +861,10 @@
           "reden_a": "Het aantal traptreden van een wolkenkrabber is een droog en willekeurig detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De vraag over de trappen van de Burj Khalifa biedt dezelfde schatting op grotere schaal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -898,7 +921,7 @@
       "explanation_nl": "De vermelde hoogte van het kasteel is 65 meter. (Wikipedia)",
       "explanation_en": "The listed height of the castle is 65 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "65 metres",
         "bron_geopend": true,
         "plezier": 3,
@@ -911,7 +934,10 @@
           "reden_a": "Ik kan het kasteel voor me zien.",
           "reden_b": "Zonder beeld is de kasteelhoogte lastig te plaatsen."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder aanduiding van de toren is de hoogte van dit kasteel onduidelijk.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -939,7 +965,7 @@
       "explanation_nl": "De Londense luidklok weegt 13,7 ton. (Wikipedia)",
       "explanation_en": "The London bell weighs 13.7 tonnes. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "13.7 tonnes",
         "bron_geopend": true,
         "plezier": 4,
@@ -957,7 +983,10 @@
           "reden_a": "Big Ben is herkenbaar, maar het gewicht van één klok is een vrij droog feit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 13,7 ton en het antwoord is afgerond op 14.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1057,7 +1086,7 @@
       "explanation_nl": "De hoofdoverspanning meet 1.280 meter. (Wikipedia)",
       "explanation_en": "The main span measures 1,280 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "4,200 feet (1,280 m)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1074,7 +1103,10 @@
           "reden_a": "De Golden Gate Bridge is iconisch en zijn overspanning is indrukwekkend.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De hoofdoverspanning vraagt vakkennis en de totale bruglengte is al een vraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1174,7 +1206,7 @@
       "explanation_nl": "Het gebouw telt 73 liften. (Wikipedia)",
       "explanation_en": "The building has 73 elevators. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "73 liften",
         "bron_geopend": true,
         "plezier": 4,
@@ -1187,7 +1219,10 @@
           "reden_a": "De Empire State Building-liften zijn een verrassend detail, al is het aantal droog.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal liften herhaalt de vraag over de Burj Khalifa.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

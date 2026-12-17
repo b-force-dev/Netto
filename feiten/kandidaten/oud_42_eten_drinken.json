@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "oud-nr709",
-      "question_en": "How many kilocalories does an American McDonald's cheeseburger contain?",
-      "question_nl": "Hoeveel kilocalorieën bevat een Amerikaanse McDonald’s cheeseburger?",
+      "question_en": "How much energy is in a McDonald’s cheeseburger in the US?",
+      "question_nl": "Hoeveel energie levert een cheeseburger van McDonald’s in de VS?",
       "answer": 300,
       "unit": "kilocalorieën",
       "category": "Eten & drinken",
@@ -36,10 +36,16 @@
           "reden_a": "Een burgercaloriegetal is droog en voelt als voedingsinformatie van een verpakking.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "explanation_nl": "McDonald’s VS vermeldt 300 kcal per cheeseburger. (Bron: mcdonalds.com.)",
-      "explanation_en": "McDonald’s lists 300 kcal per US cheeseburger. (Source: mcdonalds.com.)"
+      "explanation_en": "McDonald’s lists 300 kcal per US cheeseburger. (Source: mcdonalds.com.)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilocalorieën bevat een Amerikaanse McDonald’s cheeseburger?",
+        "en": "How many kilocalories does an American McDonald's cheeseburger contain?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr718",

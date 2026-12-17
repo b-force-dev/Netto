@@ -125,7 +125,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Lengte totaal = 1825 meter",
         "bron_geopend": true,
         "plezier": 3,
@@ -138,7 +138,10 @@
           "reden_a": "Ik schat de wandeltijd.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een bruglengte voegt weinig toe naast de Golden Gate Bridge.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De totale lengte is 1.825 meter, met een hoofdoverspanning van 486 meter. (Bron: Wikipedia.)",
       "explanation_en": "The bridge is 1,825 metres long, with a main span of 486 metres. (Source: Wikipedia.)"
@@ -164,7 +167,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "128 verdiepingen boven de grond",
         "bron_geopend": true,
         "plezier": 3,
@@ -181,7 +184,10 @@
           "reden_a": "Die verdiepingen heb ik al geschat.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het aantal verdiepingen van deze wolkenkrabber is een weinig verrassend bouwfeit.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De toren telt 128 verdiepingen boven en 5 onder de grond. (Bron: Wikipedia.)",
       "explanation_en": "The tower has 128 floors above ground and 5 below. (Source: Wikipedia.)"

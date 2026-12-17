@@ -259,8 +259,8 @@
     },
     {
       "id": "oud-nr523",
-      "question_en": "How many kilometres per hour can the strongest winds on Neptune reach?",
-      "question_nl": "Hoeveel kilometer per uur kunnen de sterkste winden op Neptunus bereiken?",
+      "question_en": "How fast can the strongest winds on Neptune blow?",
+      "question_nl": "Hoe hard kan het op Neptunus waaien?",
       "answer": 2100,
       "unit": "kilometer per uur",
       "category": "Sterrenkunde & ruimte",
@@ -293,10 +293,16 @@
           "reden_a": "Neptunus met wind van 2.100 km/u is een extreem en verrassend ruimtefeit.",
           "reden_b": "Wind sneller dan een straaljager spreekt tot de verbeelding."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "explanation_nl": "Op Neptunus halen winden tot 2.100 km/u. (nl.wikipedia.org)",
-      "explanation_en": "Winds on Neptune reach 2,100 km/h. (nl.wikipedia.org)"
+      "explanation_en": "Winds on Neptune reach 2,100 km/h. (nl.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer per uur kunnen de sterkste winden op Neptunus bereiken?",
+        "en": "How many kilometres per hour can the strongest winds on Neptune reach?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr1431",
@@ -355,7 +361,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "29,783 km/s",
         "bron_geopend": true,
         "plezier": 5,
@@ -368,7 +374,10 @@
           "reden_a": "Dat we elke seconde zo ver reizen vertel ik door.",
           "reden_b": "Dertig kilometer in één seconde vind ik duizelingwekkend."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron noemt 29,783 kilometer per seconde en het antwoord is afgerond op 30.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De gemiddelde baansnelheid is 29,783 km/s, afgerond 30. (nl.wikipedia.org)",
       "explanation_en": "Earth averages 29.783 km/s, which rounds to 30. (nl.wikipedia.org)"
@@ -397,7 +406,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "one rotation every 24.6 hours",
         "bron_geopend": true,
         "plezier": 4,
@@ -410,7 +419,10 @@
           "reden_a": "Bijna dezelfde daglengte verrast me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron geeft 24,6 uur en het antwoord is afgerond op 25.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "NASA geeft 24,6 uur per draai, afgerond 25. (science.nasa.gov)",
       "explanation_en": "NASA gives 24.6 hours per rotation, which rounds to 25. (science.nasa.gov)"

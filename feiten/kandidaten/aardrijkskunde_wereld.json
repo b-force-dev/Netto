@@ -244,8 +244,8 @@
     },
     {
       "id": "machu-picchu-hoogte",
-      "question_en": "At how many metres above sea level is the Inca city of Machu Picchu?",
-      "question_nl": "Op hoeveel meter boven zeeniveau ligt de Inca-stad Machu Picchu?",
+      "question_en": "How high above sea level is the Inca city of Machu Picchu?",
+      "question_nl": "Hoe hoog boven zeeniveau ligt de Incastad Machu Picchu?",
       "answer": 2430,
       "unit": "meter",
       "category": "steden",
@@ -268,7 +268,13 @@
           "reden_a": "Ik stel me de bergwandeling voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Op hoeveel meter boven zeeniveau ligt de Inca-stad Machu Picchu?",
+        "en": "At how many metres above sea level is the Inca city of Machu Picchu?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -383,7 +389,7 @@
       "explanation_en": "The Yangtze is the longest river in Asia.",
       "explanation_nl": "De Yangtze is de langste rivier van Azië.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "flows for 6,236 kilometers (3,875 mi), including the Dam Qu River",
         "bron_geopend": true,
         "plezier": 3,
@@ -395,7 +401,10 @@
           "reden_a": "Dit herhaalt de Yangtze-lengte uit blok 02 met een vrijwel gelijk antwoord.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van de Yangtze is een atlasfeit en hangt af van de gekozen bronrivier.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "nl": "Hoe lang is de Yangtze in China, in kilometers?",
@@ -514,7 +523,7 @@
       "explanation_en": "The Mekong runs through six countries.",
       "explanation_nl": "De Mekong stroomt door zes landen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "with an estimated length of 4,909 km (3,050 mi)",
         "bron_geopend": true,
         "plezier": 3,
@@ -526,7 +535,10 @@
           "reden_a": "De Mekong is een belangrijke rivier, maar de lengte is moeilijk intuïtief te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De geschatte lengte van de Mekong levert weinig meer op dan een aardrijkskundetoets.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "nl": "Hoe lang is de Mekong in Zuidoost-Azië, in kilometers?",
@@ -806,7 +818,7 @@
       "explanation_en": "After rain the flat becomes the world's largest mirror.",
       "explanation_nl": "Na regen verandert de vlakte in de grootste spiegel ter wereld.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "at an elevation of 3,656 m (11,995 ft) above sea level",
         "bron_geopend": true,
         "plezier": 3,
@@ -818,13 +830,16 @@
           "reden_a": "Een hooggelegen zoutvlakte is interessant, maar dit getal voegt weinig verhaal toe.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De hoogte van deze onbekende zoutvlakte is zonder verdere aanwijzing puur gokken.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "drie-kloven-dam-breedte",
-      "question_en": "How many metres long is China's Three Gorges Dam?",
-      "question_nl": "Hoeveel meter lang is de Drieklovendam in China?",
+      "question_en": "How long is China’s Three Gorges Dam?",
+      "question_nl": "Hoe lang is de Drieklovendam in China?",
       "answer": 2309,
       "unit": "meter",
       "category": "dammen",
@@ -847,9 +862,15 @@
           "reden_a": "De Drieklovendam is een megabouwwerk en de lengte is indrukwekkend.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "vorige_vraag": {
+        "nl": "Hoeveel meter lang is de Drieklovendam in China?",
+        "en": "How many metres long is China's Three Gorges Dam?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe breed is de dam zelf van de Drieklovendam in China, in meters?",
         "herschreven_op": "2026-12-15"
       }
