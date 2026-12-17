@@ -30,6 +30,20 @@ Per pakket:
 4. Commit alleen dat ene bestand (`git add feiten/kandidaten/oud_NN_*.json`) en push je eigen branch.
    Daarna het volgende pakket. Zo gaat er geen werk verloren als je limiet op is.
 
+## Herkeuring op plezier (al gekeurde `oud_`-pakketten)
+
+De eerste ronde keurde te mild op plezier. Loop daarom in een al gekeurd `oud_`-bestand elke vraag na
+met `keuring.oordeel` = `goedgekeurd` of `goedgekeurd_na_aanpassing`, **zonder** `keuring.eigenaar`
+(daar heeft de eigenaar al over beslist: niet aanraken).
+
+- Geen bronnen openen; dat is al gedaan. Alleen het plezier opnieuw beoordelen (zie "Plezier").
+- Zet `keuring.plezier_herkeurd` op de datum van vandaag.
+- Valt hij af: `keuring.oordeel` wordt `afgekeurd`, bewaar het oude oordeel in
+  `keuring.oordeel_voor_herkeuring`, en zet de reden voor in `keuring.opmerking`:
+  "Herkeuring plezier: <reden>. " gevolgd door de oude opmerking.
+- Blijft hij: pas `keuring.plezier` aan als het eerder te hoog of te laag was.
+- Verander geen vraagzinnen, antwoorden of bronnen.
+
 ## Per vraag
 
 1. Open de bron (`source_url`). Lukt dat niet, gebruik een archiefkopie (web.archive.org) of één
@@ -65,10 +79,31 @@ Nederlander of Europeaan bekend is en een foto of uitleg nodig heeft.
 - 5: legendary; iedereen kent het onderwerp, het getal verrast enorm.
 - 4: sterk; bekend onderwerp, je zit er echt naast.
 - 3: prima vraag.
-- 2 of lager: keur af. "Goedgekeurd met plezier 2" bestaat eigenlijk niet.
+- 2 of lager: keur af. "Goedgekeurd met plezier 2" bestaat niet.
 
 Top: een bekend ding met een verrassend getal ("Hoeveel centimeter groeit bamboe per dag?").
 Ook kleine antwoorden en bekende merken mogen (Toblerone, aantal Haribo-smaken).
+
+**Wees streng op plezier** (eigenaar, 17-12-2026: "hoeveel atomen heeft magnesium ofzo, we zitten
+niet in een scheikundetoets"). Bronnen checken blijft goed, maar een vraag die klopt is nog geen
+goede vraag. Stel bij elke vraag twee vragen:
+
+1. Kan een gewone speler hier naar redeneren en een schatting maken? (Bamboe: "een paar centimeter?
+   een meter?" Ja. Atoomnummer van magnesium: je weet het of je gokt. Nee.)
+2. Zegt hij bij het antwoord "wauw" of "dat had ik niet gedacht"?
+
+Twee keer ja: plezier 4 of 5. Eén keer ja: plezier 3, alleen als het onderwerp echt bekend is.
+Anders: afkeuren. Twijfel je tussen 3 en afkeuren, keur dan af; er zijn genoeg vragen.
+
+Afkeuren, ook als de bron klopt (voorbeelden die de eigenaar zelf afkeurde):
+
+- scheikunde en natuurkunde uit het schoolboek: atoomnummers, aantal elektronen, smeltpunten van
+  stoffen die niemand kent;
+- rekensommen en wiskunde (delers van 360, som van 1 tot 100);
+- weetjes met een klein antwoord dat een gok is (Heathrow heeft 2 banen, 2 ijsreuzen);
+- systemen uit één land die een Europeaan niet kent (Amerikaanse kiesmannen);
+- aantal hoofdstukken of delen van een boek, aantal landen in een werelddeel;
+- vragen waar de naam het antwoord al weggeeft (Big Five, trilogie).
 
 Afkeuren: schoolboekfeiten die je weet of niet weet, maar niet kunt schatten. De eigenaar keurde op
 16-12-2026 alle atoomnummervragen af ("Wat is het atoomnummer van koolstof?"). Hetzelfde geldt voor
