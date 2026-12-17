@@ -1,0 +1,817 @@
+{
+  "theme": "Kunst en cultuur",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 53 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr345",
+      "question_en": "How many centimetres tall is Michelangelo’s statue of David?",
+      "question_nl": "Hoeveel centimeter hoog is het beeld David van Michelangelo?",
+      "answer": 517,
+      "unit": "centimeter",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Op foto’s lijkt David vaak levensgroot omdat er niemand naast staat.",
+      "source_url": "https://en.wikipedia.org/wiki/David_(Michelangelo)",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het beeld is 517 centimeter hoog, zonder sokkel.",
+      "herkomst": {
+        "catalog_id": "text-07446bcfcb902ab7",
+        "plekken": [
+          "breinkrakers:bk-64",
+          "breinkrakers:bk-65",
+          "library:e353b715-c48c-5677-92d4-5abc8ee902c4",
+          "race:pool-005",
+          "vragen/vragen_review_compleet.xlsx#Vragen!342"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "517 cm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Op foto’s lijkt David vaak levensgroot omdat er niemand naast staat.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel centimeter hoog is Michelangelo’s David?",
+          "question_en": "How many centimeters tall is Michelangelo picnic David?",
+          "answer": 517,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De David in Florence meet 517 centimeter, ruim vijf meter. (Wikipedia)",
+      "explanation_en": "The David in Florence stands 517 centimetres tall, just over five metres. (Wikipedia)"
+    },
+    {
+      "id": "oud-nr673",
+      "question_en": "How many animal signs are in the traditional Chinese zodiac?",
+      "question_nl": "Hoeveel dierentekens telt de traditionele Chinese dierenriem?",
+      "answer": 12,
+      "unit": "dierentekens",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "De lengte van de cyclus is een vast weetje zonder veel verrassing.",
+      "source_url": "https://nl.wikipedia.org/wiki/Chinese_astrologie",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De traditionele Chinese dierenriem telt twaalf dierentekens.",
+      "herkomst": {
+        "catalog_id": "text-1428735f5147b85f",
+        "plekken": [
+          "library:26e9a5da-2291-576d-aeff-806a59d835fc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!659"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "twaalf dieren",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De lengte van de cyclus is een vast weetje zonder veel verrassing.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "nl.wikipedia.org vermeldt “twaalf dieren”.",
+      "explanation_en": "nl.wikipedia.org gives the figure as “twaalf dieren”."
+    },
+    {
+      "id": "oud-nr1224",
+      "question_en": "How many museums are there in Amsterdam?",
+      "question_nl": "Hoeveel musea telt Amsterdam?",
+      "answer": 80,
+      "unit": "musea",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Een rond aantal zonder peildatum of duidelijke museumdefinitie is niet controleerbaar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Amsterdam",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Amsterdam telt ongeveer tachtig musea.",
+      "herkomst": {
+        "catalog_id": "text-209c8d0e6772badf",
+        "plekken": [
+          "race:pool-274",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1137"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Een rond aantal zonder peildatum of duidelijke museumdefinitie is niet controleerbaar.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel musea telt Amsterdam ongeveer?",
+          "question_en": "How many museums does Amsterdam have approximately (in dozens)?",
+          "answer": 80,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr1165",
+      "question_en": "How many etchings did Rembrandt make?",
+      "question_nl": "Hoeveel etsen maakte Rembrandt?",
+      "answer": 300,
+      "unit": "etsen",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "De bron geeft een rond geschat oeuvre en de toeschrijving van prenten varieert.",
+      "source_url": "https://en.wikipedia.org/wiki/Rembrandt",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Rembrandt maakte ongeveer driehonderd etsen.",
+      "herkomst": {
+        "catalog_id": "text-358739baa6cae5b2",
+        "plekken": [
+          "race:pool-264",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1097"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three hundred etchings",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron geeft een rond geschat oeuvre en de toeschrijving van prenten varieert.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel etsen maakte Rembrandt ongeveer?",
+          "question_en": "How many etchings are attributed to Rembrandt in the catalogue of the Rijksmuseum?",
+          "answer": 300,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Wikipedia vermeldt “three hundred etchings”.",
+      "explanation_en": "Wikipedia gives the figure as “three hundred etchings”."
+    },
+    {
+      "id": "oud-nr1060",
+      "question_en": "How many visitors did the Louvre receive in 2023?",
+      "question_nl": "Hoeveel bezoekers ontving het Louvre in 2023?",
+      "answer": 8900000,
+      "unit": "bezoekers",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Je kunt je de wachtrij bij de Mona Lisa voorstellen, maar hoeveel mensen passeren er in een jaar?",
+      "source_url": "https://presse.louvre.fr/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het Louvre ontving in 2023 ongeveer 8,9 miljoen bezoekers.",
+      "herkomst": {
+        "catalog_id": "text-3995c721e5ddca0d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1008"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "8.9 million visitors",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Je kunt je de wachtrij bij de Mona Lisa voorstellen, maar hoeveel mensen passeren er in een jaar?",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://presse.louvre.fr/8-9-million-visitors-to-the-louvre-in-2023/?lang=en"
+      },
+      "explanation_nl": "Het Louvre meldde 8,9 miljoen bezoekers in 2023. (presse.louvre.fr)",
+      "explanation_en": "The Louvre reported 8.9 million visitors in 2023. (presse.louvre.fr)"
+    },
+    {
+      "id": "oud-nr1068",
+      "question_en": "How many paintings by Vincent van Gogh does the Van Gogh Museum own?",
+      "question_nl": "Hoeveel schilderijen van Vincent van Gogh bezit het Van Gogh Museum?",
+      "answer": 200,
+      "unit": "schilderijen",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Het ronde collectieaantal is te grof en de oorspronkelijke vertaling vroeg naar het hele oeuvre.",
+      "source_url": "https://en.wikipedia.org/wiki/Van_Gogh_Museum",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The museum houses the largest Van Gogh collection in the world, with 200 paintings, 400 drawings, and 700 letters by the artist.",
+      "herkomst": {
+        "catalog_id": "text-5610be14c0a9eabd",
+        "plekken": [
+          "race:pool-130",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1015"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "200 paintings",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het ronde collectieaantal is te grof en de oorspronkelijke vertaling vroeg naar het hele oeuvre.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel schilderijen van Vincent van Gogh bezit het Van Gogh Museum?",
+          "question_en": "How many paintings are attributed to Vincent van Gogh according to the count of the Van Gogh Museum?",
+          "answer": 200,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Wikipedia vermeldt “200 paintings”.",
+      "explanation_en": "Wikipedia gives the figure as “200 paintings”."
+    },
+    {
+      "id": "oud-nr356",
+      "question_en": "How many spa towns make up The Great Spa Towns of Europe?",
+      "question_nl": "Uit hoeveel kuuroorden bestaat The Great Spa Towns of Europe?",
+      "answer": 11,
+      "unit": "kuuroorden",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Het aantal plaatsen op een specialistische erfgoedlijst is een blinde gok.",
+      "source_url": "https://whc.unesco.org/en/list/1613/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het werelderfgoed bestaat uit elf kuuroorden in zeven landen.",
+      "herkomst": {
+        "catalog_id": "text-567127964e0bef6e",
+        "plekken": [
+          "library:982b8cb9-943e-56f8-a1e8-ea0c9d944655",
+          "vragen/vragen_review_compleet.xlsx#Vragen!353"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "eleven spa towns",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het aantal plaatsen op een specialistische erfgoedlijst is een blinde gok.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "whc.unesco.org vermeldt “eleven spa towns”.",
+      "explanation_en": "whc.unesco.org gives the figure as “eleven spa towns”."
+    },
+    {
+      "id": "oud-nr814",
+      "question_en": "How many figures are in China’s Terracotta Army?",
+      "question_nl": "Hoeveel beelden telt het Chinese Terracottaleger?",
+      "answer": 8000,
+      "unit": "beelden",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Het leger is indrukwekkend, maar het ronde aantal is slechts een grove schatting.",
+      "source_url": "https://nl.wikipedia.org/wiki/Terracottaleger",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het Terracottaleger is de benaming voor de archeologische vondst van ongeveer 8000 terracottafiguren die als grafgiften werden meegegeven aan de eerste keizer van China, Qin Shi Huangdi.",
+      "herkomst": {
+        "catalog_id": "text-6a684de1aa3083a9",
+        "plekken": [
+          "breinkrakers:bk-115",
+          "breinkrakers:bk-16",
+          "breinkrakers:bk-45",
+          "breinkrakers:bk-55",
+          "race:pool-136",
+          "vragen/vragen_review_compleet.xlsx#Vragen!778"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "ongeveer 8000",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het leger is indrukwekkend, maar het ronde aantal is slechts een grove schatting.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel beelden telt het Terracottaleger ongeveer?",
+          "question_en": "How many stone statues are there in the Terracottaleger?",
+          "answer": 8000,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "nl.wikipedia.org vermeldt “ongeveer 8000”.",
+      "explanation_en": "nl.wikipedia.org gives the figure as “ongeveer 8000”."
+    },
+    {
+      "id": "oud-nr1239",
+      "question_en": "How many drawings by Rembrandt does the Rijksmuseum own?",
+      "question_nl": "Hoeveel tekeningen van Rembrandt bezit het Rijksmuseum?",
+      "answer": 64,
+      "unit": "tekeningen",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Het aantal hangt af van de telling van tekeningen op de achterkant van bladen.",
+      "source_url": "https://www.rijksmuseum.nl/nl/zoeken",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De collectiedatabase is te doorzoeken; het aantal wisselt met de catalogisering.",
+      "herkomst": {
+        "catalog_id": "text-70eaf458180b3841",
+        "plekken": [
+          "breinkrakers:bk-77",
+          "race:pool-108",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1149"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "64 autograph drawings",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het aantal hangt af van de telling van tekeningen op de achterkant van bladen.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.rijksmuseum.nl/en/research/collection-catalogues/drawings-by-rembrandt-and-his-school",
+        "oud": {
+          "question_nl": "Hoeveel tekeningen van Rembrandt bezit het Rijksmuseum volgens de huidige collectie-informatie?",
+          "question_en": "How many drawings by Rembrandt do the Rijksmuseum have according to the current collection information?",
+          "answer": 64,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "rijksmuseum.nl vermeldt “64 autograph drawings”.",
+      "explanation_en": "rijksmuseum.nl gives the figure as “64 autograph drawings”."
+    },
+    {
+      "id": "oud-nr1065",
+      "question_en": "How many World Heritage sites did Germany have in 2025?",
+      "question_nl": "Hoeveel werelderfgoedlocaties had Duitsland in 2025?",
+      "answer": 55,
+      "unit": "locaties",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Het aantal vermeldingen per land is lijstkennis en verandert bij nieuwe inschrijvingen.",
+      "source_url": "https://whc.unesco.org/en/statesparties/de",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Duitsland staat op vijfenvijftig locaties, na de toevoeging van de paleizen van Lodewijk II in 2025.",
+      "herkomst": {
+        "catalog_id": "text-78a385c1858f20a8",
+        "plekken": [
+          "breinkrakers:bk-194",
+          "breinkrakers:bk-54",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1012"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel officiële UNESCO-werelderfgoedlocaties heeft Duitsland volgens de UNESCO-werelderfgoedlijst?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "55",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het aantal vermeldingen per land is lijstkennis en verandert bij nieuwe inschrijvingen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel UNESCO-werelderfgoedlocaties had Duitsland in 2025?",
+          "question_en": "How many official UNESCO World Heritage Sites does Germany have according to the UNESCO World Heritage List?",
+          "answer": 55,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "whc.unesco.org vermeldt “55”.",
+      "explanation_en": "whc.unesco.org gives the figure as “55”."
+    },
+    {
+      "id": "oud-nr355",
+      "question_en": "How many self-portraits did Rembrandt paint?",
+      "question_nl": "Hoeveel zelfportretten schilderde Rembrandt?",
+      "answer": 40,
+      "unit": "zelfportretten",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "De bron geeft een ondergrens en geen exact aantal geschilderde zelfportretten.",
+      "source_url": "https://en.wikipedia.org/wiki/Self-portraits_by_Rembrandt",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Rembrandt schilderde ongeveer veertig zelfportretten.",
+      "herkomst": {
+        "catalog_id": "text-839b51db6b69432a",
+        "plekken": [
+          "breinkrakers:bk-73",
+          "race:pool-120",
+          "vragen/vragen_review_compleet.xlsx#Vragen!352"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "over forty",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron geeft een ondergrens en geen exact aantal geschilderde zelfportretten.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel zelfportretten schilderde Rembrandt volgens gangbare catalogi?",
+          "question_en": "How many self-portraits did Rembrandt paint according to common catalogues?",
+          "answer": 40,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Wikipedia vermeldt “over forty”.",
+      "explanation_en": "Wikipedia gives the figure as “over forty”."
+    },
+    {
+      "id": "oud-nr1234",
+      "question_en": "How many paintings by Rembrandt does the Rijksmuseum own?",
+      "question_nl": "Hoeveel schilderijen van Rembrandt bezit het Rijksmuseum?",
+      "answer": 24,
+      "unit": "schilderijen",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "De museumbron telt bij de tentoonstelling 22 werken en bevestigt het oude aantal niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Rembrandt",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "24 August 2019 – 1 December 2019: Leiden circa 1630: Rembrandt Emerges, Agnes Etherington Art Centre, Kingston, Ontario.",
+      "herkomst": {
+        "catalog_id": "text-86afaeb287d08df0",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1145"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "22 paintings",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De museumbron telt bij de tentoonstelling 22 werken en bevestigt het oude aantal niet.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.rijksmuseum.nl/en/whats-on/exhibitions/past/all-the-rembrandts",
+        "oud": {
+          "question_nl": "Hoeveel schilderijen van Rembrandt bezit het Rijksmuseum volgens de huidige collectie-informatie?",
+          "question_en": "How many Rembrandt paintings does the Rijksmuseum own according to the current collection information?",
+          "answer": 24,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "rijksmuseum.nl vermeldt “22 paintings”.",
+      "explanation_en": "rijksmuseum.nl gives the figure as “22 paintings”."
+    },
+    {
+      "id": "oud-nr348",
+      "question_en": "How many broad domains of intangible heritage does UNESCO's 2003 Convention list?",
+      "question_nl": "Hoeveel brede domeinen van immaterieel erfgoed noemt het UNESCO-verdrag uit 2003?",
+      "answer": 5,
+      "unit": "domeinen",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Deze vraag komt al elders in de vragenbank voor en levert geen nieuwe schatting op.",
+      "source_url": "https://ich.unesco.org/en/intangible-heritage-domains-00052",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het verdrag noemt vijf brede domeinen van immaterieel cultureel erfgoed.",
+      "herkomst": {
+        "catalog_id": "text-888f686577c9f9d4",
+        "plekken": [
+          "library:50479f34-f304-5fd8-8d7a-975ddd5f381a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!345"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "dubbel met oud_38_overig.json/oud-e4c84ef438cd35cf",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr1069",
+      "question_en": "How many selection criteria does UNESCO use for its World Heritage List?",
+      "question_nl": "Hoeveel selectiecriteria gebruikt UNESCO in totaal voor werelderfgoed?",
+      "answer": 10,
+      "unit": "criteria",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "De omvang van een beoordelingslijst vraagt vooral reglementenkennis.",
+      "source_url": "https://whc.unesco.org/en/criteria/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Er zijn tien criteria: zes culturele en vier natuurlijke.",
+      "herkomst": {
+        "catalog_id": "text-92f1118a4c971900",
+        "plekken": [
+          "library:69556094-0966-579d-8895-b870c1547fbc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1016"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "ten selection criteria",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De omvang van een beoordelingslijst vraagt vooral reglementenkennis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "whc.unesco.org vermeldt “ten selection criteria”.",
+      "explanation_en": "whc.unesco.org gives the figure as “ten selection criteria”."
+    },
+    {
+      "id": "oud-nr347",
+      "question_en": "How many central scenes from Genesis did Michelangelo paint on the Sistine Chapel ceiling?",
+      "question_nl": "Hoeveel centrale scènes uit Genesis schilderde Michelangelo op het plafond van de Sixtijnse Kapel?",
+      "answer": 9,
+      "unit": "scènes",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "De plafondindeling moet je kennen en het kleine aantal verrast nauwelijks.",
+      "source_url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta/storie-centrali.html",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De centrale reeks bestaat uit negen scènes uit Genesis.",
+      "herkomst": {
+        "catalog_id": "text-99703c377ec5529c",
+        "plekken": [
+          "connection:00631b55-2af6-5f17-8c0b-01de2932e9f2",
+          "vragen/vragen_review_compleet.xlsx#Vragen!344"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "nine stories",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De plafondindeling moet je kennen en het kleine aantal verrast nauwelijks.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "museivaticani.va vermeldt “nine stories”.",
+      "explanation_en": "museivaticani.va gives the figure as “nine stories”."
+    },
+    {
+      "id": "oud-nr1067",
+      "question_en": "How many panels make up the Van Eyck brothers’ Ghent Altarpiece?",
+      "question_nl": "Uit hoeveel panelen bestaat het Lam Gods van de gebroeders Van Eyck?",
+      "answer": 12,
+      "unit": "panelen",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Zonder het altaarstuk voor ogen is dit een telvraag voor kenners.",
+      "source_url": "https://en.wikipedia.org/wiki/Ghent_Altarpiece",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het altaarstuk heeft twaalf panelen, waarvan acht scharnierende zijpanelen.",
+      "herkomst": {
+        "catalog_id": "text-9a82ea3324f3e986",
+        "plekken": [
+          "library:e9f186f8-fc3a-508d-a310-2570a27524cf",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1014"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12 panels",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Zonder het altaarstuk voor ogen is dit een telvraag voor kenners.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel panelen telt het Lam Gods, als elk scharnierend paneel één keer telt?",
+          "question_en": "How many panels make up the Ghent Altarpiece, counting hinged panels once?",
+          "answer": 12,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Wikipedia vermeldt “12 panels”.",
+      "explanation_en": "Wikipedia gives the figure as “12 panels”."
+    },
+    {
+      "id": "oud-nr1062",
+      "question_en": "How many kilograms does a typical moai statue on Easter Island weigh?",
+      "question_nl": "Hoeveel kilogram weegt een typisch moai-beeld op Paaseiland?",
+      "answer": 12500,
+      "unit": "kilogram",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "De grote stenen hoofden zijn herkenbaar, maar onder de grond gaat vaak nog een romp schuil.",
+      "source_url": "https://en.wikipedia.org/wiki/Moai",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De gangbare schatting is circa 12,5 ton per moai: 12.500 kilogram; de afzonderlijke beelden verschillen sterk.",
+      "herkomst": {
+        "catalog_id": "text-ad47a8301a424041",
+        "plekken": [
+          "breinkrakers:bk-108",
+          "breinkrakers:bk-19",
+          "breinkrakers:bk-81",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1010"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "12.5 tonnes",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De grote stenen hoofden zijn herkenbaar, maar onder de grond gaat vaak nog een romp schuil.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel kilogram weegt een moai op Paaseiland?",
+          "question_en": "How many kilograms does a moai on Easter Island weigh?",
+          "answer": 12500,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Het gebruikelijke gewicht van een moai is 12,5 ton, oftewel 12.500 kilogram. (Wikipedia)",
+      "explanation_en": "A typical moai weighs 12.5 metric tonnes, or 12,500 kilograms. (Wikipedia)"
+    },
+    {
+      "id": "oud-nr1066",
+      "question_en": "How many World Heritage sites does Italy have?",
+      "question_nl": "Hoeveel werelderfgoedlocaties telt Italië?",
+      "answer": 60,
+      "unit": "locaties",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Een veranderlijke landenlijst zonder peildatum biedt geen goed schatpunt.",
+      "source_url": "https://nl.wikipedia.org/wiki/Itali%C3%AB",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Op 1 januari 2019 telde Italië 60.359.546 inwoners.",
+      "herkomst": {
+        "catalog_id": "text-cb8d53947413ca11",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1013"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Een veranderlijke landenlijst zonder peildatum biedt geen goed schatpunt.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel officiële UNESCO-werelderfgoedlocaties heeft Italië volgens de UNESCO-werelderfgoedlijst?",
+          "question_en": "How many official UNESCO World Heritage Sites does Italy have according to the UNESCO World Heritage List?",
+          "answer": 60,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr1064",
+      "question_en": "How many World Heritage sites did China have in 2025?",
+      "question_nl": "Hoeveel werelderfgoedlocaties had China in 2025?",
+      "answer": 60,
+      "unit": "locaties",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "De actuele lijst toont 61 locaties en bevestigt het historische aantal niet direct.",
+      "source_url": "https://whc.unesco.org/en/statesparties/cn",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Na de inschrijvingen van juli 2025 stond China op zestig werelderfgoedlocaties, één minder dan Italië.",
+      "herkomst": {
+        "catalog_id": "text-d6db9b75ed7882a3",
+        "plekken": [
+          "race:pool-249",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1011"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel officiële UNESCO-werelderfgoedlocaties heeft China volgens de UNESCO-werelderfgoedlijst?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De actuele lijst toont 61 locaties en bevestigt het historische aantal niet direct.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel UNESCO-werelderfgoedlocaties had China in 2025?",
+          "question_en": "How many official UNESCO World Heritage Sites does China have according to the UNESCO World Heritage List?",
+          "answer": 60,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr1072",
+      "question_en": "How many US dollars did Leonardo da Vinci’s Salvator Mundi sell for at auction?",
+      "question_nl": "Voor hoeveel Amerikaanse dollar werd Leonardo da Vinci’s Salvator Mundi op een veiling verkocht?",
+      "answer": 450312500,
+      "unit": "dollar",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "Een meesterwerk kost miljoenen, maar hoe ver gingen de bieders voor deze Leonardo?",
+      "source_url": "https://en.wikipedia.org/wiki/Salvator_Mundi_(Leonardo)",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het schilderij bracht in november 2017 450.312.500 dollar op bij Christie's.",
+      "herkomst": {
+        "catalog_id": "text-da9386db8700700d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1018"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "$450,312,500",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Een meesterwerk kost miljoenen, maar hoe ver gingen de bieders voor deze Leonardo?",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.christies.com/en/stories/2017-highlight-leonardo-salvator-mundi-6f32f4dd4b274ec1b0d99037a7c6d97e",
+        "oud": {
+          "question_nl": "Voor hoeveel dollar werd Leonardo’s Salvator Mundi op een veiling verkocht?",
+          "question_en": "",
+          "answer": 450312500,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De verkoopprijs bij Christie’s in 2017 was 450.312.500 dollar inclusief koperspremie. (christies.com)",
+      "explanation_en": "The 2017 sale price at Christie’s was $450,312,500 including the buyer’s premium. (christies.com)"
+    },
+    {
+      "id": "oud-nr354",
+      "question_en": "How many still lifes of sunflowers in a vase did Van Gogh paint in Provence?",
+      "question_nl": "Hoeveel stillevens van zonnebloemen in een vaas schilderde Van Gogh in de Provence?",
+      "answer": 7,
+      "unit": "schilderijen",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "De grens tussen versies en kopieën van een kleine reeks is vooral kunstkennis.",
+      "source_url": "https://en.wikipedia.org/wiki/Sunflowers_(Van_Gogh_series)",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In Arles schilderde Van Gogh zeven versies: vier in augustus 1888 en drie herhalingen in januari 1889.",
+      "herkomst": {
+        "catalog_id": "text-db567a020ba054f2",
+        "plekken": [
+          "race:pool-240",
+          "vragen/vragen_review_compleet.xlsx#Vragen!351"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven still lifes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De grens tussen versies en kopieën van een kleine reeks is vooral kunstkennis.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.nationalgallery.org.uk/paintings/learn-about-art/paintings-in-depth/the-sunflowers?viewPage=2",
+        "oud": {
+          "question_nl": "Hoeveel versies van Zonnebloemen in een vaas schilderde Van Gogh in Arles?",
+          "question_en": "How many paintings from the series Sunflowers did Van Gogh make?",
+          "answer": 7,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "nationalgallery.org.uk vermeldt “seven still lifes”.",
+      "explanation_en": "nationalgallery.org.uk gives the figure as “seven still lifes”."
+    },
+    {
+      "id": "oud-nr351",
+      "question_en": "How many countries signed the UNESCO Constitution in 1945?",
+      "question_nl": "Hoeveel landen ondertekenden de UNESCO-grondwet in 1945?",
+      "answer": 37,
+      "unit": "landen",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "De brontekst noemt 41 landen en het aantal ondertekenaars is lijstkennis.",
+      "source_url": "https://en.wikipedia.org/wiki/UNESCO",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Zevenendertig landen ondertekenden de grondwet in november 1945.",
+      "herkomst": {
+        "catalog_id": "text-df0721653f1f1ed7",
+        "plekken": [
+          "breinkrakers:bk-176",
+          "race:pool-100",
+          "vragen/vragen_review_compleet.xlsx#Vragen!348"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "signed by 41 countries",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De brontekst noemt 41 landen en het aantal ondertekenaars is lijstkennis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “signed by 41 countries”.",
+      "explanation_en": "Wikipedia gives the figure as “signed by 41 countries”."
+    },
+    {
+      "id": "oud-nr1071",
+      "question_en": "In how many countries are the Great Spa Towns of Europe UNESCO sites located?",
+      "question_nl": "In hoeveel landen liggen de UNESCO-locaties van de Great Spa Towns of Europe?",
+      "answer": 7,
+      "unit": "landen",
+      "category": "Kunst en cultuur",
+      "why_uncertain": "De geografische verdeling van onbekende kuuroorden valt niet zinvol te schatten.",
+      "source_url": "https://whc.unesco.org/en/list/1613/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De elf kuuroorden liggen verspreid over zeven Europese landen.",
+      "herkomst": {
+        "catalog_id": "text-f5c66e1837dcb0c3",
+        "plekken": [
+          "connection:639386a1-5862-594d-b432-87c57f1f3b0f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1017"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven European countries",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De geografische verdeling van onbekende kuuroorden valt niet zinvol te schatten.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "whc.unesco.org vermeldt “seven European countries”.",
+      "explanation_en": "whc.unesco.org gives the figure as “seven European countries”."
+    }
+  ]
+}

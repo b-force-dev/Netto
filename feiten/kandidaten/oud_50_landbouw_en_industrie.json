@@ -1,0 +1,967 @@
+{
+  "theme": "Landbouw en industrie",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 50 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr1073",
+      "question_en": "How many bees live in a strong bee population in the summer?",
+      "question_nl": "Hoeveel bijen leven er in een sterk bijenvolk in de zomer?",
+      "answer": 50000,
+      "unit": "bijen",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Een zomervolk varieert sterk en de ondergrens van deze bandbreedte is geen vast aantal.",
+      "source_url": "https://en.wikipedia.org/wiki/Beehive",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een sterk volk telt in de zomer 50.000 tot 60.000 bijen.",
+      "herkomst": {
+        "catalog_id": "text-0e32d89216e9f5f3",
+        "plekken": [
+          "breinkrakers:bk-166",
+          "race:pool-029",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1019"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "50,000 to 60,000 workers",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een zomervolk varieert sterk en de ondergrens van deze bandbreedte is geen vast aantal.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://extension.oregonstate.edu/catalog/pnw-623-evaluating-honey-bee-colonies-pollination"
+      },
+      "explanation_nl": "extension.oregonstate.edu vermeldt “50,000 to 60,000 workers”.",
+      "explanation_en": "extension.oregonstate.edu gives the figure as “50,000 to 60,000 workers”."
+    },
+    {
+      "id": "oud-nr362",
+      "question_en": "How many tonnes of bananas did the world produce in 2022?",
+      "question_nl": "Hoeveel ton bananen produceerde de wereld in 2022?",
+      "answer": 135000000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Een wereldtotaal in tonnen is zonder consumptiecijfer vooral een gok.",
+      "source_url": "https://www.nab.com.na/wp-content/uploads/2024/04/Market-Intelligence-Report-Bananas-revised-NAB-29032024.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Namibian Agronomic Board rapporteert op basis van FAOSTAT circa 135 miljoen ton bananen in 2022.",
+      "herkomst": {
+        "catalog_id": "text-1dddaa4d4a650529",
+        "plekken": [
+          "race:pool-128",
+          "vragen/vragen_review_compleet.xlsx#Vragen!359"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "135 million tons",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een wereldtotaal in tonnen is zonder consumptiecijfer vooral een gok.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "nab.com.na vermeldt “135 million tons”.",
+      "explanation_en": "nab.com.na gives the figure as “135 million tons”."
+    },
+    {
+      "id": "oud-nr1076",
+      "question_en": "How many kilograms of steel does an average car contain?",
+      "question_nl": "Hoeveel kilogram staal zit er gemiddeld in een auto?",
+      "answer": 900,
+      "unit": "kilogram",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Het autogewicht geeft houvast, maar de bron geeft slechts een rond gemiddelde.",
+      "source_url": "https://en.wikipedia.org/wiki/Automotive_industry",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Ongeveer 900 kilo staal per auto is een gangbare vuistregel; het verschilt sterk per model.",
+      "herkomst": {
+        "catalog_id": "text-26d5fbf4a5b829a7",
+        "plekken": [
+          "race:pool-228",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1022"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "900 kg",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het autogewicht geeft houvast, maar de bron geeft slechts een rond gemiddelde.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://worldsteel.org/wp-content/uploads/Fact-sheet-Advanced-steel-applications.pdf#page=1",
+        "oud": {
+          "question_nl": "Hoeveel kilogram staal zit er ongeveer in een gemiddelde auto?",
+          "question_en": "How many kilograms of steel is there in an average car?",
+          "answer": 900,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "worldsteel.org vermeldt “900 kg”.",
+      "explanation_en": "worldsteel.org gives the figure as “900 kg”."
+    },
+    {
+      "id": "oud-nr1086",
+      "question_en": "What percentage of the world’s crude steel did China produce in 2023?",
+      "question_nl": "Hoeveel procent van al het ruwe staal ter wereld produceerde China in 2023?",
+      "answer": 54,
+      "unit": "procent",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "China is een grote producent, maar maakt het echt meer dan de rest bij elkaar?",
+      "source_url": "https://worldsteel.org/steel-topics/statistics/annual-crude-steel-production/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In 2023 maakte China 1019 miljoen ton van de 1888 miljoen ton ruwstaal: 54 procent.",
+      "herkomst": {
+        "catalog_id": "text-2bded9c00b6b44c5",
+        "plekken": [
+          "race:pool-095",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1032"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "53.9%",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "China is een grote producent, maar maakt het echt meer dan de rest bij elkaar?",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2024-infographic.pdf#page=1",
+        "oud": {
+          "question_nl": "Welk percentage van het wereldwijde staal werd in 2023 in China geproduceerd?",
+          "question_en": "What percentage of global steel is produced in China?",
+          "answer": 54,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "China maakte 53,9 procent van het ruwe staal ter wereld. (worldsteel.org)",
+      "explanation_en": "China accounted for 53.9% of global crude steel production. (worldsteel.org)"
+    },
+    {
+      "id": "oud-nr1080",
+      "question_en": "How many tonnes of cement are produced worldwide each year?",
+      "question_nl": "Hoeveel ton cement wordt wereldwijd jaarlijks geproduceerd?",
+      "answer": 4000000000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Een rond wereldtotaal zonder peiljaar biedt geen bruikbare schaal.",
+      "source_url": "https://www.usgs.gov/centers/national-minerals-information-center/cement-statistics-and-information",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De cementproductie ligt rond de vier miljard ton.",
+      "herkomst": {
+        "catalog_id": "text-2d834194204d5dba",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1026"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Een rond wereldtotaal zonder peiljaar biedt geen bruikbare schaal.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr1078",
+      "question_en": "How many tonnes of potatoes were harvested worldwide in 2023?",
+      "question_nl": "Hoeveel ton aardappelen werd er in 2023 wereldwijd geoogst?",
+      "answer": 383000000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Een aardappel is bekend, maar een wereldoogst in tonnen mist een herkenbaar ijkpunt.",
+      "source_url": "https://www.fao.org/faostat/en/#data/QCL",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "FAOSTAT geeft de aardappelproductie per jaar; rond de 383 miljoen ton.",
+      "herkomst": {
+        "catalog_id": "text-2d9c876fdffd4456",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1024"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "383 million tonnes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een aardappel is bekend, maar een wereldoogst in tonnen mist een herkenbaar ijkpunt.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.fao.org/plant-production-protection/news-and-events/news/news-detail/fao-announces-the-theme-for-international-day-of-potato-2025/en",
+        "oud": {
+          "question_nl": "Hoeveel ton aardappelen werd wereldwijd geproduceerd in 2023?",
+          "question_en": "",
+          "answer": 383000000,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "fao.org vermeldt “383 million tonnes”.",
+      "explanation_en": "fao.org gives the figure as “383 million tonnes”."
+    },
+    {
+      "id": "oud-nr1083",
+      "question_en": "How many tonnes of steel were produced worldwide in 2023?",
+      "question_nl": "Hoeveel ton staal werd wereldwijd geproduceerd in 2023?",
+      "answer": 1900000000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "De oude waarde rondt miljoenen tonnen weg en de productieschaal is abstract.",
+      "source_url": "https://worldsteel.org/steel-topics/statistics/annual-crude-steel-production/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Worldsteel publiceert de ruwstaalproductie per jaar; rond de 1,9 miljard ton.",
+      "herkomst": {
+        "catalog_id": "text-308d388172c68c74",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1029"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1,888.2 Mt",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oude waarde rondt miljoenen tonnen weg en de productieschaal is abstract.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://worldsteel.org/wp-content/uploads/December-2023-crude-steel-production-and-2023-global-crude-steel-production-totals-1.pdf#page=4"
+      },
+      "explanation_nl": "worldsteel.org vermeldt “1,888.2 Mt”.",
+      "explanation_en": "worldsteel.org gives the figure as “1,888.2 Mt”."
+    },
+    {
+      "id": "oud-nr365",
+      "question_en": "How many tons of sugar is produced worldwide?",
+      "question_nl": "Hoeveel ton suiker wordt wereldwijd jaarlijks geproduceerd?",
+      "answer": 180000000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Het jaar ontbreekt en de databank toont geen eenduidig totaal voor suiker.",
+      "source_url": "https://www.fao.org/faostat/en/#data/QCL",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De suikerproductie ligt rond de 180 miljoen ton en verschilt per jaargang.",
+      "herkomst": {
+        "catalog_id": "text-31b5176059d87ce2",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!362"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het jaar ontbreekt en de databank toont geen eenduidig totaal voor suiker.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr358",
+      "question_en": "How many days does a sheep’s pregnancy last on average?",
+      "question_nl": "Hoeveel dagen is een schaap gemiddeld drachtig?",
+      "answer": 147,
+      "unit": "dagen",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Je kunt vergelijken met een mens, maar een lam kan al meteen staan.",
+      "source_url": "https://en.wikipedia.org/wiki/Sheep",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De draagtijd van een schaap is gemiddeld 147 dagen, met een spreiding van 142 tot 152.",
+      "herkomst": {
+        "catalog_id": "text-46f163f847f92d12",
+        "plekken": [
+          "breinkrakers:bk-43",
+          "race:pool-101",
+          "vragen/vragen_review_compleet.xlsx#Vragen!355"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 152. De draagtijd van een schaap is gemiddeld 147 dagen."
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "147 days",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Je kunt vergelijken met een mens, maar een lam kan al meteen staan.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://animalrangeextension.montana.edu/sheep/reproduction.html",
+        "oud": {
+          "question_nl": "Hoeveel dagen duurt de zwangerschap van een schaap?",
+          "question_en": "How many days does a sheep's pregnancy last?",
+          "answer": 147,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Bij schapen duurt de dracht gemiddeld 147 dagen, met een gebruikelijke spreiding van 144 tot 151 dagen. (animalrangeextension.montana.edu)",
+      "explanation_en": "Sheep pregnancies average 147 days and usually last between 144 and 151 days. (animalrangeextension.montana.edu)"
+    },
+    {
+      "id": "oud-nr1209",
+      "question_en": "How many kilograms of milk did a cow at Erve Westerhof yield per year on average?",
+      "question_nl": "Hoeveel kilogram melk gaf een koe op Erve Westerhof gemiddeld per jaar?",
+      "answer": 9200,
+      "unit": "kilogram",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Het bedrijfsresultaat van één onbekende boerderij valt niet te schatten.",
+      "source_url": "https://crv4all.nl/nl/news/ik-hoef-niet-meer-achter-de-koe-te-twijfelen-welke-stier-ik-moet-pakken",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "CRV vermeldt voor Erve Westerhof een rollend jaargemiddelde van 9200 kilogram melk per koe. Dit is een specifiek bedrijf en geen landelijk gemiddelde in liters.",
+      "herkomst": {
+        "catalog_id": "text-476e39db4ee5ff28",
+        "plekken": [
+          "breinkrakers:bk-182",
+          "breinkrakers:bk-191",
+          "breinkrakers:bk-83",
+          "race:pool-144",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1124"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "9.200 kilo melk",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het bedrijfsresultaat van één onbekende boerderij valt niet te schatten.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel kilogram melk per koe bedroeg het rollend jaargemiddelde van Erve Westerhof in de CRV-bedrijfsreportage?",
+          "question_en": "How many kilograms of milk per cow was Erve Westerhof’s rolling annual average in the CRV farm report?",
+          "answer": 9200,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "crv4all.nl vermeldt “9.200 kilo melk”.",
+      "explanation_en": "crv4all.nl gives the figure as “9.200 kilo melk”."
+    },
+    {
+      "id": "oud-nr1220",
+      "question_en": "How many million cows are there in the Netherlands?",
+      "question_nl": "Hoeveel miljoen koeien telt Nederland?",
+      "answer": 4,
+      "unit": "miljoen koeien",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Het peiljaar ontbreekt en koeien zijn maar een deel van alle runderen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nederland",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Ter vergelijking: de Belgische bevolking groeide van anderhalf keer zo groot als die van Nederland (4,5 miljoen in 1850) tot ruim een derde kleiner (10 miljoen in 2000).",
+      "herkomst": {
+        "catalog_id": "text-4b6360a15629cd0c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1133"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het peiljaar ontbreekt en koeien zijn maar een deel van alle runderen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel miljoen koeien telt Nederland?",
+          "question_en": "How many million cows does the Netherlands have approximately?",
+          "answer": 4,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr357",
+      "question_en": "How many days does a cow’s pregnancy last on average?",
+      "question_nl": "Hoeveel dagen is een koe gemiddeld drachtig?",
+      "answer": 283,
+      "unit": "dagen",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "De vergelijking met een menselijke zwangerschap geeft houvast, maar het kalf is veel groter.",
+      "source_url": "https://en.wikipedia.org/wiki/Cattle",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De draagtijd van een rund is ongeveer 283 dagen.",
+      "herkomst": {
+        "catalog_id": "text-4daaebfb90fd5908",
+        "plekken": [
+          "breinkrakers:bk-188",
+          "breinkrakers:bk-63",
+          "race:pool-098",
+          "vragen/vragen_review_compleet.xlsx#Vragen!354"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "283 days",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De vergelijking met een menselijke zwangerschap geeft houvast, maar het kalf is veel groter.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.k-state.edu/news/beef-tips/articles/2026/07/when-is-she-due-understanding-gestation-length-in-modern-beef-cattle.html",
+        "oud": {
+          "question_nl": "Hoeveel dagen duurt de zwangerschap van een koe?",
+          "question_en": "How many days does a cow's pregnancy take?",
+          "answer": 283,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Bij koeien geldt 283 dagen als gebruikelijk gemiddelde. De duur verschilt per ras. (k-state.edu)",
+      "explanation_en": "The usual average for cattle is 283 days. Gestation varies by breed. (k-state.edu)"
+    },
+    {
+      "id": "oud-nr361",
+      "question_en": "What percentage of workers worldwide worked in agriculture, forestry or fishing in 2023?",
+      "question_nl": "Hoeveel procent van alle werkenden ter wereld werkte in 2023 in de landbouw, bosbouw of visserij?",
+      "answer": 26,
+      "unit": "procent",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "In veel Europese steden zie je zelden boeren, maar wereldwijd ligt de verhouding heel anders.",
+      "source_url": "https://www.fao.org/statistics/en/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het aandeel van de wereldbevolking in de landbouw daalt gestaag; rond de kwart.",
+      "herkomst": {
+        "catalog_id": "text-5eaceb20a05706c9",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!358"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "26.1 percent of total employment",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "In veel Europese steden zie je zelden boeren, maar wereldwijd ligt de verhouding heel anders.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.fao.org/statistics/highlights-archive/highlights-detail/employment-indicators-2000-2023-%28july-2025-update%29/",
+        "oud": {
+          "question_nl": "Hoeveel procent van de wereldbevolking werkt direct of indirect in de landbouw?",
+          "question_en": "How many percent of the world's population work directly or indirectly in agriculture?",
+          "answer": 26,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De FAO rekent bosbouw en visserij mee en komt uit op 26,1 procent van alle werkenden. (fao.org)",
+      "explanation_en": "The FAO includes forestry and fishing and puts the share at 26.1% of all workers. (fao.org)"
+    },
+    {
+      "id": "oud-nr1075",
+      "question_en": "How many days does a pig’s pregnancy last on average?",
+      "question_nl": "Hoeveel dagen is een varken gemiddeld drachtig?",
+      "answer": 114,
+      "unit": "dagen",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Een zeug krijgt veel biggen tegelijk, maar kost dat ook meer tijd?",
+      "source_url": "https://en.wikipedia.org/wiki/Domestic_pig",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De draagtijd van een varken is 114 dagen: drie maanden, drie weken en drie dagen.",
+      "herkomst": {
+        "catalog_id": "text-610e3804c3fb91e7",
+        "plekken": [
+          "breinkrakers:bk-122",
+          "library:249733dc-50e0-5377-baec-7e4eb6af2984",
+          "race:pool-227",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1021"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "114",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een zeug krijgt veel biggen tegelijk, maar kost dat ook meer tijd?",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.msdvetmanual.com/multimedia/table/approximate-gestation-periods",
+        "oud": {
+          "question_nl": "Hoeveel dagen duurt de zwangerschap van een varken?",
+          "question_en": "How many days does a pig's pregnancy take?",
+          "answer": 114,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De dracht van een zeug duurt doorgaans 114 dagen. (msdvetmanual.com)",
+      "explanation_en": "A sow’s pregnancy typically lasts 114 days. (msdvetmanual.com)"
+    },
+    {
+      "id": "oud-nr46",
+      "question_en": "What percentage of global cement is produced in China?",
+      "question_nl": "Welk percentage van het wereldwijde cement wordt geproduceerd in China?",
+      "answer": 55,
+      "unit": "procent",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Zonder peiljaar en direct broncijfer blijft het Chinese aandeel onduidelijk.",
+      "source_url": "https://www.usgs.gov/centers/national-minerals-information-center/cement-statistics-and-information",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het Chinese aandeel ligt al jaren rond de helft, maar verschilt per jaargang.",
+      "herkomst": {
+        "catalog_id": "text-6c50b8add4066fd9",
+        "plekken": [
+          "breinkrakers:bk-118",
+          "vragen/vragen_review_compleet.xlsx#Vragen!47"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Zonder peiljaar en direct broncijfer blijft het Chinese aandeel onduidelijk.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr360",
+      "question_en": "How many million tonnes of green coffee beans did the world produce in 2024?",
+      "question_nl": "Hoeveel miljoen ton groene koffiebonen produceerde de wereld in 2024?",
+      "answer": 11,
+      "unit": "miljoen ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "De bron vermeldt een ander oogstjaar en een mondiaal tonnage is lastig te plaatsen.",
+      "source_url": "https://en.wikipedia.org/wiki/Coffee",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In 2023, world production of green coffee beans was 11 million tonnes, led by Brazil with 31% of the total and Vietnam as a secondary producer.",
+      "herkomst": {
+        "catalog_id": "text-79f656599575df36",
+        "plekken": [
+          "race:pool-269",
+          "vragen/vragen_review_compleet.xlsx#Vragen!357"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "11 million tonnes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron vermeldt een ander oogstjaar en een mondiaal tonnage is lastig te plaatsen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel miljoen ton groene koffiebonen produceerde de wereld in 2023?",
+          "question_en": "How many kilograms of coffee beans is produced worldwide?",
+          "answer": 11,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Wikipedia vermeldt “11 million tonnes”.",
+      "explanation_en": "Wikipedia gives the figure as “11 million tonnes”."
+    },
+    {
+      "id": "oud-nr1085",
+      "question_en": "What percentage of global steel use went into buildings and infrastructure in 2025?",
+      "question_nl": "Hoeveel procent van al het staalgebruik ter wereld ging in 2025 naar gebouwen en infrastructuur?",
+      "answer": 52,
+      "unit": "procent",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Auto’s en machines vallen op, terwijl veel staal in gebouwen en bruggen verborgen zit.",
+      "source_url": "https://worldsteel.org/data/world-steel-in-figures/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Gebouwen en infrastructuur waren in 2025 samen goed voor 52 procent van het staalgebruik. (worldsteel.org)",
+      "herkomst": {
+        "catalog_id": "text-90395fee7b52dce9",
+        "plekken": [
+          "breinkrakers:bk-73",
+          "race:pool-254",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1031"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "52%",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Auto’s en machines vallen op, terwijl veel staal in gebouwen en bruggen verborgen zit.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf#page=16",
+        "oud": {
+          "question_nl": "Welk percentage van het wereldwijd geproduceerde staal wordt gebruikt in de bouw?",
+          "question_en": "What percentage of worldwide steel is used in construction?",
+          "answer": 50,
+          "unit": "",
+          "evidence_nl": "Ruim de helft van al het staal gaat naar gebouwen en infrastructuur."
+        }
+      },
+      "explanation_nl": "Gebouwen en infrastructuur waren in 2025 samen goed voor 52 procent van het staalgebruik. (worldsteel.org)",
+      "explanation_en": "Buildings and infrastructure accounted for 52% of steel use in 2025. (worldsteel.org)"
+    },
+    {
+      "id": "oud-nr1082",
+      "question_en": "How many tonnes of rice were produced worldwide in 2023?",
+      "question_nl": "Hoeveel ton rijst werd er in 2023 wereldwijd geproduceerd?",
+      "answer": 530000000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Ongepelde en geslepen rijst hebben een ander gewicht en de bron specificeert hier geen totaal.",
+      "source_url": "https://www.fao.org/faostat/en/#data/QCL",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "FAOSTAT geeft de rijstproductie per jaar; rond de 530 miljoen ton gepelde rijst.",
+      "herkomst": {
+        "catalog_id": "text-94a1b55e30f9ccdb",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1028"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Ongepelde en geslepen rijst hebben een ander gewicht en de bron specificeert hier geen totaal.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel ton rijst werd wereldwijd geproduceerd in 2023?",
+          "question_en": "",
+          "answer": 530000000,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr45",
+      "question_en": "How many tonnes of gold were mined worldwide in 2020?",
+      "question_nl": "Hoeveel ton goud werd in 2020 wereldwijd gewonnen?",
+      "answer": 3000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "De oude waarde laat dertig ton weg en weinig spelers kennen de schaal van mijnbouw.",
+      "source_url": "https://pubs.usgs.gov/myb/vol1/2020/myb1-2020-gold.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "USGS vermeldt 3030 ton wereldwijde mijnproductie in 2020: afgerond op honderdtallen 3000 ton.",
+      "herkomst": {
+        "catalog_id": "text-a5a0ff2e9ca89483",
+        "plekken": [
+          "breinkrakers:bk-21",
+          "breinkrakers:bk-22",
+          "breinkrakers:bk-24",
+          "vragen/vragen_review_compleet.xlsx#Vragen!46"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "3,030,000 kg",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oude waarde laat dertig ton weg en weinig spelers kennen de schaal van mijnbouw.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "pubs.usgs.gov vermeldt “3,030,000 kg”.",
+      "explanation_en": "pubs.usgs.gov gives the figure as “3,030,000 kg”."
+    },
+    {
+      "id": "oud-nr1074",
+      "question_en": "How many days does a goat's pregnancy take?",
+      "question_nl": "Hoeveel dagen duurt de zwangerschap van een geit?",
+      "answer": 150,
+      "unit": "dagen",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Het lijkt te veel op de schapenvraag en de uitkomst biedt weinig extra verrassing.",
+      "source_url": "https://en.wikipedia.org/wiki/Goat",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De draagtijd van een geit is ongeveer 150 dagen.",
+      "herkomst": {
+        "catalog_id": "text-a684eaab6d441759",
+        "plekken": [
+          "breinkrakers:bk-96",
+          "library:a09f0c33-1f65-55b5-be39-7056bbed31f2",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1020"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "approximately 150 days",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het lijkt te veel op de schapenvraag en de uitkomst biedt weinig extra verrassing.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “approximately 150 days”.",
+      "explanation_en": "Wikipedia gives the figure as “approximately 150 days”."
+    },
+    {
+      "id": "oud-nr364",
+      "question_en": "How many tons of corn was produced worldwide in 2023?",
+      "question_nl": "Hoeveel ton maïs werd wereldwijd geproduceerd in 2023?",
+      "answer": 1200000000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Een prognose voor de oogst is geen definitief productiecijfer.",
+      "source_url": "https://www.fao.org/faostat/en/#data/QCL",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "FAOSTAT geeft de maisproductie per jaar; rond de 1,2 miljard ton.",
+      "herkomst": {
+        "catalog_id": "text-ab7febc911abeea7",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!361"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1 215 million tonnes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een prognose voor de oogst is geen definitief productiecijfer.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-august/"
+      },
+      "explanation_nl": "fao.org vermeldt “1 215 million tonnes”.",
+      "explanation_en": "fao.org gives the figure as “1 215 million tonnes”."
+    },
+    {
+      "id": "oud-nr1081",
+      "question_en": "How many tonnes of plastic were produced worldwide in 2021?",
+      "question_nl": "Hoeveel ton plastic werd in 2021 wereldwijd geproduceerd?",
+      "answer": 400000000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "De publicatie geeft een grove orde van grootte zonder nauwkeurig productiejaar.",
+      "source_url": "https://www.basel.int/Portals/4/Basel%20Convention/docs/plastic%20waste/UNEP-CHW-LEAFLET-PUB-Brochure-DrowningInPlastics-2021.English.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het VN-rapport uit 2021 noemt circa 400 miljoen ton plastic per jaar.",
+      "herkomst": {
+        "catalog_id": "text-b8380f572aec959f",
+        "plekken": [
+          "race:pool-160",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1027"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "400 million tonnes per year",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De publicatie geeft een grove orde van grootte zonder nauwkeurig productiejaar.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel ton plastic produceerde de wereld jaarlijks rond 2021?",
+          "question_en": "How many tonnes of plastic did the world produce a year around 2021?",
+          "answer": 400000000,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "basel.int vermeldt “400 million tonnes per year”.",
+      "explanation_en": "basel.int gives the figure as “400 million tonnes per year”."
+    },
+    {
+      "id": "oud-nr1079",
+      "question_en": "How many tonnes of aluminium are produced worldwide each year?",
+      "question_nl": "Hoeveel ton aluminium wordt wereldwijd jaarlijks geproduceerd?",
+      "answer": 70000000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Het ronde wereldtotaal mist een jaartal en onderscheid tussen nieuw en gerecycled aluminium.",
+      "source_url": "https://www.usgs.gov/centers/national-minerals-information-center/aluminum-statistics-and-information",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De aluminiumproductie ligt rond de 70 miljoen ton en groeit.",
+      "herkomst": {
+        "catalog_id": "text-c81b79cdcb573ae4",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1025"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het ronde wereldtotaal mist een jaartal en onderscheid tussen nieuw en gerecycled aluminium.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr1077",
+      "question_en": "What percentage of cultivated farmland is irrigated?",
+      "question_nl": "Hoeveel procent van alle beteelde landbouwgrond wordt geïrrigeerd?",
+      "answer": 20,
+      "unit": "procent",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Het ronde aandeel komt uit een oude publicatie zonder eenduidig peiljaar.",
+      "source_url": "https://www.fao.org/fileadmin/user_upload/mdg/doc/100facts_EN_SOFI2015.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het FAO-feitenoverzicht uit 2015 noemt 20 procent van het beteelde land; dit omvat niet alle landbouwgrond zoals permanente weiden.",
+      "herkomst": {
+        "catalog_id": "text-e80e5fb3f75d404a",
+        "plekken": [
+          "breinkrakers:bk-187",
+          "race:pool-264",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1023"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "20 percent of total cultivated land",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het ronde aandeel komt uit een oude publicatie zonder eenduidig peiljaar.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "fao.org vermeldt “20 percent of total cultivated land”.",
+      "explanation_en": "fao.org gives the figure as “20 percent of total cultivated land”."
+    },
+    {
+      "id": "oud-nr359",
+      "question_en": "How many kilograms of aluminium did a European passenger car contain on average in 2022?",
+      "question_nl": "Hoeveel kilogram aluminium zat er in 2022 gemiddeld in een Europese personenauto?",
+      "answer": 205,
+      "unit": "kilogram",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Aluminium voelt licht, maar al die velgen en motoronderdelen tellen op.",
+      "source_url": "https://en.wikipedia.org/wiki/Aluminium",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Europese studie vermeldt voor 2022 een nettogewicht van 205 kilogram per auto. (european-aluminium.eu)",
+      "herkomst": {
+        "catalog_id": "text-e9e693cab89d6443",
+        "plekken": [
+          "breinkrakers:bk-171",
+          "breinkrakers:bk-181",
+          "race:pool-043",
+          "vragen/vragen_review_compleet.xlsx#Vragen!356"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "205",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Aluminium voelt licht, maar al die velgen en motoronderdelen tellen op.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://european-aluminium.eu/wp-content/uploads/2023/05/2023_04_Aluminum-Content_Ducker-Study_EA-Public-Summary_190423.pdf#page=14",
+        "oud": {
+          "question_nl": "Hoeveel kilogram aluminium zit er ongeveer in een gemiddelde auto?",
+          "question_en": "How many kilograms of aluminium is there in an average car?",
+          "answer": 200,
+          "unit": "",
+          "evidence_nl": "Een gemiddelde nieuwe Europese auto bevatte in 2022 ongeveer 200 kilo aluminium."
+        }
+      },
+      "explanation_nl": "De Europese studie vermeldt voor 2022 een nettogewicht van 205 kilogram per auto. (european-aluminium.eu)",
+      "explanation_en": "The European study reports a net aluminium weight of 205 kg per car in 2022. (european-aluminium.eu)"
+    },
+    {
+      "id": "oud-nr363",
+      "question_en": "How many tonnes of copper were mined worldwide in 2023?",
+      "question_nl": "Hoeveel ton koper werd in 2023 wereldwijd uit mijnen gewonnen?",
+      "answer": 22000000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Een mondiale mijnopbrengst in tonnen heeft weinig herkenbare aanknopingspunten.",
+      "source_url": "https://smenet.blob.core.windows.net/smecms/sme/media/smeazurestorage/about%20sme/technical%20briefings/copper_critical_mineral-11-12-24.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Society for Mining, Metallurgy and Exploration vermeldt op basis van USGS 22 miljoen metrische ton mijnproductie in 2023.",
+      "herkomst": {
+        "catalog_id": "text-ee4c538a8fd19ea3",
+        "plekken": [
+          "race:pool-159",
+          "vragen/vragen_review_compleet.xlsx#Vragen!360"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "22 million metric tons",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een mondiale mijnopbrengst in tonnen heeft weinig herkenbare aanknopingspunten.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "smenet.blob.core.windows.net vermeldt “22 million metric tons”.",
+      "explanation_en": "smenet.blob.core.windows.net gives the figure as “22 million metric tons”."
+    },
+    {
+      "id": "oud-nr366",
+      "question_en": "How many employees worldwide work in agriculture?",
+      "question_nl": "Hoeveel werknemers werken wereldwijd in de landbouw?",
+      "answer": 1000000000,
+      "unit": "werknemers",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "Een rond miljard zonder peiljaar is te grof voor een exact antwoord.",
+      "source_url": "https://www.ilo.org/industries-and-sectors/agriculture-plantations-other-rural-sectors",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De ILO houdt ongeveer een miljard werkenden in de landbouw aan; het cijfer daalt.",
+      "herkomst": {
+        "catalog_id": "text-f891d5624571ea58",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!363"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "one billion people",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Een rond miljard zonder peiljaar is te grof voor een exact antwoord.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.fao.org/statistics/highlights-archive/highlights-detail/employment-indicators-2000-2023-%28july-2025-update%29/en"
+      },
+      "explanation_nl": "fao.org vermeldt “one billion people”.",
+      "explanation_en": "fao.org gives the figure as “one billion people”."
+    },
+    {
+      "id": "oud-nr1084",
+      "question_en": "How many tonnes of wheat were produced worldwide in 2023?",
+      "question_nl": "Hoeveel ton tarwe werd er in 2023 wereldwijd geproduceerd?",
+      "answer": 785000000,
+      "unit": "ton",
+      "category": "Landbouw en industrie",
+      "why_uncertain": "De databank toont geen direct controleerbaar tarwecijfer en de schaal is weinig aansprekend.",
+      "source_url": "https://www.fao.org/faostat/en/#data/QCL",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "FAOSTAT geeft de tarweproductie per jaar; rond de 785 miljoen ton.",
+      "herkomst": {
+        "catalog_id": "text-f8f66f9fdba4b323",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1030"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De databank toont geen direct controleerbaar tarwecijfer en de schaal is weinig aansprekend.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel ton tarwe werd wereldwijd geproduceerd in 2023?",
+          "question_en": "",
+          "answer": 785000000,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    }
+  ]
+}

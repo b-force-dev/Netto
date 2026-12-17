@@ -1,0 +1,715 @@
+{
+  "theme": "Spellen en speelgoed",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 36 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr482",
+      "question_en": "How many cards does a standard UNO deck contain?",
+      "question_nl": "Hoeveel kaarten bevat een standaard UNO-deck?",
+      "answer": 112,
+      "unit": "kaarten",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "dubbel met sport.json/uno-cards",
+      "source_url": "https://en.wikipedia.org/wiki/Uno_(card_game)",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een standaard UNO-spel bevat 112 kaarten.",
+      "herkomst": {
+        "catalog_id": "text-88a5158229449a61",
+        "plekken": [
+          "breinkrakers:bk-24",
+          "race:pool-070",
+          "vragen/vragen_review_compleet.xlsx#Vragen!473"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "112 cards",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "dubbel met sport.json/uno-cards",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “112 cards”.",
+      "explanation_en": "Wikipedia gives the figure as “112 cards”."
+    },
+    {
+      "id": "oud-nr1594",
+      "question_en": "How many rows of squares are on a standard Othello board?",
+      "question_nl": "Hoeveel rijen vakjes telt een standaard Othello-bord?",
+      "answer": 8,
+      "unit": "rijen",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "De bordmaat is een klein weetje zonder verrassing.",
+      "source_url": "https://en.wikipedia.org/wiki/Reversi",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het standaardbord heeft acht rijen van acht vakjes.",
+      "herkomst": {
+        "catalog_id": "text-8cf8b809a7672ddf",
+        "plekken": [
+          "connection:ea81e6ad-fb39-57e9-81c6-b9479844468c",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1473"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "8×8",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De bordmaat is een klein weetje zonder verrassing.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “8×8”.",
+      "explanation_en": "Wikipedia gives the figure as “8×8”."
+    },
+    {
+      "id": "oud-nr480",
+      "question_en": "How many numbered sections are on a dartboard?",
+      "question_nl": "Hoeveel genummerde vakken heeft een dartbord?",
+      "answer": 20,
+      "unit": "vakken",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "Wie het bord kent, kent het hoogste nummer en daarmee de uitkomst.",
+      "source_url": "https://en.wikipedia.org/wiki/Darts",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een dartbord heeft twintig genummerde vakken.",
+      "herkomst": {
+        "catalog_id": "text-a4d1597a5a9fc951",
+        "plekken": [
+          "library:c883a86b-b23a-53ff-84f8-d5a562c9b2c4",
+          "race:pool-090",
+          "vragen/vragen_review_compleet.xlsx#Vragen!471"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "20 numbered sections",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Wie het bord kent, kent het hoogste nummer en daarmee de uitkomst.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel genummerde scorevakken heeft een dartbord?",
+          "question_en": "How many numbered scoreboxes does a dart board have?",
+          "answer": 20,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Wikipedia vermeldt “20 numbered sections”.",
+      "explanation_en": "Wikipedia gives the figure as “20 numbered sections”."
+    },
+    {
+      "id": "oud-nr1331",
+      "question_en": "How many coloured squares are on a Rubik's Cube?",
+      "question_nl": "Hoeveel gekleurde vierkantjes zitten er op een Rubiks kubus?",
+      "answer": 54,
+      "unit": "vierkantjes",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "Dit vraagt alleen om het vermenigvuldigen van vlakken en vakjes.",
+      "source_url": "https://en.wikipedia.org/wiki/Rubik%27s_Cube",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Zes vlakken van negen vierkantjes: 54.",
+      "herkomst": {
+        "catalog_id": "text-a921b35bffbb2bdf",
+        "plekken": [
+          "library:8dd775da-caa0-5a68-8045-2f20e1424ea3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1237"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Dit vraagt alleen om het vermenigvuldigen van vlakken en vakjes.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr478",
+      "question_en": "How many Pokémon are in the first generation from Kanto?",
+      "question_nl": "Hoeveel Pokémon telt de eerste generatie uit Kanto?",
+      "answer": 151,
+      "unit": "Pokémon",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "Fans kennen de lijst uit hun hoofd en voor anderen is de grens willekeurig.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Generation I with 151 Pokémon refers to Red, Green, Blue, and Yellow; generation II with 100 Pokémon refers to Gold, Silver, and Crystal; generation III with 135 Pokémon refers to Ruby, Sapphire, FireRed, LeafGreen, and Emerald; generation IV with 107 Pokémon refers to Diamond, Pearl, Platinum, Hear",
+      "herkomst": {
+        "catalog_id": "text-a92ba02a6b371096",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!469"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "151 Pokémon",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Fans kennen de lijst uit hun hoofd en voor anderen is de grens willekeurig.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel Pokémon telt de eerste generatie, de Kanto Pokédex?",
+          "question_en": "How much Pokémon counts the first generation, the Kanto Pokédex?",
+          "answer": 151,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Wikipedia vermeldt “151 Pokémon”.",
+      "explanation_en": "Wikipedia gives the figure as “151 Pokémon”."
+    },
+    {
+      "id": "oud-nr479",
+      "question_en": "How many wooden settlement pieces does each player receive in the Catan base game?",
+      "question_nl": "Hoeveel houten dorpsstukken krijgt iedere speler in het basisspel Catan?",
+      "answer": 5,
+      "unit": "dorpen",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "Een klein aantal speelstukken uit de doos is puur spelkennis.",
+      "source_url": "https://www.catan.com/sites/default/files/2021-07/catan-25th-rules_eng-200313.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Iedere speler heeft vijf dorpsstukken; bij de opbouw worden daarvan twee op het bord gezet.",
+      "herkomst": {
+        "catalog_id": "text-aa8864e7b064d09d",
+        "plekken": [
+          "breinkrakers:bk-156",
+          "breinkrakers:bk-23",
+          "vragen/vragen_review_compleet.xlsx#Vragen!470"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "5 settlements",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Een klein aantal speelstukken uit de doos is puur spelkennis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "catan.com vermeldt “5 settlements”.",
+      "explanation_en": "catan.com gives the figure as “5 settlements”."
+    },
+    {
+      "id": "oud-nr1334",
+      "question_en": "How many cards does each player get at the start of UNO?",
+      "question_nl": "Hoeveel kaarten krijgt iedere speler bij de start van UNO?",
+      "answer": 7,
+      "unit": "kaarten",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "dubbel met spellen_speelgoed.json/uno-cards-per-player",
+      "source_url": "https://www.unorules.com/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Elke speler krijgt zeven kaarten.",
+      "herkomst": {
+        "catalog_id": "text-ab4e0274dcea46d2",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1240"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven cards",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "dubbel met spellen_speelgoed.json/uno-cards-per-player",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "unorules.com vermeldt “seven cards”.",
+      "explanation_en": "unorules.com gives the figure as “seven cards”."
+    },
+    {
+      "id": "oud-nr1338",
+      "question_en": "How many playing fields does a standard chess board have?",
+      "question_nl": "Hoeveel speelvelden heeft een standaard schaakbord?",
+      "answer": 64,
+      "unit": "velden",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "dubbel met spellen_speelgoed.json/chess-squares",
+      "source_url": "https://handbook.fide.com/chapter/E012023",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "2.1 The chessboard is composed of an 8 x 8 grid of 64 equal squares alternately light (the ‘white’ squares) and dark (the ‘black’ squares).",
+      "herkomst": {
+        "catalog_id": "text-aff7ddd6cded0e10",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1244"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "64 equal squares",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "dubbel met spellen_speelgoed.json/chess-squares",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "handbook.fide.com vermeldt “64 equal squares”.",
+      "explanation_en": "handbook.fide.com gives the figure as “64 equal squares”."
+    },
+    {
+      "id": "oud-nr1556",
+      "question_en": "How many faces does a regular tetrahedral die have?",
+      "question_nl": "Hoeveel zijvlakken heeft een regelmatige tetraëdrische dobbelsteen?",
+      "answer": 4,
+      "unit": "zijvlakken",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "De meetkundige naam geeft het aantal vlakken weg.",
+      "source_url": "https://en.wikipedia.org/wiki/Tetrahedron",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een tetraëder heeft vier zijvlakken.",
+      "herkomst": {
+        "catalog_id": "text-b2f498a6eace902e",
+        "plekken": [
+          "library:863f0da8-2baf-58d0-9179-67cb0e64c69c",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1412"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four triangular",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De meetkundige naam geeft het aantal vlakken weg.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “four triangular”.",
+      "explanation_en": "Wikipedia gives the figure as “four triangular”."
+    },
+    {
+      "id": "oud-nr485",
+      "question_en": "How many pieces does each player use in Mensch ärgere Dich nicht?",
+      "question_nl": "Met hoeveel pionnen speelt iedere speler bij Mens-erger-je-niet?",
+      "answer": 4,
+      "unit": "pionnen",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "De bron verwijst door en het kleine aantal pionnen vraagt alleen spelkennis.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mens_erger_je_niet",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Elke speler heeft vier pionnen.",
+      "herkomst": {
+        "catalog_id": "text-b9ea61817b815d0b",
+        "plekken": [
+          "race:pool-271",
+          "vragen/vragen_review_compleet.xlsx#Vragen!476"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De bron verwijst door en het kleine aantal pionnen vraagt alleen spelkennis.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel pionnen gebruikt iedere speler bij Mens-erger-je-niet?",
+          "question_en": "How many pawns does every player on Mens-erger-you-not use?",
+          "answer": 4,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr488",
+      "question_en": "How many dots are on a standard set of 28 dominoes?",
+      "question_nl": "Hoeveel stippen staan er in totaal op een standaard set van 28 dominostenen?",
+      "answer": 168,
+      "unit": "stippen",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "Het totaal is een rekensom over de mogelijke combinaties van ogen.",
+      "source_url": "https://en.wikipedia.org/wiki/Dominoes",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een dubbel-zes set van 28 stenen draagt in totaal 168 ogen.",
+      "herkomst": {
+        "catalog_id": "text-baa5a2d7b9314d12",
+        "plekken": [
+          "breinkrakers:bk-107",
+          "breinkrakers:bk-134",
+          "breinkrakers:bk-200",
+          "library:6551465a-7e7f-5d17-9807-a20e335aee9c",
+          "race:pool-099",
+          "vragen/vragen_review_compleet.xlsx#Vragen!479"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het totaal is een rekensom over de mogelijke combinaties van ogen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr1593",
+      "question_en": "How many cards belong to each suit in a standard 52-card French-suited deck, excluding jokers?",
+      "question_nl": "Hoeveel kaarten bevat iedere kleur in een standaardspel van 52 kaarten met Franse kleuren, zonder jokers?",
+      "answer": 13,
+      "unit": "kaarten",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "Het totaal delen door de vier kleuren levert direct het antwoord.",
+      "source_url": "https://en.wikipedia.org/wiki/Standard_52-card_deck",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Elke kleur heeft dertien kaarten: aas tot en met koning.",
+      "herkomst": {
+        "catalog_id": "text-bbc46e5364cc15f1",
+        "plekken": [
+          "connection:639386a1-5862-594d-b432-87c57f1f3b0f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1475"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "13 ranks",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het totaal delen door de vier kleuren levert direct het antwoord.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “13 ranks”.",
+      "explanation_en": "Wikipedia gives the figure as “13 ranks”."
+    },
+    {
+      "id": "oud-nr493",
+      "question_en": "How many spaces are around a standard Monopoly board?",
+      "question_nl": "Hoeveel vakken telt de rand van een standaard Monopoly-bord?",
+      "answer": 40,
+      "unit": "vakken",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "De bordrand is te reconstrueren, maar het totaal verrast weinig en is niet bevestigd.",
+      "source_url": "https://en.wikipedia.org/wiki/Monopoly_(game)",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een standaard Monopoly-bord telt veertig vakken.",
+      "herkomst": {
+        "catalog_id": "text-bdd149cdc99315f4",
+        "plekken": [
+          "race:pool-078",
+          "vragen/vragen_review_compleet.xlsx#Vragen!484"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bordrand is te reconstrueren, maar het totaal verrast weinig en is niet bevestigd.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr486",
+      "question_en": "How many cities does each player get at the start of Catan?",
+      "question_nl": "Hoeveel steden krijgt iedere speler bij de start van Catan?",
+      "answer": 4,
+      "unit": "steden",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "De voorraad speelstukken is iets anders dan het aantal gebouwde steden.",
+      "source_url": "https://nl.wikipedia.org/wiki/Catan",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Handelen met de bank\nBank (4:1): in zijn beurt, mag een speler 4 gelijke grondstoffen ruilen voor één naar keuze.",
+      "herkomst": {
+        "catalog_id": "text-c21e9a1a8e5119ae",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!477"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "4 cities",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De voorraad speelstukken is iets anders dan het aantal gebouwde steden.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.catan.com/sites/default/files/2021-07/catan-25th-rules_eng-200313.pdf"
+      },
+      "explanation_nl": "catan.com vermeldt “4 cities”.",
+      "explanation_en": "catan.com gives the figure as “4 cities”."
+    },
+    {
+      "id": "oud-nr1330",
+      "question_en": "How many studs are on top of a standard two-by-four LEGO brick?",
+      "question_nl": "Hoeveel noppen heeft een standaard LEGO-steen van twee bij vier aan de bovenkant?",
+      "answer": 8,
+      "unit": "noppen",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "De vermenigvuldiging staat al in de vraag.",
+      "source_url": "https://en.wikipedia.org/wiki/Lego",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een standaardsteen van twee bij vier heeft acht noppen.",
+      "herkomst": {
+        "catalog_id": "text-cd6baa5c2a79684b",
+        "plekken": [
+          "library:1da0a90b-facc-551e-b9f9-1001dde47c16",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1236"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De vermenigvuldiging staat al in de vraag.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr477",
+      "question_en": "How many Community Chest cards are in classic Monopoly?",
+      "question_nl": "Hoeveel Algemeen Fonds-kaarten zitten er in klassiek Monopoly?",
+      "answer": 16,
+      "unit": "kaarten",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "De uitgever kiest de stapelgrootte en de speler heeft weinig houvast.",
+      "source_url": "https://nl.wikipedia.org/wiki/Monopoly",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In Nederlandse versies van het spel zijn de 16 Kanskaarten vaak blauw en de 16 Algemeen fonds-kaarten roze.",
+      "herkomst": {
+        "catalog_id": "text-cec799bded30559e",
+        "plekken": [
+          "race:pool-274",
+          "vragen/vragen_review_compleet.xlsx#Vragen!468"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "16 Algemeen fonds-kaarten",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De uitgever kiest de stapelgrootte en de speler heeft weinig houvast.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel Algemeen Fonds-kaarten bevat een klassiek Monopoly-spel?",
+          "question_en": "How many General Fund cards does a classic Monopoly game contain?",
+          "answer": 16,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "nl.wikipedia.org vermeldt “16 Algemeen fonds-kaarten”.",
+      "explanation_en": "nl.wikipedia.org gives the figure as “16 Algemeen fonds-kaarten”."
+    },
+    {
+      "id": "oud-nr1336",
+      "question_en": "How many billion LEGO bricks have been produced worldwide since 1958?",
+      "question_nl": "Hoeveel miljard LEGO-steentjes zijn er sinds 1958 wereldwijd in totaal geproduceerd?",
+      "answer": 600,
+      "unit": "miljard steentjes",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "Het ronde cijfer uit 2015 gaat over alle onderdelen en verandert voortdurend.",
+      "source_url": "https://en.wikipedia.org/wiki/Lego",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het totaal aantal geproduceerde LEGO-steentjes loopt in de honderden miljarden en groeit elk jaar.",
+      "herkomst": {
+        "catalog_id": "text-d3679ff77daaaae2",
+        "plekken": [
+          "race:pool-118",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1242"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "600 billion Lego parts",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het ronde cijfer uit 2015 gaat over alle onderdelen en verandert voortdurend.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “600 billion Lego parts”.",
+      "explanation_en": "Wikipedia gives the figure as “600 billion Lego parts”."
+    },
+    {
+      "id": "oud-nr1559",
+      "question_en": "How many tiles are in a standard double-six domino set?",
+      "question_nl": "Hoeveel stenen bevat een standaard dubbelzes-dominospel?",
+      "answer": 28,
+      "unit": "stenen",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "Wie de combinaties kent kan ze tellen, maar er is weinig verrassing.",
+      "source_url": "https://en.wikipedia.org/wiki/Dominoes",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een dubbelzes-spel bevat achtentwintig stenen.",
+      "herkomst": {
+        "catalog_id": "text-d3aae9ed03de2aa5",
+        "plekken": [
+          "library:ca9d9970-d86c-503a-9f60-8bd2b32a584f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1435"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "28 tiles",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Wie de combinaties kent kan ze tellen, maar er is weinig verrassing.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “28 tiles”.",
+      "explanation_en": "Wikipedia gives the figure as “28 tiles”."
+    },
+    {
+      "id": "oud-nr1340",
+      "question_en": "How many squares does an eight-by-eight English draughts board have?",
+      "question_nl": "Hoeveel velden heeft een Engels dambord van acht bij acht?",
+      "answer": 64,
+      "unit": "velden",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "De vraag geeft beide factoren van de som al weg.",
+      "source_url": "https://en.wikipedia.org/wiki/Draughts",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een dambord van 8 bij 8 heeft 64 velden.",
+      "herkomst": {
+        "catalog_id": "text-e09222bf30056d0b",
+        "plekken": [
+          "breinkrakers:bk-76",
+          "race:pool-142",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1246"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel vakken bevat een standaard dambord?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "64 squares",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De vraag geeft beide factoren van de som al weg.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://wcdf.net/rules/rules_of_checkers_english.pdf#page=2",
+        "oud": {
+          "question_nl": "Hoeveel velden telt een Engels dambord van 8 bij 8?",
+          "question_en": "How many boxes does a standard checker board contain?",
+          "answer": 64,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "wcdf.net vermeldt “64 squares”.",
+      "explanation_en": "wcdf.net gives the figure as “64 squares”."
+    },
+    {
+      "id": "oud-nr1337",
+      "question_en": "How many pawns does each player have at the start of chess?",
+      "question_nl": "Hoeveel pionnen heeft iedere speler bij de start van schaken?",
+      "answer": 8,
+      "unit": "pionnen",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "De voorste rij op een schaakbord geeft het antwoord direct.",
+      "source_url": "https://en.wikipedia.org/wiki/Rules_of_chess",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bij schaken begint elke speler met acht pionnen.",
+      "herkomst": {
+        "catalog_id": "text-e1fcfb0292994071",
+        "plekken": [
+          "library:94d4c02a-97e4-59df-b772-4bf6b159f8bf",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1243"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "eight",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De voorste rij op een schaakbord geeft het antwoord direct.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “eight”.",
+      "explanation_en": "Wikipedia gives the figure as “eight”."
+    },
+    {
+      "id": "oud-nr75",
+      "question_en": "How many pieces does each player start with in international draughts?",
+      "question_nl": "Met hoeveel schijven begint elke speler bij internationaal dammen?",
+      "answer": 20,
+      "unit": "schijven",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "De beginopstelling is een vaste spelregel met weinig verrassing.",
+      "source_url": "https://nl.wikipedia.org/wiki/Dammen",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bij internationaal dammen begint elke speler met twintig schijven.",
+      "herkomst": {
+        "catalog_id": "text-e63a3d43d05214f0",
+        "plekken": [
+          "library:1661a4b1-d272-581b-8809-e9ede5b1a361",
+          "vragen/vragen_review_compleet.xlsx#Vragen!75"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "twintig schijven",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De beginopstelling is een vaste spelregel met weinig verrassing.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "nl.wikipedia.org vermeldt “twintig schijven”.",
+      "explanation_en": "nl.wikipedia.org gives the figure as “twintig schijven”."
+    },
+    {
+      "id": "oud-nr1335",
+      "question_en": "How many colors does a standard Rubiks cube have?",
+      "question_nl": "Hoeveel kleuren heeft een standaard Rubiks kubus?",
+      "answer": 6,
+      "unit": "kleuren",
+      "category": "Spellen en speelgoed",
+      "why_uncertain": "Het aantal kleuren volgt direct uit de vorm van de kubus.",
+      "source_url": "https://en.wikipedia.org/wiki/Rubik%27s_Cube",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een standaard Rubiks kubus heeft zes kleuren, één per zijvlak.",
+      "herkomst": {
+        "catalog_id": "text-eed7248ced282b21",
+        "plekken": [
+          "library:3a94b13e-8992-5f9d-8d2b-b8e88c490ad4",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1241"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het aantal kleuren volgt direct uit de vorm van de kubus.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    }
+  ]
+}
