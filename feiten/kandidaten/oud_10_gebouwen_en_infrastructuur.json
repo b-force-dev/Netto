@@ -27,14 +27,15 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Floor count 94 (+5 below ground)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Fysieke verdiepingen onderscheiden van het verdiepingsnummer.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many floors does One World Trade Center have?",
           "question_nl": "Hoeveel verdiepingen heeft One World Trade Center?",
           "answer": 104
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -99,9 +100,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "553.3-metre-high",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -128,17 +130,19 @@
       "explanation_nl": "De hoogste toren van De Zalmhaven meet 215 meter. (Wikipedia)",
       "explanation_en": "The tallest tower in De Zalmhaven measures 215 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "215 meter",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Deze specifieke Rotterdamse woontoren is te weinig bekend voor een schatting. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters high is the De Zalmhaven building in Rotterdam rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog is De Zalmhaven in Rotterdam?"
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -199,13 +203,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "approximately 91 steps",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many steps does the Mayapyramid El Castillo have per side?",
           "question_nl": "Hoeveel stappen telt de Mayapyramide El Castillo per zijde?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -233,9 +238,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "128 verdiepingen boven de grond",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -265,13 +271,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "37.9 km (23.5 mi) under the sea",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres long is the Eurotunnel between England and France under the sea (in tens of km)?",
           "question_nl": "Hoeveel kilometer van de Kanaaltunnel ligt onder zee?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -358,13 +365,15 @@
       "explanation_nl": "De brug telt zes rijstroken waarvan de verdeling per richting kan veranderen. (Wikipedia)",
       "explanation_en": "The bridge has six lanes and the directional split can change. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "6 lanes of US 101",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Waarde en vraag komen overeen.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het kleine aantal rijstroken is een verkeersdetail zonder verrassing. Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -400,7 +409,8 @@
           "question_en": "How many steps does the spiral staircase in the Statue of Liberty have to the crown?",
           "question_nl": "Hoeveel treden telt de wenteltrap in het Vrijheidsbeeld naar de kroon?",
           "answer": 354
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -435,7 +445,8 @@
         "oud": {
           "question_en": "How many meters high is the highest point of the Millauviaduct?",
           "question_nl": "Hoeveel meter hoog is het hoogste punt van het Millauviaduct?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -491,17 +502,19 @@
       "explanation_nl": "Het oorspronkelijke stelsel bestaat uit twaalf kolken in zes paren. (Wikipedia)",
       "explanation_en": "The original system has twelve chambers in six pairs. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "twelve locks (six pairs)",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Oorspronkelijk stelsel onderscheiden van de uitbreiding.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De indeling in sluiskolken vereist technische kennis van het oude stelsel. Oorspronkelijk stelsel onderscheiden van de uitbreiding.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
         "oud": {
           "question_en": "How many locks has the Panama Canal approximately (rounded to the nearest ten)?",
           "question_nl": "Hoeveel sluizen heeft het Panamakanaal?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -595,7 +608,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -630,7 +644,8 @@
         "oud": {
           "question_en": "How many meters high is Christ Redendor including pedestal rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog is het Christus Verlosser-beeld zonder sokkel?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -757,9 +772,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "828 meter",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -785,17 +801,19 @@
       "explanation_nl": "De gevel had drie rijen met elk tachtig bogen. (Wikipedia)",
       "explanation_en": "The façade had three rows of eighty arches each. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "drie rijen van 80 bogen",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Niet alle verdiepingen hadden bogen.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het precieze aantal bogen per rij is een detail van de gevelindeling. Niet alle verdiepingen hadden bogen.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://nl.wikipedia.org/wiki/Colosseum",
         "oud": {
           "question_en": "How many arc segments does the Colosseum have per floor?",
           "question_nl": "Hoeveel boogsegmenten telt het Colosseum per verdieping?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -940,16 +958,18 @@
       "explanation_nl": "De onderste laag telt zes bogen. (Wikipedia)",
       "explanation_en": "The lowest tier has six arches. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Lower (1st row) 6",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het kleine aantal bogen op één niveau vergt kennis van het bouwplan. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many arches are in the Pont du Gard's lowest tier?",
           "question_nl": "Hoeveel bogen heeft de Romeinse brug Pont du Gard in de onderste booglaag?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -1007,9 +1027,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "102 verdiepingen",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     }
   ]

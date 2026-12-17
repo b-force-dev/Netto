@@ -1,0 +1,1105 @@
+{
+  "theme": "Sport",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 15 (uit docs/audit/content_catalog.json); gecontroleerd op bron, formulering en spelplezier.",
+  "questions": [
+    {
+      "id": "oud-nr1370",
+      "question_en": "How many times did Uruguay win the FIFA World Cup football among the men?",
+      "question_nl": "Hoeveel keer won Uruguay de FIFA World Cup voetbal bij de mannen?",
+      "answer": 2,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "Zonder kennis van oude WK-edities blijft alleen een kleine gok over.",
+      "source_url": "https://en.wikipedia.org/wiki/Uruguay",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Geography\n\nWith 176,214 km2 (68,037 sq mi) of continental land and 125,436 km2 (48,431 sq mi) of territorial waters, Uruguay is the second-smallest sovereign nation in South America (after Suriname) and the third smallest territory (French Guiana is the smallest).",
+      "herkomst": {
+        "catalog_id": "text-0236b055dc444e56",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1276"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Zonder kennis van oude WK-edities blijft alleen een kleine gok over.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1200",
+      "question_en": "How many basketball players are on the field at the Dutch Korfball League?",
+      "question_nl": "Hoeveel korfbal-spelers staan er per team op het veld bij de Nederlandse Korfbal League?",
+      "answer": 8,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De teamindeling is een vaste korfbalregel.",
+      "source_url": "https://nl.wikipedia.org/wiki/Korfbal",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Daarnaast is er ook een variant ontwikkeld waarbij er in drietallen wordt gespeeld op een veld van 8 bij 16 meter met twee korven op 3 meter van de achterlijn.",
+      "herkomst": {
+        "catalog_id": "text-028a5c33b5be8c9d",
+        "plekken": [
+          "breinkrakers:bk-146",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1118"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "acht spelers: vier vrouwen en vier mannen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De Engelse zin noemt basketbal en de teamgrootte is een regelweetje.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "Een ploeg bestaat uit vier vrouwen en vier mannen. (nl.wikipedia.org)",
+      "explanation_en": "A team has four women and four men. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1350",
+      "question_en": "How many holes does a standard mini golf round usually have?",
+      "question_nl": "Hoeveel holes heeft een standaard minigolfronde meestal?",
+      "answer": 18,
+      "unit": "holes",
+      "category": "Sport",
+      "why_uncertain": "De lengte van een minigolfbaan varieert per locatie.",
+      "source_url": "https://en.wikipedia.org/wiki/Miniature_golf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Achttien holes is de gangbare baanlengte, maar geen voorschrift.",
+      "herkomst": {
+        "catalog_id": "text-0299dcc82637a194",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1256"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "18 strokes on 18 holes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een recordronde bewijst geen standaard.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron noemt een record op 18 holes. (en.wikipedia.org)",
+      "explanation_en": "The source describes a record over 18 holes. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr507",
+      "question_en": "How many players per water polo team are in the water?",
+      "question_nl": "Hoeveel spelers liggen per waterpoloteam in het water?",
+      "answer": 7,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "Je moet de teamgrootte uit het reglement kennen.",
+      "source_url": "https://en.wikipedia.org/wiki/Water_polo",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bij standaardwaterpolo bestaat een volledig team in het water uit zeven spelers, inclusief de keeper.",
+      "herkomst": {
+        "catalog_id": "text-02bcf49743bf04a8",
+        "plekken": [
+          "connection:8f5a1912-36b3-5a23-94f4-82e11fedb536",
+          "vragen/vragen_review_compleet.xlsx#Vragen!498"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "7 per side",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Je moet de teamgrootte uit het reglement kennen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Per ploeg spelen zes veldspelers en een keeper. (en.wikipedia.org)",
+      "explanation_en": "Each side fields six outfield players and one goalkeeper. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1395",
+      "question_en": "How many points is a maximum dart score with three arrows?",
+      "question_nl": "Hoeveel punten is een maximale dartscore met drie pijlen?",
+      "answer": 180,
+      "unit": "punten",
+      "category": "Sport",
+      "why_uncertain": "Wie de vakken kent, hoeft alleen te vermenigvuldigen.",
+      "source_url": "https://www.pdc.tv/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Drie keer triple twintig: 180.",
+      "herkomst": {
+        "catalog_id": "text-044ea28211388550",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1298"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "highest score possible with three darts is 180",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Wie de vakken kent, hoeft alleen te vermenigvuldigen.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Darts"
+      },
+      "explanation_nl": "Drie keer triple twintig levert 180 punten op. (en.wikipedia.org)",
+      "explanation_en": "Three treble twenties score 180 points. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1358",
+      "question_en": "How many times was New Zealand host to the Rugby World Cup among the men?",
+      "question_nl": "Hoeveel keer was Nieuw-Zeeland gastheer van de Rugby World Cup bij de mannen?",
+      "answer": 2,
+      "unit": "toernooien",
+      "category": "Sport",
+      "why_uncertain": "Het gastland per editie is een lijstje uit de rugbygeschiedenis.",
+      "source_url": "https://en.wikipedia.org/wiki/Rugby_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "%5B%5BWikipedia%3ATemplates+for+discussion%2FLog%2F2025+December+5%23Template%3ASeason+sidebar%5D%5D{{{CRITERION}}}\nThe Men's Rugby World Cup is a rugby union tournament contested every four years between the top international teams, the winners of which are recognized as the world champions of the",
+      "herkomst": {
+        "catalog_id": "text-0628d956650d38b0",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1264"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het gastland per editie is een lijstje uit de rugbygeschiedenis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1378",
+      "question_en": "What is the maximum width in metres of a football pitch for non-international matches?",
+      "question_nl": "Hoeveel meter breed mag een voetbalveld maximaal zijn buiten internationale wedstrijden?",
+      "answer": 90,
+      "unit": "meter",
+      "category": "Sport",
+      "why_uncertain": "De meeste velden zijn smaller dan het toegestane maximum.",
+      "source_url": "https://theifab.com/laws/latest/the-field-of-play/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Buiten internationale wedstrijden is de maximale breedte 90 meter; internationaal is het 75 meter.",
+      "herkomst": {
+        "catalog_id": "text-097445625fd6babf",
+        "plekken": [
+          "race:pool-243",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1282"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "maximum 90 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een veld is goed voor te stellen. De Engelse zin vroeg naar internationale wedstrijden.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel meter breed mag een voetbalveld maximaal zijn buiten internationale wedstrijden?",
+          "question_en": "How many meters wide can an international football field be?"
+        }
+      },
+      "explanation_nl": "IFAB staat voor de doellijn maximaal 90 meter toe buiten internationale wedstrijden. (theifab.com)",
+      "explanation_en": "IFAB allows a maximum goal line length of 90 metres for non-international matches. (theifab.com)"
+    },
+    {
+      "id": "oud-nr1349",
+      "question_en": "How many holes does a standard golf course have?",
+      "question_nl": "Hoeveel holes heeft een standaard golfbaan?",
+      "answer": 18,
+      "unit": "holes",
+      "category": "Sport",
+      "why_uncertain": "De lengte van een standaardronde is een vaste sportconventie.",
+      "source_url": "https://nl.wikipedia.org/wiki/Golfbaan",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een volledige golfbaan heeft 18 holes.",
+      "herkomst": {
+        "catalog_id": "text-0f1fda5b3f6b75bb",
+        "plekken": [
+          "breinkrakers:bk-15",
+          "race:pool-196",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1255"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "18 holes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De lengte van een standaardronde is een vaste sportconventie.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een volledige golfbaan heeft 18 holes. (nl.wikipedia.org)",
+      "explanation_en": "A full golf course has 18 holes. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1371",
+      "question_en": "How many times did Uruguay win the FIFA World Cup?",
+      "question_nl": "Hoeveel keer won Uruguay de FIFA World Cup?",
+      "answer": 2,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "Het aantal vroege WK-zeges van Uruguay is een geheugenfeit.",
+      "source_url": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Uruguay then took a 2–1 lead.",
+      "herkomst": {
+        "catalog_id": "text-142c4bbf95846246",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1277"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Herhaling van de eerste vraag in dit pakket.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1360",
+      "question_en": "How many times did Argentina win the FIFA World Cup with the men (2024)?",
+      "question_nl": "Hoeveel keer won Argentinië het WK voetbal bij de mannen, tot en met 2026?",
+      "answer": 3,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "Je moet de Argentijnse WK-zeges tellen.",
+      "source_url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The viewership of the 2018 World Cup was estimated to be 3.57 billion, close to half of the global population, while the engagement with the 2022 World Cup was estimated to be 5 billion, with about 1.5 billion people watching the final match.",
+      "herkomst": {
+        "catalog_id": "text-145f9d3dd8bfa2a1",
+        "plekken": [
+          "breinkrakers:bk-46",
+          "breinkrakers:bk-62",
+          "connection:4e7228cf-a657-5b3f-b745-bb5fa835d58a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1266"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Argentina 3 ( 1978 * , 1986 , 2022 )",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Kleine gok en uiteenlopende peildata.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Argentinië won in 1978, 1986 en 2022. (en.wikipedia.org)",
+      "explanation_en": "Argentina won in 1978, 1986 and 2022. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1387",
+      "question_en": "How many minutes of official playing time has an American football game in the NFL?",
+      "question_nl": "Hoeveel minuten officiële speeltijd heeft een Americanfootballwedstrijd in de NFL?",
+      "answer": 60,
+      "unit": "minuten",
+      "category": "Sport",
+      "why_uncertain": "De klok staat vaak stil en de gewone speelduur is een Amerikaanse spelregel.",
+      "source_url": "https://operations.nfl.com/the-rules/nfl-rulebook/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bestaande bron opgehaald; het antwoord staat op de pagina.",
+      "herkomst": {
+        "catalog_id": "text-1a24a9fbe38b421f",
+        "plekken": [
+          "breinkrakers:bk-93",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1291"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Zelfde vraag als de NFL-vraag verderop.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (operations.nfl.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (operations.nfl.com)"
+    },
+    {
+      "id": "oud-nr1379",
+      "question_en": "How many metres is the classic sprint distance in athletics?",
+      "question_nl": "Hoeveel meter is de klassieke sprintafstand in de atletiek?",
+      "answer": 100,
+      "unit": "meter",
+      "category": "Sport",
+      "why_uncertain": "Er zijn meerdere sprintafstanden zonder vaste betekenis van klassiek.",
+      "source_url": "https://worldathletics.org/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De klassieke sprintafstand is honderd meter.",
+      "herkomst": {
+        "catalog_id": "text-1ad82990bb1f5989",
+        "plekken": [
+          "breinkrakers:bk-117",
+          "library:b74a81c1-a288-599b-ad43-50dce3640b84",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1283"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "100 metres",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Er zijn meerdere sprintafstanden zonder vaste betekenis van klassiek.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron noemt de 100 meter als onderdeel. (worldathletics.org)",
+      "explanation_en": "The source lists the 100 metres as an event. (worldathletics.org)"
+    },
+    {
+      "id": "oud-nr1143",
+      "question_en": "How many Frisian eleven cities does the classic Eleven Cities Tour have?",
+      "question_nl": "Hoeveel Friese elfsteden telt de klassieke Elfstedentocht?",
+      "answer": 11,
+      "unit": "steden",
+      "category": "Sport",
+      "why_uncertain": "De naam Elfstedentocht verklapt de uitkomst.",
+      "source_url": "https://nl.wikipedia.org/wiki/Elfstedentocht",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Zie ook\nEerste Friese Schaatsmuseum\nElfstedenkruisje\nElfstedentocht (roeien)\nElfstedenpad (wandelroute Streekpad 19)\nElfstedenwandeltocht\n11stedenzwemtocht\nFietselfstedentocht\nKlûntocht (Carnaval)\nStepelfstedentocht\nTwaalfstedentocht\n\n\nExterne links\n\nWebsite van de vereniging De Friesche Elf Steden",
+      "herkomst": {
+        "catalog_id": "text-1e5961b41c4e4f70",
+        "plekken": [
+          "breinkrakers:bk-123",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1083"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De naam Elfstedentocht verklapt de uitkomst.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1346",
+      "question_en": "How many days is the Tour Down Under cycling?",
+      "question_nl": "Hoeveel dagen duurt de Tour Down Under wielrennen?",
+      "answer": 6,
+      "unit": "dagen",
+      "category": "Sport",
+      "why_uncertain": "De koersduur varieert per editie.",
+      "source_url": "https://nl.wikipedia.org/wiki/PDC_Pro_Tour_2026",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De tour bestaat uit 24 toernooien, verdeeld over 6 weekenden.",
+      "herkomst": {
+        "catalog_id": "text-23dc74782bcf07fa",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1252"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De opgegeven bron gaat over darts.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1233",
+      "question_en": "How many skating rinks of 400 meters has the Netherlands approximately (in dozens)?",
+      "question_nl": "Hoeveel schaatsbanen van 400 meter telt Nederland?",
+      "answer": 20,
+      "unit": "banen",
+      "category": "Sport",
+      "why_uncertain": "Het aantal kunstijsbanen is plaatselijke inventariskennis.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nederland",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De vijf grootste steden in Noord-Brabant vormen het samenwerkingsverband BrabantStad; met een verzorgingsgebied van 1,5 miljoen mensen en 20% van de industriële productie van Nederland, een andere belangrijke stedelijke regio.",
+      "herkomst": {
+        "catalog_id": "text-2531c1db9ee1fdeb",
+        "plekken": [
+          "breinkrakers:bk-134",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1144"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het aantal kunstijsbanen is plaatselijke inventariskennis.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr501",
+      "question_en": "How many red cards did Zinedine Zidane get in World Cup finals?",
+      "question_nl": "Hoeveel rode kaarten kreeg Zinedine Zidane in WK-finales?",
+      "answer": 1,
+      "unit": "kaarten",
+      "category": "Sport",
+      "why_uncertain": "De vraag doelt op één bekend incident en laat weinig te schatten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zin%C3%A9dine_Zidane",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het seizoen erna was Zidane weer een dragende factor voor de Bianconeri, en wist het wederom een landstitel te pakken en de Champions League finale te bereiken, ditmaal tegen Real Madrid (1-0 verlies).",
+      "herkomst": {
+        "catalog_id": "text-2f05288f73980050",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!492"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De vraag doelt op één bekend incident en laat weinig te schatten.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1344",
+      "question_en": "How many Copa América titles did Argentina win until 2024?",
+      "question_nl": "Hoeveel Copa América titels won Argentinië tot 2024?",
+      "answer": 16,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "De telling hangt af van het wel of niet meetellen van 2024.",
+      "source_url": "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The 2016 and 2024 tournaments both featured 16 teams, with six teams from CONCACAF in addition to the 10 from CONMEBOL.",
+      "herkomst": {
+        "catalog_id": "text-304667ee4e623f7e",
+        "plekken": [
+          "breinkrakers:bk-37",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1250"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Argentina (16 titles)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De telling hangt af van het wel of niet meetellen van 2024.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Argentinië bereikte met de zege in 2024 zestien titels. (en.wikipedia.org)",
+      "explanation_en": "Argentina reached 16 titles with its 2024 victory. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1380",
+      "question_en": "How many metres is a marathon exactly?",
+      "question_nl": "Hoeveel meter is een marathon exact?",
+      "answer": 42195,
+      "unit": "meter",
+      "category": "Sport",
+      "why_uncertain": "De meeste lopers kennen de kilometers beter dan de laatste meters.",
+      "source_url": "https://nl.wikipedia.org/wiki/Marathon_%28atletiek%29",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De marathon is een hardloopwedstrijd vanaf 1896, die sinds 1908 gelopen wordt over een afstand van 42,195 km.",
+      "herkomst": {
+        "catalog_id": "text-331cb753ad8b890c",
+        "plekken": [
+          "breinkrakers:bk-57",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1284"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "42,195 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkenbare afstand die ook recreatieve lopers kunnen benaderen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De marathonafstand is 42,195 kilometer, oftewel 42.195 meter. (nl.wikipedia.org)",
+      "explanation_en": "A marathon covers 42.195 kilometres, or 42,195 metres. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1341",
+      "question_en": "How many Australian Open singles titles had Novak Djokovic won by the end of 2024?",
+      "question_nl": "Hoeveel Australian Open-titels in het enkelspel had Djokovic eind 2024?",
+      "answer": 10,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "Zijn vele grandslamzeges zijn ongelijk over vier toernooien verdeeld.",
+      "source_url": "https://en.wikipedia.org/wiki/Novak_Djokovic",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Novak Djokovic had eind 2024 tien titels in het mannenenkelspel van de Australian Open.",
+      "herkomst": {
+        "catalog_id": "text-338d0fc7f6760163",
+        "plekken": [
+          "library:fcc0f68f-33c1-5aaa-aed4-cbcc1dbd1f81",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1247"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "record ten Australian Open titles",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De uitzonderlijke dominantie op één bekend toernooi verrast.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel Australian Open-titels in het enkelspel had Djokovic eind 2024?",
+          "question_en": "How many Australian Open singles titles had Djokovic won by 2024?"
+        }
+      },
+      "explanation_nl": "Djokovic won tien keer het enkelspel in Melbourne. (en.wikipedia.org)",
+      "explanation_en": "Djokovic won ten singles titles in Melbourne. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1365",
+      "question_en": "How many times did England win the FIFA World Cup?",
+      "question_nl": "Hoeveel keer won Engeland de FIFA World Cup?",
+      "answer": 1,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "Je weet van de Engelse wereldtitel of je gokt.",
+      "source_url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The viewership of the 2018 World Cup was estimated to be 3.57 billion, close to half of the global population, while the engagement with the 2022 World Cup was estimated to be 5 billion, with about 1.5 billion people watching the final match.",
+      "herkomst": {
+        "catalog_id": "text-364093569af3c7b0",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1271"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Je weet van de Engelse wereldtitel of je gokt.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1145",
+      "question_en": "How many goals did Robin van Persie score for the Netherlands?",
+      "question_nl": "Hoeveel doelpunten maakte Robin van Persie voor het Nederlands elftal?",
+      "answer": 50,
+      "unit": "doelpunten",
+      "category": "Sport",
+      "why_uncertain": "De verhouding tussen interlands en treffers is lastig te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Robin_van_Persie",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Van Persie recorded over 100 caps and scored 50 goals for the Netherlands (he was the nation's all-time top goalscorer until 2025).",
+      "herkomst": {
+        "catalog_id": "text-381808c6ee13244a",
+        "plekken": [
+          "race:pool-267",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1085"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Netherlands 102 ( 50 )",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De loopbaan van een bekende spits geeft houvast. Engelse afronding verwijderd.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel doelpunten maakte Robin van Persie voor het Nederlands elftal?",
+          "question_en": "How many NL goals did Robin van Persie complete for the Dutch Team in his career at dozens?"
+        }
+      },
+      "explanation_nl": "Van Persie scoorde 50 keer in 102 interlands. (en.wikipedia.org)",
+      "explanation_en": "Van Persie scored 50 goals in 102 international appearances. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1176",
+      "question_en": "How many times was the Elfstedentocht ice-skating race held in the 20th century?",
+      "question_nl": "Hoeveel keer is de Elfstedentocht in de 20e eeuw geschaatst?",
+      "answer": 15,
+      "unit": "tochten",
+      "category": "Sport",
+      "why_uncertain": "Zelfs in koude winters was het ijs niet overal sterk genoeg.",
+      "source_url": "https://nl.wikipedia.org/wiki/Elfstedentocht",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Sporthistoricus Jurryt van de Vooren lanceerde op 15 januari 2020 (de datum van oprichting in 1909 van de Koninklijke Vereniging De Friesche Elf Steden) in het Fries Scheepvaart Museum in Sneek de eerste \"Dag van de Elfstedentocht\", bedoeld om de herinnering aan de Elfstedentocht in leven te houden.",
+      "herkomst": {
+        "catalog_id": "text-3e854a0ab96a54f7",
+        "plekken": [
+          "breinkrakers:bk-36",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1101"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "vijftien officieel erkende Elfstedentochten van de 20e eeuw",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De zeldzaamheid van deze bekende tocht verrast.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel keer is de Elfstedentocht in de 20e eeuw geschaatst?",
+          "question_en": "How many times has the Elfstedentocht been skated in the 20th century?"
+        },
+        "alleen_nl": true
+      },
+      "explanation_nl": "In de twintigste eeuw kon de tocht maar vijftien keer doorgaan. (nl.wikipedia.org)",
+      "explanation_en": "The skating race could be held just 15 times in the 20th century. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1402",
+      "question_en": "How many players have a basketball team on the field per team?",
+      "question_nl": "Hoeveel spelers heeft een basketbalteam op het veld per ploeg?",
+      "answer": 5,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "Het aantal spelers per ploeg is een vaste spelregel.",
+      "source_url": "https://official.nba.com/rulebook/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Vijf spelers per ploeg.",
+      "herkomst": {
+        "catalog_id": "text-3efa4ac789889287",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1304"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het aantal spelers per ploeg is een vaste spelregel.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (official.nba.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (official.nba.com)"
+    },
+    {
+      "id": "oud-nr1399",
+      "question_en": "How many rings does the Olympic symbol have?",
+      "question_nl": "Hoeveel ringen heeft het Olympische symbool?",
+      "answer": 5,
+      "unit": "ringen",
+      "category": "Sport",
+      "why_uncertain": "Het logo is zo bekend dat er vrijwel niets te schatten valt.",
+      "source_url": "https://nl.wikipedia.org/wiki/Olympische_Spelen",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Artikel 8: Het symbool van de Olympische Spelen bestaat uit 5 met elkaar verbonden ringen in de kleuren (van links naar rechts) blauw, geel, zwart, groen en rood.",
+      "herkomst": {
+        "catalog_id": "text-42608b93d2203ad2",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1302"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "vijf ringen",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het logo is zo bekend dat er vrijwel niets te schatten valt.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Het symbool bestaat uit vijf ringen. (nl.wikipedia.org)",
+      "explanation_en": "The symbol consists of five rings. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1235",
+      "question_en": "How many players are on a Dutch basketball team on the field?",
+      "question_nl": "Hoeveel spelers zitten er in een Nederlands korfbalteam op het veld?",
+      "answer": 8,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De opstelling moet je kennen.",
+      "source_url": "https://www.knkv.nl/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een korfbalteam telt acht spelers op het veld.",
+      "herkomst": {
+        "catalog_id": "text-426dc86b58a12858",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1146"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Herhaling van de korfbalvraag en verkeerde sport in het Engels.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (knkv.nl)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (knkv.nl)"
+    },
+    {
+      "id": "oud-nr496",
+      "question_en": "How many meters is the distance from the Olympic men's horden sprint?",
+      "question_nl": "Hoeveel meter is de afstand van de Olympische mannen-hordensprint?",
+      "answer": 110,
+      "unit": "meter",
+      "category": "Sport",
+      "why_uncertain": "Het verschil tussen de sprint en de hordensprint is een reglementsfeit.",
+      "source_url": "https://en.wikipedia.org/wiki/110_metres_hurdles",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De olympische hordensprint voor mannen gaat over 110 meter.",
+      "herkomst": {
+        "catalog_id": "text-45e5b3997b10f139",
+        "plekken": [
+          "connection:82142cf5-0bed-50c1-9972-77ab19311b19",
+          "race:pool-102",
+          "vragen/vragen_review_compleet.xlsx#Vragen!487"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "110 metres hurdles",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het verschil tussen de sprint en de hordensprint is een reglementsfeit.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Mannen lopen de korte hordensprint over 110 meter. (en.wikipedia.org)",
+      "explanation_en": "Men race over 110 metres in the sprint hurdles. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1390",
+      "question_en": "How many minutes of official playing time does a rugbyunion match?",
+      "question_nl": "Hoeveel minuten officiële speeltijd heeft een rugbyunionwedstrijd?",
+      "answer": 80,
+      "unit": "minuten",
+      "category": "Sport",
+      "why_uncertain": "Het aantal minuten per helft is een vaste rugbyregel.",
+      "source_url": "https://en.wikipedia.org/wiki/Rugby_union",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een wedstrijd duurt tweemaal veertig minuten.",
+      "herkomst": {
+        "catalog_id": "text-4689ce551db6669e",
+        "plekken": [
+          "breinkrakers:bk-19",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1294"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "80 minutes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het aantal minuten per helft is een vaste rugbyregel.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De reguliere speeltijd is 80 minuten. (en.wikipedia.org)",
+      "explanation_en": "Regulation playing time is 80 minutes. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1362",
+      "question_en": "How many Copa América titles had Brazil won by the end of 2024?",
+      "question_nl": "Hoeveel Copa América-titels had Brazilië eind 2024 gewonnen?",
+      "answer": 9,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "De Braziliaanse erelijst op een regionaal toernooi is specialistische kennis.",
+      "source_url": "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Brazilië had eind 2024 negen titels gewonnen.",
+      "herkomst": {
+        "catalog_id": "text-4c77d9fb80b3d702",
+        "plekken": [
+          "library:2a2519d9-957e-5553-a23f-25454489550e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1268"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Brazil 9",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De Braziliaanse erelijst op een regionaal toernooi is specialistische kennis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Brazilië won de Copa América negen keer. (en.wikipedia.org)",
+      "explanation_en": "Brazil won the Copa América nine times. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr504",
+      "question_en": "How many players are on the basketball field at the same time?",
+      "question_nl": "Hoeveel spelers staan er tegelijk op het veld bij basketbal?",
+      "answer": 10,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "Wie de teamgrootte kent, hoeft die alleen te verdubbelen.",
+      "source_url": "https://en.wikipedia.org/wiki/Basketball",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Vijf spelers per team, samen tien op het veld.",
+      "herkomst": {
+        "catalog_id": "text-500e015ae3d910e4",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!495"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Wie de teamgrootte kent, hoeft die alleen te verdubbelen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1363",
+      "question_en": "How many times did Brazil win the FIFA World Cup football in the men (2024)?",
+      "question_nl": "Hoeveel keer won Brazilië het WK voetbal bij de mannen, tot en met 2026?",
+      "answer": 5,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "Dit is een korte opsomming van WK-zeges.",
+      "source_url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The viewership of the 2018 World Cup was estimated to be 3.57 billion, close to half of the global population, while the engagement with the 2022 World Cup was estimated to be 5 billion, with about 1.5 billion people watching the final match.",
+      "herkomst": {
+        "catalog_id": "text-505790a8cd757568",
+        "plekken": [
+          "breinkrakers:bk-124",
+          "connection:542e42d9-cd87-5c59-8e62-6399ed0f16ed",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1269"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Brazil (5 titles)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Verschillende peildata in de twee talen en een klein antwoord.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron vermeldt vijf Braziliaanse titels. (en.wikipedia.org)",
+      "explanation_en": "The source lists five titles for Brazil. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1343",
+      "question_en": "How many European Cup/Champions League titles had Real Madrid won by the end of 2024?",
+      "question_nl": "Hoeveel Europacup I- en Champions League-titels had Real Madrid eind 2024?",
+      "answer": 15,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "De vroege Europacups worden makkelijk vergeten naast recente zeges.",
+      "source_url": "https://en.wikipedia.org/wiki/Real_Madrid_CF",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Real Madrid had eind 2024 vijftien Europacup I- en Champions League-titels.",
+      "herkomst": {
+        "catalog_id": "text-51cdfcc0665e28b0",
+        "plekken": [
+          "library:499e8e0b-392e-5e25-a129-f47992c89b2e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1249"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "In 2024, they won a record-extending 15th Champions League title",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De lange dominantie van een bekende club is te schatten.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "In 2024 behaalde Real Madrid de vijftiende titel. (en.wikipedia.org)",
+      "explanation_en": "Real Madrid won its 15th title in 2024. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1384",
+      "question_en": "How many minutes is an official NBA basketball game?",
+      "question_nl": "Hoeveel minuten duurt een NBA-basketbalwedstrijd officieel?",
+      "answer": 48,
+      "unit": "minuten",
+      "category": "Sport",
+      "why_uncertain": "De lengte van de kwarten is een vaste Amerikaanse sportregel.",
+      "source_url": "https://official.nba.com/rulebook/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Vier kwarten van twaalf minuten: 48. Let op: duplicaat van vraag 1388.",
+      "herkomst": {
+        "catalog_id": "text-52d5a1e1bb12b391",
+        "plekken": [
+          "breinkrakers:bk-17",
+          "breinkrakers:bk-29",
+          "breinkrakers:bk-68",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1288"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De lengte van de kwarten is een vaste Amerikaanse sportregel.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (official.nba.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (official.nba.com)"
+    },
+    {
+      "id": "oud-nr1389",
+      "question_en": "How many minutes of official playing time has an NFL game?",
+      "question_nl": "Hoeveel minuten officiële speeltijd heeft een NFL-wedstrijd?",
+      "answer": 60,
+      "unit": "minuten",
+      "category": "Sport",
+      "why_uncertain": "De vele spelonderbrekingen verhullen de voorgeschreven speeltijd.",
+      "source_url": "https://operations.nfl.com/the-rules/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Vier kwarten van vijftien minuten.",
+      "herkomst": {
+        "catalog_id": "text-53475ad9a4f42f8f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1293"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "60 minutes in professional and college play",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Dubbele NFL-vraag en een buitenlandse spelregel.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/American_football"
+      },
+      "explanation_nl": "Een reguliere profwedstrijd telt 60 minuten speeltijd. (en.wikipedia.org)",
+      "explanation_en": "A professional game has 60 minutes of regulation play. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr78",
+      "question_en": "How many points is a try worth in rugby union?",
+      "question_nl": "Hoeveel punten heeft een try in rugby union?",
+      "answer": 5,
+      "unit": "punten",
+      "category": "Sport",
+      "why_uncertain": "De waarde van een try is een vaste puntentabel.",
+      "source_url": "https://nl.wikipedia.org/wiki/Rugby_union",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een try levert bij rugby union vijf punten op.",
+      "herkomst": {
+        "catalog_id": "text-53e3ec991791ef4e",
+        "plekken": [
+          "breinkrakers:bk-4",
+          "library:1a41aae5-6719-5a18-a99f-fb36f1a0ff71",
+          "race:pool-064",
+          "vragen/vragen_review_compleet.xlsx#Vragen!78"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "5 punten",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De waarde van een try is een vaste puntentabel.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een try levert vijf punten op. (nl.wikipedia.org)",
+      "explanation_en": "A try scores five points. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1342",
+      "question_en": "How many European Cup/Champions League titles had AC Milan won by the end of 2024?",
+      "question_nl": "Hoeveel Europacup I- en Champions League-titels had AC Milan eind 2024?",
+      "answer": 7,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "De historische erelijst van één club is vooral iets voor supporters.",
+      "source_url": "https://en.wikipedia.org/wiki/AC_Milan",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "AC Milan won tot en met 2024 zeven keer de Europacup I of Champions League.",
+      "herkomst": {
+        "catalog_id": "text-552001722e86ac8a",
+        "plekken": [
+          "library:365c13cd-b329-523c-8527-e4710b796815",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1248"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "UEFA Champions League 7",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De historische erelijst van één club is vooral iets voor supporters.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "AC Milan won de beker zeven keer. (en.wikipedia.org)",
+      "explanation_en": "AC Milan won the trophy seven times. (en.wikipedia.org)"
+    }
+  ]
+}

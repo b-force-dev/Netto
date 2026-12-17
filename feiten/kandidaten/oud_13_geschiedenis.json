@@ -1,0 +1,977 @@
+{
+  "theme": "Geschiedenis",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 13 (uit docs/audit/content_catalog.json); gecontroleerd op bron, formulering en spelplezier.",
+  "questions": [
+    {
+      "id": "oud-nr1055",
+      "question_en": "In what year was the Berlin Wall built?",
+      "question_nl": "In welk jaar werd de Berlijnse Muur gebouwd?",
+      "answer": 1961,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De bouw is te plaatsen tussen de Duitse deling en de val van de Muur.",
+      "source_url": "https://nl.wikipedia.org/wiki/Berlijnse_Muur",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Onder de Berlijnse Muur (Duits: Berliner Mauer) verstaat men de tot 100 meter brede constructie van opeenvolgende obstakels die van 13 augustus 1961 tot 9 november 1989 West-Berlijn geheel omringde.",
+      "herkomst": {
+        "catalog_id": "text-77697da15a0b19b8",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1003"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "13 augustus 1961",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De naoorlogse deling geeft een bruikbaar tijdsanker.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Op 13 augustus 1961 begon de afsluiting van West-Berlijn. (nl.wikipedia.org)",
+      "explanation_en": "West Berlin was sealed off on 13 August 1961. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1022",
+      "question_en": "How many tons of bombs were thrown to London during the Blitz?",
+      "question_nl": "Hoeveel ton bommen werd tijdens de Blitz op Londen afgeworpen?",
+      "answer": 18000,
+      "unit": "ton",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het gewicht per bom en het aantal vluchten zijn allebei onbekend.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Blitz",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De achttienduizend ton geldt voor Londen alleen; tellingen verschillen per periode.",
+      "herkomst": {
+        "catalog_id": "text-7772bc6be0dbe926",
+        "plekken": [
+          "breinkrakers:bk-106",
+          "breinkrakers:bk-94",
+          "race:pool-077",
+          "vragen/vragen_review_compleet.xlsx#Vragen!970"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "18.000 ton niet bevestigd voor Londen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr987",
+      "question_en": "How many Spartans defended Thermopylae according to the well-known historical tradition?",
+      "question_nl": "Hoeveel Spartanen verdedigden Thermopylae volgens de bekende historische overlevering?",
+      "answer": 300,
+      "unit": "Spartanen",
+      "category": "Geschiedenis",
+      "why_uncertain": "De beroemde overlevering maakt dit een geheugenvraag.",
+      "source_url": "https://nl.wikipedia.org/wiki/Slag_bij_Thermopylae_%28480_v.Chr.%29",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Hij en zijn 300 Spartanen zouden de pas blijven verdedigen zodat de Grieken konden vluchten.",
+      "herkomst": {
+        "catalog_id": "text-7979db3e39004987",
+        "plekken": [
+          "race:pool-185",
+          "vragen/vragen_review_compleet.xlsx#Vragen!937"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "300 Spartiaten",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De beroemde overlevering maakt dit een geheugenvraag.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Naast de 300 Spartanen vochten er andere Grieken mee. (nl.wikipedia.org)",
+      "explanation_en": "Other Greeks fought alongside the 300 Spartans. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1031",
+      "question_en": "What year did Apollo 11 land on the moon?",
+      "question_nl": "In welk jaar landde Apollo 11 op de maan?",
+      "answer": 1969,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De ruimtewedloop en de eerste satellieten helpen om de landing te plaatsen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Apollo_11",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Armstrong aangesteld als eerste maanwandelaar\nIn maart 1969 besloot NASA dat Armstrong de eerste mens op de Maan moest worden, deels omdat de leiding hem zag als iemand zonder een groot ego.",
+      "herkomst": {
+        "catalog_id": "text-79d64fdbff585977",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!979"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Maanlanding 20 juli 1969",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "dubbel met oud_22_sterrenkunde_ruimte.json/oud-nr1438",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De maanlander Eagle landde op 20 juli 1969. (nl.wikipedia.org)",
+      "explanation_en": "The lunar module Eagle landed on 20 July 1969. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1054",
+      "question_en": "In what year was the United States Declaration of Independence signed?",
+      "question_nl": "In welk jaar werd de Amerikaanse Onafhankelijkheidsverklaring ondertekend?",
+      "answer": 1776,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het Amerikaanse onafhankelijkheidsjaar is vooral een leerfeit.",
+      "source_url": "https://nl.wikipedia.org/wiki/Amerikaanse_Onafhankelijkheidsverklaring",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De verklaring werd door vertegenwoordigers van 12 van de toen 13 Amerikaanse kolonies aangenomen op 4 juli 1776.",
+      "herkomst": {
+        "catalog_id": "text-7a9f9e2cbc28b4b2",
+        "plekken": [
+          "breinkrakers:bk-71",
+          "library:2ccc2280-2e6a-5201-a730-0dadd81c6293",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1002"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het Amerikaanse onafhankelijkheidsjaar is vooral een leerfeit.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron plaatst het opstellen van de verklaring in 1776. (nl.wikipedia.org)",
+      "explanation_en": "The source dates the drafting of the declaration to 1776. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr990",
+      "question_en": "How many amendments does the US Constitution (including Bill of Rights in the first ten) contain?",
+      "question_nl": "Hoeveel amendementen bevat de Amerikaanse Grondwet (Bill of Rights meegerekend in de eerste tien)?",
+      "answer": 27,
+      "unit": "amendementen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Je moet de Amerikaanse grondwetswijzigingen kennen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Grondwet_van_de_Verenigde_Staten",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Sinds de inwerkingtreding van de Grondwet op 4 maart 1789 werden 27 amendementen aan de Grondwet toegevoegd, waaronder één amendement dat een vorig amendement herriep (in verband met de Drooglegging), om zo in te spelen op de veranderende noden in de samenleving sinds het einde van de 18e eeuw.",
+      "herkomst": {
+        "catalog_id": "text-7ba7d2e25bd816bd",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!940"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "27 amendementen",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "dubbel met oud_23_politiek_en_recht.json/oud-nr424",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Er zijn 27 amendementen aangenomen. (nl.wikipedia.org)",
+      "explanation_en": "A total of 27 amendments were ratified. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1044",
+      "question_en": "In what year did Ghana become the first African colony to become independent?",
+      "question_nl": "In welk jaar werd Ghana als eerste Afrikaanse kolonie onafhankelijk?",
+      "answer": 1957,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De vraag veronderstelt ten onrechte dat Ghana de eerste Afrikaanse kolonie was.",
+      "source_url": "https://nl.wikipedia.org/wiki/Ghana",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Geschiedenis\n\nHet huidige Ghana ontstond op 6 maart 1957 toen twee Britse kolonies Gold Coast (Britse Goudkust) en Brits-Togoland, die een jaar eerder waren samengevoegd, een onafhankelijk land vormden onder de naam Ghana.",
+      "herkomst": {
+        "catalog_id": "text-7fb101453492fd92",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!992"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De vraag veronderstelt ten onrechte dat Ghana de eerste Afrikaanse kolonie was.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron dateert het ontstaan van het huidige Ghana op 6 maart 1957. (nl.wikipedia.org)",
+      "explanation_en": "The source dates the formation of modern Ghana to 6 March 1957. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr316",
+      "question_en": "How many years did the Berlin Wall stand?",
+      "question_nl": "Hoeveel jaar bestond de Berlijnse Muur?",
+      "answer": 28,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De beelden van de val zijn bekender dan die van de bouw.",
+      "source_url": "https://nl.wikipedia.org/wiki/Berlijnse_Muur",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Val van de Muur in 1989\n\nHet duurde ruim 28 jaar voor de inwoners van Oost-Duitsland zich door de Muur niet meer lieten tegenhouden.",
+      "herkomst": {
+        "catalog_id": "text-80350669ce6f7a05",
+        "plekken": [
+          "race:pool-147",
+          "vragen/vragen_review_compleet.xlsx#Vragen!313"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "ruim 28 jaar",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De Engelse vraag vroeg niet duidelijk naar de duur.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel jaar bestond de Berlijnse Muur?",
+          "question_en": "How many years was the Berlin Wall?"
+        }
+      },
+      "explanation_nl": "Van augustus 1961 tot november 1989 stond de Muur ruim 28 jaar overeind. (nl.wikipedia.org)",
+      "explanation_en": "The Wall stood for just over 28 years, from August 1961 to November 1989. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr317",
+      "question_en": "How many years did the Hundred Years War actually last?",
+      "question_nl": "Hoeveel jaar duurde de Honderdjarige Oorlog daadwerkelijk?",
+      "answer": 116,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De naam verbergt de extra jaren.",
+      "source_url": "https://nl.wikipedia.org/wiki/Honderdjarige_Oorlog",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De oorlog\nHet conflict duurde 116 jaar, onderbroken door verscheidene periodes van vrede, voordat het uiteindelijk eindigde door het verdrijven van de Plantagenets uit Frankrijk (behalve uit Calais).",
+      "herkomst": {
+        "catalog_id": "text-80e9687ebd0a063f",
+        "plekken": [
+          "library:4423e148-042d-5a1a-a5b1-36d464f1a2a5",
+          "race:pool-195",
+          "vragen/vragen_review_compleet.xlsx#Vragen!314"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "116 jaar",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_12_geschiedenis.json/oud-nr1000",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Het conflict duurde 116 jaar. (nl.wikipedia.org)",
+      "explanation_en": "The conflict lasted 116 years. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1010",
+      "question_en": "How many people visited the 1893 World's Fair in Chicago?",
+      "question_nl": "Hoeveel mensen bezochten de Wereldtentoonstelling van 1893 in Chicago?",
+      "answer": 27500000,
+      "unit": "bezoekers",
+      "category": "Geschiedenis",
+      "why_uncertain": "Bezoeken en unieke bezoekers zijn lastig uit elkaar te houden.",
+      "source_url": "https://en.wikipedia.org/wiki/World%27s_Columbian_Exposition",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De tentoonstelling in Chicago trok ongeveer 27,5 miljoen bezoekers.",
+      "herkomst": {
+        "catalog_id": "text-834911001d5599d7",
+        "plekken": [
+          "race:pool-204",
+          "vragen/vragen_review_compleet.xlsx#Vragen!958"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "27.500.000 niet bevestigd.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr314",
+      "question_en": "How many pharaohs had the three great pyramids of Giza as their patron?",
+      "question_nl": "Hoeveel farao’s hadden de drie grote piramides van Gizeh als opdrachtgever?",
+      "answer": 3,
+      "unit": "farao’s",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het aantal piramides verklapt de bedoelde uitkomst.",
+      "source_url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Cheops, Chefren en Mykerinos gaven elk opdracht tot een van de drie piramides.",
+      "herkomst": {
+        "catalog_id": "text-83d67df08ef76dbd",
+        "plekken": [
+          "race:pool-232",
+          "vragen/vragen_review_compleet.xlsx#Vragen!311"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De drie piramides suggereren het antwoord al. De bron bevestigt geen aantal opdrachtgevers.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr998",
+      "question_en": "How many years did the Biafra war last?",
+      "question_nl": "Hoeveel jaar duurde de Biafra-oorlog?",
+      "answer": 3,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Zonder kennis van de Nigeriaanse burgeroorlog blijft het een kleine gok.",
+      "source_url": "https://en.wikipedia.org/wiki/Nigerian_Civil_War",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Biafra-oorlog duurde van 1967 tot 1970.",
+      "herkomst": {
+        "catalog_id": "text-89f1e5417213ef7a",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!947"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Zonder kennis van de Nigeriaanse burgeroorlog blijft het een kleine gok.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1013",
+      "question_en": "What number US president was Joe Biden?",
+      "question_nl": "De hoeveelste president van de Verenigde Staten was Joe Biden?",
+      "answer": 46,
+      "unit": "rangnummer",
+      "category": "Geschiedenis",
+      "why_uncertain": "Je moet de Amerikaanse presidentenreeks kennen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Joe_Biden",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Joe Biden was van 2021 tot 2025 de 46e president van de Verenigde Staten.",
+      "herkomst": {
+        "catalog_id": "text-8dd8a557b4fa334c",
+        "plekken": [
+          "library:cf4d28b4-2595-5ec9-943b-04ed764133c9",
+          "race:pool-257",
+          "vragen/vragen_review_compleet.xlsx#Vragen!961"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "46e president",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Je moet de Amerikaanse presidentenreeks kennen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Biden trad aan als 46e president. (nl.wikipedia.org)",
+      "explanation_en": "Biden took office as the 46th president. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1003",
+      "question_en": "How many years did Cleopatra VII reign?",
+      "question_nl": "Hoeveel jaar regeerde Cleopatra VII?",
+      "answer": 21,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Cleopatra is beroemd, maar haar leeftijd bij haar aantreden veel minder.",
+      "source_url": "https://en.wikipedia.org/wiki/Cleopatra",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Cleopatra had Caesarion enter into the ranks of the ephebi, which, along with reliefs on a stele from Koptos dated 21 September 31 BC, demonstrated that Cleopatra was now grooming her son to become the sole ruler of Egypt.",
+      "herkomst": {
+        "catalog_id": "text-8eac30c57d7e4403",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!951"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "51–30 BC (21 years)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De Engelse afrondingsinstructie botste met de bron.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel jaar regeerde Cleopatra VII?",
+          "question_en": "How many years did Cleopatra VII govern approximately (finished in tens of years)?"
+        }
+      },
+      "explanation_nl": "Cleopatra VII regeerde van 51 tot 30 v.Chr., een periode van 21 jaar. (en.wikipedia.org)",
+      "explanation_en": "Cleopatra VII reigned for 21 years, from 51 to 30 BC. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr334",
+      "question_en": "How many soldiers fought around during the Battle of Gettysburg?",
+      "question_nl": "Hoeveel soldaten vochten tijdens de Slag om Gettysburg ongeveer mee?",
+      "answer": 165000,
+      "unit": "soldaten",
+      "category": "Geschiedenis",
+      "why_uncertain": "De omvang van twee Amerikaanse legers is zonder context moeilijk te ramen.",
+      "source_url": "https://www.nps.gov/gett/learn/historyculture/index.htm",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bij Gettysburg vochten ongeveer 165.000 soldaten.",
+      "herkomst": {
+        "catalog_id": "text-8f0bbe8990459188",
+        "plekken": [
+          "race:pool-032",
+          "vragen/vragen_review_compleet.xlsx#Vragen!331"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "165.000 niet aangetroffen op de opgegeven pagina.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nps.gov)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nps.gov)"
+    },
+    {
+      "id": "oud-nr1033",
+      "question_en": "In what year did Japan attack the US naval base at Pearl Harbor?",
+      "question_nl": "In welk jaar viel Japan de Amerikaanse vlootbasis Pearl Harbor aan?",
+      "answer": 1941,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Dit vraagt naar een specifieke datum uit de oorlogsgeschiedenis.",
+      "source_url": "https://nl.wikipedia.org/wiki/Aanval_op_Pearl_Harbor",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De aanval op Pearl Harbor was een verrassingsaanval door de Japanse Keizerlijke Marine op de Amerikaanse vlootbasis op 7 december 1941.",
+      "herkomst": {
+        "catalog_id": "text-92a72cad2270acf9",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!981"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "7 december 1941",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Dit vraagt naar een specifieke datum uit de oorlogsgeschiedenis.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "In welk jaar viel Japan de Amerikaanse vlootbasis Pearl Harbor aan?",
+          "question_en": ""
+        }
+      },
+      "explanation_nl": "De aanval vond plaats op 7 december 1941. (nl.wikipedia.org)",
+      "explanation_en": "The attack took place on 7 December 1941. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1021",
+      "question_en": "How many states does the United States have?",
+      "question_nl": "Hoeveel staten telt de Verenigde Staten?",
+      "answer": 50,
+      "unit": "staten",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het aantal staten is een vast aardrijkskundig weetje.",
+      "source_url": "https://nl.wikipedia.org/wiki/Verenigde_Staten",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Verenigde Staten (VS), officieel de Verenigde Staten van Amerika (Engels: United States of America, USA of US, vaak totum pro parte Amerika, America genoemd), is een federatie van 50 staten, verschillende overzeese territoria en het District of Columbia, grotendeels in Noord-Amerika gelegen.",
+      "herkomst": {
+        "catalog_id": "text-968dbc5bc988a16a",
+        "plekken": [
+          "breinkrakers:bk-125",
+          "vragen/vragen_review_compleet.xlsx#Vragen!969"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "50 staten",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het aantal staten is een vast aardrijkskundig weetje.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De VS bestaan uit 50 staten. (nl.wikipedia.org)",
+      "explanation_en": "The US comprises 50 states. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr996",
+      "question_en": "How many years did the American Civil War last?",
+      "question_nl": "Hoeveel jaar duurde de Amerikaanse Burgeroorlog?",
+      "answer": 4,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Zonder de twee jaartallen is de duur een kleine gok.",
+      "source_url": "https://www.nps.gov/civilwar/facts.htm",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Amerikaanse Burgeroorlog duurde van 1861 tot 1865.",
+      "herkomst": {
+        "catalog_id": "text-971ad50cbaeb815a",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!945"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Zonder de twee jaartallen is de duur een kleine gok.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nps.gov)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nps.gov)"
+    },
+    {
+      "id": "oud-nr1020",
+      "question_en": "How many soldiers were in Wellington’s Allied army at Waterloo?",
+      "question_nl": "Hoeveel soldaten telde Wellingtons geallieerde leger bij Waterloo?",
+      "answer": 68000,
+      "unit": "soldaten",
+      "category": "Geschiedenis",
+      "why_uncertain": "De Pruisische versterkingen maken het lastig om Wellingtons eigen leger af te bakenen.",
+      "source_url": "http://web.archive.org/web/20260812125235/https://www.britannica.com/event/Battle-of-Waterloo",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Fought near Waterloo village, Belgium, it pitted Napoleon’s 72,000 French troops against the duke of Wellington ’s army of 68,000 (British, Dutch, Belgian, and German soldiers) aided by 45,000 Prussians under Gebhard Leberecht von Blücher .",
+      "herkomst": {
+        "catalog_id": "text-9a6fa3f4b5b443f9",
+        "plekken": [
+          "breinkrakers:bk-144",
+          "breinkrakers:bk-168",
+          "breinkrakers:bk-169",
+          "breinkrakers:bk-184",
+          "race:pool-080",
+          "vragen/vragen_review_compleet.xlsx#Vragen!968"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "army of 68,000",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekende veldslag met een voorstelbare schaal, hulpwoord verwijderd.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel soldaten telde het Brits-geallieerde leger van Wellington bij Waterloo ongeveer?",
+          "question_en": "Approximately how many soldiers were in Wellington's Anglo-Allied army at Waterloo?"
+        }
+      },
+      "explanation_nl": "Britannica noemt 68.000 soldaten onder Wellington, exclusief de Pruisische versterkingen. (web.archive.org)",
+      "explanation_en": "Britannica puts Wellington’s army at 68,000, excluding Prussian reinforcements. (web.archive.org)"
+    },
+    {
+      "id": "oud-nr304",
+      "question_en": "In what year did an expedition first reach the South Pole?",
+      "question_nl": "In welk jaar bereikte een expeditie voor het eerst de Zuidpool?",
+      "answer": 1911,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De uitrusting van de poolreizigers geeft een aanwijzing voor het tijdperk.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zuidpool",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Eerste mensen op de zuidpool\nDe eerste mensen die de geografische zuidpool bereikten, waren de Noor Roald Amundsen en diens ploeg op 14 december 1911.",
+      "herkomst": {
+        "catalog_id": "text-9e4d5aaa7bc0d826",
+        "plekken": [
+          "race:pool-202",
+          "vragen/vragen_review_compleet.xlsx#Vragen!301"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "14 december 1911",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een herkenbare mijlpaal in de ontdekkingsreizen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Roald Amundsen en zijn ploeg bereikten de Zuidpool op 14 december 1911. (nl.wikipedia.org)",
+      "explanation_en": "Roald Amundsen and his team reached the South Pole on 14 December 1911. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr39",
+      "question_en": "How many men signed the American Declaration of Independence?",
+      "question_nl": "Hoeveel mannen ondertekenden de Amerikaanse Onafhankelijkheidsverklaring?",
+      "answer": 56,
+      "unit": "ondertekenaars",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het aantal afgevaardigden per kolonie is onbekend.",
+      "source_url": "https://nl.wikipedia.org/wiki/Amerikaanse_Onafhankelijkheidsverklaring",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Ondertekenaars\nHier de 56 ondertekenaars die hun staat vertegenwoordigden: (van het Noorden naar het Zuiden)\n\n\nVaria\nThomas Jefferson schreef de onafhankelijkheidsverklaring op papier met het watermerk LvG, de initialen van de Veluwse papiermaker Lubbert van Gerrevink, eigenaar van molens bij Vaasse",
+      "herkomst": {
+        "catalog_id": "text-9f741217b25649c9",
+        "plekken": [
+          "breinkrakers:bk-34",
+          "race:pool-081",
+          "vragen/vragen_review_compleet.xlsx#Vragen!40"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "56 handtekeningen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het aantal afgevaardigden per kolonie is onbekend.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Er staan 56 handtekeningen onder de verklaring. (nl.wikipedia.org)",
+      "explanation_en": "The declaration bears 56 signatures. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1037",
+      "question_en": "In what year did the Western Roman Empire fall?",
+      "question_nl": "In welk jaar viel het West-Romeinse Rijk?",
+      "answer": 476,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het conventionele eindjaar van een rijk moet je kennen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Romeinse_Rijk",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het West-Romeinse Rijk bleef nog bestaan tot 476, toen de 'barbaarse' generaal in Romeinse dienst Odoaker de laatste West-Romeinse keizer afzette en zichzelf tot koning van het toenmalige Italia (wat grotendeels overeenkomt met de moderne staat Italië) liet uitroepen.",
+      "herkomst": {
+        "catalog_id": "text-a265d7f21163623a",
+        "plekken": [
+          "library:62eafff9-a80f-5eb2-ba35-bdd40fce2af7",
+          "race:pool-103",
+          "vragen/vragen_review_compleet.xlsx#Vragen!985"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "tot 476",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het conventionele eindjaar van een rijk moet je kennen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Het afzetten van de keizer in 476 geldt als eindpunt. (nl.wikipedia.org)",
+      "explanation_en": "The emperor’s deposition in 476 is the conventional endpoint. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1046",
+      "question_en": "In what year did Kenya become independent of Britain?",
+      "question_nl": "In welk jaar werd Kenia onafhankelijk van Groot-Brittannië?",
+      "answer": 1963,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De Afrikaanse onafhankelijkheidsgolf levert geen specifiek Keniaans jaartal op.",
+      "source_url": "https://nl.wikipedia.org/wiki/Kenia",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Op 12 december 1963 werd Kenia een onafhankelijke monarchie, met de Britse koningin als staatshoofd en Jomo Kenyatta als premier.",
+      "herkomst": {
+        "catalog_id": "text-a401cbdab93648a9",
+        "plekken": [
+          "race:pool-157",
+          "vragen/vragen_review_compleet.xlsx#Vragen!994"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12 december 1963",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De Afrikaanse onafhankelijkheidsgolf levert geen specifiek Keniaans jaartal op.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Kenia werd op 12 december 1963 onafhankelijk. (nl.wikipedia.org)",
+      "explanation_en": "Kenya gained independence on 12 December 1963. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1039",
+      "question_en": "In what year did Bolivia gain independence from Spain?",
+      "question_nl": "In welk jaar werd Bolivia onafhankelijk van Spanje?",
+      "answer": 1825,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het precieze jaar binnen de Zuid-Amerikaanse onafhankelijkheidsoorlogen is een leerfeit.",
+      "source_url": "https://nl.wikipedia.org/wiki/Bolivia",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bolivia werd op 6 augustus 1825 onafhankelijk.",
+      "herkomst": {
+        "catalog_id": "text-a43188ad561bf373",
+        "plekken": [
+          "breinkrakers:bk-116",
+          "race:pool-139",
+          "vragen/vragen_review_compleet.xlsx#Vragen!987"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1825 (onafhankelijkheid)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het precieze jaar binnen de Zuid-Amerikaanse onafhankelijkheidsoorlogen is een leerfeit.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Bolivia werd in 1825 onafhankelijk. (nl.wikipedia.org)",
+      "explanation_en": "Bolivia became independent in 1825. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1027",
+      "question_en": "What year did the Korean war start?",
+      "question_nl": "In welk jaar begon de Koreaanse oorlog?",
+      "answer": 1950,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De exacte start van de Koreaanse Oorlog is een schoolfeit.",
+      "source_url": "https://nl.wikipedia.org/wiki/Koreaanse_Oorlog",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De oorlog begon in 1950 en duurde tot 1953.",
+      "herkomst": {
+        "catalog_id": "text-a6af0e31255f0ea2",
+        "plekken": [
+          "breinkrakers:bk-36",
+          "breinkrakers:bk-60",
+          "breinkrakers:bk-88",
+          "breinkrakers:bk-96",
+          "library:7ca5cfd9-363c-595d-a01a-f39f755340a8",
+          "vragen/vragen_review_compleet.xlsx#Vragen!975"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "25 juni 1950",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De exacte start van de Koreaanse Oorlog is een schoolfeit.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oorlog begon op 25 juni 1950. (nl.wikipedia.org)",
+      "explanation_en": "The war began on 25 June 1950. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1006",
+      "question_en": "How many kilometres long was the historic Silk Road about?",
+      "question_nl": "Hoeveel kilometer lang was de historische Zijderoute ongeveer?",
+      "answer": 7000,
+      "unit": "kilometer",
+      "category": "Geschiedenis",
+      "why_uncertain": "De Zijderoute bestond uit meerdere trajecten.",
+      "source_url": "https://en.wikipedia.org/wiki/Silk_Road",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De zevenduizend kilometer is een gangbare schatting; de route had geen vaste lengte.",
+      "herkomst": {
+        "catalog_id": "text-ab5c5c354ca3c268",
+        "plekken": [
+          "race:pool-095",
+          "vragen/vragen_review_compleet.xlsx#Vragen!954"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen vaste lengte en een te ronde schatting.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr332",
+      "question_en": "How many soldiers did Napoleon's army count during the invasion of Russia?",
+      "question_nl": "Hoeveel soldaten telde het leger van Napoleon tijdens de invasie van Rusland?",
+      "answer": 600000,
+      "unit": "soldaten",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het aantal hangt af van de meegetelde legeronderdelen.",
+      "source_url": "https://en.wikipedia.org/wiki/French_invasion_of_Russia",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Grande Armee telde bij de inval ongeveer 600.000 man.",
+      "herkomst": {
+        "catalog_id": "text-acf72ddb24ddc4e6",
+        "plekken": [
+          "race:pool-016",
+          "vragen/vragen_review_compleet.xlsx#Vragen!329"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De ondergrens is geen exact totaal.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron geeft een bereik van 600.000 tot 685.000. (en.wikipedia.org)",
+      "explanation_en": "The source gives a range of 600,000 to 685,000. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1034",
+      "question_en": "In what year did the Berlin Wall fall?",
+      "question_nl": "In welk jaar viel de Berlijnse Muur?",
+      "answer": 1989,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De val en de Duitse hereniging zijn makkelijk te verwarren.",
+      "source_url": "https://nl.wikipedia.org/wiki/Berlijnse_Muur",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Onder de Berlijnse Muur (Duits: Berliner Mauer) verstaat men de tot 100 meter brede constructie van opeenvolgende obstakels die van 13 augustus 1961 tot 9 november 1989 West-Berlijn geheel omringde.",
+      "herkomst": {
+        "catalog_id": "text-b4c68cfb72ebe3bc",
+        "plekken": [
+          "breinkrakers:bk-87",
+          "vragen/vragen_review_compleet.xlsx#Vragen!982"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "9 november 1989",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekend omslagpunt dat je aan de hereniging kunt koppelen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De grens ging op 9 november 1989 open. (nl.wikipedia.org)",
+      "explanation_en": "The border opened on 9 November 1989. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr327",
+      "question_en": "How many ships did the Allied landing support in Normandy?",
+      "question_nl": "Hoeveel schepen ondersteunden de geallieerde landing in Normandië?",
+      "answer": 6000,
+      "unit": "schepen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Landingsvaartuigen maken een groot verschil voor de vlootomvang.",
+      "source_url": "https://en.wikipedia.org/wiki/Normandy_landings",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Ongeveer 7000 vaartuigen namen deel, waarvan een deel landingsvaartuigen. Zesduizend is een gangbare afronding, geen vaststaand getal.",
+      "herkomst": {
+        "catalog_id": "text-bc081e8ec1adb7f9",
+        "plekken": [
+          "breinkrakers:bk-63",
+          "race:pool-025",
+          "vragen/vragen_review_compleet.xlsx#Vragen!324"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "6.000 is een niet onderbouwde afronding.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1149",
+      "question_en": "How many Dutch kings were called Willem before Willem-Alexander?",
+      "question_nl": "Hoeveel Nederlandse koningen droegen de naam Willem vóór Willem-Alexander?",
+      "answer": 3,
+      "unit": "koningen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het is een korte opsomming van Nederlandse vorsten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Willem-Alexander_der_Nederlanden",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Om die reden groeide hij op met alleen naar de radio te luisteren, voornamelijk naar de Nederlandse publieke zender Hilversum 3; de popzender.",
+      "herkomst": {
+        "catalog_id": "text-bf56fffcde6908fd",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1088"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het is een korte opsomming van Nederlandse vorsten.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr988",
+      "question_en": "How many wonders of the Old World were in Asia or North Africa together?",
+      "question_nl": "Hoeveel Wonderen van de Oude Wereld lagen in Azië of Noord-Afrika samen?",
+      "answer": 5,
+      "unit": "wereldwonderen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Je moet alle locaties uit het hoofd opnoemen.",
+      "source_url": "https://en.wikipedia.org/wiki/Seven_Wonders_of_the_Ancient_World",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het zijn er vijf, niet vier: de piramide van Gizeh en de vuurtoren van Alexandrie in Noord-Afrika, en de hangende tuinen, de Artemistempel en het mausoleum van Halicarnassus in Azie. Alleen Rhodos en Olympia lagen in Europa.",
+      "herkomst": {
+        "catalog_id": "text-c1414802e481c5c9",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!938"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was 4. Vijf van de zeven wereldwonderen lagen in Azie of Noord-Afrika."
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Je moet alle locaties uit het hoofd opnoemen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    }
+  ]
+}

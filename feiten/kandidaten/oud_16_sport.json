@@ -1,0 +1,1097 @@
+{
+  "theme": "Sport",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 16 (uit docs/audit/content_catalog.json); gecontroleerd op bron, formulering en spelplezier.",
+  "questions": [
+    {
+      "id": "oud-nr499",
+      "question_en": "How many points does a safety pay for American football?",
+      "question_nl": "Hoeveel punten levert een safety op bij American football?",
+      "answer": 2,
+      "unit": "punten",
+      "category": "Sport",
+      "why_uncertain": "Een safety is een specifieke Amerikaanse spelregel.",
+      "source_url": "https://nl.wikipedia.org/wiki/American_football",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een safety is 2 punten waard.",
+      "herkomst": {
+        "catalog_id": "text-562fd112f56b035f",
+        "plekken": [
+          "breinkrakers:bk-3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!490"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "safety is 2 punten",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Een safety is een specifieke Amerikaanse spelregel.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een safety levert twee punten op. (nl.wikipedia.org)",
+      "explanation_en": "A safety is worth two points. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr422",
+      "question_en": "How many yards long is the longest individual freestyle event listed for short-course yards in the 2024 USA Swimming rulebook?",
+      "question_nl": "Hoeveel yard lang is de langste individuele vrije-slagafstand voor kortebaanzwemmen in yards in het USA Swimming-reglement van 2024?",
+      "answer": 1650,
+      "unit": "yard",
+      "category": "Sport",
+      "why_uncertain": "De Amerikaanse wedstrijdindeling in yards geeft Europese spelers geen houvast.",
+      "source_url": "https://www.usaswimming.org/docs/default-source/governance/governance-lsc-website/rules_policies/rulebooks/2024-rulebook.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het reglement noemt 50, 100, 200, 500, 1000 en 1650 yard vrije slag; de langste is 1650.",
+      "herkomst": {
+        "catalog_id": "text-56e4e5ab8e70bada",
+        "plekken": [
+          "breinkrakers:bk-108",
+          "breinkrakers:bk-163",
+          "breinkrakers:bk-80",
+          "breinkrakers:bk-84",
+          "race:pool-075",
+          "vragen/vragen_review_compleet.xlsx#Vragen!416"
+        ],
+        "in_spel": true
+      },
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1500m/1650y freestyle",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De Amerikaanse wedstrijdindeling in yards geeft Europese spelers geen houvast.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Het reglement vermeldt 1.650 yard vrije slag. (usaswimming.org)",
+      "explanation_en": "The rulebook lists the 1,650-yard freestyle. (usaswimming.org)"
+    },
+    {
+      "id": "oud-nr1377",
+      "question_en": "How many countries participate in the FIFA World Cup 2026?",
+      "question_nl": "Hoeveel landen deden mee aan het WK voetbal van 2026?",
+      "answer": 48,
+      "unit": "landen",
+      "category": "Sport",
+      "why_uncertain": "Het deelnemersaantal is een besluit van de organisator.",
+      "source_url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het WK van 2026 was het eerste met 48 landen.",
+      "herkomst": {
+        "catalog_id": "text-592dd291b8363962",
+        "plekken": [
+          "breinkrakers:bk-67",
+          "library:c5cd2af3-baec-57b1-8687-efe25ec55d77",
+          "race:pool-049",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1281"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "48 teams (as of the 2026 World Cup)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het deelnemersaantal is een besluit van de organisator.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "In 2026 deden 48 teams mee. (en.wikipedia.org)",
+      "explanation_en": "The 2026 tournament featured 48 teams. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1393",
+      "question_en": "How many attempts is an Olympic weightlifter allowed in each lift, the snatch and the clean and jerk?",
+      "question_nl": "Hoeveel pogingen krijgt een olympische gewichtheffer per onderdeel, trekken en stoten?",
+      "answer": 3,
+      "unit": "pogingen",
+      "category": "Sport",
+      "why_uncertain": "Het aantal pogingen is een kleine reglementsgok.",
+      "source_url": "https://iwf.sport/wp-content/uploads/downloads/2019/04/Technical-Manual_Weightlifting.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Iedere gewichtheffer krijgt drie pogingen per onderdeel.",
+      "herkomst": {
+        "catalog_id": "text-5b4857eed19c5aa3",
+        "plekken": [
+          "connection:443fbcbb-248e-5f09-bb1a-119ec353f65e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1297"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het aantal pogingen is een kleine reglementsgok.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (iwf.sport)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (iwf.sport)"
+    },
+    {
+      "id": "oud-nr502",
+      "question_en": "How many players per team are on court in indoor handball?",
+      "question_nl": "Hoeveel spelers staan per team op het veld bij zaalhandbal?",
+      "answer": 7,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De teamgrootte is een vaste afspraak.",
+      "source_url": "https://en.wikipedia.org/wiki/Handball",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bij zaalhandbal staan per team zeven spelers op het veld, inclusief de keeper.",
+      "herkomst": {
+        "catalog_id": "text-5c0d29fefed029a5",
+        "plekken": [
+          "library:26e9a5da-2291-576d-aeff-806a59d835fc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!493"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven players each",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-f8350a02dee2d4bf",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Zeven spelers per ploeg zijn inclusief de keeper. (en.wikipedia.org)",
+      "explanation_en": "The seven players include the goalkeeper. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1391",
+      "question_en": "How many times does a hockey game have?",
+      "question_nl": "Hoeveel periodes heeft een ijshockeywedstrijd?",
+      "answer": 3,
+      "unit": "periodes",
+      "category": "Sport",
+      "why_uncertain": "Het aantal periodes moet je uit de spelregels kennen.",
+      "source_url": "https://en.wikipedia.org/wiki/Ice_hockey",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een wedstrijd bestaat uit drie periodes van twintig minuten.",
+      "herkomst": {
+        "catalog_id": "text-5e5336d8388934d7",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1295"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three periods of twenty minutes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het aantal periodes moet je uit de spelregels kennen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een profwedstrijd heeft drie periodes van twintig minuten. (en.wikipedia.org)",
+      "explanation_en": "A professional game has three periods of twenty minutes. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1414",
+      "question_en": "How many teams played in the NFL in the 2024 season?",
+      "question_nl": "Hoeveel teams speelden er in het NFL-seizoen 2024?",
+      "answer": 32,
+      "unit": "teams",
+      "category": "Sport",
+      "why_uncertain": "De indeling van de Amerikaanse competitie is specialistische kennis.",
+      "source_url": "https://en.wikipedia.org/wiki/2024_NFL_season",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In het seizoen 2024 telde de NFL 32 teams.",
+      "herkomst": {
+        "catalog_id": "text-5ea27579976b0d87",
+        "plekken": [
+          "connection:6333ecbc-97ae-5eef-a9df-44042ca49c17",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1316"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De indeling van de Amerikaanse competitie is specialistische kennis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1406",
+      "question_en": "How many players are on the ice in an ice hockey game?",
+      "question_nl": "Hoeveel spelers staan er bij ijshockey in totaal op het ijs?",
+      "answer": 12,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "Straftijd verandert het aantal spelers op het ijs.",
+      "source_url": "https://en.wikipedia.org/wiki/Ice_hockey",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Elke ploeg heeft zes spelers inclusief keeper: twaalf in totaal.",
+      "herkomst": {
+        "catalog_id": "text-5f6c0e5f65d1b251",
+        "plekken": [
+          "library:63edab7d-a52a-52d0-b8e5-9dd016ba7031",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1308"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Straftijd verandert het aantal spelers op het ijs.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1359",
+      "question_en": "How many times was the FIFA World Cup organized until 2022?",
+      "question_nl": "Hoeveel keer werd de FIFA World Cup georganiseerd tot en met 2022?",
+      "answer": 22,
+      "unit": "toernooien",
+      "category": "Sport",
+      "why_uncertain": "Je moet vanaf het eerste WK tellen en afgelaste edities verrekenen.",
+      "source_url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Van 1930 tot en met 2022 werd het WK voetbal 22 keer gehouden.",
+      "herkomst": {
+        "catalog_id": "text-5f866a775a228e0e",
+        "plekken": [
+          "race:pool-038",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1265"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Je moet vanaf het eerste WK tellen en afgelaste edities verrekenen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr77",
+      "question_en": "How many stages are in a modern Tour de France?",
+      "question_nl": "Hoeveel etappes telt een moderne Tour de France?",
+      "answer": 21,
+      "unit": "etappes",
+      "category": "Sport",
+      "why_uncertain": "Een ronde van drie weken bevat ook rustdagen.",
+      "source_url": "https://en.wikipedia.org/wiki/Tour_de_France",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The modern editions of the Tour de France consist of 21 day-long stages over a 23- or 24-day period and cover approximately 3,500 kilometres (2,200 mi) total.",
+      "herkomst": {
+        "catalog_id": "text-60b0e901f8a14af2",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!77"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "21 day-long stages",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De duur van de ronde biedt houvast.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel etappes telt de Tour de France doorgaans?",
+          "question_en": "How many stages does the Tour de France usually have?"
+        }
+      },
+      "explanation_nl": "Een moderne Tour heeft 21 etappes verspreid over 23 of 24 dagen. (en.wikipedia.org)",
+      "explanation_en": "A modern Tour comprises 21 stages over 23 or 24 days. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1383",
+      "question_en": "How many metres long is the shortest individual Olympic long-track speed skating race?",
+      "question_nl": "Hoeveel meter lang is de kortste individuele olympische langebaanschaatsafstand?",
+      "answer": 500,
+      "unit": "meter",
+      "category": "Sport",
+      "why_uncertain": "De kortste afstand hangt af van het wedstrijdprogramma.",
+      "source_url": "https://www.isu-skating.com/en/speed-skating/events/isu-championships/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De kortste individuele olympische langebaanschaatsafstand is 500 meter.",
+      "herkomst": {
+        "catalog_id": "text-61d73611258213db",
+        "plekken": [
+          "library:099d1b35-5cb1-51a1-aeec-1ad1a0ad135f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1287"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "500m",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-b10d2b1ae21a7130",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De lijst begint bij 500 meter. (isu-skating.com)",
+      "explanation_en": "The list starts at 500 metres. (isu-skating.com)"
+    },
+    {
+      "id": "oud-nr1392",
+      "question_en": "How many arrows does a dart throw per turn?",
+      "question_nl": "Hoeveel pijlen gooit een darter per beurt?",
+      "answer": 3,
+      "unit": "pijlen",
+      "category": "Sport",
+      "why_uncertain": "Het aantal pijlen is een kleine vaste spelregel.",
+      "source_url": "https://www.pdc.tv/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Drie pijlen per beurt.",
+      "herkomst": {
+        "catalog_id": "text-6286b69b07cd61e5",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1296"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het aantal pijlen is een kleine vaste spelregel.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (pdc.tv)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (pdc.tv)"
+    },
+    {
+      "id": "oud-nr1351",
+      "question_en": "How many holes does a standard round on a professional golf course have?",
+      "question_nl": "Hoeveel holes telt een standaard ronde op een professionele golfbaan?",
+      "answer": 18,
+      "unit": "holes",
+      "category": "Sport",
+      "why_uncertain": "De lengte van een golfronde is een conventie.",
+      "source_url": "https://nl.wikipedia.org/wiki/Golfbaan",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een volledige golfbaan heeft 18 holes.",
+      "herkomst": {
+        "catalog_id": "text-670bef78ceef072d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1257"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "18 holes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herhaling van de golfbaanvraag uit pakket 15.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een volledige baan heeft 18 holes. (nl.wikipedia.org)",
+      "explanation_en": "A full course has 18 holes. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1345",
+      "question_en": "How many Super Bowls did Tom Brady win as a player?",
+      "question_nl": "Hoeveel Super Bowls won Tom Brady als speler?",
+      "answer": 7,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "Het aantal titels van een NFL-speler vereist kennis van Amerikaans football.",
+      "source_url": "https://en.wikipedia.org/wiki/Tom_Brady",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Tom Brady won zeven Super Bowls: zes met New England en één met Tampa Bay.",
+      "herkomst": {
+        "catalog_id": "text-68f2cb022b6d0082",
+        "plekken": [
+          "connection:16873925-ef9b-58d6-bc56-5bdc0f9edf74",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1251"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven Super Bowl titles",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het aantal titels van een NFL-speler vereist kennis van Amerikaans football.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Brady won zeven Super Bowls. (en.wikipedia.org)",
+      "explanation_en": "Brady won seven Super Bowls. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1410",
+      "question_en": "How many players are on the field at the same time at football?",
+      "question_nl": "Hoeveel spelers staan er tegelijk op het veld bij voetbal?",
+      "answer": 22,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "Wie de teamgrootte kent, verdubbelt die alleen.",
+      "source_url": "https://en.wikipedia.org/wiki/Association_football",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Elf spelers per team, samen tweeentwintig.",
+      "herkomst": {
+        "catalog_id": "text-6d1bfabd7c7d0463",
+        "plekken": [
+          "breinkrakers:bk-185",
+          "race:pool-192",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1312"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Wie de teamgrootte kent, verdubbelt die alleen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1412",
+      "question_en": "How many players does a volleyball team have on the field?",
+      "question_nl": "Hoeveel spelers telt een volleybalteam op het veld?",
+      "answer": 6,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "Het aantal spelers per kant is een vaste regel.",
+      "source_url": "https://www.fivb.com/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Zes spelers per ploeg op het veld.",
+      "herkomst": {
+        "catalog_id": "text-6e20457aa27caf83",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1314"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Zelfde vraag als de tweede volleybalvraag in dit pakket.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (fivb.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (fivb.com)"
+    },
+    {
+      "id": "oud-nr1385",
+      "question_en": "How many minutes of regulation time are in an ice hockey game?",
+      "question_nl": "Hoeveel minuten reguliere speeltijd heeft een ijshockeywedstrijd?",
+      "answer": 60,
+      "unit": "minuten",
+      "category": "Sport",
+      "why_uncertain": "De reguliere duur hangt af van het reglement.",
+      "source_url": "https://en.wikipedia.org/wiki/Ice_hockey",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een standaard seniorenwedstrijd ijshockey heeft drie periodes van twintig minuten: zestig minuten.",
+      "herkomst": {
+        "catalog_id": "text-70186b7e6a666e7d",
+        "plekken": [
+          "connection:a81c3f96-4361-5ff9-8c74-79ca69fc7719",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1289"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "60-minute game",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De reguliere duur hangt af van het reglement.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een wedstrijd telt 60 minuten speeltijd. (en.wikipedia.org)",
+      "explanation_en": "Regulation play lasts 60 minutes. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1382",
+      "question_en": "What is the maximum length in metres of a football pitch for international matches?",
+      "question_nl": "Hoeveel meter lang mag een internationaal voetbalveld maximaal zijn?",
+      "answer": 110,
+      "unit": "meter",
+      "category": "Sport",
+      "why_uncertain": "Het toegestane maximum ligt dicht bij de lengte van een doorsnee stadionveld.",
+      "source_url": "https://www.theifab.com/laws/latest/the-field-of-play/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Length (touchline): minimum 90 m (100 yds) maximum 120 m (130 yds)",
+      "herkomst": {
+        "catalog_id": "text-705017c3d487d557",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1286"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "maximum 110 m (120 yds)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een herkenbare afstand. De oude waarde hoorde bij een andere wedstrijdcategorie.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel meter lang mag een internationaal voetbalveld maximaal zijn?",
+          "question_en": "How many meters long can an international football field be?",
+          "answer": 120
+        }
+      },
+      "explanation_nl": "Voor internationale duels geldt maximaal 110 meter. De grens van 120 meter geldt voor andere wedstrijden. (theifab.com)",
+      "explanation_en": "International pitches may be up to 110 metres long. The 120-metre limit applies to other matches. (theifab.com)"
+    },
+    {
+      "id": "oud-nr1409",
+      "question_en": "How many players per volleyball team are on court?",
+      "question_nl": "Hoeveel spelers staan er per team op het veld bij volleybal?",
+      "answer": 6,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De vaste teamgrootte laat weinig te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Volleyball",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Zes spelers per team op het veld.",
+      "herkomst": {
+        "catalog_id": "text-723a49f50e2b75b2",
+        "plekken": [
+          "connection:ae8a5568-85e1-537e-b473-8c72e8ae2296",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1311"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "six players",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De vaste teamgrootte laat weinig te schatten.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Elke ploeg heeft zes spelers op het veld. (en.wikipedia.org)",
+      "explanation_en": "Each side has six players on court. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1364",
+      "question_en": "How many times did Germany win the FIFA World Cup?",
+      "question_nl": "Hoeveel keer won Duitsland het WK voetbal bij de mannen, tot en met 2026?",
+      "answer": 4,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "Voor dit kleine aantal moet je de Duitse WK-zeges kennen.",
+      "source_url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Those were also the first two open world championships, as 1924 was the start of FIFA's professional era, and is the reason why Uruguay is allowed to wear 4 stars.",
+      "herkomst": {
+        "catalog_id": "text-775ee0d1e6693dc2",
+        "plekken": [
+          "connection:8300b6ab-ae07-5877-8b05-8a6dee370af6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1270"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Voor dit kleine aantal moet je de Duitse WK-zeges kennen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1348",
+      "question_en": "How many gold medals did Australia win at the Paris 2024 Olympics?",
+      "question_nl": "Hoeveel gouden medailles won Australië op de Spelen van Parijs in 2024?",
+      "answer": 18,
+      "unit": "medailles",
+      "category": "Sport",
+      "why_uncertain": "Een los landentotaal vereist kennis van de medaillespiegel.",
+      "source_url": "https://en.wikipedia.org/wiki/Australia_at_the_2024_Summer_Olympics",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Australië won achttien gouden medailles op de Olympische Zomerspelen van Parijs in 2024.",
+      "herkomst": {
+        "catalog_id": "text-7f7fbaebd6846073",
+        "plekken": [
+          "connection:0a1dd9b3-77ea-505b-a03f-8573389be0b6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1254"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "18 gold",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-b80c141d11a21902",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Australië haalde 18 gouden medailles in Parijs. (en.wikipedia.org)",
+      "explanation_en": "Australia won 18 gold medals in Paris. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1366",
+      "question_en": "How many times had French riders won the men’s Tour de France by the end of 2024?",
+      "question_nl": "Hoe vaak won een Franse renner de Tour de France bij de mannen tot en met 2024?",
+      "answer": 36,
+      "unit": "zeges",
+      "category": "Sport",
+      "why_uncertain": "Recente edities verhullen hoe vaak Franse renners vroeger wonnen.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Franse renners wonnen de Tour de France 36 keer; de laatste was Bernard Hinault in 1985.",
+      "herkomst": {
+        "catalog_id": "text-83a59fda80c34b9b",
+        "plekken": [
+          "race:pool-252",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1272"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "France 36",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Het contrast met de recente Franse droogte maakt dit verrassend.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel keer won Frankrijk de Tour de France bij de mannen tot 2024?",
+          "question_en": "How many times did France win the Tour de France in the men until 2024?"
+        }
+      },
+      "explanation_nl": "De landenlijst telt 36 Franse overwinningen door 21 verschillende renners. (en.wikipedia.org)",
+      "explanation_en": "The table credits 21 different French riders with 36 victories. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1211",
+      "question_en": "How many months a year does the Dutch football season usually have?",
+      "question_nl": "Hoeveel maanden per jaar telt het Nederlandse voetbalseizoen Eredivisie doorgaans?",
+      "answer": 9,
+      "unit": "maanden",
+      "category": "Sport",
+      "why_uncertain": "Het aantal hangt af van de kalender en van het meetellen van de play-offs.",
+      "source_url": "https://nl.wikipedia.org/wiki/Eredivisie_%28mannenvoetbal%29",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Voorbeeld berekening PSV:\n2026: 1e plaats = 18 punten x factor 10 = 180\n2025: 1e plaats = 18 punten x factor 9 = 162\n2024: 1e plaats = 18 punten x factor 8 = 144\n2023: 2e plaats = 17 punten x factor 7 = 119\n2022: 2e plaats = 17 punten x factor 6 = 102\n2021: 2e plaats = 17 punten x factor 5 = 85\n2020",
+      "herkomst": {
+        "catalog_id": "text-84e00f9882992bde",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1125"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het aantal hangt af van de kalender en van het meetellen van de play-offs.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1178",
+      "question_en": "How many times did the Netherlands become European football champion among the men?",
+      "question_nl": "Hoeveel keer werd Nederland Europees kampioen voetbal bij de mannen?",
+      "answer": 1,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "De ene bekende Nederlandse EK-zege laat geen ruimte voor schatten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nederland",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De vijf grootste steden in Noord-Brabant vormen het samenwerkingsverband BrabantStad; met een verzorgingsgebied van 1,5 miljoen mensen en 20% van de industriële productie van Nederland, een andere belangrijke stedelijke regio.",
+      "herkomst": {
+        "catalog_id": "text-84ee11e44b7daff1",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1102"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De ene bekende Nederlandse EK-zege laat geen ruimte voor schatten.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1353",
+      "question_en": "How many years is there between two World Cup football tournaments?",
+      "question_nl": "Hoeveel jaar zit er tussen twee WK-voetbaltoernooien?",
+      "answer": 4,
+      "unit": "jaar",
+      "category": "Sport",
+      "why_uncertain": "De vaste toernooicyclus is een kalenderfeit.",
+      "source_url": "https://www.fifa.com/tournaments/mens/worldcup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het WK voetbal wordt elke vier jaar gehouden.",
+      "herkomst": {
+        "catalog_id": "text-8715e2e44a170563",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1259"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De vaste toernooicyclus is een kalenderfeit.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (fifa.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (fifa.com)"
+    },
+    {
+      "id": "oud-nr1403",
+      "question_en": "How many players have a handball team on the field per team?",
+      "question_nl": "Hoeveel spelers heeft een handbalteam op het veld per ploeg?",
+      "answer": 7,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De teamgrootte is een regelweetje.",
+      "source_url": "https://en.wikipedia.org/wiki/Handball",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Zeven spelers per ploeg op het veld. Dubbel met vraag 502. De oude bron ging over het Nederlands vrouwenteam.",
+      "herkomst": {
+        "catalog_id": "text-91813b970d32eb76",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1305"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven players",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "dubbel met oud_38_overig.json/oud-f8350a02dee2d4bf",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Handbal kent zeven spelers per ploeg. (en.wikipedia.org)",
+      "explanation_en": "Handball has seven players per side. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr506",
+      "question_en": "How many players are in a full cricket team?",
+      "question_nl": "Hoeveel spelers telt een cricketteam op het veld?",
+      "answer": 11,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "Je moet de teamgrootte van cricket kennen.",
+      "source_url": "https://www.lords.org/mcc/the-laws-of-cricket/the-players",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een cricketteam bestaat uit elf spelers.",
+      "herkomst": {
+        "catalog_id": "text-97df3ef298e6c72e",
+        "plekken": [
+          "connection:f7846ba7-6ab3-5660-a611-b9c450501fff",
+          "vragen/vragen_review_compleet.xlsx#Vragen!497"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "11 players per side",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Je moet de teamgrootte van cricket kennen.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Cricket"
+      },
+      "explanation_nl": "Een ploeg telt elf spelers. (en.wikipedia.org)",
+      "explanation_en": "A team has eleven players. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1396",
+      "question_en": "How many points does a successful field goal score in NFL American football?",
+      "question_nl": "Hoeveel punten levert een geslaagde fieldgoal op bij American football in de NFL?",
+      "answer": 3,
+      "unit": "punten",
+      "category": "Sport",
+      "why_uncertain": "De puntenwaarde komt rechtstreeks uit een Amerikaanse spelregel.",
+      "source_url": "https://operations.nfl.com/media/24emxacq/2024-nfl-rulebook.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een fieldgoal levert in de NFL drie punten op.",
+      "herkomst": {
+        "catalog_id": "text-98ede8ac49cb9ef1",
+        "plekken": [
+          "connection:017d46dd-4f8d-5b38-9f2e-bac66bdb596e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1299"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De puntenwaarde komt rechtstreeks uit een Amerikaanse spelregel.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (operations.nfl.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (operations.nfl.com)"
+    },
+    {
+      "id": "oud-nr1408",
+      "question_en": "How many players per team are on the field in American football?",
+      "question_nl": "Hoeveel spelers staan per team op het veld bij American football?",
+      "answer": 11,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De formatie van een footballteam is reglementskennis.",
+      "source_url": "https://en.wikipedia.org/wiki/American_football",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Elke ploeg heeft elf spelers op het veld.",
+      "herkomst": {
+        "catalog_id": "text-993bf585031577a7",
+        "plekken": [
+          "library:14de69f0-9894-5f63-b0f4-7f610af18309",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1310"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "11 players each",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De formatie van een footballteam is reglementskennis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Elk team heeft elf spelers op het veld. (en.wikipedia.org)",
+      "explanation_en": "Each team fields eleven players. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1372",
+      "question_en": "How many kilometers is a half marathon (rounded)?",
+      "question_nl": "Hoeveel kilometer lang is een halve marathon?",
+      "answer": 21,
+      "unit": "kilometer",
+      "category": "Sport",
+      "why_uncertain": "Wie de marathonafstand kent, deelt alleen door twee.",
+      "source_url": "https://nl.wikipedia.org/wiki/Halve_marathon",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een halve marathon is een atletiekwedstrijd over 21,0975 km (21,1 km), de helft van de gewone marathon.Kenianen zijn op deze afstand dominant: 12 van de 15 snelste lopers ooit zijn afkomstig uit Kenia.",
+      "herkomst": {
+        "catalog_id": "text-9a6acd926ac76bbc",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1278"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "21,0975 km",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Wie de marathonafstand kent, deelt alleen door twee.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een halve marathon is 21,0975 km. (nl.wikipedia.org)",
+      "explanation_en": "A half marathon is 21.0975 km. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr497",
+      "question_en": "How many metres is one lap in the inside lane of a standard outdoor athletics track?",
+      "question_nl": "Hoeveel meter is één ronde in de binnenbaan van een standaard atletiekbaan in de openlucht?",
+      "answer": 400,
+      "unit": "meter",
+      "category": "Sport",
+      "why_uncertain": "Door de bochten is één ronde moeilijk met een rechte weg te vergelijken.",
+      "source_url": "https://nl.wikipedia.org/wiki/Atletiekbaan",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Algemene opzet van een atletiekbaan\nEen wedstrijdbaan heeft een lengte van 400 meter, het aantal banen van de rondbaan loopt van 4 tot 9.",
+      "herkomst": {
+        "catalog_id": "text-9b9ad55a8e426f5d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!488"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "lengte van 400 meter",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een herkenbare ronde met een voorstelbare afstand. Buitenbaan verduidelijkt.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel meter lang is een officiële atletiekbaan op de binnenbaan?",
+          "question_en": "How many meters long is an official track on the court?"
+        }
+      },
+      "explanation_nl": "Een standaard wedstrijdbaan is 400 meter lang. (nl.wikipedia.org)",
+      "explanation_en": "A standard outdoor track measures 400 metres. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1352",
+      "question_en": "How many innings are in a standard Major League Baseball game?",
+      "question_nl": "Hoeveel innings telt een gewone wedstrijd Major League Baseball?",
+      "answer": 9,
+      "unit": "innings",
+      "category": "Sport",
+      "why_uncertain": "De normale speelduur volgt uit het Amerikaanse reglement.",
+      "source_url": "https://en.wikipedia.org/wiki/Baseball",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een standaardwedstrijd in Major League Baseball is gepland over negen innings.",
+      "herkomst": {
+        "catalog_id": "text-9cf02ba2d87218c0",
+        "plekken": [
+          "connection:d59c50b7-b19b-5497-a3ac-790cd835c559",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1258"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "nine innings",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-87f767452e17c15d",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een standaardwedstrijd telt negen innings. (en.wikipedia.org)",
+      "explanation_en": "A standard game lasts nine innings. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr498",
+      "question_en": "How many minutes of official playing time are in an NBA basketball game?",
+      "question_nl": "Hoeveel minuten officiële speeltijd heeft een NBA-basketbalwedstrijd?",
+      "answer": 48,
+      "unit": "minuten",
+      "category": "Sport",
+      "why_uncertain": "De lengte van NBA-kwarten is een Amerikaans regelweetje.",
+      "source_url": "https://en.wikipedia.org/wiki/Basketball",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een NBA-wedstrijd bestaat uit vier kwarten van twaalf minuten: 48 minuten.",
+      "herkomst": {
+        "catalog_id": "text-9e1357b3bbc6c6f7",
+        "plekken": [
+          "breinkrakers:bk-66",
+          "connection:09485751-a8bf-56a7-a58b-806fc46fa5b4",
+          "race:pool-027",
+          "vragen/vragen_review_compleet.xlsx#Vragen!489"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Herhaling van de NBA-vraag uit pakket 15.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1245",
+      "question_en": "How many football stadiums in Eredivisie clubs have a capacity above 50,000 (Amsterdam Arena and De Kuip)?",
+      "question_nl": "Hoeveel eredivisiestadions hebben een capaciteit boven de 50.000?",
+      "answer": 2,
+      "unit": "stadions",
+      "category": "Sport",
+      "why_uncertain": "De Engelse zin noemt de twee bedoelde stadions al.",
+      "source_url": "https://www.eredivisie.nl/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Johan Cruijff Arena en De Kuip. De oude vraagtekst noemde beide stadions tussen haakjes en gaf daarmee het antwoord weg.",
+      "herkomst": {
+        "catalog_id": "text-9e4550bd873022f3",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1155"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was: Hoeveel voetbalstadions van eredivisieclubs hebben een capaciteit boven de 50.000 (Amsterdam Arena en De Kuip)?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De Engelse zin noemt de twee bedoelde stadions al.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (eredivisie.nl)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (eredivisie.nl)"
+    },
+    {
+      "id": "oud-nr1347",
+      "question_en": "How many games are won in a Wimbledon set to get the set?",
+      "question_nl": "Hoeveel games worden er in een Wimbledon-set minimaal gewonnen om de set te pakken?",
+      "answer": 6,
+      "unit": "games",
+      "category": "Sport",
+      "why_uncertain": "Je moet de regels voor een set en een tiebreak kennen.",
+      "source_url": "https://www.wimbledon.com/en_GB/atoz/scoring.html",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een set gaat naar zes games met twee verschil; bij 6-6 volgt een tiebreak.",
+      "herkomst": {
+        "catalog_id": "text-a40e677c0c24b0ab",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1253"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Je moet de regels voor een set en een tiebreak kennen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (wimbledon.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (wimbledon.com)"
+    }
+  ]
+}
