@@ -1,8 +1,8 @@
 [
   {
     "id": "eld-001",
-    "question_en": "How many kilocalories are in 100 grams of regular mayonnaise?",
-    "question_nl": "Hoeveel kilocalorieën zitten er in 100 gram gewone mayonaise?",
+    "question_en": "How much energy does 100 grams of regular mayonnaise provide?",
+    "question_nl": "Hoeveel energie levert 100 gram gewone mayonaise?",
     "answer": 680,
     "unit": "kcal",
     "category": "food_drink",
@@ -24,7 +24,13 @@
         "reden_a": "Calorieën in mayonaise voelen als een voedingslabelvraag zonder leuke verrassing.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+    },
+    "vorige_vraag": {
+      "nl": "Hoeveel kilocalorieën zitten er in 100 gram gewone mayonaise?",
+      "en": "How many kilocalories are in 100 grams of regular mayonnaise?",
+      "herschreven_op": "2026-12-17"
     }
   },
   {
@@ -39,7 +45,7 @@
     "checked_on": "2026-12-12",
     "source_note": "USDA FoodData Central (SR Legacy 171705, 'Avocados, raw, all commercial varieties'): 160 kcal per 100 g.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "Energy 160 kcal per 100 g",
       "bron_geopend": true,
       "plezier": 3,
@@ -52,7 +58,10 @@
         "reden_a": "Ik ken avocado van mijn ontbijt.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 3
+      "plezier_voor_spelers": 3,
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "Opnieuw een voedingswaarde per 100 gram zonder verrassend antwoord.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -67,7 +76,7 @@
     "checked_on": "2026-12-12",
     "source_note": "USDA FoodData Central (SR Legacy 170273, 'Chocolate, dark, 70-85% cacao solids'): 598 kcal per 100 g.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "Energy 598 kcal per 100 g",
       "bron_geopend": true,
       "plezier": 3,
@@ -80,7 +89,10 @@
         "reden_a": "Ik denk aan een hele reep.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 3
+      "plezier_voor_spelers": 3,
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "Het precieze caloriegetal voor dit cacaobereik is etiketkennis.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -95,7 +107,7 @@
     "checked_on": "2026-12-12",
     "source_note": "USDA FoodData Central (SR Legacy 170848, 'Cheese, parmesan, hard'): 392 kcal per 100 g.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "Energy 392 kcal per 100 g",
       "bron_geopend": true,
       "plezier": 3,
@@ -108,7 +120,10 @@
         "reden_a": "Ik denk aan de verpakking.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 3
+      "plezier_voor_spelers": 3,
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "De voedingswaarde van één kaassoort is weinig verrassend.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -322,7 +337,7 @@
     "checked_on": "2026-12-12",
     "source_note": "Wageningen Economic Research (based on CBS): 75.3 kg per head in 2023, carcass weight.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "75,3 kg (op basis van karkasgewicht)",
       "bron_geopend": true,
       "plezier": 3,
@@ -335,7 +350,10 @@
         "reden_a": "Een Nederlands consumptiecijfer is droog en minder herkenbaar voor internationale spelers.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "De bron noemt 75,3 kilo karkasgewicht en geen 75 kilo gegeten vlees.",
+      "opgeruimd_op": "2026-12-17"
     },
     "vorige_vraag": {
       "en": "How many kilograms of meat and meat products (carcass weight) did the average Dutch person consume in 2023?",
@@ -355,7 +373,7 @@
     "checked_on": "2026-12-12",
     "source_note": "Wageningen Economic Research Nota 2023-090 (ZuivelNL, CBS), table 3.1: 25.0 kg per head in 2022 (provisional figure).",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "Kaas (inclusief kwark) 25,0",
       "bron_geopend": true,
       "plezier": 3,
@@ -368,7 +386,10 @@
         "reden_a": "Een Nederlands kaasconsumptiecijfer is lokaal en droog voor een internationaal spel.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 3
+      "plezier_voor_spelers": 3,
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "De Nederlandse consumptie inclusief kwark is te lokaal en lastig af te bakenen.",
+      "opgeruimd_op": "2026-12-17"
     },
     "vorige_vraag": {
       "en": "How many kilograms of cheese (including quark) did the average Dutch person consume in 2022?",
@@ -388,7 +409,7 @@
     "checked_on": "2026-12-12",
     "source_note": "Wageningen Economic Research Nota 2023-090 (ZuivelNL, CBS), table 3.1: 42.2 kg per head in 2022 (provisional figure).",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "Consumptiemelk 42,2",
       "bron_geopend": true,
       "plezier": 3,
@@ -401,13 +422,16 @@
         "reden_a": "Ik reken in pakken per week.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 3
+      "plezier_voor_spelers": 3,
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "De bron noemt 42,2 kilo en geen 42.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
     "id": "eld-014",
-    "question_en": "How many Scoville heat units does Pepper X, the world's hottest chilli pepper, average?",
-    "question_nl": "Hoeveel Scoville-eenheden haalt Pepper X, de heetste peper ter wereld, gemiddeld?",
+    "question_en": "What is the average Scoville rating of Pepper X, the world's hottest chilli pepper?",
+    "question_nl": "Hoe hoog scoort Pepper X, de heetste peper ter wereld, gemiddeld op de schaal van Scoville?",
     "answer": 2693000,
     "unit": "SHU",
     "category": "food_drink",
@@ -434,7 +458,13 @@
         "reden_a": "Het record boeit me meer dan de eenheid.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 5
+      "plezier_voor_spelers": 5,
+      "aanpassing": "De schaal van Scoville natuurlijker benoemd."
+    },
+    "vorige_vraag": {
+      "nl": "Hoeveel Scoville-eenheden haalt Pepper X, de heetste peper ter wereld, gemiddeld?",
+      "en": "How many Scoville heat units does Pepper X, the world's hottest chilli pepper, average?",
+      "herschreven_op": "2026-12-17"
     }
   },
   {
@@ -493,7 +523,7 @@
     "checked_on": "2026-12-12",
     "source_note": "Wikipedia 'Pulmonary alveolus': a typical pair of human lungs contains about 480 million alveoli (Ochs et al. 2004, mean of a stereological study; individual counts vary).",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "about 480 million alveoli",
       "bron_geopend": true,
       "plezier": 4,
@@ -505,7 +535,10 @@
         "reden_a": "Bijna een half miljard luchtblaasjes verbaast me.",
         "reden_b": "Honderden miljoenen longblaasjes is een medisch getal zonder bruikbaar gevoel voor de schaal."
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "Het aantal longblaasjes is zonder schaal alleen te gokken.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -537,8 +570,8 @@
   },
   {
     "id": "eld-018",
-    "question_en": "How many kilograms of milk did a Dutch dairy cow produce on average in 2023?",
-    "question_nl": "Hoeveel kilo melk gaf een Nederlandse melkkoe gemiddeld in 2023?",
+    "question_en": "How much milk did a Dutch dairy cow produce on average in 2023?",
+    "question_nl": "Hoeveel melk gaf een Nederlandse melkkoe gemiddeld in 2023?",
     "answer": 9095,
     "unit": "kg",
     "category": "animals_pets",
@@ -559,13 +592,19 @@
         "reden_a": "Een Nederlands melkproductiecijfer is droog en erg lokaal.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+    },
+    "vorige_vraag": {
+      "nl": "Hoeveel kilo melk gaf een Nederlandse melkkoe gemiddeld in 2023?",
+      "en": "How many kilograms of milk did a Dutch dairy cow produce on average in 2023?",
+      "herschreven_op": "2026-12-17"
     }
   },
   {
     "id": "eld-019",
-    "question_en": "How many years did Old Billy, the longest-lived horse on record, live?",
-    "question_nl": "Hoe oud werd Old Billy, het oudst geworden paard ooit, in jaren?",
+    "question_en": "How old was the oldest horse on record when it died?",
+    "question_nl": "Hoe oud werd het oudste paard ooit?",
     "answer": 62,
     "unit": "years",
     "category": "animals_pets",
@@ -586,7 +625,18 @@
         "reden_a": "Een paard van 62 zou ik meteen noemen.",
         "reden_b": "Een paard dat de zestig passeert vertel ik door."
       },
-      "plezier_voor_spelers": 5
+      "plezier_voor_spelers": 5,
+      "aanpassing": "De recordnaam en dubbele tijdseenheid weggehaald.",
+      "voorgedragen": {
+        "door": "GPT-6.3 Astra",
+        "op": "2026-12-17",
+        "reden": "Een mensenleeftijd voor een paard maakt dit record meteen invoelbaar."
+      }
+    },
+    "vorige_vraag": {
+      "nl": "Hoe oud werd Old Billy, het oudst geworden paard ooit, in jaren?",
+      "en": "How many years did Old Billy, the longest-lived horse on record, live?",
+      "herschreven_op": "2026-12-17"
     }
   },
   {
@@ -642,7 +692,12 @@
         "reden_a": "Meer eieren dan dagen vertel ik door.",
         "reden_b": "Meer eieren dan dagen had ik niet voor mogelijk gehouden."
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "voorgedragen": {
+        "door": "GPT-6.3 Astra",
+        "op": "2026-12-17",
+        "reden": "Je rekent op één ei per dag en de kip gaat daar nog overheen."
+      }
     }
   },
   {
@@ -754,7 +809,12 @@
         "reden_a": "Een vogel die bijna 14.000 kilometer non-stop vliegt is buitengewoon en vertelwaardig.",
         "reden_b": "Zo ver vliegen zonder pauze is haast onvoorstelbaar."
       },
-      "plezier_voor_spelers": 5
+      "plezier_voor_spelers": 5,
+      "voorgedragen": {
+        "door": "GPT-6.3 Astra",
+        "op": "2026-12-17",
+        "reden": "De route over de oceaan maakt de afstand van één vlucht voorstelbaar."
+      }
     },
     "vorige_vraag": {
       "en": "How far, in kilometres, did a satellite-tagged bar-tailed godwit fly non-stop from Alaska to Tasmania (record non-stop distance for a bird)?",

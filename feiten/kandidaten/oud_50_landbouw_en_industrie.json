@@ -122,7 +122,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "53.9%",
         "bron_geopend": true,
         "plezier": 3,
@@ -141,7 +141,10 @@
           "reden_a": "Een relevant wereldfeit, maar het voelt vooral als een economische statistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 53,9 procent en geen 54.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "China maakte 53,9 procent van het ruwe staal ter wereld. (worldsteel.org)",
       "explanation_en": "China accounted for 53.9% of global crude steel production. (worldsteel.org)"
@@ -295,7 +298,7 @@
         "oude_waarschuwing": "was 152. De draagtijd van een schaap is gemiddeld 147 dagen."
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "147 days",
         "bron_geopend": true,
         "plezier": 4,
@@ -314,7 +317,10 @@
           "reden_a": "Ik denk aan lentelammetjes.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Bijna dezelfde draagtijdvraag als bij de koe.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Bij schapen duurt de dracht gemiddeld 147 dagen, met een gebruikelijke spreiding van 144 tot 151 dagen. (animalrangeextension.montana.edu)",
       "explanation_en": "Sheep pregnancies average 147 days and usually last between 144 and 151 days. (animalrangeextension.montana.edu)"
@@ -397,8 +403,8 @@
     },
     {
       "id": "oud-nr357",
-      "question_en": "How many days does a cow’s pregnancy last on average?",
-      "question_nl": "Hoeveel dagen is een koe gemiddeld drachtig?",
+      "question_en": "How long does a cow's pregnancy last on average?",
+      "question_nl": "Hoe lang is een koe gemiddeld drachtig?",
       "answer": 283,
       "unit": "dagen",
       "category": "Landbouw en industrie",
@@ -436,10 +442,16 @@
           "reden_a": "Een koeienzwangerschap is herkenbaar, maar de duur is vooral een droog weetje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
       },
       "explanation_nl": "Bij koeien geldt 283 dagen als gebruikelijk gemiddelde. De duur verschilt per ras. (k-state.edu)",
-      "explanation_en": "The usual average for cattle is 283 days. Gestation varies by breed. (k-state.edu)"
+      "explanation_en": "The usual average for cattle is 283 days. Gestation varies by breed. (k-state.edu)",
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen is een koe gemiddeld drachtig?",
+        "en": "How many days does a cow’s pregnancy last on average?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr361",
@@ -460,7 +472,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "26.1 percent of total employment",
         "bron_geopend": true,
         "plezier": 3,
@@ -479,7 +491,10 @@
           "reden_a": "Een wereldwijd werkgelegenheidspercentage is abstracte economische statistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 26,1 procent en geen 26.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De FAO rekent bosbouw en visserij mee en komt uit op 26,1 procent van alle werkenden. (fao.org)",
       "explanation_en": "The FAO includes forestry and fishing and puts the share at 26.1% of all workers. (fao.org)"
@@ -506,7 +521,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "114",
         "bron_geopend": true,
         "plezier": 3,
@@ -525,7 +540,10 @@
           "reden_a": "Ik vergelijk met andere dieren.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Nog een draagtijd van een boerderijdier zonder nieuwe invalshoek.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De dracht van een zeug duurt doorgaans 114 dagen. (msdvetmanual.com)",
       "explanation_en": "A sow’s pregnancy typically lasts 114 days. (msdvetmanual.com)"
@@ -895,7 +913,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "205",
         "bron_geopend": true,
         "plezier": 3,
@@ -915,7 +933,10 @@
           "reden_a": "Aluminium in een gemiddelde auto is een droge industriële materiaalstatistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De hoeveelheid aluminium in een auto vergt materiaalkennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De Europese studie vermeldt voor 2022 een nettogewicht van 205 kilogram per auto. (european-aluminium.eu)",
       "explanation_en": "The European study reports a net aluminium weight of 205 kg per car in 2022. (european-aluminium.eu)"

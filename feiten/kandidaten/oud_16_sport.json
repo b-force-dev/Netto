@@ -538,8 +538,8 @@
     },
     {
       "id": "oud-nr1382",
-      "question_en": "What is the maximum length in metres of a football pitch for international matches?",
-      "question_nl": "Hoeveel meter lang mag een internationaal voetbalveld maximaal zijn?",
+      "question_en": "What is the maximum length of a football pitch for international matches?",
+      "question_nl": "Hoe lang mag een voetbalveld voor interlands maximaal zijn?",
       "answer": 110,
       "unit": "meter",
       "category": "Sport",
@@ -572,10 +572,16 @@
           "reden_a": "Een reglementaire maximale veldlengte is droge sportregelkennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
       },
       "explanation_nl": "Voor internationale duels geldt maximaal 110 meter. De grens van 120 meter geldt voor andere wedstrijden. (theifab.com)",
-      "explanation_en": "International pitches may be up to 110 metres long. The 120-metre limit applies to other matches. (theifab.com)"
+      "explanation_en": "International pitches may be up to 110 metres long. The 120-metre limit applies to other matches. (theifab.com)",
+      "vorige_vraag": {
+        "nl": "Hoeveel meter lang mag een internationaal voetbalveld maximaal zijn?",
+        "en": "What is the maximum length in metres of a football pitch for international matches?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr1409",
@@ -690,7 +696,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "France 36",
         "bron_geopend": true,
         "plezier": 3,
@@ -706,7 +712,10 @@
           "reden_a": "Een historisch totaal aan Tourzeges per nationaliteit is niche sportstatistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De historische zegestand van één land vraagt veel wielerkennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De landenlijst telt 36 Franse overwinningen door 21 verschillende renners. (en.wikipedia.org)",
       "explanation_en": "The table credits 21 different French riders with 36 victories. (en.wikipedia.org)"
@@ -976,7 +985,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "lengte van 400 meter",
         "bron_geopend": true,
         "plezier": 3,
@@ -992,7 +1001,10 @@
           "reden_a": "Ik herinner me de gymles.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De lengte van een standaardronde is een vast toetsfeit.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Een standaard wedstrijdbaan is 400 meter lang. (nl.wikipedia.org)",
       "explanation_en": "A standard outdoor track measures 400 metres. (nl.wikipedia.org)"
