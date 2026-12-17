@@ -52,6 +52,8 @@ kbd {
 .total-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--muted); }
 .total-row b { font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .total small { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.total-row.second { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.bar.done i { background: var(--goed); }
 .bar { height: 5px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .bar.big { height: 8px; margin-top: 8px; }
 .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .4s ease; }
