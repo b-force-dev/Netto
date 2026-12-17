@@ -201,8 +201,8 @@
     },
     {
       "id": "oud-nr508",
-      "question_en": "How many times Earth’s volume is the Sun’s volume?",
-      "question_nl": "Hoeveel keer zo groot als de aarde is de zon qua volume?",
+      "question_en": "How many Earths would fit inside the Sun?",
+      "question_nl": "Hoeveel aardes passen er in de zon?",
       "answer": 1300000,
       "unit": "aardes",
       "category": "Sterrenkunde & ruimte",
@@ -220,20 +220,54 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "1,300,000 × Earth volume",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many Earths do the Sun fit in volume?",
           "question_nl": "Hoeveel Aardes passen er qua volume in de Zon?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "herformuleren"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Herschreven naar 'hoeveel aardes passen erin': zelfde getal, veel beeldender.",
+          "op": "2026-12-17T13:54:56Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "herformuleren"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-17T13:54:56Z",
+        "aanpassing": "'hoeveel keer zo groot qua volume' werd 'hoeveel aardes passen erin'"
       },
       "explanation_nl": "Het volume van de zon is zo’n 1,3 miljoen keer dat van de aarde. (en.wikipedia.org)",
-      "explanation_en": "The Sun has about 1.3 million times Earth’s volume. (en.wikipedia.org)"
+      "explanation_en": "The Sun has about 1.3 million times Earth’s volume. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel keer zo groot als de aarde is de zon qua volume?",
+        "en": "How many times Earth’s volume is the Sun’s volume?",
+        "herschreven_op": "2026-12-17T13:54:56Z"
+      }
     },
     {
       "id": "oud-nr515",
@@ -518,10 +552,21 @@
         "oordeel": "goedgekeurd",
         "brongetal": "July 16, 1969",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "explanation_nl": "Apollo 11 bracht in 1969 de eerste mensen op de maan. (nasa.gov)",
       "explanation_en": "Apollo 11 landed the first humans on the Moon in 1969. (nasa.gov)"

@@ -25,10 +25,21 @@
         "oordeel": "goedgekeurd",
         "brongetal": "in 1804 door Richard Trevithick",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Richard Trevithick bouwde de locomotief in 1804. (nl.wikipedia.org)",
       "explanation_en": "Richard Trevithick built the locomotive in 1804. (nl.wikipedia.org)"
@@ -115,10 +126,21 @@
         "oordeel": "goedgekeurd",
         "brongetal": "a total of 22 wheels",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De A380 verdeelt zijn gewicht over 22 wielen. (en.wikipedia.org)",
       "explanation_en": "The A380 spreads its weight over 22 wheels. (en.wikipedia.org)"
@@ -458,10 +480,32 @@
         "oordeel": "goedgekeurd",
         "brongetal": "1924 aviation feat",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: je kunt redeneren vanaf de gebroeders Wright (1903), en dat het al in 1924 lukte is een mooie verrassing.",
+          "op": "2026-12-17T13:54:56Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "Amerikaanse vliegers voltooiden de reis in 1924. (en.wikipedia.org)",
       "explanation_en": "American aviators completed the trip in 1924. (en.wikipedia.org)"
@@ -836,10 +880,21 @@
         "oordeel": "goedgekeurd",
         "brongetal": "272 served (262 owned)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De metro bedient 272 stations en bezit er 262. (en.wikipedia.org)",
       "explanation_en": "The Underground serves 272 stations and owns 262. (en.wikipedia.org)"
@@ -904,7 +959,25 @@
         "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "Voor non aviators leuke vraag of niet",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, ook leuk voor niet-vliegers: bijna iedereen zat weleens in een groot vliegtuig en kan schatten hoeveel rijen er zijn. 550 is het maximum dat mag.",
+          "op": "2026-12-17T13:54:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "Voor non aviators leuke vraag of niet",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "Het vermelde bereik loopt van 305 tot 550 stoelen. (nl.wikipedia.org)",
       "explanation_en": "The listed seating range is 305 to 550. (nl.wikipedia.org)"
@@ -936,7 +1009,18 @@
         "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "explanation_nl": "Bij uitsluitend economyclass passen er 853 passagiers in. (nl.wikipedia.org)",
       "explanation_en": "An all-economy layout seats 853 passengers. (nl.wikipedia.org)"

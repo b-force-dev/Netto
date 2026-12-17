@@ -945,8 +945,8 @@
     },
     {
       "id": "oud-nr1138",
-      "question_en": "How many metres deep is Challenger Deep in the Mariana Trench?",
-      "question_nl": "Hoeveel meter diep is de Challengerdiepte in de Marianentrog?",
+      "question_en": "How many metres deep is the deepest point of the Mariana Trench?",
+      "question_nl": "Hoeveel meter diep is het diepste punt van de Marianentrog?",
       "answer": 10935,
       "unit": "meter",
       "category": "Geografie",
@@ -963,8 +963,8 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
-      "explanation_nl": "De maximale diepte wordt opgegeven als 10.935 meter met een onzekerheid van 6 meter. (Wikipedia)",
-      "explanation_en": "The listed maximum depth is 10,935 metres with an uncertainty of 6 metres. (Wikipedia)",
+      "explanation_nl": "Het diepste punt van de oceaan heet de Challengerdiepte, in de Grote Oceaan bij Guam. De Mount Everest zou er ruim in passen.",
+      "explanation_en": "The deepest point of the ocean is called Challenger Deep, in the Pacific Ocean near Guam. Mount Everest would fit inside with room to spare.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "10,935 ± 6 m",
@@ -972,7 +972,44 @@
         "plezier": 5,
         "opmerking": "Het getal staat letterlijk in de bron.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "Wat is challengerdiepte is dit like hoe diep is marianentrog of",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "alleen_nl",
+            "onduidelijk"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, het is het diepste punt van de Marianentrog. Vraag zo herschreven dat je de naam Challengerdiepte niet hoeft te kennen; die staat nu in de uitleg. Het label 'alleen NL' is daardoor niet meer nodig: zet het uit als je wilt.",
+          "op": "2026-12-17T13:54:56Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "Wat is challengerdiepte is dit like hoe diep is marianentrog of",
+            "labels": [
+              "alleen_nl",
+              "onduidelijk"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-17T13:54:56Z",
+        "aanpassing": "'de Challengerdiepte in de Marianentrog' werd 'het diepste punt van de Marianentrog'"
+      },
+      "alleen_nl": true,
+      "vorige_vraag": {
+        "nl": "Hoeveel meter diep is de Challengerdiepte in de Marianentrog?",
+        "en": "How many metres deep is Challenger Deep in the Mariana Trench?",
+        "herschreven_op": "2026-12-17T13:54:56Z"
       }
     },
     {

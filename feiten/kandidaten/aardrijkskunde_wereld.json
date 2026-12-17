@@ -493,19 +493,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Badwater Basin is the point of lowest elevation in North America, at 282 feet (86 m) below sea level.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bekende plek, mooi voorstelbaar getal. Vraag heeft de eenheid.",
         "gekeurd_op": "2026-12-15",
         "eigenaar": {
-          "oordeel": "opmerking",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -518,6 +515,10 @@
               "stippellijn"
             ]
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       },
       "vorige_vraag": {

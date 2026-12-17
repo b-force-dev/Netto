@@ -1103,8 +1103,8 @@
     },
     {
       "id": "wc-trophy-g",
-      "question_en": "How much does the FIFA World Cup trophy weigh, in grams?",
-      "question_nl": "Hoeveel weegt de wereldbeker van het WK voetbal, in gram?",
+      "question_en": "How many grams does the FIFA World Cup trophy weigh?",
+      "question_nl": "Hoeveel gram weegt de wereldbeker van het WK voetbal?",
       "answer": 6175,
       "unit": "g",
       "category": "Sport",
@@ -1120,7 +1120,41 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal staat op de pagina (twee keer); 6,175 kilogram is exact 6.175 gram. Bekend voorwerp, verrassend zwaar, schaal onzeker. Legendary-waardig.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter gemaakt.",
+          "op": "2026-12-17T13:54:56Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-17T13:54:56Z",
+        "aanpassing": "zin ingekort"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel weegt de wereldbeker van het WK voetbal, in gram?",
+        "en": "How much does the FIFA World Cup trophy weigh, in grams?",
+        "herschreven_op": "2026-12-17T13:54:56Z"
       }
     },
     {
@@ -1595,7 +1629,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): \"events = 329 in 32 sports (48 disciplines)\".",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "The programme of the 2024 Summer Olympics featured 329 medal events in 32 sports, encompassing a total of 48 disciplines",
         "bron_geopend": true,
         "plezier": 4,
@@ -1603,7 +1637,18 @@
         "gekeurd_op": "2026-12-12",
         "oud": {
           "question_nl": "Hoeveel onderdelen waren er bij de Olympische Zomerspelen van 2024 in Parijs?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many medal events were held at the 2024 Summer Olympics in Paris?",

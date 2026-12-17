@@ -395,7 +395,7 @@
       "explanation_en": "The Louvre confirms 673 panes: 603 diamond-shaped and 70 triangular.",
       "explanation_nl": "Het Louvre bevestigt 673 panelen: 603 ruiten en 70 driehoeken.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "The pyramid has a total of 673 panes, as confirmed by the Louvre, 603 rhombi and 70 triangles",
         "bron_geopend": true,
         "plezier": 5,
@@ -403,6 +403,28 @@
         "gekeurd_op": "2026-12-12",
         "oud": {
           "question_nl": "Uit hoeveel glaspanelen bestaat de glaspyramide van het Louvre?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "Louvre weet iedereen wel toch ja",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens: het Louvre en de glazen piramide kent bijna iedereen, geen stippellijn nodig. Leuke vraag.",
+          "op": "2026-12-17T13:54:56Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "Louvre weet iedereen wel toch ja",
+            "labels": []
+          }
         }
       }
     },

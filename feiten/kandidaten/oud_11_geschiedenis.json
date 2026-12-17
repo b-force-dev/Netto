@@ -120,7 +120,7 @@
       "explanation_nl": "Carthago viel in 146 voor Christus aan het einde van de derde oorlog. (Wikipedia)",
       "explanation_en": "Carthage fell in 146 BC at the end of the third war. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "149 - 146 v.Chr.",
         "bron_geopend": true,
         "plezier": 3,
@@ -131,10 +131,10 @@
           "question_nl": "In welk jaar voor Christus viel Carthago in handen van de Romeinen?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -147,6 +147,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
         }
       }
     },
@@ -186,7 +190,7 @@
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "🤔 twijfel: kden deze ook niet",
           "op": "2026-12-17",
           "stap": "fix"
         },
@@ -194,15 +198,16 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Advies: houden. Een beroemde slag, je kunt redeneren (maanden? een jaar?) en 302 dagen schrikt je af. Precies goed.",
-          "op": "2026-12-17T07:11:15Z",
+          "tekst": "Houden: je kunt redeneren (een lange slag, maanden) en 302 dagen verrast. Stippellijn gezet onder Slag bij Verdun, dan weet je wat het was.",
+          "op": "2026-12-17T13:54:56Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel",
+            "opmerking": "🤔 twijfel: kden deze ook niet",
             "labels": []
           }
         }
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr342",
@@ -243,9 +248,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -282,7 +287,7 @@
       "explanation_nl": "Twaalf landen richtten in 1949 de NAVO op. (nato.int)",
       "explanation_en": "Twelve countries founded NATO in 1949. (nato.int)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "12 founding members",
         "bron_geopend": true,
         "plezier": 4,
@@ -297,10 +302,10 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -349,7 +354,7 @@
         "gekeurd_op": "2026-12-16",
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "weet je zeker geen sitppellijn ik ken het niet hoor",
           "op": "2026-12-17",
           "stap": "fix"
         },
@@ -357,15 +362,16 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Advies: houden, als ankervraag. Voor Engelse spelers is 1066 het beroemdste jaartal; Nederlanders weten 'ergens in de middeleeuwen'. Net als 1492 en 1901 werkt zo'n jaartal goed in een som.",
-          "op": "2026-12-17T07:11:15Z",
+          "tekst": "Je hebt gelijk: stippellijn gezet onder Slag bij Hastings. Voor Engelse spelers is 1066 heel bekend; met de uitleg is het voor anderen ook te volgen.",
+          "op": "2026-12-17T13:54:56Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel",
+            "opmerking": "weet je zeker geen sitppellijn ik ken het niet hoor",
             "labels": []
           }
         }
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr1045",
@@ -406,9 +412,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -568,7 +574,7 @@
       "explanation_nl": "Tot de vrede verstreken acht jaar, vier maanden en vijftien dagen. (Wikipedia)",
       "explanation_en": "The war lasted eight years, four months and fifteen days. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "8 years, 4 months and 15 days",
         "bron_geopend": true,
         "plezier": 3,
@@ -579,10 +585,10 @@
           "question_nl": "Hoeveel jaar duurde de Amerikaanse Onafhankelijkheidsoorlog?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -595,6 +601,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
         }
       }
     },
@@ -701,9 +711,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -757,9 +767,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": false,
           "oordeel": "afkeuren",
@@ -795,7 +805,7 @@
       "explanation_nl": "De Erdapfel werd in 1492 in Neurenberg gemaakt onder leiding van Martin Behaim. (Wikipedia)",
       "explanation_en": "The Erdapfel was made in Nuremberg in 1492 under Martin Behaim's direction. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "made in Nuremberg in 1492",
         "bron_geopend": true,
         "plezier": 4,
@@ -806,10 +816,10 @@
           "question_nl": "In welk jaar maakte Martin Behaim de oudste bewaard gebleven globe?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -822,6 +832,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
         }
       }
     },
@@ -861,9 +875,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -964,7 +978,7 @@
       "explanation_nl": "Nelson Mandela werd in 1994 president van Zuid-Afrika. (Wikipedia)",
       "explanation_en": "Nelson Mandela became president of South Africa in 1994. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "in 1994 werd Nelson Mandela",
         "bron_geopend": true,
         "plezier": 4,
@@ -975,12 +989,12 @@
           "question_nl": "In welk jaar werd Zuid-Afrika officieel anti-apartheid democratie met Mandela als president?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -993,7 +1007,11 @@
           }
         },
         "aangepast_op": "2026-12-17T07:11:15Z",
-        "aanpassing": "'na de apartheid' weg"
+        "aanpassing": "'na de apartheid' weg",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "In welk jaar werd Nelson Mandela na de apartheid president van Zuid-Afrika?",
@@ -1129,9 +1147,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1188,9 +1206,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1245,9 +1263,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1283,10 +1301,10 @@
       "explanation_nl": "De Griekse vloot telde naar schatting 370 oorlogsschepen. (Britannica)",
       "explanation_en": "The Greek fleet comprised an estimated 370 triremes. (Britannica)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Greek fleet of about 370 triremes",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Engels ging ten onrechte alleen over Athene.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -1294,15 +1312,12 @@
           "question_nl": "Hoeveel schepen telde de Griekse vloot tijdens de Slag bij Salamis ongeveer?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1315,6 +1330,10 @@
               "stippellijn"
             ]
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
         }
       },
       "uitleg_of_foto": true
@@ -1356,11 +1375,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "zo goed of anders formuleren",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

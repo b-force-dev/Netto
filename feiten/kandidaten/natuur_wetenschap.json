@@ -1003,8 +1003,8 @@
     },
     {
       "id": "lightning_rate",
-      "question_en": "How many lightning flashes occur on Earth on average per second?",
-      "question_nl": "Hoeveel bliksemflitsen zijn er gemiddeld per seconde op aarde?",
+      "question_en": "How many lightning flashes happen on Earth every second?",
+      "question_nl": "Hoeveel bliksemflitsen zijn er elke seconde op aarde?",
       "answer": 44,
       "unit": "per seconde",
       "category": "weer",
@@ -1017,7 +1017,36 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal staat letterlijk op de pagina.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "kan zin iets korter of beter",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter gemaakt.",
+          "op": "2026-12-17T13:54:56Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "kan zin iets korter of beter",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T13:54:56Z",
+        "aanpassing": "'gemiddeld per seconde' werd 'elke seconde'"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel bliksemflitsen zijn er gemiddeld per seconde op aarde?",
+        "en": "How many lightning flashes occur on Earth on average per second?",
+        "herschreven_op": "2026-12-17T13:54:56Z"
       }
     },
     {
