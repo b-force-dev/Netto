@@ -58,12 +58,14 @@
         "oude_waarschuwing": "was 75. Windkracht 8 loopt tot 74 kilometer per uur; 75 hoort al bij windkracht 9."
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "62 - 74 km/h",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De grenzen van de schaal lopen niet gelijkmatig op.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: De vraag test alleen of je een vaste norm of richtwaarde kent. Duidelijke vraag. De grenzen van de schaal lopen niet gelijkmatig op.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Windkracht 8 loopt van 62 tot 74 km/u. (Bron: Wikipedia.)",
       "explanation_en": "Force 8 ranges from 62 to 74 km/h. (Source: Wikipedia.)"
@@ -88,12 +90,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "60th anniversary: diamond",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Na goud komen verschillende kostbare materialen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Deze algemene kennisvraag draait om het onthouden van een vaste afspraak. Duidelijke vraag. Na goud komen verschillende kostbare materialen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "In de Britse traditie hoort diamant bij 60 jaar huwelijk. (Bron: Wikipedia.)",
       "explanation_en": "In Britain diamond marks 60 years of marriage. (Source: Wikipedia.)"
@@ -118,16 +122,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "six resort destinations",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Niet elk resort heet Disneyland.",
+        "opmerking": "Herkeuring plezier: Dit kleine aantal kun je alleen uit je hoofd weten of gokken. Niet elk resort heet Disneyland.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel Disneyland-resorts bestaan er wereldwijd?",
           "question_en": "How many Disneyland resorts exist worldwide?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Disney heeft zes resortbestemmingen met samen twaalf themaparken. (Bron: Wikipedia.)",
       "explanation_en": "Disney has six resort destinations with twelve theme parks in total. (Source: Wikipedia.)"
@@ -152,12 +158,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Group of 144",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Een gros wordt vaak met een dozijn verward.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Deze algemene kennisvraag draait om het onthouden van een vaste afspraak. Duidelijke vraag. Een gros wordt vaak met een dozijn verward.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een gros is twaalf dozijn ofwel 144 stuks. (Bron: Wikipedia.)",
       "explanation_en": "A gross is twelve dozen, or 144 items. (Source: Wikipedia.)"
@@ -184,16 +192,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "78% uit distikstof",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Percentage ook expliciet in Engelse zin.",
+        "opmerking": "Herkeuring plezier: Dit is een biologisch schoolboekfeit zonder aanknopingspunt voor een schatting. Percentage ook expliciet in Engelse zin.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel procent van de lucht bestaat uit stikstof?",
           "question_en": "How much of the air is nitrogen?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Stikstofgas vormt 78% van de lucht. (Bron: Wikipedia.)",
       "explanation_en": "Nitrogen makes up 78% of air. (Source: Wikipedia.)"
@@ -220,17 +230,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "500 sheets = 20 quires = 1 ream",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "De Engelse vertaling van riem was onjuist.",
+        "opmerking": "Herkeuring plezier: Een vast onderdeel van de verpakking of handelsmaat dat je moet kennen. De Engelse vertaling van riem was onjuist.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Units_of_paper_quantity",
         "oud": {
           "question_nl": "Hoeveel vel papier zitten er in een standaard riem printpapier?",
           "question_en": "How many sheets of paper are in a standard belt printed paper?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Een standaardriem telt 500 vellen. (Bron: Wikipedia.)",
       "explanation_en": "A standard ream contains 500 sheets. (Source: Wikipedia.)"
@@ -267,7 +279,8 @@
           "question_en": "How many million passengers handles Atlanta Airport (Hartsfield-Jackson, the busiest airport in the world) a year?",
           "answer": 104,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Atlanta verwerkte in 2023 in totaal 104.653.451 passagiers. (Bron: Wikipedia.)",
       "explanation_en": "Atlanta handled 104,653,451 passengers in 2023. (Source: Wikipedia.)"
@@ -334,7 +347,8 @@
         "oud": {
           "question_nl": "Hoeveel restaurants had McDonald’s wereldwijd eind 2024?",
           "question_en": "How many restaurants does McDonald have around worldwide?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "McDonald’s telde eind 2024 wereldwijd 43.477 restaurants. (Bron: corporate.mcdonalds.com.)",
       "explanation_en": "McDonald’s had 43,477 restaurants worldwide at the end of 2024. (Source: corporate.mcdonalds.com.)"
@@ -433,7 +447,8 @@
           "question_nl": "Hoeveel KFC-restaurants zijn er wereldwijd ongeveer?",
           "question_en": "How many KFC restaurants are there around the world?",
           "answer": 30000
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "KFC telde in 2025 wereldwijd 31.981 vestigingen. (Bron: Wikipedia.)",
       "explanation_en": "KFC had 31,981 locations worldwide in 2025. (Source: Wikipedia.)"
@@ -616,7 +631,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "7,530 properties",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Exacte waarde en reikwijdte van het jaarverslag gebruikt.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://ir.hilton.com/sec-filings/all-sec-filings/content/0001585689-24-000027/hlt-20231231.htm",
@@ -624,7 +639,8 @@
           "question_nl": "Hoeveel hotels had Hilton eind 2023 wereldwijd ongeveer?",
           "question_en": "How many hotels does Hilton have worldwide?",
           "answer": 7500
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Hilton rapporteerde eind 2023 wereldwijd 7.530 accommodaties. (Bron: ir.hilton.com.)",
       "explanation_en": "Hilton reported 7,530 properties worldwide at year-end 2023. (Source: ir.hilton.com.)"
@@ -650,13 +666,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "1,235",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De temperatuur beïnvloedt de geluidssnelheid.",
+        "opmerking": "Herkeuring plezier: Dit natuurkundegetal is vooral parate schoolkennis. Duidelijke vraag. De temperatuur beïnvloedt de geluidssnelheid.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Speed_of_sound"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Speed_of_sound",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "In droge lucht bij 20 °C reist geluid met 1.235 km/u. (Bron: Wikipedia.)",
       "explanation_en": "In dry air at 20 °C sound travels at 1,235 km/h. (Source: Wikipedia.)"
