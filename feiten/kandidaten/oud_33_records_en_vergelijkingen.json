@@ -597,8 +597,8 @@
     },
     {
       "id": "oud-nr438",
-      "question_en": "How many centimetres tall was the shortest horse ever at the withers?",
-      "question_nl": "Hoeveel centimeter hoog was het kleinste paard ooit bij de schoft?",
+      "question_en": "How many centimetres tall was the shortest horse ever?",
+      "question_nl": "Hoeveel centimeter hoog was het kleinste paard ooit?",
       "answer": 45,
       "unit": "centimeter",
       "category": "Records en vergelijkingen",
@@ -647,7 +647,7 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "De schoft is de hoogste plek van de rug, net achter de nek; zo meet je paarden altijd. Het gaat om het volwassen paard (Thumbelina). Stippellijn met die uitleg erbij gezet.",
+          "tekst": "'Bij de schoft' uit de vraag gehaald: paarden meet je altijd zo, dus het hoeft er niet in. In de uitleg staat het nog, met de stippellijn.",
           "op": "2026-12-17T15:16:30Z",
           "voor": {
             "oordeel": "opmerking",
