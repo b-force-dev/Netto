@@ -36,7 +36,8 @@
         "oud": {
           "question_en": "How many rivets do the metal parts of the Eiffel Tower hold together?",
           "question_nl": "Hoeveel klinknagels houden de metalen delen van de Eiffeltoren bij elkaar?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -65,13 +66,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Height 73 m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many metres high is the Taj Mahal rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog is de Taj Mahal?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -162,7 +164,8 @@
           "question_en": "How many kilometres does the Route 66 have approximately (rounded to the nearest thousand of kilometres)?",
           "question_nl": "Hoeveel kilometer lang was Route 66?",
           "answer": 3945
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -187,12 +190,14 @@
       "explanation_nl": "Elke korte zijde heeft acht zuilen. (Wikipedia)",
       "explanation_en": "Each short end has eight columns. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "eight columns",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De gevelindeling is een klein architectuurweetje. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -250,9 +255,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "full height of 1,776 feet (541 m)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -279,17 +285,19 @@
       "explanation_nl": "Het complex van Rem Koolhaas telt 44 verdiepingen. (Wikipedia)",
       "explanation_en": "The complex designed by Rem Koolhaas has 44 floors. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "44 verdiepingen",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Dit specifieke Rotterdamse gebouw is te weinig herkenbaar voor een verdiepingsschatting. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many floors does De Rotterdam have by architect Rem Koolhaas?",
           "question_nl": "Hoeveel verdiepingen heeft De Rotterdam van architect Rem Koolhaas?"
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -324,7 +332,8 @@
           "question_en": "How many tiles cover the roof of the Sydney Opera House?",
           "question_nl": "Hoeveel tegels bedekken ongeveer het dak van het Sydney Opera House?",
           "answer": 1000000
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -388,7 +397,8 @@
         "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -413,13 +423,15 @@
       "explanation_nl": "De hangers zijn bevestigd aan twee hoofdkabels. (Wikipedia)",
       "explanation_en": "The suspenders attach to two main cables. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "two main cables",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Twee hoofdkabels is een klein constructiedetail zonder verrassing. Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -453,7 +465,8 @@
         "oud": {
           "question_en": "How many metres is the Brooklyn Bridge from Centre Street to Sands Street?",
           "question_nl": "Hoeveel meter lang is de Brooklyn Bridge van Centre Street tot Sands Street?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -487,7 +500,8 @@
           "question_en": "How many meters high are the towers of the Brooklyn Bridge?",
           "question_nl": "Hoeveel meter hoog zijn de torens van de Brooklyn Bridge?",
           "answer": 84
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -515,9 +529,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "132 kamers",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -544,16 +559,18 @@
       "explanation_nl": "De buitenste zuilenrij telde in totaal 46 zuilen. (Wikipedia)",
       "explanation_en": "The outer colonnade had 46 columns in total. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "in totaal 46 zuilen",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Alleen de buitenste zuilenrij wordt bedoeld.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De exacte buitenste zuilenrij is zonder plattegrond een gok. Alleen de buitenste zuilenrij wordt bedoeld.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many columns did the original Parthenon have?",
           "question_nl": "Hoeveel zuilen had het oorspronkelijke Parthenon?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -644,10 +661,11 @@
         "oordeel": "goedgekeurd",
         "brongetal": "32 km lang",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -677,7 +695,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "roof height of 1,250 feet (380 m)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Metrische vermelding voor het dak gebruikt.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Empire_State_Building",
@@ -685,7 +703,8 @@
           "question_en": "What is the roof height of the Empire State Building in New York in metres?",
           "question_nl": "Wat is de dakhoogte van het Empire State Building in New York in meters?",
           "answer": 381
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -741,17 +760,19 @@
       "explanation_nl": "De langste boogoverspanning is 300 meter. (Wikipedia)",
       "explanation_en": "The longest arch span measures 300 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Langste overspanning boog: 300 m",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "De tabel vermeldt exact 300 meter zonder afronding.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De overspanning van één plaatselijke brugboog is te specialistisch. De tabel vermeldt exact 300 meter zonder afronding.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many metres does the Van Brienenoord Bridge's arch span, rounded to the nearest hundred?",
           "question_nl": "Hoeveel meter overspant de boog van de Van Brienenoordbrug, afgerond op honderdtallen?"
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -781,9 +802,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "8,981 feet (2,737 m)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -821,7 +843,8 @@
         "oud": {
           "question_en": "How many tons does the Eiffel Tower weigh?",
           "question_nl": "Hoeveel ton weegt de Eiffeltoren in totaal?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -848,13 +871,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "2,909 stairs from the ground floor to the 160th floor",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Begin- en eindpunt toegevoegd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many steps does the Burj Khalifa have in Dubai?",
           "question_nl": "Hoeveel treden heeft de Burj Khalifa in Dubai?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -946,13 +970,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "227 m) above the water",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Engels vraagt nu naar de torens.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many metres high is the Golden Gate Bridge above the water?",
           "question_nl": "Hoeveel meter steken de torens van de Golden Gate Bridge boven het water uit?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -984,7 +1009,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -1013,13 +1039,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "452.0 m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many metres high is the Petronas Twin Tower?",
           "question_nl": "Hoeveel meter hoog is de Petronas Twin Tower?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
