@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "oud-nr126",
-      "question_en": "In what year was the first successful human kidney transplant performed?",
-      "question_nl": "In welk jaar vond de eerste succesvolle niertransplantatie bij mensen plaats?",
+      "question_en": "In what year was the first successful kidney transplant?",
+      "question_nl": "In welk jaar lukte de eerste niertransplantatie?",
       "answer": 1954,
       "unit": "jaar",
       "category": "Biologie & gezondheid",
@@ -23,10 +23,10 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "successful kidney transplant was performed in 1954",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -34,10 +34,39 @@
           "question_nl": "In welk jaar werd de eerste succesvolle orgaantransplantatie uitgevoerd?"
         },
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Kidney_transplantation",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "bij mensne kan zin korter ofniet",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter: 'bij mensen' kan weg, dat spreekt vanzelf.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "bij mensne kan zin korter ofniet",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T07:11:15Z",
+        "aanpassing": "zin korter, 'bij mensen' weg"
       },
       "explanation_nl": "Een team met Joseph Murray voerde in 1954 de eerste succesvolle niertransplantatie uit. (en.wikipedia.org)",
-      "explanation_en": "A team including Joseph Murray performed the first successful kidney transplant in 1954. (en.wikipedia.org)"
+      "explanation_en": "A team including Joseph Murray performed the first successful kidney transplant in 1954. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "In welk jaar vond de eerste succesvolle niertransplantatie bij mensen plaats?",
+        "en": "In what year was the first successful human kidney transplant performed?",
+        "herschreven_op": "2026-12-17T07:11:15Z"
+      }
     },
     {
       "id": "oud-nr612",
@@ -264,8 +293,8 @@
     },
     {
       "id": "oud-nr125",
-      "question_en": "What year was the first successful heart transplant performed?",
-      "question_nl": "In welk jaar werd de eerste succesvolle harttransplantatie uitgevoerd?",
+      "question_en": "In what year did a person first receive another person's heart?",
+      "question_nl": "In welk jaar kreeg een mens voor het eerst het hart van een ander mens?",
       "answer": 1967,
       "unit": "jaar",
       "category": "Biologie & gezondheid",
@@ -284,13 +313,42 @@
         "oordeel": "goedgekeurd",
         "brongetal": "3 december 1967",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "en is dat wel ibj mensen of snap je?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, bij een mens: op 3 december 1967 gaf Christiaan Barnard in Kaapstad een man het hart van een overleden vrouw. Dat staat nu duidelijk in de zin. Niet samen in een puzzel met de niertransplantatie.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "en is dat wel ibj mensen of snap je?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T07:11:15Z",
+        "aanpassing": "'eerste succesvolle harttransplantatie' werd 'kreeg een mens voor het eerst het hart van een ander mens'"
       },
-      "explanation_nl": "De ingreep vond plaats op 3 december 1967. (nl.wikipedia.org)",
-      "explanation_en": "The operation took place on 3 December 1967. (nl.wikipedia.org)"
+      "explanation_nl": "Op 3 december 1967 transplanteerde Christiaan Barnard in Kaapstad een hart. De patiënt leefde daarna nog 18 dagen.",
+      "explanation_en": "On 3 December 1967 Christiaan Barnard transplanted a heart in Cape Town. The patient lived another 18 days.",
+      "vorige_vraag": {
+        "nl": "In welk jaar werd de eerste succesvolle harttransplantatie uitgevoerd?",
+        "en": "What year was the first successful heart transplant performed?",
+        "herschreven_op": "2026-12-17T07:11:15Z"
+      }
     },
     {
       "id": "oud-nr607",
@@ -420,8 +478,8 @@
     },
     {
       "id": "oud-nr4",
-      "question_en": "In what year was the first vaccine successfully demonstrated?",
-      "question_nl": "In welk jaar werd het eerste vaccin met succes gedemonstreerd?",
+      "question_en": "In what year was the very first vaccine given?",
+      "question_nl": "In welk jaar werd het allereerste vaccin gegeven?",
       "answer": 1796,
       "unit": "jaar",
       "category": "Biologie & gezondheid",
@@ -440,7 +498,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "May 1796",
         "bron_geopend": true,
         "plezier": 4,
@@ -450,10 +508,39 @@
           "question_en": "In what year was the first successful vaccine developed?",
           "question_nl": "In welk jaar werd het eerste succesvolle vaccin ontwikkeld?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "zin iets anders misschien??",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin eenvoudiger: 'met succes gedemonstreerd' klinkt stijf. Het verhaal (Edward Jenner en de pokken) staat in de uitleg.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "zin iets anders misschien??",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T07:11:15Z",
+        "aanpassing": "'met succes gedemonstreerd' werd 'gegeven'"
       },
-      "explanation_nl": "Het eerste vaccin werd in mei 1796 gedemonstreerd. (who.int)",
-      "explanation_en": "The first vaccine was demonstrated in May 1796. (who.int)"
+      "explanation_nl": "In mei 1796 gaf de Engelse arts Edward Jenner een jongen koepokken, zodat hij beschermd was tegen de echte pokken.",
+      "explanation_en": "In May 1796 the English doctor Edward Jenner gave a boy cowpox, so that he was protected against smallpox.",
+      "vorige_vraag": {
+        "nl": "In welk jaar werd het eerste vaccin met succes gedemonstreerd?",
+        "en": "In what year was the first vaccine successfully demonstrated?",
+        "herschreven_op": "2026-12-17T07:11:15Z"
+      }
     },
     {
       "id": "oud-nr116",
@@ -579,13 +666,41 @@
         "oordeel": "goedgekeurd",
         "brongetal": "in 1928 ontdekt",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn gezet onder penicilline.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        }
       },
       "explanation_nl": "Alexander Fleming ontdekte penicilline in 1928. (nl.wikipedia.org)",
-      "explanation_en": "Alexander Fleming discovered penicillin in 1928. (nl.wikipedia.org)"
+      "explanation_en": "Alexander Fleming discovered penicillin in 1928. (nl.wikipedia.org)",
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr147",
@@ -699,20 +814,42 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "around 38 trillion",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many trillion bacteria live in and on the human body?",
           "question_nl": "Hoeveel biljoen bacteriën leven er naar schatting in en op het menselijk lichaam?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. Een biljoen is duizend miljard, dus 38.000 miljard bacteriën: dat zijn er ongeveer evenveel als je eigen lichaamscellen. Dat verrast echt. Het verhaal staat nu in de uitleg.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       },
-      "explanation_nl": "De schatting bedraagt 38 biljoen bacteriën. (en.wikipedia.org)",
-      "explanation_en": "The estimate is 38 trillion bacteria. (en.wikipedia.org)"
+      "explanation_nl": "Dat zijn er ongeveer evenveel als het aantal cellen van je eigen lichaam.",
+      "explanation_en": "That is roughly as many as the number of cells in your own body."
     },
     {
       "id": "oud-nr3",
@@ -738,10 +875,10 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "86.1 ± 8.1 billion",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -749,7 +886,29 @@
           "question_nl": "Hoeveel miljard neuronen (zenuwcellen) bevat het menselijk brein naar schatting?"
         },
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Human_brain",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. '86 miljard' is een bekend getal in de wetenschap, maar de meeste spelers zitten er ver naast. 'Volwassen man' moet blijven: alleen mannenhersenen zijn zo geteld.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "Bij volwassen mannen werd gemiddeld 86,1 miljard gemeten, afgerond 86 miljard. (en.wikipedia.org)",
       "explanation_en": "The measured mean in adult men was 86.1 billion, rounding to 86 billion. (en.wikipedia.org)"

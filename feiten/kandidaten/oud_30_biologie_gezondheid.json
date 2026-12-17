@@ -253,14 +253,42 @@
         "oordeel": "goedgekeurd",
         "brongetal": "First person conceived by IVF (born 1978)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Louise_Brown",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn gezet onder reageerbuisbaby.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        }
       },
       "explanation_nl": "Louise Brown werd in 1978 geboren. (en.wikipedia.org)",
-      "explanation_en": "Louise Brown was born in 1978. (en.wikipedia.org)"
+      "explanation_en": "Louise Brown was born in 1978. (en.wikipedia.org)",
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr111",
@@ -600,10 +628,10 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "X-rays were discovered in 1895",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -611,7 +639,29 @@
           "question_nl": "In welk jaar werd de eerste röntgenfoto gemaakt?"
         },
         "bron_gezien_via": "https://en.wikipedia.org/wiki/X-ray",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "ja goed of stippellijn?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed zo, geen stippellijn nodig: iedereen kent een röntgenfoto.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "ja goed of stippellijn?",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "Wilhelm Röntgen ontdekte de straling in 1895. (en.wikipedia.org)",
       "explanation_en": "Wilhelm Röntgen discovered X-rays in 1895. (en.wikipedia.org)"

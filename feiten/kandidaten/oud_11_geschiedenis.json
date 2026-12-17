@@ -129,6 +129,24 @@
         "oud": {
           "question_en": "In what year did Carthage fall to the Romans during the Third Punic War?",
           "question_nl": "In welk jaar voor Christus viel Carthago in handen van de Romeinen?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Bijna niemand heeft hier houvast voor, en een jaartal voor Christus maakt de som verwarrend.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       }
     },
@@ -165,6 +183,24 @@
           "question_en": "How many days did the Battle of Verdun last in 1916?",
           "question_nl": "Hoeveel dagen duurde de Slag bij Verdun?",
           "answer": 300
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. Een beroemde slag, je kunt redeneren (maanden? een jaar?) en 302 dagen schrikt je af. Precies goed.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       }
     },
@@ -196,9 +232,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "in 1901 na zijn overlijden voor het eerst uitgereikt",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -224,7 +282,7 @@
       "explanation_nl": "Twaalf landen richtten in 1949 de NAVO op. (nato.int)",
       "explanation_en": "Twelve countries founded NATO in 1949. (nato.int)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "12 founding members",
         "bron_geopend": true,
         "plezier": 4,
@@ -233,6 +291,28 @@
         "oud": {
           "question_en": "How many countries founded NATO in 1949?",
           "question_nl": "Hoeveel landen richtten de NAVO op in 1949?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Een weetje zonder houvast: je kunt niet redeneren hoeveel landen de NAVO oprichtten.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
         }
       }
     },
@@ -266,7 +346,25 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden, als ankervraag. Voor Engelse spelers is 1066 het beroemdste jaartal; Nederlanders weten 'ergens in de middeleeuwen'. Net als 1492 en 1901 werkt zo'n jaartal goed in een som.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -297,9 +395,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Van 1858 tot 1947",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -457,6 +577,24 @@
         "oud": {
           "question_en": "How many years did the American Revolutionary War last?",
           "question_nl": "Hoeveel jaar duurde de Amerikaanse Onafhankelijkheidsoorlog?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. 'Volle jaren' is stroef (het waren 8 jaar en 4 maanden), en 8 is te klein om op te schatten.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       }
     },
@@ -545,15 +683,37 @@
       "explanation_nl": "Columbus bereikte in 1492 op zijn eerste reis het Caribisch gebied. (Wikipedia)",
       "explanation_en": "Columbus reached the Caribbean on his first voyage in 1492. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Amerika onder Spaanse vlag in 1492",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Engels vraagt ook naar het bereiken van Amerika.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "In which year did Columbus discover America (the first trip)?",
           "question_nl": "In welk jaar bereikte Columbus op zijn eerste reis Amerika?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
         }
       }
     },
@@ -579,7 +739,7 @@
       "explanation_nl": "In 1492 vertrok Columbus met drie schepen. (Wikipedia)",
       "explanation_en": "Columbus set sail with three ships in 1492. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "vertrokken de drie schepen",
         "bron_geopend": true,
         "plezier": 4,
@@ -588,6 +748,28 @@
         "oud": {
           "question_en": "How many ships left with Christopher Columbus on his first voyage in 1492?",
           "question_nl": "Hoeveel schepen vertrokken met Christoffel Columbus bij zijn eerste reis in 1492?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Te makkelijk: veel mensen kennen de Santa María, de Pinta en de Niña, en wie ze niet kent gokt tussen 1 en 5.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
         }
       }
     },
@@ -622,6 +804,24 @@
         "oud": {
           "question_en": "In what year was the first complete map of the globe made?",
           "question_nl": "In welk jaar maakte Martin Behaim de oudste bewaard gebleven globe?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Martin Behaim kent niemand, de zin is lang, en het antwoord (1492) is hetzelfde als bij Columbus.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       }
     },
@@ -650,9 +850,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "11 maart 2011",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -722,8 +944,8 @@
     },
     {
       "id": "oud-nr1053",
-      "question_en": "In what year did Nelson Mandela become president of post-apartheid South Africa?",
-      "question_nl": "In welk jaar werd Nelson Mandela na de apartheid president van Zuid-Afrika?",
+      "question_en": "In what year did Nelson Mandela become president of South Africa?",
+      "question_nl": "In welk jaar werd Nelson Mandela president van Zuid-Afrika?",
       "answer": 1994,
       "unit": "jaar",
       "category": "Geschiedenis",
@@ -751,7 +973,32 @@
         "oud": {
           "question_en": "In what year did South Africa officially become a post-apartheid democracy with Mandela as president?",
           "question_nl": "In welk jaar werd Zuid-Afrika officieel anti-apartheid democratie met Mandela als president?"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden, een bekend ankerjaartal. Zin korter gemaakt: 'na de apartheid' zegt het antwoord bijna voor.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T07:11:15Z",
+        "aanpassing": "'na de apartheid' weg"
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar werd Nelson Mandela na de apartheid president van Zuid-Afrika?",
+        "en": "In what year did Nelson Mandela become president of post-apartheid South Africa?",
+        "herschreven_op": "2026-12-17T07:11:15Z"
       }
     },
     {
@@ -871,9 +1118,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "onafhankelijk sinds 1816",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -901,15 +1170,37 @@
       "explanation_nl": "De eerste bevestigde beklimming vond plaats in 1953. (Wikipedia)",
       "explanation_en": "The first confirmed ascent took place in 1953. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "1953 - De eersten die de Everest beklommen",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "In what year was the Mount Everest successfully climbed for the first time?",
           "question_nl": "In welk jaar werd de Mount Everest voor het eerst succesvol beklommen?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
         }
       }
     },
@@ -936,15 +1227,37 @@
       "explanation_nl": "Brazilië riep in 1822 de onafhankelijkheid uit. (Wikipedia)",
       "explanation_en": "Brazil declared independence in 1822. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "verklaarde zich in 1822 onafhankelijk",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Verklaring onderscheiden van erkenning.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "In what year did Brazil officially become independent of Portugal?",
           "question_nl": "In welk jaar werd Brazilië officieel onafhankelijk van Portugal?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
         }
       }
     },
@@ -979,8 +1292,32 @@
         "oud": {
           "question_en": "How many ships had the Athenian fleet during the Battle of Salamis about?",
           "question_nl": "Hoeveel schepen telde de Griekse vloot tijdens de Slag bij Salamis ongeveer?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn gezet onder Slag bij Salamis.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
         }
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-N38",
@@ -1003,7 +1340,7 @@
       "explanation_nl": "De eerste geslaagde motorvlucht van de gebroeders Wright duurde twaalf seconden. (nps.gov)",
       "explanation_en": "The Wright brothers' first successful powered flight lasted twelve seconds. (nps.gov)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "The flight lasted only 12 seconds",
         "bron_geopend": true,
         "plezier": 5,
@@ -1012,6 +1349,28 @@
         "oud": {
           "question_en": "How many seconds did the first successful powered flight last?",
           "question_nl": "Hoeveel seconden duurde de eerste geslaagde gemotoriseerde vlucht?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "zo goed of anders formuleren",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zo laten: kort, duidelijk, en 12 seconden verrast iedereen. Een topvraag.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "zo goed of anders formuleren",
+            "labels": []
+          }
         }
       }
     }
