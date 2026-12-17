@@ -750,7 +750,7 @@
     {
       "id": "oud-nr1227",
       "question_en": "What share of the Netherlands lies below sea level?",
-      "question_nl": "Welk deel van Nederland ligt onder zeeniveau?",
+      "question_nl": "Hoeveel procent van Nederland ligt onder zeeniveau?",
       "answer": 26,
       "unit": "procent",
       "category": "Geografie",
@@ -790,9 +790,15 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
+        "aangepast_op": "2026-12-17"
       },
       "vorige_vraag": {
+        "nl": "Welk deel van Nederland ligt onder zeeniveau?",
+        "en": "What share of the Netherlands lies below sea level?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel procent van Nederland ligt onder zeeniveau?",
         "en": "What percentage of the Netherlands lies below sea level?",
         "herschreven_op": "2026-12-17"

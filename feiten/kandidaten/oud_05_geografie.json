@@ -144,7 +144,7 @@
     },
     {
       "id": "oud-nr981",
-      "question_en": "How high was Mont Blanc in the Alps in metres in 2025?",
+      "question_en": "How many metres high was Mont Blanc in the Alps in 2025?",
       "question_nl": "Hoeveel meter hoog was de Mont Blanc in de Alpen in 2025?",
       "answer": 4807,
       "unit": "meter",
@@ -184,7 +184,14 @@
           "reden_a": "Mont Blanc is beroemd, maar de actuele hoogte is een feitje zonder veel schatplezier.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aangepast_op": "2026-12-17",
+        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog was de Mont Blanc in de Alpen in 2025?",
+        "en": "How high was Mont Blanc in the Alps in metres in 2025?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {

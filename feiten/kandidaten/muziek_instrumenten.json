@@ -395,7 +395,7 @@
     {
       "id": "elizabeth-toren-treden",
       "question_en": "How many steps lead from the base of London’s Elizabeth Tower to the belfry housing Big Ben?",
-      "question_nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower in Londen naar de klokkenkamer van Big Ben?",
+      "question_nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower in Londen naar de klokkenkamer waar Big Ben hangt?",
       "answer": 334,
       "unit": "treden",
       "category": "klokken",
@@ -419,9 +419,15 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De klokkentoren herkenbaar gemaakt met Big Ben."
+        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
+        "aangepast_op": "2026-12-17"
       },
       "vorige_vraag": {
+        "nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower in Londen naar de klokkenkamer van Big Ben?",
+        "en": "How many steps lead from the base of London’s Elizabeth Tower to the belfry housing Big Ben?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower naar de belfort?",
         "en": "How many steps lead from the base of the Elizabeth Tower to the belfry?",
         "herschreven_op": "2026-12-17"

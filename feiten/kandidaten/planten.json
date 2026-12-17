@@ -208,8 +208,8 @@
     },
     {
       "id": "coco_de_mer_seed",
-      "question_en": "How heavy can the world’s heaviest seed get?",
-      "question_nl": "Hoe zwaar kan het zwaarste zaad ter wereld worden?",
+      "question_en": "How heavy is the world’s heaviest seed?",
+      "question_nl": "Hoe zwaar is het zwaarste zaad ter wereld?",
       "answer": 25,
       "unit": "kilogram",
       "category": "planten",
@@ -238,14 +238,20 @@
           "op": "2026-12-17",
           "reden": "Een zaadje dat zo zwaar is als een volle koffer blijft hangen."
         },
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
+        "aangepast_op": "2026-12-17"
       },
       "vorige_vraag": {
+        "nl": "Hoe zwaar kan het zwaarste zaad ter wereld worden?",
+        "en": "How heavy can the world’s heaviest seed get?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel kilogram weegt het zwaarste zaad ter wereld?",
         "en": "How many kilograms does the heaviest seed in the world weigh?",
         "herschreven_op": "2026-12-17"
       },
-      "vorige_vraag_2": {
+      "vorige_vraag_3": {
         "nl": "Hoeveel kilogram kan het zwaarste zaad ter wereld wegen?",
         "herschreven_op": "2026-12-15"
       }

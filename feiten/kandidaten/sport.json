@@ -826,7 +826,7 @@
     {
       "id": "fontaine-goals",
       "question_en": "How many goals did footballer Just Fontaine score in six matches at the 1958 World Cup?",
-      "question_nl": "Hoeveel goals maakte voetballer Just Fontaine in zes wedstrijden op het WK van 1958?",
+      "question_nl": "Hoeveel doelpunten maakte voetballer Just Fontaine in zes wedstrijden op het WK van 1958?",
       "answer": 13,
       "unit": "doelpunten",
       "category": "Sport",
@@ -850,9 +850,15 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De sport van Fontaine verduidelijkt."
+        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
+        "aangepast_op": "2026-12-17"
       },
       "vorige_vraag": {
+        "nl": "Hoeveel goals maakte voetballer Just Fontaine in zes wedstrijden op het WK van 1958?",
+        "en": "How many goals did footballer Just Fontaine score in six matches at the 1958 World Cup?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel doelpunten maakte Just Fontaine in zes wedstrijden op het WK van 1958?",
         "en": "How many goals did Just Fontaine score in six matches at the 1958 World Cup?",
         "herschreven_op": "2026-12-17"
@@ -1046,7 +1052,7 @@
     {
       "id": "australia-31",
       "question_en": "How many goals did Australia score in the biggest win in men's international football?",
-      "question_nl": "Hoeveel goals maakte Australië bij de grootste zege ooit in een mannenvoetbalinterland?",
+      "question_nl": "Hoeveel doelpunten maakte Australië bij de grootste zege ooit in een mannenvoetbalinterland?",
       "answer": 31,
       "unit": "doelpunten",
       "category": "Sport",
@@ -1070,19 +1076,25 @@
           "reden_b": "Zo?n monsterscore vertel ik meteen verder."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "In beide talen duidelijk gemaakt dat het om mannenvoetbal gaat.",
+        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Vanuit een gewone voetbaluitslag kom je nooit zomaar op 31 goals."
-        }
+        },
+        "aangepast_op": "2026-12-17"
       },
       "vorige_vraag": {
+        "nl": "Hoeveel goals maakte Australië bij de grootste zege ooit in een mannenvoetbalinterland?",
+        "en": "How many goals did Australia score in the biggest win in men's international football?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel doelpunten maakte Australië in de grootste interlandzege ooit?",
         "en": "How many goals did Australia score in the biggest international football win?",
         "herschreven_op": "2026-12-17"
       },
-      "vorige_vraag_2": {
+      "vorige_vraag_3": {
         "en": "How many goals did Australia score in 2001 in the biggest win ever in international football?",
         "nl": "Hoeveel doelpunten maakte Australië in 2001 bij de grootste zege ooit in een interland?",
         "herschreven_op": "2026-12-13"
