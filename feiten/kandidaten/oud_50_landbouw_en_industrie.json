@@ -302,8 +302,8 @@
           "unit": ""
         }
       },
-      "explanation_nl": "animalrangeextension.montana.edu vermeldt “147 days”.",
-      "explanation_en": "animalrangeextension.montana.edu gives the figure as “147 days”."
+      "explanation_nl": "Bij schapen duurt de dracht gemiddeld 147 dagen, met een gebruikelijke spreiding van 144 tot 151 dagen. (animalrangeextension.montana.edu)",
+      "explanation_en": "Sheep pregnancies average 147 days and usually last between 144 and 151 days. (animalrangeextension.montana.edu)"
     },
     {
       "id": "oud-nr1209",
@@ -417,8 +417,8 @@
           "unit": ""
         }
       },
-      "explanation_nl": "k-state.edu vermeldt “283 days”.",
-      "explanation_en": "k-state.edu gives the figure as “283 days”."
+      "explanation_nl": "Bij koeien geldt 283 dagen als gebruikelijk gemiddelde. De duur verschilt per ras. (k-state.edu)",
+      "explanation_en": "The usual average for cattle is 283 days. Gestation varies by breed. (k-state.edu)"
     },
     {
       "id": "oud-nr361",
@@ -492,8 +492,8 @@
           "unit": ""
         }
       },
-      "explanation_nl": "msdvetmanual.com vermeldt “114”.",
-      "explanation_en": "msdvetmanual.com gives the figure as “114”."
+      "explanation_nl": "De dracht van een zeug duurt doorgaans 114 dagen. (msdvetmanual.com)",
+      "explanation_en": "A sow’s pregnancy typically lasts 114 days. (msdvetmanual.com)"
     },
     {
       "id": "oud-nr46",
@@ -571,7 +571,7 @@
       "why_uncertain": "Auto’s en machines vallen op, terwijl veel staal in gebouwen en bruggen verborgen zit.",
       "source_url": "https://worldsteel.org/data/world-steel-in-figures/",
       "checked_on": "2026-12-17",
-      "evidence_nl": "Ruim de helft van al het staal gaat naar gebouwen en infrastructuur.",
+      "evidence_nl": "Gebouwen en infrastructuur waren in 2025 samen goed voor 52 procent van het staalgebruik. (worldsteel.org)",
       "herkomst": {
         "catalog_id": "text-90395fee7b52dce9",
         "plekken": [
@@ -593,11 +593,12 @@
           "question_nl": "Welk percentage van het wereldwijd geproduceerde staal wordt gebruikt in de bouw?",
           "question_en": "What percentage of worldwide steel is used in construction?",
           "answer": 50,
-          "unit": ""
+          "unit": "",
+          "evidence_nl": "Ruim de helft van al het staal gaat naar gebouwen en infrastructuur."
         }
       },
-      "explanation_nl": "worldsteel.org vermeldt “52%”.",
-      "explanation_en": "worldsteel.org gives the figure as “52%”."
+      "explanation_nl": "Gebouwen en infrastructuur waren in 2025 samen goed voor 52 procent van het staalgebruik. (worldsteel.org)",
+      "explanation_en": "Buildings and infrastructure accounted for 52% of steel use in 2025. (worldsteel.org)"
     },
     {
       "id": "oud-nr1082",
@@ -836,7 +837,7 @@
       "why_uncertain": "Aluminium voelt licht, maar al die velgen en motoronderdelen tellen op.",
       "source_url": "https://en.wikipedia.org/wiki/Aluminium",
       "checked_on": "2026-12-17",
-      "evidence_nl": "Een gemiddelde nieuwe Europese auto bevatte in 2022 ongeveer 200 kilo aluminium.",
+      "evidence_nl": "De Europese studie vermeldt voor 2022 een nettogewicht van 205 kilogram per auto. (european-aluminium.eu)",
       "herkomst": {
         "catalog_id": "text-e9e693cab89d6443",
         "plekken": [
@@ -859,7 +860,8 @@
           "question_nl": "Hoeveel kilogram aluminium zit er ongeveer in een gemiddelde auto?",
           "question_en": "How many kilograms of aluminium is there in an average car?",
           "answer": 200,
-          "unit": ""
+          "unit": "",
+          "evidence_nl": "Een gemiddelde nieuwe Europese auto bevatte in 2022 ongeveer 200 kilo aluminium."
         }
       },
       "explanation_nl": "De Europese studie vermeldt voor 2022 een nettogewicht van 205 kilogram per auto. (european-aluminium.eu)",
