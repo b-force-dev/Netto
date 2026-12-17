@@ -1,0 +1,850 @@
+{
+  "theme": "Records en vergelijkingen",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 33 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr70",
+      "question_en": "How many kilograms did the heaviest hamburger ever weigh?",
+      "question_nl": "Hoeveel kilogram woog de zwaarste hamburger ooit?",
+      "answer": 1164,
+      "unit": "kilogram",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een gewone burger past in je hand, maar hoe groot kan de grill worden?",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/largest-hamburger",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Guinness vermeldt 1164,2 kilogram: afgerond 1164.",
+      "herkomst": {
+        "catalog_id": "text-00bf1c08b55481c9",
+        "plekken": [
+          "breinkrakers:bk-109",
+          "breinkrakers:bk-178",
+          "vragen/vragen_review_compleet.xlsx#Vragen!70"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,164.2 kg",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een gewone burger past in je hand, maar hoe groot kan de grill worden?",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel kilogram woog de recordhamburger in Pilsting in 2017?",
+          "question_en": "How many kilograms did the record hamburger in Pilsting weigh in 2017?",
+          "answer": 1164,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “1,164.2 kg”.",
+      "explanation_en": "Guinness World Records gives the figure as “1,164.2 kg”."
+    },
+    {
+      "id": "oud-nr447",
+      "question_en": "How many years did the oldest dog ever live?",
+      "question_nl": "Hoeveel jaar werd de oudste hond ooit?",
+      "answer": 29,
+      "unit": "jaar",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een oude huishond geeft houvast, maar Bluey leefde uitzonderlijk lang.",
+      "source_url": "https://en.wikipedia.org/wiki/Bluey_(long-lived_dog)",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bluey leefde 29 jaar en 5 maanden: 29 volle jaren.",
+      "herkomst": {
+        "catalog_id": "text-10349cb832e27794",
+        "plekken": [
+          "breinkrakers:bk-10",
+          "connection:72f1c215-dffc-57ef-9cd3-f75d298fd28c",
+          "race:pool-168",
+          "vragen/vragen_review_compleet.xlsx#Vragen!440"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "29 years 5 months",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een oude huishond geeft houvast, maar Bluey leefde uitzonderlijk lang.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.guinnessworldrecords.com/news/2021/10/worlds-oldest-animals-cats-dogs-deep-sea-creatures-and-more-678003",
+        "oud": {
+          "question_nl": "Hoeveel jaar oud werd de Australische hond Bluey?",
+          "question_en": "How many years did the Australian dog Bluey live?",
+          "answer": 29,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “29 years 5 months”.",
+      "explanation_en": "Guinness World Records gives the figure as “29 years 5 months”."
+    },
+    {
+      "id": "oud-q1309",
+      "question_en": "How many kilograms did the heaviest sea turtle ever recorded weigh?",
+      "question_nl": "Hoeveel kilogram woog de zwaarste zeeschildpad ooit gemeten?",
+      "answer": 961,
+      "unit": "kilogram",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Zelfs wie grote zeeschildpadden kent, verwacht zelden het gewicht van een auto.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/largest-chelonian",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Guinness vermeldt 961,1 kilogram voor het exemplaar uit 1988: afgerond 961; het museum vermeldt een ander gewicht.",
+      "herkomst": {
+        "catalog_id": "text-1583caa9c9c6fe01",
+        "plekken": [
+          "library:2ccc2280-2e6a-5201-a730-0dadd81c6293"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "961.1 kg",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Zelfs wie grote zeeschildpadden kent, verwacht zelden het gewicht van een auto.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel kilogram woog de lederschildpad uit Harlech in 1988?",
+          "question_en": "How many kilograms did the Harlech leatherback weigh in 1988?",
+          "answer": 961,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “961.1 kg”.",
+      "explanation_en": "Guinness World Records gives the figure as “961.1 kg”."
+    },
+    {
+      "id": "oud-nr1313",
+      "question_en": "How many people took part in the largest water balloon fight ever?",
+      "question_nl": "Hoeveel mensen deden mee aan het grootste waterballonnengevecht ooit?",
+      "answer": 8957,
+      "unit": "deelnemers",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een schoolplein is voorstelbaar, maar hoeveel mensen passen er in één gevecht?",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/largest-water-balloon-fight",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Guinness telde 8957 deelnemers bij het waterballonnengevecht in Lexington op 27 augustus 2011.",
+      "herkomst": {
+        "catalog_id": "text-28425424618848f9",
+        "plekken": [
+          "breinkrakers:bk-27",
+          "breinkrakers:bk-28",
+          "race:pool-046",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1220"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 8000, grof afgerond terwijl de bron het exacte getal geeft"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "8,957 participants",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een schoolplein is voorstelbaar, maar hoeveel mensen passen er in één gevecht?",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel mensen deden mee aan het waterballonnenrecord in Lexington in 2011?",
+          "question_en": "How many people joined Lexington's record water balloon fight in 2011?",
+          "answer": 8957,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “8,957 participants”.",
+      "explanation_en": "Guinness World Records gives the figure as “8,957 participants”."
+    },
+    {
+      "id": "oud-nr445",
+      "question_en": "How many centimetres long was the longest domestic cat ever?",
+      "question_nl": "Hoeveel centimeter lang was de langste huiskat ooit?",
+      "answer": 123,
+      "unit": "centimeter",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een huiskat is een goed ijkpunt, maar de staart telt ook mee.",
+      "source_url": "https://dev-micro.guinnessworldrecords.com/records/showcase/animals/cats",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Guinness vermeldt een lengte van 123 centimeter van neus tot staartpunt voor Stewie op 28 augustus 2010.",
+      "herkomst": {
+        "catalog_id": "text-2e7d00d4e00ba49d",
+        "plekken": [
+          "breinkrakers:bk-177",
+          "race:pool-129",
+          "vragen/vragen_review_compleet.xlsx#Vragen!439"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "123 cm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een huiskat is een goed ijkpunt, maar de staart telt ook mee.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.guinnessworldrecords.com/world-records/108492-longest-domestic-cat-ever",
+        "oud": {
+          "question_nl": "Hoeveel centimeter lang was de kat Stewie bij zijn record in 2010?",
+          "question_en": "How many centimetres long was Stewie the cat at his 2010 record?",
+          "answer": 123,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “123 cm”.",
+      "explanation_en": "Guinness World Records gives the figure as “123 cm”."
+    },
+    {
+      "id": "oud-nr1305",
+      "question_en": "How many metres long was the longest head of hair ever measured?",
+      "question_nl": "Hoeveel meter lang was het langste hoofdhaar ooit gemeten?",
+      "answer": 6,
+      "unit": "meter",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Haar tot de grond is al zeldzaam, maar het kan nog veel langer groeien.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/longest-hair",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het langste haar ooit mat ruim vijf meter (Xie Qiuping).",
+      "herkomst": {
+        "catalog_id": "text-2f9cc0842b56d150",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1212"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "5.627 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Haar tot de grond is al zeldzaam, maar het kan nog veel langer groeien.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.guinnessworldrecords.com/world-records/longest-hair-female-",
+        "oud": {
+          "question_nl": "Hoe lang was het langste haar ooit in meters?",
+          "question_en": "How long was the longest hair ever in meters?",
+          "answer": 6,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “5.627 m”.",
+      "explanation_en": "Guinness World Records gives the figure as “5.627 m”."
+    },
+    {
+      "id": "oud-nr441",
+      "question_en": "How many centimetres tall is the tallest living woman?",
+      "question_nl": "Hoeveel centimeter lang is de langste levende vrouw?",
+      "answer": 215,
+      "unit": "centimeter",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Je kunt uitgaan van een lange basketbalster en daar iets bij denken.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/tallest-woman-living",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Guinness vermeldt 215,16 centimeter op 23 mei 2021: afgerond 215.",
+      "herkomst": {
+        "catalog_id": "text-3465819139af5d99",
+        "plekken": [
+          "breinkrakers:bk-168",
+          "breinkrakers:bk-196",
+          "breinkrakers:bk-34",
+          "vragen/vragen_review_compleet.xlsx#Vragen!435"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "215.16 cm",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Je kunt uitgaan van een lange basketbalster en daar iets bij denken.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel centimeter lang was Rumeysa Gelgi in 2021?",
+          "question_en": "How many centimetres tall was Rumeysa Gelgi in 2021?",
+          "answer": 215,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “215.16 cm”.",
+      "explanation_en": "Guinness World Records gives the figure as “215.16 cm”."
+    },
+    {
+      "id": "oud-nr448",
+      "question_en": "How many kilograms did the heaviest cheese made from cow’s milk weigh?",
+      "question_nl": "Hoeveel kilogram woog de zwaarste kaas van koemelk ooit?",
+      "answer": 26090,
+      "unit": "kilogram",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een kaaswiel is bekend, maar een kaas van vrachtwagenformaat is lastig voor te stellen.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/68435-largest-cheese-cows-milk",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Guinness vermeldt 26,09 metrische ton op 7 september 1995: 26.090 kilogram.",
+      "herkomst": {
+        "catalog_id": "text-353df1f12c75ce20",
+        "plekken": [
+          "breinkrakers:bk-131",
+          "breinkrakers:bk-132",
+          "breinkrakers:bk-159",
+          "breinkrakers:bk-160",
+          "vragen/vragen_review_compleet.xlsx#Vragen!441"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 26000, grof afgerond terwijl de bron het exacte getal geeft"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "26.09 tonne(s)/metric ton(s)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een kaaswiel is bekend, maar een kaas van vrachtwagenformaat is lastig voor te stellen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel kilogram woog de recordcheddar uit Granby in 1995?",
+          "question_en": "How many kilograms did the record cheddar from Granby weigh in 1995?",
+          "answer": 26090,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De cheddar uit Granby woog 26,09 ton, dus 26.090 kilogram. (Guinness World Records)",
+      "explanation_en": "The Granby cheddar weighed 26.09 metric tonnes, or 26,090 kilograms. (Guinness World Records)"
+    },
+    {
+      "id": "oud-nr449",
+      "question_en": "How many kilograms did the heaviest dog ever recorded weigh?",
+      "question_nl": "Hoeveel kilogram woog de zwaarste hond ooit gemeten?",
+      "answer": 156,
+      "unit": "kilogram",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een grote hond is goed voor te stellen, maar deze woog meer dan veel volwassenen.",
+      "source_url": "https://vgl.ucdavis.edu/sites/g/files/dgvnsk15116/files/media/documents/EnglishMastiff20190918_0.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "UC Davis vermeldt het Guinness-record van Zorba uit 1989: 155,6 kilogram, afgerond 156.",
+      "herkomst": {
+        "catalog_id": "text-35aa30af185fa033",
+        "plekken": [
+          "breinkrakers:bk-90",
+          "breinkrakers:bk-91",
+          "vragen/vragen_review_compleet.xlsx#Vragen!442"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "155.6 kg",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een grote hond is goed voor te stellen, maar deze woog meer dan veel volwassenen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel kilogram woog de Engelse mastiff Zorba bij zijn record in 1989?",
+          "question_en": "How many kilograms did the English Mastiff Zorba weigh at his 1989 record?",
+          "answer": 156,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "UC Davis vermeldt “155.6 kg”.",
+      "explanation_en": "UC Davis gives the figure as “155.6 kg”."
+    },
+    {
+      "id": "oud-nr1307",
+      "question_en": "How many kilograms did the heaviest chocolate bar ever weigh?",
+      "question_nl": "Hoeveel kilogram woog de zwaarste chocoladereep ooit?",
+      "answer": 5793,
+      "unit": "kilogram",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Je kent een gewone reep, maar een reep zo groot als een kamer is moeilijk te wegen.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/largest-chocolate-bar-",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Guinness vermeldt 5792,50 kilogram: afgerond op hele kilogrammen 5793.",
+      "herkomst": {
+        "catalog_id": "text-3a281ef1c5b5ba29",
+        "plekken": [
+          "breinkrakers:bk-46",
+          "breinkrakers:bk-97",
+          "breinkrakers:bk-98",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1214"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "5,792.50 kg",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Je kent een gewone reep, maar een reep zo groot als een kamer is moeilijk te wegen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel kilogram woog de chocoladereep van Thorntons uit 2011?",
+          "question_en": "How many kilograms did the 2011 Thorntons chocolate bar weigh?",
+          "answer": 5793,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “5,792.50 kg”.",
+      "explanation_en": "Guinness World Records gives the figure as “5,792.50 kg”."
+    },
+    {
+      "id": "oud-nr1299",
+      "question_en": "How long was the longest beard ever in metres?",
+      "question_nl": "Hoe lang was de langste baard ooit in meters?",
+      "answer": 5,
+      "unit": "meter",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een baard tot de grond is al lang en toch nog ver van het record.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/longest-beard",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De langste baard ooit mat 5,33 meter (Hans Langseth).",
+      "herkomst": {
+        "catalog_id": "text-3f4558e6cc603042",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1206"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "5.33 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een baard tot de grond is al lang en toch nog ver van het record.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.guinnessworldrecords.com/world-records/longest-beard-male"
+      },
+      "explanation_nl": "Guinness World Records vermeldt “5.33 m”.",
+      "explanation_en": "Guinness World Records gives the figure as “5.33 m”."
+    },
+    {
+      "id": "oud-nr1297",
+      "question_en": "How high in metres was the highest jump ever made from a cliff?",
+      "question_nl": "Van hoeveel meter hoogte is de hoogste sprong ooit van een klif gemaakt?",
+      "answer": 59,
+      "unit": "meter",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een hoge duikplank geeft houvast, maar de sprong van een klif gaat veel verder.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/407825-highest-cliff-jump",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Laso Schaller sprong op 4 augustus 2015 van 58,5 meter, afgerond 59. Het record staat sindsdien onveranderd.",
+      "herkomst": {
+        "catalog_id": "text-44a10f8ddbfbce42",
+        "plekken": [
+          "breinkrakers:bk-6",
+          "race:pool-113",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1204"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "58.5 metres",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een hoge duikplank geeft houvast, maar de sprong van een klif gaat veel verder.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoe hoog was de hoogste duik vanaf een klif in meters?",
+          "question_en": "How high was the highest dive from a cliff in meters?",
+          "answer": 59,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness noemt 58,5 meter in de tekst en 58,8 bovenaan. Beide worden 59 meter. (Guinness World Records)",
+      "explanation_en": "Guinness lists 58.5 metres in the text and 58.8 at the top. Both round to 59 metres. (Guinness World Records)"
+    },
+    {
+      "id": "oud-nr1300",
+      "question_en": "How many centimetres tall was the tallest man ever?",
+      "question_nl": "Hoeveel centimeter lang was de langste man ooit?",
+      "answer": 272,
+      "unit": "centimeter",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een deur is een handig ijkpunt, maar de langste man stak er ver bovenuit.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/tallest-man-ever",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Guinness vermeldt 272 centimeter bij zijn laatste meting op 27 juni 1940.",
+      "herkomst": {
+        "catalog_id": "text-44ce3bb0c7831d1e",
+        "plekken": [
+          "race:pool-070",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1207"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "272 cm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een deur is een handig ijkpunt, maar de langste man stak er ver bovenuit.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel centimeter lang was Robert Wadlow?",
+          "question_en": "How many centimetres tall was Robert Wadlow?",
+          "answer": 272,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “272 cm”.",
+      "explanation_en": "Guinness World Records gives the figure as “272 cm”."
+    },
+    {
+      "id": "oud-nr438",
+      "question_en": "How many centimetres tall was the shortest horse ever at the withers?",
+      "question_nl": "Hoeveel centimeter hoog was het kleinste paard ooit bij de schoft?",
+      "answer": 45,
+      "unit": "centimeter",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een pony geeft houvast, maar dit paard was kleiner dan veel honden.",
+      "source_url": "https://www.guinnessworldrecords.com/news/2019/9/meet-the-smallest-horse-in-the-world-thats-shorter-than-a-greyhound-588674",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Guinness vermeldt 44,5 centimeter voor Thumbelina: afgerond op hele centimeters 45.",
+      "herkomst": {
+        "catalog_id": "text-47dd42c425532b4a",
+        "plekken": [
+          "breinkrakers:bk-106",
+          "breinkrakers:bk-170",
+          "race:pool-069",
+          "vragen/vragen_review_compleet.xlsx#Vragen!432"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 36. Thumbelina, het kleinste paard ooit, was 44,5 centimeter; afgerond 45."
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "44.5 cm",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een pony geeft houvast, maar dit paard was kleiner dan veel honden.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel centimeter hoog was het miniatuurpaard Thumbelina?",
+          "question_en": "How many centimetres tall was the miniature horse Thumbelina?",
+          "answer": 45,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “44.5 cm”.",
+      "explanation_en": "Guinness World Records gives the figure as “44.5 cm”."
+    },
+    {
+      "id": "oud-nr72",
+      "question_en": "How many percent of the body was covered in tattoos with the most tattooed man?",
+      "question_nl": "Hoeveel procent van het lichaam was bedekt met tatoeages bij de meest getatoeëerde man?",
+      "answer": 100,
+      "unit": "procent",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Het maximum ligt zo voor de hand dat er weinig te schatten valt.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/most-tattooed-person",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Lucky Diamond Rich heeft zijn hele lichaam laten tatoeëren, tot en met de oogleden en de binnenkant van zijn mond.",
+      "herkomst": {
+        "catalog_id": "text-47ec1da28d4fb567",
+        "plekken": [
+          "race:pool-002",
+          "vragen/vragen_review_compleet.xlsx#Vragen!72"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 97. Lucky Diamond Rich is voor honderd procent bedekt."
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "100% covering of black ink",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het maximum ligt zo voor de hand dat er weinig te schatten valt.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Guinness World Records vermeldt “100% covering of black ink”.",
+      "explanation_en": "Guinness World Records gives the figure as “100% covering of black ink”."
+    },
+    {
+      "id": "oud-nr1303",
+      "question_en": "How long was the longest train ever in kilometres?",
+      "question_nl": "Hoe lang was de langste trein ooit in kilometers?",
+      "answer": 7,
+      "unit": "kilometer",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Je kunt wagons achter elkaar denken, maar deze trein had er honderden.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/longest-train",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De langste trein ooit mat ruim zeven kilometer (BHP, Australie, 2001).",
+      "herkomst": {
+        "catalog_id": "text-49bd6f7e29bd1052",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1210"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "7.353 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Je kunt wagons achter elkaar denken, maar deze trein had er honderden.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.guinnessworldrecords.com/world-records/62961-longest-freight-train"
+      },
+      "explanation_nl": "Guinness World Records vermeldt “7.353 km”.",
+      "explanation_en": "Guinness World Records gives the figure as “7.353 km”."
+    },
+    {
+      "id": "oud-nr71",
+      "question_en": "How many kilograms did the heaviest pumpkin ever weigh?",
+      "question_nl": "Hoeveel kilogram woog de zwaarste pompoen ooit?",
+      "answer": 1432,
+      "unit": "kilogram",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een pompoen kun je meestal tillen, maar dit exemplaar woog meer dan een kleine auto.",
+      "source_url": "https://www.guinnessworldrecords.com/news/2026/10/pumpkinpalooza-how-the-worlds-biggest-pumpkin-record-fell-twice-in-one-week",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Eind 2025 stond het record op naam van de broers Ian en Stuart Paton: 1278,8 kilogram. In oktober 2026 werd het twee keer verbroken.",
+      "herkomst": {
+        "catalog_id": "text-4a2a3fd002ef78a9",
+        "plekken": [
+          "race:pool-142",
+          "vragen/vragen_review_compleet.xlsx#Vragen!71"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,431.5 kg",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Een pompoen kun je meestal tillen, maar dit exemplaar woog meer dan een kleine auto.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel kilogram woog de zwaarste pompoen ter wereld eind 2025?",
+          "question_en": "How heavy was the toughest pumpkin ever in kilograms?",
+          "answer": 1279,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Ron Wallace teelde een pompoen van 1.431,5 kilogram in 2026. (Guinness World Records)",
+      "explanation_en": "Ron Wallace grew a 1,431.5 kg pumpkin in 2026. (Guinness World Records)"
+    },
+    {
+      "id": "oud-nr67",
+      "question_en": "How many minutes did the Stockport County v Doncaster Rovers football match on 30 March 1946 last?",
+      "question_nl": "Hoeveel minuten duurde de voetbalwedstrijd Stockport County–Doncaster Rovers op 30 maart 1946?",
+      "answer": 203,
+      "unit": "minuten",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een normale wedstrijd duurt negentig minuten, maar hoe lang ging de verlenging door?",
+      "source_url": "https://en.wikipedia.org/wiki/Stockport_County_F.C.",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De wedstrijd op 30 maart 1946 duurde 203 minuten.",
+      "herkomst": {
+        "catalog_id": "text-515692043c19a073",
+        "plekken": [
+          "race:pool-146",
+          "vragen/vragen_review_compleet.xlsx#Vragen!68"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "203 minutes",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een normale wedstrijd duurt negentig minuten, maar hoe lang ging de verlenging door?",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “203 minutes”.",
+      "explanation_en": "Wikipedia gives the figure as “203 minutes”."
+    },
+    {
+      "id": "oud-nr452",
+      "question_en": "How many marathons did the person record for most marathons?",
+      "question_nl": "Hoeveel marathons had de Duitser Horst Preisler eind 2004 gelopen?",
+      "answer": 1305,
+      "unit": "marathons",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "De onbekende loper biedt weinig houvast en de bron telt ook langere afstanden mee.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/64777-most-marathons-completed",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Horst Preisler liep tussen 1974 en eind 2004 1305 marathons of langere afstanden.",
+      "herkomst": {
+        "catalog_id": "text-5328891f6d8cae0b",
+        "plekken": [
+          "breinkrakers:bk-119",
+          "breinkrakers:bk-94",
+          "breinkrakers:bk-95",
+          "race:pool-141",
+          "vragen/vragen_review_compleet.xlsx#Vragen!444"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 1000. Horst Preisler liep tussen 1974 en eind 2004 1305 marathons of langer. Het opgegeven 1000 was een ronde gok."
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1,305 races",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De onbekende loper biedt weinig houvast en de bron telt ook langere afstanden mee.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Guinness World Records vermeldt “1,305 races”.",
+      "explanation_en": "Guinness World Records gives the figure as “1,305 races”."
+    },
+    {
+      "id": "oud-nr439",
+      "question_en": "How many minutes did the longest abdominal plank by a man last?",
+      "question_nl": "Hoeveel minuten duurde de langste plank ooit bij de mannen?",
+      "answer": 579,
+      "unit": "minuten",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Wie zelf weleens plankt, weet hoe lang één minuut al voelt.",
+      "source_url": "https://www.guinnessworldrecords.com/news/2023/5/mans-incredible-physical-feat-as-he-holds-abdominal-plank-for-almost-10-hours-750261",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Šálek hield op 20 mei 2023 de plank 9 uur, 38 minuten en 47 seconden vol: afgerond 579 minuten.",
+      "herkomst": {
+        "catalog_id": "text-5e939c3a66074590",
+        "plekken": [
+          "breinkrakers:bk-116",
+          "breinkrakers:bk-62",
+          "vragen/vragen_review_compleet.xlsx#Vragen!433"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "9 hr 38 min 47 sec",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Wie zelf weleens plankt, weet hoe lang één minuut al voelt.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel minuten duurde de recordplank van Josef Šálek in mei 2023, afgerond?",
+          "question_en": "How long did the longest shelf ever last in minutes?",
+          "answer": 579,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Josef Šálek hield het 9 uur, 38 minuten en 47 seconden vol, afgerond 579 minuten. (Guinness World Records)",
+      "explanation_en": "Josef Šálek held the plank for 9 hours, 38 minutes and 47 seconds, or 579 minutes to the nearest minute. (Guinness World Records)"
+    },
+    {
+      "id": "oud-nr440",
+      "question_en": "How many centimetres tall is the tallest living man?",
+      "question_nl": "Hoeveel centimeter lang is de langste levende man?",
+      "answer": 251,
+      "unit": "centimeter",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Je kunt een lange basketballer als uitgangspunt nemen, maar hoeveel komt erbij?",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/tallest-man-living",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Guinness vermeldt 251 centimeter bij de meting in februari 2011.",
+      "herkomst": {
+        "catalog_id": "text-62fe06daefc240cd",
+        "plekken": [
+          "breinkrakers:bk-33",
+          "race:pool-101",
+          "vragen/vragen_review_compleet.xlsx#Vragen!434"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "251 cm",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Je kunt een lange basketballer als uitgangspunt nemen, maar hoeveel komt erbij?",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel centimeter lang was Sultan Kösen in 2011?",
+          "question_en": "How many centimetres tall was Sultan Kösen in 2011?",
+          "answer": 251,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “251 cm”.",
+      "explanation_en": "Guinness World Records gives the figure as “251 cm”."
+    },
+    {
+      "id": "oud-nr436",
+      "question_en": "How many metres tall was the tallest sandcastle ever?",
+      "question_nl": "Hoeveel meter hoog was het hoogste zandkasteel ooit?",
+      "answer": 21,
+      "unit": "meter",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Iedereen kent strandkastelen, maar hoeveel verdiepingen zand blijven staan?",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/tallest-sandcastle",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De hoogste zandsculptuur mat 21,16 meter (Denemarken, 2021).",
+      "herkomst": {
+        "catalog_id": "text-638dbcbffdf035b5",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!430"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "21.16 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Iedereen kent strandkastelen, maar hoeveel verdiepingen zand blijven staan?",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoe hoog was de hoogste zandsculptuur ooit in meters?",
+          "question_en": "How high was the highest sand sculpture ever in metres?",
+          "answer": 21,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Guinness World Records vermeldt “21.16 m”.",
+      "explanation_en": "Guinness World Records gives the figure as “21.16 m”."
+    },
+    {
+      "id": "oud-nr442",
+      "question_en": "What was the combined length in metres of the longest fingernails ever on one hand?",
+      "question_nl": "Hoeveel meter lang waren de langste vingernagels ooit aan één hand samen?",
+      "answer": 9,
+      "unit": "meter",
+      "category": "Records en vergelijkingen",
+      "why_uncertain": "Een gewone nagel meet millimeters en hier gaat het om meters per vinger.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/longest-fingernails-on-a-pair-of-hands-ever-female",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De langste nagels aan één hand maten samen ruim negen meter.",
+      "herkomst": {
+        "catalog_id": "text-63deef8e402a555a",
+        "plekken": [
+          "race:pool-235",
+          "vragen/vragen_review_compleet.xlsx#Vragen!436"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "909.6 cm",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Een gewone nagel meet millimeters en hier gaat het om meters per vinger.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.guinnessworldrecords.com/news/2026/8/how-the-fingernails-on-this-mans-left-hand-secured-his-spot-in-history-forever",
+        "oud": {
+          "question_nl": "Hoe lang waren de langste vingernagels aan één hand in meters?",
+          "question_en": "How long were the longest fingernails on one hand in meters?",
+          "answer": 9,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De vijf nagels van Shridhar Chillal waren samen 909,6 centimeter lang. (Guinness World Records)",
+      "explanation_en": "Shridhar Chillal’s five nails measured a combined 909.6 centimetres. (Guinness World Records)"
+    }
+  ]
+}
