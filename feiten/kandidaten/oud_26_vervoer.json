@@ -490,11 +490,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -956,17 +956,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Stoelen voor passagiers 305-550",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "Voor non aviators leuke vraag of niet",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -977,6 +977,10 @@
             "opmerking": "Voor non aviators leuke vraag of niet",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       },
       "explanation_nl": "Het vermelde bereik loopt van 305 tot 550 stoelen. (nl.wikipedia.org)",
@@ -1018,9 +1022,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       },
       "explanation_nl": "Bij uitsluitend economyclass passen er 853 passagiers in. (nl.wikipedia.org)",
       "explanation_en": "An all-economy layout seats 853 passengers. (nl.wikipedia.org)"

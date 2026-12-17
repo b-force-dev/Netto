@@ -697,10 +697,10 @@
         "oude_waarschuwing": "geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "$450,312,500",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 3,
         "opmerking": "Een meesterwerk kost miljoenen, maar hoe ver gingen de bieders voor deze Leonardo?",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://www.christies.com/en/stories/2017-highlight-leonardo-salvator-mundi-6f32f4dd4b274ec1b0d99037a7c6d97e",
@@ -709,6 +709,28 @@
           "question_en": "",
           "answer": 450312500,
           "unit": ""
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: het duurste schilderij ooit, bekend verhaal, en je kunt schatten (honderden miljoenen). Het lange getal is geen probleem omdat het om de schatting gaat.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "oke",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       },
       "explanation_nl": "De verkoopprijs bij Christie’s in 2017 was 450.312.500 dollar inclusief koperspremie. (christies.com)",

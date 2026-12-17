@@ -300,9 +300,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "1300 Steinen pro Sekunde",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Iedereen kent het kleine steentje, maar hoe snel draaien al die machines?",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: ja beetje idk",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: LEGO kent iedereen, en per seconde is een verrassend beeld. Je kunt redeneren, maar 1300 blijft verrassend.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: ja beetje idk",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "Een LEGO-medewerker noemde in 2020 een productie van 1.300 steentjes per seconde. (derstandard.at)",
       "explanation_en": "In 2020 a LEGO employee reported a production rate of 1,300 bricks per second. (derstandard.at)"

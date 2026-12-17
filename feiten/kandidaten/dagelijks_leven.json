@@ -534,12 +534,23 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Staple strips are commonly available as 'full strips' with 210 staples per strip.\" Swingline- en winkelpagina's noemen ook \"210 per strip\" (via zoekresultaat).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Staple strips are commonly available as \"full strips\" with 210 staples per strip.",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "De bron noemt 210 nietjes per volle strip. Een alledaags kantoorartikel met een verrassend exact aantal.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_en": "This is the common 1/4-inch (26/6) type. Half strips and other sizes have other counts.",
       "explanation_nl": "Dit geldt voor het gewone type (26/6). Halve strips en andere maten hebben andere aantallen."
@@ -871,12 +882,23 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Scientific American over de bal van dit ontwerp: \"This year's ball has 32,256 Philips Luxeon LEDs\". Het factsheet van Times Square (NYE 2024) noemt 32.256 leds (via zoekresultaat).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "This year's ball has 32,256 Philips Luxeon LEDs",
         "bron_geopend": false,
         "plezier": 5,
         "opmerking": "Scientific American kon niet worden geopend; evidence_nl geeft deze bronzin en het 2024-factsheet bevestigt het aantal. Heel precies en verrassend.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_en": "The 2025 ball is a new design, so this count is for the earlier ball.",
       "explanation_nl": "De bal van 2025 is een nieuw ontwerp; dit aantal geldt voor de vorige bal."
@@ -1021,12 +1043,23 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Bij 57 mensen is de kans op een gedeelde verjaardag 0,99 (\"1,596 pairs ... a 0.99 probability\", volgens zoekresultaat); Wikipedia (Birthday problem) noemt 57 voor 99%.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "With 57 people there is better than a 99 percent chance of a birthday match!",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Harvey Mudd zegt dat 57 personen een kans boven 99% geven. Verrassend klein aantal dat je met een groep kunt testen.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_en": "Same assumptions as the 50% case: 365 equally likely birthdays.",
       "explanation_nl": "Dezelfde aannames als bij 50%: 365 even waarschijnlijke verjaardagen.",

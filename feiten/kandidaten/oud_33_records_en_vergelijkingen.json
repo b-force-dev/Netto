@@ -615,7 +615,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "1,431.5 kg",
         "bron_geopend": true,
         "plezier": 5,
@@ -627,7 +627,18 @@
           "answer": 1279,
           "unit": "",
           "evidence_nl": "Eind 2025 stond het record op naam van de broers Ian en Stuart Paton: 1278,8 kilogram. In oktober 2026 werd het twee keer verbroken."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "explanation_nl": "Ron Wallace teelde een pompoen van 1.431,5 kilogram in 2026. (Guinness World Records)",
       "explanation_en": "Ron Wallace grew a 1,431.5 kg pumpkin in 2026. (Guinness World Records)"

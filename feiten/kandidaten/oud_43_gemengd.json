@@ -705,7 +705,25 @@
           "question_nl": "Hoeveel meter lang was de langste trouwjurkstaart volgens Guinness World Records?",
           "question_en": "How many meters long was the longest wedding dress tail according to Guinness World Records?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: ruim 8 km sleep is een gek beeld en een verrassend getal. Bron zegt 8095,40 m; alleen de decimalen zijn weg.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "Guinness vermeldt 8.095,40 meter, afgerond 8.095 meter. (Bron: guinnessworldrecords.com.)",
       "explanation_en": "Guinness lists 8,095.40 metres, rounded to 8,095 metres. (Source: guinnessworldrecords.com.)"

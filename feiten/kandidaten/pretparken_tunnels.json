@@ -306,9 +306,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Each cable is composed of 27,572 wires.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Iedereen kent de Golden Gate Bridge, bijna niemand kent dit aantal draden; getal staat exact in de bron.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "is dit duidelijk denk je?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, duidelijk: een dikke kabel is opgebouwd uit dunne draden. Het getal is verrassend groot.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "is dit duidelijk denk je?",
+            "labels": []
+          }
+        }
       }
     },
     {

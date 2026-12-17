@@ -752,8 +752,8 @@
     },
     {
       "id": "oud-nr371",
-      "question_en": "What is the average water footprint of one kilogram of beef in litres?",
-      "question_nl": "Hoeveel liter water bedraagt de gemiddelde watervoetafdruk van één kilogram rundvlees?",
+      "question_en": "How many litres of water does it take to produce one kilogram of beef?",
+      "question_nl": "Hoeveel liter water is er nodig om één kilo rundvlees te maken?",
       "answer": 15415,
       "unit": "liter",
       "category": "Milieu en duurzaamheid",
@@ -782,10 +782,40 @@
           "answer": 15000,
           "unit": "",
           "evidence_nl": "De vijftienduizend liter is de gangbare mondiale gemiddelde watervoetafdruk; de spreiding per productiesysteem is enorm."
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "herformuleren"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Herschreven zonder het woord watervoetafdruk.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "",
+            "labels": [
+              "herformuleren"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-17T14:06:34Z",
+        "aanpassing": "eenvoudiger zin, zonder 'watervoetafdruk'"
       },
       "explanation_nl": "De watervoetafdruk van 15.415 liter omvat ook het water voor veevoer. (Wikipedia)",
-      "explanation_en": "The 15,415-litre footprint includes the water used to grow cattle feed. (Wikipedia)"
+      "explanation_en": "The 15,415-litre footprint includes the water used to grow cattle feed. (Wikipedia)",
+      "vorige_vraag": {
+        "nl": "Hoeveel liter water bedraagt de gemiddelde watervoetafdruk van één kilogram rundvlees?",
+        "en": "What is the average water footprint of one kilogram of beef in litres?",
+        "herschreven_op": "2026-12-17T14:06:34Z"
+      }
     },
     {
       "id": "oud-nr1099",

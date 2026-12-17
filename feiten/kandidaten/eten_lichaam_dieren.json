@@ -486,7 +486,25 @@
       "bron_geopend": true,
       "plezier": 5,
       "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "eigenaar": {
+        "oordeel": "opmerking",
+        "opmerking": "ook hier mee",
+        "op": "2026-12-17",
+        "stap": "fix"
+      },
+      "definitief": false,
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Chaser hoef je niet te kennen: 'border collie' staat erbij, dus iedereen snapt het. Leuke vraag, houden.",
+        "op": "2026-12-17T14:06:34Z",
+        "voor": {
+          "oordeel": "opmerking",
+          "opmerking": "ook hier mee",
+          "labels": []
+        }
+      }
     }
   },
   {

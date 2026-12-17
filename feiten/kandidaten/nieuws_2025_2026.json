@@ -371,7 +371,7 @@
     },
     {
       "id": "duplantis-630",
-      "question_en": "How high did Duplantis jump for his 2025 world record in Tokyo?",
+      "question_en": "How high did pole vaulter Duplantis jump for his 2025 world record in Tokyo?",
       "question_nl": "Hoe hoog sprong Duplantis voor zijn polsstokrecord in Tokio in 2025?",
       "answer": 630,
       "unit": "cm",
@@ -388,12 +388,32 @@
         "bron_geopend": false,
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Bronpagina kon niet worden geopend; evidence_nl gebruikt als hulp, dus bron_geopend=false. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: Duplantis is de bekendste polsstokspringer en je kunt redeneren (iets boven 6 m). Wel stond 'polsstok' niet in de Engelse zin; dat heb ik toegevoegd.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T14:06:34Z",
+        "aanpassing": "EN: 'pole vaulter' erbij"
       },
       "vorige_vraag": {
-        "en": "How high did Armand Duplantis jump when he set a pole vault world record at the 2025 World Championships in Tokyo, in centimetres?",
-        "nl": "Hoe hoog sprong Armand Duplantis bij zijn wereldrecord polsstokhoogspringen op het WK van 2025 in Tokio, in centimeter?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe hoog sprong Duplantis voor zijn polsstokrecord in Tokio in 2025?",
+        "en": "How high did Duplantis jump for his 2025 world record in Tokyo?",
+        "herschreven_op": "2026-12-17T14:06:34Z"
       },
       "vorige_vraag_2": {
         "en": "How high did Duplantis jump for his pole vault world record in Tokyo in 2025, in centimetres?",
@@ -972,7 +992,30 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "ik ken hem niet maar met foto beetje",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden met foto: het is sinds 2025 de hoogste brug ter wereld; met het beeld kun je goed schatten.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ik ken hem niet maar met foto beetje",
+            "labels": [
+              "foto"
+            ]
+          }
+        }
       },
       "vorige_vraag": {
         "en": "How many metres above the bottom of the gorge is the deck of the Huajiang Canyon Bridge in China, which opened in 2025?",
@@ -983,7 +1026,8 @@
         "en": "How many metres above the gorge floor is the deck of the Huajiang Canyon Bridge in China?",
         "nl": "Hoeveel meter boven de bodem van de kloof ligt het brugdek van de Huajiang-kloofbrug in China?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "huajiang-span",

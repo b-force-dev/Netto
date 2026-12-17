@@ -762,8 +762,8 @@
     },
     {
       "id": "arbroath-36",
-      "question_en": "How many goals did Arbroath score in Britain's biggest football win?",
-      "question_nl": "Hoeveel doelpunten maakte Arbroath in de grootste Britse voetbalzege?",
+      "question_en": "How many goals did the Scottish club Arbroath score in Britain's biggest football win?",
+      "question_nl": "Hoeveel doelpunten maakte de Schotse club Arbroath in de grootste Britse voetbalzege?",
       "answer": 36,
       "unit": "doelpunten",
       "category": "Sport",
@@ -779,12 +779,32 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal staat op de pagina. Voetbal kent iedereen, de uitslag is onwaarschijnlijk en de schaal is onzeker. Legendary-waardig. Niet samen plannen met australia-31 (zelfde soort vraag).",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "gwn goed? ik ken alleen arbroath niet maar ja",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, goed: 36-0 is een prachtig getal. Omdat Arbroath weinig mensen iets zegt, heb ik 'de Schotse club' erbij gezet.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "gwn goed? ik ken alleen arbroath niet maar ja",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T14:06:34Z",
+        "aanpassing": "soortwoord 'de Schotse club' erbij"
       },
       "vorige_vraag": {
-        "en": "How many goals did Arbroath score against Bon Accord in a Scottish Cup match in 1885?",
-        "nl": "Hoeveel doelpunten maakte Arbroath in 1885 in een wedstrijd om de Scottish Cup tegen Bon Accord?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel doelpunten maakte Arbroath in de grootste Britse voetbalzege?",
+        "en": "How many goals did Arbroath score in Britain's biggest football win?",
+        "herschreven_op": "2026-12-17T14:06:34Z"
       },
       "vorige_vraag_2": {
         "en": "How many goals did Arbroath score in 1885 in the biggest win in British football history?",
@@ -1129,12 +1149,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1646,9 +1663,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       },
       "vorige_vraag": {
         "en": "How many medal events were held at the 2024 Summer Olympics in Paris?",

@@ -979,15 +979,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "Wat is challengerdiepte is dit like hoe diep is marianentrog of",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix",
-          "labels": [
-            "alleen_nl",
-            "onduidelijk"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1005,7 +1001,6 @@
         "aangepast_op": "2026-12-17T13:54:56Z",
         "aanpassing": "'de Challengerdiepte in de Marianentrog' werd 'het diepste punt van de Marianentrog'"
       },
-      "alleen_nl": true,
       "vorige_vraag": {
         "nl": "Hoeveel meter diep is de Challengerdiepte in de Marianentrog?",
         "en": "How many metres deep is Challenger Deep in the Mariana Trench?",

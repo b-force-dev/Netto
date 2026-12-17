@@ -177,10 +177,10 @@
       "explanation_nl": "De slag in 1916 duurde 302 dagen. (Wikipedia)",
       "explanation_en": "The battle in 1916 lasted 302 days. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "The battle lasted for 302 days",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Exacte duur overgenomen en overbodig jaar verwijderd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -189,12 +189,12 @@
           "answer": 300
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: kden deze ook niet",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -205,6 +205,10 @@
             "opmerking": "🤔 twijfel: kden deze ook niet",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
         }
       },
       "uitleg_of_foto": true
@@ -349,16 +353,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "14 oktober 1066",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "weet je zeker geen sitppellijn ik ken het niet hoor",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -369,6 +373,10 @@
             "opmerking": "weet je zeker geen sitppellijn ik ken het niet hoor",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       },
       "uitleg_of_foto": true

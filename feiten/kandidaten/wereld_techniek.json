@@ -240,7 +240,18 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal staat twee keer op de pagina. Past goed naast de bestaande vraag over de 2,5 miljoen klinknagels, maar plan ze niet in dezelfde puzzel.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -338,7 +349,29 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal staat op de pagina. Voorstelbaar en moeilijk te raden. Komt uit dezelfde zin als de schoorstenen en de trappen: plan die drie niet samen.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "er zijn meerdere paleis van versailles vragen, kenenne msnen deze?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, Versailles kent bijna iedereen. Er zijn nog drie Versailles-vragen (zalen is afgekeurd, schoorstenen en trappen); ramen is de leukste. Nooit twee in één puzzel.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "er zijn meerdere paleis van versailles vragen, kenenne msnen deze?",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -410,11 +443,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "Louvre weet iedereen wel toch ja",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -623,7 +656,18 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal staat op de pagina. Voorstelbaar en moeilijk te raden.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -1099,8 +1143,8 @@
     },
     {
       "id": "ingenuity-mass-g",
-      "question_en": "How much does the Ingenuity helicopter weigh, in grams?",
-      "question_nl": "Hoeveel gram weegt de Ingenuity-helikopter?",
+      "question_en": "How many grams does Ingenuity, NASA's Mars helicopter, weigh?",
+      "question_nl": "Hoeveel gram weegt Ingenuity, de NASA-helikopter die op Mars vloog?",
       "answer": 1800,
       "unit": "g",
       "category": "Technologie",
@@ -1114,7 +1158,32 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal staat op de pagina; 1,8 kilogram is precies 1.800 gram. Verrassend licht, goed te schatten.",
-        "gekeurd_op": "2026-12-12"
+        "gekeurd_op": "2026-12-12",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: wta is dat",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ingenuity is de kleine NASA-helikopter die in 2021 op Mars vloog. Dat staat nu in de vraag; zo is het een leuke vraag.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wta is dat",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T14:06:34Z",
+        "aanpassing": "uitleg 'de NASA-helikopter die op Mars vloog' erbij"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel gram weegt de Ingenuity-helikopter?",
+        "en": "How much does the Ingenuity helicopter weigh, in grams?",
+        "herschreven_op": "2026-12-17T14:06:34Z"
       }
     },
     {
@@ -1454,6 +1523,24 @@
           "question_en": "How many seats does the Indianapolis Motor Speedway have?",
           "question_nl": "Hoeveel zitplaatsen heeft de Indianapolis Motor Speedway?",
           "evidence_nl": "Wikipedia: 257.325 vaste zitplaatsen."
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: het grootste sportstadion ter wereld, en je kunt redeneren (een groot stadion heeft 50.000 tot 100.000 plaatsen, dit is veel meer). Dat een journalist telde is een leuk detail.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       }
     },

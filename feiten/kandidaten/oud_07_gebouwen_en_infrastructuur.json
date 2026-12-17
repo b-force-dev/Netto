@@ -1039,7 +1039,7 @@
       "explanation_nl": "De beheerder vermeldt 129.000 km staaldraad in beide hoofdkabels samen. (goldengate.org)",
       "explanation_en": "The operator lists 129,000 km of steel wire in the two main cables combined. (goldengate.org)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "80,000 mi (129,000 km)",
         "bron_geopend": true,
         "plezier": 5,
@@ -1050,7 +1050,18 @@
           "question_nl": "Hoeveel kilometer staaldraad zit er in de hoofdkabels van de Golden Gate Bridge?",
           "answer": 128000
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {

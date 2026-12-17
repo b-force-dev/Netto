@@ -142,6 +142,24 @@
         "gekeurd_op": "2026-12-12",
         "oud": {
           "question_nl": "Hoeveel jaar is de uitvoering van John Cages orgelstuk Organ²/ASLSP in Halberstadt in Duitsland gepland?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: een orgelstuk dat honderden jaren duurt is een sterk verhaal, en je hoeft Cage niet te kennen. 'Orgelstuk' maakt het duidelijk.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       },
       "vorige_vraag": {

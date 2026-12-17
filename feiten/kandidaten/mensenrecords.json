@@ -302,7 +302,25 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "The source states: \"To secure the title, Joey managed to eat an impressive total number of 76 hot dogs at the event that took place in Coney Island, New York, USA.\" Een bekend soort wedstrijd met een verrassend hoog aantal; de eenheid staat in de vraag.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: het hotdog-eetwedstrijd-beeld is leuk en je kunt schatten. Chestnut is in Amerika bekend; voor de rest maakt de naam niet uit.",
+          "op": "2026-12-17T14:06:34Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {

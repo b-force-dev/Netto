@@ -84,7 +84,7 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Prior to May 2021: 431 km/h",
         "bron_geopend": true,
         "plezier": 4,
@@ -96,13 +96,10 @@
         },
         "plezier_herkeurd": "2026-12-17",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -117,6 +114,10 @@
               "te_lang"
             ]
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
         }
       },
       "explanation_nl": "Tot mei 2021 haalde de trein 431 km/u. (en.wikipedia.org)",
@@ -181,17 +182,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "January 29, 1886",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -204,7 +205,11 @@
           }
         },
         "aangepast_op": "2026-12-17T13:54:56Z",
-        "aanpassing": "'die als eerste auto geldt' toegevoegd"
+        "aanpassing": "'die als eerste auto geldt' toegevoegd",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "explanation_nl": "Benz vroeg op 29 januari 1886 patent aan. (group.mercedes-benz.com)",
       "explanation_en": "Benz applied for the patent on 29 January 1886. (group.mercedes-benz.com)",
@@ -280,11 +285,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -475,7 +480,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "up to 320 km/h",
         "bron_geopend": true,
         "plezier": 3,
@@ -487,12 +492,12 @@
         },
         "plezier_herkeurd": "2026-12-17",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "oke",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -503,6 +508,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
         }
       },
       "explanation_nl": "Op nieuwere lijnen rijdt de TGV tot 320 km/u. (en.wikipedia.org)",
@@ -581,11 +590,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -741,7 +750,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Length 299.79 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -754,10 +763,10 @@
         "bron_gezien_via": "https://en.wikipedia.org/wiki/MS_Rotterdam_(2021)",
         "plezier_herkeurd": "2026-12-17",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -770,6 +779,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
         }
       },
       "explanation_nl": "De Rotterdam uit 2021 is 299,79 meter lang, afgerond 300. (en.wikipedia.org)",
@@ -795,7 +808,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "3 uur en 18 minuten",
         "bron_geopend": true,
         "plezier": 3,
@@ -807,10 +820,10 @@
         },
         "plezier_herkeurd": "2026-12-17",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -823,6 +836,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
         }
       },
       "explanation_nl": "De rit duurde 3 uur en 18 minuten, afgerond 3 uur. (nl.wikipedia.org)",
@@ -850,7 +867,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "24,346 TEU",
         "bron_geopend": true,
         "plezier": 5,
@@ -864,10 +881,10 @@
         },
         "plezier_herkeurd": "2026-12-17",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "Idk",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -880,6 +897,10 @@
             "opmerking": "Idk",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
         }
       },
       "uitleg_of_foto": true,
@@ -1215,8 +1236,8 @@
     },
     {
       "id": "oud-N53",
-      "question_en": "What was Concorde's top speed in kilometres per hour?",
-      "question_nl": "Wat was de topsnelheid van de Concorde, in kilometer per uur?",
+      "question_en": "What was Concorde's top speed?",
+      "question_nl": "Wat was de topsnelheid van de Concorde?",
       "answer": 2370,
       "unit": "kilometer per uur",
       "category": "Vervoer",
@@ -1252,31 +1273,36 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "Tijdens en testvlucht erbij?",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "fix",
+          "labels": [
+            "eenheid_weg"
+          ]
         },
         "definitief": false,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Klopt, 'tijdens een testvlucht' maakte het vaag. Nu gewoon de topsnelheid van de Concorde.",
-          "op": "2026-12-17T13:54:56Z",
+          "tekst": "Eenheid uit de zin gehaald; km/u staat al bij het antwoord.",
+          "op": "2026-12-17T14:06:34Z",
           "voor": {
             "oordeel": "fantastisch",
-            "opmerking": "Tijdens en testvlucht erbij?",
-            "labels": []
+            "opmerking": "",
+            "labels": [
+              "eenheid_weg"
+            ]
           }
         },
-        "aangepast_op": "2026-12-17T13:54:56Z",
-        "aanpassing": "'op zijn snelst tijdens een testvlucht' werd 'de topsnelheid'"
+        "aangepast_op": "2026-12-17T14:06:34Z",
+        "aanpassing": "eenheid uit de vraag"
       },
       "explanation_nl": "De hoogste gemeten snelheid was 2.370 km/u, boven de normale kruissnelheid. (en.wikipedia.org)",
       "explanation_en": "The peak speed of 2,370 km/h exceeded normal cruising speed. (en.wikipedia.org)",
       "vorige_vraag": {
-        "nl": "Hoeveel kilometer per uur haalde de Concorde op zijn snelst tijdens een testvlucht?",
-        "en": "What top speed in kilometres per hour did Concorde reach on a test flight?",
-        "herschreven_op": "2026-12-17T13:54:56Z"
+        "nl": "Wat was de topsnelheid van de Concorde, in kilometer per uur?",
+        "en": "What was Concorde's top speed in kilometres per hour?",
+        "herschreven_op": "2026-12-17T14:06:34Z"
       }
     },
     {
