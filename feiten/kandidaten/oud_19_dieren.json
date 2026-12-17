@@ -62,7 +62,8 @@
         "oud": {
           "question_en": "How many meters long is a saltwater crocodile rounded to the nearest meter?",
           "question_nl": "Hoeveel meter lang wordt een zoutwaterkrokodil maximaal?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Grote mannetjes halen 6 meter en komen zelden boven 6,3 meter. (en.wikipedia.org)",
       "explanation_en": "Large males reach 6 metres and rarely exceed 6.3 metres. (en.wikipedia.org)"
@@ -88,13 +89,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Adult cats have 30 permanent teeth.",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://vcahospitals.com/know-your-pet/retained-deciduous-teeth-baby-teeth-in-cats"
+        "bron_gezien_via": "https://vcahospitals.com/know-your-pet/retained-deciduous-teeth-baby-teeth-in-cats",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een volwassen kat heeft 30 blijvende tanden en kiezen. (vcahospitals.com)",
       "explanation_en": "Adult cats have 30 permanent teeth. (vcahospitals.com)"
@@ -186,7 +189,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Een koala kan tot 20 uur per dag slapen om energie te sparen. (animals.sandiegozoo.org)",
       "explanation_en": "Koalas can sleep up to 20 hours a day to conserve energy. (animals.sandiegozoo.org)"
@@ -432,16 +436,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "males average 100 kg and females 76 kg",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze precieze diergroep is te onbekend om het gewicht goed te kunnen inschatten. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilograms does a male jaguar in the Pantanal weigh on average?",
           "question_nl": "Hoeveel kilogram weegt een mannelijke jaguar in de Pantanal gemiddeld?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "In de Braziliaanse Pantanal wegen mannetjes gemiddeld 100 kg en vrouwtjes 76 kg. (animaldiversity.org)",
       "explanation_en": "In the Brazilian Pantanal males average 100 kg and females 76 kg. (animaldiversity.org)"
@@ -472,7 +478,8 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "SeaWorld noemt voor een volwassen mannetje zo’n 220 kg. (seaworld.org)",
       "explanation_en": "SeaWorld puts an adult male at about 220 kg. (seaworld.org)"
@@ -528,12 +535,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "three hearts",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Eén hart pompt bloed door het lichaam en twee pompen het naar de kieuwen. (en.wikipedia.org)",
       "explanation_en": "One heart supplies the body and two supply the gills. (en.wikipedia.org)"
@@ -560,7 +569,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "1,260 beats per minute",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -568,7 +577,8 @@
           "question_nl": "Hoeveel keer per minuut klopt het hart van een kolibrie tijdens het vliegen maximaal?",
           "answer": 1200,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Bij een blauwkeelkolibrie is een hartslag van 1.260 slagen per minuut gemeten. (en.wikipedia.org)",
       "explanation_en": "A blue-throated hummingbird was recorded at 1,260 beats per minute. (en.wikipedia.org)"
@@ -598,7 +608,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "150 tot 170 ton zwaar worden",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -606,7 +616,8 @@
           "question_nl": "Hoeveel ton weegt een volwassen blauwe vinvis?",
           "answer": 150,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De bron geeft 150 tot 170 ton als bereik voor zware exemplaren. (nl.wikipedia.org)",
       "explanation_en": "The source gives a range of 150 to 170 tonnes for heavy individuals. (nl.wikipedia.org)"
@@ -640,7 +651,8 @@
         "oud": {
           "question_en": "How many kilograms does a blue whale's tongue weigh?",
           "question_nl": "Hoeveel kilogram weegt een blauwe-vinvistong?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "IFAW noemt 2,7 ton voor de tong, oftewel 2.700 kilogram. (s3.amazonaws.com)",
       "explanation_en": "IFAW gives 2.7 tonnes for the tongue, equivalent to 2,700 kilograms. (s3.amazonaws.com)"
@@ -673,7 +685,8 @@
         "oud": {
           "question_en": "How many wing strokes per second can a hummingbird make in full flight?",
           "question_nl": "Hoeveel vleugelslagen per seconde kan een kolibrie in volle vlucht maken?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Kolibries kunnen in de vlucht tot 80 vleugelslagen per seconde maken. (en.wikipedia.org)",
       "explanation_en": "Hummingbirds can beat their wings up to 80 times per second. (en.wikipedia.org)"
@@ -730,12 +743,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "They have three hearts",
         "bron_geopend": true,
         "plezier": 5,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Twee harten pompen bloed naar de kieuwen en één naar de rest van het lichaam. (en.wikipedia.org)",
       "explanation_en": "Two hearts supply the gills and one supplies the rest of the body. (en.wikipedia.org)"
@@ -770,7 +785,8 @@
         "oud": {
           "question_en": "How many kilograms of food (leaves, grass, branches) eats an adult African elephant a day?",
           "question_nl": "Hoeveel kilogram voedsel (bladeren, gras, takken) eet een volwassen Afrikaanse olifant per dag?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Een volwassen savanneolifant kan per dag 150 kg planten eten. (en.wikipedia.org)",
       "explanation_en": "An adult African bush elephant can eat 150 kg of vegetation per day. (en.wikipedia.org)"
@@ -826,12 +842,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "doorgaans 42 tanden",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een volwassen hond heeft doorgaans 42 tanden en kiezen. (nl.wikipedia.org)",
       "explanation_en": "An adult dog usually has 42 permanent teeth. (nl.wikipedia.org)"
