@@ -15,7 +15,10 @@ soortwoord ("de Japanse loper").
 
 Niet: schoolboek- of atlasfeiten (lengte van rivieren, oppervlakte van landen, atoomnummers),
 vakjargon, onbekende dingen zonder haak, saaie merkjaartallen, losse wedstrijdstatistieken, erg
-Nederlandse onderwerpen, rekensommen, kleine gokgetallen zonder verrassing.
+Nederlandse onderwerpen, rekensommen, kleine gokgetallen zonder verrassing. Ook niet: getallen die
+snel verouderen (aantal manen "in 2026", inwoners, prijzen, "tot nu toe" gewonnen); kies liever iets
+dat vastligt, zoals een record dat al jaren staat of een gebeurtenis uit het verleden. Er zijn al veel
+"in welk jaar"-vragen: maak die alleen als het jaartal echt verrast.
 
 ## Regels per vraag
 
