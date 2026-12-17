@@ -24,12 +24,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Number 32 (as of 1991)",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal bestuurlijke gebieden is een aardrijkskundeweetje. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Colombia telt sinds 1991 32 departementen. (en.wikipedia.org)",
       "explanation_en": "Colombia has had 32 departments since 1991. (en.wikipedia.org)"
@@ -87,13 +89,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "111 articles grouped into 19 chapters",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Het aantal artikelen in een juridische tekst is puur opzoekwerk. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Charter_of_the_United_Nations"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Charter_of_the_United_Nations",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Het handvest telt 111 artikelen in negentien hoofdstukken. (en.wikipedia.org)",
       "explanation_en": "The Charter contains 111 articles in 19 chapters. (en.wikipedia.org)"
@@ -118,16 +122,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "17 artikelen",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal artikelen in een juridische tekst is puur opzoekwerk. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many articles does the French Declaration of Human Rights and the Citizen contain?",
           "question_nl": "Hoeveel artikelen bevat de Franse Verklaring van de Rechten van de Mens en de Burger?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Na de preambule volgen zeventien artikelen. (nl.wikipedia.org)",
       "explanation_en": "The preamble is followed by 17 articles. (nl.wikipedia.org)"
@@ -152,12 +158,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Lidmaatschap 27 landen",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De Europese Unie heeft 27 lidstaten. (nl.wikipedia.org)",
       "explanation_en": "The European Union has 27 member states. (nl.wikipedia.org)"
@@ -213,13 +221,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "twelve founding members",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Enlargement_of_NATO"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Enlargement_of_NATO",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Twaalf landen richtten de NAVO in 1949 op. (en.wikipedia.org)",
       "explanation_en": "Twelve countries founded NATO in 1949. (en.wikipedia.org)"
@@ -246,16 +256,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "55 Afrikaanse staten",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries are members of the African Union (2024)?",
           "question_nl": "Hoeveel landen zijn lid van de Afrikaanse Unie (2024)?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Afrikaanse Unie telt 55 lidstaten. (nl.wikipedia.org)",
       "explanation_en": "The African Union has 55 member states. (nl.wikipedia.org)"
@@ -374,12 +386,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A majority of 270 electoral votes",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit vraagt kennis van het Amerikaanse kiesstelsel. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Voor een meerderheid zijn 270 stemmen nodig. (archives.gov)",
       "explanation_en": "A majority requires 270 electoral votes. (archives.gov)"
@@ -404,16 +418,18 @@
         "oude_waarschuwing": "was: Hoeveel landen telt de NAVO (2024)?"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "32 member countries",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries is NATO (2024)?",
           "question_nl": "Hoeveel landen telt de NAVO (stand 2026)?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De NAVO telt 32 lidstaten. (nato.int)",
       "explanation_en": "NATO has 32 member countries. (nato.int)"
@@ -438,16 +454,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "eight independent states",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries use the West African CFA franc approximately (in dozens of rounded)?",
           "question_nl": "Hoeveel landen gebruiken de West-Afrikaanse CFA-frank?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "uitleg_of_foto": true,
       "explanation_nl": "Acht landen gebruiken de West-Afrikaanse CFA-frank. (en.wikipedia.org)",
@@ -534,17 +552,19 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "150 (vanaf 1956)",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het zetelaantal is een vast politiek weetje zonder logische schatting. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many members has the Dutch Lower House?",
           "question_nl": "Hoeveel leden heeft de Nederlandse Tweede Kamer?"
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Tweede Kamer telt sinds 1956 150 leden. (nl.wikipedia.org)",
       "explanation_en": "The Dutch House of Representatives has had 150 members since 1956. (nl.wikipedia.org)"
@@ -569,13 +589,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "5 permanent",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://www.un.org/en/about-us/main-bodies"
+        "bron_gezien_via": "https://www.un.org/en/about-us/main-bodies",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Vijf van de vijftien zetels zijn permanent. (un.org)",
       "explanation_en": "Five of the fifteen seats are permanent. (un.org)"
@@ -603,16 +625,18 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Aantal leden 435",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het zetelaantal is een vast politiek weetje zonder logische schatting. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many members are there in the United States House of Representatives?",
           "question_nl": "Hoeveel leden telt het Amerikaanse Huis van Afgevaardigden?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Het Huis telt 435 stemgerechtigde leden. (nl.wikipedia.org)",
       "explanation_en": "The House has 435 voting members. (nl.wikipedia.org)"
@@ -637,12 +661,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "9 departementen",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal bestuurlijke gebieden is een aardrijkskundeweetje. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Bolivia heeft negen departementen en 112 provincies. (nl.wikipedia.org)",
       "explanation_en": "Bolivia has nine departments and 112 provinces. (nl.wikipedia.org)"
@@ -700,12 +726,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Article 30",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal artikelen in een juridische tekst is puur opzoekwerk. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De verklaring eindigt met artikel 30. (un.org)",
       "explanation_en": "The declaration ends with Article 30. (un.org)"
@@ -730,17 +758,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "maximum of three years",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Deze zittingsduur is een regel uit een buitenlands politiek stelsel. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many years does a term of the Australian House of Representatives last?",
           "question_nl": "Hoeveel jaar duurt een termijn van het Australische Huis van Afgevaardigden?"
         },
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Australian_House_of_Representatives"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Australian_House_of_Representatives",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De termijn duurt maximaal drie jaar vanaf de eerste vergadering. (en.wikipedia.org)",
       "explanation_en": "The term lasts up to three years from the first sitting. (en.wikipedia.org)"
@@ -765,12 +795,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "46 rechters",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit vaste aantal functies volgt uit institutionele regels die je moet kennen. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Het hof heeft 46 rechters, één per lidstaat. (nl.wikipedia.org)",
       "explanation_en": "The court has 46 judges, one per member state. (nl.wikipedia.org)"
@@ -796,12 +828,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "six-year terms",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Deze zittingsduur is een regel uit een buitenlands politiek stelsel. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een senator wordt voor zes jaar gekozen. (en.wikipedia.org)",
       "explanation_en": "A senator is elected for six years. (en.wikipedia.org)"
@@ -827,12 +861,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "two-year term",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag en bronwaarde komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Deze zittingsduur is een regel uit een buitenlands politiek stelsel. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Afgevaardigden worden voor twee jaar gekozen. (house.gov)",
       "explanation_en": "Representatives are elected for two years. (house.gov)"
@@ -858,18 +894,20 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "24 departments in total",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het aantal bestuurlijke gebieden is een aardrijkskundeweetje. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many departments does Peru have?",
           "question_nl": "In hoeveel regio's is Peru bestuurlijk verdeeld?",
           "answer": 25,
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Peru heeft 24 departementen en daarnaast provincies met een bijzondere status. (en.wikipedia.org)",
       "explanation_en": "Peru has 24 departments alongside provinces with special status. (en.wikipedia.org)"
@@ -927,16 +965,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "46 Europese landen",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many members do the Council of Europe have (2024) approximately (in dozens)?",
           "question_nl": "Hoeveel landen zijn lid van de Raad van Europa?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Raad van Europa omvat 46 lidstaten. (nl.wikipedia.org)",
       "explanation_en": "The Council of Europe has 46 member states. (nl.wikipedia.org)"
@@ -965,17 +1005,19 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Aantal leden 75",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "opmerking": "Herkeuring plezier: Het zetelaantal is een vast politiek weetje zonder logische schatting. Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many members have the Dutch First Chamber?",
           "question_nl": "Hoeveel leden heeft de Nederlandse Eerste Kamer?"
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Eerste Kamer telt 75 leden. (nl.wikipedia.org)",
       "explanation_en": "The Dutch Senate has 75 members. (nl.wikipedia.org)"
