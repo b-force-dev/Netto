@@ -301,7 +301,7 @@
         "oude_waarschuwing": "was 100000, grof afgerond terwijl de bron het exacte getal geeft"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "300,105 participants",
         "bron_geopend": true,
         "plezier": 5,
@@ -321,7 +321,18 @@
           "reden_a": "Zoveel yogamatjes bij elkaar lijkt me geweldig.",
           "reden_b": "Een hele stad tegelijk op yogamatjes is een geweldig beeld."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "In Visakhapatnam in India volgden 300.105 mensen samen een yogales. (Guinness World Records)",
       "explanation_en": "In Visakhapatnam, India, 300,105 people took part in one yoga lesson. (Guinness World Records)"

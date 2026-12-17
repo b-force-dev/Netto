@@ -559,20 +559,20 @@
     },
     {
       "id": "breath-2025",
-      "question_en": "How many seconds did the world record holder hold his breath underwater in 2025?",
-      "question_nl": "Hoeveel seconden hield de wereldrecordhouder in 2025 zijn adem in onder water?",
+      "question_en": "How many seconds is the world record for holding your breath underwater?",
+      "question_nl": "Hoeveel seconden is het wereldrecord adem inhouden onder water?",
       "answer": 1743,
       "unit": "seconden",
       "category": "ademrecords",
       "why_uncertain": "Een ademinhouding van tientallen minuten is moeilijk om te rekenen in te schatten.",
       "source_url": "https://www.guinnessworldrecords.com/news/2026/7/whats-the-record-for-holding-your-breath-underwater-how-long-its-actually-possible",
       "checked_on": "2026-12-15",
-      "evidence_nl": "Guinness World Records: \"But then came Vitomir Mari?i? (Croatia), who achieved a breath hold of 29 min 3 sec in June 2025.\"",
-      "explanation_en": "He stayed underwater for more than 29 minutes.",
-      "explanation_nl": "Hij bleef meer dan 29 minuten onder water.",
+      "evidence_nl": "Guinness World Records: \"But then came Vitomir Maričić (Croatia), who achieved a breath hold of 29 min 3 sec in June 2025.\"",
+      "explanation_en": "Croatian Vitomir Maričić held his breath for 29 minutes and 3 seconds in June 2025.",
+      "explanation_nl": "De Kroaat Vitomir Maričić hield in juni 2025 zijn adem 29 minuten en 3 seconden in.",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "But then came Vitomir Mari?i? (Croatia), who achieved a breath hold of 29 min 3 sec in June 2025.",
+        "brongetal": "But then came Vitomir Maričić (Croatia), who achieved a breath hold of 29 min 3 sec in June 2025.",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "The source states: \"But then came Vitomir Mari?i? (Croatia), who achieved a breath hold of 29 min 3 sec in June 2025.\" Bijna een halfuur de adem inhouden is verrassend en goed voorstelbaar. De vraag noemt seconden en fixeert het jaar.",
@@ -583,12 +583,36 @@
           "reden_a": "Ruim 29 minuten adem inhouden klinkt ongelooflijk en is echt een vertelwaardig record.",
           "reden_b": "Bijna een halfuur onder water klinkt onvoorstelbaar."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "beetje lange zin nu",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, te lang. Naam en jaartal zijn weer weg: bij een record geldt de Daily op de dag zelf, dus 'het record' is genoeg (vlak voor het inplannen even naast de bron leggen). Naam en jaar staan nu in de uitleg.",
+          "op": "2026-12-17T15:22:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "beetje lange zin nu",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T15:22:15Z",
+        "aanpassing": "naam en jaartal naar de uitleg; zin ingekort"
       },
       "vorige_vraag": {
-        "en": "How many seconds did Vitomir Mari?i? hold his breath underwater in 2025?",
-        "nl": "Hoeveel seconden hield Vitomir Mari?i? in 2025 zijn adem onder water in?",
-        "herschreven_op": "2026-12-15"
+        "nl": "Hoeveel seconden hield de Kroaat Vitomir Maričić in 2025 zijn adem in onder water, een wereldrecord?",
+        "en": "How many seconds did Croatian Vitomir Maričić hold his breath underwater in 2025, a world record?",
+        "herschreven_op": "2026-12-17T15:22:15Z"
       }
     },
     {

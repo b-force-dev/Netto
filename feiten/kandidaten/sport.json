@@ -948,17 +948,17 @@
       "explanation_en": "Another five to seven goals were disallowed for offside. The opponent was Bon Accord; the score was 36–0.",
       "explanation_nl": "Nog vijf tot zeven doelpunten werden afgekeurd wegens buitenspel. De tegenstander was Bon Accord; de uitslag werd 36–0.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "set on 12 September 1885 when they beat Bon Accord 36–0 in a Scottish Cup match, with a further five to seven goals disallowed for offside",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal staat op de pagina. Voetbal kent iedereen, de uitslag is onwaarschijnlijk en de schaal is onzeker. Legendary-waardig. Niet samen plannen met australia-31 (zelfde soort vraag).",
         "gekeurd_op": "2026-12-12",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "kan je vragg niet anders formuleren kijk je moet een soort houvast heben en duidelijk amken dat het een raar getla is niet zoals hoeveel goals maakt e beren d geen idee snap je",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -979,6 +979,10 @@
           "b": 5,
           "reden_a": "Een voetbalteam dat 36 keer scoort klinkt haast ongelooflijk en is leuk om te zien.",
           "reden_b": "Dat is gemiddeld elke paar minuten raak."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "vorige_vraag": {

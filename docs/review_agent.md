@@ -67,6 +67,9 @@ exportbestanden uit Downloads alleen met `python -I` lezen.
 - Onbekende naam in de vraag: soortwoord erbij ("de oceaanlijner Queen Mary 2"), anders stippellijn
   of afraden. Liefst hoogstens één stippellijn per puzzel.
 - Geen aarde of heelal van miljoenen of miljarden jaren (christelijke inhoud).
+- Records: geen naam of jaartal toevoegen om de vraag 'veilig' te maken. Een Daily geldt op de dag
+  zelf, dus "het record" of "de langste ... ooit" is genoeg; naam en jaar horen in de uitleg.
+  Een zin wordt nooit langer van jouw aanpassing dan nodig (eigenaar: "beetje lange zin nu").
 
 ## Smaak van de eigenaar (de belangrijkste maatstaf)
 

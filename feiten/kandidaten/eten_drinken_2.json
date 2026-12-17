@@ -249,7 +249,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "A pungent pizza topped with 1,001 types of cheese has broken the record for the most varieties of cheese on a pizza.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Pizza en kaas zijn bekende onderwerpen; het precieze aantal is verrassend.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -258,7 +258,29 @@
           "reden_a": "Duizend kazen op ??n pizza klinkt hilarisch.",
           "reden_b": "Duizend kazen op één pizza is heerlijk absurd."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: 1001 kazen is grappig en absurd. Beide testspelers gaven een 5.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: opzich wel grappig toch",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "en": "How many cheese varieties topped the record pizza in 2023?",
@@ -453,7 +475,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The largest bunch of grapes is 10.12 kg (22.31 lbs) and was achieved by Sebastián Gómez Falcón and Delegación de Agricultura del Ayuntamiento de Los Palacios y Villafranca (both Spain) in Los Palacios y Villafranca, Spain, as verified on 4 August 2018.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Druiven zijn bekend; de vraag naar het gewicht van een recordtros is eenduidig.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -462,7 +484,29 @@
           "reden_a": "Een druiventros van ruim tien kilo is verrassend en heerlijk absurd.",
           "reden_b": "Tien kilo aan ??n druiventros wil ik zien."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, leuk: een tros van ruim 10 kilo kun je je voorstellen en verrast. Beide testspelers gaven een 5.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "is dit leuk",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "en": "How many grams did the largest bunch of grapes recorded in 2018 weigh?",

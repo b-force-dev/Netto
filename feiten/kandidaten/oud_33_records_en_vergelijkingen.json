@@ -445,10 +445,10 @@
     },
     {
       "id": "oud-nr1299",
-      "question_en": "How long was the longest beard ever in metres?",
-      "question_nl": "Hoe lang was de langste baard ooit in meters?",
-      "answer": 5,
-      "unit": "meter",
+      "question_en": "How long was the longest beard ever?",
+      "question_nl": "Hoe lang was de langste baard ooit?",
+      "answer": 533,
+      "unit": "centimeter",
       "category": "Records en vergelijkingen",
       "why_uncertain": "Een baard tot de grond is al lang en toch nog ver van het record.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/longest-beard",
@@ -476,10 +476,40 @@
           "reden_a": "Een baard van vijf meter is een bizar record en leuk om te onthullen.",
           "reden_b": "Hoe loop je met vijf meter baard."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "eenheid_weg"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eenheid uit de zin gehaald; 'centimeter' staat al bij het antwoordveld.",
+          "op": "2026-12-17T15:22:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "",
+            "labels": [
+              "eenheid_weg"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-17T15:22:15Z",
+        "aanpassing": "', in centimeters' weggehaald"
       },
       "explanation_nl": "De baard van Hans Langseth was bij zijn begrafenis 5,33 meter lang. (Guinness World Records)",
-      "explanation_en": "Hans Langseth’s beard measured 5.33 metres at his burial. (Guinness World Records)"
+      "explanation_en": "Hans Langseth’s beard measured 5.33 metres at his burial. (Guinness World Records)",
+      "vorige_vraag": {
+        "nl": "Hoe lang was de langste baard ooit, in centimeters?",
+        "en": "How long was the longest beard ever, in centimetres?",
+        "herschreven_op": "2026-12-17T15:22:15Z"
+      }
     },
     {
       "id": "oud-nr1297",
@@ -572,8 +602,8 @@
     },
     {
       "id": "oud-nr438",
-      "question_en": "How many centimetres tall was the shortest horse ever at the withers?",
-      "question_nl": "Hoeveel centimeter hoog was het kleinste paard ooit bij de schoft?",
+      "question_en": "How many centimetres tall was the shortest horse ever?",
+      "question_nl": "Hoeveel centimeter hoog was het kleinste paard ooit?",
       "answer": 45,
       "unit": "centimeter",
       "category": "Records en vergelijkingen",
@@ -593,10 +623,10 @@
         "oude_waarschuwing": "was 36. Thumbelina, het kleinste paard ooit, was 44,5 centimeter; afgerond 45."
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "44.5 cm",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Een pony geeft houvast, maar dit paard was kleiner dan veel honden.",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -611,10 +641,33 @@
           "reden_a": "Een paard op kniehoogte vertel ik door.",
           "reden_b": "Een paard op kniehoogte zie ik meteen voor me."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Bij de schoft' uit de vraag gehaald: paarden meet je altijd zo, dus het hoeft er niet in. In de uitleg staat het nog, met de stippellijn.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "goeie vraag maar wat is dbji de schotft is dat bij geboorte of",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        }
       },
       "explanation_nl": "Het miniatuurpaard Thumbelina mat 44,5 centimeter bij de schoft. (Guinness World Records)",
-      "explanation_en": "Thumbelina the miniature horse stood 44.5 cm at the withers. (Guinness World Records)"
+      "explanation_en": "Thumbelina the miniature horse stood 44.5 cm at the withers. (Guinness World Records)",
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr72",

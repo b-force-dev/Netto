@@ -278,7 +278,18 @@
         "twijfel": "Spelerstest: A: Dit motet zegt me helemaal niets. / B: Dat motet is me te onbekend om stemmen te schatten.",
         "oordeel_voor_opruimen": "goedgekeurd",
         "opruim_reden": "Alleen kenners van dit motet kunnen het aantal stemmen plaatsen.",
-        "opgeruimd_op": "2026-12-17"
+        "opgeruimd_op": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many separate voice parts does Thomas Tallis's motet Spem in alium have?",
@@ -816,10 +827,10 @@
       "explanation_en": "The Swedish film runs for 51,420 minutes, more than 35 days; it was first shown in Uppsala from 1 December 2012 to 6 January 2013.",
       "explanation_nl": "De Zweedse film duurt 51.420 minuten, ruim 35 dagen; hij werd voor het eerst vertoond in Uppsala, van 1 december 2012 tot 6 januari 2013.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "At 51,420 minutes (857 hours or 35 days and 17 hours), it is the longest film ever made",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina. Zonder hint denkt een speler aan een gewone film van twee uur. Daarom staat nu in de vraag dat het de langste film ooit is; 'Zweedse' staat in de uitleg.",
         "gekeurd_op": "2026-12-12",
         "oud": {
@@ -834,7 +845,29 @@
           "reden_a": "Een film van ruim een maand vertel ik door.",
           "reden_b": "Een film die langer dan een maand duurt vertel ik door."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, goed: een film van meer dan een maand is een sterk verhaal. Beide testspelers gaven een 5.",
+          "op": "2026-12-17T15:16:30Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "goiee?",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -1103,7 +1136,18 @@
         "twijfel": "Spelerstest: A: Versregels tellen voelt als strafwerk. / B: Versregels tellen voelt als literatuurhuiswerk.",
         "oordeel_voor_opruimen": "goedgekeurd",
         "opruim_reden": "Ook met het aantal zangen blijft de lengte in versregels een schoolse gok.",
-        "opgeruimd_op": "2026-12-17"
+        "opgeruimd_op": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many lines does Dante's Divine Comedy have?",
@@ -1363,7 +1407,18 @@
         "twijfel": "Spelerstest: A: Een oud manuscript is niche en het aantal pagina's voelt als een droog detail. / B: Ik heb geen beeld van dit manuscript.",
         "oordeel_voor_opruimen": "goedgekeurd",
         "opruim_reden": "Het aantal bladzijden van dit manuscript is vooral interessant voor kenners.",
-        "opgeruimd_op": "2026-12-17"
+        "opgeruimd_op": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many pages does the Book of Kells have?",

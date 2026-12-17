@@ -291,7 +291,10 @@
   }
   // Heeft Claude naar deze vraag gekeken (en geldt dat nog)?
   const reviewed = q => status(q) === 'herkeur' && reviewAt(q) > 0;
-  const inFinal = q => status(q) === 'herkeur' && claudeVerdict(q) === 'goed';
+  // Een agent kan een sterke vraag die jij nog niet zag voordragen (keuring.voorgedragen):
+  // die staat dan meteen in Final selection, zodat jij hem in één klik definitief maakt.
+  const proposed = q => !!q.keuring?.voorgedragen && modelVerdict(q) === 'goedgekeurd' && status(q) === 'todo';
+  const inFinal = q => (status(q) === 'herkeur' && claudeVerdict(q) === 'goed') || proposed(q);
   const claudeNo = q => status(q) === 'herkeur' && claudeVerdict(q) !== 'goed';
 
   // Wat is er aan de vraag veranderd? eigenaar = na jouw opmerking of label
@@ -316,7 +319,7 @@
     if (bak === 'afgekeurd') return rejected(q);
     if (rejected(q)) return false;
     switch (bak) {
-      case 'todo': return status(q) === 'todo';
+      case 'todo': return status(q) === 'todo' && !proposed(q);
       case 'final': return inFinal(q);
       case 'nee': return claudeNo(q);
       case 'fix': return status(q) === 'fix';
@@ -331,6 +334,7 @@
   const statusText = q => {
     const s = status(q);
     if (s === 'herkeur') return { goed: '⭐ Final selection', twijfel: '⚠️ Claude twijfelt', afkeuren: '🤖 Claude zou afkeuren' }[claudeVerdict(q)];
+    if (proposed(q)) return '⭐ Voorgedragen door agent';
     if (s !== 'fix') return STATUS_NAMES[s];
     const m = state.mine.get(q.key);
     if (isDoubt(m)) return '🤔 Jij twijfelt · bij Claude';
@@ -387,7 +391,7 @@
       if (modelVerdict(q) === 'goedgekeurd') { t.ok++; sum.ok++; }
       if (bakOk(q)) { t.shown++; sum.shown++; }
       if (state.mine.has(q.key)) mineCount++;
-      if (!rejected(q)) { if (status(q) === 'klaar') done++; if (status(q) === 'todo') todo++; }
+      if (!rejected(q)) { if (status(q) === 'klaar') done++; if (status(q) === 'todo' && !proposed(q)) todo++; }
       themes.set(q.theme, t);
     }
     $('totalLabel').textContent = 'Goedgekeurd door agents';
@@ -468,7 +472,7 @@
       !again && (b.dataset.o === 'twijfel' ? isDoubt(mine) : mine?.oordeel === b.dataset.o)));
     renderTags();
     $('cNote').value = again ? '' : userText(mine);
-    $('cMine').textContent = mine && status(q) !== 'todo' ? statusText(q) : '';
+    $('cMine').textContent = (mine && status(q) !== 'todo') || proposed(q) ? statusText(q) : '';
   }
 
   // Bij opnieuw keuren beginnen de aanpas-labels leeg; foto blijft staan.
@@ -557,6 +561,7 @@
       const head = el('div', 'row-head');
       const agent = agentText(q);
       if (mine && st !== 'todo') head.append(el('span', `pill st st-${st}` + (claudeNo(q) ? ' st-nee' : ''), statusText(q)));
+      if (proposed(q)) { const p = el('span', 'pill st st-herkeur', '⭐ Voorgedragen door agent'); p.title = q.keuring.voorgedragen.reden || ''; head.append(p); }
       head.append(el('span', agent.cls, agent.text));
       if ((st === 'herkeur' || st === 'klaar') && hasVerdict(mine)) head.append(el('span', 'pill p-quiet', `jij: ${LABELS[mine.oordeel].toLowerCase()}`));
       const kind = changeKind(q);
@@ -742,7 +747,7 @@
   const waitingSig = () => state.all.filter(q => status(q) === 'fix')
     .map(q => { const m = state.mine.get(q.key); return `${q.key}=${m.oordeel}|${ask(m)}`; }).sort().join('\n');
   // Final selection: vragen waar Claude nog niet naar keek. Op verzoek leest hij ze snel na.
-  const unseenFinal = () => state.all.filter(q => inFinal(q) && !reviewed(q)).map(q => q.key).sort();
+  const unseenFinal = () => state.all.filter(q => inFinal(q) && !proposed(q) && !reviewed(q)).map(q => q.key).sort();
   function requestLook() {
     const keys = unseenFinal();
     if (!keys.length) return;
@@ -1168,7 +1173,7 @@
       if (!q) return;
       const err = await saveExtra(q, $('cNote').value.trim(), [...state.tags]);
       if (!err) toast($('cNote').value.trim() ? 'Opmerking bewaard' : 'Opmerking gewist');
-      $('cMine').textContent = status(q) !== 'todo' ? statusText(q) : '';
+      $('cMine').textContent = status(q) !== 'todo' || proposed(q) ? statusText(q) : '';
     });
     if (localStorage.getItem('netto-keuren-hint') === 'weg') $('hint').hidden = true;
     $('hintClose').onclick = () => { $('hint').hidden = true; localStorage.setItem('netto-keuren-hint', 'weg'); };
