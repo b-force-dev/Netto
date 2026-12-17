@@ -71,10 +71,9 @@ Handig: wacht op een nieuw exportbestand met een achtergrondlus die in Downloads
 
 ## Open werk
 
-- **Oude vragenbank keuren:** 15 van de 53 pakketten zijn nog open (419 vragen): 12-18 en 33-36 en
-  50-53. `python tools/maak_oud_keurpakket.py --lijst` toont de stand. Werkwijze in
-  `docs/keuring_handleiding.md`. Let op: kapotte tekens (`km?` in plaats van `km²`) komen voor;
-  controleer UTF-8 na elk pakket.
+- **Oude vragenbank:** alle 53 pakketten zijn gekeurd en op plezier herkeurd (17-12-2026). Wat nu nog
+  rest is de keuring door de eigenaar zelf in de Vragenbank.
+- Reviews verwerkt sinds 17-12-2026 een aparte review-agent in een eigen thread: zie `docs/review_agent.md`.
 - Er zitten nog zo'n 8 mogelijke dubbele vragen tussen de `oud_`-pakketten onderling
   (`tools/controleer_kandidaten.py` meldt ze als "mogelijk duplicaat").
 - `feiten/begrippen.json` (stippellijn-begrippen van de Vragenbank) is nog niet gelijkgetrokken met
