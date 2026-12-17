@@ -1,13 +1,13 @@
 {
   "theme": "Sport, natuur en ruimte",
   "checked_on": "2026-12-17",
-  "source_note": "Gemaakt door GPT-6.3 Astra op 17-12-2026; nog niet gekeurd.",
+  "source_note": "Gemaakt door GPT-6.3 Astra op 17-12-2026; onafhankelijk gekeurd door Codex op 17-12-2026.",
   "puzzles": [],
   "questions": [
     {
       "id": "badminton-smash-speed",
-      "question_en": "What speed in km/h did the shuttle reach in the fastest badminton smash on record?",
-      "question_nl": "Hoe snel vloog de shuttle bij de hardste badmintonsmash ooit, in km/u?",
+      "question_en": "How fast did the shuttle travel in km/h on the fastest shot recorded in men’s badminton?",
+      "question_nl": "Hoe snel vloog de shuttle bij de hardste slag ooit gemeten in het mannenbadminton, in km/u?",
       "answer": 565,
       "unit": "km/u",
       "category": "Sport",
@@ -16,12 +16,24 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The fastest badminton hit (male) is 565 km/h (351.07 mph) and was achieved by Satwiksairaj Rankireddy (India) at a gymnasium at Yonex Co., Ltd. Tokyo Factory in Soka, Saitama, Japan, on 14 April 2023.",
       "explanation_en": "A camera capable of taking 40,000 pictures a second caught the shuttle just as it left the racket.",
-      "explanation_nl": "Een camera die 40.000 beelden per seconde kan maken, legde de shuttle vast net toen die het racket verliet."
+      "explanation_nl": "Een camera die 40.000 beelden per seconde kan maken, legde de shuttle vast net toen die het racket verliet.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "565 km/h",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Het mannenrecord geldt voor een slag direct na contact. De snelheid van die slag is een heel andere vraag dan het aantal veren.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "What speed in km/h did the shuttle reach in the fastest badminton smash on record?",
+          "question_nl": "Hoe snel vloog de shuttle bij de hardste badmintonsmash ooit, in km/u?"
+        }
+      }
     },
     {
       "id": "surf-river-wave",
-      "question_en": "What is the record distance in kilometres for surfing a single wave upriver?",
-      "question_nl": "Wat is de langste afstand in kilometers die iemand op één golf een rivier op surfte?",
+      "question_en": "What is the record distance in kilometres for surfing a single wave upriver on the incoming tide?",
+      "question_nl": "Wat is de recordafstand in kilometers voor stroomopwaarts surfen op één getijdengolf?",
       "answer": 17,
       "unit": "kilometer",
       "category": "Sport",
@@ -29,8 +41,20 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/longest-surfing-ride-on-a-river-bore",
       "checked_on": "2026-12-17",
       "evidence_nl": "The longest surfing ride on a river bore was 17.2 km (10.6 mi), achieved by James Cotton (Australia), surfing the Bono tidal bore on the Kampar River, Sumatra, Indonesia, on 10 March 2016.",
-      "explanation_en": "In 2016, James Cotton rode the incoming tide up the Kampar River in Indonesia.",
-      "explanation_nl": "In 2016 surfte James Cotton met het opkomende tij de Indonesische rivier de Kampar op."
+      "explanation_en": "In 2016, James Cotton rode the incoming tide 17.2 km up the Kampar River in Indonesia.",
+      "explanation_nl": "James Cotton surfte in 2016 op het opkomende tij 17,2 km de Indonesische rivier de Kampar op.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "17.2 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een golf die kilometers meegaat is verrassend. De bron gaat specifiek over een vloedgolf die de rivier op trekt.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "What is the record distance in kilometres for surfing a single wave upriver?",
+          "question_nl": "Wat is de langste afstand in kilometers die iemand op één golf een rivier op surfte?"
+        }
+      }
     },
     {
       "id": "basketball-waterfall",
@@ -43,13 +67,21 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/greatest-height-from-which-a-basketball-is-shot",
       "checked_on": "2026-12-17",
       "evidence_nl": "The greatest height from which a basketball is shot is 201.422 m (660 ft 10 in) and was achieved by Derek Herron from 'How Ridiculous' (Australia) at Maletsunyane Falls, Semonkong, Lesotho, on 13 January 2018.",
-      "explanation_en": "Australian Derek Herron and his friends started practising trick shots in their backyards before taking on a waterfall in 2018.",
-      "explanation_nl": "De Australiër Derek Herron en zijn vrienden oefenden hun worpen eerst in de achtertuin en waagden zich in 2018 aan een waterval."
+      "explanation_en": "In 2018, Derek Herron sank the shot from 201.422 metres up at Maletsunyane Falls.",
+      "explanation_nl": "Derek Herron gooide de bal in 2018 vanaf 201,422 meter hoogte door de ring bij de Maletsunyane-waterval.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "201.422 m",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "De waterval maakt de hoogte voorstelbaar en de worp haast ongelooflijk. Het gaat om deze ene stunt.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "football-throw-in",
-      "question_en": "How many metres did the ball travel on the longest football throw-in ever recorded?",
-      "question_nl": "Hoeveel meter vloog de bal bij de verste ingooi ooit in het voetbal?",
+      "question_en": "How far in metres did the ball travel on the longest throw-in in men’s football?",
+      "question_nl": "Hoeveel meter vloog de bal bij de verste ingooi ooit in het mannenvoetbal?",
       "answer": 60,
       "unit": "meter",
       "category": "Sport",
@@ -57,13 +89,25 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/longest-throw-in-%28football%29",
       "checked_on": "2026-12-17",
       "evidence_nl": "The farthest distance football (soccer) throw-in (male) is 59.817 m (196 ft 3 in), and was achieved by Michael Lewis (USA) in Frisco, Texas, USA, on 21 April 2019.",
-      "explanation_en": "In 2019, Michael Lewis threw the ball far enough to clear the halfway line from the goal line on a typical pitch.",
-      "explanation_nl": "Michael Lewis gooide de bal in 2019 zo ver dat hij op een doorsnee veld vanaf de achterlijn voorbij de middenlijn zou komen."
+      "explanation_en": "Michael Lewis threw the ball 59.817 metres, enough to clear the halfway line from the goal line on a typical pitch.",
+      "explanation_nl": "Michael Lewis gooide de bal 59,817 meter, op een doorsnee veld genoeg om vanaf de achterlijn voorbij de middenlijn te komen.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "59.817 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een half voetbalveld is een goed ijkpunt. Het record geldt voor mannen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "How many metres did the ball travel on the longest football throw-in ever recorded?",
+          "question_nl": "Hoeveel meter vloog de bal bij de verste ingooi ooit in het voetbal?"
+        }
+      }
     },
     {
       "id": "golf-ball-catch",
-      "question_en": "What is the longest distance in metres a golf ball has flown before someone caught it?",
-      "question_nl": "Hoeveel meter vloog de verste golfslag ooit waarbij iemand de bal uit de lucht ving?",
+      "question_en": "How many metres was the longest golf shot ever caught in mid-air?",
+      "question_nl": "Hoeveel meter was de langste golfslag ooit waarbij iemand de bal uit de lucht ving?",
       "answer": 262,
       "unit": "meter",
       "category": "Sport",
@@ -71,13 +115,25 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/82039-longest-golf-shot-caught",
       "checked_on": "2026-12-17",
       "evidence_nl": "The longest golf shot caught is 261.7 m (858 ft 7 in), and was achieved by David Mullan, Joey Yovich and Lou Vincent (all New Zealand), in Whangārei, Northland, New Zealand, on 24 November 2025.",
-      "explanation_en": "The New Zealand team had a golfer, a catcher with years of cricket experience and a third man to track the ball.",
-      "explanation_nl": "Het Nieuw-Zeelandse team had een golfer, een vanger met jaren cricketervaring en een derde man die de bal volgde."
+      "explanation_en": "An experienced cricketer caught the 261.7-metre shot while a third team member tracked the ball.",
+      "explanation_nl": "Een ervaren cricketspeler ving de bal na een slag van 261,7 meter en een derde teamlid volgde de bal.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "261.7 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De vangst geeft een gewone golfslag iets bijzonders. Beide talen vragen nu naar de afstand van de slag.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "What is the longest distance in metres a golf ball has flown before someone caught it?",
+          "question_nl": "Hoeveel meter vloog de verste golfslag ooit waarbij iemand de bal uit de lucht ving?"
+        }
+      }
     },
     {
       "id": "archery-target-distance",
-      "question_en": "What is the record distance in metres for hitting a target with a bow and arrow?",
-      "question_nl": "Wat is de recordafstand in meters voor het raken van een doel met pijl en boog?",
+      "question_en": "What is the men’s record distance in metres for hitting a target with a bow and arrow?",
+      "question_nl": "Wat is bij mannen de recordafstand in meters voor het raken van een schietschijf met pijl en boog?",
       "answer": 330,
       "unit": "meter",
       "category": "Sport",
@@ -86,7 +142,19 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The farthest archery target hit (male) is 330 m (1,083 ft), and was achieved by Tyler Toney (USA) on the set of Dude Perfect in Sadler, Texas, USA, on 2 September 2022.",
       "explanation_en": "A team near the target told Tyler Toney where each arrow landed so he could adjust his aim.",
-      "explanation_nl": "Een team bij het doel vertelde Tyler Toney waar elke pijl landde, zodat hij zijn schot kon bijstellen."
+      "explanation_nl": "Een team bij het doel vertelde Tyler Toney waar elke pijl landde, zodat hij zijn schot kon bijstellen.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "330 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Je kunt je voorstellen hoe klein de schijf in de verte lijkt. De bron noemt het mannenrecord.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "What is the record distance in metres for hitting a target with a bow and arrow?",
+          "question_nl": "Wat is de recordafstand in meters voor het raken van een doel met pijl en boog?"
+        }
+      }
     },
     {
       "id": "horse-high-jump",
@@ -99,8 +167,16 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/highest-jump-by-a-horse",
       "checked_on": "2026-12-17",
       "evidence_nl": "The official Fédération Equestre Internationale record for high jump is 2.47 m (8 ft 1.25 in) by Huaso ex-Faithful, ridden by Capt. Alberto Larraguibel Morales (Chile) at Viña del Mar, Santiago, Chile on 5 February 1949.",
-      "explanation_en": "The horse Huaso set the record in Chile in 1949 with Alberto Larraguibel in the saddle.",
-      "explanation_nl": "Het paard Huaso vestigde het record in 1949 in Chili met Alberto Larraguibel in het zadel."
+      "explanation_en": "In 1949, Huaso cleared 2.47 metres in Chile with Alberto Larraguibel in the saddle.",
+      "explanation_nl": "Het paard Huaso sprong in 1949 in Chili over 2,47 meter met Alberto Larraguibel in het zadel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "2.47 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De hoogte is goed te vergelijken met een deur. De 2,47 meter is precies 247 centimeter.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "cycling-slipstream-speed",
@@ -113,8 +189,16 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/541331-fastest-bicycle-speed-in-slipstream-overall",
       "checked_on": "2026-12-17",
       "evidence_nl": "The fastest bicycle speed in slipstream is 296.009 km/h (183.931 mph), achieved by Denise Mueller-Korenek (USA) at the Bonneville Salt Flats in Utah, USA, on 16 September 2018.",
-      "explanation_en": "Denise Mueller-Korenek broke both the women’s and men’s records on a salt flat in Utah in 2018.",
-      "explanation_nl": "Denise Mueller-Korenek brak in 2018 op een zoutvlakte in Utah zowel het vrouwen- als het mannenrecord."
+      "explanation_en": "At 296.009 km/h, Denise Mueller-Korenek broke both the women’s and men’s records on a Utah salt flat in 2018.",
+      "explanation_nl": "Met 296,009 km/u verbeterde Denise Mueller-Korenek in 2018 op een zoutvlakte in Utah zowel het vrouwen- als het mannenrecord.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "296.009 km/h",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Iedereen kent fietsen uit de wind, maar bijna 300 km/u ligt ver buiten die ervaring.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "lightning-flash-distance",
@@ -128,7 +212,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The World Meteorological Organization (WMO) has established a new world record for the longest lightning flash – an incredible 829 km (515 miles) in a notorious storm hotspot in the United States of America.",
       "explanation_en": "The flash stretched from eastern Texas almost to Kansas City, a distance that would take eight to nine hours to drive.",
-      "explanation_nl": "De flits liep van het oosten van Texas tot vlak bij Kansas City, een afstand van acht tot negen uur rijden."
+      "explanation_nl": "De flits liep van het oosten van Texas tot vlak bij Kansas City, een afstand van acht tot negen uur rijden.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "829 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Afgekeurd wegens overlap. Er zijn al twee vragen over bliksem zelf, natuur_wetenschap.json/lightning_rate en oud_44_gemengd.json/oud-nr1135. Ook de lengte als derde eigenschap valt daarom af.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "snowfall-twelve-months",
@@ -141,8 +233,16 @@
       "source_url": "https://www.guinnessworldrecords.com/news/2021/8/most-extreme-weather-and-climates-on-earth-fire-tornadoes-blood-rain-673066",
       "checked_on": "2026-12-17",
       "evidence_nl": "An astonishing 31.1 metres (102 ft) of snow fell on the Paradise region of Mount Rainier National Park, Washington, USA, from 19 February 1971 to 18 February 1972.",
-      "explanation_en": "At a spot called Paradise in the US, observers added up each fresh snowfall from February 1971 to February 1972.",
-      "explanation_nl": "Op een plek in de VS die Paradise heet, telden waarnemers van februari 1971 tot februari 1972 alle verse sneeuw bij elkaar op."
+      "explanation_en": "In Paradise in the US, fresh snowfall totalled 31.1 metres from February 1971 to February 1972.",
+      "explanation_nl": "In Paradise in de VS viel van februari 1971 tot februari 1972 in totaal 31,1 meter verse sneeuw.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "31.1 metres",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Het verschil tussen alle verse sneeuw samen en de dikte van het sneeuwdek maakt dit een sterke schatvraag.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "alaska-tsunami-runup",
@@ -156,7 +256,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The tsunami reached 524m (1,719 ft) above sea level on the opposite shoreline and killed two people in a small boat.",
       "explanation_en": "An earthquake sent rock tumbling into Lituya Bay and drove water up the opposite slope.",
-      "explanation_nl": "Door een aardbeving stortten rotsblokken in de Lituyabaai en schoot het water aan de overkant tegen de helling op."
+      "explanation_nl": "Door een aardbeving stortten rotsblokken in de Lituyabaai en schoot het water aan de overkant tegen de helling op.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "524m (1,719 ft) above sea level",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "De vraag meet precies hoe hoog het water aan land kwam. De bestaande vraag gaat over snelheid op zee.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "cyclone-lifetime",
@@ -170,7 +278,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The World Meteorological Organization (WMO) has declared Tropical Cyclone Freddy to be the longest-lasting tropical cyclone on record, at 36 days.",
       "explanation_en": "Cyclone Freddy crossed the Indian Ocean in 2023, and only time spent at tropical storm strength or higher counted.",
-      "explanation_nl": "Cycloon Freddy trok in 2023 over de Indische Oceaan en alleen de tijd op tropische stormkracht of hoger telde mee."
+      "explanation_nl": "Cycloon Freddy trok in 2023 over de Indische Oceaan en alleen de tijd op tropische stormkracht of hoger telde mee.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "36 days",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vanuit een storm die na een dag overwaait is ruim een maand verrassend. De uitleg noemt de juiste grens voor stormkracht.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "ranger-lightning-survival",
@@ -184,7 +300,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The only man in the world to be struck by lightning seven times was ex-park ranger Roy C. Sullivan, the human lightning conductor of Virginia, USA.",
       "explanation_en": "The first strike hit American park ranger Roy Sullivan in 1942 and the last came 35 years later.",
-      "explanation_nl": "De Amerikaanse boswachter Roy Sullivan werd in 1942 voor het eerst getroffen en 35 jaar later voor het laatst."
+      "explanation_nl": "De Amerikaanse boswachter Roy Sullivan werd in 1942 voor het eerst getroffen en 35 jaar later voor het laatst.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "struck by lightning seven times",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Hier staat de overleving van één persoon centraal. Het kleine getal verrast juist doordat zelfs een tweede keer al uitzonderlijk lijkt.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "volcanic-plume-height",
@@ -198,7 +322,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "At 57km high (35 miles), the ash cloud generated by the eruption is also the first to have been observed in the mesosphere, a layer of the atmosphere more commonly associated with shooting stars.",
       "explanation_en": "The highest volcanic plume ever recorded reached the layer of the atmosphere where we see shooting stars.",
-      "explanation_nl": "De hoogste uitbarstingswolk ooit gemeten bereikte de luchtlaag waar we vallende sterren zien."
+      "explanation_nl": "De hoogste uitbarstingswolk ooit gemeten bereikte de luchtlaag waar we vallende sterren zien.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "57km high",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De hoogte van een vliegtuig geeft houvast. De bron bevestigt dat de aswolk tot in de mesosfeer kwam.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "deepest-tree-roots",
@@ -211,13 +343,21 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/66407-greatest-root-depth",
       "checked_on": "2026-12-17",
       "evidence_nl": "The greatest reported depth to which roots have penetrated is a calculated 120 m (393 ft) for a wild fig tree (Ficus natalensis) at Echo Caves, near Ohrigstad, Mpumalanga, South Africa.",
-      "explanation_en": "The roots belonged to a wild fig tree growing by the Echo Caves in South Africa.",
-      "explanation_nl": "De wortels waren van een wilde vijgenboom bij de Echo Caves in Zuid-Afrika."
+      "explanation_en": "The roots of a wild fig tree at the Echo Caves in South Africa were calculated to reach 120 metres underground.",
+      "explanation_nl": "Voor de wortels van een wilde vijgenboom bij de Echo Caves in Zuid-Afrika werd een diepte van 120 meter berekend.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "a calculated 120 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een boom boven de grond biedt een mooi vergelijkingspunt. Guinness vermeldt een berekende diepte.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "spider-web-river",
-      "question_en": "How many metres can a single spider’s web span across a river in Madagascar?",
-      "question_nl": "Hoeveel meter kan één spin in Madagaskar overbruggen met een web over een rivier?",
+      "question_en": "What is the maximum span in metres of a single spider’s web across a river in Madagascar?",
+      "question_nl": "Hoeveel meter kan een spinnenweb boven een rivier in Madagaskar maximaal overspannen?",
       "answer": 25,
       "unit": "meter",
       "category": "Natuur",
@@ -226,7 +366,19 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The world’s longest cobwebs, spanning up to 25 m (82 ft), are woven by a newly-discovered species of Madagascan spider known as Darwin’s bark spider (Caerostris darwini).",
       "explanation_en": "In Madagascar, Darwin’s bark spider stretches its threads from one riverbank to the other.",
-      "explanation_nl": "In Madagaskar spant de spin haar draden van de ene rivieroever naar de andere."
+      "explanation_nl": "In Madagaskar spant de spin haar draden van de ene rivieroever naar de andere.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "spanning up to 25 m",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "De twee oevers maken de overspanning goed voorstelbaar. De bron noemt een maximum.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "How many metres can a single spider’s web span across a river in Madagascar?",
+          "question_nl": "Hoeveel meter kan één spin in Madagaskar overbruggen met een web over een rivier?"
+        }
+      }
     },
     {
       "id": "mars-helicopter-flights",
@@ -240,7 +392,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "NASA's Ingenuity Mars Helicopter completed 72 historic flights since first taking to the skies above the Red Planet.",
       "explanation_en": "Ingenuity went on to scout routes for the Perseverance rover and flew on Mars for nearly three years.",
-      "explanation_nl": "Ingenuity ging routes verkennen voor de Marswagen Perseverance en vloog bijna drie jaar op Mars."
+      "explanation_nl": "Ingenuity ging routes verkennen voor de Marswagen Perseverance en vloog bijna drie jaar op Mars.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "72 historic flights",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vijf geplande proefvluchten geven houvast. Het aantal echte vluchten vertelt een ander verhaal dan het gewicht in wereld_techniek.json/ingenuity-mass-g.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "voyager-record-greetings",
@@ -254,7 +414,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "In addition to pictures and music and sounds from earth, greetings in 55 languages were included.",
       "explanation_en": "Both Voyager probes carried a record for any extraterrestrials that might find them.",
-      "explanation_nl": "Beide Voyager-sondes kregen een plaat mee voor het geval buitenaardse wezens ze ooit zouden vinden."
+      "explanation_nl": "Beide Voyager-sondes kregen een plaat mee voor het geval buitenaardse wezens ze ooit zouden vinden.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "greetings in 55 languages",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het idee van een boodschap voor buitenaards leven is leuk, maar het aantal gekozen talen is een vrije keuze zonder bruikbaar aanknopingspunt.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "opportunity-total-drive",
@@ -267,8 +435,16 @@
       "source_url": "https://science.nasa.gov/mission/mer-opportunity/",
       "checked_on": "2026-12-17",
       "evidence_nl": "When NASA declared the mission complete on Feb. 13, 2019, total rover odometry was 28.06 miles (45.16 kilometers).",
-      "explanation_en": "Opportunity became the first vehicle to cover a marathon distance on another world.",
-      "explanation_nl": "Opportunity was het eerste voertuig dat op een andere wereld de afstand van een marathon aflegde."
+      "explanation_en": "With a total of 45.16 kilometres, Opportunity became the first vehicle to travel farther than a marathon on another world.",
+      "explanation_nl": "Met 45,16 kilometer was Opportunity het eerste voertuig dat op een andere wereld meer dan een marathon aflegde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "45.16 kilometers",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Veertien jaar rijden en dan nauwelijks verder dan een marathon komen is een mooie tegenstelling.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "perseverance-passenger-names",
@@ -282,7 +458,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "NASA's \"Send Your Name to Mars\" campaign invited people around the world to submit their names to ride aboard the agency's next rover to the Red Planet. Some 10,932,295 people did just that.",
       "explanation_en": "NASA used an electron beam to write the names on three chips the size of fingernails.",
-      "explanation_nl": "NASA schreef de namen met een elektronenbundel op drie chips ter grootte van een vingernagel."
+      "explanation_nl": "NASA schreef de namen met een elektronenbundel op drie chips ter grootte van een vingernagel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "10,932,295 people",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De drie minuscule chips maken het aantal tastbaar. NASA noemt uitdrukkelijk het aantal deelnemers.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "space-cookie-baking",
@@ -296,21 +480,43 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The fourth and fifth cookies, which were baked for a whopping 120 minutes and 130 minutes, respectively, were deemed to be the most successful.",
       "explanation_en": "The first cookie came out underbaked after 25 minutes, even though the same dough takes just 16 to 18 minutes on Earth.",
-      "explanation_nl": "Het eerste koekje was na 25 minuten nog niet gaar, terwijl hetzelfde deeg op aarde maar 16 tot 18 minuten nodig heeft."
+      "explanation_nl": "Het eerste koekje was na 25 minuten nog niet gaar, terwijl hetzelfde deeg op aarde maar 16 tot 18 minuten nodig heeft.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "130 minutes",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Een koekje thuis geeft een prima vergelijking. Het vijfde en laatste koekje zat inderdaad het langst in de oven.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "spacesuit-layers",
-      "question_en": "How many layers make up the NASA spacesuit astronauts wear on spacewalks?",
-      "question_nl": "Uit hoeveel lagen bestaat het NASA-ruimtepak dat astronauten dragen tijdens ruimtewandelingen?",
+      "question_en": "How many layers can the flexible parts of a NASA spacewalk suit have at most?",
+      "question_nl": "Uit hoeveel lagen bestaan de soepele delen van een NASA-ruimtepak voor ruimtewandelingen maximaal?",
       "answer": 16,
       "unit": "lagen",
       "category": "Ruimtevaart",
       "why_uncertain": "Het pak moet tegelijk koelen, druk vasthouden en beschermen tegen rondvliegende deeltjes.",
-      "source_url": "https://www.asc-csa.gc.ca/eng/astronauts/about-the-job/spacewalks.asp",
+      "source_url": "https://www.nasa.gov/centers-and-facilities/johnson/spacewalk-spacesuit-basics/",
       "checked_on": "2026-12-17",
-      "evidence_nl": "For example, the NASA spacesuit, called the Extravehicular Mobility Unit (EMU), has a total of 16 layers, divided into three parts:",
+      "evidence_nl": "The flexible parts of the suit are made from as many as 16 layers of material.",
       "explanation_en": "Water cools the astronaut in the inner layers while the outer ones protect against tiny space rocks.",
-      "explanation_nl": "Water in de binnenste lagen koelt de astronaut, terwijl de buitenste lagen beschermen tegen piepkleine ruimtestenen."
+      "explanation_nl": "Water in de binnenste lagen koelt de astronaut, terwijl de buitenste lagen beschermen tegen piepkleine ruimtestenen.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The flexible parts of the suit are made from as many as 16 layers of material.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "NASA noemt 16 als maximum voor de soepele delen. De vraag vroeg ten onrechte naar één vast aantal voor het hele pak.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_en": "How many layers make up the NASA spacesuit astronauts wear on spacewalks?",
+          "question_nl": "Uit hoeveel lagen bestaat het NASA-ruimtepak dat astronauten dragen tijdens ruimtewandelingen?",
+          "source_url": "https://www.asc-csa.gc.ca/eng/astronauts/about-the-job/spacewalks.asp",
+          "evidence_nl": "For example, the NASA spacesuit, called the Extravehicular Mobility Unit (EMU), has a total of 16 layers, divided into three parts:"
+        }
+      }
     }
   ]
 }
