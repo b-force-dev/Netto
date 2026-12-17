@@ -1,7 +1,7 @@
 {
   "theme": "Gewone dingen, verrassende getallen",
   "checked_on": "2026-12-17",
-  "source_note": "Gemaakt door GPT-6.3 Astra op 17-12-2026; nog niet gekeurd.",
+  "source_note": "Gemaakt door GPT-6.3 Astra op 17-12-2026; gekeurd door review-agent op 17-12-2026.",
   "puzzles": [],
   "questions": [
     {
@@ -16,7 +16,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"Rather than bringing just one ball back to my dad, he brought back all six!\"",
       "explanation_en": "Finley the golden retriever was already carrying four balls at a time when he was two.",
-      "explanation_nl": "Golden retriever Finley liep op zijn tweede al met vier ballen tegelijk in zijn bek."
+      "explanation_nl": "Golden retriever Finley liep op zijn tweede al met vier ballen tegelijk in zijn bek.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "6 tennis balls at one time",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat in de Guinness-bron. Klein antwoord, maar je kunt redeneren (bek van een hond) en het beeld is leuk.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "appelschil-uit-een-stuk",
@@ -30,7 +38,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"Kathy Wafler (USA) peeled an apple in 11 hr 30 min with a peel length of 52.51m 172ft 4in, […] on 16 October 1976.\"",
       "explanation_en": "Kathy Wafler spent 11½ hours peeling a 567-gram apple to get one continuous strip measuring 52.51 metres.",
-      "explanation_nl": "Kathy Wafler schilde 11½ uur aan een appel van 567 gram en kreeg zo één sliert van 52,51 meter."
+      "explanation_nl": "Kathy Wafler schilde 11½ uur aan een appel van 567 gram en kreeg zo één sliert van 52,51 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "peel length of 52.51m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "52,51 m, naar 53 afgerond (alleen decimalen). Bekend ding, je zit er ver naast.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "langste-hik",
@@ -44,7 +60,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"Charles Osborne (USA, 1894-1991) was the victim of the longest attack of hiccups, which lasted a jaw-dropping 68 years.\"",
       "explanation_en": "Charles Osborne started hiccupping in 1922 and finally stopped one morning in 1990.",
-      "explanation_nl": "Charles Osborne kreeg in 1922 de hik en was er op een ochtend in 1990 eindelijk vanaf."
+      "explanation_nl": "Charles Osborne kreeg in 1922 de hik en was er op een ochtend in 1990 eindelijk vanaf.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "lasted a jaw-dropping 68 years",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron bevestigt 68 jaar en 1922-1990. Iedereen kent hik; het getal verrast.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "papieren-vliegtuig-afstand",
@@ -57,8 +81,20 @@
       "source_url": "https://www.guinnessworldrecords.com/news/2026/5/evolution-of-the-paper-plane-flight-and-how-far-its-actually-possible-to-throw-one",
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"That plane flew 98.43 m (322 ft 11 in) in December 2025.\"",
-      "explanation_en": "Liu Liwen’s plane flew 98.43 metres in Shanghai, nearly the length of a football pitch.",
-      "explanation_nl": "Het vliegtuigje van Liu Liwen vloog in Shanghai 98,43 meter, bijna de lengte van een voetbalveld."
+      "explanation_en": "Liu Liwen’s plane flew 98.43 metres, nearly the length of a football pitch.",
+      "explanation_nl": "Het vliegtuigje van Liu Liwen vloog 98,43 meter, bijna de lengte van een voetbalveld.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "That plane flew 98.43 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "98,43 m naar 98 (decimalen). Uitleg aangepast: \"in Shanghai\" stond niet in de bron en is weggehaald.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "explanation_en": "Liu Liwen’s plane flew 98.43 metres in Shanghai, nearly the length of a football pitch.",
+          "explanation_nl": "Het vliegtuigje van Liu Liwen vloog in Shanghai 98,43 meter, bijna de lengte van een voetbalveld."
+        }
+      }
     },
     {
       "id": "t-shirts-over-elkaar",
@@ -72,7 +108,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"The most t-shirts worn at once is 260, and was achieved by Ted Hastings (Canada) in Kitchener, Ontario, Canada, on 17 February 2019.\"",
       "explanation_en": "Ted Hastings started with size M and went all the way up to 20X.",
-      "explanation_nl": "Ted Hastings droeg shirts van maat M tot en met maat 20X."
+      "explanation_nl": "Ted Hastings droeg shirts van maat M tot en met maat 20X.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The most t-shirts worn at once is 260",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal exact in de bron. Iedereen kent een T-shirt; 260 is onvoorstelbaar.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "schaap-wol-scheerbeurt",
@@ -86,7 +130,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "National Museum of Australia: \"When Chris was shorn the resulting fleece weighed 41.1kgs, a new Guinness World Record for 'heaviest fleece'.\"",
       "explanation_en": "Chris went years without a haircut and grew a 41.1 kg fleece, more than eight times the average for a merino.",
-      "explanation_nl": "Chris bleef jarenlang ongeschoren en kreeg een vacht van 41,1 kilo, ruim acht keer zo zwaar als een gemiddelde merinovacht."
+      "explanation_nl": "Chris bleef jarenlang ongeschoren en kreeg een vacht van 41,1 kilo, ruim acht keer zo zwaar als een gemiddelde merinovacht.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The RSPCA ACT donated the 41.1 kilogram fleece",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "41,1 kg naar 41 (decimalen). Nationaal museum van Australië bevestigt (gewone gemiddelde merino: 5 kg).",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "langste-wimper",
@@ -100,7 +152,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"The longest eyelash measures 20.5 cm (8.0 in) long and has grown on You Jianxia's (China) left upper lid.\"",
       "explanation_en": "You Jianxia’s record went from 12.4 cm in 2016 to 20.5 cm in 2021, on her upper left eyelid.",
-      "explanation_nl": "You Jianxia verbeterde haar record van 12,4 cm in 2016 naar 20,5 cm in 2021 met een wimper op haar linkerbovenooglid."
+      "explanation_nl": "You Jianxia verbeterde haar record van 12,4 cm in 2016 naar 20,5 cm in 2021 met een wimper op haar linkerbovenooglid.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The longest eyelash measures 20.5 cm",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "20,5 cm naar 21 (decimalen, precies op de helft). Uitleg met 12,4 cm in 2016 klopt met de bron.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "ijsbolletjes-hoorntje",
@@ -114,7 +174,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"The most ice cream scoops balanced on a cone is 132 […] on 18 July 2025.\"",
       "explanation_en": "Gökhan Şahin stacked all that ice cream on a cone just 7.3 cm across.",
-      "explanation_nl": "Gökhan Şahin stapelde al dat ijs op een hoorntje van maar 7,3 cm doorsnee."
+      "explanation_nl": "Gökhan Şahin stapelde al dat ijs op een hoorntje van maar 7,3 cm doorsnee.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The most ice cream scoops balanced on a cone is 132",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal en hoorntje van 7,3 cm in de bron. Bekend ding, 132 is een echte wauw.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "nijlpaard-bek-hoek",
@@ -128,7 +196,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "San Diego Zoo: \"When rival males meet, they stand nose to nose with their mouth open as wide as possible, up to a 150-degree angle!\"",
       "explanation_en": "The males stand nose to nose with jaws wide open, and the smaller hippo usually backs away.",
-      "explanation_nl": "De mannetjes staan neus aan neus met opengesperde bek en meestal deinst de kleinste terug."
+      "explanation_nl": "De mannetjes staan neus aan neus met opengesperde bek en meestal deinst de kleinste terug.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "up to a 150-degree angle",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een hoek in graden is te gokken; je kunt er niet naar redeneren. Bron zegt ook \"up to\" (hulpwoord-achtig). Twijfel tussen 3 en afkeuren: afkeuren.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "kauwgombel-doorsnee",
@@ -141,8 +217,21 @@
       "source_url": "https://en.wikipedia.org/wiki/Bubble_gum",
       "checked_on": "2026-12-17",
       "evidence_nl": "Wikipedia (Bubble gum, bron 24): \"However, Chad Fell holds the record for \"Largest Hands-free Bubblegum Bubble\" at 20 inches (51 cm), achieved on 24 April 2004.\"",
-      "explanation_en": "Chad Fell blew his 50.8 cm bubble with three pieces of gum.",
-      "explanation_nl": "Chad Fell blies met drie stukjes kauwgom een bel van 50,8 cm doorsnee."
+      "explanation_en": "Chad Fell’s hands-free bubble measured 20 inches, which is 50.8 cm.",
+      "explanation_nl": "De bel van Chad Fell, geblazen zonder handen, mat 20 inch, oftewel 50,8 cm.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "20 inches (51 cm)",
+        "bron_geopend": true,
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Bubble_gum",
+        "plezier": 3,
+        "opmerking": "Wikipedia is een zwakkere bron (Guinness-pagina niet gevonden/bereikbaar), maar geeft 51 cm exact. In de uitleg stond \"met drie stukjes kauwgom\": dat staat niet in de bron en is weggehaald.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "explanation_en": "Chad Fell blew his 50.8 cm bubble with three pieces of gum.",
+          "explanation_nl": "Chad Fell blies met drie stukjes kauwgom een bel van 50,8 cm doorsnee."
+        }
+      }
     },
     {
       "id": "goudvis-lengte",
@@ -155,8 +244,20 @@
       "source_url": "https://www.guinnessworldrecords.com/news/2022/7/five-more-completely-false-facts-you-still-believe-711346",
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"The longest goldfish ever, owned by Joris Gijsbers (Netherlands), was measured to be 47.4 cm (18.7 in) long in 2003.\"",
-      "explanation_en": "From its nose to the tip of its tail, the fish measured 47.4 cm, almost half a metre.",
-      "explanation_nl": "Van zijn snuit tot het puntje van zijn staart mat de vis 47,4 cm, bijna een halve meter."
+      "explanation_en": "Joris Gijsbers’ goldfish from the Netherlands measured 47.4 cm in 2003, almost half a metre.",
+      "explanation_nl": "De goudvis van de Nederlander Joris Gijsbers mat in 2003 47,4 cm, bijna een halve meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "measured to be 47.4 cm (18.7 in) long",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "47,4 cm naar 47 (decimalen). In de uitleg stond \"van snuit tot staartpunt\": dat staat niet in de bron en is weggehaald.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "explanation_en": "From its nose to the tip of its tail, the fish measured 47.4 cm, almost half a metre.",
+          "explanation_nl": "Van zijn snuit tot het puntje van zijn staart mat de vis 47,4 cm, bijna een halve meter."
+        }
+      }
     },
     {
       "id": "papier-dubbelvouwen",
@@ -170,7 +271,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"After eight hours of crawling on the floor, I was able to successfully fold the paper in half 12 times.\"",
       "explanation_en": "Britney Gallivan spent eight hours crawling along the floor to fold the strip for a maths challenge.",
-      "explanation_nl": "Britney Gallivan kroop acht uur over de vloer om de strook te vouwen voor een uitdaging van haar wiskundeleraar."
+      "explanation_nl": "Britney Gallivan kroop acht uur over de vloer om de strook te vouwen voor een uitdaging van haar wiskundeleraar.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "fold the paper in half 12 times",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Strook van 1.219 m (4.000 ft) en 12 keer staan in de Guinness-bron. Je kunt redeneren (elke vouw verdubbelt de dikte) en 12 verrast.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "dooiers-kippenei",
@@ -184,7 +293,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "The Open University: \"The largest recorded number of yolks in one chicken egg is nine.\"",
       "explanation_en": "That’s enough yolks to make four double-yolk eggs and still have one left over.",
-      "explanation_nl": "Dat zijn genoeg dooiers voor vier eieren met een dubbele dooier en dan blijft er nog één over."
+      "explanation_nl": "Dat zijn genoeg dooiers voor vier eieren met een dubbele dooier en dan blijft er nog één over.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The largest recorded number of yolks in one chicken egg is nine.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Klein getal dat puur gokken is; geen redenering mogelijk, weinig wauw. Bron (Open University, zonder jaartal of naam) is ook dun.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "mensen-in-zeepbel",
@@ -198,7 +315,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"The most people inside a soap bubble is 417, and was achieved by Jakub Bochenek (Poland) in Jaworzno, Poland, on 14 January 2018.\"",
       "explanation_en": "It was the third time Poland’s Jakub Bochenek had broken this record.",
-      "explanation_nl": "De Pool Jakub Bochenek vestigde dit record al voor de derde keer."
+      "explanation_nl": "De Pool Jakub Bochenek vestigde dit record al voor de derde keer.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The most people inside a soap bubble is 417",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal exact in de Guinness-bron. Zeepbel is herkenbaar, 417 mensen verrast.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "konijn-oren-spanwijdte",
@@ -212,7 +337,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"The longest ears on a rabbit ever measured 79 cm (31.125 in) in a complete span […] in Wichita, Kansas, USA.\"",
       "explanation_en": "The English lop’s ears were also 18.4 cm wide at their broadest point.",
-      "explanation_nl": "De oren van deze Engelse hangoor waren op hun breedste punt ook nog eens 18,4 cm breed."
+      "explanation_nl": "De oren van deze Engelse hangoor waren op hun breedste punt ook nog eens 18,4 cm breed.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The longest ears on a rabbit ever measured 79 cm",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Oorspanwijdte van één Amerikaans konijn uit 2003: niet te schatten en weinig herkenbaar. Bron klopt wel (79 cm).",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "sokken-een-voet",
@@ -226,7 +359,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"The most socks put on one foot in 30 seconds is 28, achieved by Pavol Durdik (Slovakia) in Púchov, Slovakia, on 10 October 2017.\"",
       "explanation_en": "Pavol Durdik had shared the record with 26 socks before he pulled on two more in the same time.",
-      "explanation_nl": "Pavol Durdik deelde het record met 26 sokken tot hij er in dezelfde tijd twee extra aantrok."
+      "explanation_nl": "Pavol Durdik deelde het record met 26 sokken tot hij er in dezelfde tijd twee extra aantrok.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most socks put on one foot in 30 seconds is 28",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Klein gokgetal van een niche-stunt; je kunt er niet naar redeneren. Bron klopt (28). Twijfel tussen 3 en afkeuren: afkeuren.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "kip-vliegafstand",
@@ -240,7 +381,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"Sheena, a barnyard bantam owned by Bill and Bob Knox, flew 192.07 m (630 ft 2 in) at Parkesburg, Pennsylvania, USA, on 31 May 1985.\"",
       "explanation_en": "Sheena was a bantam, a small chicken that flew 192.07 metres in Pennsylvania.",
-      "explanation_nl": "Sheena was een krielkip die in de Amerikaanse staat Pennsylvania 192,07 meter ver vloog."
+      "explanation_nl": "Sheena was een krielkip die in de Amerikaanse staat Pennsylvania 192,07 meter ver vloog.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "flew 192.07 m (630 ft 2 in)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "192,07 m naar 192 (decimalen). Kippen vliegen niet: groot verrassingseffect.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "meeste-tanden-man",
@@ -254,7 +403,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"That means that with a total of 42, he holds the record for most teeth in a person's mouth (male).\"",
       "explanation_en": "Two dentists examined Prathab Muniandy, who also had two more teeth that hadn’t broken through.",
-      "explanation_nl": "Twee tandartsen onderzochten Prathab Muniandy, bij wie nog twee extra tanden niet waren doorgekomen."
+      "explanation_nl": "Twee tandartsen onderzochten Prathab Muniandy, bij wie nog twee extra tanden niet waren doorgekomen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "with a total of 42, he holds the record for most teeth",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt (42), maar 32 + een paar is vanzelfsprekend; geen wauw en een gokje. Twijfel tussen 3 en afkeuren: afkeuren.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "watermeloen-gewicht",
@@ -268,7 +425,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"The heaviest watermelon weighs 159 kg (350.5 lb) and was grown by Chris Kent (USA) of Sevierville, Tennessee, USA, as verified on 4 October 2013.\"",
       "explanation_en": "Chris Kent won a prize for his watermelon at a pumpkin festival in Ohio.",
-      "explanation_nl": "Chris Kent won met zijn watermeloen een prijs op een pompoenfestival in Ohio."
+      "explanation_nl": "Chris Kent won met zijn watermeloen een prijs op een pompoenfestival in Ohio.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The heaviest watermelon weighs 159 kg",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal exact in de Guinness-bron (Hamilton, Ohio klopt). Bekend ding, groot getal.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "kangoeroe-sprong",
@@ -282,7 +447,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "San Diego Zoo: \"Red kangaroos can, in an emergency, leap across the outback in 10-foot-high (3 meters) and 39-foot-long (12 meters) bounds.\"",
       "explanation_en": "San Diego Zoo reports that a fleeing red kangaroo can also jump 3 metres high.",
-      "explanation_nl": "Volgens San Diego Zoo kan een vluchtende rode reuzenkangoeroe ook 3 meter hoog springen."
+      "explanation_nl": "Volgens San Diego Zoo kan een vluchtende rode reuzenkangoeroe ook 3 meter hoog springen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "39-foot-long (12 meters) bounds",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "San Diego Zoo noemt 12 meter, ook de 3 m hoogte klopt. Je kunt redeneren en 12 m verrast.",
+        "gekeurd_op": "2026-12-17"
+      }
     },
     {
       "id": "elastiekenbal-gewicht",
@@ -296,7 +469,15 @@
       "checked_on": "2026-12-17",
       "evidence_nl": "Guinness World Records: \"The largest rubber band ball weighs 5,251.69 kg (11,578 lbs), […] on 29 August 2026.\"",
       "explanation_en": "Claude Moore’s 5,251.69 kg ball outgrew his garage and needed a storage unit of its own.",
-      "explanation_nl": "De bal van Claude Moore woog 5.251,69 kilo en werd zo groot dat hij van de garage naar een eigen opslagruimte moest."
+      "explanation_nl": "De bal van Claude Moore woog 5.251,69 kilo en werd zo groot dat hij van de garage naar een eigen opslagruimte moest.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The largest rubber band ball weighs 5,251.69 kg",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "5.251,69 kg naar 5252 (decimalen); datum 29 augustus 2026 en opslagruimte-verhaal staan in de bron.",
+        "gekeurd_op": "2026-12-17"
+      }
     }
   ]
 }
