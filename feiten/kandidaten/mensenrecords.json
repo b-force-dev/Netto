@@ -285,8 +285,8 @@
     },
     {
       "id": "hotdogs-male",
-      "question_en": "How many hot dogs did Joey Chestnut eat at the 2021 contest?",
-      "question_nl": "Hoeveel hotdogs at Joey Chestnut bij de wedstrijd van 2021?",
+      "question_en": "How many hot dogs did Joey Chestnut eat at Nathan's hot dog eating contest in 2021?",
+      "question_nl": "Hoeveel hotdogs at Joey Chestnut bij de hotdog-eetwedstrijd van Nathan's in 2021?",
       "answer": 76,
       "unit": "hotdogs",
       "category": "eetrecords",
@@ -313,14 +313,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Houden: het hotdog-eetwedstrijd-beeld is leuk en je kunt schatten. Chestnut is in Amerika bekend; voor de rest maakt de naam niet uit.",
-          "op": "2026-12-17T14:06:34Z",
+          "tekst": "Houden, maar 'de wedstrijd van 2021' was onduidelijk: nu staat erbij welke wedstrijd.",
+          "op": "2026-12-17T14:10:09Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "🤔 twijfel",
             "labels": []
           }
-        }
+        },
+        "aangepast_op": "2026-12-17T14:10:09Z",
+        "aanpassing": "'de wedstrijd' werd 'de hotdog-eetwedstrijd van Nathan's'"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel hotdogs at Joey Chestnut bij de wedstrijd van 2021?",
+        "en": "How many hot dogs did Joey Chestnut eat at the 2021 contest?",
+        "herschreven_op": "2026-12-17T14:10:09Z"
       }
     },
     {

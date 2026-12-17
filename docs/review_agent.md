@@ -48,6 +48,13 @@ exportbestanden uit Downloads alleen met `python -I` lezen.
   - Een vraag in de opmerking ("weet iedereen dit?"): beantwoord die in `tekst`.
 - **🤔 Twijfel**: geef een duidelijk advies, houden of weg, met reden. Nooit "ik twijfel ook".
   Bron alleen openen als de twijfel over het getal gaat; gaat het over leuk of logisch, geef je mening.
+  **Wees streng:** de eigenaar twijfelt niet voor niets. Ben je zelf ook niet overtuigd, of is het
+  50/50, raad dan afkeuren aan. Zoek niet naar redenen om te houden. Een review waarin alle
+  twijfelvragen "houden" krijgen is verdacht.
+  Kijk ook naar `keuring.speler` (als dat er is): de cijfers (1-5) en redenen van twee testspelers,
+  `a` = casual speler, `b` = quizliefhebber. Geven ze allebei 2 of lager, dan is afkeuren meestal goed;
+  zijn ze verdeeld, noem dat in je tekst.
+- Let bij houden ook op een vage zin ("de wedstrijd van 2021": welke?) en maak die duidelijk.
 - Zeg eerlijk wat je veranderde zonder dat het gevraagd was.
 
 ## Vraagregels
