@@ -63,7 +63,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -122,13 +123,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "2,340 miles (3,766 km)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres is the Mississippi about?",
           "question_nl": "Hoeveel kilometer lang is de Mississippi ongeveer?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -161,7 +163,8 @@
         "oud": {
           "question_en": "How many kilometres is Lake Baikal?",
           "question_nl": "Hoeveel kilometer lang is het Baikalmeer ongeveer?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -185,12 +188,14 @@
       "explanation_nl": "Zuid-Amerika telt twaalf landen. (Britannica)",
       "explanation_en": "South America has twelve countries. (Britannica)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "12 countries",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het aantal landen per werelddeel is een schoolfeit. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -249,14 +254,15 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Max. depth 81 m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Bron vermeldt 81 in plaats van 84 meter.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters deep is Lake Victoria at the deepest point about?",
           "question_nl": "Hoeveel meter diep is het Victoriameer op het diepste punt ongeveer?",
           "answer": 84
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -360,7 +366,8 @@
           "question_en": "How many million inhabitants has Mexico (2024, rounded to the nearest hundred)?",
           "question_nl": "Hoeveel miljoen inwoners heeft Mexico?",
           "answer": 130
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -386,16 +393,18 @@
       "explanation_nl": "Rusland deelt landgrenzen met veertien landen, inclusief de grenzen van Kaliningrad. (Wikipedia)",
       "explanation_en": "Russia shares land borders with fourteen countries, including those bordering Kaliningrad. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "veertien landen",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Alle landgrenzen bedoeld, ook die van Kaliningrad.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De Russische buurlanden moet je opnoemen. Alle landgrenzen bedoeld, ook die van Kaliningrad.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries border on Russia (mainland excluding overseas)?",
           "question_nl": "Hoeveel landen grenzen aan Rusland (vasteland excl. overzeese)?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -461,7 +470,8 @@
           "question_en": "",
           "question_nl": "Wat is het grootste binnenlandse waterlichaam ter wereld naar oppervlakte?",
           "answer": 371000
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -547,16 +557,18 @@
       "explanation_nl": "De Zambezi is 2.574 km lang. (Wikipedia)",
       "explanation_en": "The Zambezi is 2,574 km long. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Length 2,574 km",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De loop van de Zambezi is onvoldoende bekend voor een zinvolle schatting. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres long is the Zambezir River approximately (finished in thousands of km)?",
           "question_nl": "Hoeveel kilometer lang is de Zambezi?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -582,12 +594,14 @@
       "explanation_nl": "Niger grenst aan zeven landen. (Wikipedia)",
       "explanation_en": "Niger borders seven countries. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Niger borders seven countries",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De buurlanden van Niger zijn een topografietoets. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -749,7 +763,8 @@
           "question_en": "How many million people lived in Argentina in 2025?",
           "question_nl": "Hoeveel miljoen inwoners had Argentinië in 2025?",
           "answer": 46
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -845,7 +860,8 @@
           "question_en": "How many square kilometres does the Amazon rainforest cover (rounded in millions of km2)?",
           "question_nl": "Hoeveel miljoen vierkante kilometer beslaat het Amazoneregenwoud?",
           "answer": 6
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -941,7 +957,8 @@
         "oud": {
           "question_en": "How many kilometres of mapped passages did Mammoth Cave have in 2024?",
           "question_nl": "Hoeveel kilometer gekarteerde gangen had Mammoth Cave in 2024?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -999,10 +1016,11 @@
         "oordeel": "goedgekeurd",
         "brongetal": "probably first seen in 1820",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Antarctica"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Antarctica",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -1089,17 +1107,19 @@
       "explanation_nl": "De drie standaardtijdzones kunnen tijdens de zomertijd vijf verschillende kloktijden opleveren. (Wikipedia)",
       "explanation_en": "The three standard time zones can produce five different clock times during daylight saving. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "three standard time zones",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Een klein aantal standaardtijdzones is een bestuurlijke afspraak. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Time_in_Australia",
         "oud": {
           "question_en": "How many time zones does Australia have?",
           "question_nl": "Hoeveel tijdzones heeft Australië?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     }
   ]
