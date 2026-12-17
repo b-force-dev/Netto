@@ -628,17 +628,17 @@
     "checked_on": "2026-12-12",
     "source_note": "Wikipedia 'Chaser (dog)', citing Pilley (Behavioural Processes): 1,022 toys identified by name.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "1,022 toys",
       "bron_geopend": true,
       "plezier": 5,
       "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
       "gekeurd_op": "2026-12-12",
       "eigenaar": {
-        "oordeel": "opmerking",
-        "opmerking": "ook hier mee",
+        "oordeel": "afgekeurd",
+        "opmerking": "",
         "op": "2026-12-17",
-        "stap": "fix"
+        "stap": "af"
       },
       "definitief": false,
       "claude_mening": {
@@ -657,6 +657,10 @@
         "b": 5,
         "reden_a": "Een hond die duizend speeltjes kent vertel ik door.",
         "reden_b": "Die hond kent meer speeltjes dan ik namen van mensen."
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 5
       }
     }
   },

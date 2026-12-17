@@ -1158,16 +1158,20 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
         },
-        "definitief": false,
+        "definitief": true,
         "speler": {
           "a": 1,
           "b": 5,
           "reden_a": "De opgegeven kabellengte in kilometers klinkt verwarrend en bijna niet te beredeneren.",
           "reden_b": "Dat draad kan meermaals om de aarde."
         }
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr794",

@@ -306,9 +306,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "speler": {
           "a": 3,
           "b": 4,
@@ -433,11 +433,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "er zijn meerdere paleis van versailles vragen, kenenne msnen deze?",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -788,9 +788,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "speler": {
           "a": 4,
           "b": 4,
@@ -1390,16 +1390,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Dry mass: 1.8 kilograms (4.0 lb)",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina; 1,8 kilogram is precies 1.800 gram. Verrassend licht, goed te schatten.",
         "gekeurd_op": "2026-12-12",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: wta is dat",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1418,6 +1418,10 @@
           "b": 4,
           "reden_a": "Een helikopter op Mars is een sterk onderwerp en het gewicht verrast.",
           "reden_b": ""
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "vorige_vraag": {
@@ -1817,7 +1821,7 @@
       "explanation_en": "Curt Cavin of The Indianapolis Star counted 257,325 seats in 2004, a world record; by 2013 an estimated 235,000 were left.",
       "explanation_nl": "Curt Cavin van The Indianapolis Star telde in 2004 257.325 zitplaatsen, een wereldrecord; in 2013 waren er naar schatting nog 235.000 over.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "In 2004, The Indianapolis Star journalist Curt Cavin counted 257,325 seats, a world record. The number of seats was reduced to an estimated 235,000 in 2013.",
         "bron_geopend": true,
         "plezier": 5,
@@ -1829,10 +1833,10 @@
           "evidence_nl": "Wikipedia: 257.325 vaste zitplaatsen."
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -1851,6 +1855,10 @@
           "b": 4,
           "reden_a": "Een journalistieke stoeltelling bij een racebaan is droog en willekeurig.",
           "reden_b": ""
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
         }
       }
     },

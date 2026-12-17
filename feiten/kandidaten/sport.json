@@ -936,8 +936,8 @@
     },
     {
       "id": "arbroath-36",
-      "question_en": "How many goals did the Scottish club Arbroath score in Britain's biggest football win?",
-      "question_nl": "Hoeveel doelpunten maakte de Schotse club Arbroath in de grootste Britse voetbalzege?",
+      "question_en": "How many goals did Scottish club Arbroath score in a single cup match in 1885, still a British record?",
+      "question_nl": "Hoeveel doelpunten maakte de Schotse club Arbroath in 1885 in één bekerwedstrijd, nog steeds een Brits record?",
       "answer": 36,
       "unit": "doelpunten",
       "category": "Sport",
@@ -956,7 +956,7 @@
         "gekeurd_op": "2026-12-12",
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "gwn goed? ik ken alleen arbroath niet maar ja",
+          "opmerking": "kan je vragg niet anders formuleren kijk je moet een soort houvast heben en duidelijk amken dat het een raar getla is niet zoals hoeveel goals maakt e beren d geen idee snap je",
           "op": "2026-12-17",
           "stap": "fix"
         },
@@ -964,16 +964,16 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Ja, goed: 36-0 is een prachtig getal. Omdat Arbroath weinig mensen iets zegt, heb ik 'de Schotse club' erbij gezet.",
-          "op": "2026-12-17T14:10:09Z",
+          "tekst": "Herschreven met houvast: één bekerwedstrijd, 1885, en nog steeds een Brits record. Zo voel je dat het een raar hoog getal is.",
+          "op": "2026-12-17T14:14:01Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "gwn goed? ik ken alleen arbroath niet maar ja",
+            "opmerking": "kan je vragg niet anders formuleren kijk je moet een soort houvast heben en duidelijk amken dat het een raar getla is niet zoals hoeveel goals maakt e beren d geen idee snap je",
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-17T14:06:34Z",
-        "aanpassing": "soortwoord 'de Schotse club' erbij",
+        "aangepast_op": "2026-12-17T14:14:01Z",
+        "aanpassing": "houvast erbij: één bekerwedstrijd in 1885, nog steeds een Brits record",
         "speler": {
           "a": 4,
           "b": 5,
@@ -982,9 +982,9 @@
         }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel doelpunten maakte Arbroath in de grootste Britse voetbalzege?",
-        "en": "How many goals did Arbroath score in Britain's biggest football win?",
-        "herschreven_op": "2026-12-17T14:06:34Z"
+        "nl": "Hoeveel doelpunten maakte de Schotse club Arbroath in de grootste Britse voetbalzege?",
+        "en": "How many goals did the Scottish club Arbroath score in Britain's biggest football win?",
+        "herschreven_op": "2026-12-17T14:14:01Z"
       },
       "vorige_vraag_2": {
         "en": "How many goals did Arbroath score in 1885 in the biggest win in British football history?",

@@ -798,10 +798,10 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "15,415",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Het drinkwater van een koe is maar een deel van het water dat nodig is om haar voer te verbouwen.",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -812,15 +812,12 @@
           "evidence_nl": "De vijftienduizend liter is de gangbare mondiale gemiddelde watervoetafdruk; de spreiding per productiesysteem is enorm."
         },
         "eigenaar": {
-          "oordeel": "opmerking",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix",
-          "labels": [
-            "herformuleren"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -841,6 +838,10 @@
           "b": 5,
           "reden_a": "Zoveel water voor een kilo vlees blijft hangen.",
           "reden_b": "Die hoeveelheid water voor een kilo vlees verbaast me enorm."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
         }
       },
       "explanation_nl": "De watervoetafdruk van 15.415 liter omvat ook het water voor veevoer. (Wikipedia)",

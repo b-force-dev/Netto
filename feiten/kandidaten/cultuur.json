@@ -162,7 +162,7 @@
       "explanation_en": "The performance started in 2001 and is planned to last 639 years, matching the time since the first documented organ in Halberstadt Cathedral.",
       "explanation_nl": "De uitvoering begon in 2001 en is gepland voor 639 jaar, de tijd sinds het eerste vermelde orgel in de dom van Halberstadt.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The John Cage Organ Foundation Halberstadt decided to play the piece for 639 years",
         "bron_geopend": true,
         "plezier": 5,
@@ -172,10 +172,10 @@
           "question_nl": "Hoeveel jaar is de uitvoering van John Cages orgelstuk Organ²/ASLSP in Halberstadt in Duitsland gepland?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -194,6 +194,10 @@
           "b": 5,
           "reden_a": "Een avant-garde muziekstuk dat eeuwen duurt is te obscuur om leuk te raden.",
           "reden_b": "Een muziekstuk dat eeuwen duurt vertel ik door."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
         }
       },
       "vorige_vraag": {

@@ -481,17 +481,17 @@
       "explanation_en": "6.30 metres is 630 centimetres.",
       "explanation_nl": "6,30 meter is 630 centimeter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the Swedish supremo broke yet another barrier, becoming the first man to clear 6.30m* as he claimed his third world title in four years.",
         "bron_geopend": false,
         "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Bronpagina kon niet worden geopend; evidence_nl gebruikt als hulp, dus bron_geopend=false. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -512,6 +512,10 @@
           "b": 4,
           "reden_a": "Een polsstokhoogspringrecord van 6,30 meter is concreet en indrukwekkend.",
           "reden_b": ""
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "vorige_vraag": {
@@ -1217,19 +1221,19 @@
         "oordeel": "goedgekeurd",
         "brongetal": "is the world's highest bridge, measuring 625 metres (2,051 ft) from the bridge deck to the bottom of the gorge.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast. Vraagtekst te lang.",
         "gekeurd_op": "2026-12-13",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "ik ken hem niet maar met foto beetje",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix",
+          "stap": "klaar",
           "labels": [
             "foto"
           ]
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1248,6 +1252,10 @@
           "b": 4,
           "reden_a": "Een brugdek 625 meter boven een kloof is een duizelingwekkend beeld.",
           "reden_b": ""
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "vorige_vraag": {

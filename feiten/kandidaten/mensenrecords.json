@@ -304,17 +304,17 @@
       "explanation_en": "Joey achieved the total at Nathan?s Hot Dog Eating Contest.",
       "explanation_nl": "Joey behaalde dit aantal bij Nathan?s Hot Dog Eating Contest.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "To secure the title, Joey managed to eat an impressive total number of 76 hot dogs at the event that took place in Coney Island, New York, USA.",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "The source states: \"To secure the title, Joey managed to eat an impressive total number of 76 hot dogs at the event that took place in Coney Island, New York, USA.\" Een bekend soort wedstrijd met een verrassend hoog aantal; de eenheid staat in de vraag.",
         "gekeurd_op": "2026-12-15",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -335,6 +335,10 @@
           "b": 4,
           "reden_a": "Joey Chestnuts hotdogrecord is een absurd eetwedstrijdfeit dat nieuwsgierig maakt.",
           "reden_b": ""
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "vorige_vraag": {

@@ -719,10 +719,10 @@
         "oude_waarschuwing": "was 8100, grof afgerond terwijl de bron het exacte getal geeft"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "8,095.40 metre(s)",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Bron naar de uitleg verplaatst en vakterm verbeterd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -731,12 +731,12 @@
         },
         "plezier_herkeurd": "2026-12-17",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -753,6 +753,10 @@
           "b": 5,
           "reden_a": "Een bruidssleep van acht kilometer is zo absurd dat ik het zou doorvertellen.",
           "reden_b": "Een sleep van acht kilometer is heerlijk absurd."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
         }
       },
       "explanation_nl": "Guinness vermeldt 8.095,40 meter, afgerond 8.095 meter. (Bron: guinnessworldrecords.com.)",
