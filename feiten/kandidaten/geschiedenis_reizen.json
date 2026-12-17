@@ -699,7 +699,7 @@
       "explanation_en": "The arcade consists of single and double arches; counted together they make 167.",
       "explanation_nl": "De boogreeks bestaat uit enkele en dubbele bogen; samen zijn het er 167.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Its elevated section, with its complete arcade of 167 arches; verderop: 75 single arches and 44 double arches (or 88 arches when counted individually), followed by four single arches, totalling 167 arches in all",
         "bron_geopend": true,
         "plezier": 2,
@@ -712,7 +712,10 @@
           "reden_b": "Zonder zicht op het aquaduct gok ik maar wat."
         },
         "plezier_voor_spelers": 4,
-        "twijfel": "Spelerstest: A: Zonder foto zeggen die bogen weinig. / B: Zonder zicht op het aquaduct gok ik maar wat."
+        "twijfel": "Spelerstest: A: Zonder foto zeggen die bogen weinig. / B: Zonder zicht op het aquaduct gok ik maar wat.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder beeld van het aquaduct is het aantal bogen nauwelijks te schatten.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1645,7 +1648,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'Domesday names a total of 13,418 places.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Domesday names a total of 13,418 places",
         "bron_geopend": true,
         "plezier": 2,
@@ -1658,7 +1661,10 @@
           "reden_b": "Plaatsnamen in een oud register tellen trekt me niet."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Een middeleeuwse plaatsentelling sla ik over. / B: Plaatsnamen in een oud register tellen trekt me niet."
+        "twijfel": "Spelerstest: A: Een middeleeuwse plaatsentelling sla ik over. / B: Plaatsnamen in een oud register tellen trekt me niet.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal plaatsen in een middeleeuws register vraagt specialistische voorkennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many places does William the Conqueror's Domesday Book name?",

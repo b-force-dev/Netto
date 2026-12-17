@@ -522,7 +522,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "22 wheels",
         "bron_geopend": true,
         "plezier": 3,
@@ -535,7 +535,10 @@
           "reden_a": "Dit herhaalt vrijwel dezelfde A380-wielenvraag uit blok 02.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De eigenaar heeft dezelfde vraag over de wielen van de Airbus A380 al beoordeeld.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Het landingsgestel telt in totaal 22 wielen. (Bron: Wikipedia.)",
       "explanation_en": "The landing gear has 22 wheels in total. (Source: Wikipedia.)"

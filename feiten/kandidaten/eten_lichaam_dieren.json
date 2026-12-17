@@ -123,7 +123,7 @@
     "checked_on": "2026-12-12",
     "source_note": "FAOSTAT (via Wikipedia 'Tomato'): world production 2023 = 192 million tonnes (192.3).",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "192 million tonnes (tabel: 192.3)",
       "bron_geopend": true,
       "plezier": 2,
@@ -136,7 +136,10 @@
         "reden_b": "Het wereldtotaal aan tomaten blijft abstract."
       },
       "plezier_voor_spelers": 3,
-      "twijfel": "Spelerstest: A: De wereldproductie van tomaten is droge landbouwstatistiek zonder menselijk haakje. / B: Het wereldtotaal aan tomaten blijft abstract."
+      "twijfel": "Spelerstest: A: De wereldproductie van tomaten is droge landbouwstatistiek zonder menselijk haakje. / B: Het wereldtotaal aan tomaten blijft abstract.",
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "De wereldwijde tomatenoogst is zonder vergelijkingspunt een abstract jaarcijfer.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -151,7 +154,7 @@
     "checked_on": "2026-12-12",
     "source_note": "FAOSTAT (via Wikipedia 'Honey'): world honey production 2023 = 1,893,805 tonnes. Round to about 1.9 million if exactness is not wanted.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "1,893,805",
       "bron_geopend": true,
       "plezier": 2,
@@ -164,7 +167,10 @@
         "reden_b": "Zo?n jaarproductie kan ik amper plaatsen."
       },
       "plezier_voor_spelers": 3,
-      "twijfel": "Spelerstest: A: De totale honingproductie wereldwijd is een abstract en droog landbouwcijfer. / B: Zo?n jaarproductie kan ik amper plaatsen."
+      "twijfel": "Spelerstest: A: De totale honingproductie wereldwijd is een abstract en droog landbouwcijfer. / B: Zo?n jaarproductie kan ik amper plaatsen.",
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "De wereldproductie van honing in tonnen geeft nauwelijks houvast.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -179,7 +185,7 @@
     "checked_on": "2026-12-12",
     "source_note": "FAOSTAT (via Wikipedia 'Avocado'): world production 2024 = 11.2 million tonnes (table: 11.22).",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "11.2 million tonnes (tabel: 11.22)",
       "bron_geopend": true,
       "plezier": 2,
@@ -192,7 +198,10 @@
         "reden_b": "Wereldwijde oogstcijfers blijven abstract."
       },
       "plezier_voor_spelers": 2,
-      "twijfel": "Spelerstest: A: Wereldproductie in tonnen blijft vaag. / B: Wereldwijde oogstcijfers blijven abstract."
+      "twijfel": "Spelerstest: A: Wereldproductie in tonnen blijft vaag. / B: Wereldwijde oogstcijfers blijven abstract.",
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "De totale avocado-oogst van één jaar blijft een gok op wereldschaal.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -209,7 +218,7 @@
     "explanation_en": "FAOSTAT gives 5.87 million tonnes for 2022; Ivory Coast grew 38% of it.",
     "explanation_nl": "FAOSTAT noemt 5,87 miljoen ton over 2022; Ivoorkust oogstte daarvan 38 procent.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "5.87 million tonnes",
       "bron_geopend": true,
       "plezier": 2,
@@ -228,7 +237,10 @@
         "reden_b": "Wereldproductie in tonnen blijft abstract."
       },
       "plezier_voor_spelers": 2,
-      "twijfel": "Spelerstest: A: Wereldwijde cacaoproductie is abstracte landbouwstatistiek en lastig te schatten. / B: Wereldproductie in tonnen blijft abstract."
+      "twijfel": "Spelerstest: A: Wereldwijde cacaoproductie is abstracte landbouwstatistiek en lastig te schatten. / B: Wereldproductie in tonnen blijft abstract.",
+      "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+      "opruim_reden": "Het wereldwijde tonnage cacaobonen is een droog landbouwcijfer.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -243,7 +255,7 @@
     "checked_on": "2026-12-12",
     "source_note": "FAOSTAT (via Wikipedia 'Egg as food'): world hen egg production 2023 = 91 million tonnes.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "91 million tonnes",
       "bron_geopend": true,
       "plezier": 2,
@@ -256,7 +268,10 @@
         "reden_b": "Eieren in megatonnen kan ik me moeilijk voorstellen."
       },
       "plezier_voor_spelers": 3,
-      "twijfel": "Spelerstest: A: Eieren in tonnen vind ik lastig. / B: Eieren in megatonnen kan ik me moeilijk voorstellen."
+      "twijfel": "Spelerstest: A: Eieren in tonnen vind ik lastig. / B: Eieren in megatonnen kan ik me moeilijk voorstellen.",
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "Het gewicht van alle geproduceerde eieren samen is moeilijk voor te stellen.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -271,7 +286,7 @@
     "checked_on": "2026-12-12",
     "source_note": "FAOSTAT (via Wikipedia 'Cheese'): world production of cheese from whole cow milk 2022 = 22.6 million tonnes.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "22.6 million tonnes",
       "bron_geopend": true,
       "plezier": 2,
@@ -284,7 +299,10 @@
         "reden_b": "Die specifieke kaasstatistiek boeit me weinig."
       },
       "plezier_voor_spelers": 2,
-      "twijfel": "Spelerstest: A: Wereldwijde kaasproductie is abstracte landbouwstatistiek. / B: Die specifieke kaasstatistiek boeit me weinig."
+      "twijfel": "Spelerstest: A: Wereldwijde kaasproductie is abstracte landbouwstatistiek. / B: Die specifieke kaasstatistiek boeit me weinig.",
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "De afbakening tot volle koemelk maakt dit productiecijfer te specialistisch.",
+      "opgeruimd_op": "2026-12-17"
     },
     "vorige_vraag": {
       "en": "How many million tonnes of cheese made from whole cow's milk were produced worldwide in 2022?",

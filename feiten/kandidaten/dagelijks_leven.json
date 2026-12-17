@@ -410,7 +410,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "National Postal Museum: \"Only one sheet of one hundred inverted center stamps was sold, and no other examples have been discovered.\"",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Only one sheet of one hundred inverted center stamps was sold, and no other examples have been discovered.",
         "bron_geopend": false,
         "plezier": 2,
@@ -423,7 +423,10 @@
           "reden_b": "Die postzegeloplage is me te specialistisch."
         },
         "plezier_voor_spelers": 5,
-        "twijfel": "Spelerstest: A: Deze postzegel zegt me helemaal niets. / B: Die postzegeloplage is me te specialistisch."
+        "twijfel": "Spelerstest: A: Deze postzegel zegt me helemaal niets. / B: Die postzegeloplage is me te specialistisch.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De oplage van deze bijzondere postzegel is alleen voor verzamelaars te plaatsen.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_en": "Only one sheet of 100 stamps with the error got through. Almost all of them are accounted for.",
       "explanation_nl": "Er kwam maar één vel van 100 met de fout door de controle. Vrijwel alle zegels zijn nog te traceren.",
@@ -445,7 +448,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "UPU: \"with its 192 member countries\" (hoofdpagina) en \"the UPU has now 192 member countries\" (pagina Member Countries), volgens zoekresultaat.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The UPU has now 192 member countries.",
         "bron_geopend": true,
         "plezier": 2,
@@ -458,7 +461,10 @@
           "reden_b": "Het ledental van een weinig bekende postunie is droge organisatiekennis."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Leden van een postorganisatie boeien me weinig. / B: Het ledental van een weinig bekende postunie is droge organisatiekennis."
+        "twijfel": "Spelerstest: A: Leden van een postorganisatie boeien me weinig. / B: Het ledental van een weinig bekende postunie is droge organisatiekennis.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het ledental van de Wereldpostunie is een droog organisatiefeit.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_en": "The count can change when a country joins.",
       "explanation_nl": "Het aantal kan veranderen als er een land bij komt."
@@ -475,7 +481,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "PostNL: \"Brievenbuspakje 38 × 26,5 × 3,2 cm\" (de dikte is 3,2 cm, dus 32 mm).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Brievenbuspakje  | 2 kg | 38 × 26,5 × 3,2 cm",
         "bron_geopend": true,
         "plezier": 2,
@@ -488,7 +494,10 @@
           "reden_b": "Een lokale verzendregel vind ik droog."
         },
         "plezier_voor_spelers": 4,
-        "twijfel": "Spelerstest: A: Een lokale postregel voelt als opzoekwerk. / B: Een lokale verzendregel vind ik droog."
+        "twijfel": "Spelerstest: A: Een lokale postregel voelt als opzoekwerk. / B: Een lokale verzendregel vind ik droog.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De diktegrens van PostNL is een lokale verzendregel.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_en": "The maximum size is 38 x 26.5 x 3.2 cm; the thickness is 3.2 cm, which is 32 mm.",
       "explanation_nl": "De maximale maat is 38 × 26,5 × 3,2 cm; de dikte is 3,2 cm, dus 32 mm."
@@ -505,7 +514,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The barcode consists of 95 areas (also called modules) of equal width.\"",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The barcode consists of 95 areas (also called modules) of equal width.",
         "bron_geopend": true,
         "plezier": 1,
@@ -518,7 +527,10 @@
           "reden_b": "Bij streepjescodes in modules haak ik af."
         },
         "plezier_voor_spelers": 5,
-        "twijfel": "Spelerstest: A: De opbouw van een barcode in modules is technische trivia en voelt als puur gokken. / B: Bij streepjescodes in modules haak ik af."
+        "twijfel": "Spelerstest: A: De opbouw van een barcode in modules is technische trivia en voelt als puur gokken. / B: Bij streepjescodes in modules haak ik af.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De technische indeling in modules maakt een herkenbare streepjescode onnodig ingewikkeld.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_en": "The 95 modules are 3 + 42 + 5 + 42 + 3: start guard, six digits, middle guard, six digits and end guard. Quiet zones come on top of this.",
       "explanation_nl": "De 95 modules zijn 3 + 42 + 5 + 42 + 3: beginmarkering, zes cijfers, middenmarkering, zes cijfers en eindmarkering. De witruimte aan de zijkanten komt daar nog bij."
@@ -594,7 +606,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "DHL, containergids: \"6.058 m x 2.591 m x 2.438 m\" voor de standaard 20-voets container (lengte x hoogte x breedte, buitenmaten volgens ISO 668).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "External Dimensions (l x h x w): 6.058 m x 2.591 m x 2.438 m / 19' 10.5 x 8' 6 x 8' 0",
         "bron_geopend": true,
         "plezier": 2,
@@ -607,7 +619,10 @@
           "reden_b": "Die maat in millimeters klinkt als een productspecificatie."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Containermaten op de millimeter sla ik over. / B: Die maat in millimeters klinkt als een productspecificatie."
+        "twijfel": "Spelerstest: A: Containermaten op de millimeter sla ik over. / B: Die maat in millimeters klinkt als een productspecificatie.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De exacte breedte in millimeters is een technische containermaat.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_en": "The width is exactly 8 feet; the standard itself says 2,438 mm.",
       "explanation_nl": "De breedte is precies 8 voet; de norm zelf noemt 2.438 mm."
@@ -624,7 +639,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "DHL, containergids: \"6.058 m x 2.591 m x 2.438 m\" voor de standaard 20-voets container (buitenmaten volgens ISO 668).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "External Dimensions (l x h x w): 6.058 m x 2.591 m x 2.438 m / 19' 10.5 x 8' 6 x 8' 0",
         "bron_geopend": true,
         "plezier": 2,
@@ -637,7 +652,10 @@
           "reden_b": "De lengte in millimeters van een standaardcontainer is een droge, technische specificatie."
         },
         "plezier_voor_spelers": 4,
-        "twijfel": "Spelerstest: A: Dit is puur eenheden omrekenen. / B: De lengte in millimeters van een standaardcontainer is een droge, technische specificatie."
+        "twijfel": "Spelerstest: A: Dit is puur eenheden omrekenen. / B: De lengte in millimeters van een standaardcontainer is een droge, technische specificatie.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte staat al in de naam en vraagt vooral om een omrekening.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_en": "Twenty feet is 6,096 mm; the real outside length is a little shorter, 6,058 mm.",
       "explanation_nl": "Twintig voet is 6.096 mm; de echte buitenlengte is iets korter: 6.058 mm."
@@ -1301,7 +1319,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (IBAN-tabel): Nederland, lengte 18, indeling NL + 2 controlecijfers + 4 letters (bank) + 10 cijfers (rekening).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Netherlands | 18 | 4a,10n | NL kk bbbb cccc cccc c x",
         "bron_geopend": true,
         "plezier": 2,
@@ -1314,7 +1332,10 @@
           "reden_b": "Een buitenlands banknummer zegt me weinig."
         },
         "plezier_voor_spelers": 4,
-        "twijfel": "Spelerstest: A: Een Nederlandse IBAN-lengte is een technisch en lokaal bankdetail. / B: Een buitenlands banknummer zegt me weinig."
+        "twijfel": "Spelerstest: A: Een Nederlandse IBAN-lengte is een technisch en lokaal bankdetail. / B: Een buitenlands banknummer zegt me weinig.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van een Nederlands rekeningnummer vraagt lokale bankkennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_en": "A Dutch IBAN is NL, two check digits, a four-letter bank code and ten digits.",
       "explanation_nl": "Een Nederlands IBAN is NL, twee controlecijfers, een bankcode van vier letters en tien cijfers."

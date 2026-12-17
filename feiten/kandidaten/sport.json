@@ -1484,7 +1484,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"its 112 bunkers and endless hills and hollows have been cursed for centuries\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "its 112 bunkers and endless hills and hollows have been cursed for centuries",
         "bron_geopend": true,
         "plezier": 2,
@@ -1497,7 +1497,10 @@
           "reden_b": "Bunkers op één golfbaan boeien me weinig."
         },
         "plezier_voor_spelers": 4,
-        "twijfel": "Spelerstest: A: Ik ken die golfbaan niet. / B: Bunkers op één golfbaan boeien me weinig."
+        "twijfel": "Spelerstest: A: Ik ken die golfbaan niet. / B: Bunkers op één golfbaan boeien me weinig.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal bunkers op één golfbaan is alleen voor kenners te plaatsen.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many bunkers are on the Old Course at St Andrews?",

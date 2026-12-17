@@ -85,7 +85,7 @@
       "explanation_en": "A standard set has 32 houses and 12 hotels.",
       "explanation_nl": "Een standaard set heeft 32 huizen en 12 hotels.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A standard Monopoly set contains 32 houses and 12 hotels, made from plastic (in most base sets) or wood (in the original and Deluxe Edition of the game).",
         "bron_geopend": true,
         "plezier": 4,
@@ -97,7 +97,10 @@
           "reden_a": "Een spel dat veel mensen kennen maakt het aantal onderdelen leuk om te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De andere Monopoly-vraag legt ook uit wat er gebeurt als alle huisjes op zijn.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many houses are in a standard Monopoly set?",

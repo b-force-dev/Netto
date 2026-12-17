@@ -514,7 +514,7 @@
       "explanation_nl": "De afstand tussen deze straten bedraagt 1.825 meter. (Wikipedia)",
       "explanation_en": "The distance between these streets is 1,825 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "5,989 feet (1,825 m)",
         "bron_geopend": true,
         "plezier": 2,
@@ -532,7 +532,10 @@
           "reden_b": "De straatnamen maken die bruglengte niet spannender."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Diezelfde brug kwam net langs. / B: De straatnamen maken die bruglengte niet spannender."
+        "twijfel": "Spelerstest: A: Diezelfde brug kwam net langs. / B: De straatnamen maken die bruglengte niet spannender.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De kortere vraag over de Brooklyn Bridge vraagt dezelfde lengte zonder onbekende straatnamen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

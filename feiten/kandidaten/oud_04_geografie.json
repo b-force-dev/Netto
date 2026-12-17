@@ -651,7 +651,7 @@
       "explanation_nl": "De VN schat de bevolking voor 2025 op 19.860 duizend mensen. (data.un.org)",
       "explanation_en": "The UN estimates a 2025 population of 19,860 thousand. (data.un.org)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Population (000, 2025) 19 860",
         "bron_geopend": true,
         "plezier": 2,
@@ -670,7 +670,10 @@
           "reden_b": "In duizendtallen wordt dit een rekenoefening."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Een actuele bevolkingsschatting voelt als een droog statistiekfeit. / B: In duizendtallen wordt dit een rekenoefening."
+        "twijfel": "Spelerstest: A: Een actuele bevolkingsschatting voelt als een droog statistiekfeit. / B: In duizendtallen wordt dit een rekenoefening.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het inwonertal van Chili in duizendtallen maakt van een atlasfeit een rekenoefening.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -863,7 +866,7 @@
       "explanation_nl": "De VN-schatting voor 2025 is 1.416.096 duizend inwoners. (data.un.org)",
       "explanation_en": "The UN estimate for 2025 is 1,416,096 thousand residents. (data.un.org)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Population (000, 2025) 1 416 096",
         "bron_geopend": true,
         "plezier": 2,
@@ -883,7 +886,10 @@
           "reden_b": "Een exact bevolkingscijfer in duizenden is droog en nauwelijks te schatten."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: De omrekening naar duizenden leidt af. / B: Een exact bevolkingscijfer in duizenden is droog en nauwelijks te schatten."
+        "twijfel": "Spelerstest: A: De omrekening naar duizenden leidt af. / B: Een exact bevolkingscijfer in duizenden is droog en nauwelijks te schatten.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De eenheid duizendtallen maakt het bekende bevolkingscijfer onnodig omslachtig.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

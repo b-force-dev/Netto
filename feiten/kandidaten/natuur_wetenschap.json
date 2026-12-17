@@ -116,7 +116,7 @@
       "source_url": "https://oceanservice.noaa.gov/facts/oceanwater.html",
       "checked_on": "2026-12-12",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "1,335,000,000 cubic kilometers",
         "bron_geopend": true,
         "plezier": 2,
@@ -129,7 +129,10 @@
           "reden_b": "Miljoenen kubieke kilometers kan ik me amper voorstellen."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: De schaal is zo enorm dat ik nauwelijks een bruikbaar gevoel voor een schatting heb. / B: Miljoenen kubieke kilometers kan ik me amper voorstellen."
+        "twijfel": "Spelerstest: A: De schaal is zo enorm dat ik nauwelijks een bruikbaar gevoel voor een schatting heb. / B: Miljoenen kubieke kilometers kan ik me amper voorstellen.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Miljoenen kubieke kilometers oceaanwater bieden weinig houvast voor een schatting.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -312,7 +315,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Lake_Superior",
       "checked_on": "2026-12-12",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "82,103 km2",
         "bron_geopend": true,
         "plezier": 2,
@@ -325,7 +328,10 @@
           "reden_b": "Vierkante kilometers meer blijven abstract."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Vierkante kilometers blijven abstract. / B: Vierkante kilometers meer blijven abstract."
+        "twijfel": "Spelerstest: A: Vierkante kilometers blijven abstract. / B: Vierkante kilometers meer blijven abstract.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De oppervlakte van het Bovenmeer is een kaal atlasfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -386,7 +392,7 @@
       "explanation_en": "The ice sheet contains 26.5 million cubic kilometres of ice, 61% of all fresh water on Earth.",
       "explanation_nl": "De ijskap bevat 26,5 miljoen kubieke kilometer ijs, 61 procent van al het zoete water op aarde.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "26.5 million cubic kilometres",
         "bron_geopend": true,
         "plezier": 2,
@@ -405,7 +411,10 @@
           "reden_b": "Kubieke kilometers ijs blijven erg abstract."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Miljoenen kubieke kilometers ijs zijn zo abstract dat een schatting niets zegt. / B: Kubieke kilometers ijs blijven erg abstract."
+        "twijfel": "Spelerstest: A: Miljoenen kubieke kilometers ijs zijn zo abstract dat een schatting niets zegt. / B: Kubieke kilometers ijs blijven erg abstract.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het volume van de hele ijskap in kubieke kilometers blijft te abstract.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1054,7 +1063,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
       "checked_on": "2026-12-12",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "101325 pascals",
         "bron_geopend": true,
         "plezier": 2,
@@ -1067,7 +1076,10 @@
           "reden_b": "Dat voelt als een natuurkundetoets."
         },
         "plezier_voor_spelers": 2,
-        "twijfel": "Spelerstest: A: Een standaardluchtdruk in hectopascal is technische schoolkennis. / B: Dat voelt als een natuurkundetoets."
+        "twijfel": "Spelerstest: A: Een standaardluchtdruk in hectopascal is technische schoolkennis. / B: Dat voelt als een natuurkundetoets.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De standaardluchtdruk in hectopascal is een natuurkundetoets.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
