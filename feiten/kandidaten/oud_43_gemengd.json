@@ -57,13 +57,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "United States (types A and B, 120 V, 60 Hz)",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Europa gebruikt een andere frequentie.",
+        "opmerking": "Herkeuring plezier: De vraag test alleen of je een vaste norm of richtwaarde kent. Duidelijke vraag. Europa gebruikt een andere frequentie.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Mains_electricity_by_country"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Het Amerikaanse stroomnet werkt op 60 Hz. (Bron: Wikipedia.)",
       "explanation_en": "The US power grid runs at 60 Hz. (Source: Wikipedia.)"
@@ -220,7 +222,8 @@
           "question_nl": "Hoeveel Starbucks-winkels waren er eind boekjaar 2024?",
           "question_en": "How many Starbucks stores existed at fiscal year-end 2024?",
           "answer": 40000
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Starbucks sloot het boekjaar af met 40.199 winkels. (Bron: investor.starbucks.com.)",
       "explanation_en": "Starbucks ended the fiscal year with 40,199 stores. (Source: investor.starbucks.com.)"
@@ -278,12 +281,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "40th anniversary: ruby",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Zilver en goud zijn bekendere jubilea.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Deze algemene kennisvraag draait om het onthouden van een vaste afspraak. Duidelijke vraag. Zilver en goud zijn bekendere jubilea.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Robijn staat voor 40 jaar huwelijk. (Bron: Wikipedia.)",
       "explanation_en": "Ruby marks 40 years of marriage. (Source: Wikipedia.)"
@@ -311,12 +316,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "precies 1852 meter",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Een zeemijl verschilt van een landmijl.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit is een definitie of een omrekening uit de natuurkundeles. Duidelijke vraag. Een zeemijl verschilt van een landmijl.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De internationale zeemijl is exact 1.852 meter. (Bron: Wikipedia.)",
       "explanation_en": "An international nautical mile is exactly 1,852 metres. (Source: Wikipedia.)"
@@ -348,13 +355,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "13.000. Lidl-Filiale",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag aan het exacte openingsmoment gekoppeld.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel winkels had Lidl wereldwijd in september 2026?",
           "question_en": "How many stores did Lidl have worldwide in September 2026?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "In Raunheim opende Lidl zijn 13.000ste winkel wereldwijd. (Bron: unternehmen.lidl.de.)",
       "explanation_en": "Lidl opened its 13,000th store worldwide in Raunheim. (Source: unternehmen.lidl.de.)"
@@ -410,12 +418,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "zuiver goud is 24 karaat",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Sieraden bestaan vaak uit een legering.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: De vraag test alleen of je een vaste norm of richtwaarde kent. Duidelijke vraag. Sieraden bestaan vaak uit een legering.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Zuiver goud is 24 karaat. (Bron: Wikipedia.)",
       "explanation_en": "Pure gold is 24 carats. (Source: Wikipedia.)"
@@ -441,16 +451,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "57 if the culet is excluded",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Slijpvorm in beide talen gelijk gemaakt.",
+        "opmerking": "Herkeuring plezier: Voor deze specifieke telling ontbreekt een herkenbare schaal. Slijpvorm in beide talen gelijk gemaakt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel facetten heeft een rond briljant geslepen diamant, zonder de punt (culet) mee te tellen?",
           "question_en": "How many facets (cut flats) has a standard round brilliant cut diamond?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Zonder extra vlakje aan de punt zijn er 57 facetten. (Bron: Wikipedia.)",
       "explanation_en": "There are 57 facets without a flat culet. (Source: Wikipedia.)"
@@ -488,7 +500,8 @@
           "question_nl": "Hoeveel filialen heeft Decathlon wereldwijd ongeveer?",
           "question_en": "How many branches does Decathlon have worldwide?",
           "answer": 1700
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Voor 2025 staan 1.902 winkels vermeld. (Bron: Wikipedia.)",
       "explanation_en": "The 2025 figure is 1,902 stores. (Source: Wikipedia.)"
@@ -544,17 +557,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "1,225",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Temperatuur toegevoegd en hulpwoord verwijderd.",
+        "opmerking": "Herkeuring plezier: Dit natuurkundegetal is vooral parate schoolkennis. Temperatuur toegevoegd en hulpwoord verwijderd.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Speed_of_sound",
         "oud": {
           "question_nl": "Hoeveel kilometer per uur is de geluidssnelheid op zeeniveau afgerond?",
           "question_en": "How many kilometers per hour is the sound speed at sea level rounded?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Op zeeniveau bij 15 °C is de geluidssnelheid 1.225 km/u. (Bron: Wikipedia.)",
       "explanation_en": "At sea level at 15 °C sound travels at 1,225 km/h. (Source: Wikipedia.)"
@@ -689,7 +704,8 @@
         "oud": {
           "question_nl": "Hoeveel meter lang was de langste trouwjurkstaart volgens Guinness World Records?",
           "question_en": "How many meters long was the longest wedding dress tail according to Guinness World Records?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Guinness vermeldt 8.095,40 meter, afgerond 8.095 meter. (Bron: guinnessworldrecords.com.)",
       "explanation_en": "Guinness lists 8,095.40 metres, rounded to 8,095 metres. (Source: guinnessworldrecords.com.)"
