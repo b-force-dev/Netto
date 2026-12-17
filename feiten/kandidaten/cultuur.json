@@ -262,7 +262,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'a 40-part Renaissance motet ... composed for eight choirs of five voices each'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "a 40-part Renaissance motet ... composed for eight choirs of five voices each; infobox: Scoring 40 voices a cappella",
         "bron_geopend": true,
         "plezier": 2,
@@ -275,7 +275,10 @@
           "reden_b": "Dat motet is me te onbekend om stemmen te schatten."
         },
         "plezier_voor_spelers": 2,
-        "twijfel": "Spelerstest: A: Dit motet zegt me helemaal niets. / B: Dat motet is me te onbekend om stemmen te schatten."
+        "twijfel": "Spelerstest: A: Dit motet zegt me helemaal niets. / B: Dat motet is me te onbekend om stemmen te schatten.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Alleen kenners van dit motet kunnen het aantal stemmen plaatsen.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many separate voice parts does Thomas Tallis's motet Spem in alium have?",
@@ -302,7 +305,7 @@
       "explanation_en": "The extra low keys were added after a commission by Ferruccio Busoni in 1909, to play an organ piece that reached below the standard keyboard.",
       "explanation_nl": "De extra lage toetsen kwamen er in 1909 op verzoek van Ferruccio Busoni, die een orgelstuk wilde bewerken dat lager ging dan het gewone klavier.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the Imperial Grand (Model 290), which has 97 keys (eight octaves)",
         "bron_geopend": true,
         "plezier": 3,
@@ -314,7 +317,10 @@
           "reden_a": "Het aantal toetsen op een zeldzame pianovariant is erg niche.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De andere vraag over dezelfde toetsen benoemt de concertvleugel preciezer.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many keys does a Bösendorfer Imperial Grand piano have?",
@@ -407,7 +413,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'It is 49 m long, 19 m wide, and 18 m high, and has 1,744 seats and standing room for 300.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "has 1,744 seats and standing room for 300; tabel: 1744 seats and c. 300 standing",
         "bron_geopend": true,
         "plezier": 2,
@@ -420,7 +426,10 @@
           "reden_b": "Het exacte aantal stoelen in een concertzaal is een droge zaalstatistiek."
         },
         "plezier_voor_spelers": 2,
-        "twijfel": "Spelerstest: A: Ik ken die concertzaal nauwelijks. / B: Het exacte aantal stoelen in een concertzaal is een droge zaalstatistiek."
+        "twijfel": "Spelerstest: A: Ik ken die concertzaal nauwelijks. / B: Het exacte aantal stoelen in een concertzaal is een droge zaalstatistiek.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De capaciteit van deze specifieke concertzaal is een weinig verrassend zaalgegeven.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many seats does the Great Hall of the Musikverein in Vienna have?",
@@ -618,7 +627,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The film displays 33 rooms of the museum, which are filled with a cast of over 2,000 actors and three orchestras.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The film displays 33 rooms of the museum, which are filled with a cast of over 2,000 actors and three orchestras",
         "bron_geopend": true,
         "plezier": 2,
@@ -631,7 +640,10 @@
           "reden_b": "Zonder de film te kennen is het aantal museumzalen een niche detail zonder veel houvast."
         },
         "plezier_voor_spelers": 2,
-        "twijfel": "Spelerstest: A: Ik heb die film nooit gezien. / B: Zonder de film te kennen is het aantal museumzalen een niche detail zonder veel houvast."
+        "twijfel": "Spelerstest: A: Ik heb die film nooit gezien. / B: Zonder de film te kennen is het aantal museumzalen een niche detail zonder veel houvast.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Wie de film niet kent kan het aantal bezochte zalen nergens aan afmeten.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many rooms of the Hermitage Museum can be seen in the film Russian Ark?",
@@ -997,7 +1009,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): 'Lines 15,693'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It contains 15,693 lines in its standard edition; infobox: Lines 15,693",
         "bron_geopend": true,
         "plezier": 2,
@@ -1010,7 +1022,10 @@
           "reden_b": "Regels tellen zegt weinig over het gedicht."
         },
         "plezier_voor_spelers": 2,
-        "twijfel": "Spelerstest: A: Het aantal regels van een klassiek epos is obscure schoolse literatuurkennis. / B: Regels tellen zegt weinig over het gedicht."
+        "twijfel": "Spelerstest: A: Het aantal regels van een klassiek epos is obscure schoolse literatuurkennis. / B: Regels tellen zegt weinig over het gedicht.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Versregels van de Ilias tellen voelt als een literatuurtoets.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1072,7 +1087,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The Divine Comedy is composed of 14,233 lines that are divided into three cantiche'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Divine Comedy is composed of 14,233 lines that are divided into three cantiche",
         "bron_geopend": true,
         "plezier": 2,
@@ -1085,7 +1100,10 @@
           "reden_b": "Versregels tellen voelt als literatuurhuiswerk."
         },
         "plezier_voor_spelers": 2,
-        "twijfel": "Spelerstest: A: Versregels tellen voelt als strafwerk. / B: Versregels tellen voelt als literatuurhuiswerk."
+        "twijfel": "Spelerstest: A: Versregels tellen voelt als strafwerk. / B: Versregels tellen voelt als literatuurhuiswerk.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Ook met het aantal zangen blijft de lengte in versregels een schoolse gok.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many lines does Dante's Divine Comedy have?",
@@ -1329,7 +1347,7 @@
       "explanation_en": "The manuscript has 340 folios (leaves); each leaf has two sides, so 680 pages.",
       "explanation_nl": "Het handschrift heeft 340 folio's (bladen); elk blad heeft twee zijden, dus 680 bladzijden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The manuscript today comprises 340 leaves or folios; the recto and verso of each leaf total 680 pages; infobox: 340 folios, 680 pages",
         "bron_geopend": true,
         "plezier": 2,
@@ -1342,7 +1360,10 @@
           "reden_b": "Ik heb geen beeld van dit manuscript."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Een oud manuscript is niche en het aantal pagina's voelt als een droog detail. / B: Ik heb geen beeld van dit manuscript."
+        "twijfel": "Spelerstest: A: Een oud manuscript is niche en het aantal pagina's voelt als een droog detail. / B: Ik heb geen beeld van dit manuscript.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal bladzijden van dit manuscript is vooral interessant voor kenners.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many pages does the Book of Kells have?",
@@ -1470,7 +1491,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'It is 70 metres long, 14 metres wide and 13 metres high.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is 70 metres long, 14 metres wide and 13 metres high",
         "bron_geopend": true,
         "plezier": 2,
@@ -1483,7 +1504,10 @@
           "reden_b": "Zonder foto zegt die bibliotheekzaal me weinig."
         },
         "plezier_voor_spelers": 2,
-        "twijfel": "Spelerstest: A: Zonder beeld zegt die zaal me weinig. / B: Zonder foto zegt die bibliotheekzaal me weinig."
+        "twijfel": "Spelerstest: A: Zonder beeld zegt die zaal me weinig. / B: Zonder foto zegt die bibliotheekzaal me weinig.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder beeld van de abdijbibliotheek is de lengte van de zaal een gok.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How long is the library hall of Admont Abbey in Austria, in metres?",
@@ -1739,7 +1763,7 @@
       "explanation_en": "The canvas is 318 cm tall and 276 cm wide.",
       "explanation_nl": "Het doek is 318 cm hoog en 276 cm breed.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "infobox: Dimensions 318 cm × 276 cm (125.2 in × 108.7 in)",
         "bron_geopend": true,
         "plezier": 2,
@@ -1752,7 +1776,10 @@
           "reden_b": "Een exacte museummaat voelt als droge cataloguskennis en is lastig te schatten."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Ik zie dit doek onvoldoende voor me. / B: Een exacte museummaat voelt als droge cataloguskennis en is lastig te schatten."
+        "twijfel": "Spelerstest: A: Ik zie dit doek onvoldoende voor me. / B: Een exacte museummaat voelt als droge cataloguskennis en is lastig te schatten.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De breedte van dit doek is zonder afbeelding vooral cataloguskennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How wide is Velázquez's painting Las Meninas in the Prado, in centimetres?",

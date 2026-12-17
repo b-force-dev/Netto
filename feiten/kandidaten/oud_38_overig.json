@@ -487,7 +487,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "88 verdiepingen",
         "bron_geopend": true,
         "plezier": 3,
@@ -504,7 +504,10 @@
           "reden_a": "Ik zie de dubbele torens.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De door de eigenaar beoordeelde versie vraagt al naar de verdiepingen van de Petronas Twin Towers.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Elke toren heeft 88 verdiepingen. (Bron: Wikipedia.)",
       "explanation_en": "Each tower has 88 floors. (Source: Wikipedia.)"

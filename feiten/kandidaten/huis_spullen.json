@@ -156,7 +156,7 @@
     "explanation_en": "The A17 Pro contains 19 billion transistors, 19% more than the A16.",
     "explanation_nl": "De A17 Pro bevat 19 miljard transistors, 19 procent meer dan de A16.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "19 billion transistors",
       "bron_geopend": true,
       "plezier": 2,
@@ -173,7 +173,10 @@
         "reden_b": "Negentien miljard transistors is een onvoorstelbaar chipcijfer zonder bruikbaar gevoel voor een schatting."
       },
       "plezier_voor_spelers": 4,
-      "twijfel": "Spelerstest: A: Bij chipdetails en miljarden nullen haak ik af. / B: Negentien miljard transistors is een onvoorstelbaar chipcijfer zonder bruikbaar gevoel voor een schatting."
+      "twijfel": "Spelerstest: A: Bij chipdetails en miljarden nullen haak ik af. / B: Negentien miljard transistors is een onvoorstelbaar chipcijfer zonder bruikbaar gevoel voor een schatting.",
+      "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+      "opruim_reden": "Het aantal transistors in één chipmodel mist een bruikbaar vergelijkingspunt.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -443,7 +446,7 @@
     "checked_on": "2026-12-12",
     "source_note": "EU energy label from Fairphone lists rated capacity 4,200 mAh; GSMArena agrees; confirmed via search snippet.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "Rated battery capacity 4 200 mAh",
       "bron_geopend": true,
       "plezier": 1,
@@ -456,7 +459,10 @@
         "reden_b": "Bij een accucapaciteit uit de handleiding haak ik af."
       },
       "plezier_voor_spelers": 2,
-      "twijfel": "Spelerstest: A: Accuspecificaties van ??n model sla ik over. / B: Bij een accucapaciteit uit de handleiding haak ik af."
+      "twijfel": "Spelerstest: A: Accuspecificaties van ??n model sla ik over. / B: Bij een accucapaciteit uit de handleiding haak ik af.",
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "De accucapaciteit van één telefoonmodel is een technische specificatie.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -594,7 +600,7 @@
     "explanation_en": "Tetra Laval's annual report gives 179 billion packs for 2023; for 2025 it reports 174 billion.",
     "explanation_nl": "Het jaarverslag van Tetra Laval noemt 179 miljard pakken over 2023; over 2025 is dat 174 miljard.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "179 billion packs",
       "bron_geopend": true,
       "plezier": 2,
@@ -613,7 +619,10 @@
         "reden_b": "Een leveringscijfer uit een jaarverslag boeit me weinig."
       },
       "plezier_voor_spelers": 4,
-      "twijfel": "Spelerstest: A: Bijna 180 miljard verpakkingen is te abstract en voelt als bedrijfscijfer-gokken. / B: Een leveringscijfer uit een jaarverslag boeit me weinig."
+      "twijfel": "Spelerstest: A: Bijna 180 miljard verpakkingen is te abstract en voelt als bedrijfscijfer-gokken. / B: Een leveringscijfer uit een jaarverslag boeit me weinig.",
+      "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+      "opruim_reden": "Het aantal geleverde verpakkingen is een weinig aansprekend jaarverslagcijfer.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {

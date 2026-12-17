@@ -89,7 +89,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 55.000 t staal (rebar).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "55,000 tonnes (61,000 short tons; 54,000 long tons) of steel rebar",
         "bron_geopend": true,
         "plezier": 2,
@@ -102,7 +102,10 @@
           "reden_b": "Wapeningsstaal in tonnen kan ik me moeilijk voorstellen."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Tonnen betonstaal boeien me totaal niet. / B: Wapeningsstaal in tonnen kan ik me moeilijk voorstellen."
+        "twijfel": "Spelerstest: A: Tonnen betonstaal boeien me totaal niet. / B: Wapeningsstaal in tonnen kan ik me moeilijk voorstellen.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het gewicht van het wapeningsstaal is zonder bouwkennis nauwelijks te schatten.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -144,7 +147,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 634 m.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "634 m (2,080 ft)",
         "bron_geopend": true,
         "plezier": 3,
@@ -156,7 +159,10 @@
           "reden_a": "Ik vergelijk met andere torens.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De eigenaar heeft de vraag over de hoogte van de Tokyo Skytree al beoordeeld.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1575,7 +1581,7 @@
       "explanation_en": "ASCII is a seven-bit code: 2 to the power 7 gives 128 characters, of which 95 are printable.",
       "explanation_nl": "ASCII is een code van zeven bits: 2 tot de macht 7 geeft 128 tekens, waarvan 95 afdrukbaar.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "ASCII is limited to 128 characters; the first 128 code points of Unicode are the same as ASCII",
         "bron_geopend": true,
         "plezier": 2,
@@ -1592,7 +1598,10 @@
           "reden_b": "Dit voelt als een informaticatoets."
         },
         "plezier_voor_spelers": 2,
-        "twijfel": "Spelerstest: A: Het aantal ASCII-tekens is computertechnische basiskennis en droog. / B: Dit voelt als een informaticatoets."
+        "twijfel": "Spelerstest: A: Het aantal ASCII-tekens is computertechnische basiskennis en droog. / B: Dit voelt als een informaticatoets.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De omvang van de ASCII-tekenset is een informaticatoets.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1609,7 +1618,7 @@
       "explanation_en": "The largest version (version 40) measures 177 by 177 modules.",
       "explanation_nl": "De grootste versie (versie 40) is 177 bij 177 blokjes.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Version 40 (177×177)",
         "bron_geopend": true,
         "plezier": 2,
@@ -1627,7 +1636,10 @@
           "reden_b": "De maximale QR-breedte vind ik technisch en droog."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: De rastermaat van een record-QR-code is technisch en lastig te schatten. / B: De maximale QR-breedte vind ik technisch en droog."
+        "twijfel": "Spelerstest: A: De rastermaat van een record-QR-code is technisch en lastig te schatten. / B: De maximale QR-breedte vind ik technisch en droog.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het maximale rasterformaat van een QR-code is een technische norm.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1642,7 +1654,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 22.500 MW.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Installed capacity: 22,500 MW",
         "bron_geopend": true,
         "plezier": 2,
@@ -1655,7 +1667,10 @@
           "reden_b": "Megawatts geven me weinig houvast."
         },
         "plezier_voor_spelers": 2,
-        "twijfel": "Spelerstest: A: Met megawatts kan ik niets. / B: Megawatts geven me weinig houvast."
+        "twijfel": "Spelerstest: A: Met megawatts kan ik niets. / B: Megawatts geven me weinig houvast.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het vermogen van deze dam in megawatt zegt weinig zonder technisch vergelijkingspunt.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -2248,7 +2263,7 @@
       "explanation_en": "Berlin is divided into 12 boroughs (Bezirke) with 96 neighbourhoods.",
       "explanation_nl": "Berlijn is verdeeld in 12 stadsdelen (Bezirke) met 96 wijken.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Berlin is subdivided into 12 boroughs or districts (Bezirke)",
         "bron_geopend": true,
         "plezier": 2,
@@ -2266,7 +2281,10 @@
           "reden_b": "Bestuurlijke indelingen vind ik saai."
         },
         "plezier_voor_spelers": 2,
-        "twijfel": "Spelerstest: A: Lokale bestuursgrenzen boeien me weinig. / B: Bestuurlijke indelingen vind ik saai."
+        "twijfel": "Spelerstest: A: Lokale bestuursgrenzen boeien me weinig. / B: Bestuurlijke indelingen vind ik saai.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het aantal Berlijnse stadsdelen vraagt lokale bestuurskennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

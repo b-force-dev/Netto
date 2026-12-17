@@ -196,7 +196,7 @@
       "explanation_nl": "De geschatte kustlengte is 46.000 km en hangt af van de schaal van de kaart. (Wikipedia)",
       "explanation_en": "The coastline is estimated at 46,000 km and varies with map scale. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "about 46,000 km",
         "bron_geopend": true,
         "plezier": 2,
@@ -214,7 +214,10 @@
           "reden_b": "Die grillige kust kan ik nergens aan afmeten."
         },
         "plezier_voor_spelers": 4,
-        "twijfel": "Spelerstest: A: Die kust is te grillig voor mij. / B: Die grillige kust kan ik nergens aan afmeten."
+        "twijfel": "Spelerstest: A: Die kust is te grillig voor mij. / B: Die grillige kust kan ik nergens aan afmeten.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De grillige kustlijn biedt nauwelijks houvast voor een zinvolle schatting.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

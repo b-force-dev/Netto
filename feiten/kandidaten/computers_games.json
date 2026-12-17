@@ -508,7 +508,7 @@
       "explanation_en": "This is known as the kill screen.",
       "explanation_nl": "Dit heet het kill screen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "An integer overflow causes the 256th level to load improperly, rendering it impossible to complete.",
         "bron_geopend": true,
         "plezier": 5,
@@ -520,7 +520,10 @@
           "reden_a": "De beruchte Pac-Man glitch op level 256 is een leuk gameverhaal.",
           "reden_b": "Een spel met een ingebouwde doodlopende weg blijft leuk."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De andere Pac-Man-vraag legt duidelijker uit wat er op dit level misgaat.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

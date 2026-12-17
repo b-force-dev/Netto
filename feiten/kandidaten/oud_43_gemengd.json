@@ -360,7 +360,7 @@
         "oude_waarschuwing": "was 12500. Lidl passeerde dertienduizend filialen."
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "13.000. Lidl-Filiale",
         "bron_geopend": true,
         "plezier": 2,
@@ -378,7 +378,10 @@
           "reden_b": "Dit winkelnummer voelt als een reclamequiz."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Dit klinkt als een bedrijfsbericht. / B: Dit winkelnummer voelt als een reclamequiz."
+        "twijfel": "Spelerstest: A: Dit klinkt als een bedrijfsbericht. / B: Dit winkelnummer voelt als een reclamequiz.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het volgnummer van één winkelopening klinkt als een bedrijfsbericht.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "In Raunheim opende Lidl zijn 13.000ste winkel wereldwijd. (Bron: unternehmen.lidl.de.)",
       "explanation_en": "Lidl opened its 13,000th store worldwide in Raunheim. (Source: unternehmen.lidl.de.)"
@@ -506,7 +509,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "1,902 stores (2025)",
         "bron_geopend": true,
         "plezier": 2,
@@ -525,7 +528,10 @@
           "reden_b": "Een winkelbestand klinkt als een jaarverslag."
         },
         "plezier_voor_spelers": 3,
-        "twijfel": "Spelerstest: A: Een winkeltotaal interesseert me weinig. / B: Een winkelbestand klinkt als een jaarverslag."
+        "twijfel": "Spelerstest: A: Een winkeltotaal interesseert me weinig. / B: Een winkelbestand klinkt als een jaarverslag.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Nog een wereldwijd winkeltotaal voegt weinig toe aan de vragen over winkelketens.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Voor 2025 staan 1.902 winkels vermeld. (Bron: Wikipedia.)",
       "explanation_en": "The 2025 figure is 1,902 stores. (Source: Wikipedia.)"

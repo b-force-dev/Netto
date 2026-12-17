@@ -507,7 +507,7 @@
       "explanation_en": "Rummikub has 106 tiles: 104 numbered tiles and two jokers.",
       "explanation_nl": "Rummikub heeft 106 stenen: 104 genummerde en twee jokers.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "There are 106 tiles in the game, including 104 numbered tiles (valued 1 to 13 in four different colors, two copies of each) and two jokers.",
         "bron_geopend": true,
         "plezier": 3,
@@ -519,7 +519,10 @@
           "reden_a": "Dit herhaalt het Rummikub-steenaantal uit blok 04 vrijwel exact.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Dezelfde Rummikub-vraag heeft elders een duidelijkere uitleg over de verdeling van de stenen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
