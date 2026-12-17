@@ -33,7 +33,8 @@
         "oud": {
           "question_en": "How many square kilometres is Antarctica about large?",
           "question_nl": "Hoeveel vierkante kilometer is Antarctica ongeveer groot?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -92,16 +93,18 @@
       "explanation_nl": "Aoraki is met 3.724 meter de hoogste berg van Nieuw-Zeeland. (Wikipedia)",
       "explanation_en": "At 3,724 metres, Aoraki is New Zealand's highest mountain. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "3.724 meter",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Afrondingsinstructie verwijderd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De hoogte van een berg zonder geografische context blijft een gok. Afrondingsinstructie verwijderd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters high is Mount Cook (Aoraki) rounded to the nearest hundred?",
           "question_nl": "Hoeveel meter hoog is Mount Cook (Aoraki)?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -140,7 +143,8 @@
           "question_en": "How many thousand square kilometres is Australia in area?",
           "question_nl": "Hoeveel duizend vierkante kilometer groot is Australië?",
           "answer": 7692
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -207,7 +211,8 @@
         "oud": {
           "question_en": "How many million square kilometres is Earth’s total surface area, including oceans, rounded to the nearest million?",
           "question_nl": "Hoeveel miljoen vierkante kilometer bedraagt het totale aardoppervlak, inclusief oceanen, afgerond op hele miljoenen?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -234,17 +239,19 @@
       "explanation_nl": "In 2026 vermeldt de National Park Service 64 nationale parken. (nps.gov)",
       "explanation_en": "In 2026 the National Park Service lists 64 national parks. (nps.gov)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "National Parks (64)",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Actuele telling van de parkdienst overgenomen.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De Amerikaanse parkstatus is een administratieve telling. Actuele telling van de parkdienst overgenomen.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many national parks does the US account for approximately (in dozens)?",
           "question_nl": "Hoeveel nationale parken telt de Verenigde Staten?",
           "answer": 63
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -305,13 +312,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "6,300 km",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Hulpwoorden verwijderd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres long is the Yangtze about?",
           "question_nl": "Hoeveel kilometer lang is de Yangtze ongeveer?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -344,7 +352,8 @@
         "oud": {
           "question_en": "How many islands do the Philippines officially have (according to NAMRIA)?",
           "question_nl": "Hoeveel eilanden telt de Filipijnen officieel (volgens NAMRIA)?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -369,16 +378,18 @@
       "explanation_nl": "Zes landen grenzen aan de Rode Zee zelf, zonder de Golf van Akaba. (Wikipedia)",
       "explanation_en": "Six countries border the Red Sea proper, excluding the Gulf of Aqaba. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "six countries bordering the Red Sea proper",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Golf van Akaba uitgesloten voor eenduidigheid.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De uitsluiting van één golf maakt dit een topografietoets. Golf van Akaba uitgesloten voor eenduidigheid.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries border on the Red Sea?",
           "question_nl": "Hoeveel landen grenzen aan de Rode Zee?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -557,12 +568,14 @@
       "explanation_nl": "Het Noordereiland en het Zuidereiland zijn de twee hoofdeilanden. (Wikipedia)",
       "explanation_en": "The North and South Islands are the two main islands. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "two main islands",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Het getal staat letterlijk in de bron.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Twee hoofdeilanden is een klein kaartweetje. Het getal staat letterlijk in de bron.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -592,13 +605,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "40.075 kilometer",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Evenaar in beide talen direct benoemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres is Earth's circumference around the equator?",
           "question_nl": "Wat is de omtrek van de Aarde rond de evenaar in kilometers?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -630,9 +644,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "5895 meter",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Het getal staat letterlijk in de bron.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -699,7 +714,8 @@
         "oud": {
           "question_en": "How much of the Netherlands is below sea level?",
           "question_nl": "Hoeveel procent van Nederland ligt onder zeeniveau?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -725,13 +741,15 @@
       "explanation_nl": "Heel India gebruikt één tijdzone, UTC+5.30. (Wikipedia)",
       "explanation_en": "All of India uses one time zone, UTC+05:30. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "India uses one time zone",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Het getal staat letterlijk in de bron.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De nationale tijdregeling is een onbekende afspraak met een klein antwoord. Het getal staat letterlijk in de bron.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Time_in_India"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Time_in_India",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -756,16 +774,18 @@
       "explanation_nl": "Duitsland bestaat uit 16 deelstaten, waaronder Berlijn. (Wikipedia)",
       "explanation_en": "Germany has 16 federal states, including Berlin. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "16 deelstaten",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Engelse grammatica verbeterd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het aantal Duitse deelstaten is een leerfeit. Engelse grammatica verbeterd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many Länder (Bundesländer) do Germany have?",
           "question_nl": "Hoeveel deelstaten telt Duitsland?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -793,16 +813,18 @@
       "explanation_nl": "De Toubkal in Marokko is 4.167 meter hoog. (Wikipedia)",
       "explanation_en": "Mount Toubkal in Morocco is 4,167 metres high. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "4167 m hoge Toubkal",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Afrondingsinstructie verwijderd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Voor deze weinig bekende berg ontbreekt een herkenbare hoogtereferentie. Afrondingsinstructie verwijderd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many metres high is the Toubkal, the highest peak of the Atlas Mountains, rounded to the nearest hundred?",
           "question_nl": "Hoeveel meter hoog is de Toubkal, de hoogste top van het Atlasgebergte?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -964,7 +986,8 @@
           "question_en": "How many kilometres long is the coastline of Japan about?",
           "question_nl": "Hoeveel kilometer lang is de kustlijn van Japan ongeveer?",
           "answer": 29750
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -999,7 +1022,8 @@
         "oud": {
           "question_en": "How many kilometers long is the Kongor River approximately (rounded to the nearest thousand of km)?",
           "question_nl": "Hoeveel kilometer lang is de Kongo?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -1024,12 +1048,14 @@
       "explanation_nl": "Canada heeft tien provincies, naast de territoria. (Wikipedia)",
       "explanation_en": "Canada has ten provinces in addition to its territories. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "tien provincies",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Het getal staat letterlijk in de bron.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De Canadese provincie-indeling moet je kennen. Het getal staat letterlijk in de bron.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -1116,12 +1142,14 @@
       "explanation_nl": "Tanzania, Congo-Kinshasa, Burundi en Zambia delen het meer. (Wikipedia)",
       "explanation_en": "Tanzania, DR Congo, Burundi and Zambia share the lake. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "shared among four countries",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Het getal staat letterlijk in de bron.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De landen rond dit meer moet je kunnen opsommen. Het getal staat letterlijk in de bron.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -1156,7 +1184,8 @@
         "oud": {
           "question_en": "How many separate reefs does the Great Barrier Reef include?",
           "question_nl": "Hoeveel afzonderlijke riffen omvat het Great Barrier Reef ongeveer?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -1182,16 +1211,18 @@
       "explanation_nl": "Afrika telt 54 onafhankelijke staten. (Wikipedia)",
       "explanation_en": "Africa has 54 independent states. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "54 onafhankelijke staten",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Onafhankelijke staten verduidelijkt.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Landen per werelddeel tellen is schoolaardrijkskunde. Onafhankelijke staten verduidelijkt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many countries does Africa have?",
           "question_nl": "Hoeveel landen telt Afrika?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -1257,7 +1288,8 @@
         "oud": {
           "question_en": "How many meters wide is the Victoria Falls approximately (rounded to the nearest hundred of meters)?",
           "question_nl": "Hoeveel meter breed zijn de Victoriawatervallen?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -1291,13 +1323,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "deepest point being 108 m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Maximum onderscheiden van gemiddelde op basis van UNESCO.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters high is the Victoria Falls rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog zijn de Victoriawatervallen?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
