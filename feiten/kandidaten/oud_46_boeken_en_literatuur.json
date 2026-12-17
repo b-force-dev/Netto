@@ -23,16 +23,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The Amber Spyglass (Book 3)",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Begeleidende boeken vallen buiten de oorspronkelijke reeks.",
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Begeleidende boeken vallen buiten de oorspronkelijke reeks.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel romans telt Philip Pullmans oorspronkelijke reeks His Dark Materials, zonder begeleidende boeken?",
           "question_en": "How many novels are in Philip Pullman’s original His Dark Materials sequence, excluding companion books?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "His Dark Materials telt 3 romans. (Bron: penguinrandomhouse.com.)",
       "explanation_en": "His Dark Materials contains 3 novels. (Source: penguinrandomhouse.com.)"
@@ -147,16 +149,18 @@
         "oude_waarschuwing": "was: Hoeveel boeken bevat de gepubliceerde hoofdserie A Song of Ice and Fire?"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "five out of seven planned volumes",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Peildatum gelijkgetrokken.",
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Peildatum gelijkgetrokken.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel boeken bevat de gepubliceerde hoofdserie A Song of Ice and Fire (stand 2026)?",
           "question_en": "How many books does the published main series A Song of Ice and Fire contain?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Vijf van de zeven geplande delen zijn verschenen. (Bron: Wikipedia.)",
       "explanation_en": "Five of the seven planned volumes have appeared. (Source: Wikipedia.)"
@@ -181,17 +185,19 @@
         "oude_waarschuwing": "geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "estimated 9,609,000 characters",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "De bron telt tekens in plaats van woorden.",
+        "opmerking": "Herkeuring plezier: De omvang van deze tekst is voor de meeste spelers te onbekend om te schatten. De bron telt tekens in plaats van woorden.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel woorden telt À la recherche du temps perdu volgens Guinness World Records?",
           "question_en": "",
           "unit": ""
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Guinness schat de lengte op 9.609.000 tekens inclusief spaties. (Bron: guinnessworldrecords.com.)",
       "explanation_en": "Guinness estimates 9,609,000 characters including spaces. (Source: guinnessworldrecords.com.)"
@@ -217,16 +223,18 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "approximately 39 dramatic works",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Onzeker auteurschap in uitleg verwerkt.",
+        "opmerking": "Herkeuring plezier: Dit aantal vraagt om parate kennis van de discografie of werkenlijst. Onzeker auteurschap in uitleg verwerkt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel toneelstukken schreef Shakespeare volgens de gangbare telling?",
           "question_en": "How many plays did Shakespeare write approximately (rounded to the nearest ten)?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Aan Shakespeare worden doorgaans 39 toneelstukken toegeschreven. (Bron: Wikipedia.)",
       "explanation_en": "Shakespeare is generally credited with 39 plays. (Source: Wikipedia.)"
@@ -251,13 +259,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "CHAPTER XII.",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Het aantal ontmoetingen komt niet overeen met het aantal hoofdstukken.",
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Duidelijke vraag. Het aantal ontmoetingen komt niet overeen met het aantal hoofdstukken.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://www.gutenberg.org/files/11/11-h/11-h.htm"
+        "bron_gezien_via": "https://www.gutenberg.org/files/11/11-h/11-h.htm",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Alice’s Adventures in Wonderland telt 12 hoofdstukken. (Bron: gutenberg.org.)",
       "explanation_en": "Alice’s Adventures in Wonderland contains 12 chapters. (Source: gutenberg.org.)"
@@ -282,12 +292,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "36 toneelstukken",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Niet elk bekend stuk stond in de eerste bundel.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Voor deze specifieke telling ontbreekt een herkenbare schaal. Duidelijke vraag. Niet elk bekend stuk stond in de eerste bundel.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Shakespeares First Folio telt 36 toneelstukken. (Bron: Wikipedia.)",
       "explanation_en": "Shakespeare’s First Folio contains 36 plays. (Source: Wikipedia.)",
@@ -313,12 +325,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Chapitre XXVII",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Veel hoofdstukken zijn maar een paar bladzijden lang.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Duidelijke vraag. Veel hoofdstukken zijn maar een paar bladzijden lang.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De kleine prins telt 27 hoofdstukken. (Bron: gutenberg.net.au.)",
       "explanation_en": "The Little Prince contains 27 chapters. (Source: gutenberg.net.au.)"
@@ -343,12 +357,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Episode 18, \"Penelope\"",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De hele roman beslaat slechts één dag.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Duidelijke vraag. De hele roman beslaat slechts één dag.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Penelope is de achttiende en laatste episode. (Bron: Wikipedia.)",
       "explanation_en": "Penelope is the eighteenth and final episode. (Source: Wikipedia.)"
@@ -375,17 +391,19 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The third novel of the series, Mockingjay",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Het woord trilogy gaf het antwoord weg.",
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Het woord trilogy gaf het antwoord weg.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/The_Hunger_Games_(novel)",
         "oud": {
           "question_nl": "Hoeveel boeken telt de oorspronkelijke The Hunger Games-reeks?",
           "question_en": "How many books does the original The Hunger Games trilogy contain?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Mockingjay sloot de reeks als derde boek af. (Bron: Wikipedia.)",
       "explanation_en": "Mockingjay closed the original series as its third book. (Source: Wikipedia.)"
@@ -410,16 +428,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Stave five",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "De bijzondere benaming staat in de uitleg.",
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. De bijzondere benaming staat in de uitleg.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "In hoeveel strofen is A Christmas Carol van Charles Dickens verdeeld?",
           "question_en": "Into how many staves is Charles Dickens's A Christmas Carol divided?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Dickens noemde zijn vijf hoofdstukken staves. (Bron: Wikipedia.)",
       "explanation_en": "Dickens called the five chapters staves. (Source: Wikipedia.)"
@@ -444,16 +464,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "24 boeken",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Het gaat om één epos.",
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Het gaat om één epos.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel boeken bevat de Griekse eposreeks Ilias?",
           "question_en": "How many books does the Greek epic series Ilias contain?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Ilias telt 24 boeken. (Bron: Wikipedia.)",
       "explanation_en": "The Iliad contains 24 books. (Source: Wikipedia.)"
@@ -478,12 +500,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "I II III IV V VI VII VIII IX",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De korte roman kent veel tijdsprongen.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Duidelijke vraag. De korte roman kent veel tijdsprongen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "The Great Gatsby telt 9 hoofdstukken. (Bron: gutenberg.org.)",
       "explanation_en": "The Great Gatsby contains 9 chapters. (Source: gutenberg.org.)"
@@ -540,12 +564,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "24 boeken",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De omzwervingen zijn over vele episodes verdeeld.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Duidelijke vraag. De omzwervingen zijn over vele episodes verdeeld.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De Odyssee telt 24 boeken. (Bron: Wikipedia.)",
       "explanation_en": "The Odyssey contains 24 books. (Source: Wikipedia.)"
@@ -604,16 +630,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "drie banden",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Publicatievorm verduidelijkt.",
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Publicatievorm verduidelijkt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel delen bevatte de oorspronkelijke publicatie van The Lord of the Rings?",
           "question_en": "How many parts contained the original publication of The Lord of the Rings?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De roman verscheen oorspronkelijk in drie banden. (Bron: Wikipedia.)",
       "explanation_en": "The novel was first published in three volumes. (Source: Wikipedia.)"
@@ -641,12 +669,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Canto XXXIV",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De inleidende zang maakt het aantal asymmetrisch.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Duidelijke vraag. De inleidende zang maakt het aantal asymmetrisch.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Inferno eindigt met zang 34. (Bron: Wikipedia.)",
       "explanation_en": "Inferno ends with Canto 34. (Source: Wikipedia.)"
@@ -671,13 +701,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "a total of 66 books",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Christelijke tradities hanteren verschillende canons.",
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Duidelijke vraag. Christelijke tradities hanteren verschillende canons.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Protestant_Bible"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Protestant_Bible",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De protestantse Bijbel telt 66 boeken. (Bron: Wikipedia.)",
       "explanation_en": "The Protestant Bible contains 66 books. (Source: Wikipedia.)"
@@ -734,16 +766,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "seven portal fantasy novels",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Nederlandse titel gebruikt.",
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Nederlandse titel gebruikt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel boeken bevat The Chronicles of Narnia?",
           "question_en": "How many books does The Chronicles of Narnia contain?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Kronieken van Narnia telt 7 boeken. (Bron: Wikipedia.)",
       "explanation_en": "The Chronicles of Narnia contains 7 books. (Source: Wikipedia.)"
@@ -769,12 +803,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "154 sonnetten",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Duidelijke vraag. Shakespeare is vooral bekend om zijn toneelstukken.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit aantal vraagt om parate kennis van de discografie of werkenlijst. Duidelijke vraag. Shakespeare is vooral bekend om zijn toneelstukken.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De sonnettenreeks telt 154 gedichten. (Bron: Wikipedia.)",
       "explanation_en": "The sequence contains 154 sonnets. (Source: Wikipedia.)"
@@ -800,12 +836,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "27 werken",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Naast de evangeliën zijn er veel brieven.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Duidelijke vraag. Naast de evangeliën zijn er veel brieven.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Het Nieuwe Testament telt 27 boeken. (Bron: Wikipedia.)",
       "explanation_en": "The New Testament contains 27 books. (Source: Wikipedia.)"
@@ -1102,16 +1140,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Books 24",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Naam van de verzameling toegevoegd.",
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Naam van de verzameling toegevoegd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel boeken bevat de Hebreeuwse Bijbel volgens de joodse indeling?",
           "question_en": "How many books does the Hebrew Bible contain according to the Jewish format?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De Hebreeuwse Bijbel telt 24 boeken. (Bron: Wikipedia.)",
       "explanation_en": "The Hebrew Bible contains 24 books. (Source: Wikipedia.)"
@@ -1137,12 +1177,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "73-book canon for the Catholic Church",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De canon verschilt per kerk.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Duidelijke vraag. De canon verschilt per kerk.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De katholieke Bijbel telt 73 boeken. (Bron: Wikipedia.)",
       "explanation_en": "The Catholic Bible contains 73 books. (Source: Wikipedia.)"
@@ -1168,12 +1210,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "seven enormously popular novels",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Het laatste boek werd in twee films gesplitst.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Duidelijke vraag. Het laatste boek werd in twee films gesplitst.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De Harry Potter-hoofdreeks telt 7 romans. (Bron: web.archive.org.)",
       "explanation_en": "The main Harry Potter series contains 7 novels. (Source: web.archive.org.)"
@@ -1198,12 +1242,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "fifteen short stories",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De verhalen vormen samen één stadsportret.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Voor deze specifieke telling ontbreekt een herkenbare schaal. Duidelijke vraag. De verhalen vormen samen één stadsportret.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Dubliners bundelt vijftien korte verhalen. (Bron: Wikipedia.)",
       "explanation_en": "Dubliners brings together fifteen short stories. (Source: Wikipedia.)"
