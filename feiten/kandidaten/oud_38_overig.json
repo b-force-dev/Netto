@@ -22,13 +22,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "6 founding countries",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De EU groeide sterk sinds de oprichting.",
+        "opmerking": "Herkeuring plezier: Voor dit aantal landen moet je de ledenlijst kennen. Duidelijke vraag. De EU groeide sterk sinds de oprichting.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en"
+        "bron_gezien_via": "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De zes oprichters tekenden in Rome in 1957. (Bron: european-union.europa.eu.)",
       "explanation_en": "The six founding countries signed in Rome in 1957. (Source: european-union.europa.eu.)"
@@ -52,12 +54,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Studio albums 15",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Duidelijke vraag. Compilaties maken de discografie veel langer.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit aantal vraagt om parate kennis van de discografie of werkenlijst. Duidelijke vraag. Compilaties maken de discografie veel langer.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Queen bracht 15 studioalbums uit. (Bron: Wikipedia.)",
       "explanation_en": "Queen released 15 studio albums. (Source: Wikipedia.)"
@@ -81,12 +85,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "nine innings",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Kortere wedstrijden komen bij jeugdteams voor.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit is een vast spelgegeven dat je moet kennen. Duidelijke vraag. Kortere wedstrijden komen bij jeugdteams voor.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Een standaardwedstrijd telt negen innings. (Bron: Wikipedia.)",
       "explanation_en": "A standard game lasts nine innings. (Source: Wikipedia.)"
@@ -152,16 +158,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "four cases",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "De oude vertaling vroeg naar namen.",
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. De oude vertaling vroeg naar namen.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel naamvallen heeft het Duits?",
           "question_en": "How many names does German have?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Het Duits kent vier naamvallen. (Bron: Wikipedia.)",
       "explanation_en": "German has four cases. (Source: Wikipedia.)"
@@ -185,13 +193,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "standard 52 cards",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Jokers kunnen het totaal veranderen.",
+        "opmerking": "Herkeuring plezier: Dit is een vast spelgegeven dat je moet kennen. Duidelijke vraag. Jokers kunnen het totaal veranderen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Standard_52-card_deck"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Standard_52-card_deck",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De vier kleuren hebben elk 13 kaarten, samen 52. (Bron: Wikipedia.)",
       "explanation_en": "The four suits have 13 cards each, making 52. (Source: Wikipedia.)"
@@ -215,16 +225,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "46 basiskarakters",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Varianten met accenten uitgesloten.",
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. Varianten met accenten uitgesloten.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel tekens bevat het Japanse hiragana?",
           "question_en": "How many signs does the Japanese hiragana contain?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Hiragana heeft 46 basistekens. (Bron: Wikipedia.)",
       "explanation_en": "Hiragana has 46 basic characters. (Source: Wikipedia.)"
@@ -249,16 +261,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "three films",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Natuurlijker vertaald.",
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Natuurlijker vertaald.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel delen telt de originele The Godfather-filmreeks?",
           "question_en": "How many parts does the original The Godfather movie series have?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De originele reeks bestaat uit drie films. (Bron: Wikipedia.)",
       "explanation_en": "The original series consists of three films. (Source: Wikipedia.)"
@@ -315,13 +329,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "500 metres",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Een hele ronde is korter dan de kortste race.",
+        "opmerking": "Herkeuring plezier: Dit is een vast spelgegeven dat je moet kennen. Duidelijke vraag. Een hele ronde is korter dan de kortste race.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Speed_skating_at_the_Winter_Olympics"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Speed_skating_at_the_Winter_Olympics",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De kortste individuele afstand is 500 meter. (Bron: Wikipedia.)",
       "explanation_en": "The shortest individual race is 500 metres. (Source: Wikipedia.)"
@@ -375,12 +391,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Australië AUS 18 19 16 53",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Het totale aantal medailles zegt weinig over de verdeling.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Het aantal prijzen of overwinningen is uitslagenkennis zonder schattingshouvast. Duidelijke vraag. Het totale aantal medailles zegt weinig over de verdeling.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Australië won 18 keer goud in Parijs. (Bron: Wikipedia.)",
       "explanation_en": "Australia won 18 gold medals in Paris. (Source: Wikipedia.)"
@@ -404,13 +422,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "12 equal notes per octave",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Witte en zwarte pianotoetsen tellen beide mee.",
+        "opmerking": "Herkeuring plezier: De vaste nummering of indeling is muziektheorie die je moet kennen. Duidelijke vraag. Witte en zwarte pianotoetsen tellen beide mee.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Twelve-tone_equal_temperament"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Twelve-tone_equal_temperament",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Bij de gangbare gelijkzwevende stemming telt het octaaf 12 halve tonen. (Bron: Wikipedia.)",
       "explanation_en": "In standard equal temperament an octave spans 12 semitones. (Source: Wikipedia.)"
@@ -435,12 +455,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "five times daily",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Gebeden kunnen op één tijdstip worden gecombineerd.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit vaste aantal vraagt kennis van de geloofsleer. Duidelijke vraag. Gebeden kunnen op één tijdstip worden gecombineerd.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De klassieke indeling kent vijf dagelijkse gebeden. (Bron: Wikipedia.)",
       "explanation_en": "The traditional schedule has five daily prayers. (Source: Wikipedia.)"
@@ -468,13 +490,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "88 verdiepingen",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Per toren gevraagd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel verdiepingen hebben de Petronas Twin Towers?",
           "question_en": "How many floors do the Petronas Twin Towers have?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Elke toren heeft 88 verdiepingen. (Bron: Wikipedia.)",
       "explanation_en": "Each tower has 88 floors. (Source: Wikipedia.)"
@@ -498,16 +521,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "No. (Number) of episodes  12",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Waardering vervangen door genre.",
+        "opmerking": "Herkeuring plezier: De precieze afbakening van de afleveringen maakt dit een weetje voor fans. Waardering vervangen door genre.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel afleveringen telt de iconische serie Fawlty Towers?",
           "question_en": "How many episodes does the iconic series Fawlty Towers have?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Er zijn slechts 12 afleveringen gemaakt. (Bron: Wikipedia.)",
       "explanation_en": "Only 12 episodes were made. (Source: Wikipedia.)"
@@ -531,17 +556,19 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Having played Bond six times",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Producent verduidelijkt welke reeks bedoeld is.",
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Producent verduidelijkt welke reeks bedoeld is.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Sean_Connery",
         "oud": {
           "question_nl": "In hoeveel officiële James Bond-films speelde Sean Connery de hoofdrol?",
           "question_en": "In how many official James Bond films did Sean Connery play the lead?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "Connery speelde Bond in zes Eon-films, naast Never Say Never Again. (Bron: Wikipedia.)",
       "explanation_en": "Connery played Bond in six Eon films, plus Never Say Never Again. (Source: Wikipedia.)"
@@ -566,13 +593,15 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "twenty towers",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "Duidelijke vraag. Vanaf het Rode Plein zie je maar een deel van de muur.",
+        "opmerking": "Herkeuring plezier: Voor deze specifieke telling ontbreekt een herkenbare schaal. Duidelijke vraag. Vanaf het Rode Plein zie je maar een deel van de muur.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Moscow_Kremlin_Wall"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Moscow_Kremlin_Wall",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De Kremlinmuur heeft twintig torens. (Bron: Wikipedia.)",
       "explanation_en": "The Kremlin wall has twenty towers. (Source: Wikipedia.)"
@@ -654,16 +683,18 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "twee delen",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Oorspronkelijke publicatie verduidelijkt.",
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Oorspronkelijke publicatie verduidelijkt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel delen bevat Don Quichot?",
           "question_en": "How many parts does Don Quixote contain?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De roman verscheen in twee delen. (Bron: Wikipedia.)",
       "explanation_en": "The novel was published in two parts. (Source: Wikipedia.)"
@@ -687,12 +718,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "seven players each",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. De keeper wordt makkelijk vergeten.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Dit is een vast spelgegeven dat je moet kennen. Duidelijke vraag. De keeper wordt makkelijk vergeten.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Elk team heeft zeven spelers op het veld, inclusief de keeper. (Bron: Wikipedia.)",
       "explanation_en": "Each team fields seven players, including the goalkeeper. (Source: Wikipedia.)"
