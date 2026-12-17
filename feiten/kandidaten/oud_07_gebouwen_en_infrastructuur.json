@@ -1,0 +1,1122 @@
+{
+  "theme": "Gebouwen en infrastructuur",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 7 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr832",
+      "question_en": "What is the total length of all sections of the Great Wall of China in kilometres?",
+      "question_nl": "Wat is de totale lengte van alle stukken van de Chinese Muur in kilometers?",
+      "answer": 21196,
+      "unit": "kilometer",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De muur bestaat uit meerdere trajecten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Chinese_Muur",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De officiele meting uit 2012 komt op 21.196 kilometer. Dubbel met 779 en 858.",
+      "herkomst": {
+        "catalog_id": "text-02772f2d09b06dea",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!796"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "explanation_nl": "De totale lengte is 21.196 km. (Wikipedia)",
+      "explanation_en": "The total length is 21,196 km. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "21 196 kilometer",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met aardrijkskunde_europa.json/chinese-muur-lengte",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "",
+          "question_nl": "Wat is de totale lengte van alle stukken van de Chinese Muur in kilometers?"
+        }
+      }
+    },
+    {
+      "id": "oud-nr237",
+      "question_en": "How many metres long is the Millau Viaduct in France?",
+      "question_nl": "Hoeveel meter lang is het Millauviaduct in Frankrijk?",
+      "answer": 2460,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De hoge pijlers trekken meer aandacht dan de lengte.",
+      "source_url": "https://en.wikipedia.org/wiki/Millau_Viaduct",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het viaduct is 2460 meter lang.",
+      "herkomst": {
+        "catalog_id": "text-05cd5f3ae0520ea3",
+        "plekken": [
+          "race:pool-012",
+          "vragen/vragen_review_compleet.xlsx#Vragen!235"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het viaduct is 2.460 meter lang. (Wikipedia)",
+      "explanation_en": "The viaduct is 2,460 metres long. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "2,460 metres",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many meters long is the Millauviaduct in France?",
+          "question_nl": "Hoeveel meter lang is het Millauviaduct in Frankrijk?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr231",
+      "question_en": "How many metres tall is the Taipei 101 skyscraper?",
+      "question_nl": "Hoeveel meter hoog is de wolkenkrabber Taipei 101?",
+      "answer": 508,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Het getal in de naam verwijst naar de verdiepingen.",
+      "source_url": "https://en.wikipedia.org/wiki/Taipei_101",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Taipei 101 meet 508 meter tot de top van de spits.",
+      "herkomst": {
+        "catalog_id": "text-06d840ab0b3428ab",
+        "plekken": [
+          "library:c668d0e3-92d1-5d96-b1cd-baf6766aef04",
+          "race:pool-005",
+          "vragen/vragen_review_compleet.xlsx#Vragen!229"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Taipei 101 is inclusief spits 508 meter hoog. (Wikipedia)",
+      "explanation_en": "Taipei 101 is 508 metres tall including its spire. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "height of Taipei 101 as 508 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many metres tall is Taipei 101?",
+          "question_nl": "Hoeveel meter hoog is Taipei 101?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr824",
+      "question_en": "How many floors does the Q1 Tower in Gold Coast (tallest in Australia) have?",
+      "question_nl": "Hoeveel verdiepingen heeft de Q1 Tower aan de Gold Coast in Australië?",
+      "answer": 78,
+      "unit": "verdiepingen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De ondergrondse lagen staan apart vermeld.",
+      "source_url": "https://en.wikipedia.org/wiki/Q1_(building)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Q1 Tower telt 78 verdiepingen.",
+      "herkomst": {
+        "catalog_id": "text-072101817c203aa2",
+        "plekken": [
+          "race:pool-231",
+          "vragen/vragen_review_compleet.xlsx#Vragen!788"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De toren telt 78 verdiepingen boven de grond en twee kelderlagen. (Wikipedia)",
+      "explanation_en": "The tower has 78 above-ground floors and two basement levels. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Floor count 78 (+2 basement floors)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Weinig herkenbare woontoren en onduidelijke telwijze.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr830",
+      "question_en": "How many columns support the White House's South Portico?",
+      "question_nl": "Hoeveel zuilen heeft de zuidelijke portiek van het Witte Huis?",
+      "answer": 6,
+      "unit": "zuilen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De gebogen portiek is zelden volledig zichtbaar.",
+      "source_url": "https://www.whitehousehistory.org/in-a-white-house-passageway",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De zuidelijke portiek heeft zes Ionische zuilen.",
+      "herkomst": {
+        "catalog_id": "text-09c3ed6103ae5aec",
+        "plekken": [
+          "library:14de69f0-9894-5f63-b0f4-7f610af18309",
+          "vragen/vragen_review_compleet.xlsx#Vragen!794"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (6) is voor deze vraag niet bevestigd. (whitehousehistory.org)",
+      "explanation_en": "The proposed answer (6) could not be verified for this question. (whitehousehistory.org)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk aantal voor de zuidelijke portiek.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr245",
+      "question_en": "How many main towers does London’s Tower Bridge have?",
+      "question_nl": "Hoeveel hoofdtorens heeft de Tower Bridge in Londen?",
+      "answer": 2,
+      "unit": "torens",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De twee grote torens zijn direct herkenbaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Tower_Bridge",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Tower Bridge heeft twee hoofdtorens.",
+      "herkomst": {
+        "catalog_id": "text-0b04e62438921c13",
+        "plekken": [
+          "connection:ea81e6ad-fb39-57e9-81c6-b9479844468c",
+          "vragen/vragen_review_compleet.xlsx#Vragen!243"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De loopbruggen verbinden twee hoofdtorens. (Wikipedia)",
+      "explanation_en": "The walkways connect two main towers. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "two main towers",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Antwoord vrijwel zichtbaar in het bekende silhouet.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr217",
+      "question_en": "How many bathrooms does the White House have?",
+      "question_nl": "Hoeveel badkamers heeft het Witte Huis?",
+      "answer": 35,
+      "unit": "badkamers",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De buitenkant verraadt weinig over het aantal gastenverblijven.",
+      "source_url": "https://nl.wikipedia.org/wiki/Witte_Huis_%28Washington%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In cijfers omvat het Witte Huis:\n\n6 verdiepingen waarvan 2 ondergronds\n5111 m² vloeroppervlakte\n132 kamers\n412 deuren\n147 ramen\n35 toiletten\n28 open haarden\n8 trappen\n3 liften\n1 bowlinghal\n1 filmzaal\n1 zwembad\n1 basketbalveld\n1 tennisveld\n1 staatsbalzaal\n\n\nGalerij\n\n\nZie ook\nWitte Huis (Moskou)\n\n\nExt",
+      "herkomst": {
+        "catalog_id": "text-0cfd6c10a739e083",
+        "plekken": [
+          "connection:8300b6ab-ae07-5877-8b05-8a6dee370af6",
+          "race:pool-255",
+          "vragen/vragen_review_compleet.xlsx#Vragen!215"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het Witte Huis heeft 35 badkamers op 132 kamers. (Wikipedia)",
+      "explanation_en": "The White House has 35 bathrooms among its 132 rooms. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "35 bathrooms",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Engelstalige bron bevestigt badkamers in plaats van toiletten.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/White_House",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr1191",
+      "question_en": "How many metres long is the Westerschelde Tunnel?",
+      "question_nl": "Hoeveel meter lang is de Westerscheldetunnel?",
+      "answer": 6600,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Het grootste deel ligt onzichtbaar onder het water.",
+      "source_url": "https://nl.wikipedia.org/wiki/Westerscheldetunnel",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Westerscheldetunnel is een tunnel van 6,6 kilometer lang in de N62 onder de Westerschelde tussen Ellewoutsdijk op Zuid-Beveland en Terneuzen in Zeeuws-Vlaanderen en is daarmee de langste tunnel voor het wegverkeer van Nederland.",
+      "herkomst": {
+        "catalog_id": "text-11dd499a7f246604",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1111"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De tunnel is 6.600 meter lang. (Wikipedia)",
+      "explanation_en": "The tunnel is 6,600 metres long. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Lengte totaal 6600 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Volledige meterlengte gebruikt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres is the Westerschelde tunnel?",
+          "question_nl": "Hoeveel kilometer lang is de Westerscheldetunnel?",
+          "answer": 6
+        },
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr1214",
+      "question_en": "How many metres tall is Rotterdam's Euromast including the Space Tower?",
+      "question_nl": "Hoeveel meter hoog is de Euromast in Rotterdam inclusief de Space Tower?",
+      "answer": 185,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De uitkijkplatforms liggen ruim onder de top.",
+      "source_url": "https://nl.wikipedia.org/wiki/Euromast",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "| hoogte = 107 m (tot 1970) 185 m (1970-heden)",
+      "herkomst": {
+        "catalog_id": "text-156d53e262268724",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1128"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Sinds de uitbreiding in 1970 is de toren 185 meter hoog. (Wikipedia)",
+      "explanation_en": "The tower has stood 185 metres tall since its extension in 1970. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "185 m (1970-heden)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many meters high is the Euromast from the ground to the top of the Space Tower?",
+          "question_nl": "Hoeveel meter hoog is de Euromast vanaf de grond tot de top van de Space Tower?"
+        },
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr789",
+      "question_en": "How many metres tall is Christ the Redeemer in Rio, pedestal included?",
+      "question_nl": "Hoeveel meter hoog is het Christusbeeld in Rio, met sokkel?",
+      "answer": 38,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De heuvel maakt het beeld veel groter op foto's.",
+      "source_url": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Met sokkel is het 38 meter, niet 40. Bovendien bijna-duplicaat van vraag 787.",
+      "herkomst": {
+        "catalog_id": "text-15fb716e268f444b",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!760"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was 40. Christus de Verlosser is met sokkel 38 meter hoog. Let op: bijna-duplicaat van vraag 787."
+      },
+      "explanation_nl": "Het beeld is 30 meter hoog en meet met sokkel 38 meter. (Wikipedia)",
+      "explanation_en": "The statue is 30 metres tall and reaches 38 metres with its pedestal. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "38 metres (125 ft) with its pedestal",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many meters high is the Christ Redendor statue (with pedestal)?",
+          "question_nl": "Hoeveel meter hoog is de Christus Redentor standbeeld (met sokkel)?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt. Let op: niet samen in een puzzel met de definitieve vraag over de armen van hetzelfde beeld (28 meter).",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T21:54:45Z",
+        "aanpassing": "zin korter gemaakt"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is het Christusbeeld in Rio de Janeiro inclusief sokkel?",
+        "en": "How many metres tall is Christ the Redeemer in Rio de Janeiro including its pedestal?",
+        "herschreven_op": "2026-12-16T21:54:45Z"
+      }
+    },
+    {
+      "id": "oud-nr239",
+      "question_en": "How many minarets does Istanbul's Blue Mosque have?",
+      "question_nl": "Hoeveel minaretten heeft de Blauwe Moskee in Istanbul?",
+      "answer": 6,
+      "unit": "minaretten",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De koepels en minaretten overlappen op foto's.",
+      "source_url": "https://en.wikipedia.org/wiki/Sultan_Ahmed_Mosque",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Blauwe Moskee in Istanbul heeft zes minaretten.",
+      "herkomst": {
+        "catalog_id": "text-1a7007f250920802",
+        "plekken": [
+          "library:fb4e832e-7e33-5c9a-9360-deb3bdb6e9ce",
+          "race:pool-087",
+          "vragen/vragen_review_compleet.xlsx#Vragen!237"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De Blauwe Moskee heeft zes minaretten. (Wikipedia)",
+      "explanation_en": "The Blue Mosque has six minarets. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "six minarets",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het kleine aantal minaretten is een detail dat je op een foto moet hebben gezien. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr774",
+      "question_en": "How many years did the construction of the Cologne Cathedral take?",
+      "question_nl": "Hoeveel jaar duurde de bouw van de Dom van Keulen?",
+      "answer": 632,
+      "unit": "jaar",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De bouw lag eeuwenlang grotendeels stil.",
+      "source_url": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Begonnen in 1248, voltooid in 1880: 632 jaar.",
+      "herkomst": {
+        "catalog_id": "text-1e8877f4b9ebf71c",
+        "plekken": [
+          "race:pool-071",
+          "vragen/vragen_review_compleet.xlsx#Vragen!749"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Tussen de eerste steen en de voltooiing lagen 632 jaar, inclusief onderbrekingen. (Wikipedia)",
+      "explanation_en": "The 632 years from foundation to completion include long pauses. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "632 years of construction",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr780",
+      "question_en": "What is the total length of the Mexico City Metro network in kilometres?",
+      "question_nl": "Hoeveel kilometer lang is het metronet van Mexico-Stad in totaal?",
+      "answer": 227,
+      "unit": "kilometer",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Niet alle sporen worden voor reizigers gebruikt.",
+      "source_url": "https://en.wikipedia.org/wiki/Mexico_City_Metro",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het metronet van Mexico-Stad is in totaal 226,5 kilometer lang, waarvan 200,9 kilometer voor reizigers.",
+      "herkomst": {
+        "catalog_id": "text-1ebd417ffb3aac13",
+        "plekken": [
+          "race:pool-006",
+          "vragen/vragen_review_compleet.xlsx#Vragen!753"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De totale lengte is 226,5 km, waarvan 200,9 km voor reizigersvervoer. (Wikipedia)",
+      "explanation_en": "The total length is 226.5 km, including 200.9 km in passenger service. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "226.5 km (140.7 mi) total",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Totale lengte gespecificeerd en decimaal afgerond.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres long is the Metro of Mexico City network approximately (finished in hundreds of km)?",
+          "question_nl": "Hoeveel kilometer lang is het metronet van Mexico-Stad?",
+          "answer": 226
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr786",
+      "question_en": "How many metres tall is Big Ben's tower?",
+      "question_nl": "Hoeveel meter hoog is de toren van Big Ben?",
+      "answer": 96,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De wijzerplaten zijn een ongebruikelijke maatstaf voor de hoogte.",
+      "source_url": "https://en.wikipedia.org/wiki/Big_Ben",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Elizabeth Tower is 96 meter hoog.",
+      "herkomst": {
+        "catalog_id": "text-2300a8e01fd58e39",
+        "plekken": [
+          "breinkrakers:bk-188",
+          "library:e7f38802-c8a4-5ed8-81af-c72d1eedd590",
+          "vragen/vragen_review_compleet.xlsx#Vragen!758"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De Elizabeth Tower met de klok Big Ben is 96,3 meter hoog. (Wikipedia)",
+      "explanation_en": "Elizabeth Tower, home to the bell Big Ben, stands 96.3 metres tall. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "96.3 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr246",
+      "question_en": "How many steps do you climb to the 86th floor of the Empire State Building?",
+      "question_nl": "Hoeveel traptreden beklim je naar de 86e verdieping van het Empire State Building?",
+      "answer": 1576,
+      "unit": "traptreden",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Niet elke verdieping heeft evenveel treden.",
+      "source_url": "https://en.wikipedia.org/wiki/Empire_State_Building",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Van de begane grond naar de 86e verdieping zijn het 1576 treden.",
+      "herkomst": {
+        "catalog_id": "text-270f5d4daadcbcd0",
+        "plekken": [
+          "race:pool-125",
+          "vragen/vragen_review_compleet.xlsx#Vragen!244"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De traploop naar de 86e verdieping telt 1.576 treden. (Wikipedia)",
+      "explanation_en": "The stair climb to the 86th floor covers 1,576 steps. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1,576 steps",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr28",
+      "question_en": "How many columns are in the Great Hypostyle Hall at Egypt's Karnak temple complex?",
+      "question_nl": "Hoeveel zuilen telt de Grote Zuilenzaal in het Egyptische tempelcomplex Karnak?",
+      "answer": 134,
+      "unit": "zuilen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De enorme zaal telt veel rijen achter elkaar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Tempel_van_Amon_%28Karnak%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Grote Zuilenzaal van Karnak telt 134 zuilen.",
+      "herkomst": {
+        "catalog_id": "text-2790b3b5cdbe21e8",
+        "plekken": [
+          "library:cf4d28b4-2595-5ec9-943b-04ed764133c9",
+          "vragen/vragen_review_compleet.xlsx#Vragen!29"
+        ],
+        "in_spel": true
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De tempelzaal had 134 zuilen van ongeveer 15 meter hoog. (Wikipedia)",
+      "explanation_en": "The temple hall had 134 columns about 15 metres tall. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "134 zuilen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De precieze zuilenzaal is te onbekend om de indeling voor je te zien. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many columns are in Karnak's Great Hypostyle Hall?",
+          "question_nl": "Hoeveel zuilen telt de Grote Zuilenzaal van Karnak?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr826",
+      "question_en": "How many above-ground storeys does the White House residence have?",
+      "question_nl": "Hoeveel bovengrondse verdiepingen heeft de residentie van het Witte Huis?",
+      "answer": 4,
+      "unit": "verdiepingen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De gevel toont niet alle woonlagen even duidelijk.",
+      "source_url": "https://en.wikipedia.org/wiki/White_House",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De residentie heeft vier bovengrondse niveaus en twee kelderniveaus.",
+      "herkomst": {
+        "catalog_id": "text-27ba84e2939ef4d3",
+        "plekken": [
+          "library:e9f186f8-fc3a-508d-a310-2570a27524cf",
+          "vragen/vragen_review_compleet.xlsx#Vragen!790"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel verdiepingen heeft het Witte Huis?"
+      },
+      "explanation_nl": "De residentie beslaat vier hoofdverdiepingen, van de begane grond tot de derde verdieping. (Wikipedia)",
+      "explanation_en": "The residence occupies four main floors, from the ground floor through the third floor. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four floors",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het kleine aantal bouwlagen hangt af van kennis van de residentie. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Executive_Residence",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr222",
+      "question_en": "How many years did it take to build the present Hagia Sophia in Istanbul?",
+      "question_nl": "Hoeveel jaar duurde de bouw van de huidige Hagia Sophia in Istanbul?",
+      "answer": 5,
+      "unit": "jaar",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Het enorme gebouw lijkt tientallen jaren werk te vragen.",
+      "source_url": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De bouw liep van 532 tot 537: een verschil van vijf jaar.",
+      "herkomst": {
+        "catalog_id": "text-288c19de3e8e8bfd",
+        "plekken": [
+          "connection:629fe676-5233-5eb4-96bd-1533cbc57146",
+          "vragen/vragen_review_compleet.xlsx#Vragen!220"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De bouw van de huidige Hagia Sophia duurde van 532 tot 537, zo'n vijf jaar. (Wikipedia)",
+      "explanation_en": "The present Hagia Sophia was built from 532 to 537, a span of five years. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "five years after construction had begun",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Jaartallen gaven het antwoord weg.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many years separate the start of Hagia Sophia’s construction in 532 from its completion in 537?",
+          "question_nl": "Hoeveel jaar liggen tussen de bouwstart van de Hagia Sophia in 532 en de voltooiing in 537?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr570",
+      "question_en": "How many kilometres long is the Channel Tunnel?",
+      "question_nl": "Hoeveel kilometer lang is de Kanaaltunnel?",
+      "answer": 50,
+      "unit": "kilometer",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De tunnel begint ruim voor de kustlijn.",
+      "source_url": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Kanaaltunnel is 50,45 kilometer lang.",
+      "herkomst": {
+        "catalog_id": "text-29188cc0a87cda8d",
+        "plekken": [
+          "breinkrakers:bk-55",
+          "vragen/vragen_review_compleet.xlsx#Vragen!561"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De totale lengte inclusief de delen onder land is 50,46 km. (Wikipedia)",
+      "explanation_en": "The total length including the sections under land is 50.46 km. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "50.46-kilometre",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres is the Channel Tunnel?",
+          "question_nl": "Hoeveel kilometer lang is de Kanaaltunnel?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr61",
+      "question_en": "How high is the Euromast in Rotterdam?",
+      "question_nl": "Hoeveel meter hoog is de Euromast in Rotterdam?",
+      "answer": 185,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De oorspronkelijke toren was lager dan de huidige top.",
+      "source_url": "https://nl.wikipedia.org/wiki/Euromast",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Euromast is met de Space Tower uit 1970 in totaal 185 meter hoog.",
+      "herkomst": {
+        "catalog_id": "text-2c4ef51820289b10",
+        "plekken": [
+          "race:pool-086",
+          "vragen/vragen_review_compleet.xlsx#Vragen!62"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De Euromast is 185 meter hoog. (Wikipedia)",
+      "explanation_en": "The Euromast is 185 metres tall. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "185 meter",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_07_gebouwen_en_infrastructuur.json/oud-nr1214",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr21",
+      "question_en": "How many towers are in the Moscow Kremlin's walls?",
+      "question_nl": "Hoeveel torens tellen de muren van het Kremlin in Moskou?",
+      "answer": 20,
+      "unit": "torens",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Op veel foto's is maar één muur zichtbaar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Kremlin_van_Moskou",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De muren van het Kremlin in Moskou tellen twintig torens.",
+      "herkomst": {
+        "catalog_id": "text-2f335178939677cf",
+        "plekken": [
+          "library:099d1b35-5cb1-51a1-aeec-1ad1a0ad135f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!22"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Langs de muren van het Kremlin staan twintig torens. (Wikipedia)",
+      "explanation_en": "Twenty towers stand along the Kremlin walls. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "twenty towers survived",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De torens in de ommuring zijn een specifiek architectuurdetail zonder houvast. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Kremlin_Wall",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr241",
+      "question_en": "How many principal pyramids form the Giza pyramid complex?",
+      "question_nl": "Hoeveel hoofdpiramides vormen het piramidecomplex van Gizeh?",
+      "answer": 3,
+      "unit": "piramides",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Naast de grote piramides staan ook kleinere exemplaren.",
+      "source_url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De drie hoofdpiramides zijn die van Cheops, Chefren en Mykerinos.",
+      "herkomst": {
+        "catalog_id": "text-2fc7fa2fa4c1d24a",
+        "plekken": [
+          "connection:261f8709-94af-5fd0-a06d-e3b712433267",
+          "vragen/vragen_review_compleet.xlsx#Vragen!239"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Gizeh heeft drie hoofdpiramides naast kleinere piramides. (Wikipedia)",
+      "explanation_en": "Giza has three main pyramids alongside smaller ones. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three main pyramids",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De drie grote piramides vormen een klein vast rijtje. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr796",
+      "question_en": "How many metres tall is Sydney Tower?",
+      "question_nl": "Hoeveel meter hoog is de Sydney Tower?",
+      "answer": 309,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De uitkijkverdieping ligt lager dan de spits.",
+      "source_url": "https://nl.wikipedia.org/wiki/Sydney_Tower",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De toren steekt 309 meter boven het zakencentrum van Sydney uit.",
+      "herkomst": {
+        "catalog_id": "text-30da568ba1610765",
+        "plekken": [
+          "breinkrakers:bk-14",
+          "breinkrakers:bk-15",
+          "breinkrakers:bk-5",
+          "race:pool-154",
+          "vragen/vragen_review_compleet.xlsx#Vragen!766"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Sydney Tower bereikt een hoogte van 309 meter. (Wikipedia)",
+      "explanation_en": "Sydney Tower reaches 309 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "309 meter",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Deze specifieke toren is te weinig herkenbaar om de hoogte te schatten. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many metres high is the Sydney Tower rounded to the nearest ten?",
+          "question_nl": "Hoeveel meter hoog is de Sydney Tower?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr822",
+      "question_en": "How many floors does the Eureka Tower have in Melbourne?",
+      "question_nl": "Hoeveel verdiepingen heeft de Eureka Tower in Melbourne?",
+      "answer": 91,
+      "unit": "verdiepingen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De verschillende functies van de verdiepingen beïnvloeden de hoogte.",
+      "source_url": "https://nl.wikipedia.org/wiki/Eureka_Tower",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het gebouw is 300 meter hoog en telt 91 verdiepingen boven de grond en 1 eronder.",
+      "herkomst": {
+        "catalog_id": "text-31594d22b0961731",
+        "plekken": [
+          "breinkrakers:bk-109",
+          "race:pool-055",
+          "vragen/vragen_review_compleet.xlsx#Vragen!786"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "Er zijn 91 bovengrondse verdiepingen en één kelderlaag. (Wikipedia)",
+      "explanation_en": "There are 91 above-ground floors and one basement level. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "91 verdiepingen boven de grond",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Weinig herkenbare toren buiten Australië.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr798",
+      "question_en": "How many metres tall is Tokyo Tower?",
+      "question_nl": "Hoeveel meter hoog is de Tokyo Tower?",
+      "answer": 333,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De vorm lijkt op die van de Eiffeltoren.",
+      "source_url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Tokyo Tower is 333 meter hoog.",
+      "herkomst": {
+        "catalog_id": "text-34107d90258aabd8",
+        "plekken": [
+          "breinkrakers:bk-31",
+          "breinkrakers:bk-32",
+          "race:pool-059",
+          "vragen/vragen_review_compleet.xlsx#Vragen!768"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Tokyo Tower is 332,9 meter hoog. (Wikipedia)",
+      "explanation_en": "Tokyo Tower stands 332.9 metres tall. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "332.9 meters",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many metres high is the Tokyo Tower rounded to the nearest ten?",
+          "question_nl": "Hoeveel meter hoog is de Tokyo Tower?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr776",
+      "question_en": "How many years did the construction of the Coliseum take?",
+      "question_nl": "Hoeveel jaar duurde de bouw van het Colosseum?",
+      "answer": 8,
+      "unit": "jaar",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De opening en de laatste bouwwerkzaamheden vielen niet samen.",
+      "source_url": "https://en.wikipedia.org/wiki/Colosseum",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De bouw liep van 72 tot 80, ongeveer acht jaar.",
+      "herkomst": {
+        "catalog_id": "text-36c6b6087a79edb9",
+        "plekken": [
+          "breinkrakers:bk-141",
+          "vragen/vragen_review_compleet.xlsx#Vragen!750"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (8) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (8) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciete bouwduur van acht jaar gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr803",
+      "question_en": "How many metres long is the longest span of Japan's Akashi Kaikyō suspension bridge?",
+      "question_nl": "Hoeveel meter lang is de grootste overspanning van de Japanse hangbrug Akashi Kaikyō?",
+      "answer": 1991,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De totale brug is veel langer dan haar centrale overspanning.",
+      "source_url": "https://en.wikipedia.org/wiki/Akashi_Kaiky%C5%8D_Bridge",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De hoofdoverspanning meet 1991 meter.",
+      "herkomst": {
+        "catalog_id": "text-386c639e7a217fa4",
+        "plekken": [
+          "race:pool-013",
+          "vragen/vragen_review_compleet.xlsx#Vragen!772"
+        ],
+        "in_spel": true
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De langste overspanning meet 1.991 meter. (Wikipedia)",
+      "explanation_en": "The longest span measures 1,991 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Longest span 1,991 metres",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De hoofdoverspanning van deze weinig bekende brug is een technisch detail. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many meters long is the longest span of the Akashi Kaikyō Bridge?",
+          "question_nl": "Hoeveel meter lang is de langste overspanning van de Akashi Kaikyōbrug?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr1223",
+      "question_en": "How many mills are there on the Zaanse Schans approximately (in dozens)?",
+      "question_nl": "Hoeveel molens staan er op de Zaanse Schans?",
+      "answer": 8,
+      "unit": "molens",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De historische Zaanstreek is groter dan de toeristische locatie.",
+      "source_url": "https://www.dezaanseschans.nl/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Op de Zaanse Schans staan acht molens.",
+      "herkomst": {
+        "catalog_id": "text-388b1bb776d67686",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1136"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (8) is voor deze vraag niet bevestigd. (dezaanseschans.nl)",
+      "explanation_en": "The proposed answer (8) could not be verified for this question. (dezaanseschans.nl)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen actuele telling van acht molens gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr23",
+      "question_en": "How many steps lead to the main observation deck of Toronto's CN Tower?",
+      "question_nl": "Hoeveel traptreden leiden naar het hoofdplatform van de CN Tower in Toronto?",
+      "answer": 1776,
+      "unit": "treden",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De trap gaat na het hoofdplatform nog verder.",
+      "source_url": "https://en.wikipedia.org/wiki/CN_Tower",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De trap telt 1776 treden naar het LookOut-niveau en 2579 naar de SkyPod.",
+      "herkomst": {
+        "catalog_id": "text-39993d1374af852a",
+        "plekken": [
+          "race:pool-090",
+          "vragen/vragen_review_compleet.xlsx#Vragen!24"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het hoofdplatform ligt op 1.776 treden en de bovenste bestemming op 2.579. (Wikipedia)",
+      "explanation_en": "The main deck is 1,776 steps up and the upper destination is 2,579 steps up. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,776 steps",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Eindpunt verduidelijkt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many steps does the staircase of the CN Tower have about?",
+          "question_nl": "Hoeveel treden heeft de trap van de CN Tower ongeveer?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr783",
+      "question_en": "How many kilometres of steel wire are in the Golden Gate Bridge's main cables?",
+      "question_nl": "Hoeveel kilometer staaldraad zit er in de hoofdkabels van de Golden Gate Bridge?",
+      "answer": 129000,
+      "unit": "kilometer",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Elke dikke kabel bestaat uit duizenden dunne draden.",
+      "source_url": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De twee hoofdkabels bevatten samen ongeveer 80.000 mijl staaldraad: zo’n 128.000 kilometer.",
+      "herkomst": {
+        "catalog_id": "text-3a2fcc36a91764f6",
+        "plekken": [
+          "library:0092f24c-bca9-52ca-be46-266dede587d1",
+          "vragen/vragen_review_compleet.xlsx#Vragen!755"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel kilometer staaldraad zit er in één hoofdkabel van de Golden Gate Bridge?"
+      },
+      "explanation_nl": "De beheerder vermeldt 129.000 km staaldraad in beide hoofdkabels samen. (goldengate.org)",
+      "explanation_en": "The operator lists 129,000 km of steel wire in the two main cables combined. (goldengate.org)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "80,000 mi (129,000 km)",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Metrische bronwaarde overgenomen.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres of wire are in the Golden Gate Bridge's main cables?",
+          "question_nl": "Hoeveel kilometer staaldraad zit er in de hoofdkabels van de Golden Gate Bridge?",
+          "answer": 128000
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr794",
+      "question_en": "How many metres tall is Shanghai Tower?",
+      "question_nl": "Hoeveel meter hoog is de Shanghai Tower?",
+      "answer": 632,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De draaiende gevel maakt verdiepingen moeilijk te onderscheiden.",
+      "source_url": "https://en.wikipedia.org/wiki/Shanghai_Tower",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Shanghai Tower is a 128-story, 632-meter-tall (2,073-foot) megatall skyscraper located in Lujiazui, Pudong, Shanghai.",
+      "herkomst": {
+        "catalog_id": "text-3aef68b850419800",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!765"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De Shanghai Tower is 632 meter hoog. (Wikipedia)",
+      "explanation_en": "Shanghai Tower is 632 metres tall. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "632-meter-tall",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many meters high is the Shanghai Tower rounded to the nearest hundred?",
+          "question_nl": "Hoeveel meter hoog is de Shanghai Tower?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr771",
+      "question_en": "How many arches does the Sydney Harbour Bridge have?",
+      "question_nl": "Hoeveel boogpartijen heeft de Sydney Harbour Bridge?",
+      "answer": 1,
+      "unit": "boogpartijen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De stalen spanten zijn te verwarren met afzonderlijke bogen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Sydney",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Met de industrialisering groeide Sydney snel, en aan het begin van de 20e eeuw had het al meer dan 1 miljoen inwoners.",
+      "herkomst": {
+        "catalog_id": "text-3c11a89b4a225934",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!746"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (1) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (1) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Weinig uitdaging en geen letterlijk aantal gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    }
+  ]
+}

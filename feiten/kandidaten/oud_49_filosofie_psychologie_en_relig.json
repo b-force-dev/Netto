@@ -1,0 +1,985 @@
+{
+  "theme": "Filosofie, psychologie en religie",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 49 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr763",
+      "question_en": "How many times a day do Muslims pray according to the five pillars of Islam?",
+      "question_nl": "Hoeveel keer per dag bidden moslims volgens de vijf pilaren van de islam?",
+      "answer": 5,
+      "unit": "keer",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Gebedstijden kunnen worden gecombineerd.",
+      "source_url": "https://en.wikipedia.org/wiki/Five_Pillars_of_Islam",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De klassieke dagindeling kent vijf gebeden.",
+      "herkomst": {
+        "catalog_id": "text-0869a39012322da9",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!739"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "five times a day",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-bd465d9d3ee3c7a8",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De klassieke dagindeling kent vijf gebeden. (Bron: Wikipedia.)",
+      "explanation_en": "The traditional schedule has five prayers. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr751",
+      "question_en": "How many principal avatars of Vishnu are traditionally listed in the Dashavatara?",
+      "question_nl": "Hoeveel belangrijkste avatars van Vishnu staan traditioneel in de Dashavatara?",
+      "answer": 10,
+      "unit": "avatars",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Er bestaan verschillende lijsten.",
+      "source_url": "https://en.wikipedia.org/wiki/Dashavatara",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Dashavatara betekent tien avatars en verraadt de oplossing voor kenners.",
+      "herkomst": {
+        "catalog_id": "text-0d1c58c066b8e22b",
+        "plekken": [
+          "connection:6f888195-774d-5432-9985-8dd78b21312a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!727"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Ten major avatars",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Dashavatara betekent tien avatars en verraadt de oplossing voor kenners.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Dashavatara betekent tien avatars en verraadt de oplossing voor kenners. (Bron: Wikipedia.)",
+      "explanation_en": "Dashavatara means ten avatars, revealing the answer to anyone familiar with the term. (Source: Wikipedia.)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr16",
+      "question_en": "How many Muses are daughters of Zeus in Greek mythology?",
+      "question_nl": "Hoeveel muzen zijn in de Griekse mythologie dochters van Zeus?",
+      "answer": 9,
+      "unit": "muzen",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De kunsten zijn over meerdere godinnen verdeeld.",
+      "source_url": "https://en.wikipedia.org/wiki/Muses",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De klassieke groep telt negen muzen.",
+      "herkomst": {
+        "catalog_id": "text-16956c888b2a3b63",
+        "plekken": [
+          "race:pool-005",
+          "vragen/vragen_review_compleet.xlsx#Vragen!17"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "nine Muses",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit getal ligt vast in het verhaal en is alleen uit het hoofd te beantwoorden. Foutieve vertaling van muzen hersteld.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Muzen (dochters van Zeus) telt de Griekse mythologie?",
+          "question_en": "How many Musians (daughters of Zeus) count Greek mythology?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De klassieke groep telt negen muzen. (Bron: Wikipedia.)",
+      "explanation_en": "The classical group has nine Muses. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr768",
+      "question_en": "How many suras does the Koran have?",
+      "question_nl": "Hoeveel soeras telt de Koran?",
+      "answer": 114,
+      "unit": "soera’s",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De hoofdstukken verschillen sterk in lengte.",
+      "source_url": "https://nl.wikipedia.org/wiki/Koran",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Koran bevat 114 soera’s.",
+      "herkomst": {
+        "catalog_id": "text-19357d9c3bd8e013",
+        "plekken": [
+          "library:53570bca-80e7-5554-9711-1247ad5264cc",
+          "race:pool-226",
+          "vragen/vragen_review_compleet.xlsx#Vragen!744"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "114 soera's",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Duidelijke vraag. De hoofdstukken verschillen sterk in lengte.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De Koran bevat 114 soera’s. (Bron: Wikipedia.)",
+      "explanation_en": "The Quran contains 114 surahs. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr760",
+      "question_en": "How many commandments and prohibitions are in the Torah?",
+      "question_nl": "Hoeveel geboden en verboden telt de Thora?",
+      "answer": 613,
+      "unit": "voorschriften",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Naast bekende geboden zijn er veel leefregels.",
+      "source_url": "https://nl.wikipedia.org/wiki/Thora",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De joodse traditie onderscheidt 613 mitswot.",
+      "herkomst": {
+        "catalog_id": "text-1f7bda50563e9632",
+        "plekken": [
+          "breinkrakers:bk-121",
+          "breinkrakers:bk-148",
+          "race:pool-161",
+          "vragen/vragen_review_compleet.xlsx#Vragen!736"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "613 mitswot",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Dit vaste aantal vraagt kennis van de geloofsleer. Vraag korter gemaakt en bron of telwijze in de uitleg gehouden.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel geboden en verboden telt de Thora volgens de joodse traditie?",
+          "question_en": "How many commandments and prohibitions does the Torah contain in Jewish tradition?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De joodse traditie onderscheidt 613 mitswot. (Bron: Wikipedia.)",
+      "explanation_en": "Jewish tradition recognises 613 mitzvot. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr752",
+      "question_en": "How many books does the Qur'an contain?",
+      "question_nl": "Hoeveel boeken bevat de Koran?",
+      "answer": 114,
+      "unit": "boeken",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Een hoofdstuk is geen afzonderlijk boek.",
+      "source_url": "https://nl.wikipedia.org/wiki/Koran",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het getal 114 verwijst naar soera’s.",
+      "herkomst": {
+        "catalog_id": "text-23711ee76c94b2e5",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!728"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "114 soera's",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_49_filosofie_psychologie_en_relig.json/oud-nr768",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het getal 114 verwijst naar soera’s. (Bron: Wikipedia.)",
+      "explanation_en": "The number 114 refers to surahs. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr765",
+      "question_en": "How many paths does the Eightfold Path of Buddhism have?",
+      "question_nl": "Hoeveel paden telt het Achtvoudige Pad van het boeddhisme?",
+      "answer": 8,
+      "unit": "onderdelen",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Het gaat om onderdelen van één pad.",
+      "source_url": "https://en.wikipedia.org/wiki/Noble_Eightfold_Path",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Achtvoudig verraadt de acht onderdelen.",
+      "herkomst": {
+        "catalog_id": "text-28c091e5355757c2",
+        "plekken": [
+          "race:pool-245",
+          "vragen/vragen_review_compleet.xlsx#Vragen!741"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "eight practices",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Achtvoudig verraadt de acht onderdelen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Achtvoudig verraadt de acht onderdelen. (Bron: Wikipedia.)",
+      "explanation_en": "Eightfold gives away the eight practices. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr756",
+      "question_en": "How many of Plato's dialogues have traditionally been preserved?",
+      "question_nl": "Hoeveel dialogen van Plato zijn traditioneel bewaard gebleven?",
+      "answer": 36,
+      "unit": "dialogen",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Het auteurschap van sommige teksten is omstreden.",
+      "source_url": "https://en.wikipedia.org/wiki/Plato",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Traditioneel worden 36 dialogen aan Plato toegeschreven.",
+      "herkomst": {
+        "catalog_id": "text-2c2b3f4b2b45218f",
+        "plekken": [
+          "breinkrakers:bk-149",
+          "race:pool-248",
+          "vragen/vragen_review_compleet.xlsx#Vragen!732"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal van 36 bewaard gebleven dialogen gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk totaal van 36 bewaard gebleven dialogen gevonden. (Bron: Wikipedia.)",
+      "explanation_en": "No explicit total of 36 surviving dialogues was found. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr766",
+      "question_en": "How many million people took part in the Hajj per year on average in 2000–2019?",
+      "question_nl": "Hoeveel miljoen mensen namen gemiddeld per jaar deel aan de hadj in de periode 2000–2019?",
+      "answer": 2,
+      "unit": "miljoen deelnemers",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Het aantal pelgrims verschilt per jaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Hajj",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De aangehaalde officiële statistieken voor 2000–2019 geven gemiddeld 2.269.145 deelnemers per jaar: afgerond 2 miljoen.",
+      "herkomst": {
+        "catalog_id": "text-3cdd415bebf90f61",
+        "plekken": [
+          "breinkrakers:bk-195",
+          "vragen/vragen_review_compleet.xlsx#Vragen!742"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk gemiddelde voor deze periode gevonden en twee miljoen is te grof.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk gemiddelde voor deze periode gevonden en twee miljoen is te grof. (Bron: Wikipedia.)",
+      "explanation_en": "No explicit average was found for this period and two million is too coarse. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr214",
+      "question_en": "How many eyes does Odin have after sacrificing one for wisdom in Norse mythology?",
+      "question_nl": "Hoeveel ogen heeft Odin nadat hij er één voor wijsheid opoffert in de Noorse mythologie?",
+      "answer": 1,
+      "unit": "ogen",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De vraag maakt de aftreksom al zichtbaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Odin",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De vraag verklapt dat Odin één oog overhoudt.",
+      "herkomst": {
+        "catalog_id": "text-4c6787dfaaf38221",
+        "plekken": [
+          "breinkrakers:bk-35",
+          "vragen/vragen_review_compleet.xlsx#Vragen!212"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "only one eye",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De vraag verklapt dat Odin één oog overhoudt.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De vraag verklapt dat Odin één oog overhoudt. (Bron: Wikipedia.)",
+      "explanation_en": "The question gives away Odin’s one remaining eye. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr209",
+      "question_en": "How many Titans were children of Gaia and Uranus in Greek mythology?",
+      "question_nl": "Hoeveel Titanen waren in de Griekse mythologie kinderen van Gaia en Uranus?",
+      "answer": 12,
+      "unit": "Titanen",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Ook hun nakomelingen worden soms Titanen genoemd.",
+      "source_url": "https://en.wikipedia.org/wiki/Titans",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De eerste groep bestaat uit twaalf kinderen van Gaia en Uranus.",
+      "herkomst": {
+        "catalog_id": "text-4d3a6d2dac163834",
+        "plekken": [
+          "race:pool-252",
+          "vragen/vragen_review_compleet.xlsx#Vragen!207"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "twelve children",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit getal ligt vast in het verhaal en is alleen uit het hoofd te beantwoorden. Generatie exact benoemd en vertaling hersteld.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Titanen (eerste generatie goden) kent de Griekse mythologie doorgaans?",
+          "question_en": "How many Titans (first generation gods) usually know Greek mythology?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De eerste groep bestaat uit twaalf kinderen van Gaia en Uranus. (Bron: Wikipedia.)",
+      "explanation_en": "The original group consists of twelve children of Gaia and Uranus. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr761",
+      "question_en": "How many years did the Trojan War last in Greek mythology?",
+      "question_nl": "Hoeveel jaar duurde de Trojaanse Oorlog in de Griekse mythologie?",
+      "answer": 10,
+      "unit": "jaar",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De Ilias vertelt slechts een klein deel van de oorlog.",
+      "source_url": "https://en.wikipedia.org/wiki/Trojan_War",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De belegering van Troje duurde tien jaar.",
+      "herkomst": {
+        "catalog_id": "text-535d5e1a49fc42f2",
+        "plekken": [
+          "library:ae684205-8e02-54b3-a53e-4715f76b05da",
+          "vragen/vragen_review_compleet.xlsx#Vragen!737"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "besieged the city for ten years",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit getal ligt vast in het verhaal en is alleen uit het hoofd te beantwoorden. Vraag korter gemaakt en bron of telwijze in de uitleg gehouden.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel jaar duurde de Trojaanse Oorlog volgens de Griekse overlevering?",
+          "question_en": "How many years did the Trojan War last in Greek tradition?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De belegering van Troje duurde tien jaar. (Bron: Wikipedia.)",
+      "explanation_en": "The siege of Troy lasted ten years. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr754",
+      "question_en": "How many books does the Tenach have in the Jewish tradition?",
+      "question_nl": "Hoeveel boeken telt de Tenach in de joodse traditie?",
+      "answer": 24,
+      "unit": "boeken",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De indeling verschilt per traditie.",
+      "source_url": "https://en.wikipedia.org/wiki/Hebrew_Bible",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Tenach telt 24 boeken.",
+      "herkomst": {
+        "catalog_id": "text-58373f5696b6b835",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!730"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Books 24",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_46_boeken_en_literatuur.json/oud-nr619",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De Tenach telt 24 boeken. (Bron: Wikipedia.)",
+      "explanation_en": "The Tanakh has 24 books. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr767",
+      "question_en": "What percentage of the world’s population was Buddhist in 2020?",
+      "question_nl": "Hoeveel procent van de wereldbevolking was in 2020 boeddhist?",
+      "answer": 4,
+      "unit": "procent",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Religieuze verbondenheid wordt per land anders gemeten.",
+      "source_url": "https://www.pewresearch.org/religion/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Pew schat het aandeel in 2020 op 4,1%, afgerond 4%.",
+      "herkomst": {
+        "catalog_id": "text-5f5523de8e14c43a",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!743"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Buddhists slipped by 0.8 points, to 4.1%",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Gedateerde Pew-schatting gebruikt.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+        "oud": {
+          "question_nl": "Hoeveel procent van de wereldbevolking is boeddhistisch?",
+          "question_en": "How many percent of the world's population is Buddhist approximately (in tens of percent)?",
+          "answer": 7
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Pew schat het aandeel in 2020 op 4,1%, afgerond 4%. (Bron: pewresearch.org.)",
+      "explanation_en": "Pew estimates 4.1% in 2020, rounded to 4%. (Source: pewresearch.org.)"
+    },
+    {
+      "id": "oud-nr759",
+      "question_en": "How many commandments are in the biblical Decalogue?",
+      "question_nl": "Hoeveel geboden bevat de Bijbelse decaloog?",
+      "answer": 10,
+      "unit": "geboden",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De Griekse term bevat een telwoord.",
+      "source_url": "https://en.wikipedia.org/wiki/Ten_Commandments",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De decaloog is de naam voor de tien geboden.",
+      "herkomst": {
+        "catalog_id": "text-601afbb56036cca5",
+        "plekken": [
+          "library:25859376-71b4-519f-afd9-237b171c5c21",
+          "vragen/vragen_review_compleet.xlsx#Vragen!735"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Ten Commandments",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De decaloog is de naam voor de tien geboden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De decaloog is de naam voor de tien geboden. (Bron: Wikipedia.)",
+      "explanation_en": "The Decalogue means the Ten Commandments. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr753",
+      "question_en": "How many books does the New Testament contain at the Protestant have?",
+      "question_nl": "Hoeveel boeken bevat het Nieuwe Testament bij de protestante telling?",
+      "answer": 27,
+      "unit": "boeken",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Naast de evangeliën tellen ook de brieven mee.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nieuwe_Testament",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Nieuwe Testament telt 27 boeken.",
+      "herkomst": {
+        "catalog_id": "text-928a520482583000",
+        "plekken": [
+          "breinkrakers:bk-117",
+          "vragen/vragen_review_compleet.xlsx#Vragen!729"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "27 werken",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_46_boeken_en_literatuur.json/oud-nr134",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het Nieuwe Testament telt 27 boeken. (Bron: Wikipedia.)",
+      "explanation_en": "The New Testament has 27 books. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1599",
+      "question_en": "How many elders surround the throne in Revelation 4:4?",
+      "question_nl": "Hoeveel oudsten omringen de troon in Openbaring 4:4?",
+      "answer": 24,
+      "unit": "oudsten",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De passage is alleen bij nauwkeurige lezers bekend.",
+      "source_url": "https://www.biblegateway.com/passage/?search=Revelation%204%3A4&version=NIV",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het vers noemt 24 oudsten, een specialistisch tekstdetail.",
+      "herkomst": {
+        "catalog_id": "text-9a869d09bb362798",
+        "plekken": [
+          "connection:a58555ed-16f1-5f9e-8be4-1bf36efb9e67",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1480"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "twenty-four elders",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het vers noemt 24 oudsten, een specialistisch tekstdetail.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het vers noemt 24 oudsten, een specialistisch tekstdetail. (Bron: biblegateway.com.)",
+      "explanation_en": "The verse mentions 24 elders, a specialist detail. (Source: biblegateway.com.)"
+    },
+    {
+      "id": "oud-nr764",
+      "question_en": "How many labours did Heracles complete in Greek mythology?",
+      "question_nl": "Hoeveel werken voltooide Herakles in de Griekse mythologie?",
+      "answer": 12,
+      "unit": "werken",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Er bestaan ook verhalen buiten deze opdrachten.",
+      "source_url": "https://en.wikipedia.org/wiki/Labours_of_Hercules",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Herakles voerde twaalf werken uit.",
+      "herkomst": {
+        "catalog_id": "text-9bed60a1396e8b70",
+        "plekken": [
+          "library:d3b2fa6a-2ed3-5c4d-8e0d-28e09119f3cc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!740"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The twelve labours",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit getal ligt vast in het verhaal en is alleen uit het hoofd te beantwoorden. Duidelijke vraag. Er bestaan ook verhalen buiten deze opdrachten.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Herakles voerde twaalf werken uit. (Bron: Wikipedia.)",
+      "explanation_en": "Heracles completed twelve labours. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr213",
+      "question_en": "How many heads did the Lernaean Hydra have in the account by the Greek poet Alcaeus?",
+      "question_nl": "Hoeveel koppen had de Hydra van Lerna in het verhaal van de Griekse dichter Alcaeus?",
+      "answer": 9,
+      "unit": "koppen",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De verhalen verschillen over het aantal koppen.",
+      "source_url": "https://en.wikipedia.org/wiki/Hydra_%28Within_Temptation_album%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In de versie van Alcaeus heeft de Hydra negen koppen.",
+      "herkomst": {
+        "catalog_id": "text-a932a3878ad31022",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!211"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "nine heads",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit getal ligt vast in het verhaal en is alleen uit het hoofd te beantwoorden. De oude bron ging over een muziekalbum en de mythe kent varianten.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Lernaean_Hydra",
+        "oud": {
+          "question_nl": "Hoeveel koppen had de Hydra van Lerna volgens de bekendste versie?",
+          "question_en": "How many heads did the Hydra of Lerna have according to the most famous version?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "In de versie van Alcaeus heeft de Hydra negen koppen. (Bron: Wikipedia.)",
+      "explanation_en": "In Alcaeus’s version the Hydra has nine heads. (Source: Wikipedia.)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr210",
+      "question_en": "How many books make up Plato’s Republic?",
+      "question_nl": "Uit hoeveel boeken bestaat Plato’s De Staat?",
+      "answer": 10,
+      "unit": "boeken",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De Staat is één werk met meerdere interne delen.",
+      "source_url": "https://en.wikipedia.org/wiki/Republic_(Plato)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Staat eindigt met boek tien.",
+      "herkomst": {
+        "catalog_id": "text-b154715030d9b085",
+        "plekken": [
+          "library:4197c12d-fb59-5849-be0d-7979e637cb79",
+          "race:pool-240",
+          "vragen/vragen_review_compleet.xlsx#Vragen!208"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Book X (595a–621d)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal delen of hoofdstukken is boekkennis zonder schattingshouvast. Beide talen vragen naar boeken.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel delen bevat Plato’s De Staat?",
+          "question_en": "Into how many books is Plato's Republic traditionally divided?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De Staat eindigt met boek tien. (Bron: Wikipedia.)",
+      "explanation_en": "The Republic ends with Book Ten. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr762",
+      "question_en": "How many years did Odysseus' journey home after the Trojan War take?",
+      "question_nl": "Hoeveel jaar duurde Odysseus' terugreis na de Trojaanse Oorlog?",
+      "answer": 10,
+      "unit": "jaar",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De oorlog en de terugreis worden makkelijk bij elkaar opgeteld.",
+      "source_url": "https://en.wikipedia.org/wiki/Odyssey",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De terugreis duurde nog eens tien jaar.",
+      "herkomst": {
+        "catalog_id": "text-b259f0325b7c7c35",
+        "plekken": [
+          "library:a06751f3-e72a-5a38-a61c-7cad46485d28",
+          "vragen/vragen_review_compleet.xlsx#Vragen!738"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "lasts an additional ten years",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit getal ligt vast in het verhaal en is alleen uit het hoofd te beantwoorden. Duidelijke vraag. De oorlog en de terugreis worden makkelijk bij elkaar opgeteld.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De terugreis duurde nog eens tien jaar. (Bron: Wikipedia.)",
+      "explanation_en": "The journey home took another ten years. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr216",
+      "question_en": "How many pillars of Islam are there?",
+      "question_nl": "Hoeveel zuilen kent de islam?",
+      "answer": 5,
+      "unit": "zuilen",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De zuilen omvatten verschillende religieuze plichten.",
+      "source_url": "https://en.wikipedia.org/wiki/Five_Pillars_of_Islam",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De islam kent vijf zuilen.",
+      "herkomst": {
+        "catalog_id": "text-b48b4ccd5d93c94f",
+        "plekken": [
+          "breinkrakers:bk-45",
+          "race:pool-246",
+          "vragen/vragen_review_compleet.xlsx#Vragen!214"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Five Pillars of Islam",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit vaste aantal vraagt kennis van de geloofsleer. Religieuze betekenis van zuilen hersteld.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel zuilen kent de islam?",
+          "question_en": "How many columns does Islam know?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De islam kent vijf zuilen. (Bron: Wikipedia.)",
+      "explanation_en": "Islam has five pillars. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr215",
+      "question_en": "How many worlds does Yggdrasil connect in Norse mythology?",
+      "question_nl": "Hoeveel werelden verbindt Yggdrasil in de Noorse mythologie?",
+      "answer": 9,
+      "unit": "werelden",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De meeste verhalen spelen zich in enkele werelden af.",
+      "source_url": "https://en.wikipedia.org/wiki/Yggdrasil",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De wereldboom verbindt negen werelden.",
+      "herkomst": {
+        "catalog_id": "text-ba70a5718b965f30",
+        "plekken": [
+          "connection:7012c4bc-3ba3-5e52-9529-c151516e75d2",
+          "vragen/vragen_review_compleet.xlsx#Vragen!213"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Nine Worlds",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_37_overig.json/oud-02b0b656a165774b",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De wereldboom verbindt negen werelden. (Bron: Wikipedia.)",
+      "explanation_en": "The world tree links nine worlds. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr211",
+      "question_en": "How many obligatory daily prayers are prescribed in Islam?",
+      "question_nl": "Hoeveel verplichte dagelijkse gebeden schrijft de islam voor?",
+      "answer": 5,
+      "unit": "gebeden",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Gebedstijden kunnen worden gecombineerd.",
+      "source_url": "https://en.wikipedia.org/wiki/Salah",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gebruikelijke dagindeling kent vijf gebeden.",
+      "herkomst": {
+        "catalog_id": "text-c2c2e02a6695b925",
+        "plekken": [
+          "library:65e3db74-1e1c-5add-9045-e4d027379ca6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!209"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "five times daily",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-bd465d9d3ee3c7a8",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De gebruikelijke dagindeling kent vijf gebeden. (Bron: Wikipedia.)",
+      "explanation_en": "The usual schedule has five prayers. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr757",
+      "question_en": "How many apostles did Jesus choose?",
+      "question_nl": "Hoeveel apostelen koos Jezus?",
+      "answer": 12,
+      "unit": "apostelen",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Er waren ook volgelingen buiten deze groep.",
+      "source_url": "https://en.wikipedia.org/wiki/Apostles_in_the_New_Testament",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Jezus koos twaalf apostelen.",
+      "herkomst": {
+        "catalog_id": "text-cb774e327032f075",
+        "plekken": [
+          "library:c5cd2af3-baec-57b1-8687-efe25ec55d77",
+          "vragen/vragen_review_compleet.xlsx#Vragen!733"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Twelve Apostles",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duidelijke vraag. Er waren ook volgelingen buiten deze groep.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true
+      },
+      "explanation_nl": "Jezus koos twaalf apostelen. (Bron: Wikipedia.)",
+      "explanation_en": "Jesus chose twelve apostles. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr755",
+      "question_en": "What is the maximum length of Ramadan in days?",
+      "question_nl": "Hoeveel dagen duurt de ramadan maximaal?",
+      "answer": 30,
+      "unit": "dagen",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Een maanmaand heeft geen vaste lengte.",
+      "source_url": "https://nl.wikipedia.org/wiki/Ramadan",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De ramadan duurt maximaal 30 dagen.",
+      "herkomst": {
+        "catalog_id": "text-cd9ce3a1732fa6bc",
+        "plekken": [
+          "breinkrakers:bk-186",
+          "vragen/vragen_review_compleet.xlsx#Vragen!731"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "30 dagen. Dit is het maximum",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze algemene kennisvraag draait om het onthouden van een vaste afspraak. Onjuiste afronding verwijderd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel dagen duurt de Ramadan maximaal?",
+          "question_en": "How many days does Ramadan last a year (moon month rounded to the nearest ten)?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De ramadan duurt maximaal 30 dagen. (Bron: Wikipedia.)",
+      "explanation_en": "Ramadan lasts up to 30 days. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr758",
+      "question_en": "How many Noble Truths are central to traditional Buddhist teaching?",
+      "question_nl": "Hoeveel edele waarheden staan centraal in de traditionele boeddhistische leer?",
+      "answer": 4,
+      "unit": "waarheden",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De leer kent ook een afzonderlijk pad met meer onderdelen.",
+      "source_url": "https://en.wikipedia.org/wiki/Four_Noble_Truths",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het boeddhisme kent vier edele waarheden.",
+      "herkomst": {
+        "catalog_id": "text-da3e798d79ef8bcc",
+        "plekken": [
+          "library:f7037e8a-bdb9-586a-b1f2-a688f09653d3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!734"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Four Noble Truths",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit vaste aantal vraagt kennis van de geloofsleer. Duidelijke vraag. De leer kent ook een afzonderlijk pad met meer onderdelen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Het boeddhisme kent vier edele waarheden. (Bron: Wikipedia.)",
+      "explanation_en": "Buddhism teaches four Noble Truths. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr17",
+      "question_en": "How many principal gods live on Mount Olympus in Greek mythology?",
+      "question_nl": "Hoeveel hoofdgoden wonen op de Olympus in de Griekse mythologie?",
+      "answer": 12,
+      "unit": "goden",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "De samenstelling van de groep wisselt per verhaal.",
+      "source_url": "https://en.wikipedia.org/wiki/Twelve_Olympians",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De groep telt twaalf Olympische goden.",
+      "herkomst": {
+        "catalog_id": "text-ee0969406932b2d1",
+        "plekken": [
+          "breinkrakers:bk-4",
+          "library:5563b1e8-1998-564a-af54-7acec1087e0e",
+          "race:pool-135",
+          "vragen/vragen_review_compleet.xlsx#Vragen!18"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Twelve Olympians",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit getal ligt vast in het verhaal en is alleen uit het hoofd te beantwoorden. Duidelijke vraag. De samenstelling van de groep wisselt per verhaal.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De groep telt twaalf Olympische goden. (Bron: Wikipedia.)",
+      "explanation_en": "The group comprises twelve Olympians. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr212",
+      "question_en": "How many heads does the Greek underworld hound Cerberus usually have in depictions?",
+      "question_nl": "Met hoeveel koppen wordt de Griekse hellehond Cerberus meestal afgebeeld?",
+      "answer": 3,
+      "unit": "koppen",
+      "category": "Filosofie, psychologie en religie",
+      "why_uncertain": "Oude versies van de mythe verschillen.",
+      "source_url": "https://en.wikipedia.org/wiki/Cerberus",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Cerberus wordt meestal met drie koppen afgebeeld.",
+      "herkomst": {
+        "catalog_id": "text-fac27e49d95a0fd9",
+        "plekken": [
+          "connection:5343a2c3-9af3-55b8-9165-ff5b4927d737",
+          "race:pool-152",
+          "vragen/vragen_review_compleet.xlsx#Vragen!210"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three heads",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit getal ligt vast in het verhaal en is alleen uit het hoofd te beantwoorden. Gangbare voorstelling en context verduidelijkt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel koppen heeft Cerberus in de Griekse mythologie?",
+          "question_en": "How many heads does Cerberus have in Greek mythology?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Cerberus wordt meestal met drie koppen afgebeeld. (Bron: Wikipedia.)",
+      "explanation_en": "Cerberus is usually depicted with three heads. (Source: Wikipedia.)"
+    }
+  ]
+}

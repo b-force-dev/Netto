@@ -1,0 +1,1252 @@
+{
+  "theme": "Sterrenkunde & ruimte",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 21 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr534",
+      "question_en": "How many kilometres above Earth does the ISS spin on average?",
+      "question_nl": "Op hoeveel kilometer hoogte boven de aarde draait het ISS gemiddeld?",
+      "answer": 400,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De baanhoogte verandert door luchtweerstand.",
+      "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het ISS draait op gemiddeld ongeveer 400 kilometer hoogte om de aarde.",
+      "herkomst": {
+        "catalog_id": "text-04109c644e963e84",
+        "plekken": [
+          "breinkrakers:bk-117",
+          "library:b74a81c1-a288-599b-ad43-50dce3640b84",
+          "vragen/vragen_review_compleet.xlsx#Vragen!525"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "about 400 km",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron geeft een te ronde schatting van 400 km.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron geeft een te ronde schatting van 400 km. (en.wikipedia.org)",
+      "explanation_en": "The source gives a coarse estimate of 400 km. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1436",
+      "question_en": "In what year did a spacecraft first make a soft landing on Mars?",
+      "question_nl": "In welk jaar maakte een ruimtesonde voor het eerst een zachte landing op Mars?",
+      "answer": 1971,
+      "unit": "jaar",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De eerste landing was maar kort succesvol.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mars",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Mars 3 maakte op 2 december 1971 de eerste zachte landing.",
+      "herkomst": {
+        "catalog_id": "text-07951e8fd8ab6480",
+        "plekken": [
+          "library:f9702261-b2e9-56bd-b372-aaabb1c4acbb",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1338"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "soft landing on Mars, on December 2, 1971",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What year did the first space probe land on Mars?",
+          "question_nl": "In welk jaar landde de eerste ruimtesonde op Mars?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Mars_3",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Mars 3 maakte op 2 december 1971 de eerste zachte landing. (en.wikipedia.org)",
+      "explanation_en": "Mars 3 made the first soft landing on 2 December 1971. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1428",
+      "question_en": "What is the Sun’s diameter in kilometres?",
+      "question_nl": "Hoeveel kilometer is de diameter van de zon?",
+      "answer": 1391400,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De zon heeft geen vast oppervlak.",
+      "source_url": "https://en.wikipedia.org/wiki/Sun",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De geschatte diameter is 1.391.400 km, zo’n 109 keer die van de aarde.",
+      "herkomst": {
+        "catalog_id": "text-080700270cf4752f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1330"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "its diameter is about 1,391,400 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "",
+          "question_nl": "Hoeveel kilometer is de diameter van de zon ongeveer?",
+          "answer": 1392700,
+          "unit": ""
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De geschatte diameter is 1.391.400 km, zo’n 109 keer die van de aarde. (en.wikipedia.org)",
+      "explanation_en": "The estimated diameter is 1,391,400 km, about 109 times Earth’s. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1443",
+      "question_en": "What is Earth’s mean diameter in kilometres?",
+      "question_nl": "Hoeveel kilometer is de gemiddelde diameter van de aarde?",
+      "answer": 12742,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De aarde is afgeplat bij de polen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Aarde_%28planeet%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gemiddelde diameter van de referentie-ellipsoïde is 12.742 km.",
+      "herkomst": {
+        "catalog_id": "text-0b9f5ad0f12105dd",
+        "plekken": [
+          "breinkrakers:bk-80",
+          "breinkrakers:bk-84",
+          "breinkrakers:bk-91",
+          "breinkrakers:bk-92",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1345"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12 742 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "",
+          "question_nl": "Wat is de diameter van de aarde ongeveer?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De gemiddelde diameter van de referentie-ellipsoïde is 12.742 km. (nl.wikipedia.org)",
+      "explanation_en": "The reference ellipsoid has a mean diameter of 12,742 km. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1435",
+      "question_en": "How many satellites did India launch at once on a single rocket in 2017?",
+      "question_nl": "Hoeveel satellieten lanceerde India in 2017 tegelijk met één raket?",
+      "answer": 104,
+      "unit": "satellieten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Eén raket kan veel kleine satellieten meenemen.",
+      "source_url": "https://www.isro.gov.in/SuccessfullyLaunches104.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Indiase raket bracht 104 satellieten in één vlucht in de ruimte.",
+      "herkomst": {
+        "catalog_id": "text-0c888e7438167ecf",
+        "plekken": [
+          "breinkrakers:bk-129",
+          "breinkrakers:bk-21",
+          "race:pool-013",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1337"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "104 Satellites in a Single Flight",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many satellites did ISRO launch on PSLV-C37 on 15 February 2017?",
+          "question_nl": "Hoeveel satellieten lanceerde ISRO met PSLV-C37 op 15 februari 2017?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden, mooi getal. Wel de raketnaam eruit (kent niemand) en het verhaal erin: het was een wereldrecord in 2017.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "oke",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-16T21:54:45Z",
+        "aanpassing": "raketnaam PSLV-C37 weg, jaartal 2017 erbij"
+      },
+      "explanation_nl": "De raket PSLV-C37 bracht op 15 februari 2017 104 satellieten in een baan om de aarde. Dat was toen een wereldrecord.",
+      "explanation_en": "The PSLV-C37 rocket put 104 satellites into orbit on 15 February 2017. That was a world record at the time.",
+      "vorige_vraag": {
+        "nl": "Hoeveel satellieten lanceerde India tegelijk met de raket PSLV-C37?",
+        "en": "How many satellites did India launch together on the PSLV-C37 rocket?",
+        "herschreven_op": "2026-12-16T21:54:45Z"
+      }
+    },
+    {
+      "id": "oud-nr528",
+      "question_en": "How many planets are closer to the Sun than Earth?",
+      "question_nl": "Hoeveel planeten staan dichter bij de zon dan de aarde?",
+      "answer": 2,
+      "unit": "planeten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De volgorde van de binnenplaneten is makkelijk te verwarren.",
+      "source_url": "https://science.nasa.gov/solar-system/planets/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Alleen Mercurius en Venus staan dichter bij de zon dan de aarde.",
+      "herkomst": {
+        "catalog_id": "text-0ca4b79a272020c9",
+        "plekken": [
+          "connection:719fb859-c790-583d-9c9f-99abab99d923",
+          "vragen/vragen_review_compleet.xlsx#Vragen!519"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "NASA noemt de planeten zonder dit aantal apart te geven.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "NASA noemt de planeten zonder dit aantal apart te geven. (science.nasa.gov)",
+      "explanation_en": "NASA lists the planets without stating this subtotal. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr523",
+      "question_en": "How many kilometres per hour can the strongest winds on Neptune reach?",
+      "question_nl": "Hoeveel kilometer per uur kunnen de sterkste winden op Neptunus bereiken?",
+      "answer": 2100,
+      "unit": "kilometer per uur",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Wind op een ijsreus is lastig met aardse stormen te vergelijken.",
+      "source_url": "https://nl.wikipedia.org/wiki/Neptunus_%28planeet%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Op Neptunus halen winden tot 2.100 km/u.",
+      "herkomst": {
+        "catalog_id": "text-0f934664264cb285",
+        "plekken": [
+          "breinkrakers:bk-141",
+          "breinkrakers:bk-145",
+          "library:e3c17540-3be0-5394-8a09-dd62b4997a4e",
+          "race:pool-056",
+          "vragen/vragen_review_compleet.xlsx#Vragen!514"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "tot wel 2100 km/h",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Op Neptunus halen winden tot 2.100 km/u. (nl.wikipedia.org)",
+      "explanation_en": "Winds on Neptune reach 2,100 km/h. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1431",
+      "question_en": "How many metres are in one astronomical unit?",
+      "question_nl": "Hoeveel meter is één astronomische eenheid?",
+      "answer": 149597870700,
+      "unit": "meter",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De afstand wordt meestal in kilometers gegeven.",
+      "source_url": "https://nl.wikipedia.org/wiki/Astronomische_eenheid",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Eén astronomische eenheid is exact 149.597.870.700 meter.",
+      "herkomst": {
+        "catalog_id": "text-1065c61ca3f3cd4e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1333"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "exact 149 597 870 700 meter",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit is een definitie of een omrekening uit de natuurkundeles. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "",
+          "question_nl": "Hoeveel meter is één astronomische eenheid exact gedefinieerd?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Eén astronomische eenheid is exact 149.597.870.700 meter. (nl.wikipedia.org)",
+      "explanation_en": "One astronomical unit is exactly 149,597,870,700 metres. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr403",
+      "question_en": "How many kilometres per second does the Earth orbit the Sun?",
+      "question_nl": "Hoeveel kilometer per seconde draait de aarde om de zon?",
+      "answer": 30,
+      "unit": "kilometer per seconde",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De snelheid varieert langs de baan.",
+      "source_url": "https://nl.wikipedia.org/wiki/Aarde_%28planeet%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gemiddelde baansnelheid is 29,783 km/s, afgerond 30.",
+      "herkomst": {
+        "catalog_id": "text-22b3c965ad2217a3",
+        "plekken": [
+          "race:pool-242",
+          "vragen/vragen_review_compleet.xlsx#Vragen!397"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "29,783 km/s",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "De gemiddelde baansnelheid is 29,783 km/s, afgerond 30. (nl.wikipedia.org)",
+      "explanation_en": "Earth averages 29.783 km/s, which rounds to 30. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr81",
+      "question_en": "How many Earth hours does one full rotation of Mars take?",
+      "question_nl": "Hoeveel aardse uren duurt één volledige draai van Mars?",
+      "answer": 25,
+      "unit": "uur",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Een Marsdag lijkt sterk op een aardse dag.",
+      "source_url": "https://science.nasa.gov/mars/facts/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "NASA geeft 24,6 uur per draai, afgerond 25.",
+      "herkomst": {
+        "catalog_id": "text-24218e65ae2801dd",
+        "plekken": [
+          "breinkrakers:bk-143",
+          "breinkrakers:bk-152",
+          "breinkrakers:bk-163",
+          "library:48f6a706-3b3a-50bd-b059-c0ed303f6816",
+          "race:pool-113",
+          "vragen/vragen_review_compleet.xlsx#Vragen!81"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "one rotation every 24.6 hours",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "NASA geeft 24,6 uur per draai, afgerond 25. (science.nasa.gov)",
+      "explanation_en": "NASA gives 24.6 hours per rotation, which rounds to 25. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr1437",
+      "question_en": "In what year was the first space station launched?",
+      "question_nl": "In welk jaar werd het eerste ruimtestation gelanceerd?",
+      "answer": 1971,
+      "unit": "jaar",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De eerste ruimtestations dateren van ver vóór het ISS.",
+      "source_url": "https://en.wikipedia.org/wiki/Salyut_1",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Saljoet 1 werd op 19 april 1971 gelanceerd.",
+      "herkomst": {
+        "catalog_id": "text-26286b75a03a5a58",
+        "plekken": [
+          "library:edc7d5d8-6ddc-549b-8bfa-bdf9e165a769",
+          "race:pool-223",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1339"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Launch April 19, 1971",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the first space station module launched?",
+          "question_nl": "In welk jaar werd de eerste ruimtestationmodule gelanceerd?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Saljoet 1 werd op 19 april 1971 gelanceerd. (en.wikipedia.org)",
+      "explanation_en": "Salyut 1 launched on 19 April 1971. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr520",
+      "question_en": "How many kilometers of electrical wiring is there on board the ISS?",
+      "question_nl": "Hoeveel kilometer elektrische bekabeling zit er aan boord van het ISS?",
+      "answer": 13,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De bedrading loopt door meerdere modules.",
+      "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Aan boord van het ISS ligt ongeveer dertien kilometer elektrische bekabeling.",
+      "herkomst": {
+        "catalog_id": "text-2a7d871c5d9d6089",
+        "plekken": [
+          "race:pool-239",
+          "vragen/vragen_review_compleet.xlsx#Vragen!511"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen totale kabellengte van 13 km gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen totale kabellengte van 13 km gevonden. (en.wikipedia.org)",
+      "explanation_en": "No total wiring length of 13 km was found. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr521",
+      "question_en": "How many kilometres is the average distance from Mars to the sun?",
+      "question_nl": "Hoeveel kilometer is de gemiddelde afstand van Mars tot de zon?",
+      "answer": 228000000,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De afstand verandert tijdens de omloop.",
+      "source_url": "https://en.wikipedia.org/wiki/Mars",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "NASA noemt gemiddeld 228 miljoen kilometer.",
+      "herkomst": {
+        "catalog_id": "text-2b2b0d697134d72e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!512"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "228 million kilometers",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://science.nasa.gov/mars/facts/",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "NASA noemt gemiddeld 228 miljoen kilometer. (science.nasa.gov)",
+      "explanation_en": "NASA gives an average of 228 million kilometres. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr84",
+      "question_en": "What is the estimated age of planet Earth in millions of years?",
+      "question_nl": "Wat is de geschatte leeftijd van de planeet Aarde in miljoenen jaren?",
+      "answer": 4540,
+      "unit": "miljoen jaar",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De datering berust op indirecte metingen.",
+      "source_url": "https://en.wikipedia.org/wiki/Age_of_the_Earth",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De aarde is ongeveer 4,54 miljard jaar oud, oftewel 4540 miljoen.",
+      "herkomst": {
+        "catalog_id": "text-2b3be17b007c3df7",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!84"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "4.540 ± 0.001 billion years",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De geschatte 4.540 miljoen jaar valt buiten de vraagregels voor de ouderdom van de aarde.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De geschatte 4.540 miljoen jaar valt buiten de vraagregels voor de ouderdom van de aarde. (en.wikipedia.org)",
+      "explanation_en": "The estimated 4,540 million years falls outside the quiz rules for Earth’s age. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr532",
+      "question_en": "What year was the first artificial satellite launched?",
+      "question_nl": "In welk jaar werd de eerste kunstmatige satelliet gelanceerd?",
+      "answer": 1957,
+      "unit": "jaar",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De eerste satelliet ging enkele jaren vóór de eerste mens de ruimte in.",
+      "source_url": "https://nl.wikipedia.org/wiki/Satelliet_%28kunstmatig%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Spoetnik 1 werd op 4 oktober 1957 gelanceerd.",
+      "herkomst": {
+        "catalog_id": "text-2c38749ae0248db6",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!523"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "4 oktober 1957",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "dubbel met ruimtevaart.json/ruimte-sputnik-lancering",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Spoetnik 1 werd op 4 oktober 1957 gelanceerd. (nl.wikipedia.org)",
+      "explanation_en": "Sputnik 1 launched on 4 October 1957. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1430",
+      "question_en": "How many moon missions to the moon (Chang e program) launched China?",
+      "question_nl": "Hoeveel maanmissies naar de maan (Chang e-programma) lanceerde China?",
+      "answer": 6,
+      "unit": "missies",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Testvluchten maken de telling lastig.",
+      "source_url": "https://nl.wikipedia.org/wiki/Achterkant_van_de_maan",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De foto’s werden geanalyseerd, waarna op 6 november 1960 de eerste atlas van de achterkant van de maan werd uitgebracht door de Russische Academie van Wetenschappen.",
+      "herkomst": {
+        "catalog_id": "text-300185b6ef24b0c6",
+        "plekken": [
+          "breinkrakers:bk-85",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1332"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Een peildatum en een onderbouwd totaal van zes missies ontbreken.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een peildatum en een onderbouwd totaal van zes missies ontbreken. (nl.wikipedia.org)",
+      "explanation_en": "The question lacks a cutoff date and a verified count of six missions. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1440",
+      "question_en": "What is the orbital speed of the ISS space station in kilometres per hour?",
+      "question_nl": "Wat is de baansnelheid van het ISS ruimtestation in kilometer per uur?",
+      "answer": 27600,
+      "unit": "kilometer per uur",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De baanhoogte beïnvloedt de snelheid.",
+      "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zelfde als vraag 1439; dubbel in de bank.",
+      "herkomst": {
+        "catalog_id": "text-30dd3f5661aeedba",
+        "plekken": [
+          "breinkrakers:bk-171",
+          "breinkrakers:bk-53",
+          "breinkrakers:bk-67",
+          "breinkrakers:bk-69",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1342"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_21_sterrenkunde_ruimte.json/oud-nr1439",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De vraag komt tweemaal voor en 27.600 km/u is niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The question is repeated and 27,600 km/h is unverified. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr516",
+      "question_en": "How many known moons did Saturn have in March 2026?",
+      "question_nl": "Hoeveel bekende manen had Saturnus in maart 2026?",
+      "answer": 285,
+      "unit": "manen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Nieuw ontdekte kleine manen veranderen de telling.",
+      "source_url": "https://earthsky.org/space/more-moons-for-jupiter-and-saturn-total-satellite-discoveries/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In maart 2026 stond de teller op 285 bevestigde manen.",
+      "herkomst": {
+        "catalog_id": "text-31777c5136d1a154",
+        "plekken": [
+          "breinkrakers:bk-105",
+          "race:pool-186",
+          "vragen/vragen_review_compleet.xlsx#Vragen!507"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 146: Hoeveel bekende manen heeft de planeet Saturnus officieel?"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "285 confirmed moons",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many known moons has the planet Saturn officially?",
+          "question_nl": "Hoeveel bekende manen had Saturnus in maart 2026?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. 285 manen verrast iedereen (de meeste mensen denken aan een stuk of twintig). Het enige nadeel is de datum in de zin, maar die is nodig omdat er steeds manen bij komen.",
+          "op": "2026-12-16T22:02:36Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
+      },
+      "explanation_nl": "In maart 2026 stond de teller op 285 bevestigde manen. (earthsky.org)",
+      "explanation_en": "In March 2026 the count reached 285 confirmed moons. (earthsky.org)"
+    },
+    {
+      "id": "oud-nr1425",
+      "question_en": "How many planets are in our solar system?",
+      "question_nl": "Hoeveel planeten telt ons zonnestelsel?",
+      "answer": 8,
+      "unit": "planeten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Pluto wordt vaak nog meegeteld.",
+      "source_url": "https://science.nasa.gov/solar-system/planets/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "NASA vermeldt acht planeten en telt dwergplaneten apart.",
+      "herkomst": {
+        "catalog_id": "text-329f3d44dcde029d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1327"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "8 Planets",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: De telling volgt uit een indeling die je uit je hoofd moet kennen. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many recognized planets does our solar system have?",
+          "question_nl": "Hoeveel erkende planeten telt ons zonnestelsel?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "NASA vermeldt acht planeten en telt dwergplaneten apart. (science.nasa.gov)",
+      "explanation_en": "NASA lists eight planets and counts dwarf planets separately. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr1439",
+      "question_en": "Approximately how many kilometres per hour is the ISS's orbital speed?",
+      "question_nl": "Hoeveel kilometer per uur is de baansnelheid van het ISS ongeveer?",
+      "answer": 27600,
+      "unit": "kilometer per uur",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De snelheid verschilt per baanhoogte.",
+      "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het ISS draait met ongeveer 27.600 kilometer per uur om de aarde.",
+      "herkomst": {
+        "catalog_id": "text-3c41502856226b60",
+        "plekken": [
+          "breinkrakers:bk-56",
+          "breinkrakers:bk-66",
+          "breinkrakers:bk-68",
+          "breinkrakers:bk-72",
+          "race:pool-144",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1341"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De opgegeven snelheid van 27.600 km/u is niet teruggevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De opgegeven snelheid van 27.600 km/u is niet teruggevonden. (en.wikipedia.org)",
+      "explanation_en": "The stated speed of 27,600 km/h could not be verified. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr525",
+      "question_en": "How many billion kilometres are in one light-year?",
+      "question_nl": "Hoeveel miljard kilometer is één lichtjaar?",
+      "answer": 9461,
+      "unit": "miljard kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Een lichtjaar is een afstand ondanks de tijdsaanduiding.",
+      "source_url": "https://en.wikipedia.org/wiki/Light-year",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een lichtjaar is 9.460.730.472.580,8 km, afgerond 9.461 miljard km.",
+      "herkomst": {
+        "catalog_id": "text-3ddd3e3e862795d2",
+        "plekken": [
+          "breinkrakers:bk-107",
+          "breinkrakers:bk-110",
+          "breinkrakers:bk-123",
+          "breinkrakers:bk-54",
+          "race:pool-031",
+          "vragen/vragen_review_compleet.xlsx#Vragen!516"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "9 460 730 472 580 .8 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Dit is een definitie of een omrekening uit de natuurkundeles. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many billion kilometers goes light in one light year, rounded?",
+          "question_nl": "Hoeveel miljard kilometer legt licht af in één lichtjaar, afgerond?",
+          "answer": 9460,
+          "unit": ""
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Een lichtjaar is 9.460.730.472.580,8 km, afgerond 9.461 miljard km. (en.wikipedia.org)",
+      "explanation_en": "One light-year is 9,460,730,472,580.8 km, or 9,461 billion km to the nearest billion. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr510",
+      "question_en": "How many Earth days are in a year on Venus?",
+      "question_nl": "Hoeveel aardse dagen duurt een jaar op Venus?",
+      "answer": 225,
+      "unit": "dagen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Een omwenteling van Venus duurt langer dan haar jaar.",
+      "source_url": "https://science.nasa.gov/venus/venus-facts/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Venus draait in 225 aardse dagen om de zon.",
+      "herkomst": {
+        "catalog_id": "text-415c17f0a32fd807",
+        "plekken": [
+          "breinkrakers:bk-164",
+          "breinkrakers:bk-37",
+          "race:pool-053",
+          "vragen/vragen_review_compleet.xlsx#Vragen!501"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "225 Earth days",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: De baanperiode van Venus is een schoolboekfeit zonder herkenbare tijdschaal. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many earthly days on Venus last about a year?",
+          "question_nl": "Hoeveel aardse dagen duurt een jaar op Venus ongeveer?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Venus draait in 225 aardse dagen om de zon. (science.nasa.gov)",
+      "explanation_en": "Venus orbits the Sun in 225 Earth days. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr1429",
+      "question_en": "What is Jupiter’s average distance from the Sun in kilometres?",
+      "question_nl": "Hoeveel kilometer is de gemiddelde afstand van Jupiter tot de zon?",
+      "answer": 778000000,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De afstand tot de zon wisselt tijdens de omloop.",
+      "source_url": "https://en.wikipedia.org/wiki/Jupiter",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "NASA vermeldt gemiddeld 778 miljoen kilometer.",
+      "herkomst": {
+        "catalog_id": "text-46152807494f36cb",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1331"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "778 million kilometers",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "",
+          "question_nl": "Hoeveel kilometer is de gemiddelde afstand van Jupiter tot de zon?"
+        },
+        "bron_gezien_via": "https://science.nasa.gov/jupiter/facts/",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "NASA vermeldt gemiddeld 778 miljoen kilometer. (science.nasa.gov)",
+      "explanation_en": "NASA gives an average of 778 million kilometres. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr522",
+      "question_en": "How many kilometres is the average distance from Neptune to the sun?",
+      "question_nl": "Hoeveel kilometer is de gemiddelde afstand van Neptunus tot de zon?",
+      "answer": 4500000000,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De buitenste planeet ligt ver voorbij de gasreuzen.",
+      "source_url": "https://en.wikipedia.org/wiki/Neptune",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Neptunus staat gemiddeld 4,5 miljard kilometer van de zon.",
+      "herkomst": {
+        "catalog_id": "text-4afc6c62f1e82c2a",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!513"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "4.5 billion kilometres",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Neptunus staat gemiddeld 4,5 miljard kilometer van de zon. (en.wikipedia.org)",
+      "explanation_en": "Neptune averages 4.5 billion kilometres from the Sun. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1442",
+      "question_en": "How many kilometres is the diameter of the Moon?",
+      "question_nl": "Wat is de diameter van de Maan in kilometers?",
+      "answer": 3474,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De schijnbare grootte hangt af van de afstand.",
+      "source_url": "https://en.wikipedia.org/wiki/Moon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De diameter van de maan is 3.474 km, ruim een kwart van die van de aarde.",
+      "herkomst": {
+        "catalog_id": "text-4e5a55d19d5eedd4",
+        "plekken": [
+          "breinkrakers:bk-74",
+          "breinkrakers:bk-75",
+          "breinkrakers:bk-86",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1344"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "3,474 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De diameter van de maan is 3.474 km, ruim een kwart van die van de aarde. (en.wikipedia.org)",
+      "explanation_en": "The Moon measures 3,474 km across, just over a quarter of Earth’s diameter. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr518",
+      "question_en": "How many main rings does Saturn have?",
+      "question_nl": "Hoeveel hoofdringen heeft Saturnus?",
+      "answer": 7,
+      "unit": "hoofdringen",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "In de brede ringen zitten veel smalle ringetjes.",
+      "source_url": "https://science.nasa.gov/resource/saturns-rings-2/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "NASA beschrijft zeven hoofdringen.",
+      "herkomst": {
+        "catalog_id": "text-4ea3f5c6e5aad0da",
+        "plekken": [
+          "connection:c2d7f522-0b2c-54e6-91d4-1ea3da3593fa",
+          "vragen/vragen_review_compleet.xlsx#Vragen!509"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven main rings",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: De telling volgt uit een indeling die je uit je hoofd moet kennen. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many main ring groups does NASA distinguish around Saturn?",
+          "question_nl": "Hoeveel hoofdgroepen onderscheidt NASA in de ringen van Saturnus?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "NASA beschrijft zeven hoofdringen. (science.nasa.gov)",
+      "explanation_en": "NASA describes seven main rings. (science.nasa.gov)"
+    },
+    {
+      "id": "oud-nr530",
+      "question_en": "How many hours did the historic Apollo 11 mission to the moon last?",
+      "question_nl": "Hoeveel uren duurde de historische Apollo 11-missie naar de maan?",
+      "answer": 195,
+      "unit": "uur",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De hele missie duurde veel langer dan het verblijf op de maan.",
+      "source_url": "https://en.wikipedia.org/wiki/Apollo_11",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De missie duurde 195 uur en 18 minuten.",
+      "herkomst": {
+        "catalog_id": "text-5c72ae2a58233b28",
+        "plekken": [
+          "race:pool-102",
+          "vragen/vragen_review_compleet.xlsx#Vragen!521"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "8 days, 3 hours, 18 minutes, 35 seconds",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De duur staat in dagen en uren zonder letterlijk totaal van 195 uur.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De duur staat in dagen en uren zonder letterlijk totaal van 195 uur. (en.wikipedia.org)",
+      "explanation_en": "The duration is given in days and hours without an explicit total of 195 hours. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr524",
+      "question_en": "How many astronauts walked on the Moon during Apollo 11?",
+      "question_nl": "Hoeveel astronauten liepen op de maan tijdens Apollo 11?",
+      "answer": 2,
+      "unit": "astronauten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Een bemanningslid bleef in een baan om de maan.",
+      "source_url": "https://www.nasa.gov/mission/apollo-11/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Armstrong en Aldrin liepen op de maan terwijl Collins in een baan bleef.",
+      "herkomst": {
+        "catalog_id": "text-5cfe13a270f40bae",
+        "plekken": [
+          "connection:629fe676-5233-5eb4-96bd-1533cbc57146",
+          "vragen/vragen_review_compleet.xlsx#Vragen!515"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Two Men Walk on the Moon",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit kleine aantal kun je alleen uit je hoofd weten of gokken. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Apollo_11",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Armstrong en Aldrin liepen op de maan terwijl Collins in een baan bleef. (en.wikipedia.org)",
+      "explanation_en": "Armstrong and Aldrin walked on the Moon while Collins stayed in orbit. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1426",
+      "question_en": "How many kilometres is Jupiter's diameter, approximately?",
+      "question_nl": "Hoeveel kilometer is de diameter van Jupiter ongeveer?",
+      "answer": 139820,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Jupiter is afgeplat bij de polen.",
+      "source_url": "https://en.wikipedia.org/wiki/Jupiter",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De equatoriale diameter van Jupiter is 139.820 kilometer.",
+      "herkomst": {
+        "catalog_id": "text-5d852049b659cf1f",
+        "plekken": [
+          "breinkrakers:bk-186",
+          "breinkrakers:bk-187",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1328"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De opgegeven 139.820 km is niet bevestigd als diameter aan de evenaar.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De opgegeven 139.820 km is niet bevestigd als diameter aan de evenaar. (en.wikipedia.org)",
+      "explanation_en": "The proposed 139,820 km could not be verified as the equatorial diameter. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1427",
+      "question_en": "What is the mean diameter of Mars in kilometres?",
+      "question_nl": "Hoeveel kilometer is de gemiddelde diameter van Mars?",
+      "answer": 6779,
+      "unit": "kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Op foto’s ontbreekt vaak een herkenbare schaal.",
+      "source_url": "https://en.wikipedia.org/wiki/Mars",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Mars heeft een gemiddelde diameter van 6.779 km.",
+      "herkomst": {
+        "catalog_id": "text-6865bf465f80a44c",
+        "plekken": [
+          "breinkrakers:bk-195",
+          "race:pool-174",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1329"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "mean diameter, 6,779 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres is the diameter of Mars about?",
+          "question_nl": "Hoeveel kilometer is de diameter van Mars ongeveer?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Mars heeft een gemiddelde diameter van 6.779 km. (en.wikipedia.org)",
+      "explanation_en": "Mars has a mean diameter of 6,779 km. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1422",
+      "question_en": "How many people make up the regular crew of the International Space Station?",
+      "question_nl": "Hoeveel mensen vormen de vaste bemanning van het ruimtestation ISS?",
+      "answer": 7,
+      "unit": "astronauten",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Bij een bemanningswissel zijn er tijdelijk meer mensen.",
+      "source_url": "https://www.nasa.gov/mission_pages/station/main/index.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "NASA noemt zeven vaste bemanningsleden.",
+      "herkomst": {
+        "catalog_id": "text-6bfdbce66a805c6d",
+        "plekken": [
+          "breinkrakers:bk-100",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1324"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "An international crew of seven people",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: De vaste ISS-bezetting is een klein aantal dat je moet kennen. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many astronauts can stay in the ISS approximately simultaneously during a normal mission?",
+          "question_nl": "Hoeveel astronauten kunnen tijdens een normale missie ongeveer tegelijk in het ISS verblijven?"
+        },
+        "bron_gezien_via": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "NASA noemt zeven vaste bemanningsleden. (nasa.gov)",
+      "explanation_en": "NASA lists a regular crew of seven. (nasa.gov)"
+    },
+    {
+      "id": "oud-nr83",
+      "question_en": "In what year was the first exoplanet discovered around a sun-like star?",
+      "question_nl": "In welk jaar werd de eerste exoplaneet rond een zonachtige ster ontdekt?",
+      "answer": 1995,
+      "unit": "jaar",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Eerdere ontdekkingen betroffen een ander type ster.",
+      "source_url": "https://nl.wikipedia.org/wiki/Exoplaneet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De eerste ontdekking bij een zonachtige ster volgde in 1995.",
+      "herkomst": {
+        "catalog_id": "text-70a34b916fa77fbd",
+        "plekken": [
+          "breinkrakers:bk-156",
+          "breinkrakers:bk-157",
+          "breinkrakers:bk-160",
+          "breinkrakers:bk-41",
+          "race:pool-092",
+          "vragen/vragen_review_compleet.xlsx#Vragen!83"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "in 1995 door de Zwitserse astronoom Michel Mayor",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De eerste ontdekking bij een zonachtige ster volgde in 1995. (nl.wikipedia.org)",
+      "explanation_en": "The first discovery around a Sun-like star came in 1995. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1421",
+      "question_en": "How many Space Shuttle orbiters did NASA build for spaceflight?",
+      "question_nl": "Hoeveel Space Shuttles bouwde NASA voor ruimtevluchten?",
+      "answer": 5,
+      "unit": "ruimteveren",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "Ook testmodellen kunnen in de telling belanden.",
+      "source_url": "https://en.wikipedia.org/wiki/Space_Shuttle_program",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "NASA bouwde vijf shuttles voor ruimtevluchten: Columbia, Challenger, Discovery, Atlantis en Endeavour.",
+      "herkomst": {
+        "catalog_id": "text-7422b92856b6ee25",
+        "plekken": [
+          "connection:d59c50b7-b19b-5497-a3ac-790cd835c559",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1323"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal van vijf voor ruimtevluchten gebouwde shuttles gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk totaal van vijf voor ruimtevluchten gebouwde shuttles gevonden. (en.wikipedia.org)",
+      "explanation_en": "No explicit total of five spaceflight orbiters was found. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr533",
+      "question_en": "In what year was the first man launched into space?",
+      "question_nl": "In welk jaar werd de eerste mens in de ruimte gelanceerd?",
+      "answer": 1961,
+      "unit": "jaar",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De eerste satelliet en de eerste bemande vlucht lagen dicht bij elkaar.",
+      "source_url": "https://www.nasa.gov/history/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Joeri Gagarin vloog op 12 april 1961 om de aarde.",
+      "herkomst": {
+        "catalog_id": "text-74346f8f75a9f00c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!524"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "12 April 1961",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Joeri Gagarin vloog op 12 april 1961 om de aarde. (en.wikipedia.org)",
+      "explanation_en": "Yuri Gagarin orbited Earth on 12 April 1961. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1444",
+      "question_en": "What is the average distance from Earth to the Sun in millions of kilometres?",
+      "question_nl": "Hoeveel miljoen kilometer is de gemiddelde afstand van de aarde tot de zon?",
+      "answer": 150,
+      "unit": "miljoen kilometer",
+      "category": "Sterrenkunde & ruimte",
+      "why_uncertain": "De aardbaan is niet perfect rond.",
+      "source_url": "https://nl.wikipedia.org/wiki/Aarde_%28planeet%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gemiddelde afstand is bijna 150 miljoen kilometer.",
+      "herkomst": {
+        "catalog_id": "text-76187cbf44686315",
+        "plekken": [
+          "race:pool-105",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1346"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "gemiddeld bijna 150 miljoen km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Deze afstand of afmeting is vooral een schoolboekfeit zonder herkenbare schaal. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De gemiddelde afstand is bijna 150 miljoen kilometer. (nl.wikipedia.org)",
+      "explanation_en": "The average distance is nearly 150 million kilometres. (nl.wikipedia.org)"
+    }
+  ]
+}

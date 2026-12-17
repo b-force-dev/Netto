@@ -236,8 +236,8 @@
     },
     {
       "id": "keizerspinguin-duikduur",
-      "question_en": "How many minutes did the longest recorded emperor penguin dives last?",
-      "question_nl": "Hoeveel minuten duurden de langste gemeten duiken van keizerspinguïns?",
+      "question_en": "How many minutes did the longest recorded emperor penguin dive last?",
+      "question_nl": "Hoeveel minuten duurde de langste gemeten duik van een keizerspinguïn?",
       "answer": 22,
       "unit": "minuten",
       "category": "dieren",
@@ -267,9 +267,16 @@
             "foto"
           ]
         },
-        "definitief": true
+        "definitief": true,
+        "aangepast_op": "2026-12-16T21:47:42Z",
+        "aanpassing": "enkelvoud: 'de langste gemeten duik' (op verzoek van de eigenaar)"
       },
-      "uitleg_of_foto": true
+      "uitleg_of_foto": true,
+      "vorige_vraag": {
+        "nl": "Hoeveel minuten duurden de langste gemeten duiken van keizerspinguïns?",
+        "en": "How many minutes did the longest recorded emperor penguin dives last?",
+        "herschreven_op": "2026-12-16T21:47:42Z"
+      }
     },
     {
       "id": "gentoo-snelheid",

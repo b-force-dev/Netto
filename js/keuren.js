@@ -38,11 +38,12 @@
   const LOOK_KEY = 'netto-keuren-meekijken-gevraagd';
   const WAIT_KEY = 'netto-keuren-wacht-sinds';
   const FILES_KEY = 'netto-keuren-bestanden';
+  const SORT_KEY = 'netto-keuren-sorteren';
   const MIN = 60 * 1000;
   const state = {
     all: [], puzzles: [], dailies: null, tab: 'vragen', mine: new Map(), cat: '', bak: 'alles', search: '',
     queue: [], index: 0, client: null, useDb: false, tags: new Set(), busy: false,
-    view: localStorage.getItem(VIEW_KEY) === 'kaart' ? 'kaart' : 'lijst', offset: 0, frozen: null, pageSize: 25,
+    view: localStorage.getItem(VIEW_KEY) === 'kaart' ? 'kaart' : 'lijst', sort: localStorage.getItem(SORT_KEY) === 'plezier' ? 'plezier' : '', offset: 0, frozen: null, pageSize: 25,
     rowTags: new Map(), resend: [],
   };
 
@@ -216,7 +217,12 @@
     const seed = Number(localStorage.getItem('netto-keuren-seed')) || Math.floor(Math.random() * 1e9);
     localStorage.setItem('netto-keuren-seed', seed);
     const h = s => { let x = seed; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 2654435761) >>> 0; return x; };
-    return [...items].sort((a, b) => h(a.key) - h(b.key));
+    const list = [...items].sort((a, b) => h(a.key) - h(b.key));
+    // In Definitief staat wat je het laatst definitief maakte bovenaan.
+    if (state.bak === 'mijn') list.sort((a, b) => stamp(state.mine.get(b.key)?.op) - stamp(state.mine.get(a.key)?.op));
+    // Sorteren op plezier: meeste sterren eerst; bij gelijke sterren blijft de volgorde van hierboven.
+    if (state.sort === 'plezier') list.sort((a, b) => (b.keuring?.plezier || 0) - (a.keuring?.plezier || 0));
+    return list;
   }
   // Het oordeel van de agent zelf. Na het verwerken van jouw oordeel staat dat
   // in keuring.model_oordeel; keuring.oordeel is dan jouw oordeel.
@@ -1111,6 +1117,8 @@
       if (state.view === 'lijst') { state.offset = Math.floor(state.index / state.pageSize) * state.pageSize; state.frozen = null; }
       renderView();
     };
+    $('sortBy').value = state.sort;
+    $('sortBy').onchange = e => { state.sort = e.target.value; localStorage.setItem(SORT_KEY, state.sort); reset(); };
     $('pageSize').onchange = e => { state.pageSize = Number(e.target.value); state.offset = 0; state.frozen = null; renderList(); };
     const goPage = step => {
       // vooruit: alleen de vragen overslaan die nog in de bak zitten

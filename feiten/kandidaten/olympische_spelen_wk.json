@@ -394,7 +394,7 @@
       "explanation_en": "In 1937 a second ring raised the capacity to 64,000.",
       "explanation_nl": "In 1937 bracht een tweede ring de capaciteit op 64.000.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "When completed, the stadium had a capacity of 31,600.",
         "bron_geopend": true,
         "plezier": 4,
@@ -405,13 +405,10 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-16",
-          "stap": "herkeur",
-          "labels": [
-            "herformuleren"
-          ]
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {

@@ -1,0 +1,871 @@
+{
+  "theme": "Economie & geld",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 52 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr693",
+      "question_en": "How many companies were in the Dow Jones Industrial Average when it began in 1896?",
+      "question_nl": "Hoeveel bedrijven telde de Dow Jones Industrial Average bij de start in 1896?",
+      "answer": 12,
+      "unit": "bedrijven",
+      "category": "Economie & geld",
+      "why_uncertain": "Het historische startaantal van een Amerikaanse index is een willekeurig weetje.",
+      "source_url": "https://en.wikipedia.org/wiki/Dow_Jones_Industrial_Average",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De oorspronkelijke Dow Jones Industrial Average bevatte twaalf industriële bedrijven.",
+      "herkomst": {
+        "catalog_id": "text-00429d42ed394f96",
+        "plekken": [
+          "library:493ece07-4b3d-5333-83e8-b4fd8a301a22",
+          "vragen/vragen_review_compleet.xlsx#Vragen!676"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12 industrial stocks",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het historische startaantal van een Amerikaanse index is een willekeurig weetje.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “12 industrial stocks”.",
+      "explanation_en": "Wikipedia gives the figure as “12 industrial stocks”."
+    },
+    {
+      "id": "oud-nr174",
+      "question_en": "How many countries are the G20?",
+      "question_nl": "Hoeveel landen vormen de G20?",
+      "answer": 19,
+      "unit": "landen",
+      "category": "Economie & geld",
+      "why_uncertain": "Deze vraag komt al elders in de vragenbank voor en levert geen nieuwe schatting op.",
+      "source_url": "https://www.consilium.europa.eu/en/policies/g20/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Zelfde vraag als 171; een van beide kan weg.",
+      "herkomst": {
+        "catalog_id": "text-01ec9a3b207389c6",
+        "plekken": [
+          "breinkrakers:bk-131",
+          "vragen/vragen_review_compleet.xlsx#Vragen!174"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "19 sovereign countries",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "dubbel met oud_37_overig.json/oud-401500a635735605",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/G20"
+      },
+      "explanation_nl": "Wikipedia vermeldt “19 sovereign countries”.",
+      "explanation_en": "Wikipedia gives the figure as “19 sovereign countries”."
+    },
+    {
+      "id": "oud-nr692",
+      "question_en": "How many companies does the S&P 500 index contain?",
+      "question_nl": "Hoeveel bedrijven bevat de S&P 500-index?",
+      "answer": 500,
+      "unit": "bedrijven",
+      "category": "Economie & geld",
+      "why_uncertain": "De naam van de index geeft het aantal direct weg.",
+      "source_url": "https://en.wikipedia.org/wiki/S%26P_500",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De index bevat vijfhonderd bedrijven; het staat in de naam.",
+      "herkomst": {
+        "catalog_id": "text-055275b6f005d065",
+        "plekken": [
+          "race:pool-186",
+          "vragen/vragen_review_compleet.xlsx#Vragen!675"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "500 companies",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De naam van de index geeft het aantal direct weg.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “500 companies”.",
+      "explanation_en": "Wikipedia gives the figure as “500 companies”."
+    },
+    {
+      "id": "oud-nr179",
+      "question_en": "How much is the standard VAT rate in Germany?",
+      "question_nl": "Hoeveel procent bedraagt het standaard-btw-tarief in Duitsland?",
+      "answer": 19,
+      "unit": "procent",
+      "category": "Economie & geld",
+      "why_uncertain": "Een Duits belastingtarief is een vast percentage dat je kent of gokt.",
+      "source_url": "https://en.wikipedia.org/wiki/European_Union_value_added_tax",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het normale btw-tarief in Duitsland is 19 procent.",
+      "herkomst": {
+        "catalog_id": "text-1660044f849a4960",
+        "plekken": [
+          "race:pool-213",
+          "vragen/vragen_review_compleet.xlsx#Vragen!179"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "19",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Een Duits belastingtarief is een vast percentage dat je kent of gokt.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+      },
+      "explanation_nl": "europa.eu vermeldt “19”.",
+      "explanation_en": "europa.eu gives the figure as “19”."
+    },
+    {
+      "id": "oud-nr170",
+      "question_en": "What is the maximum number of bitcoins that can exist?",
+      "question_nl": "Hoeveel bitcoins kunnen er maximaal bestaan?",
+      "answer": 21000000,
+      "unit": "bitcoins",
+      "category": "Economie & geld",
+      "why_uncertain": "De technische limiet is een ontwerpkeuze die niet uit het gebruik valt af te leiden.",
+      "source_url": "https://en.wikipedia.org/wiki/Bitcoin",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het protocol begrenst de uitgifte op 21 miljoen bitcoin. Het whitepaper waarnaar werd verwezen noemt dat getal nergens; het volgt uit de broncode.",
+      "herkomst": {
+        "catalog_id": "text-231a10f9c8437e56",
+        "plekken": [
+          "race:pool-111",
+          "vragen/vragen_review_compleet.xlsx#Vragen!170"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "₿21,000,000",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De technische limiet is een ontwerpkeuze die niet uit het gebruik valt af te leiden.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel bitcoins kunnen er maximaal worden gecreëerd?",
+          "question_en": "How many bitcoins can be created maximum?",
+          "answer": 21000000,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Wikipedia vermeldt “₿21,000,000”.",
+      "explanation_en": "Wikipedia gives the figure as “₿21,000,000”."
+    },
+    {
+      "id": "oud-nr1152",
+      "question_en": "How many jobs does the Dutch Bank have in monetary governance?",
+      "question_nl": "Hoeveel banen heeft de Nederlandsche Bank in het monetaire bestuur?",
+      "answer": 1,
+      "unit": "functies",
+      "category": "Economie & geld",
+      "why_uncertain": "Het is onduidelijk wat hier met banen in het bestuur bedoeld wordt.",
+      "source_url": "https://nl.wikipedia.org/wiki/De_Nederlandsche_Bank",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De bank is gevestigd aan het Frederiksplein (bezoekadres Westeinde 1) in Amsterdam.",
+      "herkomst": {
+        "catalog_id": "text-35e07cd2f7c56d97",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1091"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het is onduidelijk wat hier met banen in het bestuur bedoeld wordt.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr180",
+      "question_en": "In what year was the New York Stock Exchange founded?",
+      "question_nl": "In welk jaar werd de New York Stock Exchange opgericht?",
+      "answer": 1792,
+      "unit": "jaar",
+      "category": "Economie & geld",
+      "why_uncertain": "Je kunt de beurs plaatsen in de geschiedenis van de VS, maar zo vroeg verwachten weinig spelers haar.",
+      "source_url": "https://en.wikipedia.org/wiki/New_York_Stock_Exchange",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De New York Stock Exchange gaat terug op de Buttonwood Agreement uit 1792.",
+      "herkomst": {
+        "catalog_id": "text-3665624c817f6395",
+        "plekken": [
+          "library:34d194b9-06a5-5e5d-aa75-4ab719a3b2c5",
+          "vragen/vragen_review_compleet.xlsx#Vragen!180"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Founded May 17, 1792",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Je kunt de beurs plaatsen in de geschiedenis van de VS, maar zo vroeg verwachten weinig spelers haar.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De New York Stock Exchange dateert van 17 mei 1792. (Wikipedia)",
+      "explanation_en": "The New York Stock Exchange dates back to 17 May 1792. (Wikipedia)"
+    },
+    {
+      "id": "oud-nr694",
+      "question_en": "How many companies form the Nasdaq-100 index?",
+      "question_nl": "Hoeveel bedrijven vormen de Nasdaq-100-index?",
+      "answer": 100,
+      "unit": "bedrijven",
+      "category": "Economie & geld",
+      "why_uncertain": "Het antwoord staat in de naam van de beursindex.",
+      "source_url": "https://en.wikipedia.org/wiki/Nasdaq-100",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De index bevat honderd niet-financiele bedrijven; het staat in de naam.",
+      "herkomst": {
+        "catalog_id": "text-42ec3107b235fead",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!677"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "100 of the largest non-financial companies",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het antwoord staat in de naam van de beursindex.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “100 of the largest non-financial companies”.",
+      "explanation_en": "Wikipedia gives the figure as “100 of the largest non-financial companies”."
+    },
+    {
+      "id": "oud-nr699",
+      "question_en": "How many member countries are in the G7, excluding the European Union?",
+      "question_nl": "Hoeveel lidstaten telt de G7, zonder de Europese Unie?",
+      "answer": 7,
+      "unit": "landen",
+      "category": "Economie & geld",
+      "why_uncertain": "De groepsnaam verraadt het aantal landen.",
+      "source_url": "https://www.wto.org/english/thewto_e/glossary_e/g7_e.htm",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De G7 omvat Canada, Frankrijk, Duitsland, Italië, Japan, het VK en de VS: zeven landen.",
+      "herkomst": {
+        "catalog_id": "text-5559b4b9af33ef57",
+        "plekken": [
+          "connection:017d46dd-4f8d-5b38-9f2e-bac66bdb596e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!682"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Group of seven",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De groepsnaam verraadt het aantal landen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "wto.org vermeldt “Group of seven”.",
+      "explanation_en": "wto.org gives the figure as “Group of seven”."
+    },
+    {
+      "id": "oud-nr1237",
+      "question_en": "How many stock exchanges are there in the Netherlands?",
+      "question_nl": "Hoeveel effectenbeurzen telt Nederland?",
+      "answer": 1,
+      "unit": "beurzen",
+      "category": "Economie & geld",
+      "why_uncertain": "De vraag somt twee instellingen op zonder duidelijk te maken welke meetellen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nederland",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De vijf grootste steden in Noord-Brabant vormen het samenwerkingsverband BrabantStad; met een verzorgingsgebied van 1,5 miljoen mensen en 20% van de industriële productie van Nederland, een andere belangrijke stedelijke regio.",
+      "herkomst": {
+        "catalog_id": "text-56f379c65fe3962b",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1147"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De vraag somt twee instellingen op zonder duidelijk te maken welke meetellen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel stockbeurzen telt Nederland (Euronext Amsterdam plus het Energiepunt)?",
+          "question_en": "How many stock exchanges does the Netherlands have (Euronext Amsterdam plus the Energy Point)?",
+          "answer": 1,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr700",
+      "question_en": "How many coins does a full set of euro cents and euro coins have?",
+      "question_nl": "Hoeveel munten telt een volledige set eurocent- en euromunten?",
+      "answer": 8,
+      "unit": "munten",
+      "category": "Economie & geld",
+      "why_uncertain": "Iedere munt is bekend en het rijtje afgaan levert weinig verrassing op.",
+      "source_url": "https://www.ecb.europa.eu/euro/coins/html/index.nl.html",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De euroreeks telt acht munten: 1, 2, 5, 10, 20 en 50 cent plus 1 en 2 euro.",
+      "herkomst": {
+        "catalog_id": "text-59964d4d57ac04c1",
+        "plekken": [
+          "race:pool-207",
+          "vragen/vragen_review_compleet.xlsx#Vragen!683"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "acht verschillende waarden",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Iedere munt is bekend en het rijtje afgaan levert weinig verrassing op.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "ecb.europa.eu vermeldt “acht verschillende waarden”.",
+      "explanation_en": "ecb.europa.eu gives the figure as “acht verschillende waarden”."
+    },
+    {
+      "id": "oud-nr701",
+      "question_en": "How many denominations were in the first euro banknote series?",
+      "question_nl": "Hoeveel coupures telde de eerste reeks eurobankbiljetten?",
+      "answer": 7,
+      "unit": "coupures",
+      "category": "Economie & geld",
+      "why_uncertain": "De oude coupures opsommen is een geheugentest.",
+      "source_url": "https://en.wikipedia.org/wiki/Euro_banknotes",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De eerste reeks had zeven coupures: vijf, tien, twintig, vijftig, honderd, tweehonderd en vijfhonderd euro.",
+      "herkomst": {
+        "catalog_id": "text-6a32a3a98bb818f0",
+        "plekken": [
+          "library:acf67ae6-bbdd-52c3-8043-af6390c2c92f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!684"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven different denominations",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oude coupures opsommen is een geheugentest.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “seven different denominations”.",
+      "explanation_en": "Wikipedia gives the figure as “seven different denominations”."
+    },
+    {
+      "id": "oud-nr172",
+      "question_en": "How many countries use the CFA franc in West and Central Africa together?",
+      "question_nl": "Hoeveel landen gebruiken de CFA-frank in West- en Centraal-Afrika samen?",
+      "answer": 14,
+      "unit": "landen",
+      "category": "Economie & geld",
+      "why_uncertain": "Het ledenaantal van twee muntgebieden is specialistische lijstkennis.",
+      "source_url": "https://en.wikipedia.org/wiki/CFA_franc",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Acht West-Afrikaanse en zes Centraal-Afrikaanse landen gebruiken een CFA-frank: samen veertien.",
+      "herkomst": {
+        "catalog_id": "text-7b0494d2961bd280",
+        "plekken": [
+          "breinkrakers:bk-108",
+          "vragen/vragen_review_compleet.xlsx#Vragen!172"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "14 African countries",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het ledenaantal van twee muntgebieden is specialistische lijstkennis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “14 African countries”.",
+      "explanation_en": "Wikipedia gives the figure as “14 African countries”."
+    },
+    {
+      "id": "oud-nr181",
+      "question_en": "In what year was the first Bitcoin transaction executed?",
+      "question_nl": "In welk jaar werd de eerste Bitcoin-transactie uitgevoerd?",
+      "answer": 2009,
+      "unit": "jaar",
+      "category": "Economie & geld",
+      "why_uncertain": "Het eerste transactiejaar is voor kenners een datumfeit en voor anderen weinig verrassend.",
+      "source_url": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Op 12 januari 2009 stuurde Satoshi Nakamoto tien bitcoin naar Hal Finney: de eerste bitcointransactie.",
+      "herkomst": {
+        "catalog_id": "text-86d1e21c97cc022a",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!181"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12 January 2009",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het eerste transactiejaar is voor kenners een datumfeit en voor anderen weinig verrassend.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “12 January 2009”.",
+      "explanation_en": "Wikipedia gives the figure as “12 January 2009”."
+    },
+    {
+      "id": "oud-nr178",
+      "question_en": "What percentage is the standard VAT rate in Belgium?",
+      "question_nl": "Hoeveel procent bedraagt het standaard-btw-tarief in België?",
+      "answer": 21,
+      "unit": "procent",
+      "category": "Economie & geld",
+      "why_uncertain": "Een nationaal belastingtarief is geen interessante schatting.",
+      "source_url": "https://en.wikipedia.org/wiki/European_Union_value_added_tax",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het normale btw-tarief in België is 21 procent.",
+      "herkomst": {
+        "catalog_id": "text-8a18d0059646d9ef",
+        "plekken": [
+          "race:pool-124",
+          "vragen/vragen_review_compleet.xlsx#Vragen!178"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "21",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Een nationaal belastingtarief is geen interessante schatting.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+      },
+      "explanation_nl": "europa.eu vermeldt “21”.",
+      "explanation_en": "europa.eu gives the figure as “21”."
+    },
+    {
+      "id": "oud-nr695",
+      "question_en": "What was the value of global merchandise trade in trillions of dollars in 2023?",
+      "question_nl": "Hoeveel biljoen dollar bedroeg de wereldhandel in goederen in 2023?",
+      "answer": 26,
+      "unit": "biljoen dollar",
+      "category": "Economie & geld",
+      "why_uncertain": "Het jaartal ontbreekt en de waarde van de goederenhandel verandert jaarlijks.",
+      "source_url": "https://www.wto.org/english/res_e/statis_e/statis_e.htm",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De WTO publiceert de wereldhandel in goederen; rond de 24 tot 26 biljoen dollar per jaar.",
+      "herkomst": {
+        "catalog_id": "text-90eff84863f0279d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!678"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het jaartal ontbreekt en de waarde van de goederenhandel verandert jaarlijks.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel biljoen dollar is de jaarlijkse wereldhandel in goederen ongeveer?",
+          "question_en": "How much trillion dollars is the annual world trade in goods about?",
+          "answer": 26,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr1230",
+      "question_en": "What percentage of payments at the checkout in the Netherlands were contactless in 2025?",
+      "question_nl": "Hoeveel procent van de betalingen aan de kassa in Nederland verliep in 2025 contactloos?",
+      "answer": 78,
+      "unit": "procent",
+      "category": "Economie & geld",
+      "why_uncertain": "Je eigen betaalgewoonten geven houvast, maar niet iedereen betaalt even vaak contactloos.",
+      "source_url": "https://www.dnb.nl/betalen/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "DNB telt zowel de betaalpas als de telefoon en het horloge mee en komt uit op 78 procent. (dnb.nl)",
+      "herkomst": {
+        "catalog_id": "text-937a034195de05cd",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1142"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "78%",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Je eigen betaalgewoonten geven houvast, maar niet iedereen betaalt even vaak contactloos.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.dnb.nl/media/mjsfjw0h/betalen-aan-de-kassa-2025-def.pdf#page=4",
+        "oud": {
+          "question_nl": "Hoeveel procent van de Nederlandse betalingen verloopt contactloos of via pin volgens recente cijfers?",
+          "question_en": "How many percent of Dutch payments are made without contact or via pin according to recent figures?",
+          "answer": 80,
+          "unit": "",
+          "evidence_nl": "DNB publiceert het aandeel pin- en contactloze betalingen; rond de 80 procent."
+        }
+      },
+      "explanation_nl": "DNB telt zowel de betaalpas als de telefoon en het horloge mee en komt uit op 78 procent. (dnb.nl)",
+      "explanation_en": "DNB includes contactless payments by card, phone and watch in the 78% share. (dnb.nl)"
+    },
+    {
+      "id": "oud-nr171",
+      "question_en": "How many individual countries does the G20 have?",
+      "question_nl": "Hoeveel individuele landen telt de G20?",
+      "answer": 19,
+      "unit": "landen",
+      "category": "Economie & geld",
+      "why_uncertain": "Deze vraag komt al elders in de vragenbank voor en levert geen nieuwe schatting op.",
+      "source_url": "https://www.consilium.europa.eu/en/policies/g20/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De G20 telt negentien landen, plus de EU en sinds 2023 de Afrikaanse Unie. Bijna-duplicaat van vraag 174.",
+      "herkomst": {
+        "catalog_id": "text-aeb820d043d5338b",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!171"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "19 sovereign countries",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "dubbel met oud_37_overig.json/oud-401500a635735605",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/G20"
+      },
+      "explanation_nl": "Wikipedia vermeldt “19 sovereign countries”.",
+      "explanation_en": "Wikipedia gives the figure as “19 sovereign countries”."
+    },
+    {
+      "id": "oud-nr173",
+      "question_en": "In how many EU countries did euro notes and coins enter circulation in 2002?",
+      "question_nl": "In hoeveel EU-landen kwamen in 2002 eurobiljetten en euromunten in omloop?",
+      "answer": 12,
+      "unit": "landen",
+      "category": "Economie & geld",
+      "why_uncertain": "Het aantal deelnemende landen is lijstkennis en de oude Engelse zin verwart de twee invoeringsmomenten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Euro",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Op 1 januari 2002 kwamen eurobiljetten en -munten in omloop in twaalf landen.",
+      "herkomst": {
+        "catalog_id": "text-aecb8599ef1d7b40",
+        "plekken": [
+          "race:pool-212",
+          "vragen/vragen_review_compleet.xlsx#Vragen!173"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "twaalf landen",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het aantal deelnemende landen is lijstkennis en de oude Engelse zin verwart de twee invoeringsmomenten.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel landen hadden de euro als officiële munt bij de introductie van contant eurogeld?",
+          "question_en": "How many countries had the euro as their official currency when it was introduced?",
+          "answer": 12,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "nl.wikipedia.org vermeldt “twaalf landen”.",
+      "explanation_en": "nl.wikipedia.org gives the figure as “twaalf landen”."
+    },
+    {
+      "id": "oud-nr698",
+      "question_en": "How many EU member states used the euro in 2025?",
+      "question_nl": "Hoeveel EU-lidstaten gebruikten de euro in 2025?",
+      "answer": 20,
+      "unit": "landen",
+      "category": "Economie & geld",
+      "why_uncertain": "Een historisch ledenaantal vraagt om lijstkennis zonder schatplezier.",
+      "source_url": "https://nl.wikipedia.org/wiki/Eurozone",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In 2025 gebruikten 20 van de 27 EU-lidstaten de euro; Bulgarije volgde op 1 januari 2026.",
+      "herkomst": {
+        "catalog_id": "text-b557a1e9219e5a19",
+        "plekken": [
+          "breinkrakers:bk-173",
+          "race:pool-221",
+          "vragen/vragen_review_compleet.xlsx#Vragen!681"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Een historisch ledenaantal vraagt om lijstkennis zonder schatplezier.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel EU-lidstaten gebruikten de euro in 2025?",
+          "question_en": "How many countries use the euro as an official currency?",
+          "answer": 20,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr176",
+      "question_en": "How many members does the G7 have?",
+      "question_nl": "Hoeveel leden heeft de G7?",
+      "answer": 7,
+      "unit": "landen",
+      "category": "Economie & geld",
+      "why_uncertain": "Deze vraag komt al elders in de vragenbank voor en levert geen nieuwe schatting op.",
+      "source_url": "https://www.g7italy.it/en/about-g7/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The Group of Seven (G7) is an informal forum that brings together Italy, Canada, France, Germany, Japan, the United Kingdom, and the United States of America.",
+      "herkomst": {
+        "catalog_id": "text-b6efadf749008d7d",
+        "plekken": [
+          "race:pool-099",
+          "vragen/vragen_review_compleet.xlsx#Vragen!176"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven Member States",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "dubbel met oud_52_economie_geld.json/oud-nr699",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "g7italy.it vermeldt “seven Member States”.",
+      "explanation_en": "g7italy.it gives the figure as “seven Member States”."
+    },
+    {
+      "id": "oud-nr702",
+      "question_en": "How many different euro coins are there?",
+      "question_nl": "Hoeveel verschillende euromunten zijn er?",
+      "answer": 8,
+      "unit": "muntwaarden",
+      "category": "Economie & geld",
+      "why_uncertain": "Deze vraag komt al elders in de vragenbank voor en levert geen nieuwe schatting op.",
+      "source_url": "https://en.wikipedia.org/wiki/Euro_coins",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Er zijn acht munten: 1, 2, 5, 10, 20 en 50 cent plus 1 en 2 euro.",
+      "herkomst": {
+        "catalog_id": "text-c029cbd6e79b2f62",
+        "plekken": [
+          "breinkrakers:bk-133",
+          "vragen/vragen_review_compleet.xlsx#Vragen!685"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "eight denominations",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "dubbel met oud_52_economie_geld.json/oud-nr700",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “eight denominations”.",
+      "explanation_en": "Wikipedia gives the figure as “eight denominations”."
+    },
+    {
+      "id": "oud-nr169",
+      "question_en": "How many EU countries introduced the euro at the start of the euro in 1999?",
+      "question_nl": "Hoeveel EU-landen voerden de euro in bij de start van de euro in 1999?",
+      "answer": 11,
+      "unit": "landen",
+      "category": "Economie & geld",
+      "why_uncertain": "Dit is opnieuw een landenlijst met een andere peildatum.",
+      "source_url": "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro_en",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Elf landen voerden de euro in 1999 in. Het opgegeven 21 is het aantal eurolanden van nu, niet dat bij de start.",
+      "herkomst": {
+        "catalog_id": "text-c1c2adff0bf84e1c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!169"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was 21. Elf landen voerden de euro in 1999 in."
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "11 Member States initially participating",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Dit is opnieuw een landenlijst met een andere peildatum.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.ecb.europa.eu/ecb/history-arts-culture/history/emu/html/index.en.html"
+      },
+      "explanation_nl": "ecb.europa.eu vermeldt “11 Member States initially participating”.",
+      "explanation_en": "ecb.europa.eu gives the figure as “11 Member States initially participating”."
+    },
+    {
+      "id": "oud-nr696",
+      "question_en": "How many cents make up one euro?",
+      "question_nl": "Hoeveel cent zit er in één euro?",
+      "answer": 100,
+      "unit": "cent",
+      "category": "Economie & geld",
+      "why_uncertain": "De definitie van een cent laat geen ruimte voor een schatting.",
+      "source_url": "https://en.wikipedia.org/wiki/Euro",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Eén euro is verdeeld in honderd cent.",
+      "herkomst": {
+        "catalog_id": "text-cbf7b51c4558856f",
+        "plekken": [
+          "library:3fce7b0b-7372-5673-9da6-97901dd9a1dd",
+          "vragen/vragen_review_compleet.xlsx#Vragen!679"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "100 cent",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De definitie van een cent laat geen ruimte voor een schatting.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “100 cent”.",
+      "explanation_en": "Wikipedia gives the figure as “100 cent”."
+    },
+    {
+      "id": "oud-q698",
+      "question_en": "How many EU member states used the euro in 2026?",
+      "question_nl": "Hoeveel EU-lidstaten gebruiken de euro (2026)?",
+      "answer": 21,
+      "unit": "landen",
+      "category": "Economie & geld",
+      "why_uncertain": "De uitkomst is een ledenaantal dat bij elke uitbreiding verandert.",
+      "source_url": "https://nl.wikipedia.org/wiki/Eurozone",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Sinds Bulgarije op 1 januari 2026 overstapte, gebruiken 21 van de 27 EU-lidstaten de euro.",
+      "herkomst": {
+        "catalog_id": "text-d7b4d548ba284311",
+        "plekken": [
+          "library:433f451b-b85e-5a65-b16a-700c5cb0af9e"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "21st member of the euro area",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De uitkomst is een ledenaantal dat bij elke uitbreiding verandert.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.ecb.europa.eu/press/annual-reports-financial-statements/annual/html/ecb.ar2025~b7f898b33d.en.html"
+      },
+      "explanation_nl": "ecb.europa.eu vermeldt “21st member of the euro area”.",
+      "explanation_en": "ecb.europa.eu gives the figure as “21st member of the euro area”."
+    },
+    {
+      "id": "oud-nr175",
+      "question_en": "How many countries belong to the G20?",
+      "question_nl": "Hoeveel landen zijn lid van de G20?",
+      "answer": 19,
+      "unit": "landen",
+      "category": "Economie & geld",
+      "why_uncertain": "Deze vraag komt al elders in de vragenbank voor en levert geen nieuwe schatting op.",
+      "source_url": "https://en.wikipedia.org/wiki/G20",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De G20 bestaat uit negentien landen plus de Europese Unie en de Afrikaanse Unie.",
+      "herkomst": {
+        "catalog_id": "text-e5eef93af4a23f5b",
+        "plekken": [
+          "library:26e9a5da-2291-576d-aeff-806a59d835fc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!175"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "19 sovereign countries",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "dubbel met oud_37_overig.json/oud-401500a635735605",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “19 sovereign countries”.",
+      "explanation_en": "Wikipedia gives the figure as “19 sovereign countries”."
+    },
+    {
+      "id": "oud-nr697",
+      "question_en": "How many cents are in one US dollar?",
+      "question_nl": "Hoeveel cent zitten er in één Amerikaanse dollar?",
+      "answer": 100,
+      "unit": "dollarcent",
+      "category": "Economie & geld",
+      "why_uncertain": "De eenheid verraadt de uitkomst en de oorspronkelijke bron gaat over Canada.",
+      "source_url": "https://nl.wikipedia.org/wiki/Canadese_dollar",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De dollar wordt onderverdeeld in 100 cent.",
+      "herkomst": {
+        "catalog_id": "text-e697b69b6a8c8ede",
+        "plekken": [
+          "breinkrakers:bk-199",
+          "breinkrakers:bk-25",
+          "race:pool-268",
+          "vragen/vragen_review_compleet.xlsx#Vragen!680"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "100 pennies",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De eenheid verraadt de uitkomst en de oorspronkelijke bron gaat over Canada.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://kids.usmint.gov/about-the-mint/dollar",
+        "oud": {
+          "question_nl": "Hoeveel dollarcent zit er in één Amerikaanse dollar?",
+          "question_en": "How much dollar cents is in one American dollar?",
+          "answer": 100,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "kids.usmint.gov vermeldt “100 pennies”.",
+      "explanation_en": "kids.usmint.gov gives the figure as “100 pennies”."
+    }
+  ]
+}

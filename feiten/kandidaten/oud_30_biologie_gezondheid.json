@@ -1,0 +1,901 @@
+{
+  "theme": "Biologie & gezondheid",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 30 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr108",
+      "question_en": "How many bones does an adult human have?",
+      "question_nl": "Hoeveel botten heeft een volwassen mens?",
+      "answer": 206,
+      "unit": "botten",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Tijdens de groei vergroeien sommige botten.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_bones_of_the_human_skeleton",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gebruikelijke telling voor volwassenen is 206 botten.",
+      "herkomst": {
+        "catalog_id": "text-71eabb20b00a0a45",
+        "plekken": [
+          "library:c56fd471-9647-54e5-b15f-9c850bb0eeb7",
+          "vragen/vragen_review_compleet.xlsx#Vragen!108"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "206 bones",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De gebruikelijke telling voor volwassenen is 206 botten. (en.wikipedia.org)",
+      "explanation_en": "The usual adult count is 206 bones. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr106",
+      "question_en": "How many blood groups are in the ABO system?",
+      "question_nl": "Hoeveel bloedgroepen kent het ABO-systeem?",
+      "answer": 4,
+      "unit": "bloedgroepen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De resusfactor wordt vaak meegeteld.",
+      "source_url": "https://www.nhs.uk/conditions/blood-groups/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het ABO-systeem onderscheidt vier groepen, A, B, AB en O.",
+      "herkomst": {
+        "catalog_id": "text-764c59e8f8d97db6",
+        "plekken": [
+          "library:b0954bdb-42b0-597f-ab1d-3e08f5fe039c",
+          "race:pool-016",
+          "vragen/vragen_review_compleet.xlsx#Vragen!106"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "4 main blood groups",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: De telling volgt uit een indeling die je uit je hoofd moet kennen. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many blood types does the ABO system know?",
+          "question_nl": "Hoeveel bloedgroepen kent het ABO-systeem?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Het ABO-systeem onderscheidt vier groepen, A, B, AB en O. (nhs.uk)",
+      "explanation_en": "The ABO system has four groups, A, B, AB and O. (nhs.uk)"
+    },
+    {
+      "id": "oud-nr608",
+      "question_en": "How many pairs of cranial nerves do humans normally have?",
+      "question_nl": "Hoeveel paar hersenzenuwen heeft een mens?",
+      "answer": 12,
+      "unit": "paren",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De zenuwen hebben uiteenlopende functies.",
+      "source_url": "https://en.wikipedia.org/wiki/Cranial_nerves",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De gangbare indeling telt twaalf paar hersenzenuwen.",
+      "herkomst": {
+        "catalog_id": "text-7e8c430cc0979c48",
+        "plekken": [
+          "connection:a6117260-63fb-5374-a71b-5e876c5622bc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!599"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12 pairs of nerves",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De gangbare indeling telt twaalf paar hersenzenuwen. (en.wikipedia.org)",
+      "explanation_en": "The standard classification includes twelve pairs of cranial nerves. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr114",
+      "question_en": "How many hairs does a person have on their head on average?",
+      "question_nl": "Hoeveel haren heeft een mens gemiddeld op zijn hoofd?",
+      "answer": 100000,
+      "unit": "haren",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De haardichtheid verschilt per persoon.",
+      "source_url": "https://en.wikipedia.org/wiki/Hair_follicle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een hoofd draagt gemiddeld ongeveer 100.000 haarzakjes.",
+      "herkomst": {
+        "catalog_id": "text-89625952178a095e",
+        "plekken": [
+          "library:48f6a706-3b3a-50bd-b059-c0ed303f6816",
+          "race:pool-191",
+          "vragen/vragen_review_compleet.xlsx#Vragen!114"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De ronde waarde 100.000 geldt in de geraadpleegde tekst voor één haarkleur.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De ronde waarde 100.000 geldt in de geraadpleegde tekst voor één haarkleur. (en.wikipedia.org)",
+      "explanation_en": "The round figure of 100,000 refers to one hair colour. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr603",
+      "question_en": "How many bones are in one human foot and ankle?",
+      "question_nl": "Hoeveel botten zitten er in één menselijke voet en enkel?",
+      "answer": 26,
+      "unit": "botten",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Veel botjes liggen dicht bij elkaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Foot",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De voet en enkel omvatten samen 26 botten.",
+      "herkomst": {
+        "catalog_id": "text-89da0a1f5ec3d1c9",
+        "plekken": [
+          "library:7fba9913-d191-5436-b429-2a2011ac848e",
+          "race:pool-258",
+          "vragen/vragen_review_compleet.xlsx#Vragen!594"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "26 bones",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De voet en enkel omvatten samen 26 botten. (en.wikipedia.org)",
+      "explanation_en": "The foot and ankle contain 26 bones. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr606",
+      "question_en": "How many liters of blood is flowing through an adult body?",
+      "question_nl": "Hoeveel liter bloed heeft een volwassen mens ongeveer?",
+      "answer": 5,
+      "unit": "liter",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Bloedvolume verschilt met lichaamsgrootte.",
+      "source_url": "https://nl.wikipedia.org/wiki/Bloed",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een volwassen man heeft gemiddeld 5 tot 6 liter bloed, een volwassen vrouw 4 tot 5 liter.",
+      "herkomst": {
+        "catalog_id": "text-8c3c375068b550c9",
+        "plekken": [
+          "race:pool-274",
+          "vragen/vragen_review_compleet.xlsx#Vragen!597"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "ongeveer vijf liter",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Vijf liter is een te grove schatting.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Vijf liter is een te grove schatting. (nl.wikipedia.org)",
+      "explanation_en": "Five litres is a coarse estimate. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr115",
+      "question_en": "How many valves does the human heart have?",
+      "question_nl": "Hoeveel hartkleppen heeft het menselijk hart?",
+      "answer": 4,
+      "unit": "kleppen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De kleppen liggen zowel binnen als bij de uitgang van het hart.",
+      "source_url": "https://en.wikipedia.org/wiki/Heart_valve",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De vier kleppen sturen het bloed in de juiste richting.",
+      "herkomst": {
+        "catalog_id": "text-9d53923fae1d7e7f",
+        "plekken": [
+          "race:pool-020",
+          "vragen/vragen_review_compleet.xlsx#Vragen!115"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four valves",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De vier kleppen sturen het bloed in de juiste richting. (en.wikipedia.org)",
+      "explanation_en": "Four valves keep blood moving in the right direction. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr124",
+      "question_en": "What year was the first test tube baby born?",
+      "question_nl": "In welk jaar werd de eerste reageerbuisbaby geboren?",
+      "answer": 1978,
+      "unit": "jaar",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De eerste geboorte volgde na jaren onderzoek.",
+      "source_url": "https://www.hfea.gov.uk/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Louise Brown werd in 1978 geboren.",
+      "herkomst": {
+        "catalog_id": "text-ab32c86fe90d4f93",
+        "plekken": [
+          "race:pool-046",
+          "vragen/vragen_review_compleet.xlsx#Vragen!124"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "First person conceived by IVF (born 1978)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Louise_Brown",
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn gezet onder reageerbuisbaby.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        }
+      },
+      "explanation_nl": "Louise Brown werd in 1978 geboren. (en.wikipedia.org)",
+      "explanation_en": "Louise Brown was born in 1978. (en.wikipedia.org)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr111",
+      "question_en": "How many chromosomes does a typical mature human egg cell contain?",
+      "question_nl": "Hoeveel chromosomen bevat een normale rijpe menselijke eicel?",
+      "answer": 23,
+      "unit": "chromosomen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Een eicel verschilt van een gewone lichaamscel.",
+      "source_url": "https://en.wikipedia.org/wiki/Egg_cell",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een normale rijpe menselijke eicel bevat 23 chromosomen.",
+      "herkomst": {
+        "catalog_id": "text-acc31dc99db93f67",
+        "plekken": [
+          "library:0aad8655-8d55-51dc-99b3-ff4e4581f8ab",
+          "vragen/vragen_review_compleet.xlsx#Vragen!111"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De gevonden 23 paren betreffen lichaamscellen en bevestigen het gevraagde aantal niet rechtstreeks.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De gevonden 23 paren betreffen lichaamscellen en bevestigen het gevraagde aantal niet rechtstreeks. (en.wikipedia.org)",
+      "explanation_en": "The 23 pairs refer to body cells and do not directly verify the egg cell count. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr613",
+      "question_en": "In what year did physician James Blundell successfully transfuse human blood?",
+      "question_nl": "In welk jaar voerde arts James Blundell een succesvolle transfusie met menselijk bloed uit?",
+      "answer": 1818,
+      "unit": "jaar",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Vroege experimenten gebruikten ook dierlijk bloed.",
+      "source_url": "https://en.wikipedia.org/wiki/Blood_transfusion",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "James Blundell voerde in 1818 een succesvolle transfusie met menselijk bloed uit.",
+      "herkomst": {
+        "catalog_id": "text-acc717ba17866bba",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!604"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "successfully transfused human blood in 1818",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What year was the first blood transfusion successfully performed?",
+          "question_nl": "In welk jaar werd de eerste bloedtransfusie met succes uitgevoerd?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "James Blundell voerde in 1818 een succesvolle transfusie met menselijk bloed uit. (en.wikipedia.org)",
+      "explanation_en": "James Blundell successfully transfused human blood in 1818. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr120",
+      "question_en": "How many pairs of ribs does a human have?",
+      "question_nl": "Hoeveel paar ribben heeft een mens?",
+      "answer": 12,
+      "unit": "paren",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Niet alle ribben sluiten direct op het borstbeen aan.",
+      "source_url": "https://en.wikipedia.org/wiki/Rib_cage",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De borstkas telt normaal twaalf paar ribben.",
+      "herkomst": {
+        "catalog_id": "text-acdbea1613f4bee6",
+        "plekken": [
+          "library:682fe651-6940-5a7d-a329-b2775eafbd6e",
+          "race:pool-163",
+          "vragen/vragen_review_compleet.xlsx#Vragen!120"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "12 pairs of ribs",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many pairs of ribs does a person have normal?",
+          "question_nl": "Hoeveel paar ribben heeft een mens normaal?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter gemaakt. Let op: dit is een weetvraag (je weet 12 of je gokt), net als de atoomnummers. Wil je die soort niet, keur hem dan af.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-16T21:54:45Z",
+        "aanpassing": "'normaal' weggehaald"
+      },
+      "explanation_nl": "De borstkas telt normaal twaalf paar ribben. (en.wikipedia.org)",
+      "explanation_en": "A typical rib cage has twelve pairs of ribs. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel paar ribben heeft een mens normaal?",
+        "en": "How many pairs of ribs does a human normally have?",
+        "herschreven_op": "2026-12-16T21:54:45Z"
+      }
+    },
+    {
+      "id": "oud-nr402",
+      "question_en": "How many times does a human heart beat on average in one day (at rest)?",
+      "question_nl": "Hoeveel keer klopt een menselijk hart gemiddeld op één dag (bij rust)?",
+      "answer": 100800,
+      "unit": "hartslagen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De hartslag varieert door de dag heen.",
+      "source_url": "https://en.wikipedia.org/wiki/Heart_rate",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zeventig slagen per minuut maal 1440 minuten is 100.800 slagen per dag. De oude bron wees naar de lichtsnelheid bij NIST.",
+      "herkomst": {
+        "catalog_id": "text-af02d67eeb34318f",
+        "plekken": [
+          "breinkrakers:bk-149",
+          "vragen/vragen_review_compleet.xlsx#Vragen!396"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "100.800 lijkt een berekend dagtotaal en staat niet in de bron.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "100.800 lijkt een berekend dagtotaal en staat niet in de bron. (en.wikipedia.org)",
+      "explanation_en": "The figure of 100,800 appears calculated and is absent from the source. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr121",
+      "question_en": "How many taste buds does a human tongue have about?",
+      "question_nl": "Hoeveel smaakpapillen heeft een menselijke tong ongeveer?",
+      "answer": 10000,
+      "unit": "smaakknoppen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Het aantal verandert met de leeftijd.",
+      "source_url": "https://www.nidcd.nih.gov/health/taste-disorders",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "At birth, you have about 10,000 taste buds, but after age 50, you may start to lose them.",
+      "herkomst": {
+        "catalog_id": "text-b2de354058808b83",
+        "plekken": [
+          "breinkrakers:bk-194",
+          "race:pool-181",
+          "vragen/vragen_review_compleet.xlsx#Vragen!121"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "about 10,000 taste buds",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De ronde schatting van 10.000 betreft smaakknoppen bij de geboorte.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De ronde schatting van 10.000 betreft smaakknoppen bij de geboorte. (nidcd.nih.gov)",
+      "explanation_en": "The estimate of 10,000 concerns taste buds at birth. (nidcd.nih.gov)"
+    },
+    {
+      "id": "oud-nr110",
+      "question_en": "How many centimeters do the small and large intestine measure together, fully extended?",
+      "question_nl": "Hoeveel centimeter meten de dunne en dikke darm samen, volledig uitgestrekt?",
+      "answer": 750,
+      "unit": "centimeter",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De gemeten lengte hangt af van de spierspanning.",
+      "source_url": "https://en.wikipedia.org/wiki/Human_gastrointestinal_tract",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De dunne darm is bij een volwassene zes tot zeven meter lang en de dikke darm ongeveer anderhalve meter: samen ruwweg 750 centimeter.",
+      "herkomst": {
+        "catalog_id": "text-b3825f8455bbf3b3",
+        "plekken": [
+          "race:pool-007",
+          "vragen/vragen_review_compleet.xlsx#Vragen!110"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Een gezamenlijke lengte van 750 cm is niet bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een gezamenlijke lengte van 750 cm is niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "A combined length of 750 cm could not be verified. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr616",
+      "question_en": "How many different bases make up DNA?",
+      "question_nl": "Uit hoeveel verschillende basen bestaat DNA?",
+      "answer": 4,
+      "unit": "basen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De lange DNA-code bestaat uit een klein alfabet.",
+      "source_url": "https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "DNA gebruikt vier basen, A, C, G en T.",
+      "herkomst": {
+        "catalog_id": "text-ba9bc50a24561c3f",
+        "plekken": [
+          "library:e7f38802-c8a4-5ed8-81af-c72d1eedd590",
+          "vragen/vragen_review_compleet.xlsx#Vragen!607"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four types of nitrogen bases",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Dit is een biologisch schoolboekfeit zonder aanknopingspunt voor een schatting. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "DNA gebruikt vier basen, A, C, G en T. (genome.gov)",
+      "explanation_en": "DNA uses four bases, A, C, G and T. (genome.gov)"
+    },
+    {
+      "id": "oud-nr119",
+      "question_en": "How many milliliters of saliva does a human produce on average a day?",
+      "question_nl": "Hoeveel milliliter speeksel produceert een mens gemiddeld per dag?",
+      "answer": 1200,
+      "unit": "milliliter",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De productie verandert bij eten en slapen.",
+      "source_url": "https://en.wikipedia.org/wiki/Saliva",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De speekselklieren maken samen per dag tussen de 0,5 en 1,5 liter speeksel.",
+      "herkomst": {
+        "catalog_id": "text-bb8998d5e7b02b4f",
+        "plekken": [
+          "race:pool-026",
+          "vragen/vragen_review_compleet.xlsx#Vragen!119"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Een gemiddelde van 1.200 ml per dag is niet bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een gemiddelde van 1.200 ml per dag is niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "A daily average of 1,200 ml could not be verified. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr107",
+      "question_en": "How many bones does one human hand contain including the wrist?",
+      "question_nl": "Hoeveel botten bevat één menselijke hand inclusief de pols?",
+      "answer": 27,
+      "unit": "botten",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De pols bevat veel kleine botjes.",
+      "source_url": "https://en.wikipedia.org/wiki/Hand",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De standaardtelling geeft 27 botten zonder variabele sesambeentjes.",
+      "herkomst": {
+        "catalog_id": "text-c5cceda57981ce9a",
+        "plekken": [
+          "connection:ea602197-7b4f-5313-b078-15b90e066266",
+          "race:pool-223",
+          "vragen/vragen_review_compleet.xlsx#Vragen!107"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Each human hand has 27 bones",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De standaardtelling geeft 27 botten zonder variabele sesambeentjes. (en.wikipedia.org)",
+      "explanation_en": "The standard count is 27 bones excluding variable sesamoid bones. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr614",
+      "question_en": "In what year did Wilhelm Röntgen discover X-rays?",
+      "question_nl": "In welk jaar ontdekte Wilhelm Röntgen de röntgenstraling?",
+      "answer": 1895,
+      "unit": "jaar",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Ontdekking en medisch gebruik volgden kort op elkaar.",
+      "source_url": "https://www.nobelprize.org/prizes/physics/1901/rontgen/facts/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Wilhelm Röntgen ontdekte de straling in 1895.",
+      "herkomst": {
+        "catalog_id": "text-c62df53885395121",
+        "plekken": [
+          "race:pool-158",
+          "vragen/vragen_review_compleet.xlsx#Vragen!605"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "X-rays were discovered in 1895",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What year was the first X-ray taken?",
+          "question_nl": "In welk jaar werd de eerste röntgenfoto gemaakt?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/X-ray",
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "ja goed of stippellijn?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed zo, geen stippellijn nodig: iedereen kent een röntgenfoto.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "ja goed of stippellijn?",
+            "labels": []
+          }
+        }
+      },
+      "explanation_nl": "Wilhelm Röntgen ontdekte de straling in 1895. (en.wikipedia.org)",
+      "explanation_en": "Wilhelm Röntgen discovered X-rays in 1895. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-q128",
+      "question_en": "How many kilometres long are all an adult's blood vessels combined?",
+      "question_nl": "Hoeveel kilometer lang zijn alle bloedvaten van een volwassene samen?",
+      "answer": 96600,
+      "unit": "kilometer",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De totale lengte hangt sterk af van de kleinste vaten.",
+      "source_url": "https://en.wikipedia.org/wiki/Circulatory_system",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Volgens een veelgebruikte schatting zijn alle bloedvaten van een volwassene samen zo’n 60.000 mijl lang, ongeveer 96.600 kilometer.",
+      "herkomst": {
+        "catalog_id": "text-c9f251be03fe7b49",
+        "plekken": [
+          "library:e3c17540-3be0-5394-8a09-dd62b4997a4e"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het precieze totaal van 96.600 km ontbreekt.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het precieze totaal van 96.600 km ontbreekt. (en.wikipedia.org)",
+      "explanation_en": "The precise figure of 96,600 km is absent. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr127",
+      "question_en": "In what year was the first gapless human genome sequence published?",
+      "question_nl": "In welk jaar verscheen de eerste volledige menselijke genoomsequentie zonder ontbrekende stukken?",
+      "answer": 2022,
+      "unit": "jaar",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De eerste publicaties bevatten nog gaten.",
+      "source_url": "https://www.genome.gov/human-genome-project/Completion-FAQ",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In 2003 bleven gaten over en in 2022 volgde de eerste volledige sequentie.",
+      "herkomst": {
+        "catalog_id": "text-ca418f61c46872d9",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!127"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "On March 31, 2022",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the first complete sequence of the human genome published?",
+          "question_nl": "In welk jaar werd de eerste volledige sequentie van het menselijke genoom gepubliceerd?",
+          "answer": 2003,
+          "unit": ""
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "In 2003 bleven gaten over en in 2022 volgde de eerste volledige sequentie. (genome.gov)",
+      "explanation_en": "Gaps remained in 2003 and the first complete sequence followed in 2022. (genome.gov)"
+    },
+    {
+      "id": "oud-nr1",
+      "question_en": "How many chromosomes does an ordinary onion have Allium cepa in a body cell?",
+      "question_nl": "Hoeveel chromosomen heeft een gewone ui Allium cepa in een lichaamscel?",
+      "answer": 16,
+      "unit": "chromosomen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Verwante uiensoorten zijn makkelijk te verwarren.",
+      "source_url": "https://en.wikipedia.org/wiki/Onion",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Allium cepa is diploid met 2n = 16 chromosomen.",
+      "herkomst": {
+        "catalog_id": "text-d05c5e4bdbf04284",
+        "plekken": [
+          "breinkrakers:bk-38",
+          "race:pool-004",
+          "vragen/vragen_review_compleet.xlsx#Vragen!2"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De gevonden zestien gelden voor een andere uiensoort.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De gevonden zestien gelden voor een andere uiensoort. (en.wikipedia.org)",
+      "explanation_en": "The count of sixteen was found for a different onion species. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr113",
+      "question_en": "How many chromosome pairs does a human have?",
+      "question_nl": "Hoeveel chromosomenparen heeft een mens?",
+      "answer": 23,
+      "unit": "paren",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Chromosomen en paren worden vaak verwisseld.",
+      "source_url": "https://www.genome.gov/genetics-glossary/Chromosome",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een mens heeft normaal 23 paar chromosomen, samen 46.",
+      "herkomst": {
+        "catalog_id": "text-d3bf947824bff903",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!113"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "23 pairs of chromosomes",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit is een biologisch schoolboekfeit zonder aanknopingspunt voor een schatting. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Een mens heeft normaal 23 paar chromosomen, samen 46. (genome.gov)",
+      "explanation_en": "Humans normally have 23 pairs, making 46 chromosomes. (genome.gov)"
+    },
+    {
+      "id": "oud-nr1582",
+      "question_en": "How many carpal bones are in one typical adult human wrist?",
+      "question_nl": "Hoeveel handwortelbeentjes heeft één pols van een gewone volwassen mens?",
+      "answer": 8,
+      "unit": "botten",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De pols lijkt één enkel gewricht.",
+      "source_url": "https://en.wikipedia.org/wiki/Carpal_bones",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De handwortel bestaat uit acht botjes.",
+      "herkomst": {
+        "catalog_id": "text-d50a3a994148dd19",
+        "plekken": [
+          "library:9986f148-9c57-528b-bffb-e9fe68a24578",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1425"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Eight bones that make up the wrist",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De handwortel bestaat uit acht botjes. (en.wikipedia.org)",
+      "explanation_en": "Eight carpal bones make up the wrist. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr610",
+      "question_en": "How many ribs does a human body have in total?",
+      "question_nl": "Hoeveel ribben heeft een menselijk lichaam in totaal?",
+      "answer": 24,
+      "unit": "ribben",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Sommige ribben zitten aan de voorkant los.",
+      "source_url": "https://en.wikipedia.org/wiki/Rib_cage",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De normale telling is 24 ribben in twaalf paren.",
+      "herkomst": {
+        "catalog_id": "text-f260269e9c63fbf5",
+        "plekken": [
+          "race:pool-099",
+          "vragen/vragen_review_compleet.xlsx#Vragen!601"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "24 (12 pairs)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true
+      },
+      "explanation_nl": "De normale telling is 24 ribben in twaalf paren. (en.wikipedia.org)",
+      "explanation_en": "The usual count is 24 ribs in twelve pairs. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr609",
+      "question_en": "How much of the human body is about water?",
+      "question_nl": "Hoeveel procent van het menselijk lichaam bestaat ongeveer uit water?",
+      "answer": 60,
+      "unit": "procent",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Het wateraandeel wisselt met leeftijd en lichaamsbouw.",
+      "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/water-you-water-and-human-body",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Up to 60% of the human adult body is water.",
+      "herkomst": {
+        "catalog_id": "text-fe5ddd01ba5648c6",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!600"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Up to 60%",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron geeft een ronde bovengrens van zestig procent voor volwassenen.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron geeft een ronde bovengrens van zestig procent voor volwassenen. (usgs.gov)",
+      "explanation_en": "The source gives a round upper bound of sixty percent for adults. (usgs.gov)"
+    }
+  ]
+}

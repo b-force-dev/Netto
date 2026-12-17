@@ -1,0 +1,1066 @@
+{
+  "theme": "Sport",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 17 (uit docs/audit/content_catalog.json); gecontroleerd op bron, formulering en spelplezier.",
+  "questions": [
+    {
+      "id": "oud-nr1397",
+      "question_en": "How many points does a touchdown get in American football (with extra point)?",
+      "question_nl": "Hoeveel punten levert een touchdown op in American football (met extra point)?",
+      "answer": 7,
+      "unit": "punten",
+      "category": "Sport",
+      "why_uncertain": "Een extra point maakt dit een optelsom van twee Amerikaanse spelregels.",
+      "source_url": "https://en.wikipedia.org/wiki/Touchdown",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een touchdown levert zes punten op, met het extra point zeven. De oude bron ging over American Idol.",
+      "herkomst": {
+        "catalog_id": "text-a4ad402c3888ea72",
+        "plekken": [
+          "breinkrakers:bk-99",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1300"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Een extra point maakt dit een optelsom van twee Amerikaanse spelregels.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr79",
+      "question_en": "How many players per team are on the field at baseball?",
+      "question_nl": "Hoeveel spelers staan er per team op het veld bij honkbal?",
+      "answer": 9,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "Het aantal hangt af van de rol van de slagploeg en de veldploeg.",
+      "source_url": "https://www.mlb.com/glossary/rules",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een honkbalteam heeft negen spelers in het veld.",
+      "herkomst": {
+        "catalog_id": "text-a6d8e37eee52dd9d",
+        "plekken": [
+          "connection:3e75ab30-4718-5348-9475-c7b44d8f748c",
+          "race:pool-088",
+          "vragen/vragen_review_compleet.xlsx#Vragen!79"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het aantal hangt af van de rol van de slagploeg en de veldploeg.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (mlb.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (mlb.com)"
+    },
+    {
+      "id": "oud-nr1388",
+      "question_en": "How many minutes of official playing time has an NBA game?",
+      "question_nl": "Hoeveel minuten officiële speeltijd heeft een NBA-wedstrijd?",
+      "answer": 48,
+      "unit": "minuten",
+      "category": "Sport",
+      "why_uncertain": "De duur van een NBA-kwart moet je kennen.",
+      "source_url": "https://official.nba.com/rulebook/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Zelfde vraag als 1384; een van beide kan weg.",
+      "herkomst": {
+        "catalog_id": "text-a7d758e7f5a8f6f2",
+        "plekken": [
+          "breinkrakers:bk-18",
+          "breinkrakers:bk-30",
+          "breinkrakers:bk-69",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1292"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Dezelfde spelregel komt al voor in pakket 15 en 16.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (official.nba.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (official.nba.com)"
+    },
+    {
+      "id": "oud-nr1404",
+      "question_en": "How many players per team are on the field in hockey?",
+      "question_nl": "Hoeveel spelers staan per team op het veld bij veldhockey?",
+      "answer": 11,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De teamgrootte is een vaste hockeyregel.",
+      "source_url": "https://en.wikipedia.org/wiki/Field_hockey",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een volledig veldhockeyteam heeft elf spelers inclusief de keeper.",
+      "herkomst": {
+        "catalog_id": "text-a88d67f062088b41",
+        "plekken": [
+          "library:863f0da8-2baf-58d0-9179-67cb0e64c69c",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1306"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "eleven players",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De teamgrootte is een vaste hockeyregel.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Bij veldhockey spelen elf spelers per ploeg. (en.wikipedia.org)",
+      "explanation_en": "A field hockey team fields eleven players. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1407",
+      "question_en": "How many players per basketball team are on the field at once?",
+      "question_nl": "Hoeveel spelers staan er per basketbalteam tegelijk op het veld?",
+      "answer": 5,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De vaste opstelling laat nauwelijks schatruimte.",
+      "source_url": "https://en.wikipedia.org/wiki/Basketball",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Vijf spelers per team tegelijk op het veld. Dubbel met vraag 504.",
+      "herkomst": {
+        "catalog_id": "text-a9de653b7d1e3f8d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1309"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "five players each",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De vaste opstelling laat nauwelijks schatruimte.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Elke ploeg heeft vijf spelers op het veld. (en.wikipedia.org)",
+      "explanation_en": "Each side has five players on court. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1413",
+      "question_en": "How many teams played in the NBA in the 2024–25 season?",
+      "question_nl": "Hoeveel teams speelden in de NBA in het seizoen 2024–25?",
+      "answer": 30,
+      "unit": "teams",
+      "category": "Sport",
+      "why_uncertain": "De competitie-indeling is een Amerikaans sportweetje.",
+      "source_url": "https://en.wikipedia.org/wiki/2024%E2%80%9325_NBA_season",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De NBA telde in 2024–25 dertig teams.",
+      "herkomst": {
+        "catalog_id": "text-adbefc5fa568c840",
+        "plekken": [
+          "connection:11d9b0bf-359c-5cf0-ad9d-5ad1d63cd589",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1315"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Teams 30",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De competitie-indeling is een Amerikaans sportweetje.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "In dit seizoen speelden 30 teams mee. (en.wikipedia.org)",
+      "explanation_en": "The season featured 30 teams. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1373",
+      "question_en": "How many kilometres is a marathon?",
+      "question_nl": "Hoeveel kilometer lang is een marathon?",
+      "answer": 42,
+      "unit": "kilometer",
+      "category": "Sport",
+      "why_uncertain": "De vraag herhaalt dezelfde bekende loopafstand in een andere eenheid.",
+      "source_url": "https://en.wikipedia.org/wiki/Marathon",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een marathon is 42,195 kilometer lang.",
+      "herkomst": {
+        "catalog_id": "text-b01a0c173c4aa759",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1279"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "42.195 kilometres",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_15_sport.json/oud-nr1380",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De marathon is 42,195 km lang. (en.wikipedia.org)",
+      "explanation_en": "The marathon is 42.195 km long. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr500",
+      "question_en": "How many points does a successful free throw score in basketball?",
+      "question_nl": "Hoeveel punten levert een rake vrije worp bij basketbal op?",
+      "answer": 1,
+      "unit": "punten",
+      "category": "Sport",
+      "why_uncertain": "Het antwoord is de kleinste score uit de spelregels.",
+      "source_url": "https://en.wikipedia.org/wiki/Free_throw",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een rake vrije worp levert één punt op.",
+      "herkomst": {
+        "catalog_id": "text-b542ff7dfeef860a",
+        "plekken": [
+          "connection:70d0cf34-812d-58d5-98ad-d22b3ad7c963",
+          "vragen/vragen_review_compleet.xlsx#Vragen!491"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "one point",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Het antwoord is de kleinste score uit de spelregels.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een vrije worp is één punt waard. (en.wikipedia.org)",
+      "explanation_en": "A free throw is worth one point. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1418",
+      "question_en": "What is a perfect score in ten-pin bowling?",
+      "question_nl": "Wat is een perfecte score bij tienpinsbowling?",
+      "answer": 300,
+      "unit": "punten",
+      "category": "Sport",
+      "why_uncertain": "De bonus voor opeenvolgende strikes maakt de topscore moeilijk te overzien.",
+      "source_url": "https://en.wikipedia.org/wiki/Ten-pin_bowling",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De maximale score bij tienpinsbowling is 300 punten.",
+      "herkomst": {
+        "catalog_id": "text-b9d49ed94053913d",
+        "plekken": [
+          "library:1661a4b1-d272-581b-8809-e9ede5b1a361",
+          "race:pool-263",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1320"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The maximum score is 300",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekend uitje en een verrassend hoge bonus voor strikes.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Twaalf strikes op rij leveren een perfecte score van 300 op. (en.wikipedia.org)",
+      "explanation_en": "Twelve consecutive strikes produce a perfect score of 300. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1367",
+      "question_en": "How many times did Italy win the FIFA World Cup?",
+      "question_nl": "Hoeveel keer won Italië de FIFA World Cup?",
+      "answer": 4,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "Je moet vier specifieke toernooien kennen.",
+      "source_url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Those were also the first two open world championships, as 1924 was the start of FIFA's professional era, and is the reason why Uruguay is allowed to wear 4 stars.",
+      "herkomst": {
+        "catalog_id": "text-bbddfdd2c828e77e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1273"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Italy 4 ( 1934 * , 1938 , 1982 , 2006 )",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Je moet vier specifieke toernooien kennen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Italië won vier keer, voor het laatst in 2006. (en.wikipedia.org)",
+      "explanation_en": "Italy won four times, most recently in 2006. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1183",
+      "question_en": "How many kilometres long was the 1997 Elfstedentocht ice-skating route?",
+      "question_nl": "Hoeveel kilometer lang was de Elfstedentocht op de schaats in 1997?",
+      "answer": 199,
+      "unit": "kilometer",
+      "category": "Sport",
+      "why_uncertain": "De omwegen over het ijs maken het traject langer dan de afstand tussen de steden doet vermoeden.",
+      "source_url": "https://en.wikipedia.org/wiki/Elfstedentocht",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The cumulative distance at each checkpoint in 1997 was:\n\n0 km: Leeuwarden\n22 km: Sneek\n26 km: IJlst\n40 km: Sloten\n66 km: Stavoren\n77 km: Hindeloopen\n86 km: Workum\n99 km: Bolsward\n116 km: Harlingen\n129 km: Franeker\n174 km: Dokkum\n199 km: Leeuwarden\n\n\nSimilar events\n\n\nAlternative Elfstedentocht\nAn \"al",
+      "herkomst": {
+        "catalog_id": "text-c012d752ab5156b9",
+        "plekken": [
+          "race:pool-037",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1105"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "199 km: Leeuwarden",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Het parcours varieert met het ijs. De editie maakt de afstand eenduidig.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel kilometer lang is de Elfstedentocht?",
+          "question_en": "How many kilometres long is the Elfstedentocht?"
+        },
+        "alleen_nl": true
+      },
+      "explanation_nl": "De route van 1997 eindigde na 199 kilometer in Leeuwarden. (en.wikipedia.org)",
+      "explanation_en": "The 1997 route finished in Leeuwarden after 199 kilometres. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1386",
+      "question_en": "How many minutes does a rugby game last net?",
+      "question_nl": "Hoeveel minuten duurt een rugbywedstrijd netto?",
+      "answer": 80,
+      "unit": "minuten",
+      "category": "Sport",
+      "why_uncertain": "Rugby kent varianten met verschillende wedstrijdlengtes.",
+      "source_url": "https://www.world.rugby/organisation/governance/laws",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Twee helften van veertig minuten.",
+      "herkomst": {
+        "catalog_id": "text-c261f573664968ce",
+        "plekken": [
+          "breinkrakers:bk-79",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1290"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Variant ontbreekt en de netto speeltijd ligt niet vast.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De alternatieve bron noemt 80 minuten voor rugby union. (world.rugby)",
+      "explanation_en": "The alternative source gives 80 minutes for rugby union. (world.rugby)"
+    },
+    {
+      "id": "oud-nr1401",
+      "question_en": "How many minutes does a football match last without extra time?",
+      "question_nl": "Hoeveel minuten duurt een voetbalwedstrijd zonder verlenging?",
+      "answer": 90,
+      "unit": "minuten",
+      "category": "Sport",
+      "why_uncertain": "De vaste speelduur van voetbal is algemeen bekend.",
+      "source_url": "https://en.wikipedia.org/wiki/Association_football",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Twee helften van 45 minuten, samen negentig.",
+      "herkomst": {
+        "catalog_id": "text-c3abffceb5b0100c",
+        "plekken": [
+          "library:b0954bdb-42b0-597f-ab1d-3e08f5fe039c",
+          "race:pool-057",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1303"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "90-minute ordinary time",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De vaste speelduur van voetbal is algemeen bekend.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Reguliere speeltijd bedraagt 90 minuten. (en.wikipedia.org)",
+      "explanation_en": "Regulation time is 90 minutes. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr503",
+      "question_en": "How many players per football team are on the field?",
+      "question_nl": "Hoeveel spelers staan er per voetbalteam op het veld?",
+      "answer": 11,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De term elftal verklapt het vaste aantal.",
+      "source_url": "https://www.theifab.com/laws/latest/the-players/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bestaande bron opgehaald; het antwoord staat op de pagina.",
+      "herkomst": {
+        "catalog_id": "text-c46e7536d7c37bd1",
+        "plekken": [
+          "library:a840fb76-e126-5f40-897d-c6f0cde6fa47",
+          "vragen/vragen_review_compleet.xlsx#Vragen!494"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De term elftal verklapt het vaste aantal.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (theifab.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (theifab.com)"
+    },
+    {
+      "id": "oud-nr1355",
+      "question_en": "How many times was Australia host to the Summer Olympic Games (until 2032)?",
+      "question_nl": "Hoeveel keer was Australië gastheer van de zomer-Olympische Spelen (tot 2032)?",
+      "answer": 3,
+      "unit": "edities",
+      "category": "Sport",
+      "why_uncertain": "De vraag telt een toekomstige editie alsof die al is gespeeld.",
+      "source_url": "https://olympics.com/ioc",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Melbourne 1956, Sydney 2000 en Brisbane 2032.",
+      "herkomst": {
+        "catalog_id": "text-c8ada165a529fb65",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1261"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De vraag telt een toekomstige editie alsof die al is gespeeld.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (olympics.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (olympics.com)"
+    },
+    {
+      "id": "oud-nr60",
+      "question_en": "How many points does the outer bull score in standard steel-tip darts?",
+      "question_nl": "Hoeveel punten levert de buitenste bull op bij standaard steeltipdarts?",
+      "answer": 25,
+      "unit": "punten",
+      "category": "Sport",
+      "why_uncertain": "De waarde van een vak op het dartbord moet je kennen.",
+      "source_url": "https://pdc-europe.tv/wiki/rules/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De buitenste bull levert 25 punten op; de binnenste bull 50.",
+      "herkomst": {
+        "catalog_id": "text-cb6f55e6dd8b781c",
+        "plekken": [
+          "race:pool-083",
+          "vragen/vragen_review_compleet.xlsx#Vragen!61"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "25 Punkte",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De waarde van een vak op het dartbord moet je kennen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De buitenste bull is 25 punten waard. (pdc-europe.tv)",
+      "explanation_en": "The outer bull scores 25 points. (pdc-europe.tv)"
+    },
+    {
+      "id": "oud-nr1416",
+      "question_en": "How many metres is the exact distance of a marathon race?",
+      "question_nl": "Wat is de exacte afstand van een marathonwedstrijd in meters?",
+      "answer": 42195,
+      "unit": "meter",
+      "category": "Sport",
+      "why_uncertain": "Het is dezelfde afstand als bij de eerdere marathonvraag.",
+      "source_url": "https://en.wikipedia.org/wiki/Marathon",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De marathonafstand is sinds 1921 vastgelegd op 42,195 kilometer.",
+      "herkomst": {
+        "catalog_id": "text-d1180acbfd70b96a",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1318"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "42.195 kilometres",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_15_sport.json/oud-nr1380",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "42,195 kilometer is 42.195 meter. (en.wikipedia.org)",
+      "explanation_en": "42.195 kilometres equals 42,195 metres. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1354",
+      "question_en": "How many years is there between two summer Olympic Games?",
+      "question_nl": "Hoeveel jaar zit er tussen twee zomer-Olympische Spelen?",
+      "answer": 4,
+      "unit": "jaar",
+      "category": "Sport",
+      "why_uncertain": "De olympische cyclus is een kalenderfeit.",
+      "source_url": "https://olympics.com/ioc",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De zomerspelen worden elke vier jaar gehouden.",
+      "herkomst": {
+        "catalog_id": "text-d12eaaf6d86a0fd4",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1260"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "once every four years",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De olympische cyclus is een kalenderfeit.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Summer_Olympic_Games"
+      },
+      "explanation_nl": "De Zomerspelen vinden normaal elke vier jaar plaats. (en.wikipedia.org)",
+      "explanation_en": "The Summer Games are normally held every four years. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr458",
+      "question_en": "What is the capacity of Narendra Modi Stadium in India?",
+      "question_nl": "Wat is de capaciteit van het Narendra Modi Stadium in India?",
+      "answer": 132000,
+      "unit": "toeschouwers",
+      "category": "Sport",
+      "why_uncertain": "Zonder beeld is de omvang van dit specifieke cricketstadion moeilijk in te schatten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Narendra_Modi_Stadium",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Met een capaciteit van 132.000 zitplaatsen is het het grootste stadion ter wereld.",
+      "herkomst": {
+        "catalog_id": "text-dacf93c8d38d9f5a",
+        "plekken": [
+          "breinkrakers:bk-196",
+          "breinkrakers:bk-200",
+          "vragen/vragen_review_compleet.xlsx#Vragen!449"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "132.000 zitplaatsen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het stadion is te onbekend voor een algemene quiz.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Het stadion in Ahmedabad heeft 132.000 zitplaatsen. (nl.wikipedia.org)",
+      "explanation_en": "The stadium in Ahmedabad seats 132,000. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr505",
+      "question_en": "How many players are on the field at the same time at a baseball game?",
+      "question_nl": "Hoeveel spelers staan er tegelijk op het veld bij een honkbalwedstrijd?",
+      "answer": 18,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De slagploeg staat niet volledig op het veld.",
+      "source_url": "https://www.mlb.com/glossary/rules",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Negen spelers per team, dus achttien in totaal op het veld.",
+      "herkomst": {
+        "catalog_id": "text-dc0f148b811011fd",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!496"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Twee volledige ploegen tegelijk is een onjuiste aanname.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (mlb.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (mlb.com)"
+    },
+    {
+      "id": "oud-nr1415",
+      "question_en": "How many field players (including goalkeeper) are there in the water at water polo per team?",
+      "question_nl": "Hoeveel veldspelers (inclusief keeper) staan er in het water bij waterpolo per team?",
+      "answer": 7,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De term veldspelers botst met het meetellen van de keeper.",
+      "source_url": "https://en.wikipedia.org/wiki/Water_polo",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Zeven spelers per team in het water: zes veldspelers en een keeper.",
+      "herkomst": {
+        "catalog_id": "text-e19991487c756855",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1317"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "7 per side",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herhaling van de waterpolovraag in pakket 15.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Zes veldspelers en een keeper vormen samen zeven spelers. (en.wikipedia.org)",
+      "explanation_en": "Six outfield players and one goalkeeper make seven. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1417",
+      "question_en": "How many seats did Barcelona’s Camp Nou football stadium have after the 1994 renovation?",
+      "question_nl": "Hoeveel plaatsen had het voetbalstadion Camp Nou in Barcelona na de verbouwing van 1994?",
+      "answer": 99354,
+      "unit": "plaatsen",
+      "category": "Sport",
+      "why_uncertain": "Vanuit de tribunes is de grootte van de bovenste ringen lastig te zien.",
+      "source_url": "https://nl.wikipedia.org/wiki/Camp_Nou",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Na de verbouwing kwam de capaciteit van Camp Nou naar 99.354 plaatsen.",
+      "herkomst": {
+        "catalog_id": "text-e6a12b2789f398bb",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1319"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "99.354 plaatsen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Deze enorme capaciteit hoort bij de verbouwing van 1994. Engelse zin toegevoegd.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Wat is de toeschouwerscapaciteit van Camp Nou?",
+          "question_en": ""
+        }
+      },
+      "explanation_nl": "Na de verbouwing van 1994 had Camp Nou 99.354 plaatsen. (nl.wikipedia.org)",
+      "explanation_en": "After the 1994 renovation, Camp Nou had 99,354 seats. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1357",
+      "question_en": "How many times was Mexico host to the FIFA World Cup (2026 included)?",
+      "question_nl": "Hoeveel keer was Mexico gastheer van de FIFA World Cup (2026 inbegrepen)?",
+      "answer": 3,
+      "unit": "edities",
+      "category": "Sport",
+      "why_uncertain": "Het aantal hangt af van kennis van gedeelde gastlanden.",
+      "source_url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The viewership of the 2018 World Cup was estimated to be 3.57 billion, close to half of the global population, while the engagement with the 2022 World Cup was estimated to be 5 billion, with about 1.5 billion people watching the final match.",
+      "herkomst": {
+        "catalog_id": "text-e784bc934fc071d0",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1263"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het aantal hangt af van kennis van gedeelde gastlanden.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1375",
+      "question_en": "How many countries participated in the FIFA World Cup 2022?",
+      "question_nl": "Hoeveel landen deden mee aan het FIFA World Cup 2022?",
+      "answer": 32,
+      "unit": "landen",
+      "category": "Sport",
+      "why_uncertain": "Het deelnemersveld is een organisatorische afspraak.",
+      "source_url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Aan het WK van 2022 in Qatar deden 32 landen mee.",
+      "herkomst": {
+        "catalog_id": "text-ec73ba449a78b5a9",
+        "plekken": [
+          "race:pool-120",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1280"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Teams 32",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het deelnemersveld is een organisatorische afspraak.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "In Qatar deden 32 teams mee. (en.wikipedia.org)",
+      "explanation_en": "Qatar hosted 32 teams. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1381",
+      "question_en": "How many meters long is an Olympic pool?",
+      "question_nl": "Hoeveel meter lang is een olympisch zwembad?",
+      "answer": 50,
+      "unit": "meter",
+      "category": "Sport",
+      "why_uncertain": "Een wedstrijdbad lijkt op televisie korter dan vanaf de badrand.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zwembad_met_olympische_afmetingen",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In Nederland worden dergelijke baden eenvoudigweg 50 meterbaden genoemd, terwijl ze in Frankrijk het voorvoegsel Olympisch krijgen.",
+      "herkomst": {
+        "catalog_id": "text-edabaf63bee6905f",
+        "plekken": [
+          "library:3519f698-9d7a-5d7e-ae5c-b8ed4ba84c5b",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1285"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Lengte: 50 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een afstand die je kunt vergelijken met je eigen zwembad.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een olympisch zwembad is 50 meter lang en 25 meter breed. (nl.wikipedia.org)",
+      "explanation_en": "An Olympic pool is 50 metres long and 25 metres wide. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1368",
+      "question_en": "How many men's Rugby World Cups had New Zealand won by the end of 2023?",
+      "question_nl": "Hoeveel WK's rugby voor mannen had Nieuw-Zeeland eind 2023 gewonnen?",
+      "answer": 3,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "Een kleine reeks rugbytitels moet je kennen.",
+      "source_url": "https://en.wikipedia.org/wiki/Rugby_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Nieuw-Zeeland won het WK rugby voor mannen in 1987, 2011 en 2015: drie keer.",
+      "herkomst": {
+        "catalog_id": "text-eeb05eaedcc6a524",
+        "plekken": [
+          "connection:1823cb5f-b7fc-5a25-8aa4-346fdbb4cdc3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1274"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "New Zealand 3 ( 1987 , 2011 , 2015 )",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een kleine reeks rugbytitels moet je kennen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Nieuw-Zeeland won in 1987, 2011 en 2015. (en.wikipedia.org)",
+      "explanation_en": "New Zealand won in 1987, 2011 and 2015. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1361",
+      "question_en": "How many times did Australia win the Rugby World Cup in men until 2023?",
+      "question_nl": "Hoeveel keer won Australië de Rugby World Cup bij de mannen tot 2023?",
+      "answer": 2,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "De Australische rugbyhistorie geeft weinig houvast voor een kleine telling.",
+      "source_url": "https://en.wikipedia.org/wiki/Eddie_Jones_%28rugby_union%29",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "During the 2014 end-of-year rugby union internationals, Japan lost their series with the Māori All Blacks 2–0, but went on to secure an 18–13 win over Romania.",
+      "herkomst": {
+        "catalog_id": "text-f54e2fc2522bc8a8",
+        "plekken": [
+          "breinkrakers:bk-148",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1267"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De Australische rugbyhistorie geeft weinig houvast voor een kleine telling.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1356",
+      "question_en": "How many times was Brazil host to the FIFA World Cup?",
+      "question_nl": "Hoeveel keer was Brazilië gastheer van de FIFA World Cup?",
+      "answer": 2,
+      "unit": "edities",
+      "category": "Sport",
+      "why_uncertain": "Je moet de Braziliaanse gastjaren kunnen noemen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Brazili%C3%AB",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In 2019 was Brazilië 's werelds grootste producent van: suikerriet, sojabonen, koffie en sinaasappelen, de 2e producent van papaja, de 3e producent van mais, tabak en ananas, de 4e producent van katoen en cassave, de 5e producent van kokos en citroen, de zesde producent van cacao en avocado, 9e prod",
+      "herkomst": {
+        "catalog_id": "text-f6a034b71400c2cc",
+        "plekken": [
+          "breinkrakers:bk-142",
+          "breinkrakers:bk-41",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1262"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Je moet de Braziliaanse gastjaren kunnen noemen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr264",
+      "question_en": "At what altitude in metres did Felix Baumgartner jump from his capsule over New Mexico?",
+      "question_nl": "Op hoeveel meter hoogte sprong Felix Baumgartner uit zijn capsule boven New Mexico?",
+      "answer": 38969,
+      "unit": "meter",
+      "category": "Sport",
+      "why_uncertain": "De sprong begon ver boven de kruishoogte van een verkeersvliegtuig.",
+      "source_url": "https://www.fai.org/news/baumgartner%E2%80%99s-records-ratified-fai",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De FAI registreerde 38.969,4 meter: afgerond op duizendtallen 39.000.",
+      "herkomst": {
+        "catalog_id": "text-f716445d588c6dad",
+        "plekken": [
+          "breinkrakers:bk-126",
+          "race:pool-029",
+          "vragen/vragen_review_compleet.xlsx#Vragen!262"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Exit Altitude (#16670) 38,969.4 metres",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Spectaculaire en herkenbare sprong. Alleen de decimaal afgerond.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Felix_Baumgartner",
+        "oud": {
+          "question_nl": "Hoeveel meter bedroeg Felix Baumgartners spronghoogte op 14 oktober 2012 volgens de FAI, afgerond op duizendtallen?",
+          "question_en": "How many metres was Felix Baumgartner’s exit altitude on 14 October 2012 according to the FAI, rounded to the nearest thousand?",
+          "answer": 39000
+        }
+      },
+      "explanation_nl": "Het recordoverzicht vermeldt 38.969,4 meter als uitstaphoogte, niet als vrije valafstand. (en.wikipedia.org)",
+      "explanation_en": "The record listing gives an exit altitude of 38,969.4 metres, distinct from the freefall distance. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1405",
+      "question_en": "How many players have a rugby team per team on the field (union)?",
+      "question_nl": "Hoeveel spelers heeft een rugbyteam per ploeg op het veld (union)?",
+      "answer": 15,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De teamgrootte verschilt per rugbyvariant.",
+      "source_url": "https://www.world.rugby/organisation/governance/laws",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Vijftien spelers per ploeg bij rugby union.",
+      "herkomst": {
+        "catalog_id": "text-f7c4fa757cda8a3d",
+        "plekken": [
+          "race:pool-007",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1307"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "15 players each",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De teamgrootte verschilt per rugbyvariant.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Rugby_union"
+      },
+      "explanation_nl": "Rugby union begint met vijftien spelers per ploeg. (en.wikipedia.org)",
+      "explanation_en": "Rugby union starts with fifteen players per team. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1411",
+      "question_en": "How many players per team are on the field in rugby league at full strength?",
+      "question_nl": "Hoeveel spelers staat er per ploeg op het veld bij een rugby league-wedstrijd?",
+      "answer": 13,
+      "unit": "spelers",
+      "category": "Sport",
+      "why_uncertain": "De vaste opstelling is alleen bekend bij volgers van deze rugbyvariant.",
+      "source_url": "https://en.wikipedia.org/wiki/Rugby_league",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bij rugby league staan per team dertien spelers op het veld.",
+      "herkomst": {
+        "catalog_id": "text-f9d1132c9e43c95e",
+        "plekken": [
+          "connection:f80136e6-f48b-593b-9464-c07707835ac1",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1313"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Team members 13",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De vaste opstelling is alleen bekend bij volgers van deze rugbyvariant.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Een ploeg telt dertien spelers. (en.wikipedia.org)",
+      "explanation_en": "A team has thirteen players. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr495",
+      "question_en": "How many cylinders had the Honda RA168E Formula 1 engine from 1988?",
+      "question_nl": "Hoeveel cilinders had de Honda RA168E Formule 1-motor uit 1988?",
+      "answer": 6,
+      "unit": "cilinders",
+      "category": "Sport",
+      "why_uncertain": "Een motorcode uit één seizoen vereist technische detailkennis.",
+      "source_url": "https://en.wikipedia.org/wiki/Honda_in_Formula_One",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Honda RA168E uit 1988 was een V6-turbomotor: zes cilinders.",
+      "herkomst": {
+        "catalog_id": "text-fdffd3238a343f39",
+        "plekken": [
+          "race:pool-209",
+          "vragen/vragen_review_compleet.xlsx#Vragen!486"
+        ],
+        "in_spel": true
+      },
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Een motorcode uit één seizoen vereist technische detailkennis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1398",
+      "question_en": "How many points is a touchdown worth in American football?",
+      "question_nl": "Hoeveel punten levert een touchdown op bij American football?",
+      "answer": 6,
+      "unit": "punten",
+      "category": "Sport",
+      "why_uncertain": "Dit is een vaste waarde in de Amerikaanse puntentelling.",
+      "source_url": "https://operations.nfl.com/the-rules/nfl-rulebook/#rule11",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Een touchdown levert zes punten op.",
+      "herkomst": {
+        "catalog_id": "text-fe3a0b852bf8983a",
+        "plekken": [
+          "library:85988bb0-dd0d-536d-aa5a-ed7bfc1858b6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1301"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Dit is een vaste waarde in de Amerikaanse puntentelling.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (operations.nfl.com)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (operations.nfl.com)"
+    },
+    {
+      "id": "oud-nr1369",
+      "question_en": "How many times did Spain win the FIFA World Cup?",
+      "question_nl": "Hoeveel keer won Spanje de FIFA World Cup?",
+      "answer": 1,
+      "unit": "titels",
+      "category": "Sport",
+      "why_uncertain": "Het aantal hangt af van de laatste WK-editie.",
+      "source_url": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The viewership of the 2018 World Cup was estimated to be 3.57 billion, close to half of the global population, while the engagement with the 2022 World Cup was estimated to be 5 billion, with about 1.5 billion people watching the final match.",
+      "herkomst": {
+        "catalog_id": "text-fed46ac094868208",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1275"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het oude antwoord is achterhaald en het nieuwe aantal blijft een kleine gok.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron geeft twee titels, in 2010 en 2026. (en.wikipedia.org)",
+      "explanation_en": "The source lists two titles, in 2010 and 2026. (en.wikipedia.org)"
+    }
+  ]
+}

@@ -173,7 +173,7 @@
       "explanation_en": "NOAA: in the open ocean tsunami waves can travel at up to 800 km per hour, as fast as a jet plane.",
       "explanation_nl": "NOAA: op open oceaan haalt een tsunami tot 800 kilometer per uur, zo snel als een straalvliegtuig.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "up to 800 km per hour",
         "bron_geopend": true,
         "plezier": 4,
@@ -188,12 +188,12 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-16",
-          "stap": "klaar"
+          "stap": "af"
         },
-        "definitief": true,
+        "definitief": false,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1602,8 +1602,16 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eens, zin begint nu met \"Hoeveel kilometer per uur\". Foto blijft nodig.",
-          "op": "2026-12-16T16:06:15Z"
+          "tekst": "Stippellijn gezet onder slechtvalk: 'het snelste dier ter wereld'. Dat geeft geen getal weg, wel een richting.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "top vraag; maar misschien nog stippellijn met snelste vogel?",
+            "labels": [
+              "foto",
+              "stippellijn"
+            ]
+          }
         },
         "definitief": true
       },

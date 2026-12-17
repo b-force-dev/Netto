@@ -1,0 +1,1367 @@
+{
+  "theme": "Geografie",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 3 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr1484",
+      "question_en": "How many stars are on the national flag of the People’s Republic of China?",
+      "question_nl": "Hoeveel sterren telt de nationale vlag van de Volksrepubliek China?",
+      "answer": 5,
+      "unit": "sterren",
+      "category": "Geografie",
+      "why_uncertain": "De kleine sterren vallen minder op dan de grote.",
+      "source_url": "https://en.wikipedia.org/wiki/Flag_of_China",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De vlag heeft één grote en vier kleinere sterren: vijf in totaal.",
+      "herkomst": {
+        "catalog_id": "text-6044fac853ee0749",
+        "plekken": [
+          "connection:2b17b020-4bbb-5ded-aed2-c3cd58de945a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1384"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De vlag heeft vijf sterren, waarvan één grote. (Wikipedia)",
+      "explanation_en": "The flag has five stars, one of them large. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "five stars",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het kleine aantal sterren moet je uit het vlagontwerp kennen. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr1162",
+      "question_en": "How many thousand inhabitants does Rotterdam have approximate?",
+      "question_nl": "Hoeveel duizend inwoners heeft Rotterdam?",
+      "answer": 670,
+      "unit": "duizend inwoners",
+      "category": "Geografie",
+      "why_uncertain": "De gemeentebevolking verandert jaarlijks.",
+      "source_url": "https://www.cbs.nl/nl-nl/cijfers/detail/70072ned",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het CBS publiceert inwonertallen per gemeente.",
+      "herkomst": {
+        "catalog_id": "text-62cc7ec7a1da593c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1096"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Een peildatum voor 670 duizend inwoners ontbreekt. (cbs.nl)",
+      "explanation_en": "No reference date is given for 670 thousand residents. (cbs.nl)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen peildatum of bevestiging.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr877",
+      "question_en": "How many countries border on Chile?",
+      "question_nl": "Hoeveel landen grenzen aan Chili?",
+      "answer": 3,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De lange kust laat weinig ruimte voor westelijke buren.",
+      "source_url": "https://en.wikipedia.org/wiki/Chile",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Chili grenst aan Peru, Bolivia en Argentinie. De oude bron was de Engelse doorverwijspagina voor chilipeper.",
+      "herkomst": {
+        "catalog_id": "text-6390c1c4ca9e7090",
+        "plekken": [
+          "breinkrakers:bk-51",
+          "vragen/vragen_review_compleet.xlsx#Vragen!832"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Een totaal van drie buurlanden is niet letterlijk gevonden. (Wikipedia)",
+      "explanation_en": "An explicit total of three neighbours was not found. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciete onderbouwing van dit aantal gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr259",
+      "question_en": "How many volcanoes on Earth could still erupt, not counting those on the ocean floor?",
+      "question_nl": "Hoeveel vulkanen op aarde kunnen nog uitbarsten, zonder die op de oceaanbodem?",
+      "answer": 1350,
+      "unit": "vulkanen",
+      "category": "Geografie",
+      "why_uncertain": "Ook slapende vulkanen kunnen weer uitbarsten.",
+      "source_url": "https://www.usgs.gov/faqs/how-many-active-volcanoes-are-there-earth",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Wereldwijd zijn er ongeveer 1350 mogelijk actieve vulkanen.",
+      "herkomst": {
+        "catalog_id": "text-6414bcf8b718b807",
+        "plekken": [
+          "race:pool-128",
+          "vragen/vragen_review_compleet.xlsx#Vragen!257"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De Amerikaanse geologische dienst (USGS) telt zo'n 1.350 vulkanen die nog kunnen uitbarsten. Daarnaast liggen er veel vulkanen op de oceaanbodem.",
+      "explanation_en": "The US Geological Survey counts about 1,350 volcanoes that could still erupt. Many more lie on the ocean floor.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "about 1,350 potentially active volcanoes",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Potentieel actief is preciezer dan actief.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many active volcanoes are estimated on Earth?",
+          "question_nl": "Hoeveel actieve vulkanen zijn er op aarde naar schatting?"
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Mogelijk actief' betekent: de vulkaan kan nog uitbarsten, ook al doet hij dat nu niet. Zo telt de Amerikaanse geologische dienst (USGS) ze. Dat staat nu gewoon zo in de zin. Advies: houden.",
+          "op": "2026-12-16T22:02:36Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: wrm is het mogelijke",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-16T22:02:36Z",
+        "aanpassing": "'mogelijk actieve vulkanen' werd 'vulkanen die nog kunnen uitbarsten'",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel mogelijk actieve vulkanen telt de aarde, zonder die op de oceaanbodem?",
+        "en": "How many potentially active volcanoes does Earth have, not counting those on the ocean floor?",
+        "herschreven_op": "2026-12-16T22:02:36Z"
+      }
+    },
+    {
+      "id": "oud-nr298",
+      "question_en": "What is the area of the North Sea in square kilometres?",
+      "question_nl": "Hoeveel vierkante kilometer groot is de Noordzee?",
+      "answer": 575000,
+      "unit": "km²",
+      "category": "Geografie",
+      "why_uncertain": "De noordgrens van de zee is moeilijk voor te stellen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Noordzee",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De oppervlakte van de Noordzee bedraagt ongeveer 575.000 km² bij een watermassa van 54.000 km³.",
+      "herkomst": {
+        "catalog_id": "text-648e8db9a8621fa8",
+        "plekken": [
+          "race:pool-063",
+          "vragen/vragen_review_compleet.xlsx#Vragen!295"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het zeeoppervlak wordt geschat op 575.000 km². (Wikipedia)",
+      "explanation_en": "The sea covers an estimated 575,000 km². (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "ongeveer 575.000 km²",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many square kilometres is the North Sea about large?",
+          "question_nl": "Hoeveel vierkante kilometer is de Noordzee ongeveer groot?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr867",
+      "question_en": "How many kilometres long is the equator, approximately?",
+      "question_nl": "Hoeveel kilometer lang is de evenaar ongeveer?",
+      "answer": 40075,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "De grootte van een hele planeet is lastig te bevatten.",
+      "source_url": "https://education.nationalgeographic.org/resource/equator/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The distance around Earth at the Equator, its circumference , is 40,075 kilometers (24,901 miles).",
+      "herkomst": {
+        "catalog_id": "text-65513a30d24cc9f5",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!823"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "explanation_nl": "De aarde meet 40.075 km langs de evenaar. (education.nationalgeographic.org)",
+      "explanation_en": "Earth measures 40,075 km along the equator. (education.nationalgeographic.org)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "40,075 kilometers",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "dubbel met oud_02_geografie.json/oud-nr983",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr1206",
+      "question_en": "How many countries are the Benelux countries?",
+      "question_nl": "Hoeveel landen vormen de Benelux?",
+      "answer": 3,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De naam bevat al delen van alle landnamen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Benelux",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bijna tien jaar na de inwerkingtreding van de douaneovereenkomst, op 3 februari 1958, ondertekenden België, Luxemburg en Nederland het Verdrag tot instelling van de Benelux Economische Unie.",
+      "herkomst": {
+        "catalog_id": "text-65dac15a07e3ae5b",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1121"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "De drie landen zijn België, Nederland en Luxemburg. (Wikipedia)",
+      "explanation_en": "The three countries are Belgium, the Netherlands and Luxembourg. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "drie landen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De afkorting geeft de oplossing vrijwel weg.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-q944",
+      "question_en": "How many metres below sea level was the Dead Sea surface on 1 July 2026?",
+      "question_nl": "Hoeveel meter onder zeeniveau lag de waterspiegel van de Dode Zee op 1 juli 2026?",
+      "answer": 441,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "De waterspiegel daalt voortdurend.",
+      "source_url": "https://www.gov.il/he/pages/dead_sea_report",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Israëlische waterautoriteit vermeldt voor 1 juli 2026 een waterstand van −441 meter.",
+      "herkomst": {
+        "catalog_id": "text-684621a67bbf602d",
+        "plekken": [
+          "connection:61c24111-7bff-546f-a5e8-52a32ed86501"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De stand van 441 meter onder zeeniveau kon voor 1 juli 2026 niet worden bevestigd. (gov.il)",
+      "explanation_en": "The level of 441 metres below sea level could not be verified for 1 July 2026. (gov.il)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Rapport niet toegankelijk en geen gedateerde bevestiging.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr282",
+      "question_en": "How many countries are at Lake Geneva?",
+      "question_nl": "Hoeveel landen liggen aan het Meer van Genève?",
+      "answer": 2,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De naam doet vermoeden dat het meer in één land ligt.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Geneva",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Meer van Geneve ligt in Zwitserland en Frankrijk.",
+      "herkomst": {
+        "catalog_id": "text-6ac633cd14dea115",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!280"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "De bron geeft geen letterlijk totaal van twee oeverlanden. (Wikipedia)",
+      "explanation_en": "The source gives no explicit total of two shoreline countries. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciete onderbouwing van dit aantal gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr907",
+      "question_en": "How many countries share a land border with Tanzania?",
+      "question_nl": "Hoeveel landen hebben een landgrens met Tanzania?",
+      "answer": 8,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Grote meren liggen op een deel van de grenzen.",
+      "source_url": "https://en.wikipedia.org/wiki/Tanzania",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Tanzania grenst aan Kenia, Oeganda, Rwanda, Burundi, Congo-Kinshasa, Zambia, Malawi en Mozambique: acht landen.",
+      "herkomst": {
+        "catalog_id": "text-6b30f9e5ef2982c4",
+        "plekken": [
+          "connection:a6117260-63fb-5374-a71b-5e876c5622bc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!862"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Acht landgrenzen zijn niet expliciet bevestigd. (Wikipedia)",
+      "explanation_en": "Eight land borders were not explicitly confirmed. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciete onderbouwing van dit aantal gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr944",
+      "question_en": "How many metres below sea level was the surface of the Dead Sea in 2019?",
+      "question_nl": "Hoeveel meter onder zeeniveau lag de waterspiegel van de Dode Zee in 2019?",
+      "answer": 431,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "Verdamping verlaagt de waterspiegel door de jaren heen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Dode_Zee",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In 2019 lag de waterspiegel van de Dode Zee 430,5 meter onder zeeniveau, waarmee het de laagst gelegen plek op het aardoppervlak is.",
+      "herkomst": {
+        "catalog_id": "text-6b92205da2c8f2de",
+        "plekken": [
+          "breinkrakers:bk-129",
+          "breinkrakers:bk-22",
+          "race:pool-031",
+          "vragen/vragen_review_compleet.xlsx#Vragen!896"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "In 2019 lag het wateroppervlak 430,5 meter onder zeeniveau. (Wikipedia)",
+      "explanation_en": "In 2019 the water surface was 430.5 metres below sea level. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "430,5 meter onder zeeniveau",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Meetjaar toegevoegd en op hele meters afgerond.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many metres is the Dead Sea about below sea level?",
+          "question_nl": "Hoeveel meter ligt de Dode Zee ongeveer onder zeeniveau?",
+          "answer": 430
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr37",
+      "question_en": "What is the depth of the deepest freshwater lake in the world (Baikal Lake in Russia) in meters?",
+      "question_nl": "Wat is de diepte van het diepste zoetwatermeer ter wereld (Baikalmeer in Rusland) in meters?",
+      "answer": 1642,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "Een meer kan dieper zijn dan veel zeeën.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Baikal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het diepste punt ligt op 1642 meter; daarmee is het het diepste meer ter wereld.",
+      "herkomst": {
+        "catalog_id": "text-6c8a06051090baac",
+        "plekken": [
+          "race:pool-110",
+          "vragen/vragen_review_compleet.xlsx#Vragen!38"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het Baikalmeer bereikt een diepte van 1.642 meter. (Wikipedia)",
+      "explanation_en": "Lake Baikal reaches a depth of 1,642 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "maximum depth of 1,642 metres",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "dubbel met weer_zee.json/lake_baikal_max_depth",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr257",
+      "question_en": "How many countries share the Wadden Sea World Heritage Site?",
+      "question_nl": "Over hoeveel landen strekt het werelderfgoed Waddenzee zich uit?",
+      "answer": 3,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De Waddenzee loopt veel verder door dan de Nederlandse kust.",
+      "source_url": "https://whc.unesco.org/en/list/1314/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Waddenzee-site ligt in Nederland, Duitsland en Denemarken.",
+      "herkomst": {
+        "catalog_id": "text-6d1d06e05d79d3e9",
+        "plekken": [
+          "race:pool-119",
+          "vragen/vragen_review_compleet.xlsx#Vragen!255"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Nederland, Duitsland en Denemarken delen het werelderfgoed. (whc.unesco.org)",
+      "explanation_en": "The Netherlands, Germany and Denmark share the World Heritage site. (whc.unesco.org)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "all three States Parties",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De grenzen van het werelderfgoed zijn een administratief weetje. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many countries does the UNESCO World Heritage Region run the Wadden Sea?",
+          "question_nl": "Door hoeveel landen loopt het UNESCO-werelderfgoedgebied de Waddenzee?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr279",
+      "question_en": "How many countries border Lake Victoria?",
+      "question_nl": "Hoeveel landen grenzen aan het Victoriameer?",
+      "answer": 3,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De grenzen lopen door het meer zelf.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Victoria",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het meer grenst aan Oeganda, Kenia en Tanzania.",
+      "herkomst": {
+        "catalog_id": "text-6d24bac18722375d",
+        "plekken": [
+          "race:pool-252",
+          "vragen/vragen_review_compleet.xlsx#Vragen!277"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Tanzania, Uganda en Kenia delen het Victoriameer. (Wikipedia)",
+      "explanation_en": "Tanzania, Uganda and Kenya share Lake Victoria. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "divided among three countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Een klein rijtje oeverstaten geeft geen schatruimte. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr32",
+      "question_en": "How many countries border on Switzerland?",
+      "question_nl": "Hoeveel landen grenzen aan Zwitserland?",
+      "answer": 5,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De korte grens met Liechtenstein wordt snel vergeten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zwitserland",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zwitserland grenst aan Duitsland, Frankrijk, Italie, Oostenrijk en Liechtenstein.",
+      "herkomst": {
+        "catalog_id": "text-6d6426c2a7cb23ff",
+        "plekken": [
+          "connection:82142cf5-0bed-50c1-9972-77ab19311b19",
+          "race:pool-036",
+          "vragen/vragen_review_compleet.xlsx#Vragen!33"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Zwitserland heeft vijf buurlanden, waaronder Liechtenstein. (Wikipedia)",
+      "explanation_en": "Switzerland borders five countries, including Liechtenstein. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "surrounded by five countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Dit vraagt om het opnoemen van de buurlanden. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Geography_of_Switzerland",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr868",
+      "question_en": "How many kilometres long is Canada's coastline, approximately?",
+      "question_nl": "Hoeveel kilometer lang is de kustlijn van Canada ongeveer?",
+      "answer": 202080,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "Arctische eilanden verlengen de kust enorm.",
+      "source_url": "https://en.wikipedia.org/wiki/Coastline_of_Canada",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Canada heeft met 202.080 km de langste kustlijn ter wereld.",
+      "herkomst": {
+        "catalog_id": "text-6e0233fadf5af7ae",
+        "plekken": [
+          "breinkrakers:bk-172",
+          "breinkrakers:bk-183",
+          "breinkrakers:bk-188",
+          "vragen/vragen_review_compleet.xlsx#Vragen!824"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "explanation_nl": "De waarde van 202.080 km kon niet worden bevestigd. (Wikipedia)",
+      "explanation_en": "The figure of 202,080 km could not be confirmed. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Bronpagina ontbreekt en tweede bron bevestigt het getal niet.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr893",
+      "question_en": "How many countries share a land border with Mali?",
+      "question_nl": "Hoeveel landen grenzen aan Mali?",
+      "answer": 7,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De woestijngrenzen zijn op kaarten lastig te volgen.",
+      "source_url": "https://en.wikipedia.org/wiki/Mali",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Mali grenst aan Algerije, Niger, Burkina Faso, Ivoorkust, Guinee, Senegal en Mauritanië.",
+      "herkomst": {
+        "catalog_id": "text-6e4d5a97d0d8d313",
+        "plekken": [
+          "library:7d7a2a23-efa9-5900-b171-9635b928af46",
+          "vragen/vragen_review_compleet.xlsx#Vragen!848"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Zeven buurlanden zijn niet als totaal bevestigd. (Wikipedia)",
+      "explanation_en": "A total of seven neighbours was not confirmed. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciete onderbouwing van dit aantal gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr287",
+      "question_en": "How many constituent countries make up the United Kingdom?",
+      "question_nl": "Hoeveel constituerende landen vormen het Verenigd Koninkrijk?",
+      "answer": 4,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Groot-Brittannië en het Verenigd Koninkrijk worden vaak verward.",
+      "source_url": "https://en.wikipedia.org/wiki/United_Kingdom",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Engeland, Schotland, Wales en Noord-Ierland vormen samen vier landen.",
+      "herkomst": {
+        "catalog_id": "text-6e64df10d22ec428",
+        "plekken": [
+          "connection:ea81e6ad-fb39-57e9-81c6-b9479844468c",
+          "vragen/vragen_review_compleet.xlsx#Vragen!284"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Engeland, Schotland, Wales en Noord-Ierland vormen samen de vier landen. (Wikipedia)",
+      "explanation_en": "The four countries are England, Scotland, Wales and Northern Ireland. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De staatsindeling van het VK is een leerfeit. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr974",
+      "question_en": "How many lakes make up the Great Lakes of North America?",
+      "question_nl": "Uit hoeveel meren bestaan de Grote Meren van Noord-Amerika?",
+      "answer": 5,
+      "unit": "meren",
+      "category": "Geografie",
+      "why_uncertain": "Sommige meren zijn onderling verbonden.",
+      "source_url": "https://nl.wikipedia.org/wiki/Grote_Meren",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Grote Meren zijn vijf meren: het Bovenmeer, het Michiganmeer, het Huronmeer, het Eriemeer en het Ontariomeer.",
+      "herkomst": {
+        "catalog_id": "text-6f228b47ff63c119",
+        "plekken": [
+          "connection:1c070875-427c-5cd7-83da-c74e29a7b373",
+          "vragen/vragen_review_compleet.xlsx#Vragen!925"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De vijf zijn Superior, Michigan, Huron, Erie en Ontario. (Wikipedia)",
+      "explanation_en": "The five are Superior, Michigan, Huron, Erie and Ontario. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "vijf Grote Meren",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Je moet het vaste rijtje meren kennen. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many of the Great Lakes are in the US and Canada together?",
+          "question_nl": "Uit hoeveel meren bestaan de Grote Meren van Noord-Amerika?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr309",
+      "question_en": "What is the area of the Sahara in square kilometres?",
+      "question_nl": "Hoeveel vierkante kilometer groot is de Sahara?",
+      "answer": 9065000,
+      "unit": "km²",
+      "category": "Geografie",
+      "why_uncertain": "De woestijngrens verschuift met het klimaat.",
+      "source_url": "https://nl.wikipedia.org/wiki/Sahara",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Landen in de Sahara\n\nDe oppervlakte van de Sahara bedraagt ongeveer 9.065.000 vierkante kilometer.",
+      "herkomst": {
+        "catalog_id": "text-6f34f2c5c5c35c2c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!306"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "De oppervlakte wordt geschat op 9.065.000 km². (Wikipedia)",
+      "explanation_en": "The estimated area is 9,065,000 km². (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "9.065.000 vierkante kilometer",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Volledige bronschatting behouden.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What is the surface of the Sahara Desert in million square kilometres?",
+          "question_nl": "Wat is de oppervlakte van de Sahara-woestijn in miljoen vierkante kilometer?",
+          "answer": 9
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr935",
+      "question_en": "How high in metres is Mount Kosciuszko, mainland Australia's highest mountain?",
+      "question_nl": "Hoeveel meter hoog is Mount Kosciuszko, de hoogste berg op het Australische vasteland?",
+      "answer": 2228,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "Australië heeft een veel lager hoogste punt dan veel andere continenten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mount_Kosciuszko",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Mount Kosciuszko bevindt zich in New South Wales en is met 2228 m de hoogste berg van het Australische vasteland.",
+      "herkomst": {
+        "catalog_id": "text-6fb697413258bfdf",
+        "plekken": [
+          "breinkrakers:bk-141",
+          "library:eee48bb6-a36d-5d1c-b505-3dc5a726996b",
+          "race:pool-185",
+          "vragen/vragen_review_compleet.xlsx#Vragen!890"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Mount Kosciuszko is 2.228 meter hoog. (Wikipedia)",
+      "explanation_en": "Mount Kosciuszko is 2,228 metres high. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "2228 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many metres tall is Mount Kosciuszko?",
+          "question_nl": "Hoeveel meter hoog is Mount Kosciuszko?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr952",
+      "question_en": "How many people did Peru's 2025 census count?",
+      "question_nl": "Hoeveel inwoners telde Peru bij de volkstelling van 2025?",
+      "answer": 34157732,
+      "unit": "inwoners",
+      "category": "Geografie",
+      "why_uncertain": "De bevolking concentreert zich sterk rond Lima.",
+      "source_url": "https://en.wikipedia.org/wiki/Peru",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De volkstelling van 2025 telde 34.157.732 inwoners: afgerond 34 miljoen.",
+      "herkomst": {
+        "catalog_id": "text-7195e77ad73073cb",
+        "plekken": [
+          "breinkrakers:bk-13",
+          "library:4423e148-042d-5a1a-a5b1-36d464f1a2a5",
+          "race:pool-113",
+          "vragen/vragen_review_compleet.xlsx#Vragen!904"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De volkstelling van 2025 kwam op 34.157.732 inwoners. (Wikipedia)",
+      "explanation_en": "The 2025 census counted 34,157,732 residents. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "2025 census 34,157,732",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Exacte telling in plaats van miljoenen.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many million people did Peru's 2025 census count?",
+          "question_nl": "Hoeveel miljoen inwoners telde Peru bij de volkstelling van 2025?",
+          "answer": 34
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr562",
+      "question_en": "How many sovereign countries share the island of Timor?",
+      "question_nl": "Hoeveel landen delen het eiland Timor?",
+      "answer": 2,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De landsgrens loopt dwars over een eiland.",
+      "source_url": "https://en.wikipedia.org/wiki/Timor",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Timor is verdeeld tussen Indonesië en Oost-Timor: twee landen.",
+      "herkomst": {
+        "catalog_id": "text-72575320bb705d23",
+        "plekken": [
+          "breinkrakers:bk-2",
+          "connection:f7846ba7-6ab3-5660-a611-b9c450501fff",
+          "vragen/vragen_review_compleet.xlsx#Vragen!553"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Een expliciet totaal van twee landen is niet gevonden. (Wikipedia)",
+      "explanation_en": "No explicit total of two countries was found. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciete onderbouwing van dit aantal gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr918",
+      "question_en": "How many countries has the Sahara partly approximated its area (in dozens of rounded)?",
+      "question_nl": "Hoeveel landen hebben grondgebied in de Sahara?",
+      "answer": 10,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De grenzen van de Sahara zijn niet scherp.",
+      "source_url": "https://en.wikipedia.org/wiki/Sahara",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The smallest variations are found along the coastal regions due to high humidity and are often even lower than a 10 °C (18 °F) difference, while the largest variations are found in inland desert areas where the humidity is the lowest, mainly in the southern Sahara.",
+      "herkomst": {
+        "catalog_id": "text-72b9d502dda46758",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!873"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Tien landen zijn niet als totaal bevestigd. (Wikipedia)",
+      "explanation_en": "A total of ten countries was not confirmed. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciete onderbouwing van dit aantal gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr973",
+      "question_en": "How many of the 14 mountains above 8000 meters are in the Himalayas?",
+      "question_nl": "Hoeveel van de 14 bergen boven de 8000 meter liggen in de Himalaya?",
+      "answer": 10,
+      "unit": "bergen",
+      "category": "Geografie",
+      "why_uncertain": "De Karakoram ligt dicht bij de Himalaya.",
+      "source_url": "https://en.wikipedia.org/wiki/Himalayas",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "343–358, ISBN 978-1-107-11471-5\nLim, Francis Khek Ghee (2007), \"Hotels as sites of power: tourism, status, and politics in Nepal Himalaya\", Journal of the Royal Anthropological Institute, New Series, 13 (3), Royal Anthropological Institute: 721–738, doi:10.1111/j.1467-9655.2007.00452.x\nNyaupane, Gya",
+      "herkomst": {
+        "catalog_id": "text-78025a0a892e7a3a",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!924"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het aantal van tien toppen is niet expliciet bevestigd. (Wikipedia)",
+      "explanation_en": "The figure of ten peaks was not explicitly confirmed. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciete onderbouwing van dit aantal gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr914",
+      "question_en": "How many countries border directly on the North Sea?",
+      "question_nl": "Hoeveel landen grenzen direct aan de Noordzee?",
+      "answer": 7,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De overgang naar aangrenzende zeeën is niet scherp.",
+      "source_url": "https://en.wikipedia.org/wiki/North_Sea",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Verenigd Koninkrijk, Noorwegen, Denemarken, Duitsland, Nederland, Belgie en Frankrijk. Zweden ligt er via het Skagerrak aan, en de vraag zegt \"direct\".",
+      "herkomst": {
+        "catalog_id": "text-787deb969478c00e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!869"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was 8. Het Verenigd Koninkrijk, Noorwegen, Denemarken, Duitsland, Nederland, Belgie en Frankrijk. Zweden ligt er via het Skagerrak aan, en de vraag zegt \"direct\"."
+      },
+      "explanation_nl": "Zeven slaat hier op de landen langs een wandelroute. (Wikipedia)",
+      "explanation_en": "Seven refers to countries linked by a walking trail. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "trail linking seven countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Wandelroute is geen bevestiging van het aantal kustlanden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr979",
+      "question_en": "What is the area of Lake Victoria in square kilometres?",
+      "question_nl": "Hoeveel vierkante kilometer groot is het Victoriameer?",
+      "answer": 59947,
+      "unit": "km²",
+      "category": "Geografie",
+      "why_uncertain": "De onregelmatige kust maakt een schatting lastig.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Victoria",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Victoriameer beslaat ongeveer 68.800 tot 69.500 vierkante kilometer.",
+      "herkomst": {
+        "catalog_id": "text-7901aed53666992e",
+        "plekken": [
+          "breinkrakers:bk-175",
+          "breinkrakers:bk-176",
+          "vragen/vragen_review_compleet.xlsx#Vragen!929"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "explanation_nl": "De tabel vermeldt een geschatte oppervlakte van 59.947 km². (Wikipedia)",
+      "explanation_en": "The table gives an estimated area of 59,947 km². (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Surface area 59,947 km 2",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Tabel geeft een andere oppervlakte dan de oude vraag.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many square kilometres is Lake Victoria in area, approximately?",
+          "question_nl": "Hoeveel vierkante kilometer is het Victoriameer ongeveer?",
+          "answer": 69500
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn gezet onder Victoriameer.",
+          "op": "2026-12-16T21:54:45Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        }
+      },
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr258",
+      "question_en": "What is the maximum depth of the Grand Canyon in metres?",
+      "question_nl": "Hoeveel meter diep is de Grand Canyon op zijn diepste punt?",
+      "answer": 1857,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "De diepte verschilt sterk langs de kloof.",
+      "source_url": "https://www.nps.gov/grca/learn/nature/geologicformations.htm",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Grand Canyon is op het diepste punt ongeveer 1857 meter diep.",
+      "herkomst": {
+        "catalog_id": "text-793d06473a4ae57b",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!256"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "De Grand Canyon bereikt een diepte van 1.857 meter. (Wikipedia)",
+      "explanation_en": "The Grand Canyon reaches a depth of 1,857 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,857 meters",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Grand_Canyon",
+        "oud": {
+          "question_en": "How deep is the Grand Canyon at the deepest point about?",
+          "question_nl": "Hoe diep is de Grand Canyon op het diepste punt ongeveer?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr978",
+      "question_en": "What is the area of Lake Baikal in square kilometres?",
+      "question_nl": "Hoeveel vierkante kilometer groot is het Baikalmeer?",
+      "answer": 31722,
+      "unit": "km²",
+      "category": "Geografie",
+      "why_uncertain": "Het meer is bijzonder lang maar relatief smal.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Baikal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Baikalmeer beslaat 31.700 vierkante kilometer.",
+      "herkomst": {
+        "catalog_id": "text-7a6ff23daabf9ccd",
+        "plekken": [
+          "breinkrakers:bk-115",
+          "breinkrakers:bk-119",
+          "breinkrakers:bk-152",
+          "vragen/vragen_review_compleet.xlsx#Vragen!928"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "explanation_nl": "Het Baikalmeer beslaat 31.722 km². (Wikipedia)",
+      "explanation_en": "Lake Baikal covers 31,722 km². (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Surface area 31,722 km 2",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many square kilometres is the surface area of Lake Baikal, approximately?",
+          "question_nl": "Hoeveel vierkante kilometer is de oppervlakte van het Baikalmeer ongeveer?",
+          "answer": 31700
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr853",
+      "question_en": "How many kilometres long is mainland Australia's coastline?",
+      "question_nl": "Hoeveel kilometer lang is de kustlijn van het Australische vasteland?",
+      "answer": 35821,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "Eilanden voegen veel kust toe maar vallen buiten het vasteland.",
+      "source_url": "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Volgens Geoscience Australia is de kustlijn van het vasteland ongeveer 35.900 kilometer lang.",
+      "herkomst": {
+        "catalog_id": "text-7bebb8f39e78d354",
+        "plekken": [
+          "race:pool-249",
+          "vragen/vragen_review_compleet.xlsx#Vragen!813"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De kust van het vasteland meet 35.821 km zonder de eilanden. (Wikipedia)",
+      "explanation_en": "The mainland coastline measures 35,821 km excluding islands. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "35,821 km",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Exacte lengte hersteld en vasteland in beide talen genoemd.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Geography_of_Australia",
+        "oud": {
+          "question_en": "How many kilometers long is the Australian coastline approximately (finished in thousands of km)?",
+          "question_nl": "Hoeveel duizend kilometer lang is de kustlijn van het Australische vasteland?",
+          "answer": 36
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr921",
+      "question_en": "How many countries are there in Melanesia?",
+      "question_nl": "Hoeveel landen liggen er in Melanesië?",
+      "answer": 4,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De regio omvat ook afhankelijke gebieden.",
+      "source_url": "https://en.wikipedia.org/wiki/Melanesia",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Fiji, Papoea-Nieuw-Guinea, de Salomonseilanden en Vanuatu.",
+      "herkomst": {
+        "catalog_id": "text-7e7514306d6dec1f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!876"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De bron rekent vier landen tot Melanesië. (Wikipedia)",
+      "explanation_en": "The source identifies four countries in Melanesia. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te onbekende regio en onduidelijke afbakening.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-N67",
+      "question_en": "How many islands make up the Maldives?",
+      "question_nl": "Uit hoeveel eilanden bestaan de Malediven?",
+      "answer": 1192,
+      "unit": "eilanden",
+      "category": "Geografie",
+      "why_uncertain": "Veel van de kleine koraaleilanden zijn onbewoond.",
+      "source_url": "https://visitmaldives.com/en",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Official Visit Maldives tourism board: the country comprises 1,192 islands.",
+      "herkomst": {
+        "catalog_id": "text-7ead6efb4ffaf7f6",
+        "plekken": [
+          "library:8eed8b3a-20c1-5eb3-9ac8-ac92a66958b4"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De archipel telt 1.192 eilanden. (visitmaldives.com)",
+      "explanation_en": "The archipelago comprises 1,192 islands. (visitmaldives.com)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1192 islands",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr892",
+      "question_en": "How many countries share a land border with Libya?",
+      "question_nl": "Hoeveel landen grenzen aan Libië?",
+      "answer": 6,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Lange woestijngrenzen verbergen korte grensstukken.",
+      "source_url": "https://en.wikipedia.org/wiki/Libya",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Libië grenst aan Egypte, Soedan, Tsjaad, Niger, Algerije en Tunesië.",
+      "herkomst": {
+        "catalog_id": "text-7f1f6dca7b4e8002",
+        "plekken": [
+          "library:de1ad063-4f12-5879-9bce-7bb3c05c953d",
+          "vragen/vragen_review_compleet.xlsx#Vragen!847"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Zes buurlanden zijn niet als totaal bevestigd. (Wikipedia)",
+      "explanation_en": "A total of six neighbours was not confirmed. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciete onderbouwing van dit aantal gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr840",
+      "question_en": "How many islands make up Fiji?",
+      "question_nl": "Hoeveel eilanden telt Fiji?",
+      "answer": 332,
+      "unit": "eilanden",
+      "category": "Geografie",
+      "why_uncertain": "De bewoonde eilanden zijn slechts een deel van de archipel.",
+      "source_url": "https://en.wikipedia.org/wiki/Fiji",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Fiji consists of 332 islands (of which 106 are inhabited) and 522 smaller islets.",
+      "herkomst": {
+        "catalog_id": "text-807735a233c15410",
+        "plekken": [
+          "breinkrakers:bk-40",
+          "race:pool-149",
+          "vragen/vragen_review_compleet.xlsx#Vragen!802"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Fiji telt 332 eilanden, waarvan er 106 bewoond zijn. (Wikipedia)",
+      "explanation_en": "Fiji has 332 islands, of which 106 are inhabited. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "332 [ 5 ] islands",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many islands has Fiji approximately (rounded to the nearest hundred)?",
+          "question_nl": "Hoeveel eilanden telt Fiji?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr33",
+      "question_en": "What is the maximum depth of Lake Tanganyika in metres?",
+      "question_nl": "Hoeveel meter diep is het Tanganyikameer op zijn diepste punt?",
+      "answer": 1470,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "De smalle vorm verraadt weinig over de diepte.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Tanganyika",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Tanganyikameer is op het diepste punt 1470 meter diep.",
+      "herkomst": {
+        "catalog_id": "text-80ac04e818b49129",
+        "plekken": [
+          "breinkrakers:bk-154",
+          "race:pool-151",
+          "vragen/vragen_review_compleet.xlsx#Vragen!34"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De tabel geeft een maximale diepte van 1.470 meter. (Wikipedia)",
+      "explanation_en": "The table gives a maximum depth of 1,470 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Max. depth 1,470 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many meters deep is Lake Tanganyika at the deepest point about?",
+          "question_nl": "Hoeveel meter diep is het Tanganyikameer op het diepste punt ongeveer?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr1238",
+      "question_en": "How many stripes does the Dutch flag design have in horizontal lanes?",
+      "question_nl": "Hoeveel strepen heeft het Nederlandse vlagontwerp in horizontale banen?",
+      "answer": 3,
+      "unit": "banen",
+      "category": "Geografie",
+      "why_uncertain": "De horizontale banen zijn direct herkenbaar.",
+      "source_url": "https://www.rijksoverheid.nl/onderwerpen/grondwet-en-statuut/vlag",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Nederlandse vlag heeft drie horizontale banen.",
+      "herkomst": {
+        "catalog_id": "text-8124758b2b2d1f5c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1148"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De Nederlandse driekleur heeft een rode, witte en blauwe baan. (Wikipedia)",
+      "explanation_en": "The Dutch tricolour has red, white and blue stripes. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "horizontal tricolour",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Nauwelijks schatplezier.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Flag_of_the_Netherlands"
+      }
+    },
+    {
+      "id": "oud-nr934",
+      "question_en": "How many metres high is Mount Kenya?",
+      "question_nl": "Hoeveel meter hoog is Mount Kenya?",
+      "answer": 5199,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "De ligging bij de evenaar doet weinig aan sneeuwtoppen denken.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mount_Kenya",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Mount Kenya of Kirinyaga (= Blinkende Berg) is de hoogste berg van Kenia en met zijn 5199 meter na de Kilimanjaro de hoogste berg van Afrika.",
+      "herkomst": {
+        "catalog_id": "text-814c4a2d891db56e",
+        "plekken": [
+          "breinkrakers:bk-131",
+          "breinkrakers:bk-132",
+          "breinkrakers:bk-156",
+          "breinkrakers:bk-157",
+          "vragen/vragen_review_compleet.xlsx#Vragen!889"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "explanation_nl": "Mount Kenya is met 5.199 meter de hoogste berg van Kenia. (Wikipedia)",
+      "explanation_en": "At 5,199 metres, Mount Kenya is Kenya's highest mountain. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "5199 meter",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Zonder herkenbare vergelijking is de hoogte van deze specifieke top een gok. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr417",
+      "question_en": "How many municipalities did the European Netherlands have in 2024?",
+      "question_nl": "Hoeveel gemeenten telde Europees Nederland in 2024?",
+      "answer": 342,
+      "unit": "gemeenten",
+      "category": "Geografie",
+      "why_uncertain": "Gemeentelijke herindelingen veranderen het aantal.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nederland",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bestuurlijk is het land verdeeld in twaalf provincies en 342 gemeenten.",
+      "herkomst": {
+        "catalog_id": "text-82ac2cfdc277883f",
+        "plekken": [
+          "breinkrakers:bk-125",
+          "breinkrakers:bk-174",
+          "race:pool-154",
+          "vragen/vragen_review_compleet.xlsx#Vragen!411"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "In 2024 waren er 342 reguliere gemeenten en drie bijzondere gemeenten. (Wikipedia)",
+      "explanation_en": "In 2024 there were 342 regular and three special municipalities. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "342 + 3 (as of 1 January 2024)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het aantal gemeenten volgt uit bestuurlijke herindelingen. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Municipalities_of_the_Netherlands",
+        "oud": {
+          "question_en": "How many official municipalities were in the Netherlands in 2024?",
+          "question_nl": "Hoeveel officiële gemeenten telde Nederland in 2024?"
+        },
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr965",
+      "question_en": "How many states make up the contiguous United States?",
+      "question_nl": "Hoeveel staten vormen het aaneengesloten deel van de Verenigde Staten?",
+      "answer": 48,
+      "unit": "staten",
+      "category": "Geografie",
+      "why_uncertain": "Niet alle Amerikaanse staten liggen in één aaneengesloten gebied.",
+      "source_url": "https://en.wikipedia.org/wiki/Alaska",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "It is technically part of the continental U.S., but is not usually included in the colloquial use of the term; Alaska is not part of the contiguous U.S., often called \"the Lower 48\".",
+      "herkomst": {
+        "catalog_id": "text-843fcc3cd653064d",
+        "plekken": [
+          "breinkrakers:bk-72",
+          "race:pool-162",
+          "vragen/vragen_review_compleet.xlsx#Vragen!916"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De 48 aaneengesloten staten omvatten Alaska en Hawaï niet. (Wikipedia)",
+      "explanation_en": "The 48 contiguous states exclude Alaska and Hawaii. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "contiguous 48 states",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Dit is een aftreksom met de twee afgelegen staten. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many states are on the North American mainland of the US (excluding Alaska and Hawaii)?",
+          "question_nl": "Hoeveel staten liggen er op het Noord-Amerikaanse vasteland van de VS (exclusief Alaska en Hawaii)?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    }
+  ]
+}

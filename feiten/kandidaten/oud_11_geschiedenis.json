@@ -1,0 +1,1378 @@
+{
+  "theme": "Geschiedenis",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 11 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr629",
+      "question_en": "In what year was the first university in the world founded according to the traditional census?",
+      "question_nl": "In welk jaar werd de Al-Qarawiyyin in Fez gesticht, de oudste nog bestaande universiteit?",
+      "answer": 859,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De stichting van de moskee en de universiteit vallen niet vanzelf samen.",
+      "source_url": "https://en.wikipedia.org/wiki/University_of_al-Qarawiyyin",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Al-Qarawiyyin in Fez werd in 859 gesticht en geldt als de oudste nog werkende universiteit.",
+      "herkomst": {
+        "catalog_id": "text-01b9463a1fabaaae",
+        "plekken": [
+          "breinkrakers:bk-113",
+          "race:pool-009",
+          "vragen/vragen_review_compleet.xlsx#Vragen!620"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De bron dateert de moskee op 857 of 859. (Wikipedia)",
+      "explanation_en": "The source dates the mosque to 857 or 859. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "founded as a mosque in 857 or 859",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Twee mogelijke jaartallen en een ander type instelling.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr330",
+      "question_en": "How many soldiers together participated in the Battle of Waterloo on both sides?",
+      "question_nl": "Hoeveel soldaten namen aan beide kanten samen deel aan de Slag bij Waterloo?",
+      "answer": 190000,
+      "unit": "soldaten",
+      "category": "Geschiedenis",
+      "why_uncertain": "Versterkingen arriveerden op verschillende momenten.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Frans, Brits-geallieerd en Pruisisch leger samen komen op ruim 190.000 man.",
+      "herkomst": {
+        "catalog_id": "text-01e5bf373cf6da30",
+        "plekken": [
+          "race:pool-143",
+          "vragen/vragen_review_compleet.xlsx#Vragen!327"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (190000) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (190000) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk gezamenlijk totaal gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr331",
+      "question_en": "How many soldiers did the French army count at Waterloo?",
+      "question_nl": "Hoeveel soldaten telde het Franse leger bij Waterloo ongeveer?",
+      "answer": 73000,
+      "unit": "soldaten",
+      "category": "Geschiedenis",
+      "why_uncertain": "Historische sterktecijfers lopen uiteen.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Napoleon had ongeveer 73.000 man bij Waterloo.",
+      "herkomst": {
+        "catalog_id": "text-03079e6add93aaad",
+        "plekken": [
+          "breinkrakers:bk-198",
+          "vragen/vragen_review_compleet.xlsx#Vragen!328"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De Franse sterkte wordt geschat op 72.000 tot 73.000. (Wikipedia)",
+      "explanation_en": "French strength is estimated at 72,000 to 73,000. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "72,000–73,000",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bovengrens van een interval.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr1032",
+      "question_en": "In what year BC did Carthage fall to the Romans?",
+      "question_nl": "In welk jaar voor Christus viel Carthago in handen van de Romeinen?",
+      "answer": 146,
+      "unit": "jaar v.Chr.",
+      "category": "Geschiedenis",
+      "why_uncertain": "De drie oorlogen tussen Rome en Carthago besloegen meerdere generaties.",
+      "source_url": "https://nl.wikipedia.org/wiki/Punische_oorlogen",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Er werden drie oorlogen tussen de Carthagers en de Romeinen uitgevochten tussen 264 en 146 v.Chr.",
+      "herkomst": {
+        "catalog_id": "text-09b0813a361ad876",
+        "plekken": [
+          "breinkrakers:bk-16",
+          "breinkrakers:bk-27",
+          "breinkrakers:bk-28",
+          "race:pool-086",
+          "vragen/vragen_review_compleet.xlsx#Vragen!980"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Carthago viel in 146 voor Christus aan het einde van de derde oorlog. (Wikipedia)",
+      "explanation_en": "Carthage fell in 146 BC at the end of the third war. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "149 - 146 v.Chr.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year did Carthage fall to the Romans during the Third Punic War?",
+          "question_nl": "In welk jaar voor Christus viel Carthago in handen van de Romeinen?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Bijna niemand heeft hier houvast voor, en een jaartal voor Christus maakt de som verwarrend.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr992",
+      "question_en": "How many days did the Battle of Verdun last?",
+      "question_nl": "Hoeveel dagen duurde de Slag bij Verdun?",
+      "answer": 302,
+      "unit": "dagen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Een enkele veldslag kan bijna een jaar duren.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Verdun",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Slag bij Verdun duurde van 21 februari tot 18 december 1916, ongeveer 300 dagen.",
+      "herkomst": {
+        "catalog_id": "text-0af35616e5c6b958",
+        "plekken": [
+          "connection:a81c3f96-4361-5ff9-8c74-79ca69fc7719",
+          "race:pool-193",
+          "vragen/vragen_review_compleet.xlsx#Vragen!942"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De slag in 1916 duurde 302 dagen. (Wikipedia)",
+      "explanation_en": "The battle in 1916 lasted 302 days. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The battle lasted for 302 days",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Exacte duur overgenomen en overbodig jaar verwijderd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many days did the Battle of Verdun last in 1916?",
+          "question_nl": "Hoeveel dagen duurde de Slag bij Verdun?",
+          "answer": 300
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. Een beroemde slag, je kunt redeneren (maanden? een jaar?) en 302 dagen schrikt je af. Precies goed.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr342",
+      "question_en": "In what year was the first Nobel Prize awarded?",
+      "question_nl": "In welk jaar werd de eerste Nobelprijs uitgereikt?",
+      "answer": 1901,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het testament van Nobel dateert van enkele jaren eerder.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nobelprijs",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De prijs werd ingesteld in 1895 in het testament van Alfred Nobel, en in 1901 na zijn overlijden voor het eerst uitgereikt.",
+      "herkomst": {
+        "catalog_id": "text-0b6e8302f6d78c1c",
+        "plekken": [
+          "breinkrakers:bk-193",
+          "breinkrakers:bk-43",
+          "library:ed5eee90-f5ae-57b7-82e4-260d6aa2cc42",
+          "race:pool-192",
+          "vragen/vragen_review_compleet.xlsx#Vragen!339"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De eerste Nobelprijzen werden in 1901 uitgereikt. (Wikipedia)",
+      "explanation_en": "The first Nobel Prizes were awarded in 1901. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "in 1901 na zijn overlijden voor het eerst uitgereikt",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr1008",
+      "question_en": "How many countries founded NATO?",
+      "question_nl": "Hoeveel landen richtten de NAVO op?",
+      "answer": 12,
+      "unit": "landen",
+      "category": "Geschiedenis",
+      "why_uncertain": "De NAVO is sinds de oprichting vaak uitgebreid.",
+      "source_url": "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Noord-Atlantisch Verdrag werd in 1949 door twaalf landen ondertekend.",
+      "herkomst": {
+        "catalog_id": "text-0b95d447c9a3534a",
+        "plekken": [
+          "connection:ca56a000-e3f2-5131-b27c-3f0224e61c43",
+          "vragen/vragen_review_compleet.xlsx#Vragen!956"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Twaalf landen richtten in 1949 de NAVO op. (nato.int)",
+      "explanation_en": "Twelve countries founded NATO in 1949. (nato.int)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "12 founding members",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many countries founded NATO in 1949?",
+          "question_nl": "Hoeveel landen richtten de NAVO op in 1949?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Een weetje zonder houvast: je kunt niet redeneren hoeveel landen de NAVO oprichtten.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr339",
+      "question_en": "What year did the Battle of Hastings take place?",
+      "question_nl": "In welk jaar vond de Slag bij Hastings plaats?",
+      "answer": 1066,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De Normandische invasie is bekender dan het precieze jaar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Slag_bij_Hastings",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Slag bij Hastings werd op 14 oktober 1066 uitgevochten tussen een Normandisch-Frans leger onder leiding van hertog Willem I van Normandië en een leger onder leiding van de Angelsaksische koning Harold II.",
+      "herkomst": {
+        "catalog_id": "text-0c064c274370941b",
+        "plekken": [
+          "breinkrakers:bk-100",
+          "breinkrakers:bk-114",
+          "breinkrakers:bk-99",
+          "race:pool-105",
+          "vragen/vragen_review_compleet.xlsx#Vragen!336"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De slag vond plaats op 14 oktober 1066. (Wikipedia)",
+      "explanation_en": "The battle took place on 14 October 1066. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "14 oktober 1066",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden, als ankervraag. Voor Engelse spelers is 1066 het beroemdste jaartal; Nederlanders weten 'ergens in de middeleeuwen'. Net als 1492 en 1901 werkt zo'n jaartal goed in een som.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr1045",
+      "question_en": "In what year did India become independent of Britain?",
+      "question_nl": "In welk jaar werd India onafhankelijk van Groot-Brittannië?",
+      "answer": 1947,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De onafhankelijkheid viel kort na de Tweede Wereldoorlog.",
+      "source_url": "https://nl.wikipedia.org/wiki/India",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "India werd op 15 augustus 1947 onafhankelijk van Groot-Brittannië.",
+      "herkomst": {
+        "catalog_id": "text-0c88bfe0e3decd9f",
+        "plekken": [
+          "breinkrakers:bk-74",
+          "breinkrakers:bk-75",
+          "race:pool-057",
+          "vragen/vragen_review_compleet.xlsx#Vragen!993"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "In 1947 eindigde het Britse bewind over India. (Wikipedia)",
+      "explanation_en": "British rule over India ended in 1947. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Van 1858 tot 1947",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr995",
+      "question_en": "How many dynasties does Chinese history have approximately (rounded to the nearest ten)?",
+      "question_nl": "Hoeveel dynastieën telt de Chinese geschiedenis ongeveer?",
+      "answer": 13,
+      "unit": "dynastieën",
+      "category": "Geschiedenis",
+      "why_uncertain": "Meerdere dynastieën regeerden soms tegelijk.",
+      "source_url": "https://nl.wikipedia.org/wiki/Geschiedenis_van_China",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De oudste geschreven Chinese historische bronnen zijn inscripties op zogenaamde \"orakelbotten\", het orakelbottenschrift dat dateert uit de 13e eeuw v.Chr.",
+      "herkomst": {
+        "catalog_id": "text-0d0c4f8c277974fe",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!944"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (13) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (13) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen vaste telling van dertien.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr319",
+      "question_en": "How many years did the Punic wars last together?",
+      "question_nl": "Hoeveel jaar zaten er tussen het begin en het einde van de Punische oorlogen?",
+      "answer": 118,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Tussen de oorlogen lagen lange perioden van vrede.",
+      "source_url": "https://en.wikipedia.org/wiki/Punic_Wars",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Van 264 tot 146 voor Christus is 118 jaar tussen het begin van de Eerste en het einde van de Derde Punische Oorlog. De drie oorlogen samen duurden 43 jaar; de rest van die periode was vrede.",
+      "herkomst": {
+        "catalog_id": "text-0f3757f5264fc451",
+        "plekken": [
+          "breinkrakers:bk-17",
+          "breinkrakers:bk-18",
+          "breinkrakers:bk-82",
+          "breinkrakers:bk-9",
+          "race:pool-197",
+          "vragen/vragen_review_compleet.xlsx#Vragen!316"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (118) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (118) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De duur zou uit jaartallen moeten worden berekend.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr1005",
+      "question_en": "How many times more pyramids does Sudan have than Egypt approximate?",
+      "question_nl": "Hoeveel keer meer piramides heeft Soedan dan Egypte?",
+      "answer": 2,
+      "unit": "keer",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het aantal bekende piramides verandert met nieuwe ontdekkingen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Soedan",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Vooral de bevolking in de regio Khartoem nam toe, het aantal inwoners van die regio werd in 2006 geschat op rond de 7 miljoen mensen, onder wie 2 miljoen vluchtelingen uit het door oorlog getroffen zuiden van Soedan.",
+      "herkomst": {
+        "catalog_id": "text-11c5dfea66244dac",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!953"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (2) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (2) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Te grove en taalkundig dubbelzinnige verhouding.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr989",
+      "question_en": "How many wonders of the Old World were there in Egypt?",
+      "question_nl": "Hoeveel Wonderen van de Oude Wereld stonden er in Egypte?",
+      "answer": 1,
+      "unit": "wereldwonderen",
+      "category": "Geschiedenis",
+      "why_uncertain": "De vuurtoren van Alexandrië wordt makkelijk vergeten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Egypte_%28land%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Egypte heeft een oppervlakte van 1.001.450 km².",
+      "herkomst": {
+        "catalog_id": "text-14cbf5579b30aee3",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!939"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Zowel de piramide van Gizeh als de vuurtoren van Alexandrië lagen in Egypte. (Wikipedia)",
+      "explanation_en": "Both the Great Pyramid of Giza and the Lighthouse of Alexandria were in Egypt. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Eén is onjuist voor de oorspronkelijke lijst.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr997",
+      "question_en": "How many full years did the American Revolutionary War last?",
+      "question_nl": "Hoeveel volle jaren duurde de Amerikaanse Onafhankelijkheidsoorlog?",
+      "answer": 8,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De onafhankelijkheidsverklaring was niet het einde van de oorlog.",
+      "source_url": "https://en.wikipedia.org/wiki/American_Revolutionary_War",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Amerikaanse Onafhankelijkheidsoorlog duurde van 1775 tot 1783: ongeveer acht jaar.",
+      "herkomst": {
+        "catalog_id": "text-172951450e4c3a1c",
+        "plekken": [
+          "connection:5843a712-90ed-51ac-9067-f2d002e77871",
+          "vragen/vragen_review_compleet.xlsx#Vragen!946"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Tot de vrede verstreken acht jaar, vier maanden en vijftien dagen. (Wikipedia)",
+      "explanation_en": "The war lasted eight years, four months and fifteen days. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "8 years, 4 months and 15 days",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many years did the American Revolutionary War last?",
+          "question_nl": "Hoeveel jaar duurde de Amerikaanse Onafhankelijkheidsoorlog?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. 'Volle jaren' is stroef (het waren 8 jaar en 4 maanden), en 8 is te klein om op te schatten.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr1050",
+      "question_en": "In what year did Paraguay become independent of Spain?",
+      "question_nl": "In welk jaar werd Paraguay onafhankelijk van Spanje?",
+      "answer": 1811,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De onafhankelijkheidsgolven in Zuid-Amerika volgden elkaar snel op.",
+      "source_url": "https://nl.wikipedia.org/wiki/Paraguay",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Paraguay als zelfstandige staat is ontstaan op 14 mei 1811, toen het zich bevrijdde van de vroegere kolonisator Spanje.",
+      "herkomst": {
+        "catalog_id": "text-196d541bfefd9a71",
+        "plekken": [
+          "breinkrakers:bk-98",
+          "vragen/vragen_review_compleet.xlsx#Vragen!998"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Paraguay werd in 1811 onafhankelijk van Spanje. (Wikipedia)",
+      "explanation_en": "Paraguay became independent of Spain in 1811. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "14 mei 1811",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Weinig herkenbaar moment voor het brede publiek.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr312",
+      "question_en": "How many components does the UNESCO part of the Lower German Limes have?",
+      "question_nl": "Hoeveel componenten telt het UNESCO-deel van de Neder-Germaanse Limes?",
+      "answer": 102,
+      "unit": "onderdelen",
+      "category": "Geschiedenis",
+      "why_uncertain": "De Romeinse grens bestond uit veel afzonderlijke locaties.",
+      "source_url": "https://whc.unesco.org/en/list/1631/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Neder-Germaanse Limes bestaat uit 102 onderdelen.",
+      "herkomst": {
+        "catalog_id": "text-1bee12aae0a7675f",
+        "plekken": [
+          "breinkrakers:bk-89",
+          "race:pool-213",
+          "vragen/vragen_review_compleet.xlsx#Vragen!309"
+        ],
+        "in_spel": true
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "Het werelderfgoed omvat 102 onderdelen. (whc.unesco.org)",
+      "explanation_en": "The World Heritage property comprises 102 components. (whc.unesco.org)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "102 éléments",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Specialistische erfgoedindeling.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr1058",
+      "question_en": "In what year did Columbus reach the Americas on his first voyage?",
+      "question_nl": "In welk jaar bereikte Columbus op zijn eerste reis Amerika?",
+      "answer": 1492,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Columbus maakte meerdere reizen over de Atlantische Oceaan.",
+      "source_url": "https://nl.wikipedia.org/wiki/Christoffel_Columbus",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Hij maakte naam door zijn ontdekking van Amerika onder Spaanse vlag in 1492.",
+      "herkomst": {
+        "catalog_id": "text-1eb97ad7b9052ffb",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1006"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Columbus bereikte in 1492 op zijn eerste reis het Caribisch gebied. (Wikipedia)",
+      "explanation_en": "Columbus reached the Caribbean on his first voyage in 1492. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Amerika onder Spaanse vlag in 1492",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Engels vraagt ook naar het bereiken van Amerika.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In which year did Columbus discover America (the first trip)?",
+          "question_nl": "In welk jaar bereikte Columbus op zijn eerste reis Amerika?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr1018",
+      "question_en": "How many ships set sail with Christopher Columbus on his first voyage to the Americas?",
+      "question_nl": "Hoeveel schepen vertrokken met Christoffel Columbus op zijn eerste reis naar Amerika?",
+      "answer": 3,
+      "unit": "schepen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Een trans-Atlantische expeditie klinkt als een grote vloot.",
+      "source_url": "https://nl.wikipedia.org/wiki/Christoffel_Columbus",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Columbus vertrok in 1492 met drie schepen: de Santa María, de Pinta en de Niña.",
+      "herkomst": {
+        "catalog_id": "text-235cb09fa7401459",
+        "plekken": [
+          "connection:2fc5e871-a463-52c4-b6aa-624c92622005",
+          "vragen/vragen_review_compleet.xlsx#Vragen!966"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "In 1492 vertrok Columbus met drie schepen. (Wikipedia)",
+      "explanation_en": "Columbus set sail with three ships in 1492. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "vertrokken de drie schepen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many ships left with Christopher Columbus on his first voyage in 1492?",
+          "question_nl": "Hoeveel schepen vertrokken met Christoffel Columbus bij zijn eerste reis in 1492?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Te makkelijk: veel mensen kennen de Santa María, de Pinta en de Niña, en wie ze niet kent gokt tussen 1 en 5.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr306",
+      "question_en": "In what year was the oldest surviving terrestrial globe made under Martin Behaim's direction?",
+      "question_nl": "In welk jaar werd onder leiding van Martin Behaim de oudste bewaard gebleven aardglobe gemaakt?",
+      "answer": 1492,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Wereldkaarten bestaan al veel langer dan de bewaard gebleven globes.",
+      "source_url": "https://en.wikipedia.org/wiki/Erdapfel",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Martin Behaim maakte in 1492 de Erdapfel, de oudste bewaarde wereldbol.",
+      "herkomst": {
+        "catalog_id": "text-23a219cd652be030",
+        "plekken": [
+          "race:pool-110",
+          "vragen/vragen_review_compleet.xlsx#Vragen!303"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De Erdapfel werd in 1492 in Neurenberg gemaakt onder leiding van Martin Behaim. (Wikipedia)",
+      "explanation_en": "The Erdapfel was made in Nuremberg in 1492 under Martin Behaim's direction. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "made in Nuremberg in 1492",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Globe en wereldkaart onderscheiden.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the first complete map of the globe made?",
+          "question_nl": "In welk jaar maakte Martin Behaim de oudste bewaard gebleven globe?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Advies: weg. Martin Behaim kent niemand, de zin is lang, en het antwoord (1492) is hetzelfde als bij Columbus.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr340",
+      "question_en": "What year did the Fukushima nuclear disaster take place?",
+      "question_nl": "In welk jaar vond de kernramp in Fukushima plaats?",
+      "answer": 2011,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De aardbeving en de kernramp volgden elkaar snel op.",
+      "source_url": "https://nl.wikipedia.org/wiki/Kernramp_van_Fukushima",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De kernramp van Fukushima (Japans: 福島第一原子力発電所事故 Fukushima daiichi genshiryoku hatsudensho jiko) rond de kerncentrale Fukushima I in Ōkuma, Japan was het gevolg van de zeebeving en de daaropvolgende tsunami van 11 maart 2011.",
+      "herkomst": {
+        "catalog_id": "text-24481bd20628d4dc",
+        "plekken": [
+          "library:6551465a-7e7f-5d17-9807-a20e335aee9c",
+          "vragen/vragen_review_compleet.xlsx#Vragen!337"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De ramp volgde op de aardbeving en tsunami van 11 maart 2011. (Wikipedia)",
+      "explanation_en": "The disaster followed the earthquake and tsunami of 11 March 2011. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "11 maart 2011",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr1017",
+      "question_en": "How many ships did the fleet with which William the Conqueror invaded England count?",
+      "question_nl": "Hoeveel schepen telde de vloot waarmee Willem de Veroveraar Engeland binnenviel?",
+      "answer": 700,
+      "unit": "schepen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Middeleeuwse vlootsterktes zijn onzeker.",
+      "source_url": "https://nl.wikipedia.org/wiki/Willem_de_Veroveraar",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Hij kreeg hulp van edelen uit Bretagne, Vlaanderen en het hele westen van Frankrijk en verzamelde een vloot van bijna 700 schepen.",
+      "herkomst": {
+        "catalog_id": "text-26908aca4282e905",
+        "plekken": [
+          "breinkrakers:bk-192",
+          "race:pool-123",
+          "vragen/vragen_review_compleet.xlsx#Vragen!965"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Er wordt gesproken van bijna 700 schepen. (Wikipedia)",
+      "explanation_en": "The account mentions nearly 700 ships. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "bijna 700 schepen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te ronde schatting.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr325",
+      "question_en": "How many paratroopers were dropped behind German lines during D-Day?",
+      "question_nl": "Hoeveel parachutisten werden tijdens D-Day achter de Duitse linies gedropt?",
+      "answer": 23000,
+      "unit": "parachutisten",
+      "category": "Geschiedenis",
+      "why_uncertain": "Niet alle luchtlandingstroepen kwamen per parachute.",
+      "source_url": "https://en.wikipedia.org/wiki/Normandy_landings",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De drie luchtlandingsdivisies samen komen op ruwweg 23.000 man; het getal verschilt per bron en per definitie van \"gedropt\".",
+      "herkomst": {
+        "catalog_id": "text-283700d509caa376",
+        "plekken": [
+          "breinkrakers:bk-120",
+          "breinkrakers:bk-154",
+          "breinkrakers:bk-31",
+          "breinkrakers:bk-32",
+          "race:pool-173",
+          "vragen/vragen_review_compleet.xlsx#Vragen!322"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (23000) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (23000) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen afzonderlijk bevestigd totaal van 23.000 parachutisten.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr1053",
+      "question_en": "In what year did Nelson Mandela become president of South Africa?",
+      "question_nl": "In welk jaar werd Nelson Mandela president van Zuid-Afrika?",
+      "answer": 1994,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Zijn vrijlating en zijn presidentschap lagen jaren uit elkaar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zuid-Afrika",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In 1990 werd de apartheid afgeschaft en in 1994 werd Nelson Mandela tot de eerste zwarte president van Zuid-Afrika verkozen.",
+      "herkomst": {
+        "catalog_id": "text-2bf39cab4f870028",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1001"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "explanation_nl": "Nelson Mandela werd in 1994 president van Zuid-Afrika. (Wikipedia)",
+      "explanation_en": "Nelson Mandela became president of South Africa in 1994. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "in 1994 werd Nelson Mandela",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Eenduidige gebeurtenis gekozen.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year did South Africa officially become a post-apartheid democracy with Mandela as president?",
+          "question_nl": "In welk jaar werd Zuid-Afrika officieel anti-apartheid democratie met Mandela als president?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden, een bekend ankerjaartal. Zin korter gemaakt: 'na de apartheid' zegt het antwoord bijna voor.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T07:11:15Z",
+        "aanpassing": "'na de apartheid' weg"
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar werd Nelson Mandela na de apartheid president van Zuid-Afrika?",
+        "en": "In what year did Nelson Mandela become president of post-apartheid South Africa?",
+        "herschreven_op": "2026-12-17T07:11:15Z"
+      }
+    },
+    {
+      "id": "oud-nr991",
+      "question_en": "How many days did the D-Day invasion last until the liberation of Paris?",
+      "question_nl": "Hoeveel dagen zaten er tussen D-Day en de bevrijding van Parijs?",
+      "answer": 80,
+      "unit": "dagen",
+      "category": "Geschiedenis",
+      "why_uncertain": "De bevrijding van Parijs besloeg meerdere dagen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Bevrijding_van_Parijs",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "D-Day was op 6 juni 1944; Parijs werd op 25 augustus 1944 bevrijd: 80 dagen later.",
+      "herkomst": {
+        "catalog_id": "text-2cdfdc9a15f70b02",
+        "plekken": [
+          "library:3481e430-ef95-5155-916e-06a266dd0b42",
+          "vragen/vragen_review_compleet.xlsx#Vragen!941"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (80) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (80) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciete duur van tachtig dagen gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr1598",
+      "question_en": "How many years make up one century?",
+      "question_nl": "Hoeveel jaar telt een eeuw?",
+      "answer": 100,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De duur volgt rechtstreeks uit de definitie.",
+      "source_url": "https://dictionary.cambridge.org/dictionary/english/century",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een eeuw is een periode van honderd jaar.",
+      "herkomst": {
+        "catalog_id": "text-2de589f7e19a0f25",
+        "plekken": [
+          "connection:c1f73622-01c7-52ff-aa9f-3a1b4f519745",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1482"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Een eeuw duurt honderd jaar. (Wikipedia)",
+      "explanation_en": "A century lasts one hundred years. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "100 years",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Definitievraag zonder schatruimte.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Century"
+      }
+    },
+    {
+      "id": "oud-N40",
+      "question_en": "How many houses were destroyed in the Great Fire of London?",
+      "question_nl": "Hoeveel huizen werden verwoest bij de Grote Brand van Londen?",
+      "answer": 13200,
+      "unit": "huizen",
+      "category": "Geschiedenis",
+      "why_uncertain": "De schade is achteraf gereconstrueerd.",
+      "source_url": "https://www.londonmuseum.org.uk/collections/london-stories/great-fire-of-london/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "London Museum: the 1666 fire destroyed 13,200 houses.",
+      "herkomst": {
+        "catalog_id": "text-2df3a06633340ac5",
+        "plekken": [
+          "library:96b8ffd7-a19a-5c17-a870-25a53ff0ac07"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De schatting loopt van 13.200 tot 13.500 huizen. (Wikipedia)",
+      "explanation_en": "Estimates range from 13,200 to 13,500 houses. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "13,200–13,500 houses",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Ondergrens van een interval.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+      }
+    },
+    {
+      "id": "oud-nr1038",
+      "question_en": "In what year did Argentina become independent of Spain?",
+      "question_nl": "In welk jaar werd Argentinië onafhankelijk van Spanje?",
+      "answer": 1816,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De revolutie en de onafhankelijkheidsverklaring vielen in verschillende jaren.",
+      "source_url": "https://nl.wikipedia.org/wiki/Argentini%C3%AB",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Argentinië is onafhankelijk sinds 1816, daarvoor was het gedurende drie eeuwen een Spaanse kolonie.",
+      "herkomst": {
+        "catalog_id": "text-3038671c6db22029",
+        "plekken": [
+          "breinkrakers:bk-76",
+          "vragen/vragen_review_compleet.xlsx#Vragen!986"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Argentinië verklaarde zich in 1816 onafhankelijk. (Wikipedia)",
+      "explanation_en": "Argentina declared independence in 1816. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "onafhankelijk sinds 1816",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr305",
+      "question_en": "In what year was Mount Everest first successfully climbed?",
+      "question_nl": "In welk jaar werd de Mount Everest voor het eerst succesvol beklommen?",
+      "answer": 1953,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Eerdere expedities kwamen al dicht bij de top.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mount_Everest",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "1953 - De eersten die de Everest beklommen en levend terugkwamen waren de Nieuw-Zeelander Edmund Hillary en sherpa Tenzing Norgay.",
+      "herkomst": {
+        "catalog_id": "text-3205b3eaee48e23d",
+        "plekken": [
+          "breinkrakers:bk-37",
+          "breinkrakers:bk-38",
+          "breinkrakers:bk-61",
+          "breinkrakers:bk-62",
+          "vragen/vragen_review_compleet.xlsx#Vragen!302"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De eerste bevestigde beklimming vond plaats in 1953. (Wikipedia)",
+      "explanation_en": "The first confirmed ascent took place in 1953. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1953 - De eersten die de Everest beklommen",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the Mount Everest successfully climbed for the first time?",
+          "question_nl": "In welk jaar werd de Mount Everest voor het eerst succesvol beklommen?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr1040",
+      "question_en": "In what year did Brazil declare independence from Portugal?",
+      "question_nl": "In welk jaar verklaarde Brazilië zich onafhankelijk van Portugal?",
+      "answer": 1822,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De verklaring en de erkenning door Portugal vielen niet samen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Brazili%C3%AB",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Brazilië werd vervolgens de spil in het Verenigd Koninkrijk van Portugal, Brazilië en de Algarve en verklaarde zich in 1822 onafhankelijk.",
+      "herkomst": {
+        "catalog_id": "text-3385215231de96e6",
+        "plekken": [
+          "breinkrakers:bk-188",
+          "vragen/vragen_review_compleet.xlsx#Vragen!988"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Brazilië riep in 1822 de onafhankelijkheid uit. (Wikipedia)",
+      "explanation_en": "Brazil declared independence in 1822. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "verklaarde zich in 1822 onafhankelijk",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Verklaring onderscheiden van erkenning.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year did Brazil officially become independent of Portugal?",
+          "question_nl": "In welk jaar werd Brazilië officieel onafhankelijk van Portugal?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "oud-nr1016",
+      "question_en": "How many ships were in the Greek fleet at the Battle of Salamis?",
+      "question_nl": "Hoeveel schepen telde de Griekse vloot tijdens de Slag bij Salamis?",
+      "answer": 370,
+      "unit": "schepen",
+      "category": "Geschiedenis",
+      "why_uncertain": "De vloot bestond uit bijdragen van verschillende stadstaten.",
+      "source_url": "http://web.archive.org/web/20260903091834/https://www.britannica.com/event/Battle-of-Salamis",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Griekse vloot telde ongeveer 370 triremen; de Perzische vloot was ruim twee keer zo groot.",
+      "herkomst": {
+        "catalog_id": "text-395e18bf1acfcab3",
+        "plekken": [
+          "race:pool-100",
+          "vragen/vragen_review_compleet.xlsx#Vragen!964"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De Griekse vloot telde naar schatting 370 oorlogsschepen. (Britannica)",
+      "explanation_en": "The Greek fleet comprised an estimated 370 triremes. (Britannica)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Greek fleet of about 370 triremes",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Engels ging ten onrechte alleen over Athene.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many ships had the Athenian fleet during the Battle of Salamis about?",
+          "question_nl": "Hoeveel schepen telde de Griekse vloot tijdens de Slag bij Salamis ongeveer?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn gezet onder Slag bij Salamis.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        }
+      },
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-N38",
+      "question_en": "How many seconds did the Wright brothers' first successful powered flight last?",
+      "question_nl": "Hoeveel seconden duurde de eerste geslaagde motorvlucht van de gebroeders Wright?",
+      "answer": 12,
+      "unit": "seconden",
+      "category": "Geschiedenis",
+      "why_uncertain": "Een historische doorbraak klinkt als een lange vlucht.",
+      "source_url": "https://www.nps.gov/articles/firstflight.htm",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "National Park Service: the Wright brothers’ first successful flight on December 17, 1903 lasted 12 seconds.",
+      "herkomst": {
+        "catalog_id": "text-3a5a807cfa59eb21",
+        "plekken": [
+          "connection:09485751-a8bf-56a7-a58b-806fc46fa5b4"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De eerste geslaagde motorvlucht van de gebroeders Wright duurde twaalf seconden. (nps.gov)",
+      "explanation_en": "The Wright brothers' first successful powered flight lasted twelve seconds. (nps.gov)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The flight lasted only 12 seconds",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many seconds did the first successful powered flight last?",
+          "question_nl": "Hoeveel seconden duurde de eerste geslaagde gemotoriseerde vlucht?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "zo goed of anders formuleren",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zo laten: kort, duidelijk, en 12 seconden verrast iedereen. Een topvraag.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "zo goed of anders formuleren",
+            "labels": []
+          }
+        }
+      }
+    }
+  ]
+}

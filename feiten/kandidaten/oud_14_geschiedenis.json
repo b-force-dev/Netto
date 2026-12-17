@@ -1,0 +1,873 @@
+{
+  "theme": "Geschiedenis",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 14 (uit docs/audit/content_catalog.json); gecontroleerd op bron, formulering en spelplezier.",
+  "questions": [
+    {
+      "id": "oud-nr336",
+      "question_en": "What year did the French Revolution begin?",
+      "question_nl": "In welk jaar begon de Franse Revolutie?",
+      "answer": 1789,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het begin van de revolutie is een klassiek schooljaartal.",
+      "source_url": "https://nl.wikipedia.org/wiki/Franse_Revolutie",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Franse Revolutie (1789–1799) was een internationaal invloedrijke politieke omwenteling, waarbij de absolute monarchie die Frankrijk ongeveer twee eeuwen had geregeerd werd afgeschaft, en de Eerste Franse Republiek werd gesticht.",
+      "herkomst": {
+        "catalog_id": "text-c4d7d5f24c1667ef",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!333"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1789–1792",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_12_geschiedenis.json/oud-nr1026",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De vroege revolutieperiode begon in 1789. (nl.wikipedia.org)",
+      "explanation_en": "The early revolutionary period began in 1789. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1047",
+      "question_en": "In what year did Mexico gain independence from Spain?",
+      "question_nl": "In welk jaar werd Mexico onafhankelijk van Spanje?",
+      "answer": 1821,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De opstand begon jaren voor de onafhankelijkheid.",
+      "source_url": "https://en.wikipedia.org/wiki/Mexico",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "| established_date2 = 27 September 1821",
+      "herkomst": {
+        "catalog_id": "text-c5363b7b3dc1dd3d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!995"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Spanish Empire in 1821",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De opstand begon jaren voor de onafhankelijkheid.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oorlog eindigde in 1821. (en.wikipedia.org)",
+      "explanation_en": "The war ended in 1821. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1147",
+      "question_en": "How many Dutch Nobel Prize winners are there approximately (in dozens of rounded)?",
+      "question_nl": "Hoeveel Nederlandse Nobelprijswinnaars zijn er?",
+      "answer": 21,
+      "unit": "prijswinnaars",
+      "category": "Geschiedenis",
+      "why_uncertain": "Geboorteland en nationaliteit leveren verschillende aantallen op.",
+      "source_url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Nobelstichting publiceert alle laureaten; de Nederlandse zijn eruit te tellen.",
+      "herkomst": {
+        "catalog_id": "text-cda49e3f00ce80ac",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1086"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geboorteland en nationaliteit leveren verschillende aantallen op.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nobelprize.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nobelprize.org)"
+    },
+    {
+      "id": "oud-nr320",
+      "question_en": "How many kilometres long was the Roman Empire border, the Roman Limes, according to UNESCO about?",
+      "question_nl": "Hoeveel kilometer lang was de Romeinse rijksgrens, de Roman Limes, volgens UNESCO ongeveer?",
+      "answer": 5000,
+      "unit": "kilometer",
+      "category": "Geschiedenis",
+      "why_uncertain": "De grens verschoof naarmate het rijk groeide.",
+      "source_url": "https://whc.unesco.org/en/list/430/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "UNESCO beschrijft de rijksgrens als een lijn van ongeveer vijfduizend kilometer.",
+      "herkomst": {
+        "catalog_id": "text-cf072c3ba67e4f32",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!317"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "over 5,000 km",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te ronde ondergrens.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "UNESCO geeft meer dan 5.000 km aan, geen exacte afstand. (whc.unesco.org)",
+      "explanation_en": "UNESCO says over 5,000 km, without giving an exact distance. (whc.unesco.org)"
+    },
+    {
+      "id": "oud-nr1011",
+      "question_en": "How many people served in the US armed forces in World War II?",
+      "question_nl": "Hoeveel mensen dienden in de Amerikaanse strijdkrachten in WO II?",
+      "answer": 16000000,
+      "unit": "militairen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Actieve sterkte en totaal aantal dienstplichtigen zijn moeilijk te onderscheiden.",
+      "source_url": "https://www.nationalww2museum.org/war/wwii-veteran-statistics",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Ruim zestien miljoen Amerikanen dienden tijdens de Tweede Wereldoorlog in alle krijgsmachtdelen samen.",
+      "herkomst": {
+        "catalog_id": "text-cf804df66cc1a4a2",
+        "plekken": [
+          "library:bce0db8f-718a-5781-bbd7-2998bc1c0f56",
+          "race:pool-160",
+          "vragen/vragen_review_compleet.xlsx#Vragen!959"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Museumsite geblokkeerd en 16 miljoen niet exact bevestigd.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nationalww2museum.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nationalww2museum.org)"
+    },
+    {
+      "id": "oud-nr343",
+      "question_en": "What year did the Titanic sink?",
+      "question_nl": "In welk jaar zonk de Titanic?",
+      "answer": 1912,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De kleding en techniek aan boord verraden het tijdperk.",
+      "source_url": "https://nl.wikipedia.org/wiki/Titanic_%28schip%2C_1912%29",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Titanic was eigendom van rederij White Star Line en kwam in de nacht van 14 op 15 april 1912 op haar eerste reis met bijna volle kracht (in dienst) in aanvaring met een ijsberg.",
+      "herkomst": {
+        "catalog_id": "text-cf971f59f37c6dc3",
+        "plekken": [
+          "breinkrakers:bk-148",
+          "vragen/vragen_review_compleet.xlsx#Vragen!340"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "15 april 1912 Status Gezonken",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "dubbel met schepen_zeevaart.json/ship-titanic-sank-1912",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De Titanic zonk op 15 april 1912. (nl.wikipedia.org)",
+      "explanation_en": "Titanic sank on 15 April 1912. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1051",
+      "question_en": "In what year did Peru gain independence from Spain?",
+      "question_nl": "In welk jaar werd Peru onafhankelijk van Spanje?",
+      "answer": 1821,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De onafhankelijkheid van Peru vergt specifieke jaartallenkennis.",
+      "source_url": "https://nl.wikipedia.org/wiki/Peru",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Tussen de verovering in 1572 en de onafhankelijkheid in 1821 werd het land door Spanje bestuurd.",
+      "herkomst": {
+        "catalog_id": "text-d0b62de77fe5bfcd",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!999"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "onafhankelijkheid in 1821",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De onafhankelijkheid van Peru vergt specifieke jaartallenkennis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron noemt 1821 voor de onafhankelijkheid. (nl.wikipedia.org)",
+      "explanation_en": "The source dates independence to 1821. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1025",
+      "question_en": "How many aircraft supported the D-Day landings?",
+      "question_nl": "Hoeveel vliegtuigen ondersteunden D-Day?",
+      "answer": 11000,
+      "unit": "vliegtuigen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Beschikbare toestellen en uitgevoerde vluchten zijn verschillende aantallen.",
+      "source_url": "https://en.wikipedia.org/wiki/Normandy_landings",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Ongeveer elfduizend vliegtuigen namen deel; de tellingen lopen uiteen met de gekozen afbakening.",
+      "herkomst": {
+        "catalog_id": "text-d32356b47537e3ca",
+        "plekken": [
+          "breinkrakers:bk-136",
+          "breinkrakers:bk-155",
+          "breinkrakers:bk-29",
+          "breinkrakers:bk-30",
+          "race:pool-029",
+          "vragen/vragen_review_compleet.xlsx#Vragen!973"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "11.000 niet bevestigd voor de gevraagde inzet.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron vergelijkt 815 Duitse met 9.543 geallieerde toestellen. (en.wikipedia.org)",
+      "explanation_en": "The source compares 815 German aircraft with 9,543 Allied aircraft. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr303",
+      "question_en": "In what year did the first expedition reach the North Pole according to traditional recognition?",
+      "question_nl": "In welk jaar bereikte de eerste expeditie de Noordpool volgens de traditionele erkenning?",
+      "answer": 1909,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De eerste claim is omstreden.",
+      "source_url": "https://nl.wikipedia.org/wiki/Noordpool",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Ontdekkingsreizen\n\nDe eerste personen die de geografische noordpool zouden hebben bereikt op 6 april 1909 zijn Robert Edwin Peary, Matthew Henson en vier Inuit genaamd Ootah, Seegloo, Egingway, en Ooqueah.",
+      "herkomst": {
+        "catalog_id": "text-d5ca8e99f4526857",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!300"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "6 april 1909",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De eerste claim is omstreden.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Peary en zijn ploeg zouden op 6 april 1909 de pool hebben bereikt. (nl.wikipedia.org)",
+      "explanation_en": "Peary’s party claimed to have reached the pole on 6 April 1909. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1035",
+      "question_en": "In what year did the Aztec empire fall to the Spanish under Cortés?",
+      "question_nl": "In welk jaar viel het Azteekse rijk aan de Spanjaarden onder Cortés?",
+      "answer": 1521,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De laatste fase van de Spaanse verovering is een schoolfeit.",
+      "source_url": "https://nl.wikipedia.org/wiki/Hern%C3%A1n_Cort%C3%A9s",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Cortés staat vooral bekend om zijn verovering van Mexico tussen 1519 en 1521.",
+      "herkomst": {
+        "catalog_id": "text-d715259ee6376740",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!983"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1519 en 1521",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De laatste fase van de Spaanse verovering is een schoolfeit.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De verovering door Cortés liep van 1519 tot 1521. (nl.wikipedia.org)",
+      "explanation_en": "Cortés’s conquest lasted from 1519 to 1521. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1019",
+      "question_en": "How many Allied soldiers took part in the invasion of Normandy on D-Day?",
+      "question_nl": "Hoeveel geallieerde soldaten namen op D-Day deel aan de invasie van Normandië?",
+      "answer": 156115,
+      "unit": "soldaten",
+      "category": "Geschiedenis",
+      "why_uncertain": "De omvang van de luchtlandingen naast de strandlandingen is lastig voor te stellen.",
+      "source_url": "https://en.wikipedia.org/wiki/Normandy_landings",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Op D-Day landden ongeveer 156.000 geallieerde militairen.",
+      "herkomst": {
+        "catalog_id": "text-d88901894eaa8f64",
+        "plekken": [
+          "library:0092f24c-bca9-52ca-be46-266dede587d1",
+          "race:pool-112",
+          "vragen/vragen_review_compleet.xlsx#Vragen!967"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "156,115 soldiers",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De bron noemt 156.115 in plaats van de oude afronding. De schaal van één dag verrast.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel soldaten namen deel aan de landing in Normandië op D-Day?",
+          "question_en": "How many soldiers took part in the Normandy landings on D-Day?",
+          "answer": 156000
+        }
+      },
+      "explanation_nl": "De geallieerde troepensterkte op D-Day was 156.115 soldaten, exclusief marinepersoneel. (en.wikipedia.org)",
+      "explanation_en": "Allied strength on D-Day was 156,115 soldiers, excluding naval personnel. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1056",
+      "question_en": "In what year was the First French Republic proclaimed?",
+      "question_nl": "In welk jaar werd de Eerste Franse Republiek uitgeroepen?",
+      "answer": 1792,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het onderscheid tussen de revolutie en de republiek vereist jaartallenkennis.",
+      "source_url": "https://nl.wikipedia.org/wiki/Eerste_Franse_Republiek",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Eerste Franse Republiek werd uitgeroepen op 21 september 1792 door de Nationale Conventie, en duurde tot de vestiging van het Eerste Franse Keizerrijk in 1804 onder Napoleon Bonaparte.",
+      "herkomst": {
+        "catalog_id": "text-d90e665175b3b5c0",
+        "plekken": [
+          "breinkrakers:bk-121",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1004"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1792 – 1804",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het onderscheid tussen de revolutie en de republiek vereist jaartallenkennis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De Eerste Republiek begon in 1792. (nl.wikipedia.org)",
+      "explanation_en": "The First Republic began in 1792. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1057",
+      "question_en": "In what year was the People's Republic of China founded?",
+      "question_nl": "In welk jaar werd de Volksrepubliek China gesticht?",
+      "answer": 1949,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het precieze stichtingsjaar is vooral een leerfeit.",
+      "source_url": "https://nl.wikipedia.org/wiki/Volksrepubliek_China",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Communistisch China\n\nIn 1945 werd de burgeroorlog hervat en in 1949 gewonnen door de communisten onder leiding van Mao Zedong.",
+      "herkomst": {
+        "catalog_id": "text-d9a2455a367182e5",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1005"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1 oktober (1949)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het precieze stichtingsjaar is vooral een leerfeit.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De Volksrepubliek ontstond op 1 oktober 1949. (nl.wikipedia.org)",
+      "explanation_en": "The People’s Republic was founded on 1 October 1949. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1012",
+      "question_en": "How many people died in the eruption of Vesuvius at Pompeii?",
+      "question_nl": "Hoeveel mensen stierven bij de uitbarsting van de Vesuvius in Pompeï?",
+      "answer": 2000,
+      "unit": "mensen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Teruggevonden slachtoffers vormen geen volledige telling.",
+      "source_url": "https://en.wikipedia.org/wiki/Mount_Vesuvius",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bij de uitbarsting van 79 na Christus kwamen in Pompeï volgens een veelgebruikte schatting ongeveer 2000 mensen om.",
+      "herkomst": {
+        "catalog_id": "text-db6c8f85ff3c94c3",
+        "plekken": [
+          "library:20d8d058-83c1-5a32-afe6-76d517aa56df",
+          "race:pool-165",
+          "vragen/vragen_review_compleet.xlsx#Vragen!960"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestiging van een exact totaal voor Pompeï, bovendien te rond.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr328",
+      "question_en": "How many ships were in the Spanish Armada?",
+      "question_nl": "Hoeveel schepen telde de Spaanse Armada?",
+      "answer": 130,
+      "unit": "schepen",
+      "category": "Geschiedenis",
+      "why_uncertain": "De vloot veranderde onderweg van samenstelling.",
+      "source_url": "https://en.wikipedia.org/wiki/Spanish_Armada",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De vloot telde ongeveer 130 schepen.",
+      "herkomst": {
+        "catalog_id": "text-dbc9313c1156c070",
+        "plekken": [
+          "library:48a68edd-3eca-59d0-abe3-128b2256a9a6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!325"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "130 alleen als verwijzingsnummer gevonden.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1194",
+      "question_en": "How many children does King Willem-Alexander have?",
+      "question_nl": "Hoeveel kinderen heeft koning Willem-Alexander?",
+      "answer": 3,
+      "unit": "kinderen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Dit kleine aantal vraagt kennis van het koningshuis.",
+      "source_url": "https://www.koninklijkhuis.nl/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Willem-Alexander heeft drie dochters.",
+      "herkomst": {
+        "catalog_id": "text-de5f0139e26a2e0d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1113"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Dit kleine aantal vraagt kennis van het koningshuis.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (koninklijkhuis.nl)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (koninklijkhuis.nl)"
+    },
+    {
+      "id": "oud-nr1009",
+      "question_en": "How many people visited the 1889 World's Fair in Paris?",
+      "question_nl": "Hoeveel mensen bezochten de Wereldtentoonstelling van 1889 in Parijs?",
+      "answer": 32000000,
+      "unit": "bezoekers",
+      "category": "Geschiedenis",
+      "why_uncertain": "Bezoekers kunnen meerdere bezoeken afleggen.",
+      "source_url": "https://en.wikipedia.org/wiki/Exposition_Universelle_(1889)",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De wereldtentoonstelling trok ongeveer 32 miljoen bezoekers.",
+      "herkomst": {
+        "catalog_id": "text-e13ff7cf7aff7d3c",
+        "plekken": [
+          "race:pool-127",
+          "vragen/vragen_review_compleet.xlsx#Vragen!957"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "32 miljoen niet letterlijk bevestigd.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1001",
+      "question_en": "How many years did apartheid last in South Africa?",
+      "question_nl": "Hoeveel jaar duurde de apartheid in Zuid-Afrika?",
+      "answer": 46,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De ontmanteling verliep in stappen en kent meerdere einddata.",
+      "source_url": "https://nl.wikipedia.org/wiki/Apartheid_in_Zuid-Afrika",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De apartheid werd in 1948 ingevoerd en eindigde in 1994 met de eerste vrije verkiezingen.",
+      "herkomst": {
+        "catalog_id": "text-e1c11a8391e935c0",
+        "plekken": [
+          "library:b6241295-da59-5818-9626-338c8f8dcedf",
+          "race:pool-253",
+          "vragen/vragen_review_compleet.xlsx#Vragen!950"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "46 blijkt een wetsnummer, geen duur.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr999",
+      "question_en": "How many years did the Thirty Years War last?",
+      "question_nl": "Hoeveel jaar duurde de Dertigjarige Oorlog?",
+      "answer": 30,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De naam geeft het antwoord al weg.",
+      "source_url": "https://nl.wikipedia.org/wiki/Dertigjarige_Oorlog",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De oorlog duurde van 1618 tot 1648, dertig jaar; het staat in de naam.",
+      "herkomst": {
+        "catalog_id": "text-e23d16c44f0c17ce",
+        "plekken": [
+          "breinkrakers:bk-187",
+          "vragen/vragen_review_compleet.xlsx#Vragen!948"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De naam geeft het antwoord al weg.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr993",
+      "question_en": "Over how many days was the Battle of Gettysburg fought?",
+      "question_nl": "Hoeveel dagen duurde de Slag om Gettysburg?",
+      "answer": 3,
+      "unit": "dagen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Zonder de datums resteert een kleine gok.",
+      "source_url": "https://nl.wikipedia.org/wiki/Slag_bij_Gettysburg",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Slag bij Gettysburg werd uitgevochten op 1, 2 en 3 juli 1863: drie dagen.",
+      "herkomst": {
+        "catalog_id": "text-e4475f8e1cbc1fec",
+        "plekken": [
+          "library:1a41aae5-6719-5a18-a99f-fb36f1a0ff71",
+          "vragen/vragen_review_compleet.xlsx#Vragen!943"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk vermelde duur gevonden.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De slag liep van 1 tot en met 3 juli 1863. (nl.wikipedia.org)",
+      "explanation_en": "The battle ran from 1 to 3 July 1863. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr318",
+      "question_en": "How many years did Queen Elizabeth II reign in the UK?",
+      "question_nl": "Hoeveel jaar zat de Britse koningin Elizabeth II op de troon?",
+      "answer": 70,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Veel mensen hebben tijdens hun hele leven maar één Britse koningin meegemaakt.",
+      "source_url": "https://en.wikipedia.org/wiki/Elizabeth_II",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Zij regeerde van 1952 tot 2022, zeventig jaar.",
+      "herkomst": {
+        "catalog_id": "text-e5adef2fbd913053",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!315"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "70 years and 214 days",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een mensenleven op de troon. De Engelse vraag verwarde regering en regeerduur.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel jaar duurde de regering van Elizabeth II?",
+          "question_en": "How many years did the government of Elizabeth II last?"
+        }
+      },
+      "explanation_nl": "Elizabeth II regeerde 70 jaar en 214 dagen. (en.wikipedia.org)",
+      "explanation_en": "Elizabeth II reigned for 70 years and 214 days. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1041",
+      "question_en": "In what year did Chile become independent of Spain?",
+      "question_nl": "In welk jaar werd Chili onafhankelijk van Spanje?",
+      "answer": 1818,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Spanje erkende de onafhankelijkheid veel later.",
+      "source_url": "https://en.wikipedia.org/wiki/Chile",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "| established_date2 = 12 February 1818",
+      "herkomst": {
+        "catalog_id": "text-e697b9a838b18050",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!989"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Declared 12 February 1818",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Spanje erkende de onafhankelijkheid veel later.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Chili verklaarde zich in 1818 onafhankelijk en kreeg in 1844 erkenning. (en.wikipedia.org)",
+      "explanation_en": "Chile declared independence in 1818 and gained recognition in 1844. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr986",
+      "question_en": "How many members of the United States military died during the Second World War?",
+      "question_nl": "Hoeveel Amerikaanse militairen kwamen tijdens de Tweede Wereldoorlog om het leven?",
+      "answer": 405000,
+      "unit": "militairen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Verschillende definities van oorlogsslachtoffers leveren andere totalen op.",
+      "source_url": "https://www.nationalww2museum.org/students-teachers/student-resources/research-starters/research-starters-worldwide-deaths-world-war",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Ongeveer 405.000 Amerikaanse militairen kwamen om.",
+      "herkomst": {
+        "catalog_id": "text-e9a808de856654ce",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!936"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De ondergrens van het bereik is geen totaal.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De alternatieve bron geeft 405.000 tot 416.800 als bereik. (nationalww2museum.org)",
+      "explanation_en": "The alternative source gives a range of 405,000 to 416,800. (nationalww2museum.org)"
+    },
+    {
+      "id": "oud-nr1028",
+      "question_en": "In what year did the First World War end?",
+      "question_nl": "In welk jaar eindigde de Eerste Wereldoorlog?",
+      "answer": 1918,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De wapenstilstand is een standaard schooldatum.",
+      "source_url": "https://nl.wikipedia.org/wiki/Eerste_Wereldoorlog",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Eerste Wereldoorlog, voor het uitbreken van de Tweede Wereldoorlog in 1939 nog de Grote Oorlog genoemd, was een wereldoorlog die in Europa begon op 28 juli 1914 en tot 11 november 1918 om 11:00 duurde.",
+      "herkomst": {
+        "catalog_id": "text-ea514e2232911da4",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!976"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "11 november 1918",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De wapenstilstand is een standaard schooldatum.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De wapenstilstand ging in op 11 november 1918. (nl.wikipedia.org)",
+      "explanation_en": "The armistice took effect on 11 November 1918. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr337",
+      "question_en": "In what year did Columbus reach America?",
+      "question_nl": "In welk jaar bereikte Columbus Amerika?",
+      "answer": 1492,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het ontdekkingsjaar is een bekend leerfeit.",
+      "source_url": "https://nl.wikipedia.org/wiki/Christoffel_Columbus",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Hij maakte naam door zijn ontdekking van Amerika onder Spaanse vlag in 1492.",
+      "herkomst": {
+        "catalog_id": "text-ed006444b7be8f0a",
+        "plekken": [
+          "library:dd3e1e64-1103-5337-aea9-a1cb75b010aa",
+          "vragen/vragen_review_compleet.xlsx#Vragen!334"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12 oktober 1492",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_11_geschiedenis.json/oud-nr1058",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Op 12 oktober 1492 kwam land in zicht. (nl.wikipedia.org)",
+      "explanation_en": "Land was sighted on 12 October 1492. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1014",
+      "question_en": "How many presidents were murdered in American history?",
+      "question_nl": "Hoeveel presidenten werden er vermoord in de Amerikaanse geschiedenis?",
+      "answer": 4,
+      "unit": "presidenten",
+      "category": "Geschiedenis",
+      "why_uncertain": "Je moet alle vermoorde Amerikaanse presidenten kunnen opnoemen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Lijst_van_presidenten_van_de_Verenigde_Staten",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Vier Amerikaanse presidenten werden vermoord: Lincoln, Garfield, McKinley en Kennedy.",
+      "herkomst": {
+        "catalog_id": "text-ef48e643b1d60a83",
+        "plekken": [
+          "connection:4e7228cf-a657-5b3f-b745-bb5fa835d58a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!962"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Je moet alle vermoorde Amerikaanse presidenten kunnen opnoemen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-N72",
+      "question_en": "How many passengers crossed the Atlantic to America aboard the sailing ship Mayflower?",
+      "question_nl": "Hoeveel passagiers staken met het zeilschip Mayflower de Atlantische Oceaan over naar Amerika?",
+      "answer": 102,
+      "unit": "passagiers",
+      "category": "Geschiedenis",
+      "why_uncertain": "Een zeilschip moest naast de passagiers ook proviand voor de hele reis meenemen.",
+      "source_url": "https://plimoth.org/for-students/homework-help/mayflower-and-mayflower-compact",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Plimoth Patuxet Museums: Mayflower carried 102 passengers on its 1620 voyage, excluding crew.",
+      "herkomst": {
+        "catalog_id": "text-f8ea5a85f9a32253",
+        "plekken": [
+          "library:5563b1e8-1998-564a-af54-7acec1087e0e"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "102 men, women and children",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Het scheepstype helpt om de capaciteit te schatten.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel passagiers voeren met de Mayflower naar Amerika?",
+          "question_en": "How many passengers sailed to America on the Mayflower?"
+        }
+      },
+      "explanation_nl": "De Mayflower vervoerde 102 passagiers, inclusief kinderen. (plimoth.org)",
+      "explanation_en": "The Mayflower carried 102 passengers, including children. (plimoth.org)"
+    },
+    {
+      "id": "oud-nr1048",
+      "question_en": "In what year was Nelson Mandela released from prison?",
+      "question_nl": "In welk jaar werd Nelson Mandela vrijgelaten uit de gevangenis?",
+      "answer": 1990,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Zijn vrijlating viel enkele jaren voor zijn presidentschap.",
+      "source_url": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Mandela kwam op 11 februari 1990 vrij.",
+      "herkomst": {
+        "catalog_id": "text-ff84c92f54dc13d6",
+        "plekken": [
+          "breinkrakers:bk-159",
+          "vragen/vragen_review_compleet.xlsx#Vragen!996"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "11 February 1990",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De verkiezingen in Zuid-Afrika bieden houvast.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Mandela kwam op 11 februari 1990 vrij. (en.wikipedia.org)",
+      "explanation_en": "Mandela was released on 11 February 1990. (en.wikipedia.org)"
+    }
+  ]
+}

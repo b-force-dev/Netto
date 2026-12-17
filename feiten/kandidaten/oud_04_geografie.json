@@ -1,0 +1,1262 @@
+{
+  "theme": "Geografie",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 4 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr967",
+      "question_en": "How many stripes are on the American flag?",
+      "question_nl": "Hoeveel strepen staan er op de Amerikaanse vlag?",
+      "answer": 13,
+      "unit": "strepen",
+      "category": "Geografie",
+      "why_uncertain": "De sterren trekken meer aandacht dan de strepen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Vlag_van_de_Verenigde_Staten",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De volgende waarden zijn gespecificeerd:\n\nhoogte van de vlag: A = 1,0;\nlengte van de vlag: B = 1,9;\nhoogte-lengteverhouding: A:B = 1:1,9 = 10:19;\nhoogte van het kanton: C = 0,5385 (7/13, gelijk aan de breedte van zeven strepen);\nlengte van het kanton: D = 0,76 (1,9 × 2/5, twee vijfde van de lengte v",
+      "herkomst": {
+        "catalog_id": "text-8647cab25253e08f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!918"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De dertien strepen staan voor de oorspronkelijke kolonies. (Wikipedia)",
+      "explanation_en": "The thirteen stripes represent the original colonies. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "dertien strepen",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr568",
+      "question_en": "How many states does Mexico have?",
+      "question_nl": "Hoeveel staten telt Mexico?",
+      "answer": 31,
+      "unit": "staten",
+      "category": "Geografie",
+      "why_uncertain": "De hoofdstad heeft een aparte status.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mexico_%28land%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Mexico is een federale republiek bestaande uit 31 staten en Mexico-Stad.",
+      "herkomst": {
+        "catalog_id": "text-87bfd8c26fa9b1aa",
+        "plekken": [
+          "breinkrakers:bk-56",
+          "connection:8300b6ab-ae07-5877-8b05-8a6dee370af6",
+          "race:pool-233",
+          "vragen/vragen_review_compleet.xlsx#Vragen!559"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Mexico telt 31 staten naast Mexico-Stad. (Wikipedia)",
+      "explanation_en": "Mexico has 31 states in addition to Mexico City. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "31 staten en Mexico-Stad",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De Mexicaanse staatsindeling is een leerfeit. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr926",
+      "question_en": "How many countries are included in the Arabian Peninsula?",
+      "question_nl": "Hoeveel landen worden tot het Arabisch Schiereiland gerekend?",
+      "answer": 7,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Het schiereiland heeft geen scherpe noordgrens.",
+      "source_url": "https://en.wikipedia.org/wiki/Arabian_Peninsula",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zeven landen worden er doorgaans toe gerekend, maar de grens naar Irak en Jordanie is een kwestie van definitie.",
+      "herkomst": {
+        "catalog_id": "text-882dc6f3caef40a4",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!881"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "Het opgegeven antwoord (7) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (7) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen vaste telling van zeven gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr1197",
+      "question_en": "What was the area of Utrecht province in square kilometres in 2023, including water?",
+      "question_nl": "Hoeveel vierkante kilometer groot was de provincie Utrecht in 2023, inclusief water?",
+      "answer": 1560,
+      "unit": "km²",
+      "category": "Geografie",
+      "why_uncertain": "Water maakt de provincie groter dan het landoppervlak doet vermoeden.",
+      "source_url": "https://spinlab.vu.nl/wp-content/uploads/2016/09/Onderzoek_economische_impact_recreatietoervaart_Def_VU_Romy_Hoogeveen.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Tabel 4 van het VU-onderzoek vermeldt 1449 km² voor de provincie Utrecht, waarvan 64 km² water; dit zijn de historische grenzen in dat onderzoek.",
+      "herkomst": {
+        "catalog_id": "text-8894dba22d14eee6",
+        "plekken": [
+          "breinkrakers:bk-146",
+          "breinkrakers:bk-185",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1116"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De totale oppervlakte in 2023 was 1.560 km² inclusief water. (Wikipedia)",
+      "explanation_en": "In 2023 the total area was 1,560 km² including water. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Total 1,560 km 2",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De provinciegrens inclusief water is te lokaal en abstract. De oude pdf is onbereikbaar en de nieuwe tabel telt water mee.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Utrecht_(province)",
+        "oud": {
+          "question_en": "How many square kilometres is Utrecht province, including water?",
+          "question_nl": "Hoeveel vierkante kilometer groot is de provincie Utrecht, inclusief water?",
+          "answer": 1449
+        },
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr920",
+      "question_en": "According to English Wikipedia, how many sovereign states are listed for Europe on the basis of location and/or membership of European organisations?",
+      "question_nl": "Hoeveel soevereine staten staan volgens de Engelstalige Wikipedia in de Europese lijst op basis van ligging en/of lidmaatschap van Europese organisaties?",
+      "answer": 50,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De geografische en politieke grenzen van Europa verschillen.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_sovereign_states_in_Europe",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De lijst noemt 50 soevereine staten op grond van ligging in Europa en/of lidmaatschap van Europese organisaties. Dit is de definitie van die lijst.",
+      "herkomst": {
+        "catalog_id": "text-89680a5955406fff",
+        "plekken": [
+          "race:pool-263",
+          "vragen/vragen_review_compleet.xlsx#Vragen!875"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Vijftig hoort bij de afbakening van specifieke organisaties. (Wikipedia)",
+      "explanation_en": "Fifty applies to the definitions used by particular organisations. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "50 countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Brongebonden telwijze en te lange vraag.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr277",
+      "question_en": "How many UN member states have a coast on the Dead Sea?",
+      "question_nl": "Hoeveel VN-lidstaten hebben een kust aan de Dode Zee?",
+      "answer": 2,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De status van de Westelijke Jordaanoever beïnvloedt de telling.",
+      "source_url": "https://eros.usgs.gov/earthshots/dead-sea-israel-jordan-west-bank",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Israël en Jordanië zijn de twee VN-lidstaten aan de Dode Zee. Ook de bezette Westelijke Jordaanoever grenst aan de zee en is in deze telling uitgesloten.",
+      "herkomst": {
+        "catalog_id": "text-8a8c99323018c1a2",
+        "plekken": [
+          "breinkrakers:bk-1",
+          "race:pool-200",
+          "vragen/vragen_review_compleet.xlsx#Vragen!275"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (2) is voor deze vraag niet bevestigd. (eros.usgs.gov)",
+      "explanation_en": "The proposed answer (2) could not be verified for this question. (eros.usgs.gov)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciet aantal VN-leden bij deze kust gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr295",
+      "question_en": "How many states does Australia have, excluding territories?",
+      "question_nl": "Hoeveel staten heeft Australië, zonder territoria?",
+      "answer": 6,
+      "unit": "staten",
+      "category": "Geografie",
+      "why_uncertain": "De territoria hebben een andere status dan de staten.",
+      "source_url": "https://en.wikipedia.org/wiki/States_and_territories_of_Australia",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Australië heeft zes staten, naast zijn territoria.",
+      "herkomst": {
+        "catalog_id": "text-8eb3f26e7db6aa42",
+        "plekken": [
+          "connection:ca56a000-e3f2-5131-b27c-3f0224e61c43",
+          "vragen/vragen_review_compleet.xlsx#Vragen!292"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Australië heeft zes staten, elk met een eigen hoofdstad. (Wikipedia)",
+      "explanation_en": "Australia has six states, each with its own capital. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "six states",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het onderscheid tussen staten en territoria is een bestuurskundig weetje. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr849",
+      "question_en": "How many kilometres wide is the Sahara from north to south about at the widest point?",
+      "question_nl": "Hoeveel kilometer breed is de Sahara van noord naar zuid ongeveer op het breedste punt?",
+      "answer": 2000,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "De woestijn heeft geen vaste noord- of zuidrand.",
+      "source_url": "https://www.britannica.com/place/Sahara-desert-Africa",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Sahara is van noord naar zuid 1300 tot 1900 kilometer breed, van oost naar west zo’n 4800 kilometer.",
+      "herkomst": {
+        "catalog_id": "text-9022f6b252244922",
+        "plekken": [
+          "race:pool-143",
+          "vragen/vragen_review_compleet.xlsx#Vragen!811"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (2000) is voor deze vraag niet bevestigd. (Britannica)",
+      "explanation_en": "The proposed answer (2000) could not be verified for this question. (Britannica)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Te ronde schatting en geen bevestiging van de maximale breedte.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr852",
+      "question_en": "How many kilometres long is the Andes about?",
+      "question_nl": "Hoeveel kilometer lang is de Andes ongeveer?",
+      "answer": 7000,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "De bergketen volgt de bochten van de kust.",
+      "source_url": "https://en.wikipedia.org/wiki/Andes",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Andes is ongeveer zevenduizend kilometer lang.",
+      "herkomst": {
+        "catalog_id": "text-906d4d033e460c35",
+        "plekken": [
+          "breinkrakers:bk-142",
+          "race:pool-173",
+          "vragen/vragen_review_compleet.xlsx#Vragen!812"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De geschatte lengte is 7.000 km. (Wikipedia)",
+      "explanation_en": "The estimated length is 7,000 km. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "approximately 7,000 km",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te ronde schatting.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr923",
+      "question_en": "How many UN member states does the infobox of the English Wikipedia article Asia count in Asia?",
+      "question_nl": "Hoeveel VN-lidstaten rekent het infokader van het Engelstalige Wikipedia-artikel Asia tot Azië?",
+      "answer": 49,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De grens met Europa loopt door meerdere landen.",
+      "source_url": "https://en.wikipedia.org/wiki/Asia",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het geraadpleegde infokader noemt 49 VN-lidstaten, naast een waarnemersstaat en andere staten; die tellen hier niet mee.",
+      "herkomst": {
+        "catalog_id": "text-94a34a4ac0e8f5d5",
+        "plekken": [
+          "breinkrakers:bk-196",
+          "race:pool-033",
+          "vragen/vragen_review_compleet.xlsx#Vragen!878"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De tabel onderscheidt 49 VN-leden van andere staten. (Wikipedia)",
+      "explanation_en": "The table distinguishes 49 UN members from other states. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "49 UN members",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afhankelijk van één infokader en een specifieke telwijze.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr933",
+      "question_en": "How many metres high is Mount Everest?",
+      "question_nl": "Hoeveel meter hoog is Mount Everest?",
+      "answer": 8849,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "Oudere kaarten vermelden een andere hoogte.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mount_Everest",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "| hoogte = 8849",
+      "herkomst": {
+        "catalog_id": "text-950fe68983a9571a",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!888"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "explanation_nl": "De hoogte van 8.848,86 meter komt uit op 8.849 hele meters. (Wikipedia)",
+      "explanation_en": "The elevation of 8,848.86 metres rounds to 8,849 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "8849 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr841",
+      "question_en": "How many islands has Papua New Guinea approximately (rounded in hundreds)?",
+      "question_nl": "Hoeveel eilanden telt Papoea-Nieuw-Guinea ongeveer?",
+      "answer": 600,
+      "unit": "eilanden",
+      "category": "Geografie",
+      "why_uncertain": "Het hoofdeiland overschaduwt de kleinere eilanden.",
+      "source_url": "https://en.wikipedia.org/wiki/Papua_New_Guinea",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Schattingen rond de zeshonderd eilanden; er is geen officiele telling.",
+      "herkomst": {
+        "catalog_id": "text-958f8c842fc8a2ea",
+        "plekken": [
+          "race:pool-212",
+          "vragen/vragen_review_compleet.xlsx#Vragen!803"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Er zijn meer dan 600 kleinere eilanden. (Wikipedia)",
+      "explanation_en": "There are over 600 smaller islands. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "over 600 smaller ones",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te ronde ondergrens die alleen kleinere eilanden betreft.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr910",
+      "question_en": "How many countries share a land border with Venezuela?",
+      "question_nl": "Hoeveel landen grenzen aan Venezuela?",
+      "answer": 3,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De lange kust en de landsgrenzen zijn lastig uit elkaar te houden.",
+      "source_url": "https://nl.wikipedia.org/wiki/Venezuela",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Venezuela grenst aan Colombia, Brazilië en Guyana: drie landen.",
+      "herkomst": {
+        "catalog_id": "text-95925282b3dd2509",
+        "plekken": [
+          "connection:a58555ed-16f1-5f9e-8be4-1bf36efb9e67",
+          "vragen/vragen_review_compleet.xlsx#Vragen!865"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (3) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (3) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal voor Venezuela gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr936",
+      "question_en": "How many metres does Australia's Uluru rise above the surrounding plain?",
+      "question_nl": "Hoeveel meter steekt de Australische rots Uluru boven de vlakte uit?",
+      "answer": 348,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "De top ligt veel hoger boven zee dan boven de vlakte.",
+      "source_url": "https://nl.wikipedia.org/wiki/Uluru",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Uluru steekt 348 meter boven de omgeving uit (863 meter boven zeeniveau).",
+      "herkomst": {
+        "catalog_id": "text-97600e21e5d15843",
+        "plekken": [
+          "connection:72f1c215-dffc-57ef-9cd3-f75d298fd28c",
+          "race:pool-135",
+          "vragen/vragen_review_compleet.xlsx#Vragen!891"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Uluru steekt 348 meter boven de vlakte uit en ligt op 863 meter boven zee. (Wikipedia)",
+      "explanation_en": "Uluru rises 348 metres above the plain to 863 metres above sea level. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "348 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Referentiepunt verduidelijkt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many meters high is Uluru (Ayers Rock) rounded to the nearest ten?",
+          "question_nl": "Hoeveel meter hoog is Uluru?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr1059",
+      "question_en": "How many metres high is Mount Everest officially?",
+      "question_nl": "Wat is de officiële hoogte van de Mount Everest in meters?",
+      "answer": 8848,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "Verschillende metingen leveren andere hoogtes op.",
+      "source_url": "https://nl.wikipedia.org/wiki/Mount_Everest",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In april 2010 kwamen China en Nepal overeen de hoogte van de Mount Everest officieel als 8848,86 meter te erkennen.",
+      "herkomst": {
+        "catalog_id": "text-97b9235549c3d587",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1007"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "explanation_nl": "De meting van 8.848,86 meter geeft 8.849 hele meters. (Wikipedia)",
+      "explanation_en": "The measurement of 8,848.86 metres rounds to 8,849 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "8848,86 meter",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Dubbel binnen dit pakket en onjuist afgerond.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr885",
+      "question_en": "How many countries border mainland France?",
+      "question_nl": "Hoeveel landen grenzen aan het Franse vasteland?",
+      "answer": 8,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De kleine buurlanden zijn makkelijk te missen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Frankrijk",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Belgie, Luxemburg, Duitsland, Zwitserland, Italie, Monaco, Spanje en Andorra.",
+      "herkomst": {
+        "catalog_id": "text-988c3cd2705cabe6",
+        "plekken": [
+          "breinkrakers:bk-136",
+          "library:3be90b3b-101d-5474-b394-b9c98cef8097",
+          "vragen/vragen_review_compleet.xlsx#Vragen!840"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (8) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (8) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal voor het vasteland.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr265",
+      "question_en": "How many kilometres long is Japan from north to south about?",
+      "question_nl": "Hoeveel kilometer lang is Japan van noord naar zuid ongeveer?",
+      "answer": 3000,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "De buitenste eilanden liggen ver van de grote eilanden.",
+      "source_url": "https://en.wikipedia.org/wiki/Geography_of_Japan",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Japan strekt zich over ruwweg drieduizend kilometer uit; het getal hangt af van welke eilanden je meetelt.",
+      "herkomst": {
+        "catalog_id": "text-989f15585bbdb7fc",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!263"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "De bron geeft een afstand van meer dan 3.000 km. (Wikipedia)",
+      "explanation_en": "The source gives a distance of over 3,000 km. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "over 3,000 km",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te ronde ondergrens.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr900",
+      "question_en": "How many countries border on Panama?",
+      "question_nl": "Hoeveel landen grenzen aan Panama?",
+      "answer": 2,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De smalle landengte heeft twee lange kusten.",
+      "source_url": "https://en.wikipedia.org/wiki/Panama",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In 2025, Panama also had an unemployment rate of 8%, an increase from 2.7 percent in 2012.",
+      "herkomst": {
+        "catalog_id": "text-9a970e39cdcc5f16",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!855"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (2) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (2) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De woorden over twee landen gaan over culturele banden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr959",
+      "question_en": "What percentage of Australia consists of desert or dry area (rounded at dozens)?",
+      "question_nl": "Hoeveel procent van Australië is woestijn of droog gebied?",
+      "answer": 70,
+      "unit": "procent",
+      "category": "Geografie",
+      "why_uncertain": "Droog gebied is niet altijd woestijn.",
+      "source_url": "https://www.ga.gov.au/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Ongeveer zeventig procent van Australie is woestijn of semi-aride; de afbakening verschilt per definitie.",
+      "herkomst": {
+        "catalog_id": "text-9a9a0e2b1561ccec",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!911"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (70) is voor deze vraag niet bevestigd. (ga.gov.au)",
+      "explanation_en": "The proposed answer (70) could not be verified for this question. (ga.gov.au)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Te ronde schatting en onduidelijke categorie.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr948",
+      "question_en": "What was Chile's population in thousands in 2025?",
+      "question_nl": "Hoeveel duizend inwoners had Chili in 2025?",
+      "answer": 19860,
+      "unit": "duizend inwoners",
+      "category": "Geografie",
+      "why_uncertain": "De lange kuststrook is zeer ongelijk bevolkt.",
+      "source_url": "https://data.un.org/legacy/en/iso/cl.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "UNData vermeldt 19.860 duizend inwoners in 2025: afgerond 20 miljoen.",
+      "herkomst": {
+        "catalog_id": "text-9ce7102c53cf55f7",
+        "plekken": [
+          "connection:719fb859-c790-583d-9c9f-99abab99d923",
+          "vragen/vragen_review_compleet.xlsx#Vragen!900"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De VN schat de bevolking voor 2025 op 19.860 duizend mensen. (data.un.org)",
+      "explanation_en": "The UN estimates a 2025 population of 19,860 thousand. (data.un.org)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Population (000, 2025) 19 860",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bronwaarde in duizenden behouden.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many million people lived in Chile in 2025?",
+          "question_nl": "Hoeveel miljoen inwoners had Chili in 2025?",
+          "answer": 20
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr946",
+      "question_en": "How many million people lived in Australia in 2024?",
+      "question_nl": "Hoeveel miljoen inwoners had Australië in 2024?",
+      "answer": 27,
+      "unit": "miljoen inwoners",
+      "category": "Geografie",
+      "why_uncertain": "De bevolking concentreert zich langs de kust.",
+      "source_url": "https://www.abs.gov.au/media-centre/media-releases/australias-population-grows-21-cent",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het ABS rapporteerde 27,2 miljoen inwoners op 30 juni 2024: afgerond 27 miljoen.",
+      "herkomst": {
+        "catalog_id": "text-9ce71fa834a4dd8e",
+        "plekken": [
+          "library:edc7d5d8-6ddc-549b-8bfa-bdf9e165a769",
+          "vragen/vragen_review_compleet.xlsx#Vragen!898"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Op 30 juni 2024 telde Australië 27,2 miljoen inwoners. (abs.gov.au)",
+      "explanation_en": "On 30 June 2024 Australia had 27.2 million residents. (abs.gov.au)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "27.2 million people",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr275",
+      "question_en": "How many countries share the island of Borneo?",
+      "question_nl": "Hoeveel landen delen het eiland Borneo?",
+      "answer": 3,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De grenzen zijn minder bekend dan de naam van het eiland.",
+      "source_url": "https://en.wikipedia.org/wiki/Borneo",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Borneo wordt gedeeld door Indonesie, Maleisie en Brunei.",
+      "herkomst": {
+        "catalog_id": "text-9d8a943ef6aa74be",
+        "plekken": [
+          "breinkrakers:bk-43",
+          "breinkrakers:bk-44",
+          "race:pool-251",
+          "vragen/vragen_review_compleet.xlsx#Vragen!273"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Indonesië, Maleisië en Brunei delen Borneo. (Wikipedia)",
+      "explanation_en": "Indonesia, Malaysia and Brunei share Borneo. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De kleine verdeling van Borneo moet je op de kaart kennen. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many countries do the island of Borneo share?",
+          "question_nl": "Hoeveel landen delen het eiland Borneo?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr294",
+      "question_en": "How many original measuring points of the Struve-geodetic arc are included as a UNESCO component?",
+      "question_nl": "Hoeveel oorspronkelijke meetpunten van de Struve-geodetische boog zijn als UNESCO-onderdeel opgenomen?",
+      "answer": 34,
+      "unit": "meetpunten",
+      "category": "Geografie",
+      "why_uncertain": "De schaal van deze historische meetketen is nauwelijks bekend.",
+      "source_url": "https://nl.wikipedia.org/wiki/Geodetische_boog_van_Struve",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "34 daarvan bestaan thans nog en zijn als tastbare herinnering aan dit enorme project op de Werelderfgoedlijst van UNESCO geplaatst als de Geodetische boog van Struve.",
+      "herkomst": {
+        "catalog_id": "text-9ec4accf8dc49ce9",
+        "plekken": [
+          "race:pool-218",
+          "vragen/vragen_review_compleet.xlsx#Vragen!291"
+        ],
+        "in_spel": true
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De beschrijving noemt 34 bewaard gebleven meetpunten. (Wikipedia)",
+      "explanation_en": "The description identifies 34 surviving survey points. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "34 daarvan",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te specialistisch voor een algemene quiz.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr1167",
+      "question_en": "How many degrees Celsius is the average summer temperature in the Netherlands rounded to the nearest ten?",
+      "question_nl": "Hoeveel graden Celsius is de gemiddelde zomertemperatuur in Nederland?",
+      "answer": 18,
+      "unit": "graden Celsius",
+      "category": "Geografie",
+      "why_uncertain": "Het gemiddelde hangt af van de gekozen klimaatperiode.",
+      "source_url": "https://www.knmi.nl/nederland-nu/klimatologie",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het KNMI publiceert maandgemiddelden; de zomer zit rond de 17 a 18 graden.",
+      "herkomst": {
+        "catalog_id": "text-9f9bc9bed753ce84",
+        "plekken": [
+          "race:pool-104",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1098"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (18) is voor deze vraag niet bevestigd. (knmi.nl)",
+      "explanation_en": "The proposed answer (18) could not be verified for this question. (knmi.nl)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen periode opgegeven en geen bevestigde gemiddelde waarde.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr925",
+      "question_en": "How many countries do the Sahel region have approximately (rounded to the nearest ten)?",
+      "question_nl": "Hoeveel landen telt de Sahel-regio?",
+      "answer": 10,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De Sahel is een overgangsgebied zonder vaste grens.",
+      "source_url": "https://en.wikipedia.org/wiki/Sahel",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De afbakening van de Sahel verschilt per bron; rond de tien landen.",
+      "herkomst": {
+        "catalog_id": "text-a0579ddee75841c4",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!880"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (10) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (10) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciet totaal van tien en onduidelijke afbakening.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-q1249",
+      "question_en": "What was China's population in thousands in 2025?",
+      "question_nl": "Hoeveel duizend inwoners had China in 2025?",
+      "answer": 1416096,
+      "unit": "duizend inwoners",
+      "category": "Geografie",
+      "why_uncertain": "Een kleine procentuele afwijking scheelt miljoenen inwoners.",
+      "source_url": "https://data.un.org/en/iso/CN.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "UNData vermeldt 1.416.096 duizend inwoners voor 2025: afgerond 1416 miljoen.",
+      "herkomst": {
+        "catalog_id": "text-a0de54922800399a",
+        "plekken": [
+          "library:dd3e1e64-1103-5337-aea9-a1cb75b010aa"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De VN-schatting voor 2025 is 1.416.096 duizend inwoners. (data.un.org)",
+      "explanation_en": "The UN estimate for 2025 is 1,416,096 thousand residents. (data.un.org)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Population (000, 2025) 1 416 096",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bronwaarde in duizenden behouden.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://data.un.org/legacy/en/iso/cn.html",
+        "oud": {
+          "question_en": "How many million people lived in China in 2025?",
+          "question_nl": "Hoeveel miljoen inwoners had China in 2025?",
+          "answer": 1416
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr299",
+      "question_en": "How many square kilometres is the Sahara in area?",
+      "question_nl": "Hoeveel vierkante kilometer is de Sahara groot?",
+      "answer": 9200000,
+      "unit": "km²",
+      "category": "Geografie",
+      "why_uncertain": "De woestijngrens verschuift met het klimaat.",
+      "source_url": "https://en.wikipedia.org/wiki/Sahara",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Sahara beslaat ongeveer 9,2 miljoen vierkante kilometer.",
+      "herkomst": {
+        "catalog_id": "text-a276ef048881bce9",
+        "plekken": [
+          "library:c5e45ed0-cdfa-5af6-a290-5c7ac45370fb",
+          "vragen/vragen_review_compleet.xlsx#Vragen!296"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Deze afbakening geeft 9.200.000 km². (Wikipedia)",
+      "explanation_en": "This definition gives 9,200,000 km². (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "9,200,000 km 2",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_03_geografie.json/oud-nr309",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr1250",
+      "question_en": "How many million people lived in India in 2023?",
+      "question_nl": "Hoeveel miljoen inwoners had India in 2023?",
+      "answer": 1440,
+      "unit": "miljoen inwoners",
+      "category": "Geografie",
+      "why_uncertain": "De schattingen hangen af van de peildatum.",
+      "source_url": "https://www.who.int/data/gho/data/countries/country-details/GHO/india?countryProfileId=4cb28d44-b963-4b91-a607-83e3d282291d",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De WHO vermeldt 1.438.069.596 inwoners voor 2023: afgerond op tientallen miljoenen 1440 miljoen.",
+      "herkomst": {
+        "catalog_id": "text-a38b837d959bd6c7",
+        "plekken": [
+          "breinkrakers:bk-93",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1159"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (1440) is voor deze vraag niet bevestigd. (who.int)",
+      "explanation_en": "The proposed answer (1440) could not be verified for this question. (who.int)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestiging van dit getal voor 2023.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr924",
+      "question_en": "How many countries are in Central America between Mexico and Colombia?",
+      "question_nl": "Hoeveel landen telt Centraal-Amerika tussen Mexico en Colombia?",
+      "answer": 7,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Niet iedereen trekt de noordgrens op dezelfde plek.",
+      "source_url": "https://en.wikipedia.org/wiki/Central_America",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Belize, Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua en Panama.",
+      "herkomst": {
+        "catalog_id": "text-a3c79da2046d96cf",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!879"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Van Belize en Guatemala tot Panama telt de regio zeven landen. (Wikipedia)",
+      "explanation_en": "From Belize and Guatemala to Panama the region comprises seven countries. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Dit vraagt om het opnoemen van landen in een regio. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many countries do Central America (including Mexico at some counts) have approximately (rounded to the nearest ten)?",
+          "question_nl": "Hoeveel landen telt Midden-Amerika?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr266",
+      "question_en": "How many kilometres long is the Grand Canyon?",
+      "question_nl": "Hoeveel kilometer lang is de Grand Canyon?",
+      "answer": 446,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "De kronkelende kloof is langer dan een rechte lijn tussen de uiteinden.",
+      "source_url": "https://en.wikipedia.org/wiki/Grand_Canyon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Grand Canyon is 277 miles (446 km) long, up to 18 miles (29 km) wide and attains a depth of over a mile (6,093 feet or 1,857 meters).",
+      "herkomst": {
+        "catalog_id": "text-a752b25e28d88e93",
+        "plekken": [
+          "breinkrakers:bk-124",
+          "breinkrakers:bk-127",
+          "breinkrakers:bk-33",
+          "breinkrakers:bk-85",
+          "race:pool-133",
+          "vragen/vragen_review_compleet.xlsx#Vragen!264"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De Grand Canyon is 446 km lang. (Wikipedia)",
+      "explanation_en": "The Grand Canyon is 446 km long. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "446 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres is the Grand Canyon about?",
+          "question_nl": "Hoeveel kilometer lang is de Grand Canyon ongeveer?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr930",
+      "question_en": "How many meters deep is the Grand Canyon at the deepest point rounded to the nearest hundred?",
+      "question_nl": "Hoeveel meter diep is de Grand Canyon op het diepste punt?",
+      "answer": 1857,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "De diepte verschilt per deel van de kloof.",
+      "source_url": "https://en.wikipedia.org/wiki/Grand_Canyon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Grand Canyon is 277 miles (446 km) long, up to 18 miles (29 km) wide and attains a depth of over a mile (6,093 feet or 1,857 meters).",
+      "herkomst": {
+        "catalog_id": "text-a78e2606c3d8ed80",
+        "plekken": [
+          "race:pool-057",
+          "vragen/vragen_review_compleet.xlsx#Vragen!885"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De grootste diepte bedraagt 1.857 meter. (Wikipedia)",
+      "explanation_en": "The maximum depth is 1,857 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1,857 meters",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_03_geografie.json/oud-nr258",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr290",
+      "question_en": "How many metres below sea level is the deepest point of the North Sea?",
+      "question_nl": "Hoeveel meter onder zeeniveau ligt het diepste punt van de Noordzee?",
+      "answer": 700,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "De Noorse geul is veel dieper dan de rest van de zee.",
+      "source_url": "https://nl.wikipedia.org/wiki/Noordzee",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Alleen de Noorse geul, een smal gebied van de Noordelijke Noordzee voor Noorwegen, is veel dieper (zo'n 700 meter) en is daarom geen onderdeel meer van het continent Europa.",
+      "herkomst": {
+        "catalog_id": "text-a98583ee2d982095",
+        "plekken": [
+          "breinkrakers:bk-149",
+          "library:20d8d058-83c1-5a32-afe6-76d517aa56df",
+          "race:pool-026",
+          "vragen/vragen_review_compleet.xlsx#Vragen!287"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De Noorse geul wordt beschreven als ongeveer 700 meter diep. (Wikipedia)",
+      "explanation_en": "The Norwegian Trench is described as about 700 metres deep. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "zo'n 700 meter",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te ronde schatting en geen exact maximum.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr916",
+      "question_en": "How many countries have territories in the Amazon basin?",
+      "question_nl": "Hoeveel landen hebben grondgebied in het Amazonebekken?",
+      "answer": 8,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Het stroomgebied verschilt van het regenwoud.",
+      "source_url": "https://en.wikipedia.org/wiki/Amazon_basin",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Acht landen plus Frans-Guyana, dat geen land is maar wel grondgebied heeft.",
+      "herkomst": {
+        "catalog_id": "text-aa6de747c2ed46a5",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!871"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "Het opgegeven antwoord (8) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (8) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciet totaal voor het bekken gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr263",
+      "question_en": "How many main islands does Japan have?",
+      "question_nl": "Hoeveel hoofdeilanden heeft Japan?",
+      "answer": 4,
+      "unit": "eilanden",
+      "category": "Geografie",
+      "why_uncertain": "De positie van Okinawa verschilt per indeling.",
+      "source_url": "https://en.wikipedia.org/wiki/Japan",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In the following table, the prefectures are grouped by region:\n\n\nForeign relations\n\nA member state of the United Nations since 1956, Japan is one of the G4 countries seeking reform of the Security Council.",
+      "herkomst": {
+        "catalog_id": "text-abb23fa8fe6ff781",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!261"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De bron noemt vijf hoofdeilanden en beschrijft ook een groep van vier met spoorverbindingen. (Wikipedia)",
+      "explanation_en": "The source lists five main islands and also describes four connected by rail. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "five main islands",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron gebruikt beide aantallen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Geography_of_Japan"
+      }
+    },
+    {
+      "id": "oud-nr834",
+      "question_en": "How many African countries border on the Atlantic (in dozens of rounded)?",
+      "question_nl": "Hoeveel Afrikaanse landen grenzen aan de Atlantische Oceaan?",
+      "answer": 23,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Eilandstaten maken het kustbegrip dubbelzinnig.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_African_countries_by_coastline",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De lijst is te tellen; drieentwintig Afrikaanse landen grenzen aan de Atlantische Oceaan.",
+      "herkomst": {
+        "catalog_id": "text-acecc0113f60f13d",
+        "plekken": [
+          "breinkrakers:bk-32",
+          "vragen/vragen_review_compleet.xlsx#Vragen!798"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (23) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (23) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Pagina ontbreekt en geen bevestiging van 23 gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr283",
+      "question_en": "How many countries are on Lake Titicaca?",
+      "question_nl": "Hoeveel landen liggen aan het Titicacameer?",
+      "answer": 2,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De landsgrens loopt door het meer.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Titicaca",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Titicacameer ligt op de grens van Peru en Bolivia.",
+      "herkomst": {
+        "catalog_id": "text-ad9be1abca7b60c8",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!281"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "Het opgegeven antwoord (2) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (2) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal voor de oeverlanden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr308",
+      "question_en": "How many kilometres long is the Amazon River?",
+      "question_nl": "Hoeveel kilometer lang is de Amazone?",
+      "answer": 6400,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "De keuze van de bronrivier beïnvloedt de uitkomst.",
+      "source_url": "https://en.wikipedia.org/wiki/Amazon_River",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "It has a recognized length of 6,400 kilometers (4,000 mi), but according to some reports, its length varies from 6,575 to 7,062 kilometers (4,086 to 4,388 mi).",
+      "herkomst": {
+        "catalog_id": "text-af4588e77c8a3020",
+        "plekken": [
+          "breinkrakers:bk-71",
+          "library:bce0db8f-718a-5781-bbd7-2998bc1c0f56",
+          "race:pool-201",
+          "vragen/vragen_review_compleet.xlsx#Vragen!305"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De gangbare lengte is 6.400 km, maar andere metingen wijken af. (Wikipedia)",
+      "explanation_en": "The commonly cited length is 6,400 km, though other measurements differ. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "recognized length of 6,400 kilometers",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr915",
+      "question_en": "How many countries have a coastline on the Black Sea?",
+      "question_nl": "Hoeveel landen hebben een kust aan de Zwarte Zee?",
+      "answer": 6,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Het stroomgebied omvat meer landen dan de kust.",
+      "source_url": "https://en.wikipedia.org/wiki/Black_Sea",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bulgarije, Roemenië, Oekraïne, Rusland, Georgië en Turkije hebben een Zwarte Zeekust: zes landen.",
+      "herkomst": {
+        "catalog_id": "text-b07725b5eca41c2a",
+        "plekken": [
+          "connection:6333ecbc-97ae-5eef-a9df-44042ca49c17",
+          "vragen/vragen_review_compleet.xlsx#Vragen!870"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Zes landen hebben een kust aan de Zwarte Zee. (Wikipedia)",
+      "explanation_en": "Six countries have a Black Sea coastline. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "six countries have a coastline",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Dit is een rijtje kustlanden uit het hoofd. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr564",
+      "question_en": "How many sovereign countries share a land border with China?",
+      "question_nl": "Hoeveel landen grenzen aan China?",
+      "answer": 14,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Korte grenzen vallen op wereldkaarten nauwelijks op.",
+      "source_url": "https://en.wikipedia.org/wiki/China",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "China heeft landgrenzen met veertien landen.",
+      "herkomst": {
+        "catalog_id": "text-b20d2f0fc1f031a5",
+        "plekken": [
+          "breinkrakers:bk-130",
+          "connection:6f888195-774d-5432-9985-8dd78b21312a",
+          "race:pool-257",
+          "vragen/vragen_review_compleet.xlsx#Vragen!555"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "China grenst aan 14 landen. (Wikipedia)",
+      "explanation_en": "China borders 14 countries. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "China borders 14 nations",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_01_geografie.json/oud-nr878",
+        "gekeurd_op": "2026-12-16"
+      }
+    }
+  ]
+}

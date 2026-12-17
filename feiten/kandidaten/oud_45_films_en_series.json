@@ -1,0 +1,1368 @@
+{
+  "theme": "Films en series",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 45 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr193",
+      "question_en": "How many Oscars did The Lord of the Rings: The Return of the King win?",
+      "question_nl": "Hoeveel Oscars won The Lord of the Rings: The Return of the King?",
+      "answer": 11,
+      "unit": "Oscars",
+      "category": "Films en series",
+      "why_uncertain": "De film won in elke genomineerde categorie.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Return of the King won 11 Oscars.",
+      "herkomst": {
+        "catalog_id": "text-04c40e9086b76293",
+        "plekken": [
+          "connection:5843a712-90ed-51ac-9067-f2d002e77871",
+          "race:pool-017",
+          "vragen/vragen_review_compleet.xlsx#Vragen!191"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "won all 11 awards",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal prijzen of overwinningen is uitslagenkennis zonder schattingshouvast. Duidelijke vraag. De film won in elke genomineerde categorie.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "The Return of the King won 11 Oscars. (Bron: Wikipedia.)",
+      "explanation_en": "The Return of the King won 11 Oscars. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr738",
+      "question_en": "How many Oscars did The Piano win?",
+      "question_nl": "Hoeveel Oscars won de film The Piano?",
+      "answer": 3,
+      "unit": "Oscars",
+      "category": "Films en series",
+      "why_uncertain": "De nominaties waren verdeeld over spel en techniek.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Piano",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Piano won 3 Oscars.",
+      "herkomst": {
+        "catalog_id": "text-0ab191446e686c9a",
+        "plekken": [
+          "connection:f80136e6-f48b-593b-9464-c07707835ac1",
+          "vragen/vragen_review_compleet.xlsx#Vragen!714"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "winning three",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal prijzen of overwinningen is uitslagenkennis zonder schattingshouvast. Overbodig jaartal verwijderd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Oscars won de film The Piano (1993)?",
+          "question_en": "How many Oscars did The Piano (1993) win?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "The Piano won 3 Oscars. (Bron: Wikipedia.)",
+      "explanation_en": "The Piano won 3 Oscars. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr733",
+      "question_en": "How many Oscars did Gladiator win?",
+      "question_nl": "Hoeveel Oscars won de film Gladiator?",
+      "answer": 5,
+      "unit": "Oscars",
+      "category": "Films en series",
+      "why_uncertain": "Ook de technische categorieën tellen mee.",
+      "source_url": "https://en.wikipedia.org/wiki/Gladiator_%282000_film%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Gladiator won 5 Oscars.",
+      "herkomst": {
+        "catalog_id": "text-0e029c5f71cb938e",
+        "plekken": [
+          "connection:a81c3f96-4361-5ff9-8c74-79ca69fc7719",
+          "vragen/vragen_review_compleet.xlsx#Vragen!709"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "won five Academy Awards",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal prijzen of overwinningen is uitslagenkennis zonder schattingshouvast. Jaartal verwijderd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Oscars won Gladiator (2000)?",
+          "question_en": "How many Oscars did Gladiator (2000) win?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Gladiator won 5 Oscars. (Bron: Wikipedia.)",
+      "explanation_en": "Gladiator won 5 Oscars. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr208",
+      "question_en": "In how many Eon-produced James Bond films did Sean Connery play Bond?",
+      "question_nl": "In hoeveel James Bond-films van Eon speelde Sean Connery Bond?",
+      "answer": 6,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "Eén film viel buiten de Eon-reeks.",
+      "source_url": "https://nl.wikipedia.org/wiki/Lijst_van_James_Bondfilms",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Connery speelde in zes Eon-films.",
+      "herkomst": {
+        "catalog_id": "text-10128f385d2d47d8",
+        "plekken": [
+          "library:a7b57392-7e34-5204-8d93-4242d115bbc0",
+          "vragen/vragen_review_compleet.xlsx#Vragen!206"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Having played Bond six times",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-d326f4a791391d1b",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Sean_Connery"
+      },
+      "explanation_nl": "Connery speelde in zes Eon-films. (Bron: Wikipedia.)",
+      "explanation_en": "Connery starred in six Eon films. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr198",
+      "question_en": "How many episodes does the Game of Thrones series have?",
+      "question_nl": "Hoeveel afleveringen telt de serie Game of Thrones?",
+      "answer": 73,
+      "unit": "afleveringen",
+      "category": "Films en series",
+      "why_uncertain": "De laatste seizoenen waren korter.",
+      "source_url": "https://nl.wikipedia.org/wiki/Game_of_Thrones",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Game of Thrones telt 73 afleveringen.",
+      "herkomst": {
+        "catalog_id": "text-1baff12843473841",
+        "plekken": [
+          "library:f9702261-b2e9-56bd-b372-aaabb1c4acbb",
+          "race:pool-193",
+          "vragen/vragen_review_compleet.xlsx#Vragen!196"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Afleveringen 73",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De laatste seizoenen waren korter.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Game of Thrones telt 73 afleveringen. (Bron: Wikipedia.)",
+      "explanation_en": "Game of Thrones has 73 episodes. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr202",
+      "question_en": "How many films did Christopher Nolan direct before Oppenheimer?",
+      "question_nl": "Hoeveel films regisseerde Christopher Nolan vóór Oppenheimer?",
+      "answer": 11,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "Korte films compliceren de telling.",
+      "source_url": "https://en.wikipedia.org/wiki/Christopher_Nolan_filmography",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Voor Oppenheimer (2023) regisseerde Nolan elf speelfilms.",
+      "herkomst": {
+        "catalog_id": "text-1e03278de9db6a19",
+        "plekken": [
+          "race:pool-204",
+          "vragen/vragen_review_compleet.xlsx#Vragen!200"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal van elf eerdere films gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk totaal van elf eerdere films gevonden. (Bron: Wikipedia.)",
+      "explanation_en": "No explicit total of eleven earlier films was found. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr728",
+      "question_en": "How many heroes form the original team in the film The Avengers?",
+      "question_nl": "Hoeveel helden vormen het oorspronkelijke team in de film The Avengers?",
+      "answer": 6,
+      "unit": "helden",
+      "category": "Films en series",
+      "why_uncertain": "Ook bijfiguren helpen het team.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het oorspronkelijke team bestond uit zes helden.",
+      "herkomst": {
+        "catalog_id": "text-1ea5aeab4fb8fa53",
+        "plekken": [
+          "library:6a4eab42-4a76-59d5-ae8c-867881a9fde4",
+          "vragen/vragen_review_compleet.xlsx#Vragen!704"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "original six members",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit kleine aantal kun je alleen uit je hoofd weten of gokken. Kernteam verduidelijkt.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Avengers_(Marvel_Cinematic_Universe)",
+        "oud": {
+          "question_nl": "Hoeveel helden vormen het belangrijkste Avengers-team in The Avengers uit 2012?",
+          "question_en": "How many heroes form the main Avengers team in The Avengers (2012)?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Het oorspronkelijke team bestond uit zes helden. (Bron: Wikipedia.)",
+      "explanation_en": "The original team comprised six heroes. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr735",
+      "question_en": "How many Oscars did Forrest Gump win?",
+      "question_nl": "Hoeveel Oscars won de film Forrest Gump?",
+      "answer": 6,
+      "unit": "Oscars",
+      "category": "Films en series",
+      "why_uncertain": "Technische prijzen zijn minder bekend dan die voor acteren.",
+      "source_url": "https://en.wikipedia.org/wiki/Forrest_Gump",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Forrest Gump won 6 Oscars.",
+      "herkomst": {
+        "catalog_id": "text-1ee4799dad8b72fb",
+        "plekken": [
+          "connection:fc6f28af-d4bf-50f7-8d14-d833dbd2b667",
+          "vragen/vragen_review_compleet.xlsx#Vragen!711"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "won six Academy Awards",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal prijzen of overwinningen is uitslagenkennis zonder schattingshouvast. Duidelijke vraag. Technische prijzen zijn minder bekend dan die voor acteren.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Forrest Gump won 6 Oscars. (Bron: Wikipedia.)",
+      "explanation_en": "Forrest Gump won 6 Oscars. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr737",
+      "question_en": "How many Oscars did the South Korean film Parasite win?",
+      "question_nl": "Hoeveel Oscars won de Zuid-Koreaanse film Parasite?",
+      "answer": 4,
+      "unit": "Oscars",
+      "category": "Films en series",
+      "why_uncertain": "Ook buiten de internationale categorie won de film prijzen.",
+      "source_url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Parasite won 4 Oscars.",
+      "herkomst": {
+        "catalog_id": "text-288db902ced77574",
+        "plekken": [
+          "connection:7beb6c1e-9644-50f3-8cb7-548156039f02",
+          "vragen/vragen_review_compleet.xlsx#Vragen!713"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "win four awards",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal prijzen of overwinningen is uitslagenkennis zonder schattingshouvast. Herkomst in beide talen toegevoegd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Oscars won de film Parasite?",
+          "question_en": "How many Oscars did Parasite (2019) win?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Parasite won 4 Oscars. (Bron: Wikipedia.)",
+      "explanation_en": "Parasite won 4 Oscars. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr731",
+      "question_en": "What number film in the Mad Max series was Furiosa?",
+      "question_nl": "De hoeveelste film in de Mad Max-reeks was Furiosa?",
+      "answer": 5,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "De voorloper over Furiosa hoort ook bij de reeks.",
+      "source_url": "https://en.wikipedia.org/wiki/Mad_Max",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Furiosa was de vijfde film.",
+      "herkomst": {
+        "catalog_id": "text-3057dc605ceee78f",
+        "plekken": [
+          "breinkrakers:bk-131",
+          "vragen/vragen_review_compleet.xlsx#Vragen!707"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the fifth film in the franchise",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Vast ijkpunt gekozen.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Mad Max films zijn er in totaal gemaakt?",
+          "question_en": "How many Mad Max movies have been made?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Furiosa was de vijfde film. (Bron: Wikipedia.)",
+      "explanation_en": "Furiosa was the fifth film. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr739",
+      "question_en": "How many Star Wars films are in the Skywalker Saga?",
+      "question_nl": "Hoeveel Star Wars-films telt de Skywalker Saga?",
+      "answer": 9,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "Losse Star Wars-films horen niet bij de saga.",
+      "source_url": "https://en.wikipedia.org/wiki/Star_Wars",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Skywalker Saga telt 9 films.",
+      "herkomst": {
+        "catalog_id": "text-3707ca9ad3f26112",
+        "plekken": [
+          "library:499e8e0b-392e-5e25-a129-f47992c89b2e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!715"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "nine films",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Duidelijke vraag. Losse Star Wars-films horen niet bij de saga.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "The Skywalker Saga telt 9 films. (Bron: Wikipedia.)",
+      "explanation_en": "The Skywalker Saga has 9 films. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr730",
+      "question_en": "How many films are in the Jurassic Park series up to and including Jurassic World Rebirth?",
+      "question_nl": "Hoeveel films telt de Jurassic Park-reeks tot en met Jurassic World Rebirth?",
+      "answer": 7,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "De reeks kreeg een vervolg onder een andere naam.",
+      "source_url": "https://nl.wikipedia.org/wiki/Jurassic_Park_%28franchise%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Tot en met Rebirth verschenen zeven films.",
+      "herkomst": {
+        "catalog_id": "text-3afbe5cbee45596a",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!706"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "zeven films",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Reeks bijgewerkt en begrensd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Jurassic Park films verschenen er in totaal?",
+          "question_en": "How many Jurassic Park movies were published in total?",
+          "answer": 6
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Tot en met Rebirth verschenen zeven films. (Bron: Wikipedia.)",
+      "explanation_en": "Seven films were released through Rebirth. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr745",
+      "question_en": "How many seasons does the US version of The Office have?",
+      "question_nl": "Hoeveel seizoenen telt de Amerikaanse versie van The Office?",
+      "answer": 9,
+      "unit": "seizoenen",
+      "category": "Films en series",
+      "why_uncertain": "De Britse versie liep veel korter.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Office_%28American_TV_series%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Office (US) telt 9 seizoenen.",
+      "herkomst": {
+        "catalog_id": "text-3c2805f34ad3d536",
+        "plekken": [
+          "breinkrakers:bk-58",
+          "race:pool-273",
+          "vragen/vragen_review_compleet.xlsx#Vragen!721"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "No. of seasons 9",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Natuurlijker vertaald.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel seizoenen telde de serie The Office US?",
+          "question_en": "How many seasons did the series The Office US count?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "The Office (US) telt 9 seizoenen. (Bron: Wikipedia.)",
+      "explanation_en": "The Office (US) has 9 seasons. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr747",
+      "question_en": "How many minutes is the theatrical cut of Avatar: The Way of Water?",
+      "question_nl": "Hoeveel minuten duurt de bioscoopversie van Avatar: The Way of Water?",
+      "answer": 192,
+      "unit": "minuten",
+      "category": "Films en series",
+      "why_uncertain": "De film duurt meer dan drie uur.",
+      "source_url": "https://en.wikipedia.org/wiki/Avatar%3A_The_Way_of_Water",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De speelduur is 192 minuten.",
+      "herkomst": {
+        "catalog_id": "text-4106cf3a6dd7f9d7",
+        "plekken": [
+          "connection:6333ecbc-97ae-5eef-a9df-44042ca49c17",
+          "vragen/vragen_review_compleet.xlsx#Vragen!723"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "192 minutes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-8da3fe1d801c8d34",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De speelduur is 192 minuten. (Bron: Wikipedia.)",
+      "explanation_en": "The running time is 192 minutes. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr750",
+      "question_en": "In what year did the Lumière brothers hold their first paid film screening in Paris?",
+      "question_nl": "In welk jaar hielden de gebroeders Lumière hun eerste betaalde filmvoorstelling in Parijs?",
+      "answer": 1895,
+      "unit": "jaar",
+      "category": "Films en series",
+      "why_uncertain": "Meerdere uitvinders organiseerden vroege filmvertoningen.",
+      "source_url": "https://en.wikipedia.org/wiki/History_of_film",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Parijse voorstelling vond plaats op 28 december 1895.",
+      "herkomst": {
+        "catalog_id": "text-45a5d3e2ac80292f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!726"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "28 December 1895",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Betwiste wereldprimeur vervangen door concrete vertoning.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "In welk jaar werd de eerste film publiek vertoond?",
+          "question_en": "In what year was the first film audience shown?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "De Parijse voorstelling vond plaats op 28 december 1895. (Bron: Wikipedia.)",
+      "explanation_en": "The Paris screening took place on 28 December 1895. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr199",
+      "question_en": "How many episodes does Seinfeld have?",
+      "question_nl": "Hoeveel afleveringen telt de serie Seinfeld?",
+      "answer": 180,
+      "unit": "afleveringen",
+      "category": "Films en series",
+      "why_uncertain": "De seizoenslengte wisselde sterk.",
+      "source_url": "https://nl.wikipedia.org/wiki/Seinfeld",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Seinfeld telt 180 afleveringen.",
+      "herkomst": {
+        "catalog_id": "text-4717f4364fc264b0",
+        "plekken": [
+          "library:cf4d28b4-2595-5ec9-943b-04ed764133c9",
+          "race:pool-114",
+          "vragen/vragen_review_compleet.xlsx#Vragen!197"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Afleveringen 180",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het exacte aantal afleveringen vraagt om kennis van de serie en biedt weinig verrassing. Duidelijke vraag. De seizoenslengte wisselde sterk.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Seinfeld telt 180 afleveringen. (Bron: Wikipedia.)",
+      "explanation_en": "Seinfeld has 180 episodes. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr204",
+      "question_en": "How many live-action Matrix films came out before The Matrix Resurrections?",
+      "question_nl": "Hoeveel liveactionfilms van The Matrix verschenen vóór The Matrix Resurrections?",
+      "answer": 3,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "Er verscheen ook een animatiebundel.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Matrix_(franchise)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Er waren drie eerdere speelfilms.",
+      "herkomst": {
+        "catalog_id": "text-65f928af575ba1cf",
+        "plekken": [
+          "library:fcc0f68f-33c1-5aaa-aed4-cbcc1dbd1f81",
+          "race:pool-147",
+          "vragen/vragen_review_compleet.xlsx#Vragen!202"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The first three films",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Animatie uitgesloten.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Matrix-films verschenen er vóór The Matrix Resurrections (2021)?",
+          "question_en": "How many Matrix films were released before The Matrix Resurrections (2021)?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Er waren drie eerdere speelfilms. (Bron: Wikipedia.)",
+      "explanation_en": "There were three earlier live-action films. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr743",
+      "question_en": "How many seasons does Breaking Bad have?",
+      "question_nl": "Hoeveel seizoenen heeft Breaking Bad?",
+      "answer": 5,
+      "unit": "seizoenen",
+      "category": "Films en series",
+      "why_uncertain": "Het laatste seizoen werd in twee delen uitgezonden.",
+      "source_url": "https://en.wikipedia.org/wiki/Breaking_Bad",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Breaking Bad telt 5 seizoenen.",
+      "herkomst": {
+        "catalog_id": "text-6ddc2f09a5e77b74",
+        "plekken": [
+          "breinkrakers:bk-132",
+          "library:69556094-0966-579d-8895-b870c1547fbc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!719"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "No. of seasons 5",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Duidelijke vraag. Het laatste seizoen werd in twee delen uitgezonden.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Breaking Bad telt 5 seizoenen. (Bron: Wikipedia.)",
+      "explanation_en": "Breaking Bad has 5 seasons. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr14",
+      "question_en": "How many episodes are in the original Fawlty Towers series?",
+      "question_nl": "Hoeveel afleveringen telt de oorspronkelijke serie Fawlty Towers?",
+      "answer": 12,
+      "unit": "afleveringen",
+      "category": "Films en series",
+      "why_uncertain": "De vele herhalingen vertekenen het beeld.",
+      "source_url": "https://en.wikipedia.org/wiki/Fawlty_Towers",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Fawlty Towers telt 12 afleveringen.",
+      "herkomst": {
+        "catalog_id": "text-6e6e377fc717986a",
+        "plekken": [
+          "library:bb906ca1-45e6-57e6-9475-d860bc6b7dfd",
+          "vragen/vragen_review_compleet.xlsx#Vragen!15"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "of episodes 12",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-c6b52f1ee0165436",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Fawlty Towers telt 12 afleveringen. (Bron: Wikipedia.)",
+      "explanation_en": "Fawlty Towers has 12 episodes. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr736",
+      "question_en": "How many Oscars did Mad Max: Fury Road win?",
+      "question_nl": "Hoeveel Oscars won de film Mad Max: Fury Road?",
+      "answer": 6,
+      "unit": "Oscars",
+      "category": "Films en series",
+      "why_uncertain": "De film won vooral technische prijzen.",
+      "source_url": "https://en.wikipedia.org/wiki/Mad_Max%3A_Fury_Road",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Mad Max: Fury Road won 6 Oscars.",
+      "herkomst": {
+        "catalog_id": "text-7b7d372d8fdf1abf",
+        "plekken": [
+          "connection:0a1dd9b3-77ea-505b-a03f-8573389be0b6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!712"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "winning six awards",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal prijzen of overwinningen is uitslagenkennis zonder schattingshouvast. Filmtitel hersteld.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Oscars won de film Mad Max Fury Road?",
+          "question_en": "How many Oscars did Mad Max: Fury Road win?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Mad Max: Fury Road won 6 Oscars. (Bron: Wikipedia.)",
+      "explanation_en": "Mad Max: Fury Road won 6 Oscars. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr734",
+      "question_en": "How many Oscars did the first Godfather film win?",
+      "question_nl": "Hoeveel Oscars won de eerste film van The Godfather?",
+      "answer": 3,
+      "unit": "Oscars",
+      "category": "Films en series",
+      "why_uncertain": "Het grote aantal nominaties kan misleiden.",
+      "source_url": "https://www.oscars.org/oscars/ceremonies/1973",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Godfather won 3 Oscars.",
+      "herkomst": {
+        "catalog_id": "text-81e522febf0ac545",
+        "plekken": [
+          "breinkrakers:bk-35",
+          "vragen/vragen_review_compleet.xlsx#Vragen!710"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three Academy Awards",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal prijzen of overwinningen is uitslagenkennis zonder schattingshouvast. Jaartallen vervangen door plek in de reeks.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/The_Godfather",
+        "oud": {
+          "question_nl": "Hoeveel Oscars won The Godfather uit 1972 bij de uitreiking van 1973?",
+          "question_en": "How many Oscars did The Godfather (1972) win at the 1973 ceremony?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "The Godfather won 3 Oscars. (Bron: Wikipedia.)",
+      "explanation_en": "The Godfather won 3 Oscars. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr196",
+      "question_en": "How many episodes does the British version of The Office have?",
+      "question_nl": "Hoeveel afleveringen telt de Britse serie The Office?",
+      "answer": 14,
+      "unit": "afleveringen",
+      "category": "Films en series",
+      "why_uncertain": "De kerstspecials zijn makkelijk te vergeten.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Office_(British_TV_series)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Office (UK) telt 14 afleveringen.",
+      "herkomst": {
+        "catalog_id": "text-9046f7133018a7f0",
+        "plekken": [
+          "breinkrakers:bk-2",
+          "race:pool-265",
+          "vragen/vragen_review_compleet.xlsx#Vragen!194"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "No. of episodes 14",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het exacte aantal afleveringen vraagt om kennis van de serie en biedt weinig verrassing. Specials in de uitleg opgenomen.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel afleveringen telt de originele Britse serie The Office (inclusief specials)?",
+          "question_en": "How many episodes does the original British series The Office (including specials) have?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De 14 afleveringen omvatten de twee kerstspecials. (Bron: Wikipedia.)",
+      "explanation_en": "The 14 episodes include two Christmas specials. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr740",
+      "question_en": "How many episodes does the miniseries Chernobyl have?",
+      "question_nl": "Hoeveel afleveringen heeft de miniserie Chernobyl?",
+      "answer": 5,
+      "unit": "afleveringen",
+      "category": "Films en series",
+      "why_uncertain": "Lange afleveringen maken de reeks groter in de herinnering.",
+      "source_url": "https://en.wikipedia.org/wiki/Chernobyl_(miniseries)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Chernobyl telt 5 afleveringen.",
+      "herkomst": {
+        "catalog_id": "text-a0a7279b862078ef",
+        "plekken": [
+          "library:48a68edd-3eca-59d0-abe3-128b2256a9a6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!716"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "of episodes 5",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het exacte aantal afleveringen vraagt om kennis van de serie en biedt weinig verrassing. Duidelijke vraag. Lange afleveringen maken de reeks groter in de herinnering.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Chernobyl telt 5 afleveringen. (Bron: Wikipedia.)",
+      "explanation_en": "Chernobyl has 5 episodes. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr205",
+      "question_en": "How many Jurassic Park films came out before the first Jurassic World?",
+      "question_nl": "Hoeveel Jurassic Park-films verschenen vóór de eerste Jurassic World?",
+      "answer": 3,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "De reeks kreeg een nieuwe titel.",
+      "source_url": "https://nl.wikipedia.org/wiki/Jurassic_Park_%28franchise%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Jurassic World volgde op drie films.",
+      "herkomst": {
+        "catalog_id": "text-a1e82e3b6e9a6cd2",
+        "plekken": [
+          "library:43b8ea8c-c54d-5c97-b826-31a7a6f97d6f",
+          "race:pool-150",
+          "vragen/vragen_review_compleet.xlsx#Vragen!203"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "third installment",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Jaartal verwijderd.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Jurassic_Park_III",
+        "oud": {
+          "question_nl": "Hoeveel Jurassic Park-films verschenen er vóór Jurassic World (2015)?",
+          "question_en": "How many Jurassic Park films were released before Jurassic World (2015)?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Jurassic World volgde op drie films. (Bron: Wikipedia.)",
+      "explanation_en": "Jurassic World followed three films. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1158",
+      "question_en": "How many days does the Dutch Film Festival in Utrecht last?",
+      "question_nl": "Hoeveel dagen duurt de Nederlands Film Festival in Utrecht?",
+      "answer": 10,
+      "unit": "dagen",
+      "category": "Films en series",
+      "why_uncertain": "De lengte kan per editie verschillen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nederlands_Film_Festival",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De beschrijving noemt tien dagen zonder vaste editie.",
+      "herkomst": {
+        "catalog_id": "text-a34ffdddf4532ae8",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1094"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "tiendaagse festival",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De beschrijving noemt tien dagen zonder vaste editie.",
+        "gekeurd_op": "2026-12-16",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De beschrijving noemt tien dagen zonder vaste editie. (Bron: Wikipedia.)",
+      "explanation_en": "The description mentions ten days without identifying an edition. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr201",
+      "question_en": "How many films are in Coppola's original Godfather series?",
+      "question_nl": "Hoeveel films telt Coppola's oorspronkelijke Godfather-reeks?",
+      "answer": 3,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "Er zijn ook alternatieve montages.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Godfather_(film_series)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Godfather telt 3 films.",
+      "herkomst": {
+        "catalog_id": "text-a70cddede30b3517",
+        "plekken": [
+          "connection:16873925-ef9b-58d6-bc56-5bdc0f9edf74",
+          "vragen/vragen_review_compleet.xlsx#Vragen!199"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three films",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-aa3fd5e7f4c7cde1",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "The Godfather telt 3 films. (Bron: Wikipedia.)",
+      "explanation_en": "The Godfather has 3 films. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr206",
+      "question_en": "How many seasons does The Sopranos have?",
+      "question_nl": "Hoeveel seizoenen heeft The Sopranos?",
+      "answer": 6,
+      "unit": "seizoenen",
+      "category": "Films en series",
+      "why_uncertain": "Het slotseizoen verscheen in twee delen.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Sopranos",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Sopranos telt 6 seizoenen.",
+      "herkomst": {
+        "catalog_id": "text-aa0d5bca1e058565",
+        "plekken": [
+          "library:7b83a0e1-f4f6-51f0-ad60-d708853871fd",
+          "race:pool-196",
+          "vragen/vragen_review_compleet.xlsx#Vragen!204"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "of seasons 6",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Duidelijke vraag. Het slotseizoen verscheen in twee delen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "The Sopranos telt 6 seizoenen. (Bron: Wikipedia.)",
+      "explanation_en": "The Sopranos has 6 seasons. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr729",
+      "question_en": "How many James Bond films starred Daniel Craig?",
+      "question_nl": "In hoeveel James Bond-films speelde Daniel Craig de hoofdrol?",
+      "answer": 5,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "Craig speelde de rol gedurende vijftien jaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Daniel_Craig",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Craig speelde Bond in vijf films.",
+      "herkomst": {
+        "catalog_id": "text-ae1f5b1cc09596a5",
+        "plekken": [
+          "library:b0591053-1704-5b53-9341-d3065f3f0102",
+          "vragen/vragen_review_compleet.xlsx#Vragen!705"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "James Bond in five films",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Beide zinnen vragen naar de hoofdrol.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel James Bond films met Daniel Craig verschenen er?",
+          "question_en": "In how many James Bond films did Daniel Craig play Bond?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Craig speelde Bond in vijf films. (Bron: Wikipedia.)",
+      "explanation_en": "Craig played Bond in five films. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr203",
+      "question_en": "How many Back to the Future films were made?",
+      "question_nl": "Hoeveel Back to the Future-films zijn er gemaakt?",
+      "answer": 3,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "De vervolgen verschenen kort na elkaar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Back_to_the_Future_%28filmtrilogie%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Back to the Future telt 3 films.",
+      "herkomst": {
+        "catalog_id": "text-c445d722bc7d07ac",
+        "plekken": [
+          "library:365c13cd-b329-523c-8527-e4710b796815",
+          "race:pool-097",
+          "vragen/vragen_review_compleet.xlsx#Vragen!201"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "all three films",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Duidelijke vraag. De vervolgen verschenen kort na elkaar.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Back_to_the_Future_(franchise)",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Back to the Future telt 3 films. (Bron: Wikipedia.)",
+      "explanation_en": "Back to the Future has 3 films. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr15",
+      "question_en": "How many episodes does the Breaking Bad series have?",
+      "question_nl": "Hoeveel afleveringen telt de serie Breaking Bad?",
+      "answer": 62,
+      "unit": "afleveringen",
+      "category": "Films en series",
+      "why_uncertain": "De seizoenen hadden verschillende lengtes.",
+      "source_url": "https://en.wikipedia.org/wiki/Breaking_Bad",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Breaking Bad telt 62 afleveringen.",
+      "herkomst": {
+        "catalog_id": "text-c6add0a82c064772",
+        "plekken": [
+          "breinkrakers:bk-14",
+          "breinkrakers:bk-143",
+          "breinkrakers:bk-15",
+          "vragen/vragen_review_compleet.xlsx#Vragen!16"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "of episodes 62",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De seizoenen hadden verschillende lengtes.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Breaking Bad telt 62 afleveringen. (Bron: Wikipedia.)",
+      "explanation_en": "Breaking Bad has 62 episodes. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr195",
+      "question_en": "How many episodes does the US version of The Office have?",
+      "question_nl": "Hoeveel afleveringen telt de Amerikaanse versie van The Office?",
+      "answer": 201,
+      "unit": "afleveringen",
+      "category": "Films en series",
+      "why_uncertain": "Het eerste seizoen was uitzonderlijk kort.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Office (US) telt 201 afleveringen.",
+      "herkomst": {
+        "catalog_id": "text-d5dadebcf69caa73",
+        "plekken": [
+          "breinkrakers:bk-150",
+          "breinkrakers:bk-93",
+          "library:c56fd471-9647-54e5-b15f-9c850bb0eeb7",
+          "vragen/vragen_review_compleet.xlsx#Vragen!193"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "of episodes 201",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het eerste seizoen was uitzonderlijk kort.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "The Office (US) telt 201 afleveringen. (Bron: Wikipedia.)",
+      "explanation_en": "The Office (US) has 201 episodes. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr749",
+      "question_en": "In how many Eon-produced James Bond films did Roger Moore play Bond?",
+      "question_nl": "In hoeveel door Eon geproduceerde James Bond-films speelde Roger Moore Bond?",
+      "answer": 7,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "Moore speelde Bond langer dan veel andere acteurs.",
+      "source_url": "https://en.wikipedia.org/wiki/Roger_Moore",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Moore speelde Bond in zeven films.",
+      "herkomst": {
+        "catalog_id": "text-d65a250f1a94114d",
+        "plekken": [
+          "library:6c044c87-8524-554d-a8bf-8d67b79af569",
+          "vragen/vragen_review_compleet.xlsx#Vragen!725"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven feature films",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Duidelijke vraag. Moore speelde Bond langer dan veel andere acteurs.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Moore speelde Bond in zeven films. (Bron: Wikipedia.)",
+      "explanation_en": "Moore played Bond in seven films. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr744",
+      "question_en": "How many seasons does the series Friends have?",
+      "question_nl": "Hoeveel seizoenen heeft de serie Friends?",
+      "answer": 10,
+      "unit": "seizoenen",
+      "category": "Films en series",
+      "why_uncertain": "Herhalingen maken de looptijd lastig te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Friends",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Friends telt 10 seizoenen.",
+      "herkomst": {
+        "catalog_id": "text-dcf7473eb28edb89",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!720"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "of seasons 10",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Duidelijke vraag. Herhalingen maken de looptijd lastig te schatten.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Friends telt 10 seizoenen. (Bron: Wikipedia.)",
+      "explanation_en": "Friends has 10 seasons. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr732",
+      "question_en": "How many Oscar nominations did La La Land receive?",
+      "question_nl": "Hoeveel Oscarnominaties kreeg La La Land?",
+      "answer": 14,
+      "unit": "nominaties",
+      "category": "Films en series",
+      "why_uncertain": "Meerdere liedjes konden tegelijk meedingen.",
+      "source_url": "https://nl.wikipedia.org/wiki/La_La_Land",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "La La Land kreeg 14 Oscarnominaties.",
+      "herkomst": {
+        "catalog_id": "text-de02df2912951028",
+        "plekken": [
+          "connection:d59c50b7-b19b-5497-a3ac-790cd835c559",
+          "vragen/vragen_review_compleet.xlsx#Vragen!708"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Nominaties 214, waaronder: 14 Academy Awards",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal prijzen of overwinningen is uitslagenkennis zonder schattingshouvast. Samenstelling gecorrigeerd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Oscar nominaties kreeg La La Land?",
+          "question_en": "How many Oscar nominations did La La Land receive?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "La La Land kreeg 14 Oscarnominaties. (Bron: Wikipedia.)",
+      "explanation_en": "La La Land received 14 Oscar nominations. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr197",
+      "question_en": "How many regular episodes of Friends were made?",
+      "question_nl": "Hoeveel reguliere afleveringen telt Friends?",
+      "answer": 236,
+      "unit": "afleveringen",
+      "category": "Films en series",
+      "why_uncertain": "De reünie staat los van de gewone afleveringen.",
+      "source_url": "https://en.wikipedia.org/wiki/Friends",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Friends telt 236 afleveringen.",
+      "herkomst": {
+        "catalog_id": "text-e46797afd826f95f",
+        "plekken": [
+          "breinkrakers:bk-80",
+          "breinkrakers:bk-84",
+          "vragen/vragen_review_compleet.xlsx#Vragen!195"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "236 (+ 1 special)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met film_tv_strips.json/friends-episodes",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel afleveringen telt de serie Friends in totaal?",
+          "question_en": "How many episodes does the series Friends total?"
+        }
+      },
+      "explanation_nl": "Friends telt 236 afleveringen. (Bron: Wikipedia.)",
+      "explanation_en": "Friends has 236 episodes. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr742",
+      "question_en": "How many feature films were in the Toy Story series by the end of 2019?",
+      "question_nl": "Hoeveel lange films telde de Toy Story-reeks eind 2019?",
+      "answer": 4,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "Er zijn ook korte films verschenen.",
+      "source_url": "https://en.wikipedia.org/wiki/Toy_Story_(franchise)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De vierde speelfilm verscheen in 2019.",
+      "herkomst": {
+        "catalog_id": "text-e9d79c9db3e877bc",
+        "plekken": [
+          "library:989c84e9-8a85-530a-b339-1d2926b6b7f4",
+          "vragen/vragen_review_compleet.xlsx#Vragen!718"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "fourth installment",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Duidelijke vraag. Er zijn ook korte films verschenen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Toy_Story_4",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De vierde speelfilm verscheen in 2019. (Bron: Wikipedia.)",
+      "explanation_en": "The fourth feature film came out in 2019. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr194",
+      "question_en": "How many Oscars did James Cameron’s Titanic win?",
+      "question_nl": "Hoeveel Oscars won de film Titanic van James Cameron?",
+      "answer": 11,
+      "unit": "Oscars",
+      "category": "Films en series",
+      "why_uncertain": "De film won in veel technische categorieën.",
+      "source_url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Titanic won 11 Oscars.",
+      "herkomst": {
+        "catalog_id": "text-f2600e1492beae12",
+        "plekken": [
+          "race:pool-164",
+          "vragen/vragen_review_compleet.xlsx#Vragen!192"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "won eleven",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal prijzen of overwinningen is uitslagenkennis zonder schattingshouvast. Regisseur onderscheidt de film van eerdere versies.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Oscars won de film Titanic (1997)?",
+          "question_en": "How many Oscars won the film Titanic (1997)?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Titanic won 11 Oscars. (Bron: Wikipedia.)",
+      "explanation_en": "Titanic won 11 Oscars. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr741",
+      "question_en": "How many films adapt the original Harry Potter books?",
+      "question_nl": "Hoeveel films zijn er van de oorspronkelijke Harry Potter-boeken?",
+      "answer": 8,
+      "unit": "films",
+      "category": "Films en series",
+      "why_uncertain": "Het laatste boek werd in twee delen verfilmd.",
+      "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De zeven boeken leverden acht films op.",
+      "herkomst": {
+        "catalog_id": "text-f69e960b274fcdcc",
+        "plekken": [
+          "library:486d1936-d837-59ca-a95a-171832040630",
+          "vragen/vragen_review_compleet.xlsx#Vragen!717"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "eight fantasy films",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal films of seizoenen is een telvraag voor fans. Duidelijke vraag. Het laatste boek werd in twee delen verfilmd.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De zeven boeken leverden acht films op. (Bron: Wikipedia.)",
+      "explanation_en": "The seven books became eight films. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr207",
+      "question_en": "Which season number of The Simpsons premiered in September 2025?",
+      "question_nl": "Het hoeveelste seizoen van The Simpsons ging in september 2025 in première?",
+      "answer": 37,
+      "unit": "seizoenen",
+      "category": "Films en series",
+      "why_uncertain": "De reeks loopt al sinds de jaren tachtig.",
+      "source_url": "https://en.wikipedia.org/wiki/The_Simpsons",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Seizoen 37 begon in september 2025.",
+      "herkomst": {
+        "catalog_id": "text-f851a3b35db64e0c",
+        "plekken": [
+          "breinkrakers:bk-175",
+          "race:pool-068",
+          "vragen/vragen_review_compleet.xlsx#Vragen!205"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 35: Hoeveel seizoenen telt The Simpsons?"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "thirty-seventh season",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vast premièrejaar in beide talen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/The_Simpsons_season_37",
+        "oud": {
+          "question_nl": "Hoeveel seizoenen van The Simpsons waren er in juli 2026 uitgezonden?",
+          "question_en": "How many seasons does The Simpsons have?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Seizoen 37 begon in september 2025. (Bron: Wikipedia.)",
+      "explanation_en": "Season 37 premiered in September 2025. (Source: Wikipedia.)"
+    }
+  ]
+}

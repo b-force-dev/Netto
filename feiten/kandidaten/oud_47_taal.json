@@ -1,0 +1,987 @@
+{
+  "theme": "Taal",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 47 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr86",
+      "question_en": "How many letters are in the Hebrew alphabet?",
+      "question_nl": "Hoeveel letters heeft het Hebreeuwse alfabet?",
+      "answer": 22,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "Klinkers worden vaak met extra tekentjes weergegeven.",
+      "source_url": "https://en.wikipedia.org/wiki/Hebrew_language",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Hebreeuwse alfabet telt 22 letters.",
+      "herkomst": {
+        "catalog_id": "text-144f8dcff1d36319",
+        "plekken": [
+          "connection:f7846ba7-6ab3-5660-a611-b9c450501fff",
+          "race:pool-031",
+          "vragen/vragen_review_compleet.xlsx#Vragen!86"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "22 letters",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. Duidelijke vraag. Klinkers worden vaak met extra tekentjes weergegeven.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Het Hebreeuwse alfabet telt 22 letters. (Bron: Wikipedia.)",
+      "explanation_en": "The Hebrew alphabet has 22 letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr539",
+      "question_en": "How many letters did the classic Latin alphabet have?",
+      "question_nl": "Hoeveel letters had het klassieke Latijnse alfabet?",
+      "answer": 23,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "De J, U en W hadden nog geen eigen plaats.",
+      "source_url": "https://en.wikipedia.org/wiki/Latin_alphabet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het klassieke Latijnse alfabet telt 23 letters.",
+      "herkomst": {
+        "catalog_id": "text-2a1e63b320164dfc",
+        "plekken": [
+          "breinkrakers:bk-120",
+          "breinkrakers:bk-122",
+          "breinkrakers:bk-31",
+          "race:pool-242",
+          "vragen/vragen_review_compleet.xlsx#Vragen!530"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "23 letters. J , U and W are missing",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. Duidelijke vraag. De J, U en W hadden nog geen eigen plaats.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Het klassieke Latijnse alfabet telt 23 letters. (Bron: Wikipedia.)",
+      "explanation_en": "The classical Latin alphabet has 23 letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1452",
+      "question_en": "How many tones does standard Northern Vietnamese distinguish?",
+      "question_nl": "Hoeveel tonen onderscheidt het standaard-Noord-Vietnamees?",
+      "answer": 6,
+      "unit": "tonen",
+      "category": "Taal",
+      "why_uncertain": "Niet alle dialecten onderscheiden dezelfde tonen.",
+      "source_url": "https://en.wikipedia.org/wiki/Vietnamese_phonology",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In Hanoi worden zes tonen onderscheiden.",
+      "herkomst": {
+        "catalog_id": "text-2fc68d51220b3c06",
+        "plekken": [
+          "library:e925f060-7dba-5799-a2a0-fff5045a33d3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1354"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "six tones in the Hanoi and other northern varieties",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. Duidelijke vraag. Niet alle dialecten onderscheiden dezelfde tonen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "In Hanoi worden zes tonen onderscheiden. (Bron: Wikipedia.)",
+      "explanation_en": "The Hanoi variety distinguishes six tones. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr541",
+      "question_en": "How many letters are in the standard Arabic alphabet?",
+      "question_nl": "Hoeveel letters heeft het Arabische alfabet?",
+      "answer": 28,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "Letters veranderen van vorm binnen een woord.",
+      "source_url": "https://nl.wikipedia.org/wiki/Arabisch_alfabet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Arabische alfabet telt 28 letters.",
+      "herkomst": {
+        "catalog_id": "text-2fcf8eaebbbb65c1",
+        "plekken": [
+          "breinkrakers:bk-137",
+          "breinkrakers:bk-21",
+          "breinkrakers:bk-63",
+          "connection:c2d7f522-0b2c-54e6-91d4-1ea3da3593fa",
+          "race:pool-230",
+          "vragen/vragen_review_compleet.xlsx#Vragen!532"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "28 letters",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. Duidelijke vraag. Letters veranderen van vorm binnen een woord.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Het Arabische alfabet telt 28 letters. (Bron: Wikipedia.)",
+      "explanation_en": "The Arabic alphabet has 28 letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr545",
+      "question_en": "How many consonant letters does the Thai alphabet have?",
+      "question_nl": "Hoeveel medeklinkerletters heeft het Thaise alfabet?",
+      "answer": 44,
+      "unit": "medeklinkerletters",
+      "category": "Taal",
+      "why_uncertain": "Meerdere letters kunnen dezelfde klank voorstellen.",
+      "source_url": "https://en.wikipedia.org/wiki/Thai_script",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Thaise schrift heeft 44 medeklinkertekens.",
+      "herkomst": {
+        "catalog_id": "text-359d0abaf8299864",
+        "plekken": [
+          "breinkrakers:bk-178",
+          "race:pool-049",
+          "vragen/vragen_review_compleet.xlsx#Vragen!536"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "44 consonant symbols",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. Duidelijke vraag. Meerdere letters kunnen dezelfde klank voorstellen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Het Thaise schrift heeft 44 medeklinkertekens. (Bron: Wikipedia.)",
+      "explanation_en": "Thai has 44 consonant symbols. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1282",
+      "question_en": "How many official languages did South Africa recognise after adding South African Sign Language in 2023?",
+      "question_nl": "Hoeveel officiële talen erkende Zuid-Afrika na de toevoeging van Zuid-Afrikaanse Gebarentaal in 2023?",
+      "answer": 12,
+      "unit": "officiële talen",
+      "category": "Taal",
+      "why_uncertain": "De gebarentaal kwam er pas later bij.",
+      "source_url": "https://www.gov.za/about-sa/south-africas-people",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zuid-Afrika telt 12 officiële talen.",
+      "herkomst": {
+        "catalog_id": "text-3712efba9f0cf71c",
+        "plekken": [
+          "connection:443fbcbb-248e-5f09-bb1a-119ec353f65e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1190"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12 official languages",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal erkende talen is een bestuurlijke afspraak die je moet kennen. Duidelijke vraag. De gebarentaal kwam er pas later bij.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Zuid-Afrika telt 12 officiële talen. (Bron: gov.za.)",
+      "explanation_en": "South Africa has 12 official languages. (Source: gov.za.)"
+    },
+    {
+      "id": "oud-nr1451",
+      "question_en": "How many basic characters are in modern Japanese hiragana?",
+      "question_nl": "Hoeveel basiskarakters heeft het moderne Japanse hiragana?",
+      "answer": 46,
+      "unit": "basistekens",
+      "category": "Taal",
+      "why_uncertain": "Accenten leveren extra schrijfwijzen op.",
+      "source_url": "https://nl.wikipedia.org/wiki/Hiragana",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Hiragana telt 46 basistekens.",
+      "herkomst": {
+        "catalog_id": "text-3c651912882cf89e",
+        "plekken": [
+          "library:0aad8655-8d55-51dc-99b3-ff4e4581f8ab",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1353"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "46 basiskarakters",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-a71cc5e2b4e75c42",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Hiragana telt 46 basistekens. (Bron: Wikipedia.)",
+      "explanation_en": "Hiragana has 46 basic characters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr87",
+      "question_en": "How many letters does the Thai alphabet have?",
+      "question_nl": "Hoeveel letters heeft het Thaise alfabet?",
+      "answer": 44,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "De klinkertekens staan apart.",
+      "source_url": "https://en.wikipedia.org/wiki/Thai_script",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De 44 slaat alleen op medeklinkertekens.",
+      "herkomst": {
+        "catalog_id": "text-3e07821c2a05f51c",
+        "plekken": [
+          "breinkrakers:bk-140",
+          "vragen/vragen_review_compleet.xlsx#Vragen!87"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "44 consonant symbols",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_47_taal.json/oud-nr545",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De 44 slaat alleen op medeklinkertekens. (Bron: Wikipedia.)",
+      "explanation_en": "The 44 refers only to consonant symbols. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr543",
+      "question_en": "How many letters does the Russian alphabet have?",
+      "question_nl": "Hoeveel letters heeft het Russische alfabet?",
+      "answer": 33,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "Sommige tekens geven geen eigen klank weer.",
+      "source_url": "https://en.wikipedia.org/wiki/Russian_alphabet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Russische alfabet telt 33 letters.",
+      "herkomst": {
+        "catalog_id": "text-4e87eaa5a53f3aaf",
+        "plekken": [
+          "breinkrakers:bk-109",
+          "race:pool-154",
+          "vragen/vragen_review_compleet.xlsx#Vragen!534"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "33 letters",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. Duidelijke vraag. Sommige tekens geven geen eigen klank weer.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Het Russische alfabet telt 33 letters. (Bron: Wikipedia.)",
+      "explanation_en": "The Russian alphabet has 33 letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr353",
+      "question_en": "How many national languages does South Africa have according to the constitution?",
+      "question_nl": "Hoeveel nationale talen heeft Zuid-Afrika volgens de grondwet?",
+      "answer": 11,
+      "unit": "talen",
+      "category": "Taal",
+      "why_uncertain": "De grondwet is gewijzigd.",
+      "source_url": "https://www.gov.za/documents/constitution-republic-south-africa-1996",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zuid-Afrika heeft nu twaalf officiële talen.",
+      "herkomst": {
+        "catalog_id": "text-522a9ff6f7b432b5",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!350"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "twelve official languages",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_47_taal.json/oud-nr1282",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Languages_of_South_Africa"
+      },
+      "explanation_nl": "Zuid-Afrika heeft nu twaalf officiële talen. (Bron: Wikipedia.)",
+      "explanation_en": "South Africa now has twelve official languages. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr537",
+      "question_en": "How many numbers does a standard ISBN-13 have?",
+      "question_nl": "Hoeveel cijfers heeft een standaard ISBN-13?",
+      "answer": 13,
+      "unit": "cijfers",
+      "category": "Taal",
+      "why_uncertain": "Een oude ISBN-variant had een andere lengte.",
+      "source_url": "https://www.isbn-international.org/content/what-isbn",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "ISBN-13 geeft de dertien cijfers al weg.",
+      "herkomst": {
+        "catalog_id": "text-613146afa1d645f1",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!528"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "13 digits",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "ISBN-13 geeft de dertien cijfers al weg.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/International_Standard_Book_Number"
+      },
+      "explanation_nl": "ISBN-13 geeft de dertien cijfers al weg. (Bron: Wikipedia.)",
+      "explanation_en": "ISBN-13 gives away the thirteen digits. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1446",
+      "question_en": "How many basic letters are in modern Korean Hangul?",
+      "question_nl": "Hoeveel basisletters gebruikt het moderne Koreaanse Hangul-schrift?",
+      "answer": 24,
+      "unit": "basisletters",
+      "category": "Taal",
+      "why_uncertain": "De letters staan gegroepeerd in lettergreepblokken.",
+      "source_url": "https://en.wikipedia.org/wiki/Hangul",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Hangul heeft 24 basisletters.",
+      "herkomst": {
+        "catalog_id": "text-63ac229cdc235fce",
+        "plekken": [
+          "library:fb4e832e-7e33-5c9a-9360-deb3bdb6e9ce",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1348"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "24 [ e ] basic letters",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. Duidelijke vraag. De letters staan gegroepeerd in lettergreepblokken.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Hangul heeft 24 basisletters. (Bron: Wikipedia.)",
+      "explanation_en": "Hangul has 24 basic letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr540",
+      "question_en": "How many letters are in International Morse code?",
+      "question_nl": "Hoeveel letters kent de internationale morsecode?",
+      "answer": 26,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "De cijfers hebben ook codes.",
+      "source_url": "https://en.wikipedia.org/wiki/Morse_code",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De 26 letters volgen het bekende alfabet.",
+      "herkomst": {
+        "catalog_id": "text-69957167280355c5",
+        "plekken": [
+          "breinkrakers:bk-190",
+          "race:pool-231",
+          "vragen/vragen_review_compleet.xlsx#Vragen!531"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "26 letters and 10 numerals",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De 26 letters volgen het bekende alfabet.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De 26 letters volgen het bekende alfabet. (Bron: Wikipedia.)",
+      "explanation_en": "The 26 letters mirror the familiar alphabet. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr542",
+      "question_en": "How many letters are used in the modern Georgian alphabet?",
+      "question_nl": "Hoeveel letters gebruikt het moderne Georgische alfabet?",
+      "answer": 33,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "Het schrift heeft een eigen vorm.",
+      "source_url": "https://nl.wikipedia.org/wiki/Georgisch_alfabet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Georgische alfabet telt 33 letters.",
+      "herkomst": {
+        "catalog_id": "text-72d9eb0908ba1533",
+        "plekken": [
+          "library:34d194b9-06a5-5e5d-aa75-4ab719a3b2c5",
+          "vragen/vragen_review_compleet.xlsx#Vragen!533"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "dezelfde 33 die het Georgisch gebruikt",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_37_overig.json/oud-3bae488f238bf85b",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het Georgische alfabet telt 33 letters. (Bron: Wikipedia.)",
+      "explanation_en": "The Georgian alphabet has 33 letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1450",
+      "question_en": "How many principal cases are traditionally taught in Latin grammar, excluding the locative?",
+      "question_nl": "Hoeveel hoofdnaamvallen worden traditioneel bij Latijn onderwezen, zonder de locativus?",
+      "answer": 6,
+      "unit": "naamvallen",
+      "category": "Taal",
+      "why_uncertain": "De locativus wordt soms apart behandeld.",
+      "source_url": "https://en.wikipedia.org/wiki/Latin_declension",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De traditionele lijst telt zes naamvallen, maar de afbakening is specialistisch.",
+      "herkomst": {
+        "catalog_id": "text-73054c26f55f4ad8",
+        "plekken": [
+          "library:40e41189-d842-503b-b160-a3a05355d3c6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1352"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "six cases",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De traditionele lijst telt zes naamvallen, maar de afbakening is specialistisch.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De traditionele lijst telt zes naamvallen, maar de afbakening is specialistisch. (Bron: Wikipedia.)",
+      "explanation_en": "The traditional list has six cases, but the distinction is specialist. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr88",
+      "question_en": "How many letters does the Turkish alphabet have?",
+      "question_nl": "Hoeveel letters heeft het Turkse alfabet?",
+      "answer": 29,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "Het Turks heeft zowel een i met als zonder punt.",
+      "source_url": "https://nl.wikipedia.org/wiki/Turks_alfabet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Turkse alfabet telt 29 letters.",
+      "herkomst": {
+        "catalog_id": "text-7a387385868b13d3",
+        "plekken": [
+          "breinkrakers:bk-9",
+          "race:pool-135",
+          "vragen/vragen_review_compleet.xlsx#Vragen!88"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "29 letters",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. Duidelijke vraag. Het Turks heeft zowel een i met als zonder punt.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Het Turkse alfabet telt 29 letters. (Bron: Wikipedia.)",
+      "explanation_en": "The Turkish alphabet has 29 letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr430",
+      "question_en": "How many official languages does the United Nations have?",
+      "question_nl": "Hoeveel officiële talen hebben de Verenigde Naties?",
+      "answer": 6,
+      "unit": "officiële talen",
+      "category": "Taal",
+      "why_uncertain": "De VN heeft veel meer lidstaten dan vergadertalen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Verenigde_Naties",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De VN telt 6 officiële talen.",
+      "herkomst": {
+        "catalog_id": "text-7db4c7990863a5f4",
+        "plekken": [
+          "race:pool-263",
+          "vragen/vragen_review_compleet.xlsx#Vragen!424"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "zes officiële talen",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal erkende talen is een bestuurlijke afspraak die je moet kennen. Congruentie hersteld.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel officiële talen erkent de Verenigde Naties (VN)?",
+          "question_en": "How many official languages does the United Nations (UN) recognise?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De VN telt 6 officiële talen. (Bron: Wikipedia.)",
+      "explanation_en": "The UN has 6 official languages. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1154",
+      "question_en": "How many pages are in the historical Dutch dictionary Woordenboek der Nederlandsche Taal?",
+      "question_nl": "Hoeveel bladzijden telt het Woordenboek der Nederlandsche Taal?",
+      "answer": 49255,
+      "unit": "bladzijden",
+      "category": "Taal",
+      "why_uncertain": "Het woordenboek is over tientallen banden verdeeld.",
+      "source_url": "https://ivdnt.org/woordenboeken/woordenboek-der-nederlandsche-taal/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Instituut voor de Nederlandse Taal vermeldt 49.255 bladzijden.",
+      "herkomst": {
+        "catalog_id": "text-7f808e03d4c2833f",
+        "plekken": [
+          "breinkrakers:bk-46",
+          "race:pool-221",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1093"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "49.255 bladzijden",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Exacte omvang in bladzijden gebruikt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel duizend bladzijden telt het Woordenboek der Nederlandsche Taal?",
+          "question_en": "How many pages is the Dictionary of the Dutch Language in thousands of pages?",
+          "answer": 45,
+          "unit": ""
+        },
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Het Instituut voor de Nederlandse Taal vermeldt 49.255 bladzijden. (Bron: ivdnt.org.)",
+      "explanation_en": "The Dutch Language Institute lists 49,255 pages. (Source: ivdnt.org.)"
+    },
+    {
+      "id": "oud-nr956",
+      "question_en": "How many languages are listed in the Eighth Schedule of India’s Constitution?",
+      "question_nl": "Hoeveel talen staan in de Achtste Bijlage van de Indiase grondwet?",
+      "answer": 22,
+      "unit": "talen",
+      "category": "Taal",
+      "why_uncertain": "India kent veel meer gesproken dan wettelijk vermelde talen.",
+      "source_url": "https://en.wikipedia.org/wiki/Languages_of_India",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De achtste bijlage noemt 22 talen.",
+      "herkomst": {
+        "catalog_id": "text-81fa4b80578e4d2c",
+        "plekken": [
+          "race:pool-261",
+          "vragen/vragen_review_compleet.xlsx#Vragen!908"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "lists 22 languages",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal erkende talen is een bestuurlijke afspraak die je moet kennen. Engelse versie vroeg naar een andere categorie.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel talen staan in de Achtste Bijlage van de Indiase grondwet?",
+          "question_en": "How many official languages does India recognize approximately (in dozens of rounded) nationally?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "De achtste bijlage noemt 22 talen. (Bron: Wikipedia.)",
+      "explanation_en": "The Eighth Schedule lists 22 languages. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1449",
+      "question_en": "How many grammatical cases does modern German have?",
+      "question_nl": "Hoeveel naamvallen heeft het moderne Duits?",
+      "answer": 4,
+      "unit": "naamvallen",
+      "category": "Taal",
+      "why_uncertain": "Verschillende naamvallen delen lidwoordvormen.",
+      "source_url": "https://en.wikipedia.org/wiki/German_declension",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Duits telt 4 naamvallen.",
+      "herkomst": {
+        "catalog_id": "text-883e92bcb31581fe",
+        "plekken": [
+          "connection:a6117260-63fb-5374-a71b-5e876c5622bc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1351"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four cases",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_38_overig.json/oud-96075eda8233eab5",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het Duits telt 4 naamvallen. (Bron: Wikipedia.)",
+      "explanation_en": "German has 4 cases. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr538",
+      "question_en": "How many letters are in the top-level domain name com, excluding the dot?",
+      "question_nl": "Hoeveel letters telt de topleveldomeinnaam com, zonder de punt?",
+      "answer": 3,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "De punt behoort niet tot de letters.",
+      "source_url": "https://en.wikipedia.org/wiki/.com",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Com bestaat uit de drie letters c, o en m.",
+      "herkomst": {
+        "catalog_id": "text-93b52cfbd0ffef39",
+        "plekken": [
+          "connection:d1bf2ef9-9ab1-5144-abe9-403ad2248365",
+          "vragen/vragen_review_compleet.xlsx#Vragen!529"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het woord com staat volledig in de vraag.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het woord com staat volledig in de vraag. (Bron: Wikipedia.)",
+      "explanation_en": "The question spells out com. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1447",
+      "question_en": "How many letters does the Greek alphabet have?",
+      "question_nl": "Hoeveel letters heeft het Griekse alfabet?",
+      "answer": 24,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "De twee vormen van sigma zijn één letter.",
+      "source_url": "https://nl.wikipedia.org/wiki/Grieks_alfabet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Griekse alfabet telt 24 letters.",
+      "herkomst": {
+        "catalog_id": "text-9a4c143066720dc0",
+        "plekken": [
+          "library:94d4c02a-97e4-59df-b772-4bf6b159f8bf",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1349"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "24 letters",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. Duidelijke vraag. De twee vormen van sigma zijn één letter.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Het Griekse alfabet telt 24 letters. (Bron: Wikipedia.)",
+      "explanation_en": "The Greek alphabet has 24 letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr85",
+      "question_en": "How many letters are in the modern Armenian alphabet?",
+      "question_nl": "Hoeveel letters telt het moderne Armeense alfabet?",
+      "answer": 39,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "Het oorspronkelijke alfabet had minder letters.",
+      "source_url": "https://en.wikipedia.org/wiki/Armenian_alphabet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Armeense alfabet telt 39 letters.",
+      "herkomst": {
+        "catalog_id": "text-9f30783f521e1729",
+        "plekken": [
+          "breinkrakers:bk-74",
+          "race:pool-086",
+          "vragen/vragen_review_compleet.xlsx#Vragen!85"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the total number of letters to 39",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. Historische variant uitgesloten.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel letters heeft het Armeense alfabet?",
+          "question_en": "How many letters does the Armenian alphabet have?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Het Armeense alfabet telt 39 letters. (Bron: Wikipedia.)",
+      "explanation_en": "The Armenian alphabet has 39 letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr322",
+      "question_en": "How many letters does our Latin alphabet have?",
+      "question_nl": "Hoeveel letters telt ons Latijnse alfabet?",
+      "answer": 26,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "Uitbreidingen verschillen per taal.",
+      "source_url": "https://en.wikipedia.org/wiki/Latin_alphabet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Latijnse basisalfabet telt 26 letters.",
+      "herkomst": {
+        "catalog_id": "text-ada7fa62d47df572",
+        "plekken": [
+          "race:pool-172",
+          "vragen/vragen_review_compleet.xlsx#Vragen!319"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "26-letter modern inventory",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het Latijnse basisalfabet telt 26 letters.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het Latijnse basisalfabet telt 26 letters. (Bron: Wikipedia.)",
+      "explanation_en": "The basic Latin alphabet has 26 letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr957",
+      "question_en": "How many official languages does Belgium have?",
+      "question_nl": "Hoeveel officiële talen heeft België?",
+      "answer": 3,
+      "unit": "officiële talen",
+      "category": "Taal",
+      "why_uncertain": "Het Duitstalige gebied wordt vaak vergeten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Belgi%C3%AB",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "België telt 3 officiële talen.",
+      "herkomst": {
+        "catalog_id": "text-af10cd64de741848",
+        "plekken": [
+          "connection:fd337ed6-c001-533a-970e-0e3d4f60be9b",
+          "vragen/vragen_review_compleet.xlsx#Vragen!909"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "drie officiële talen",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal erkende talen is een bestuurlijke afspraak die je moet kennen. Duidelijke vraag. Het Duitstalige gebied wordt vaak vergeten.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "België telt 3 officiële talen. (Bron: Wikipedia.)",
+      "explanation_en": "Belgium has 3 official languages. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr292",
+      "question_en": "How many national languages does Switzerland have?",
+      "question_nl": "Hoeveel nationale talen heeft Zwitserland?",
+      "answer": 4,
+      "unit": "talen",
+      "category": "Taal",
+      "why_uncertain": "Reto-Romaans is minder bekend.",
+      "source_url": "https://www.aboutswitzerland.eda.admin.ch/en/language",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zwitserland heeft vier nationale talen.",
+      "herkomst": {
+        "catalog_id": "text-d8fe05a8877b862e",
+        "plekken": [
+          "breinkrakers:bk-60",
+          "vragen/vragen_review_compleet.xlsx#Vragen!289"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four official national languages",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal erkende talen is een bestuurlijke afspraak die je moet kennen. Duidelijke vraag. Reto-Romaans is minder bekend.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Zwitserland heeft vier nationale talen. (Bron: aboutswitzerland.eda.admin.ch.)",
+      "explanation_en": "Switzerland has four national languages. (Source: aboutswitzerland.eda.admin.ch.)"
+    },
+    {
+      "id": "oud-nr955",
+      "question_en": "How many official languages does the European Union have?",
+      "question_nl": "Hoeveel officiële talen telt de Europese Unie?",
+      "answer": 24,
+      "unit": "officiële talen",
+      "category": "Taal",
+      "why_uncertain": "Meerdere lidstaten gebruiken dezelfde taal.",
+      "source_url": "https://nl.wikipedia.org/wiki/Europese_Unie",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De EU telt 24 officiële talen.",
+      "herkomst": {
+        "catalog_id": "text-da6c2c8e0664d13f",
+        "plekken": [
+          "library:249733dc-50e0-5377-baec-7e4eb6af2984",
+          "vragen/vragen_review_compleet.xlsx#Vragen!907"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "24 officiële talen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal erkende talen is een bestuurlijke afspraak die je moet kennen. Duidelijke vraag. Meerdere lidstaten gebruiken dezelfde taal.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De EU telt 24 officiële talen. (Bron: Wikipedia.)",
+      "explanation_en": "The EU has 24 official languages. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1448",
+      "question_en": "How many letters are in the Latin inscription SPQR?",
+      "question_nl": "Hoeveel letters staan er in de Latijnse inscriptie SPQR?",
+      "answer": 4,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "De afkorting is volledig zichtbaar.",
+      "source_url": "https://en.wikipedia.org/wiki/SPQR",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "SPQR telt vier letters. De oude bron ging over Latijnse vervoegingen.",
+      "herkomst": {
+        "catalog_id": "text-e89cd5377b3d7030",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1350"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "SPQR staat al uitgeschreven in de vraag.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "SPQR staat al uitgeschreven in de vraag. (Bron: Wikipedia.)",
+      "explanation_en": "The question spells out SPQR. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr544",
+      "question_en": "How many letters are in the modern Hawaiian alphabet?",
+      "question_nl": "Hoeveel letters telt het moderne Hawaïaanse alfabet?",
+      "answer": 13,
+      "unit": "letters",
+      "category": "Taal",
+      "why_uncertain": "De ʻokina lijkt op een leesteken.",
+      "source_url": "https://en.wikipedia.org/wiki/Hawaiian_alphabet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Hawaïaanse alfabet telt 13 letters.",
+      "herkomst": {
+        "catalog_id": "text-ea924626a17741f6",
+        "plekken": [
+          "connection:d0fc27f3-194a-52d7-9346-87c56bfcfbf5",
+          "vragen/vragen_review_compleet.xlsx#Vragen!535"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "13 letters: five vowels",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Deze telling vraagt specialistische kennis van het schrift of de taal. De ʻokina is een volwaardige letter.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel letters telt het moderne Hawaïaanse alfabet, inclusief de ʻokina?",
+          "question_en": "How many letters are in the modern Hawaiian alphabet, including the ʻokina?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Het Hawaïaanse alfabet telt 13 letters. (Bron: Wikipedia.)",
+      "explanation_en": "The Hawaiian alphabet has 13 letters. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr89",
+      "question_en": "How many grammatical cases does Finnish traditionally have?",
+      "question_nl": "Hoeveel naamvallen heeft het Fins?",
+      "answer": 15,
+      "unit": "naamvallen",
+      "category": "Taal",
+      "why_uncertain": "Grammatica’s hanteren verschillende indelingen.",
+      "source_url": "https://en.wikipedia.org/wiki/Finnish_language",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De traditionele grammatica van het Fins onderscheidt vijftien naamvallen.",
+      "herkomst": {
+        "catalog_id": "text-f86ffbb44fd78b7a",
+        "plekken": [
+          "library:1a41aae5-6719-5a18-a99f-fb36f1a0ff71",
+          "vragen/vragen_review_compleet.xlsx#Vragen!89"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciet totaal van vijftien naamvallen gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen expliciet totaal van vijftien naamvallen gevonden. (Bron: Wikipedia.)",
+      "explanation_en": "No explicit total of fifteen cases was found. (Source: Wikipedia.)"
+    }
+  ]
+}

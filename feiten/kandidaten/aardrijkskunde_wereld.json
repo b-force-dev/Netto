@@ -147,8 +147,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The arch has a span of 504 m (1,654 ft)\"",
-      "explanation_en": "Locals call the bridge the Coathanger because of its shape.",
-      "explanation_nl": "Inwoners noemen de brug de Kleerhanger vanwege zijn vorm.",
+      "explanation_en": "Locals call the bridge the Coathanger because of its shape. Some sources give 503 metres for the arch.",
+      "explanation_nl": "Inwoners noemen de brug de Kleerhanger vanwege zijn vorm. Sommige bronnen geven 503 meter voor de boog.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The arch has a span of 504 m (1,654 ft)",
@@ -495,12 +495,36 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Bekende plek, mooi voorstelbaar getal. Vraag heeft de eenheid.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn gezet onder Badwater Basin.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe diep onder zeeniveau ligt Badwater Basin in Death Valley, in meters?",
         "herschreven_op": "2026-12-15"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "vinson-hoogte",

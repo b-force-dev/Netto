@@ -1,0 +1,1126 @@
+{
+  "theme": "Geografie",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 6 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr1185",
+      "question_en": "How many kilometers long is the Meuse in the Netherlands approximately (rounded to the nearest ten)?",
+      "question_nl": "Hoeveel kilometer van de Maas ligt in Nederland?",
+      "answer": 250,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "De grensrivier en afzonderlijke riviertakken maken de afbakening lastig.",
+      "source_url": "https://www.rijkswaterstaat.nl/water/vaarwegenoverzicht/maas",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Van de ruim 900 km Maas ligt ongeveer 250 km in Nederland.",
+      "herkomst": {
+        "catalog_id": "text-dcde63d2d13bda57",
+        "plekken": [
+          "breinkrakers:bk-26",
+          "race:pool-032",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1107"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Rijkswaterstaat vermeldt 196 km voor de beschreven waterweg. (rijkswaterstaat.nl)",
+      "explanation_en": "Rijkswaterstaat lists 196 km for the waterway described. (rijkswaterstaat.nl)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Lengte: 196 km",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron geeft een ander traject zonder bevestiging van 250 km.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr273",
+      "question_en": "How many kilometres long is the Himalayan range?",
+      "question_nl": "Hoeveel kilometer lang is het Himalayagebergte?",
+      "answer": 2500,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "De hoogte van de bergen is bekender dan de lengte van de keten.",
+      "source_url": "http://web.archive.org/web/20260902043756/https://www.britannica.com/place/Himalayas",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Himalayas stretch uninterruptedly for about 1,550 miles (2,500 km) in Asia, forming a barrier between the Plateau of Tibet to the north and the alluvial plains of the Indian subcontinent to the south.",
+      "herkomst": {
+        "catalog_id": "text-dde9128435ad474a",
+        "plekken": [
+          "library:c668d0e3-92d1-5d96-b1cd-baf6766aef04",
+          "race:pool-044",
+          "vragen/vragen_review_compleet.xlsx#Vragen!271"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De Himalaya strekt zich over ongeveer 2.500 km uit. (Britannica)",
+      "explanation_en": "The Himalayas stretch for about 2,500 km. (Britannica)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "2,500 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr874",
+      "question_en": "How many countries share a land border with Angola, including its Cabinda exclave?",
+      "question_nl": "Hoeveel landen grenzen aan Angola, inclusief de exclave Cabinda?",
+      "answer": 4,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Cabinda ligt los van de rest van Angola.",
+      "source_url": "https://en.wikipedia.org/wiki/Angola",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Angola grenst aan Namibië, Zambia, Congo-Kinshasa en Congo-Brazzaville: vier landen.",
+      "herkomst": {
+        "catalog_id": "text-de41cd4a39a1f9e0",
+        "plekken": [
+          "connection:443fbcbb-248e-5f09-bb1a-119ec353f65e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!829"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (4) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (4) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciet totaal inclusief de exclave.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr267",
+      "question_en": "How many kilometres long is the Mississippi River?",
+      "question_nl": "Hoeveel kilometer lang is de Mississippi?",
+      "answer": 3766,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "De totale lengte hangt af van welke bovenloop je volgt.",
+      "source_url": "http://web.archive.org/web/20260831035541/https://www.britannica.com/place/Mississippi-River",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "It covers a total distance of 2,340 miles (3,766 km) from its source.",
+      "herkomst": {
+        "catalog_id": "text-dedd8095bda67781",
+        "plekken": [
+          "race:pool-175",
+          "vragen/vragen_review_compleet.xlsx#Vragen!265"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De Mississippi zelf is 3.766 km lang. (Britannica)",
+      "explanation_en": "The Mississippi itself is 3,766 km long. (Britannica)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "2,340 miles (3,766 km)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres is the Mississippi about?",
+          "question_nl": "Hoeveel kilometer lang is de Mississippi ongeveer?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr31",
+      "question_en": "How many kilometres long is Lake Baikal?",
+      "question_nl": "Hoeveel kilometer lang is het Baikalmeer?",
+      "answer": 636,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "Een smal meer kan bijzonder lang zijn.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Baikal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Baikalmeer is 636 kilometer lang.",
+      "herkomst": {
+        "catalog_id": "text-dfb8b40750305053",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!32"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "Het Baikalmeer is 636 km lang en 79 km breed. (Wikipedia)",
+      "explanation_en": "Lake Baikal is 636 km long and 79 km wide. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "636 km (395 mi) long",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres is Lake Baikal?",
+          "question_nl": "Hoeveel kilometer lang is het Baikalmeer ongeveer?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr285",
+      "question_en": "How many countries does South America have?",
+      "question_nl": "Hoeveel landen telt Zuid-Amerika?",
+      "answer": 12,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Afhankelijke gebieden zijn geen zelfstandige landen.",
+      "source_url": "http://web.archive.org/web/20260825100414/https://www.britannica.com/place/South-America",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "South America is the world's fourth-largest continent, comprising 12 countries: Argentina, Bolivia, Brazil, Chile, Colombia, Ecuador, French Guiana, Guyana, Paraguay, Peru, Suriname, Uruguay, and Venezuela.",
+      "herkomst": {
+        "catalog_id": "text-dfcdb31befe76c46",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!282"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "Zuid-Amerika telt twaalf landen. (Britannica)",
+      "explanation_en": "South America has twelve countries. (Britannica)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12 countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het aantal landen per werelddeel is een schoolfeit. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr891",
+      "question_en": "How many countries share a land border with Kenya?",
+      "question_nl": "Hoeveel landen grenzen aan Kenia?",
+      "answer": 5,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De grenzen van Kenia lopen deels door meren.",
+      "source_url": "https://en.wikipedia.org/wiki/Kenya",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Kenia grenst aan Ethiopië, Somalië, Tanzania, Oeganda en Zuid-Soedan.",
+      "herkomst": {
+        "catalog_id": "text-e4099238e79577c5",
+        "plekken": [
+          "library:a06751f3-e72a-5a38-a61c-7cad46485d28",
+          "vragen/vragen_review_compleet.xlsx#Vragen!846"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (5) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (5) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal voor Kenia.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr289",
+      "question_en": "What is the maximum depth of Lake Victoria in metres?",
+      "question_nl": "Hoeveel meter diep is het Victoriameer op zijn diepste punt?",
+      "answer": 81,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "Ondanks de grote oppervlakte is het meer vrij ondiep.",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Victoria",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het diepste punt ligt op ongeveer 84 meter.",
+      "herkomst": {
+        "catalog_id": "text-e48528fdbee4998f",
+        "plekken": [
+          "race:pool-147",
+          "vragen/vragen_review_compleet.xlsx#Vragen!286"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De tabel vermeldt een maximale diepte van 81 meter. (Wikipedia)",
+      "explanation_en": "The table lists a maximum depth of 81 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Max. depth 81 m",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron vermeldt 81 in plaats van 84 meter.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many meters deep is Lake Victoria at the deepest point about?",
+          "question_nl": "Hoeveel meter diep is het Victoriameer op het diepste punt ongeveer?",
+          "answer": 84
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr291",
+      "question_en": "How many people lived in Vatican City in 2014?",
+      "question_nl": "Hoeveel inwoners had Vaticaanstad in 2014?",
+      "answer": 800,
+      "unit": "inwoners",
+      "category": "Geografie",
+      "why_uncertain": "Inwoners en staatsburgers vormen verschillende groepen.",
+      "source_url": "https://2009-2017.state.gov/documents/organization/222700.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het State Department-rapport uit 2014 beschrijft de bevolking als ongeveer 800 inwoners.",
+      "herkomst": {
+        "catalog_id": "text-e69a5366ea96be17",
+        "plekken": [
+          "breinkrakers:bk-168",
+          "breinkrakers:bk-169",
+          "breinkrakers:bk-171",
+          "race:pool-011",
+          "vragen/vragen_review_compleet.xlsx#Vragen!288"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (800) is voor deze vraag niet bevestigd. (2009-2017.state.gov)",
+      "explanation_en": "The proposed answer (800) could not be verified for this question. (2009-2017.state.gov)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Pdf onbereikbaar en te ronde onbevestigde schatting.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr931",
+      "question_en": "How many metres high is K2?",
+      "question_nl": "Hoeveel meter hoog is de K2?",
+      "answer": 8611,
+      "unit": "meter",
+      "category": "Geografie",
+      "why_uncertain": "De tweede berg ter wereld is bijna even hoog als de eerste.",
+      "source_url": "https://en.wikipedia.org/wiki/K2",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De K2 meet 8611 meter.",
+      "herkomst": {
+        "catalog_id": "text-e82831d9c48b336f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!886"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "explanation_nl": "De K2 is met 8.611 meter de op een na hoogste berg ter wereld. (Wikipedia)",
+      "explanation_en": "At 8,611 metres, K2 is the world's second-highest mountain. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Elevation 8,611 [ a ] m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "dubbel met aardrijkskunde_wereld.json/k2-hoogte",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "",
+          "question_nl": "Hoeveel meter hoog is de K2?"
+        }
+      }
+    },
+    {
+      "id": "oud-nr950",
+      "question_en": "What was Mexico's population in thousands in 2025?",
+      "question_nl": "Hoeveel duizend inwoners had Mexico in 2025?",
+      "answer": 131947,
+      "unit": "duizend inwoners",
+      "category": "Geografie",
+      "why_uncertain": "De enorme hoofdstad is maar een deel van de bevolking.",
+      "source_url": "https://www.inegi.org.mx/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "INEGI publiceert het Mexicaanse inwonertal; rond de 130 miljoen.",
+      "herkomst": {
+        "catalog_id": "text-e83943bae1e6dd88",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!902"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De VN geeft voor 2025 een schatting van 131.947 duizend inwoners. (data.un.org)",
+      "explanation_en": "The UN estimates 131,947 thousand residents for 2025. (data.un.org)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Population (000, 2025) 131 947",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Jaar en eenheid van de beschikbare VN-tabel gebruikt.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://data.un.org/legacy/en/iso/mx.html",
+        "oud": {
+          "question_en": "How many million inhabitants has Mexico (2024, rounded to the nearest hundred)?",
+          "question_nl": "Hoeveel miljoen inwoners heeft Mexico?",
+          "answer": 130
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr904",
+      "question_en": "How many countries share a land border with Russia?",
+      "question_nl": "Met hoeveel landen deelt Rusland een landgrens?",
+      "answer": 14,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De Russische exclave Kaliningrad voegt buurlanden toe.",
+      "source_url": "https://nl.wikipedia.org/wiki/Rusland",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In de Westerse cultuur deed de profane cultuur haar invloed al gelden sinds de renaissance in de 14e eeuw, maar in Rusland pas in de 17e eeuw.",
+      "herkomst": {
+        "catalog_id": "text-e9bad2fc7ef17792",
+        "plekken": [
+          "breinkrakers:bk-95",
+          "vragen/vragen_review_compleet.xlsx#Vragen!859"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Rusland deelt landgrenzen met veertien landen, inclusief de grenzen van Kaliningrad. (Wikipedia)",
+      "explanation_en": "Russia shares land borders with fourteen countries, including those bordering Kaliningrad. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "veertien landen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De Russische buurlanden moet je opnoemen. Alle landgrenzen bedoeld, ook die van Kaliningrad.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many countries border on Russia (mainland excluding overseas)?",
+          "question_nl": "Hoeveel landen grenzen aan Rusland (vasteland excl. overzeese)?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr905",
+      "question_en": "How many countries border on Sudan?",
+      "question_nl": "Hoeveel landen grenzen aan Soedan?",
+      "answer": 7,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De onafhankelijkheid van Zuid-Soedan veranderde de kaart.",
+      "source_url": "https://nl.wikipedia.org/wiki/Soedan",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Vooral de bevolking in de regio Khartoem nam toe, het aantal inwoners van die regio werd in 2006 geschat op rond de 7 miljoen mensen, onder wie 2 miljoen vluchtelingen uit het door oorlog getroffen zuiden van Soedan.",
+      "herkomst": {
+        "catalog_id": "text-e9d6e2ac2a277396",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!860"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (7) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (7) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal voor Soedan.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr985",
+      "question_en": "How many square kilometres does the Caspian Sea, the world's largest inland body of water, cover?",
+      "question_nl": "Hoeveel vierkante kilometer beslaat de Kaspische Zee, het grootste binnenwater ter wereld?",
+      "answer": 371000,
+      "unit": "km²",
+      "category": "Geografie",
+      "why_uncertain": "De naam zee verhult dat dit een afgesloten water is.",
+      "source_url": "https://en.wikipedia.org/wiki/Caspian_Sea",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Kaspische Zee beslaat ongeveer 371.000 vierkante kilometer.",
+      "herkomst": {
+        "catalog_id": "text-eba7efd9f02f5a8a",
+        "plekken": [
+          "breinkrakers:bk-191",
+          "vragen/vragen_review_compleet.xlsx#Vragen!935"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "explanation_nl": "De Kaspische Zee beslaat 371.000 km² zonder de zoute lagune. (Wikipedia)",
+      "explanation_en": "The Caspian Sea covers 371,000 km² excluding the saline lagoon. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "surface area of 371,000 km 2",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Oude vraag vroeg naar een naam in plaats van een getal.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "",
+          "question_nl": "Wat is het grootste binnenlandse waterlichaam ter wereld naar oppervlakte?",
+          "answer": 371000
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr406",
+      "question_en": "How many millimeters a year does Mount Everest grow on average?",
+      "question_nl": "Hoeveel millimeter per jaar groeit de Mount Everest gemiddeld?",
+      "answer": 4,
+      "unit": "millimeter",
+      "category": "Geografie",
+      "why_uncertain": "Tektonische opheffing en erosie werken elkaar tegen.",
+      "source_url": "https://en.wikipedia.org/wiki/Mount_Everest",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De opheffing wordt geschat op enkele millimeters per jaar; het exacte getal verschilt per meting. De oude bron ging over immaterieel erfgoed.",
+      "herkomst": {
+        "catalog_id": "text-ebb5b4ad7fd83f5c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!400"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "De geschatte stijging is 2 mm per jaar. (Wikipedia)",
+      "explanation_en": "The estimated rise is 2 mm per year. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "about 2 mm per year",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron noemt een andere, te ronde schatting.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr876",
+      "question_en": "How many countries share a land border with Bolivia?",
+      "question_nl": "Hoeveel landen grenzen aan Bolivia?",
+      "answer": 5,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Bolivia ligt volledig ingesloten tussen andere landen.",
+      "source_url": "https://en.wikipedia.org/wiki/Bolivia",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bolivia grenst aan Brazilië, Paraguay, Argentinië, Chili en Peru.",
+      "herkomst": {
+        "catalog_id": "text-eda9aadf0cfe136c",
+        "plekken": [
+          "library:14de69f0-9894-5f63-b0f4-7f610af18309",
+          "vragen/vragen_review_compleet.xlsx#Vragen!831"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (5) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (5) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal voor Bolivia.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr866",
+      "question_en": "How many kilometres long is the Zambezi River in Africa?",
+      "question_nl": "Hoeveel kilometer lang is de Afrikaanse rivier de Zambezi?",
+      "answer": 2574,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "De rivier maakt een grote boog door zuidelijk Afrika.",
+      "source_url": "https://en.wikipedia.org/wiki/Zambezi",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Zambezi is 2574 kilometer lang.",
+      "herkomst": {
+        "catalog_id": "text-edfc5716c974737e",
+        "plekken": [
+          "race:pool-096",
+          "vragen/vragen_review_compleet.xlsx#Vragen!822"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De Zambezi is 2.574 km lang. (Wikipedia)",
+      "explanation_en": "The Zambezi is 2,574 km long. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Length 2,574 km",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De loop van de Zambezi is onvoldoende bekend voor een zinvolle schatting. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres long is the Zambezir River approximately (finished in thousands of km)?",
+          "question_nl": "Hoeveel kilometer lang is de Zambezi?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr896",
+      "question_en": "How many countries share a land border with Niger?",
+      "question_nl": "Hoeveel landen grenzen aan Niger?",
+      "answer": 7,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Zelfs in de dunbevolkte Sahara komen veel grenzen samen.",
+      "source_url": "https://en.wikipedia.org/wiki/Niger",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Niger grenst aan Algerije, Libië, Tsjaad, Nigeria, Benin, Burkina Faso en Mali.",
+      "herkomst": {
+        "catalog_id": "text-f1386c022deacc44",
+        "plekken": [
+          "library:982b8cb9-943e-56f8-a1e8-ea0c9d944655",
+          "vragen/vragen_review_compleet.xlsx#Vragen!851"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Niger grenst aan zeven landen. (Wikipedia)",
+      "explanation_en": "Niger borders seven countries. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Niger borders seven countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De buurlanden van Niger zijn een topografietoets. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr858",
+      "question_en": "How many kilometers long is the Great Wall of China about?",
+      "question_nl": "Hoeveel kilometer lang is de Grote Muur van China ongeveer?",
+      "answer": 21196,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "De muur bestaat uit veel meer dan één doorlopende lijn.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Chinese onderzoek uit 2012 kwam uit op 21.196 kilometer.",
+      "herkomst": {
+        "catalog_id": "text-f18ffc00f18b03ff",
+        "plekken": [
+          "breinkrakers:bk-111",
+          "breinkrakers:bk-112",
+          "breinkrakers:bk-150",
+          "breinkrakers:bk-70",
+          "vragen/vragen_review_compleet.xlsx#Vragen!816"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De totale lengte van de verschillende delen is 21.196,18 km. (Wikipedia)",
+      "explanation_en": "The sections have a combined length of 21,196.18 km. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "21,196.18 km",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "dubbel met aardrijkskunde_europa.json/chinese-muur-lengte",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr927",
+      "question_en": "Across how many countries does UNESCO’s Struve Geodetic Arc World Heritage site extend?",
+      "question_nl": "Over hoeveel landen strekt de UNESCO-werelderfgoedlocatie Struveboog zich uit?",
+      "answer": 10,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Het traject van deze historische meetketen is weinig bekend.",
+      "source_url": "https://whc.unesco.org/en/list/1187/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Struveboog verbindt 34 meetpunten in tien landen.",
+      "herkomst": {
+        "catalog_id": "text-f3347e90c9133521",
+        "plekken": [
+          "connection:d55cd3b1-e5a5-53ff-a268-343c6673dd78",
+          "vragen/vragen_review_compleet.xlsx#Vragen!882"
+        ],
+        "in_spel": true
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De meetketen loopt door tien landen van Noorwegen tot de Zwarte Zee. (whc.unesco.org)",
+      "explanation_en": "The survey chain runs through ten countries from Norway to the Black Sea. (whc.unesco.org)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "through 10 countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te specialistisch en weinig herkenbaar.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr566",
+      "question_en": "How many sovereign countries make up Central America?",
+      "question_nl": "Hoeveel onafhankelijke landen vormen Centraal-Amerika?",
+      "answer": 7,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De precieze noordgrens bepaalt de telling.",
+      "source_url": "https://en.wikipedia.org/wiki/Central_America",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Centraal-Amerika omvat Belize, Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua en Panama: zeven landen.",
+      "herkomst": {
+        "catalog_id": "text-f515eae997698564",
+        "plekken": [
+          "library:bb906ca1-45e6-57e6-9475-d860bc6b7dfd",
+          "vragen/vragen_review_compleet.xlsx#Vragen!557"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Centraal-Amerika omvat zeven landen. (Wikipedia)",
+      "explanation_en": "Central America comprises seven countries. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven countries",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_04_geografie.json/oud-nr924",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr281",
+      "question_en": "How many countries are on the Adriatic?",
+      "question_nl": "Hoeveel landen liggen aan de Adriatische Zee?",
+      "answer": 6,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Korte stukken kust aan de Balkan zijn makkelijk te missen.",
+      "source_url": "https://en.wikipedia.org/wiki/Adriatic_Sea",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Aan de Adriatische Zee liggen Italië, Slovenië, Kroatië, Bosnië en Herzegovina, Montenegro en Albanië.",
+      "herkomst": {
+        "catalog_id": "text-f573717066911022",
+        "plekken": [
+          "race:pool-267",
+          "vragen/vragen_review_compleet.xlsx#Vragen!279"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (6) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (6) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal voor de Adriatische Zee.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr945",
+      "question_en": "What was Argentina's population in thousands in 2025?",
+      "question_nl": "Hoeveel duizend inwoners had Argentinië in 2025?",
+      "answer": 45851,
+      "unit": "duizend inwoners",
+      "category": "Geografie",
+      "why_uncertain": "Grote delen van Patagonië zijn dunbevolkt.",
+      "source_url": "https://data.un.org/en/iso/AR.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "UNData geeft 45.851 duizend inwoners voor 2025: afgerond 46 miljoen.",
+      "herkomst": {
+        "catalog_id": "text-f5a40b78a01ef8d3",
+        "plekken": [
+          "library:3519f698-9d7a-5d7e-ae5c-b8ed4ba84c5b",
+          "race:pool-167",
+          "vragen/vragen_review_compleet.xlsx#Vragen!897"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De VN schat de bevolking in 2025 op 45.851 duizend. (data.un.org)",
+      "explanation_en": "The UN estimates a 2025 population of 45,851 thousand. (data.un.org)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Population (000, 2025) 45 851",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Volledige bronwaarde in duizenden gebruikt.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://data.un.org/legacy/en/iso/ar.html",
+        "oud": {
+          "question_en": "How many million people lived in Argentina in 2025?",
+          "question_nl": "Hoeveel miljoen inwoners had Argentinië in 2025?",
+          "answer": 46
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr897",
+      "question_en": "How many countries share a land border with Nigeria?",
+      "question_nl": "Hoeveel landen grenzen aan Nigeria?",
+      "answer": 4,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Het Tsjaadmeer maakt een deel van de grens moeilijk zichtbaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Nigeria",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Nigeria grenst aan Benin, Niger, Tsjaad en Kameroen: vier landen.",
+      "herkomst": {
+        "catalog_id": "text-f769d47c4feaeaff",
+        "plekken": [
+          "connection:00631b55-2af6-5f17-8c0b-01de2932e9f2",
+          "vragen/vragen_review_compleet.xlsx#Vragen!852"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (4) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (4) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal voor Nigeria.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr912",
+      "question_en": "How many countries border the Mediterranean?",
+      "question_nl": "Hoeveel landen grenzen aan de Middellandse Zee?",
+      "answer": 22,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Ook eilanden kunnen een Middellandse Zeekust hebben.",
+      "source_url": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De telling komt op 21 of 22, afhankelijk van of Palestina wordt meegeteld.",
+      "herkomst": {
+        "catalog_id": "text-f9fbcec8ec363560",
+        "plekken": [
+          "race:pool-159",
+          "vragen/vragen_review_compleet.xlsx#Vragen!867"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (22) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (22) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_05_geografie.json/oud-nr919",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr976",
+      "question_en": "How many million square kilometres does the Amazon rainforest cover?",
+      "question_nl": "Hoeveel miljoen vierkante kilometer beslaat het Amazoneregenwoud?",
+      "answer": 7,
+      "unit": "miljoen km²",
+      "category": "Geografie",
+      "why_uncertain": "Het regenwoud en het stroomgebied beslaan verschillende oppervlakten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Amazoneregenwoud",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het heeft een oppervlakte van 6,7 miljoen km² en is verspreid over negen landen: Brazilië (60%), Peru (13%), Colombia (9%), Venezuela (5%), Bolivia (5%), Guyana (3%), Suriname (2%), Ecuador (1,5%) en Frans-Guyana (1,5%).",
+      "herkomst": {
+        "catalog_id": "text-fa58490eebd6ca19",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!926"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De opgegeven oppervlakte is 6,7 miljoen km². (Wikipedia)",
+      "explanation_en": "The reported area is 6.7 million km². (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "6,7 miljoen km²",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Decimaal afgerond in de gevraagde eenheid.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many square kilometres does the Amazon rainforest cover (rounded in millions of km2)?",
+          "question_nl": "Hoeveel miljoen vierkante kilometer beslaat het Amazoneregenwoud?",
+          "answer": 6
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr836",
+      "question_en": "How many African countries are on the Red Sea?",
+      "question_nl": "Hoeveel Afrikaanse landen liggen aan de Rode Zee?",
+      "answer": 4,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "De grens tussen de Rode Zee en de Golf van Aden beïnvloedt de telling.",
+      "source_url": "https://en.wikipedia.org/wiki/Red_Sea",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Egypte, Soedan, Eritrea en Djibouti. De oude telling van zes rekende Saoedi-Arabie en Jemen mee, en dat zijn geen Afrikaanse landen.",
+      "herkomst": {
+        "catalog_id": "text-fa8b4c803e19828d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!800"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was 6. Egypte, Soedan, Eritrea en Djibouti. De oude telling van zes rekende Saoedi-Arabie en Jemen mee, en dat zijn geen Afrikaanse landen."
+      },
+      "explanation_nl": "Het opgegeven antwoord (4) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (4) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen apart totaal voor de Afrikaanse kust.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr1241",
+      "question_en": "How many universities of the UdK-tier belong to the classic Dutch top-3 (Leiden, Utrecht, Groningen)?",
+      "question_nl": "Hoeveel universiteiten van de UdK-tier behoren tot de klassieke Nederlandse top-3 (Leiden, Utrecht, Groningen)?",
+      "answer": 3,
+      "unit": "universiteiten",
+      "category": "Geografie",
+      "why_uncertain": "De term UdK is hier niet gedefinieerd.",
+      "source_url": "https://nl.wikipedia.org/wiki/Groningen_%28stad%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Feenstra (2009), Geschiedenis van Groningen / 3: Nieuwste tijd tot heden.",
+      "herkomst": {
+        "catalog_id": "text-fcfc9715a582531c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1151"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (3) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (3) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het antwoord staat al in de vraag en de categorie is onduidelijk.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr271",
+      "question_en": "How many kilometres of passages did the US cave system Mammoth Cave have in 2022?",
+      "question_nl": "Hoeveel kilometer aan gangen telde het Amerikaanse grottenstelsel Mammoth Cave in 2022?",
+      "answer": 685,
+      "unit": "kilometer",
+      "category": "Geografie",
+      "why_uncertain": "Het gangenstelsel bestaat uit veel vertakkingen op meerdere niveaus.",
+      "source_url": "https://www.nps.gov/maca/learn/management/statistics.htm",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De National Park Service vermeldt 426 mijl, ongeveer 685 kilometer aan gekarteerde gangen.",
+      "herkomst": {
+        "catalog_id": "text-fdab06c9a65bef2b",
+        "plekken": [
+          "breinkrakers:bk-160",
+          "library:4ebdf3e9-2727-59a3-81b7-33c797b6a9ba",
+          "race:pool-091",
+          "vragen/vragen_review_compleet.xlsx#Vragen!269"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De in 2022 bijgewerkte parkpagina vermeldt 685 km aan gangen. (nps.gov)",
+      "explanation_en": "The park page updated in 2022 lists 685 km of passages. (nps.gov)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "426 miles (685 kilometers)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron is bijgewerkt in 2022 en bevestigt geen telling voor 2024.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres of mapped passages did Mammoth Cave have in 2024?",
+          "question_nl": "Hoeveel kilometer gekarteerde gangen had Mammoth Cave in 2024?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr1268",
+      "question_en": "How many countries does Oceania have approximately (in dozens of rounded)?",
+      "question_nl": "Hoeveel landen telt Oceanië?",
+      "answer": 14,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Oceanië omvat veel afhankelijke eilandgebieden.",
+      "source_url": "https://en.wikipedia.org/wiki/Oceania",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Veertien onafhankelijke landen; de telling hangt af van welke gebieden je meerekent.",
+      "herkomst": {
+        "catalog_id": "text-fdb9a7228796b4e6",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1176"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (14) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (14) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciet totaal van veertien gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr36",
+      "question_en": "In what year was Antarctica first observed by an expedition?",
+      "question_nl": "In welk jaar werd Antarctica voor het eerst waargenomen door een expeditie?",
+      "answer": 1820,
+      "unit": "jaar",
+      "category": "Geografie",
+      "why_uncertain": "Zeevaarders zagen het ijs lang voordat ze op het continent landden.",
+      "source_url": "https://nl.wikipedia.org/wiki/Antarctica",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Geschiedenis\n\nHoewel er al veel eerder vermoedens bestonden over een zuidelijk continent, werd Antarctica pas in 1820 \"ontdekt\".",
+      "herkomst": {
+        "catalog_id": "text-fde9224d05868da7",
+        "plekken": [
+          "race:pool-055",
+          "vragen/vragen_review_compleet.xlsx#Vragen!37"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De eerste waarschijnlijke waarneming was tijdens een Russische expeditie in 1820. (Wikipedia)",
+      "explanation_en": "The first likely sighting was during a Russian expedition in 1820. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "probably first seen in 1820",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Antarctica",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr968",
+      "question_en": "How many territories does Australia have besides the states?",
+      "question_nl": "Hoeveel territoria heeft Australië naast de staten?",
+      "answer": 2,
+      "unit": "territoria",
+      "category": "Geografie",
+      "why_uncertain": "Externe territoria hebben een andere bestuursvorm.",
+      "source_url": "https://www.australia.gov.au/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Noordelijk Territorium en het Australisch Hoofdstedelijk Territorium; met de externe territoria erbij zijn het er meer.",
+      "herkomst": {
+        "catalog_id": "text-fe076fca006815db",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!919"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Twee territoria hebben zelfbestuur en dat is geen totaal van alle territoria. (Wikipedia)",
+      "explanation_en": "Two territories have self-government, which does not give a total for all territories. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "two self-governing territory governments",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Twee slaat alleen op zelfbesturende gebieden.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/States_and_territories_of_Australia"
+      }
+    },
+    {
+      "id": "oud-nr898",
+      "question_en": "How many countries share a land border with Uganda?",
+      "question_nl": "Hoeveel landen grenzen aan Oeganda?",
+      "answer": 5,
+      "unit": "landen",
+      "category": "Geografie",
+      "why_uncertain": "Grenzen door meren zijn op kaarten lastig te volgen.",
+      "source_url": "https://en.wikipedia.org/wiki/Uganda",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Oeganda grenst aan Zuid-Soedan, Kenia, Tanzania, Rwanda en Congo-Kinshasa.",
+      "herkomst": {
+        "catalog_id": "text-feb7481843d21b97",
+        "plekken": [
+          "library:486d1936-d837-59ca-a95a-171832040630",
+          "vragen/vragen_review_compleet.xlsx#Vragen!853"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Het opgegeven antwoord (5) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (5) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal voor Oeganda.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr969",
+      "question_en": "How many standard time zones does mainland Australia have?",
+      "question_nl": "Hoeveel standaardtijdzones heeft het Australische vasteland?",
+      "answer": 3,
+      "unit": "tijdzones",
+      "category": "Geografie",
+      "why_uncertain": "Zomertijd geldt niet in alle deelstaten.",
+      "source_url": "https://www.australia.gov.au/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Australie kent drie tijdzones.",
+      "herkomst": {
+        "catalog_id": "text-fec27af1dbafa5f0",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!920"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De drie standaardtijdzones kunnen tijdens de zomertijd vijf verschillende kloktijden opleveren. (Wikipedia)",
+      "explanation_en": "The three standard time zones can produce five different clock times during daylight saving. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three standard time zones",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Een klein aantal standaardtijdzones is een bestuurlijke afspraak. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Time_in_Australia",
+        "oud": {
+          "question_en": "How many time zones does Australia have?",
+          "question_nl": "Hoeveel tijdzones heeft Australië?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    }
+  ]
+}

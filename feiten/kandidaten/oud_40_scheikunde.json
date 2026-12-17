@@ -1,0 +1,838 @@
+{
+  "theme": "Scheikunde",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 40 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr466",
+      "question_en": "How many different chemical elements are in carbon dioxide, CO₂?",
+      "question_nl": "Hoeveel verschillende chemische elementen bevat koolstofdioxide, CO₂?",
+      "answer": 2,
+      "unit": "elementen",
+      "category": "Scheikunde",
+      "why_uncertain": "Een index in een formule telt atomen.",
+      "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/Carbon-dioxide",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "CO₂ bevat koolstof en zuurstof: twee elementen.",
+      "herkomst": {
+        "catalog_id": "text-861c938a49db6b7e",
+        "plekken": [
+          "connection:be252eeb-0a1f-5449-867e-448f6ffb7d3d",
+          "vragen/vragen_review_compleet.xlsx#Vragen!457"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De formule geeft de oplossing weg zonder het totaal letterlijk te vermelden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De formule geeft de oplossing weg zonder het totaal letterlijk te vermelden. (Bron: pubchem.ncbi.nlm.nih.gov.)",
+      "explanation_en": "The formula gives the answer away without stating the total. (Source: pubchem.ncbi.nlm.nih.gov.)"
+    },
+    {
+      "id": "oud-nr1521",
+      "question_en": "What is the atomic number of sulphur?",
+      "question_nl": "Wat is het atoomnummer van zwavel?",
+      "answer": 16,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool S verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Sulfur",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zwavel (S) heeft atoomnummer 16.",
+      "herkomst": {
+        "catalog_id": "text-8760d78243a7026a",
+        "plekken": [
+          "library:e9d60c4e-0197-5c2d-b1dc-e344fd408f40",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1464"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 16",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool S verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Zwavel (S) heeft atoomnummer 16. (Bron: Wikipedia.)",
+      "explanation_en": "Sulphur (S) has atomic number 16. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1326",
+      "question_en": "How many neutrons are in a carbon-14 nucleus?",
+      "question_nl": "Hoeveel neutronen heeft de kern van koolstof-14?",
+      "answer": 8,
+      "unit": "neutronen",
+      "category": "Scheikunde",
+      "why_uncertain": "Het massagetal omvat ook de protonen.",
+      "source_url": "https://en.wikipedia.org/wiki/Carbon-14",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Koolstof-14 bevat acht neutronen en zes protonen.",
+      "herkomst": {
+        "catalog_id": "text-8ce97f346c22963f",
+        "plekken": [
+          "library:84872707-2389-5c5c-be88-9b07b9669211",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1232"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Neutrons ( N ) 8",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Gangbare isotopennotatie gebruikt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel neutronen bevat een koolstof-veertienkern?",
+          "question_en": "How many neutrons does a carbon-fourteen nucleus contain?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Koolstof-14 bevat acht neutronen en zes protonen. (Bron: Wikipedia.)",
+      "explanation_en": "Carbon-14 has eight neutrons and six protons. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr471",
+      "question_en": "How many periods does the modern periodic table have?",
+      "question_nl": "Hoeveel perioden heeft het moderne periodiek systeem?",
+      "answer": 7,
+      "unit": "perioden",
+      "category": "Scheikunde",
+      "why_uncertain": "De twee losse rijen onderaan lijken extra perioden.",
+      "source_url": "https://nl.wikipedia.org/wiki/Periode_(scheikunde)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De zeven perioden zijn de horizontale rijen.",
+      "herkomst": {
+        "catalog_id": "text-8f1c92fd5a71e7e3",
+        "plekken": [
+          "race:pool-242",
+          "vragen/vragen_review_compleet.xlsx#Vragen!462"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "zeven perioden",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De twee losse rijen onderaan lijken extra perioden.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "De zeven perioden zijn de horizontale rijen. (Bron: Wikipedia.)",
+      "explanation_en": "The seven periods are the horizontal rows. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr473",
+      "question_en": "How many protons does a neutral uranium atom have?",
+      "question_nl": "Hoeveel protonen heeft een neutraal uraniumatoom?",
+      "answer": 92,
+      "unit": "protonen",
+      "category": "Scheikunde",
+      "why_uncertain": "Uranium is vooral bekend van zijn massagetallen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Uranium",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Atoomnummer 92 betekent dat de kern 92 protonen bevat.",
+      "herkomst": {
+        "catalog_id": "text-932145ae19dfc11f",
+        "plekken": [
+          "breinkrakers:bk-107",
+          "breinkrakers:bk-64",
+          "breinkrakers:bk-65",
+          "breinkrakers:bk-78",
+          "race:pool-049",
+          "vragen/vragen_review_compleet.xlsx#Vragen!464"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Atoomnummer 92",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Engelse woordvolgorde verbeterd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel protonen heeft een neutraal atoom van uranium?",
+          "question_en": "How many protons has a neutral atom of uranium?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Atoomnummer 92 betekent dat de kern 92 protonen bevat. (Bron: Wikipedia.)",
+      "explanation_en": "Atomic number 92 means the nucleus has 92 protons. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1322",
+      "question_en": "How many electron pairs does a nitrogen atom share in the molecule N2?",
+      "question_nl": "Hoeveel elektronenparen deelt een stikstofatoom in het molecuul N₂?",
+      "answer": 3,
+      "unit": "elektronenparen",
+      "category": "Scheikunde",
+      "why_uncertain": "Het aantal elektronen is dubbel zo groot als het aantal paren.",
+      "source_url": "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bestaande bron opgehaald; het antwoord staat op de pagina.",
+      "herkomst": {
+        "catalog_id": "text-94ecb51f42bd8a3d",
+        "plekken": [
+          "breinkrakers:bk-5",
+          "breinkrakers:bk-52",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1229"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het aantal gedeelde paren in N₂ is niet letterlijk bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het aantal gedeelde paren in N₂ is niet letterlijk bevestigd. (Bron: openstax.org.)",
+      "explanation_en": "The number of shared pairs in N₂ could not be verified explicitly. (Source: openstax.org.)"
+    },
+    {
+      "id": "oud-nr1329",
+      "question_en": "What is the atomic number of oxygen?",
+      "question_nl": "Wat is het atoomnummer van zuurstof?",
+      "answer": 8,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool O verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Oxygen",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zuurstof (O) heeft atoomnummer 8.",
+      "herkomst": {
+        "catalog_id": "text-9a3aacaeedb4ca74",
+        "plekken": [
+          "library:6c044c87-8524-554d-a8bf-8d67b79af569",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1235"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 8",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool O verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Zuurstof (O) heeft atoomnummer 8. (Bron: Wikipedia.)",
+      "explanation_en": "Oxygen (O) has atomic number 8. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr461",
+      "question_en": "How many elements were in the periodic table at the end of 2025?",
+      "question_nl": "Hoeveel elementen telde het periodiek systeem eind 2025?",
+      "answer": 118,
+      "unit": "elementen",
+      "category": "Scheikunde",
+      "why_uncertain": "De onderste rijen lijken apart te staan.",
+      "source_url": "https://nl.wikipedia.org/wiki/Periodiek_systeem",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De tabel eindigt bij element 118.",
+      "herkomst": {
+        "catalog_id": "text-9c839abd21507d1f",
+        "plekken": [
+          "library:4197c12d-fb59-5849-be0d-7979e637cb79",
+          "vragen/vragen_review_compleet.xlsx#Vragen!452"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "tot en met 118 ( oganesson )",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_37_overig.json/oud-1ff66877748a45ce",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De tabel eindigt bij element 118. (Bron: Wikipedia.)",
+      "explanation_en": "The table ends at element 118. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr474",
+      "question_en": "How many protons does a neutral tungsten atom have?",
+      "question_nl": "Hoeveel protonen heeft een neutraal wolfraamatoom?",
+      "answer": 74,
+      "unit": "protonen",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool W verraadt het aantal protonen niet.",
+      "source_url": "https://www.rsc.org/periodic-table/element/74/tungsten",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Wolfraam heeft atoomnummer 74 en dus 74 protonen.",
+      "herkomst": {
+        "catalog_id": "text-a507b7497489f7b6",
+        "plekken": [
+          "race:pool-172",
+          "vragen/vragen_review_compleet.xlsx#Vragen!465"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 74",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Engelse woordvolgorde verbeterd.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Tungsten",
+        "oud": {
+          "question_nl": "Hoeveel protonen heeft een neutraal atoom van wolfraam?",
+          "question_en": "How many protons has a neutral atom of tungsten?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Wolfraam heeft atoomnummer 74 en dus 74 protonen. (Bron: Wikipedia.)",
+      "explanation_en": "Tungsten has atomic number 74 and thus 74 protons. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1328",
+      "question_en": "What is the atomic number of carbon?",
+      "question_nl": "Wat is het atoomnummer van koolstof?",
+      "answer": 6,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool C verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Carbon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Koolstof (C) heeft atoomnummer 6.",
+      "herkomst": {
+        "catalog_id": "text-a7320e11341ae1b5",
+        "plekken": [
+          "library:989c84e9-8a85-530a-b339-1d2926b6b7f4",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1234"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 6",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool C verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Koolstof (C) heeft atoomnummer 6. (Bron: Wikipedia.)",
+      "explanation_en": "Carbon (C) has atomic number 6. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr475",
+      "question_en": "What is the atomic number of iron?",
+      "question_nl": "Wat is het atoomnummer van ijzer?",
+      "answer": 26,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Fe verraadt de plaats in de tabel niet.",
+      "source_url": "https://nl.wikipedia.org/wiki/IJzer_%28element%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "IJzer (Fe) heeft atoomnummer 26.",
+      "herkomst": {
+        "catalog_id": "text-a8e061222d0147b1",
+        "plekken": [
+          "breinkrakers:bk-189",
+          "race:pool-096",
+          "vragen/vragen_review_compleet.xlsx#Vragen!466"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Atoomnummer 26",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Fe verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "IJzer (Fe) heeft atoomnummer 26. (Bron: Wikipedia.)",
+      "explanation_en": "Iron (Fe) has atomic number 26. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr462",
+      "question_en": "How many electrons do two atoms share in a single covalent bond?",
+      "question_nl": "Hoeveel elektronen delen twee atomen in een enkelvoudige covalente binding?",
+      "answer": 2,
+      "unit": "elektronen",
+      "category": "Scheikunde",
+      "why_uncertain": "Een binding bestaat uit een paar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Covalente_binding",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Twee atomen delen bij een enkelvoudige binding twee elektronen.",
+      "herkomst": {
+        "catalog_id": "text-ad9b9d7395178b43",
+        "plekken": [
+          "breinkrakers:bk-1",
+          "race:pool-218",
+          "vragen/vragen_review_compleet.xlsx#Vragen!453"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "two electrons",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De atomen delen de elektronen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Single_bond",
+        "oud": {
+          "question_nl": "Hoeveel elektronen deelt een enkelvoudige covalente binding?",
+          "question_en": "How many electrons does a single covalent bond share?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Twee atomen delen bij een enkelvoudige binding twee elektronen. (Bron: Wikipedia.)",
+      "explanation_en": "Two atoms share two electrons in a single bond. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1515",
+      "question_en": "What is the atomic number of lead?",
+      "question_nl": "Wat is het atoomnummer van lood?",
+      "answer": 82,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Pb verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Lead",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Lood (Pb) heeft atoomnummer 82.",
+      "herkomst": {
+        "catalog_id": "text-c0d9565e881f608e",
+        "plekken": [
+          "library:2a2f3fde-9302-5769-926c-093982dc0979",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1457"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 82",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Pb verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Lood (Pb) heeft atoomnummer 82. (Bron: Wikipedia.)",
+      "explanation_en": "Lead (Pb) has atomic number 82. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr470",
+      "question_en": "How many groups does the modern periodic table have?",
+      "question_nl": "Hoeveel groepen heeft het moderne periodiek systeem?",
+      "answer": 18,
+      "unit": "groepen",
+      "category": "Scheikunde",
+      "why_uncertain": "De tabel heeft niet in elke rij evenveel elementen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Periodiek_systeem",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De verticale kolommen vormen achttien groepen.",
+      "herkomst": {
+        "catalog_id": "text-cfbf7683d1c65981",
+        "plekken": [
+          "race:pool-006",
+          "vragen/vragen_review_compleet.xlsx#Vragen!461"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "achttien groepen",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De tabel heeft niet in elke rij evenveel elementen.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "De verticale kolommen vormen achttien groepen. (Bron: Wikipedia.)",
+      "explanation_en": "The vertical columns form eighteen groups. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1519",
+      "question_en": "What is the atomic number of nickel?",
+      "question_nl": "Wat is het atoomnummer van nikkel?",
+      "answer": 28,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Ni verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Nickel",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Nikkel (Ni) heeft atoomnummer 28.",
+      "herkomst": {
+        "catalog_id": "text-dc8ecd3f3b6cc04e",
+        "plekken": [
+          "library:b2d40f6a-b276-500a-8007-e4c2a0c2998c",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1469"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 28",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Ni verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Nikkel (Ni) heeft atoomnummer 28. (Bron: Wikipedia.)",
+      "explanation_en": "Nickel (Ni) has atomic number 28. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1327",
+      "question_en": "How many oxygen atoms are in one molecule of sulphuric acid?",
+      "question_nl": "Hoeveel zuurstofatomen bevat één molecuul zwavelzuur?",
+      "answer": 4,
+      "unit": "zuurstofatomen",
+      "category": "Scheikunde",
+      "why_uncertain": "De samenstelling blijkt pas uit de molecuulformule.",
+      "source_url": "https://en.wikipedia.org/wiki/Sulfuric_acid",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De formule bevat vier zuurstofatomen per molecuul.",
+      "herkomst": {
+        "catalog_id": "text-df4872c86fac37a2",
+        "plekken": [
+          "library:676ee117-a86c-5e49-beee-964a2ed38ed6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1233"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijke bevestiging gevonden voor vier zuurstofatomen in zwavelzuur.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijke bevestiging gevonden voor vier zuurstofatomen in zwavelzuur. (Bron: Wikipedia.)",
+      "explanation_en": "Four oxygen atoms in sulphuric acid could not be explicitly verified. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1321",
+      "question_en": "How many electrons can the third electron shell contain?",
+      "question_nl": "Hoeveel elektronen kan de derde elektronenschil maximaal bevatten?",
+      "answer": 18,
+      "unit": "elektronen",
+      "category": "Scheikunde",
+      "why_uncertain": "De schil is bij veel bekende elementen maar deels gevuld.",
+      "source_url": "https://en.wikipedia.org/wiki/Electron_shell",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De derde schil biedt plaats aan 18 elektronen.",
+      "herkomst": {
+        "catalog_id": "text-e7b4aee69e1c78e0",
+        "plekken": [
+          "race:pool-167",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1228"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the third shell can hold up to 18",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De schil is bij veel bekende elementen maar deels gevuld.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "De derde schil biedt plaats aan 18 elektronen. (Bron: Wikipedia.)",
+      "explanation_en": "The third shell holds up to 18 electrons. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1323",
+      "question_en": "How many degrees Celsius is the boiling point of water at normal air pressure?",
+      "question_nl": "Hoeveel graden Celsius is het kookpunt van water bij normale luchtdruk?",
+      "answer": 100,
+      "unit": "graden Celsius",
+      "category": "Scheikunde",
+      "why_uncertain": "Luchtdruk heeft invloed op het kookpunt.",
+      "source_url": "https://nl.wikipedia.org/wiki/Celsius",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het kookpunt van 100 °C bij één atmosfeer is te bekend voor een schatvraag.",
+      "herkomst": {
+        "catalog_id": "text-ea7a32ee224ada8a",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1230"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "100 °C is de temperatuur waarbij water kookt",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het kookpunt van 100 °C bij één atmosfeer is te bekend voor een schatvraag.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Het kookpunt van 100 °C bij één atmosfeer is te bekend voor een schatvraag. (Bron: Wikipedia.)",
+      "explanation_en": "The boiling point of 100 °C at one atmosphere is widely known. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1512",
+      "question_en": "What is the atomic number of copper?",
+      "question_nl": "Wat is het atoomnummer van koper?",
+      "answer": 29,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Cu verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Copper",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Koper (Cu) heeft atoomnummer 29.",
+      "herkomst": {
+        "catalog_id": "text-f1b5b52ca983950b",
+        "plekken": [
+          "library:632d98bf-9e4d-5b09-914e-ce77e69cf4d3",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1447"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 29",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Cu verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Koper (Cu) heeft atoomnummer 29. (Bron: Wikipedia.)",
+      "explanation_en": "Copper (Cu) has atomic number 29. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1514",
+      "question_en": "What is the atomic number of tin?",
+      "question_nl": "Wat is het atoomnummer van tin?",
+      "answer": 50,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Sn verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Tin",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Tin (Sn) heeft atoomnummer 50.",
+      "herkomst": {
+        "catalog_id": "text-f8dda1e51ad17e17",
+        "plekken": [
+          "library:69556094-0966-579d-8895-b870c1547fbc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1442"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 50",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Sn verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Tin (Sn) heeft atoomnummer 50. (Bron: Wikipedia.)",
+      "explanation_en": "Tin (Sn) has atomic number 50. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1318",
+      "question_en": "How many atoms are in one molecule of methane?",
+      "question_nl": "Hoeveel atomen bevat één molecuul methaan?",
+      "answer": 5,
+      "unit": "atomen",
+      "category": "Scheikunde",
+      "why_uncertain": "De naam zegt weinig over het aantal waterstofatomen.",
+      "source_url": "https://en.wikipedia.org/wiki/Methane",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Methaan bevat vijf atomen, één koolstofatoom en vier waterstofatomen.",
+      "herkomst": {
+        "catalog_id": "text-fe9b71fc7011c2cb",
+        "plekken": [
+          "library:2dd8fa10-fb57-5f75-80b6-fac100fa7767",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1225"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "five atoms, one of carbon",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De naam zegt weinig over het aantal waterstofatomen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://manoa.hawaii.edu/exploringourfluidearth/chemical/chemistry-and-seawater/atoms-molecules-and-compounds",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Methaan bevat vijf atomen, één koolstofatoom en vier waterstofatomen. (Bron: manoa.hawaii.edu.)",
+      "explanation_en": "Methane has five atoms, one carbon and four hydrogen. (Source: manoa.hawaii.edu.)"
+    }
+  ]
+}

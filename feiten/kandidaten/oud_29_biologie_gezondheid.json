@@ -1,0 +1,1017 @@
+{
+  "theme": "Biologie & gezondheid",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 29 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr126",
+      "question_en": "In what year was the first successful kidney transplant?",
+      "question_nl": "In welk jaar lukte de eerste niertransplantatie?",
+      "answer": 1954,
+      "unit": "jaar",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Eerdere transplantatiepogingen mislukten.",
+      "source_url": "https://www.nobelprize.org/prizes/medicine/1990/murray/facts/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een team met Joseph Murray voerde in 1954 de eerste succesvolle niertransplantatie uit.",
+      "herkomst": {
+        "catalog_id": "text-003e93388893992f",
+        "plekken": [
+          "race:pool-106",
+          "vragen/vragen_review_compleet.xlsx#Vragen!126"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "successful kidney transplant was performed in 1954",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What year was the first successful organ transplant performed?",
+          "question_nl": "In welk jaar werd de eerste succesvolle orgaantransplantatie uitgevoerd?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Kidney_transplantation",
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "bij mensne kan zin korter ofniet",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin korter: 'bij mensen' kan weg, dat spreekt vanzelf.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "bij mensne kan zin korter ofniet",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T07:11:15Z",
+        "aanpassing": "zin korter, 'bij mensen' weg"
+      },
+      "explanation_nl": "Een team met Joseph Murray voerde in 1954 de eerste succesvolle niertransplantatie uit. (en.wikipedia.org)",
+      "explanation_en": "A team including Joseph Murray performed the first successful kidney transplant in 1954. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "In welk jaar vond de eerste succesvolle niertransplantatie bij mensen plaats?",
+        "en": "In what year was the first successful human kidney transplant performed?",
+        "herschreven_op": "2026-12-17T07:11:15Z"
+      }
+    },
+    {
+      "id": "oud-nr612",
+      "question_en": "How many square centimeters is the total area of your skin?",
+      "question_nl": "Hoeveel vierkante centimeter is de totale oppervlakte van je huid?",
+      "answer": 18000,
+      "unit": "vierkante centimeter",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Het oppervlak hangt af van lengte en gewicht.",
+      "source_url": "https://en.wikipedia.org/wiki/Human_skin",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De huid van een volwassene beslaat ongeveer 1,8 vierkante meter, oftewel 18.000 vierkante centimeter.",
+      "herkomst": {
+        "catalog_id": "text-027b8b07ff16b830",
+        "plekken": [
+          "breinkrakers:bk-105",
+          "breinkrakers:bk-95",
+          "race:pool-064",
+          "vragen/vragen_review_compleet.xlsx#Vragen!603"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestiging van 18.000 cm² voor een omschreven groep.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen bevestiging van 18.000 cm² voor een omschreven groep. (en.wikipedia.org)",
+      "explanation_en": "No figure of 18,000 cm² was confirmed for a defined group. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1583",
+      "question_en": "How many tarsal bones are in one typical human foot?",
+      "question_nl": "Hoeveel voetwortelbeentjes heeft één gewone menselijke voet?",
+      "answer": 7,
+      "unit": "botjes",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De voetwortel is maar een deel van de voet.",
+      "source_url": "https://en.wikipedia.org/wiki/Tarsus_(skeleton)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Elke voet heeft zeven voetwortelbeentjes.",
+      "herkomst": {
+        "catalog_id": "text-02d0e9ae20e646b6",
+        "plekken": [
+          "library:fdf8b2c9-2ea1-53cb-92df-c3e819f4362d",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1452"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "seven articulating bones in each foot",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Elke voet heeft zeven voetwortelbeentjes. (en.wikipedia.org)",
+      "explanation_en": "Each foot has seven tarsal bones. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1584",
+      "question_en": "How many thoracic vertebrae does a typical adult human have?",
+      "question_nl": "Hoeveel borstwervels heeft een gewone volwassen mens?",
+      "answer": 12,
+      "unit": "wervels",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De grens met de nek en onderrug is lastig te voelen.",
+      "source_url": "https://en.wikipedia.org/wiki/Thoracic_vertebrae",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een mens heeft normaal twaalf borstwervels.",
+      "herkomst": {
+        "catalog_id": "text-07d14f3d86822423",
+        "plekken": [
+          "library:676ee117-a86c-5e49-beee-964a2ed38ed6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1422"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "twelve thoracic vertebrae",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Een mens heeft normaal twaalf borstwervels. (en.wikipedia.org)",
+      "explanation_en": "Humans normally have twelve thoracic vertebrae. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr604",
+      "question_en": "How many thousand times does a human heart beat a day (at rest)?",
+      "question_nl": "Hoeveel duizend keer klopt een mensenhart per dag (bij rust)?",
+      "answer": 100,
+      "unit": "duizend slagen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De hartslag verandert door de dag heen.",
+      "source_url": "https://en.wikipedia.org/wiki/Heart_rate",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zeventig slagen per minuut geeft ruim honderdduizend slagen per dag.",
+      "herkomst": {
+        "catalog_id": "text-0bdb650f8cdad790",
+        "plekken": [
+          "library:1cd49ccd-8a68-5513-acfd-3c61961763bd",
+          "race:pool-123",
+          "vragen/vragen_review_compleet.xlsx#Vragen!595"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Een rustfrequentie per minuut bevestigt geen dagtotaal van 100.000.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Een rustfrequentie per minuut bevestigt geen dagtotaal van 100.000. (en.wikipedia.org)",
+      "explanation_en": "A resting rate per minute does not verify a daily total of 100,000. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr122",
+      "question_en": "How many teeth are in a full adult set including wisdom teeth?",
+      "question_nl": "Hoeveel tanden en kiezen heeft een volledig volwassen gebit met verstandskiezen?",
+      "answer": 32,
+      "unit": "gebitselementen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Verstandskiezen ontbreken bij sommige mensen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Tand_%28mens%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een volledig gebit telt 32 tanden en kiezen, zestien per kaak.",
+      "herkomst": {
+        "catalog_id": "text-0d1bdb9c77e6debd",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!122"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "32 gebitselementen",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "dubbel met lichaam.json/lic-009",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many teeth does a grown man have normal?",
+          "question_nl": "Hoeveel tanden heeft een volwassen mens normaal?"
+        }
+      },
+      "explanation_nl": "Een volledig gebit telt 32 tanden en kiezen, zestien per kaak. (nl.wikipedia.org)",
+      "explanation_en": "A complete set has 32 teeth, sixteen in each jaw. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr2",
+      "question_en": "How many thousand blinks with your eyes do you make on average a day?",
+      "question_nl": "Hoeveel duizend knipperbewegingen met je ogen maak je gemiddeld per dag?",
+      "answer": 15,
+      "unit": "duizend keer",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Knipperen gaat meestal onbewust.",
+      "source_url": "https://www.aao.org/eye-health/tips-prevention/how-often-do-you-blink",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een mens knippert vijftien tot twintig keer per minuut. Over een waakdag van zestien uur komt dat op ruwweg vijftienduizend; het getal moet zelf worden uitgerekend.",
+      "herkomst": {
+        "catalog_id": "text-0ea81d62b53659c7",
+        "plekken": [
+          "race:pool-036",
+          "vragen/vragen_review_compleet.xlsx#Vragen!3"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen onderbouwd daggemiddelde van 15.000 gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen onderbouwd daggemiddelde van 15.000 gevonden. (aao.org)",
+      "explanation_en": "A daily average of 15,000 could not be verified. (aao.org)"
+    },
+    {
+      "id": "oud-nr601",
+      "question_en": "How many basic tastes can we recognise?",
+      "question_nl": "Hoeveel basissmaken kunnen we onderscheiden?",
+      "answer": 5,
+      "unit": "smaken",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Geur beïnvloedt wat we als smaak ervaren.",
+      "source_url": "https://nl.wikipedia.org/wiki/Smaak_(zintuig)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Er zijn vijf basissmaken, waaronder umami.",
+      "herkomst": {
+        "catalog_id": "text-176e5869c7168fd3",
+        "plekken": [
+          "library:3be90b3b-101d-5474-b394-b9c98cef8097",
+          "vragen/vragen_review_compleet.xlsx#Vragen!592"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "vijf basissmaken",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: De telling volgt uit een indeling die je uit je hoofd moet kennen. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Er zijn vijf basissmaken, waaronder umami. (nl.wikipedia.org)",
+      "explanation_en": "There are five basic tastes, including umami. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr125",
+      "question_en": "In what year did a person first receive another person's heart?",
+      "question_nl": "In welk jaar kreeg een mens voor het eerst het hart van een ander mens?",
+      "answer": 1967,
+      "unit": "jaar",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De operatie vond plaats vóór moderne afweerremming.",
+      "source_url": "https://nl.wikipedia.org/wiki/Harttransplantatie",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De ingreep vond plaats op 3 december 1967.",
+      "herkomst": {
+        "catalog_id": "text-1df6a9f2cbdd4c9f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!125"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "3 december 1967",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "en is dat wel ibj mensen of snap je?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, bij een mens: op 3 december 1967 gaf Christiaan Barnard in Kaapstad een man het hart van een overleden vrouw. Dat staat nu duidelijk in de zin. Niet samen in een puzzel met de niertransplantatie.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "en is dat wel ibj mensen of snap je?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T07:11:15Z",
+        "aanpassing": "'eerste succesvolle harttransplantatie' werd 'kreeg een mens voor het eerst het hart van een ander mens'"
+      },
+      "explanation_nl": "Op 3 december 1967 transplanteerde Christiaan Barnard in Kaapstad een hart. De patiënt leefde daarna nog 18 dagen.",
+      "explanation_en": "On 3 December 1967 Christiaan Barnard transplanted a heart in Cape Town. The patient lived another 18 days.",
+      "vorige_vraag": {
+        "nl": "In welk jaar werd de eerste succesvolle harttransplantatie uitgevoerd?",
+        "en": "What year was the first successful heart transplant performed?",
+        "herschreven_op": "2026-12-17T07:11:15Z"
+      }
+    },
+    {
+      "id": "oud-nr607",
+      "question_en": "How many liters of oxygen does a human breathe on average a day?",
+      "question_nl": "Hoeveel liter zuurstof verbruikt een volwassen mens gemiddeld per dag?",
+      "answer": 550,
+      "unit": "liter",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Zuurstofopname wisselt met inspanning.",
+      "source_url": "https://en.wikipedia.org/wiki/Breathing",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een veelgebruikte schatting is dat een volwassene per dag ongeveer 550 liter zuurstof verbruikt. Ingeademd wordt meer, want uitgeademde lucht bevat nog zuurstof.",
+      "herkomst": {
+        "catalog_id": "text-1ff8198b6b2e6f1f",
+        "plekken": [
+          "race:pool-042",
+          "vragen/vragen_review_compleet.xlsx#Vragen!598"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Inademen en verbruiken verschillen en 550 liter is niet bevestigd.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Inademen en verbruiken verschillen en 550 liter is niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "Inhalation and consumption differ and 550 litres is unverified. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr112",
+      "question_en": "How many chromosomes are in a garden pea's body cell?",
+      "question_nl": "Hoeveel chromosomen heeft een lichaamscel van een tuinerwt?",
+      "answer": 14,
+      "unit": "chromosomen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De grootte van een plant voorspelt het aantal niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Pea",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een gewone lichaamscel van de erwt heeft veertien chromosomen.",
+      "herkomst": {
+        "catalog_id": "text-201de3a8d162e0ac",
+        "plekken": [
+          "connection:7beb6c1e-9644-50f3-8cb7-548156039f02",
+          "race:pool-033",
+          "vragen/vragen_review_compleet.xlsx#Vragen!112"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Pea ( Pisum sativum ) 14",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit is een biologisch schoolboekfeit zonder aanknopingspunt voor een schatting. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/List_of_organisms_by_chromosome_count",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Een gewone lichaamscel van de erwt heeft veertien chromosomen. (en.wikipedia.org)",
+      "explanation_en": "A normal pea body cell has fourteen chromosomes. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr123",
+      "question_en": "How many vertebrae does the human spine have in total?",
+      "question_nl": "Hoeveel wervels telt de menselijke wervelkolom in totaal?",
+      "answer": 33,
+      "unit": "wervels",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Het aantal staartwervels varieert.",
+      "source_url": "https://nl.wikipedia.org/wiki/Wervelkolom",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De menselijke wervelkolom, ook wel ruggengraat genoemd, of columna vertebralis is, in het menselijke lichaam in de anatomische houding, een verticale kolom door het midden van de rug, die uit 33 of 34 wervels bestaat, met behalve tussen de bovenste twee, de atlas en de axis, tussen elke twee wervels",
+      "herkomst": {
+        "catalog_id": "text-2e6fe334805e8183",
+        "plekken": [
+          "race:pool-149",
+          "vragen/vragen_review_compleet.xlsx#Vragen!123"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "33 of 34 wervels",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron geeft zowel 33 als 34 wervels.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron geeft zowel 33 als 34 wervels. (nl.wikipedia.org)",
+      "explanation_en": "The source allows either 33 or 34 vertebrae. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1585",
+      "question_en": "How many lumbar vertebrae does a typical adult human have?",
+      "question_nl": "Hoeveel lendenwervels heeft een gewone volwassen mens?",
+      "answer": 5,
+      "unit": "wervels",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Alleen het onderste beweeglijke deel telt mee.",
+      "source_url": "https://en.wikipedia.org/wiki/Lumbar_vertebrae",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De onderrug telt normaal vijf lendenwervels.",
+      "herkomst": {
+        "catalog_id": "text-3bda1a36f8309659",
+        "plekken": [
+          "library:1da0a90b-facc-551e-b9f9-1001dde47c16",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1440"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Five bones of the spine in the lower back",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De onderrug telt normaal vijf lendenwervels. (en.wikipedia.org)",
+      "explanation_en": "The lower back normally has five lumbar vertebrae. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr4",
+      "question_en": "In what year was the very first vaccine given?",
+      "question_nl": "In welk jaar werd het allereerste vaccin gegeven?",
+      "answer": 1796,
+      "unit": "jaar",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Vroege vormen van bescherming bestonden al langer.",
+      "source_url": "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het eerste vaccin werd in mei 1796 gedemonstreerd.",
+      "herkomst": {
+        "catalog_id": "text-40f941fd1cfbfa68",
+        "plekken": [
+          "breinkrakers:bk-78",
+          "breinkrakers:bk-79",
+          "race:pool-090",
+          "vragen/vragen_review_compleet.xlsx#Vragen!5"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "May 1796",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the first successful vaccine developed?",
+          "question_nl": "In welk jaar werd het eerste succesvolle vaccin ontwikkeld?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "zin iets anders misschien??",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin eenvoudiger: 'met succes gedemonstreerd' klinkt stijf. Het verhaal (Edward Jenner en de pokken) staat in de uitleg.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "zin iets anders misschien??",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T07:11:15Z",
+        "aanpassing": "'met succes gedemonstreerd' werd 'gegeven'"
+      },
+      "explanation_nl": "In mei 1796 gaf de Engelse arts Edward Jenner een jongen koepokken, zodat hij beschermd was tegen de echte pokken.",
+      "explanation_en": "In May 1796 the English doctor Edward Jenner gave a boy cowpox, so that he was protected against smallpox.",
+      "vorige_vraag": {
+        "nl": "In welk jaar werd het eerste vaccin met succes gedemonstreerd?",
+        "en": "In what year was the first vaccine successfully demonstrated?",
+        "herschreven_op": "2026-12-17T07:11:15Z"
+      }
+    },
+    {
+      "id": "oud-nr116",
+      "question_en": "How many chambers does the human heart have in total?",
+      "question_nl": "Hoeveel holtes telt het menselijk hart in totaal?",
+      "answer": 4,
+      "unit": "holtes",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "In het Nederlands zijn boezems en kamers verschillende holtes.",
+      "source_url": "https://en.wikipedia.org/wiki/Heart",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het hart heeft twee boezems en twee kamers, samen vier holtes.",
+      "herkomst": {
+        "catalog_id": "text-44752e007f3ea365",
+        "plekken": [
+          "library:c5cd2af3-baec-57b1-8687-efe25ec55d77",
+          "race:pool-131",
+          "vragen/vragen_review_compleet.xlsx#Vragen!116"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four chambers",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many rooms does the human heart have?",
+          "question_nl": "Hoeveel kamers heeft het menselijk hart?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Het hart heeft twee boezems en twee kamers, samen vier holtes. (en.wikipedia.org)",
+      "explanation_en": "The heart has four chambers, two atria and two ventricles. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr109",
+      "question_en": "How many bones are in an adult human skull?",
+      "question_nl": "Hoeveel botten heeft een volwassen menselijke schedel?",
+      "answer": 22,
+      "unit": "botten",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Vergroeide naden doen de schedel één geheel lijken.",
+      "source_url": "https://en.wikipedia.org/wiki/Human_skull",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De schedel telt acht hersenschedelbeenderen en veertien aangezichtsbeenderen, samen 22.",
+      "herkomst": {
+        "catalog_id": "text-469849a219a7b9f3",
+        "plekken": [
+          "connection:82142cf5-0bed-50c1-9972-77ab19311b19",
+          "race:pool-027",
+          "vragen/vragen_review_compleet.xlsx#Vragen!109"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "22 bones",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De schedel telt acht hersenschedelbeenderen en veertien aangezichtsbeenderen, samen 22. (en.wikipedia.org)",
+      "explanation_en": "Eight cranial and fourteen facial bones make up the 22 skull bones. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr611",
+      "question_en": "How many muscles does the human body contain?",
+      "question_nl": "Hoeveel spieren bevat het menselijk lichaam?",
+      "answer": 600,
+      "unit": "spieren",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De afbakening van afzonderlijke spieren verschilt.",
+      "source_url": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/muscles",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Better Health Channel noemt ongeveer 600 spieren; dit is een anatomische schatting, geen universeel vaste telling.",
+      "herkomst": {
+        "catalog_id": "text-4e7adaacfe245d17",
+        "plekken": [
+          "race:pool-161",
+          "vragen/vragen_review_compleet.xlsx#Vragen!602"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "about 600 muscles",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De schatting van 600 is te rond.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De schatting van 600 is te rond. (betterhealth.vic.gov.au)",
+      "explanation_en": "The figure of 600 is a coarse estimate. (betterhealth.vic.gov.au)"
+    },
+    {
+      "id": "oud-nr615",
+      "question_en": "What year was penicillin discovered?",
+      "question_nl": "In welk jaar werd penicilline ontdekt?",
+      "answer": 1928,
+      "unit": "jaar",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Ontdekking en grootschalig gebruik lagen jaren uiteen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Penicilline",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Alexander Fleming ontdekte penicilline in 1928.",
+      "herkomst": {
+        "catalog_id": "text-4e8c23fff4b5e49c",
+        "plekken": [
+          "breinkrakers:bk-136",
+          "race:pool-185",
+          "vragen/vragen_review_compleet.xlsx#Vragen!606"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "in 1928 ontdekt",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn gezet onder penicilline.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        }
+      },
+      "explanation_nl": "Alexander Fleming ontdekte penicilline in 1928. (nl.wikipedia.org)",
+      "explanation_en": "Alexander Fleming discovered penicillin in 1928. (nl.wikipedia.org)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr147",
+      "question_en": "How many steps per day is the often quoted target?",
+      "question_nl": "Hoeveel stappen per dag is de vaak geciteerde streefwaarde?",
+      "answer": 10000,
+      "unit": "stappen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Verschillende stappentellers gebruiken andere doelen.",
+      "source_url": "https://en.wikipedia.org/wiki/Pedometer",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Tienduizend stappen is een bekend teldoel en geen persoonlijk medisch advies.",
+      "herkomst": {
+        "catalog_id": "text-51fa4914a8dba7d0",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!147"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "10,000 steps per day",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: De vraag test alleen of je een vaste norm of richtwaarde kent. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Tienduizend stappen is een bekend teldoel en geen persoonlijk medisch advies. (en.wikipedia.org)",
+      "explanation_en": "Ten thousand steps is a familiar tracking target, not individual medical advice. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr128",
+      "question_en": "What is the total estimated length of all blood vessels in an adult human body in kilometres?",
+      "question_nl": "Wat is de totale geschatte lengte van alle bloedvaten in een volwassen menselijk lichaam in kilometers?",
+      "answer": 100000,
+      "unit": "kilometer",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Haarvaten vormen een fijn vertakt netwerk.",
+      "source_url": "https://en.wikipedia.org/wiki/Circulatory_system",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een veelgebruikte schatting is dat alle bloedvaten van een volwassene samen zo’n 100.000 kilometer lang zijn.",
+      "herkomst": {
+        "catalog_id": "text-53f43899ddf49b3a",
+        "plekken": [
+          "race:pool-128",
+          "vragen/vragen_review_compleet.xlsx#Vragen!128"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "approximately 100,000 kilometres",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De ronde raming van 100.000 km betreft een specifieke aanname over spiermassa.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Blood_vessel"
+      },
+      "explanation_nl": "De ronde raming van 100.000 km betreft een specifieke aanname over spiermassa. (en.wikipedia.org)",
+      "explanation_en": "The coarse estimate of 100,000 km relies on a particular muscle mass assumption. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr118",
+      "question_en": "How many billion heartbeats does a human heart make in an average life of 80 years?",
+      "question_nl": "Hoeveel miljard hartslagen maakt een mensenhart in een gemiddeld leven van 80 jaar?",
+      "answer": 3,
+      "unit": "miljard slagen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De hartslag verandert met leeftijd en inspanning.",
+      "source_url": "https://en.wikipedia.org/wiki/Heart_rate",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bij zeventig slagen per minuut komt tachtig jaar uit op ongeveer drie miljard slagen.",
+      "herkomst": {
+        "catalog_id": "text-5c536ed95472fb17",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!118"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "more than 2.8 billion times",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron noemt meer dan 2,8 miljard voor een gemiddeld leven zonder de gevraagde tachtig jaar.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron noemt meer dan 2,8 miljard voor een gemiddeld leven zonder de gevraagde tachtig jaar. (en.wikipedia.org)",
+      "explanation_en": "The source gives over 2.8 billion per lifetime without specifying eighty years. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr602",
+      "question_en": "How many trillion bacteria live in and on the human body?",
+      "question_nl": "Hoeveel biljoen bacteriën leven er in en op het menselijk lichaam?",
+      "answer": 38,
+      "unit": "biljoen bacteriën",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "De meeste bacteriën zijn onzichtbaar voor het oog.",
+      "source_url": "https://en.wikipedia.org/wiki/Human_microbiome",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De schatting bedraagt 38 biljoen bacteriën.",
+      "herkomst": {
+        "catalog_id": "text-63cf54e0e28dc369",
+        "plekken": [
+          "race:pool-034",
+          "vragen/vragen_review_compleet.xlsx#Vragen!593"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "around 38 trillion",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many trillion bacteria live in and on the human body?",
+          "question_nl": "Hoeveel biljoen bacteriën leven er naar schatting in en op het menselijk lichaam?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. Een biljoen is duizend miljard, dus 38.000 miljard bacteriën: dat zijn er ongeveer evenveel als je eigen lichaamscellen. Dat verrast echt. Het verhaal staat nu in de uitleg.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
+      },
+      "explanation_nl": "Dat zijn er ongeveer evenveel als het aantal cellen van je eigen lichaam.",
+      "explanation_en": "That is roughly as many as the number of cells in your own body."
+    },
+    {
+      "id": "oud-nr3",
+      "question_en": "How many billion neurons are in an adult man’s brain on average?",
+      "question_nl": "Hoeveel miljard zenuwcellen bevatten de hersenen van een volwassen man gemiddeld?",
+      "answer": 86,
+      "unit": "miljard zenuwcellen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Niet alle hersencellen zijn neuronen.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/19226510/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bij volwassen mannen werd gemiddeld 86,1 miljard gemeten, afgerond 86 miljard.",
+      "herkomst": {
+        "catalog_id": "text-663d403e10486ebd",
+        "plekken": [
+          "breinkrakers:bk-17",
+          "breinkrakers:bk-18",
+          "breinkrakers:bk-76",
+          "breinkrakers:bk-77",
+          "race:pool-054",
+          "vragen/vragen_review_compleet.xlsx#Vragen!4"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "86.1 ± 8.1 billion",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many billion neurons (nerve cells) is estimated to contain the human brain?",
+          "question_nl": "Hoeveel miljard neuronen (zenuwcellen) bevat het menselijk brein naar schatting?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Human_brain",
+        "plezier_herkeurd": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Advies: houden. '86 miljard' is een bekend getal in de wetenschap, maar de meeste spelers zitten er ver naast. 'Volwassen man' moet blijven: alleen mannenhersenen zijn zo geteld.",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
+      },
+      "explanation_nl": "Bij volwassen mannen werd gemiddeld 86,1 miljard gemeten, afgerond 86 miljard. (en.wikipedia.org)",
+      "explanation_en": "The measured mean in adult men was 86.1 billion, rounding to 86 billion. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr605",
+      "question_en": "How many liters of blood does a human heart pump around on average a day?",
+      "question_nl": "Hoeveel liter bloed pompt een mensenhart gemiddeld per dag rond?",
+      "answer": 7200,
+      "unit": "liter",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Hetzelfde bloed stroomt telkens opnieuw rond.",
+      "source_url": "https://en.wikipedia.org/wiki/Cardiac_output",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "For a healthy individual weighing 70 kg, the cardiac output at rest averages about 5 L/min. Vijf liter per minuut maal 1440 minuten is 7200 liter per dag.",
+      "herkomst": {
+        "catalog_id": "text-66dbfef464492653",
+        "plekken": [
+          "breinkrakers:bk-26",
+          "library:24b45fad-4bd6-5fab-a70d-ee0a835df9f7",
+          "race:pool-076",
+          "vragen/vragen_review_compleet.xlsx#Vragen!596"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestigd dagvolume van 7.200 liter gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen bevestigd dagvolume van 7.200 liter gevonden. (en.wikipedia.org)",
+      "explanation_en": "A daily volume of 7,200 litres could not be verified. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr117",
+      "question_en": "How many teeth are in a complete set of baby teeth?",
+      "question_nl": "Hoeveel tanden en kiezen heeft een kind met een volledig melkgebit?",
+      "answer": 20,
+      "unit": "tanden en kiezen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Een melkgebit is kleiner dan het blijvende gebit.",
+      "source_url": "https://www.mouthhealthy.org/all-topics-a-z/eruption-charts",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een volledig melkgebit telt twintig tanden en kiezen.",
+      "herkomst": {
+        "catalog_id": "text-68a35246b7c034c6",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!117"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "20 baby (primary) teeth",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Het aantal lichaamsdelen is een anatomisch weetje dat je kent of gokt. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many baby teeth does a child have in complete milk teeth?",
+          "question_nl": "Hoeveel melktanden heeft een kind in een compleet melkgebit?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Een volledig melkgebit telt twintig tanden en kiezen. (mouthhealthy.org)",
+      "explanation_en": "A full set contains twenty baby teeth. (mouthhealthy.org)"
+    },
+    {
+      "id": "oud-nr311",
+      "question_en": "How many chromosomes are normally in a human body cell's nucleus?",
+      "question_nl": "Hoeveel chromosomen heeft een menselijke lichaamscel normaal in de celkern?",
+      "answer": 46,
+      "unit": "chromosomen",
+      "category": "Biologie & gezondheid",
+      "why_uncertain": "Chromosomen en chromosomenparen worden vaak verwisseld.",
+      "source_url": "https://www.genome.gov/genetics-glossary/Chromosome",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De 23 paren bestaan samen uit 46 chromosomen.",
+      "herkomst": {
+        "catalog_id": "text-6ecf2ef798672b6e",
+        "plekken": [
+          "race:pool-233",
+          "vragen/vragen_review_compleet.xlsx#Vragen!308"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "for a total of 46",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Dit is een biologisch schoolboekfeit zonder aanknopingspunt voor een schatting. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De 23 paren bestaan samen uit 46 chromosomen. (genome.gov)",
+      "explanation_en": "The 23 pairs contain 46 chromosomes in total. (genome.gov)"
+    }
+  ]
+}

@@ -1,0 +1,714 @@
+{
+  "theme": "Gemengd",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 43 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr1139",
+      "question_en": "How many metres does light travel in a vacuum in one second?",
+      "question_nl": "Hoeveel meter legt licht in vacuüm in één seconde af?",
+      "answer": 299792458,
+      "unit": "meter per seconde",
+      "category": "Gemengd",
+      "why_uncertain": "De bekende vuistregel gebruikt kilometers.",
+      "source_url": "https://nl.wikipedia.org/wiki/Lichtsnelheid",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De lichtsnelheid in vacuüm is exact 299.792.458 m/s.",
+      "herkomst": {
+        "catalog_id": "text-02b305213f3f041e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1079"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "299 792 458 m/s",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met ruimtevaart.json/ruimte-lichtsnelheid",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel meter per seconde is de lichtsnelheid in vacuüm exact volgens de SI-definitie?",
+          "question_en": ""
+        }
+      },
+      "explanation_nl": "De lichtsnelheid in vacuüm is exact 299.792.458 m/s. (Bron: Wikipedia.)",
+      "explanation_en": "Light travels at exactly 299,792,458 m/s in a vacuum. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1525",
+      "question_en": "How many hertz is the US mains electricity frequency?",
+      "question_nl": "Hoeveel hertz is de netfrequentie in de Verenigde Staten?",
+      "answer": 60,
+      "unit": "hertz",
+      "category": "Gemengd",
+      "why_uncertain": "Europa gebruikt een andere frequentie.",
+      "source_url": "https://en.wikipedia.org/wiki/Utility_frequency",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Amerikaanse stroomnet werkt op 60 Hz.",
+      "herkomst": {
+        "catalog_id": "text-04d51e95efa0666e",
+        "plekken": [
+          "library:ae684205-8e02-54b3-a53e-4715f76b05da",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1451"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "United States (types A and B, 120 V, 60 Hz)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: De vraag test alleen of je een vaste norm of richtwaarde kent. Duidelijke vraag. Europa gebruikt een andere frequentie.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Het Amerikaanse stroomnet werkt op 60 Hz. (Bron: Wikipedia.)",
+      "explanation_en": "The US power grid runs at 60 Hz. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr632",
+      "question_en": "How many boxes does a standard eggbox have?",
+      "question_nl": "Hoeveel vakken heeft een standaard eierdoos?",
+      "answer": 12,
+      "unit": "vakken",
+      "category": "Gemengd",
+      "why_uncertain": "Dozen bestaan in meerdere maten.",
+      "source_url": "https://en.wikipedia.org/wiki/Egg_carton",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zowel 6 als 12 komt voor.",
+      "herkomst": {
+        "catalog_id": "text-0c6287be2813e3c1",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!623"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "6 or 12 eggs",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_41_eten_drinken.json/oud-nr192",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Zowel 6 als 12 komt voor. (Bron: Wikipedia.)",
+      "explanation_en": "Both 6 and 12 are common. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr6",
+      "question_en": "How many days does a leap year have?",
+      "question_nl": "Hoeveel dagen telt een schrikkeljaar?",
+      "answer": 366,
+      "unit": "dagen",
+      "category": "Gemengd",
+      "why_uncertain": "De extra dag valt in februari.",
+      "source_url": "https://nl.wikipedia.org/wiki/Schrikkeljaar",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De 366 dagen zijn algemene kennis.",
+      "herkomst": {
+        "catalog_id": "text-165145d523ec7d4d",
+        "plekken": [
+          "breinkrakers:bk-126",
+          "race:pool-087",
+          "vragen/vragen_review_compleet.xlsx#Vragen!7"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "366 dagen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De 366 dagen zijn algemene kennis.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De 366 dagen zijn algemene kennis. (Bron: Wikipedia.)",
+      "explanation_en": "The 366 days are common knowledge. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr146",
+      "question_en": "How many legs has a standard tripod?",
+      "question_nl": "Hoeveel poten heeft een standaard statief?",
+      "answer": 3,
+      "unit": "poten",
+      "category": "Gemengd",
+      "why_uncertain": "De Engelse naam bevat een telwoord.",
+      "source_url": "https://en.wikipedia.org/wiki/Tripod",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Tripod verraadt de drie poten.",
+      "herkomst": {
+        "catalog_id": "text-183decad9379a16a",
+        "plekken": [
+          "breinkrakers:bk-2",
+          "breinkrakers:bk-97",
+          "race:pool-132",
+          "vragen/vragen_review_compleet.xlsx#Vragen!146"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "three-legged frame",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Tripod verraadt de drie poten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Tripod verraadt de drie poten. (Bron: Wikipedia.)",
+      "explanation_en": "Tripod gives away the three legs. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1102",
+      "question_en": "How many buttons does a standard shirt usually have in front?",
+      "question_nl": "Hoeveel knopen heeft een standaard overhemd meestal aan de voorkant?",
+      "answer": 7,
+      "unit": "knopen",
+      "category": "Gemengd",
+      "why_uncertain": "Het aantal hangt af van lengte en model.",
+      "source_url": "https://en.wikipedia.org/wiki/Dress_shirt",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Overhemden hebben doorgaans zes tot acht knopen aan de voorkant.",
+      "herkomst": {
+        "catalog_id": "text-21ab764a71cbdaa5",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1047"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen vaste norm van zeven knopen gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen vaste norm van zeven knopen gevonden. (Bron: Wikipedia.)",
+      "explanation_en": "No fixed standard of seven buttons was found. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr368",
+      "question_en": "How many stores did Starbucks have worldwide at the end of fiscal 2024?",
+      "question_nl": "Hoeveel winkels had Starbucks wereldwijd aan het einde van boekjaar 2024?",
+      "answer": 40199,
+      "unit": "winkels",
+      "category": "Gemengd",
+      "why_uncertain": "Ook winkels met een licentie tellen mee.",
+      "source_url": "https://investor.starbucks.com/news/financial-releases/news-details/2024/Starbucks-Reports-Q4-and-Full-Fiscal-Year-2024-Results/default.aspx",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Starbucks sloot het boekjaar af met 40.199 winkels.",
+      "herkomst": {
+        "catalog_id": "text-2504438416979b85",
+        "plekken": [
+          "race:pool-011",
+          "vragen/vragen_review_compleet.xlsx#Vragen!365"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "40,199 stores",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Rond getal vervangen door exact eindtotaal.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel Starbucks-winkels waren er eind boekjaar 2024?",
+          "question_en": "How many Starbucks stores existed at fiscal year-end 2024?",
+          "answer": 40000
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Starbucks sloot het boekjaar af met 40.199 winkels. (Bron: investor.starbucks.com.)",
+      "explanation_en": "Starbucks ended the fiscal year with 40,199 stores. (Source: investor.starbucks.com.)"
+    },
+    {
+      "id": "oud-nr1134",
+      "question_en": "How many decibels is a normal conversation?",
+      "question_nl": "Hoeveel decibel is een normaal gesprek?",
+      "answer": 60,
+      "unit": "decibel",
+      "category": "Gemengd",
+      "why_uncertain": "De afstand tot de spreker maakt verschil.",
+      "source_url": "https://www.cdc.gov/niosh/noise/about/noise.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De bron geeft een bereik van 60 tot 70 dBA.",
+      "herkomst": {
+        "catalog_id": "text-253bbd5d89592a3a",
+        "plekken": [
+          "connection:09485751-a8bf-56a7-a58b-806fc46fa5b4",
+          "race:pool-228",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1074"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "60-70 dBA",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron geeft een bereik van 60 tot 70 dBA.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://www.nidcd.nih.gov/health/noise-induced-hearing-loss"
+      },
+      "explanation_nl": "De bron geeft een bereik van 60 tot 70 dBA. (Bron: nidcd.nih.gov.)",
+      "explanation_en": "The source gives a range of 60 to 70 dBA. (Source: nidcd.nih.gov.)"
+    },
+    {
+      "id": "oud-nr1567",
+      "question_en": "How many years of marriage mark a ruby wedding anniversary?",
+      "question_nl": "Hoeveel huwelijksjaren markeert een robijnen bruiloft?",
+      "answer": 40,
+      "unit": "jaar",
+      "category": "Gemengd",
+      "why_uncertain": "Zilver en goud zijn bekendere jubilea.",
+      "source_url": "https://en.wikipedia.org/wiki/Wedding_anniversary",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Robijn staat voor 40 jaar huwelijk.",
+      "herkomst": {
+        "catalog_id": "text-29d41fdbf204381a",
+        "plekken": [
+          "library:486d1936-d837-59ca-a95a-171832040630",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1437"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "40th anniversary: ruby",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Deze algemene kennisvraag draait om het onthouden van een vaste afspraak. Duidelijke vraag. Zilver en goud zijn bekendere jubilea.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Robijn staat voor 40 jaar huwelijk. (Bron: Wikipedia.)",
+      "explanation_en": "Ruby marks 40 years of marriage. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr405",
+      "question_en": "How many meters is one international nautical mile exactly?",
+      "question_nl": "Hoeveel meter is één internationale zeemijl exact?",
+      "answer": 1852,
+      "unit": "meter",
+      "category": "Gemengd",
+      "why_uncertain": "Een zeemijl verschilt van een landmijl.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zeemijl",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De internationale zeemijl is exact 1.852 meter.",
+      "herkomst": {
+        "catalog_id": "text-2b33aa360df46cb7",
+        "plekken": [
+          "breinkrakers:bk-114",
+          "breinkrakers:bk-43",
+          "library:8eed8b3a-20c1-5eb3-9ac8-ac92a66958b4",
+          "race:pool-014",
+          "vragen/vragen_review_compleet.xlsx#Vragen!399"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "precies 1852 meter",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Dit is een definitie of een omrekening uit de natuurkundeles. Duidelijke vraag. Een zeemijl verschilt van een landmijl.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De internationale zeemijl is exact 1.852 meter. (Bron: Wikipedia.)",
+      "explanation_en": "An international nautical mile is exactly 1,852 metres. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1089",
+      "question_en": "Which store number worldwide did Lidl reach with its September 2026 opening in Raunheim, Germany?",
+      "question_nl": "De hoeveelste Lidl-winkel ter wereld opende in september 2026 in het Duitse Raunheim?",
+      "answer": 13000,
+      "unit": "winkels",
+      "category": "Gemengd",
+      "why_uncertain": "De keten is in veel landen actief.",
+      "source_url": "https://unternehmen.lidl.de/pressemitteilungen/2026/260903_13.000-filiale-raunheim",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "In Raunheim opende Lidl zijn 13.000ste winkel wereldwijd.",
+      "herkomst": {
+        "catalog_id": "text-3435defc1d9e68eb",
+        "plekken": [
+          "breinkrakers:bk-180",
+          "breinkrakers:bk-82",
+          "library:c883a86b-b23a-53ff-84f8-d5a562c9b2c4",
+          "race:pool-043",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1035"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 12500. Lidl passeerde dertienduizend filialen."
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "13.000. Lidl-Filiale",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag aan het exacte openingsmoment gekoppeld.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel winkels had Lidl wereldwijd in september 2026?",
+          "question_en": "How many stores did Lidl have worldwide in September 2026?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "In Raunheim opende Lidl zijn 13.000ste winkel wereldwijd. (Bron: unternehmen.lidl.de.)",
+      "explanation_en": "Lidl opened its 13,000th store worldwide in Raunheim. (Source: unternehmen.lidl.de.)"
+    },
+    {
+      "id": "oud-nr1140",
+      "question_en": "How many meters per second does a wind of wind force 5 measure?",
+      "question_nl": "Hoeveel meter per seconde meet een wind van windkracht 5?",
+      "answer": 10,
+      "unit": "meter per seconde",
+      "category": "Gemengd",
+      "why_uncertain": "Elke windkracht bestrijkt een bereik.",
+      "source_url": "https://nl.wikipedia.org/wiki/Schaal_van_Beaufort",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Windkracht 5 loopt van 8,0 tot 10,7 m/s en heeft geen vaste waarde.",
+      "herkomst": {
+        "catalog_id": "text-38bfa81f3ab2b337",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1080"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "8,0 - 10,7 m/s",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Windkracht 5 loopt van 8,0 tot 10,7 m/s en heeft geen vaste waarde.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Windkracht 5 loopt van 8,0 tot 10,7 m/s en heeft geen vaste waarde. (Bron: Wikipedia.)",
+      "explanation_en": "Force 5 spans 8.0 to 10.7 m/s without a single fixed speed. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1101",
+      "question_en": "How many carats is pure gold?",
+      "question_nl": "Hoeveel karaat is puur goud?",
+      "answer": 24,
+      "unit": "karaat",
+      "category": "Gemengd",
+      "why_uncertain": "Sieraden bestaan vaak uit een legering.",
+      "source_url": "https://nl.wikipedia.org/wiki/Goud",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zuiver goud is 24 karaat.",
+      "herkomst": {
+        "catalog_id": "text-39bbb0c0e00a3c09",
+        "plekken": [
+          "library:e7f38802-c8a4-5ed8-81af-c72d1eedd590",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1046"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "zuiver goud is 24 karaat",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: De vraag test alleen of je een vaste norm of richtwaarde kent. Duidelijke vraag. Sieraden bestaan vaak uit een legering.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Zuiver goud is 24 karaat. (Bron: Wikipedia.)",
+      "explanation_en": "Pure gold is 24 carats. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr400",
+      "question_en": "How many facets does a round brilliant diamond with a pointed tip have?",
+      "question_nl": "Hoeveel facetten heeft een ronde briljant met een scherpe punt?",
+      "answer": 57,
+      "unit": "facetten",
+      "category": "Gemengd",
+      "why_uncertain": "De onderkant bevat ook slijpvlakken.",
+      "source_url": "https://en.wikipedia.org/wiki/Brilliant_(diamond_cut)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zonder extra vlakje aan de punt zijn er 57 facetten.",
+      "herkomst": {
+        "catalog_id": "text-3add0bce59c80443",
+        "plekken": [
+          "race:pool-132",
+          "vragen/vragen_review_compleet.xlsx#Vragen!394"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "57 if the culet is excluded",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Voor deze specifieke telling ontbreekt een herkenbare schaal. Slijpvorm in beide talen gelijk gemaakt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel facetten heeft een rond briljant geslepen diamant, zonder de punt (culet) mee te tellen?",
+          "question_en": "How many facets (cut flats) has a standard round brilliant cut diamond?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Zonder extra vlakje aan de punt zijn er 57 facetten. (Bron: Wikipedia.)",
+      "explanation_en": "There are 57 facets without a flat culet. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr47",
+      "question_en": "How many stores did sports retailer Decathlon have worldwide in 2025?",
+      "question_nl": "Hoeveel winkels had sportketen Decathlon wereldwijd in 2025?",
+      "answer": 1902,
+      "unit": "winkels",
+      "category": "Gemengd",
+      "why_uncertain": "Ook buiten Europa heeft de keten veel winkels.",
+      "source_url": "https://en.wikipedia.org/wiki/Decathlon_(retailer)",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Voor 2025 staan 1.902 winkels vermeld.",
+      "herkomst": {
+        "catalog_id": "text-55f3ab68e402b13b",
+        "plekken": [
+          "breinkrakers:bk-130",
+          "breinkrakers:bk-146",
+          "breinkrakers:bk-164",
+          "breinkrakers:bk-165",
+          "vragen/vragen_review_compleet.xlsx#Vragen!48"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,902 stores (2025)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Jaartal toegevoegd en bronwaarde overgenomen.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel filialen heeft Decathlon wereldwijd ongeveer?",
+          "question_en": "How many branches does Decathlon have worldwide?",
+          "answer": 1700
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Voor 2025 staan 1.902 winkels vermeld. (Bron: Wikipedia.)",
+      "explanation_en": "The 2025 figure is 1,902 stores. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr409",
+      "question_en": "What is the speed of light in vacuum in kilometers per second?",
+      "question_nl": "Wat is de snelheid van het licht in vacuüm in kilometer per seconde?",
+      "answer": 300000,
+      "unit": "kilometer per seconde",
+      "category": "Gemengd",
+      "why_uncertain": "Het verschil in eenheid verandert de orde van grootte.",
+      "source_url": "https://en.wikipedia.org/wiki/Speed_of_light",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "300.000 km/s is een grove benadering.",
+      "herkomst": {
+        "catalog_id": "text-58801935b0c005bd",
+        "plekken": [
+          "breinkrakers:bk-194",
+          "race:pool-111",
+          "vragen/vragen_review_compleet.xlsx#Vragen!403"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "about 300 000 km/s",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met ruimtevaart.json/ruimte-lichtsnelheid",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "300.000 km/s is een grove benadering. (Bron: Wikipedia.)",
+      "explanation_en": "300,000 km/s is a rough approximation. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr59",
+      "question_en": "How fast does sound travel in air at sea level at 15 °C in kilometres per hour?",
+      "question_nl": "Hoe snel reist geluid in lucht op zeeniveau bij 15 °C in kilometer per uur?",
+      "answer": 1225,
+      "unit": "kilometer per uur",
+      "category": "Gemengd",
+      "why_uncertain": "De temperatuur beïnvloedt de snelheid.",
+      "source_url": "https://nl.wikipedia.org/wiki/Geluidssnelheid",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Op zeeniveau bij 15 °C is de geluidssnelheid 1.225 km/u.",
+      "herkomst": {
+        "catalog_id": "text-66c4a0cb16e42412",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!60"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1,225",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Dit natuurkundegetal is vooral parate schoolkennis. Temperatuur toegevoegd en hulpwoord verwijderd.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Speed_of_sound",
+        "oud": {
+          "question_nl": "Hoeveel kilometer per uur is de geluidssnelheid op zeeniveau afgerond?",
+          "question_en": "How many kilometers per hour is the sound speed at sea level rounded?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Op zeeniveau bij 15 °C is de geluidssnelheid 1.225 km/u. (Bron: Wikipedia.)",
+      "explanation_en": "At sea level at 15 °C sound travels at 1,225 km/h. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1136",
+      "question_en": "How many degrees Celsius boils water at sea level?",
+      "question_nl": "Hoeveel graden Celsius kookt water op zeeniveau?",
+      "answer": 100,
+      "unit": "graden Celsius",
+      "category": "Gemengd",
+      "why_uncertain": "Luchtdruk beïnvloedt het kookpunt.",
+      "source_url": "https://nl.wikipedia.org/wiki/Celsius",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Water kookt bij 100 °C bij één atmosfeer.",
+      "herkomst": {
+        "catalog_id": "text-6dfada63e6f23e14",
+        "plekken": [
+          "race:pool-060",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1076"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "100 °C is de temperatuur waarbij water kookt",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_40_scheikunde.json/oud-nr1323",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Water kookt bij 100 °C bij één atmosfeer. (Bron: Wikipedia.)",
+      "explanation_en": "Water boils at 100 °C at one atmosphere. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr48",
+      "question_en": "In how many countries does Coca-Cola operate?",
+      "question_nl": "In hoeveel landen is Coca-Cola actief?",
+      "answer": 200,
+      "unit": "landen",
+      "category": "Gemengd",
+      "why_uncertain": "Niet elk gebied is een zelfstandig land.",
+      "source_url": "https://nl.wikipedia.org/wiki/The_Coca-Cola_Company",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De bron geeft alleen een ondergrens boven 200.",
+      "herkomst": {
+        "catalog_id": "text-7c34a214f900f2ca",
+        "plekken": [
+          "race:pool-088",
+          "vragen/vragen_review_compleet.xlsx#Vragen!49"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "meer dan 200 landen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Geen exact totaal.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel landen heeft Coca-Cola als afzetmarkt ongeveer?",
+          "question_en": "How many countries have Coca-Cola as a market?"
+        }
+      },
+      "explanation_nl": "De bron geeft alleen een ondergrens boven 200. (Bron: Wikipedia.)",
+      "explanation_en": "The source only states more than 200. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1088",
+      "question_en": "How many stores did Aldi have worldwide in 2024?",
+      "question_nl": "Hoeveel winkels had Aldi wereldwijd in 2024?",
+      "answer": 12500,
+      "unit": "winkels",
+      "category": "Gemengd",
+      "why_uncertain": "Groepscijfers kunnen meerdere ketens omvatten.",
+      "source_url": "https://solomonpartners.com/wp-content/uploads/2024/03/Scott-Moses-Grocery-Facts-5-Things-You-Might-Not-Know-Update-Aldi-2024-03.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De 12.500 is een ondergrens voor de groep.",
+      "herkomst": {
+        "catalog_id": "text-96f3788378afd851",
+        "plekken": [
+          "breinkrakers:bk-64",
+          "breinkrakers:bk-65",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1034"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "12,500+ Global Grocery Stores",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Geen exact aantal voor Aldi afzonderlijk.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Meer dan hoeveel winkels had Aldi wereldwijd in 2024?",
+          "question_en": "Over how many stores did Aldi have worldwide in 2024?"
+        }
+      },
+      "explanation_nl": "De 12.500 is een ondergrens voor de groep. (Bron: solomonpartners.com.)",
+      "explanation_en": "The 12,500 figure is a lower bound for the group. (Source: solomonpartners.com.)"
+    },
+    {
+      "id": "oud-nr383",
+      "question_en": "How many metres long was the longest wedding dress train ever measured?",
+      "question_nl": "Hoeveel meter lang was de langste sleep van een trouwjurk ooit gemeten?",
+      "answer": 8095,
+      "unit": "meter",
+      "category": "Gemengd",
+      "why_uncertain": "Zelfs een lange trouwstoet valt in het niet bij dit record.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/longest-wedding-dress-train",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Guinness vermeldt 8.095,40 meter, afgerond 8.095 meter.",
+      "herkomst": {
+        "catalog_id": "text-99071f87c8b0ffff",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!378"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was 8100, grof afgerond terwijl de bron het exacte getal geeft"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "8,095.40 metre(s)",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Bron naar de uitleg verplaatst en vakterm verbeterd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel meter lang was de langste trouwjurkstaart volgens Guinness World Records?",
+          "question_en": "How many meters long was the longest wedding dress tail according to Guinness World Records?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Guinness vermeldt 8.095,40 meter, afgerond 8.095 meter. (Bron: guinnessworldrecords.com.)",
+      "explanation_en": "Guinness lists 8,095.40 metres, rounded to 8,095 metres. (Source: guinnessworldrecords.com.)"
+    }
+  ]
+}

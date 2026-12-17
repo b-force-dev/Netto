@@ -1,0 +1,968 @@
+{
+  "theme": "Geschiedenis",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 12 (uit docs/audit/content_catalog.json); gecontroleerd op bron, formulering en spelplezier.",
+  "questions": [
+    {
+      "id": "oud-nr41",
+      "question_en": "What year was the Magna Carta sealed?",
+      "question_nl": "In welk jaar werd de Magna Carta bezegeld?",
+      "answer": 1215,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De oorkonde geeft weinig houvast voor een precieze middeleeuwse datum.",
+      "source_url": "https://nl.wikipedia.org/wiki/Magna_Carta",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Magna Carta Libertatum (Grote Oorkonde van de Vrijheid) is de naam van een leenovereenkomst naar feodaal recht die de Engelse koning Jan zonder Land op 15 juni 1215 bezegelde, waarin regels zijn vastgelegd over zaken als vrijheden voor de kerk en de edelen, rechtspraak op basis van wetgeving en b",
+      "herkomst": {
+        "catalog_id": "text-3ada33f6970a107b",
+        "plekken": [
+          "race:pool-142",
+          "vragen/vragen_review_compleet.xlsx#Vragen!42"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "15 juni 1215",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oorkonde geeft weinig houvast voor een precieze middeleeuwse datum.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Jan zonder Land bezegelde de oorkonde op 15 juni 1215. (nl.wikipedia.org)",
+      "explanation_en": "King John sealed the charter on 15 June 1215. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1007",
+      "question_en": "How many countries signed the EEC Treaty of Rome in 1957?",
+      "question_nl": "Hoeveel landen ondertekenden het EEG-Verdrag van Rome in 1957?",
+      "answer": 6,
+      "unit": "landen",
+      "category": "Geschiedenis",
+      "why_uncertain": "De lijst van oprichters moet je uit je hoofd kennen.",
+      "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Rome",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "België, West-Duitsland, Frankrijk, Italië, Luxemburg en Nederland ondertekenden het verdrag: zes landen.",
+      "herkomst": {
+        "catalog_id": "text-3b61ad918badd4c7",
+        "plekken": [
+          "connection:8f5a1912-36b3-5a23-94f4-82e11fedb536",
+          "vragen/vragen_review_compleet.xlsx#Vragen!955"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_23_politiek_en_recht.json/oud-nr431 en oud_38_overig.json/oud-80e00300507fd8b7",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-N35",
+      "question_en": "How many kilometres long was the Berlin Wall?",
+      "question_nl": "Hoeveel kilometer lang was de Berlijnse Muur?",
+      "answer": 155,
+      "unit": "kilometer",
+      "category": "Geschiedenis",
+      "why_uncertain": "Wie alleen aan het stadscentrum denkt, mist de hele omtrek van West-Berlijn.",
+      "source_url": "https://www.berlin.de/sehenswuerdigkeiten/3561866-3558930-berliner-mauer.html",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Berlin city authority: total wall length around West Berlin was approximately 155 km.",
+      "herkomst": {
+        "catalog_id": "text-3ed0ffaab9ca1fe1",
+        "plekken": [
+          "library:5a788f8b-bb7a-5298-8bae-2a27f94bd337"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Border length around West Berlin: 155 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De omweg rond heel West-Berlijn maakt de lengte verrassend.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Berlin_Wall"
+      },
+      "explanation_nl": "De volledige grens rond West-Berlijn was 155 km lang. (en.wikipedia.org)",
+      "explanation_en": "The border around West Berlin ran for 155 km. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1000",
+      "question_en": "How many years did the Hundred Years War between England and France last?",
+      "question_nl": "Hoeveel jaar duurde de Honderdjarige Oorlog tussen Engeland en Frankrijk?",
+      "answer": 116,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De naam suggereert een eeuw, maar er waren lange gevechtspauzes.",
+      "source_url": "https://nl.wikipedia.org/wiki/Honderdjarige_Oorlog",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De oorlog\nHet conflict duurde 116 jaar, onderbroken door verscheidene periodes van vrede, voordat het uiteindelijk eindigde door het verdrijven van de Plantagenets uit Frankrijk (behalve uit Calais).",
+      "herkomst": {
+        "catalog_id": "text-44fd56efa80e11f7",
+        "plekken": [
+          "breinkrakers:bk-50",
+          "vragen/vragen_review_compleet.xlsx#Vragen!949"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "116 jaar",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "De naam zet je op een grappig verkeerd spoor.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oorlog besloeg 116 jaar, inclusief perioden van vrede. (nl.wikipedia.org)",
+      "explanation_en": "The war spanned 116 years, including periods of peace. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr310",
+      "question_en": "How many delegates signed the American Constitution?",
+      "question_nl": "Hoeveel afgevaardigden ondertekenden de Amerikaanse Grondwet?",
+      "answer": 39,
+      "unit": "afgevaardigden",
+      "category": "Geschiedenis",
+      "why_uncertain": "Je moet weten welke afgevaardigden weigerden te tekenen.",
+      "source_url": "https://en.wikipedia.org/wiki/Constitution_of_the_United_States",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Negenendertig van de tweeenveertig aanwezige afgevaardigden ondertekenden.",
+      "herkomst": {
+        "catalog_id": "text-45aa2ee547a63d58",
+        "plekken": [
+          "breinkrakers:bk-53",
+          "race:pool-217",
+          "vragen/vragen_review_compleet.xlsx#Vragen!307"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "39 of the 55 delegates",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Je moet weten welke afgevaardigden weigerden te tekenen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Van de 55 afgevaardigden tekenden er 39. (en.wikipedia.org)",
+      "explanation_en": "Of the 55 delegates, 39 signed. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1049",
+      "question_en": "In what year did Nigeria gain independence?",
+      "question_nl": "In welk jaar werd Nigeria onafhankelijk?",
+      "answer": 1960,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De dekolonisatiegolf geeft geen specifiek jaartal voor Nigeria.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nigeria",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Nigeria werd op 1 oktober 1960 onafhankelijk van het Verenigd Koninkrijk.",
+      "herkomst": {
+        "catalog_id": "text-4f082ae2a2d253e3",
+        "plekken": [
+          "breinkrakers:bk-158",
+          "vragen/vragen_review_compleet.xlsx#Vragen!997"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1 oktober 1960",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De dekolonisatiegolf geeft geen specifiek jaartal voor Nigeria.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Nigeria werd op 1 oktober 1960 onafhankelijk. (nl.wikipedia.org)",
+      "explanation_en": "Nigeria became independent on 1 October 1960. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1052",
+      "question_en": "In what year did Venezuela gain independence from Spain?",
+      "question_nl": "In welk jaar werd Venezuela onafhankelijk van Spanje?",
+      "answer": 1811,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De verklaring en de erkenning vielen in verschillende jaren.",
+      "source_url": "https://en.wikipedia.org/wiki/Venezuela",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Independence and 19th century\n\nAfter unsuccessful uprisings, Venezuela under the leadership of Francisco de Miranda, a Venezuelan marshal who had fought in the American and French Revolutions, declared independence as the First Republic of Venezuela on 1811-07-11.",
+      "herkomst": {
+        "catalog_id": "text-55142074b9c43802",
+        "plekken": [
+          "breinkrakers:bk-97",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1000"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Declared 5 July 1811",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De verklaring en de erkenning vielen in verschillende jaren.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Venezuela riep in 1811 de onafhankelijkheid uit en Spanje erkende die pas in 1845. (en.wikipedia.org)",
+      "explanation_en": "Venezuela declared independence in 1811 and Spain recognised it in 1845. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr324",
+      "question_en": "How many British colonies became the original United States?",
+      "question_nl": "Hoeveel Britse koloniën vormden de oorspronkelijke Verenigde Staten?",
+      "answer": 13,
+      "unit": "koloniën",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het aantal oorspronkelijke koloniën is een Amerikaans leerfeit.",
+      "source_url": "https://en.wikipedia.org/wiki/Thirteen_Colonies",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Verenigde Staten ontstonden uit dertien Britse koloniën.",
+      "herkomst": {
+        "catalog_id": "text-558e89074ba765ad",
+        "plekken": [
+          "connection:00631b55-2af6-5f17-8c0b-01de2932e9f2",
+          "vragen/vragen_review_compleet.xlsx#Vragen!321"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "13 colonies",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het aantal oorspronkelijke koloniën is een Amerikaans leerfeit.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De 13 Britse koloniën vormden de kern van de VS. (en.wikipedia.org)",
+      "explanation_en": "The 13 British colonies formed the core of the US. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr321",
+      "question_en": "How many colonies rebelled against Britain in 1776?",
+      "question_nl": "Hoeveel koloniën kwamen in 1776 in opstand tegen Groot-Brittannië?",
+      "answer": 13,
+      "unit": "koloniën",
+      "category": "Geschiedenis",
+      "why_uncertain": "Je moet dezelfde lijst koloniën kennen als bij de vorige vraag.",
+      "source_url": "https://en.wikipedia.org/wiki/Thirteen_Colonies",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Dertien koloniën verklaarden zich in 1776 onafhankelijk.",
+      "herkomst": {
+        "catalog_id": "text-56061bd2fe8b4905",
+        "plekken": [
+          "race:pool-191",
+          "vragen/vragen_review_compleet.xlsx#Vragen!318"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "13 colonies",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Je moet dezelfde lijst koloniën kennen als bij de vorige vraag.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Het gaat om dezelfde 13 Britse koloniën. (en.wikipedia.org)",
+      "explanation_en": "These were the same 13 British colonies. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr315",
+      "question_en": "How many pharaohs were there according to the traditional count during the 18th dynasty of Egypt?",
+      "question_nl": "Hoeveel farao’s waren er volgens de traditionele telling tijdens de 18e dynastie van Egypte?",
+      "answer": 14,
+      "unit": "farao’s",
+      "category": "Geschiedenis",
+      "why_uncertain": "De afbakening van één Egyptische dynastie vereist specialistische kennis.",
+      "source_url": "https://en.wikipedia.org/wiki/Eighteenth_Dynasty_of_Egypt",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De lijst telt veertien of vijftien farao's, afhankelijk van of Smenkhkare apart wordt gerekend.",
+      "herkomst": {
+        "catalog_id": "text-56b64d3e9064ce09",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!312"
+        ],
+        "in_spel": false
+      },
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De afbakening van één Egyptische dynastie vereist specialistische kennis.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr329",
+      "question_en": "How many ships were deployed in the evacuation of Dunkirk?",
+      "question_nl": "Hoeveel schepen werden ingezet bij de evacuatie van Duinkerke?",
+      "answer": 850,
+      "unit": "schepen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het is onduidelijk of ook de kleine hulpboten meetellen.",
+      "source_url": "https://en.wikipedia.org/wiki/Dunkirk_evacuation",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bij de evacuatie van Duinkerken werden ruim 850 schepen en boten ingezet.",
+      "herkomst": {
+        "catalog_id": "text-594ee44d8a2056ae",
+        "plekken": [
+          "breinkrakers:bk-103",
+          "breinkrakers:bk-104",
+          "breinkrakers:bk-127",
+          "race:pool-097",
+          "vragen/vragen_review_compleet.xlsx#Vragen!326"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "850 niet teruggevonden voor de hele vloot.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1150",
+      "question_en": "How many Dutch queens ruled before King Willem-Alexander?",
+      "question_nl": "Hoeveel Nederlandse koninginnen regeerden vóór koning Willem-Alexander?",
+      "answer": 3,
+      "unit": "koninginnen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het hangt ervan af of je regentessen meetelt.",
+      "source_url": "https://nl.wikipedia.org/wiki/Willem-Alexander_der_Nederlanden",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Om die reden groeide hij op met alleen naar de radio te luisteren, voornamelijk naar de Nederlandse publieke zender Hilversum 3; de popzender.",
+      "herkomst": {
+        "catalog_id": "text-595678f9dceec5c6",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1089"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het hangt ervan af of je regentessen meetelt.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (nl.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr338",
+      "question_en": "In what year did World War II end in Europe?",
+      "question_nl": "In welk jaar eindigde de Tweede Wereldoorlog in Europa?",
+      "answer": 1945,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het einde van de oorlog in Europa is een bekend schooljaartal.",
+      "source_url": "https://nl.wikipedia.org/wiki/Tweede_Wereldoorlog",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Tweede Wereldoorlog was de escalatie van de Tweede Chinees-Japanse Oorlog die begon in 1937 en een Europese oorlog begonnen in 1939 tot een militair conflict dat van 1941 tot 1945 op wereldschaal werd uitgevochten tussen twee allianties: de asmogendheden en de geallieerden.",
+      "herkomst": {
+        "catalog_id": "text-5aaa82fcb36d3a39",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!335"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "8/9 mei 1945",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het einde van de oorlog in Europa is een bekend schooljaartal.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Duitsland capituleerde in mei 1945. (nl.wikipedia.org)",
+      "explanation_en": "Germany surrendered in May 1945. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr38",
+      "question_en": "How many days did the sailing ship Mayflower take to cross from England to North America?",
+      "question_nl": "Hoeveel dagen duurde de oversteek van het zeilschip Mayflower van Engeland naar Noord-Amerika?",
+      "answer": 66,
+      "unit": "dagen",
+      "category": "Geschiedenis",
+      "why_uncertain": "Met een zeilschip hing de oversteek sterk af van wind en weer.",
+      "source_url": "https://plimoth.org/learn/just-kids/homework-help/mayflower",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "After more than two months (66 days) at sea, the Pilgrims finally arrived at Cape Cod on November 11, 1620.",
+      "herkomst": {
+        "catalog_id": "text-60621995edddc87c",
+        "plekken": [
+          "race:pool-075",
+          "vragen/vragen_review_compleet.xlsx#Vragen!39"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "66 days",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Schip en vertrekpunt geven houvast voor een verrassend lange reis.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel dagen duurde de reis van de Mayflower naar Noord-Amerika?",
+          "question_en": "How many days did the Mayflower travel to North America?"
+        }
+      },
+      "explanation_nl": "In 1620 bracht de Mayflower 66 dagen op zee door. (plimoth.org)",
+      "explanation_en": "The Mayflower spent 66 days at sea in 1620. (plimoth.org)"
+    },
+    {
+      "id": "oud-nr333",
+      "question_en": "How many soldiers fought around during the Battle of Verdun?",
+      "question_nl": "Hoeveel soldaten vochten tijdens de Slag bij Verdun ongeveer mee?",
+      "answer": 2000000,
+      "unit": "soldaten",
+      "category": "Geschiedenis",
+      "why_uncertain": "Vervoerde troepen zijn niet hetzelfde als alle strijders.",
+      "source_url": "https://nl.wikipedia.org/wiki/Slag_om_Verdun",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Tijdens de slag bij Verdun zijn in totaal 2.000.000 Franse soldaten langs deze weg vervoerd, samen met meer dan 1.000.000 ton munitie.",
+      "herkomst": {
+        "catalog_id": "text-60e574ece862ca5c",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!330"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Vervoerde troepen zijn niet hetzelfde als alle strijders.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De 2.000.000 slaat op Franse soldaten die langs één route werden vervoerd. (nl.wikipedia.org)",
+      "explanation_en": "The 2,000,000 figure refers to French soldiers transported along one route. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1004",
+      "question_en": "How many years was Nelson Mandela in prison?",
+      "question_nl": "Hoeveel jaar zat Nelson Mandela gevangen?",
+      "answer": 27,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Zijn vrijlating is bekend, maar het begin van zijn gevangenschap veel minder.",
+      "source_url": "https://nl.wikipedia.org/wiki/Nelson_Mandela",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Nelson Mandela zat van 1962 tot 1990 gevangen: 27 jaar.",
+      "herkomst": {
+        "catalog_id": "text-6285f21ca169eef4",
+        "plekken": [
+          "connection:0e05920a-a80b-533b-a49b-b2271f34da5d",
+          "vragen/vragen_review_compleet.xlsx#Vragen!952"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "27 years in prison",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een groot deel van een mensenleven achter de tralies.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+      },
+      "explanation_nl": "Mandela zat 27 jaar gevangen, onder meer op Robbeneiland. (en.wikipedia.org)",
+      "explanation_en": "Mandela spent 27 years in prison, including time on Robben Island. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1015",
+      "question_en": "According to the traditional count, how many knights participated in the Battle of Hastings?",
+      "question_nl": "Hoeveel ridders namen volgens de traditionele telling deel aan de Slag bij Hastings?",
+      "answer": 2000,
+      "unit": "ridders",
+      "category": "Geschiedenis",
+      "why_uncertain": "Een schatting van slachtoffers zegt niets over het aantal ridders.",
+      "source_url": "https://nl.wikipedia.org/wiki/Slag_bij_Hastings",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De strijd duurde van ongeveer negen uur 's ochtends tot zonsondergang (eind september: zo rond 18:00)\nCijfers over het aantal slachtoffers dat bij de slag viel zijn moeilijk te verkrijgen; sommige historici schatten echter dat zo'n 2.000 Normandiërs omkwamen en ongeveer twee keer zoveel Engelsen.",
+      "herkomst": {
+        "catalog_id": "text-634c9e4ec3de025f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!963"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Een schatting van slachtoffers zegt niets over het aantal ridders.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De bron noemt circa 2.000 doden en gewonden. (nl.wikipedia.org)",
+      "explanation_en": "The source estimates 2,000 dead and wounded. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr42",
+      "question_en": "In which year did Jean Talon conduct the first census of New France?",
+      "question_nl": "In welk jaar hield Jean Talon de eerste volkstelling van Nieuw-Frankrijk?",
+      "answer": 1666,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Een koloniale volkstelling heeft voor de meeste spelers geen tijdsanker.",
+      "source_url": "https://www.statcan.gc.ca/en/census/census-engagement/about/brief-history",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Jean Talon hield in 1666 de eerste volkstelling in Nieuw-Frankrijk, het latere Canada.",
+      "herkomst": {
+        "catalog_id": "text-644b8f8ea33a2382",
+        "plekken": [
+          "breinkrakers:bk-90",
+          "breinkrakers:bk-91",
+          "breinkrakers:bk-92",
+          "vragen/vragen_review_compleet.xlsx#Vragen!43"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was 1665. De volkstelling van Jean Talon begon op 21 maart 1666."
+      },
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1666 by the Intendant",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Een koloniale volkstelling heeft voor de meeste spelers geen tijdsanker.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Jean Talon hield de telling in 1666. (statcan.gc.ca)",
+      "explanation_en": "Jean Talon conducted the census in 1666. (statcan.gc.ca)"
+    },
+    {
+      "id": "oud-nr1144",
+      "question_en": "How many Dutch water lines does the old Dutch Waterline know?",
+      "question_nl": "Hoeveel Hollandse waterlijnen kent de oude Nederlandsche Waterlinie?",
+      "answer": 3,
+      "unit": "waterlinies",
+      "category": "Geschiedenis",
+      "why_uncertain": "De vraag maakt niet duidelijk hoe de linies zijn ingedeeld.",
+      "source_url": "https://www.hollandsewaterlinies.nl/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Oude Hollandse Waterlinie, de Nieuwe Hollandse Waterlinie en de Stelling van Amsterdam worden verschillend geteld.",
+      "herkomst": {
+        "catalog_id": "text-65f70de7e8b73e6f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1084"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De vraag maakt niet duidelijk hoe de linies zijn ingedeeld.",
+        "gekeurd_op": "2026-12-17",
+        "alleen_nl": true
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (hollandsewaterlinies.nl)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (hollandsewaterlinies.nl)"
+    },
+    {
+      "id": "oud-nr341",
+      "question_en": "What year did the Chernobyl nuclear disaster take place?",
+      "question_nl": "In welk jaar vond de kernramp in Tsjernobyl plaats?",
+      "answer": 1986,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Je kunt de ramp plaatsen in de laatste jaren van de Sovjet-Unie.",
+      "source_url": "https://nl.wikipedia.org/wiki/Kernramp_van_Tsjernobyl",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het ongeval gebeurde op 26 april 1986 nabij de Oekraïense (toen nog deel van de Sovjet-Unie) steden Tsjernobyl en Pripjat, vlak bij de grens met Wit-Rusland.",
+      "herkomst": {
+        "catalog_id": "text-673d627517e70d6a",
+        "plekken": [
+          "breinkrakers:bk-39",
+          "vragen/vragen_review_compleet.xlsx#Vragen!338"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "26 april 1986",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bekende ramp die je aan de late Koude Oorlog kunt koppelen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De ramp vond plaats op 26 april 1986. (nl.wikipedia.org)",
+      "explanation_en": "The disaster occurred on 26 April 1986. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1042",
+      "question_en": "In what year did Colombia become independent of Spain?",
+      "question_nl": "In welk jaar riep Colombia zijn onafhankelijkheid van Spanje uit?",
+      "answer": 1810,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De verklaring en de militaire overwinning zijn verschillende momenten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Colombia",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In 1810 verklaarde Colombia zich onafhankelijk.",
+      "herkomst": {
+        "catalog_id": "text-6aa4a8a33057e52a",
+        "plekken": [
+          "breinkrakers:bk-189",
+          "breinkrakers:bk-190",
+          "breinkrakers:bk-83",
+          "race:pool-153",
+          "vragen/vragen_review_compleet.xlsx#Vragen!990"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1810 verklaarde Colombia",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De verklaring en de militaire overwinning zijn verschillende momenten.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Colombia verklaarde zich in 1810 onafhankelijk. (nl.wikipedia.org)",
+      "explanation_en": "Colombia declared independence in 1810. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr313",
+      "question_en": "How many dynasties does the traditional classification of ancient Egypt know?",
+      "question_nl": "Hoeveel dynastieën kent de traditionele indeling van het oude Egypte?",
+      "answer": 31,
+      "unit": "dynastieën",
+      "category": "Geschiedenis",
+      "why_uncertain": "De indeling in dynastieën is een afspraak van historici.",
+      "source_url": "https://en.wikipedia.org/wiki/List_of_pharaohs",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De indeling van Manetho kent 31 dynastieen.",
+      "herkomst": {
+        "catalog_id": "text-6d535f41ec094681",
+        "plekken": [
+          "race:pool-208",
+          "vragen/vragen_review_compleet.xlsx#Vragen!310"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "De indeling in dynastieën is een afspraak van historici.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De opgegeven waarde is voor deze vraag niet bevestigd. (en.wikipedia.org)",
+      "explanation_en": "The source does not establish this figure for the question as phrased. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1036",
+      "question_en": "In what year did the Inca empire fall to the Spanish under Pizarro?",
+      "question_nl": "In welk jaar viel het Inca-rijk aan de Spanjaarden onder Pizarro?",
+      "answer": 1533,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De dood van de vorst en het einde van het verzet vielen niet samen.",
+      "source_url": "https://en.wikipedia.org/wiki/Francisco_Pizarro",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "A ransom for the emperor's release was demanded and Atahualpa filled a room with gold to the highest point he could reach, but Pizarro charged him with various crimes and executed him by garrotting in July 1533.",
+      "herkomst": {
+        "catalog_id": "text-6e8666aaa1984152",
+        "plekken": [
+          "race:pool-137",
+          "vragen/vragen_review_compleet.xlsx#Vragen!984"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1533",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De dood van de vorst en het einde van het verzet vielen niet samen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "In 1533 liet Pizarro Atahualpa doden en trok hij Cuzco binnen. (en.wikipedia.org)",
+      "explanation_en": "In 1533 Pizarro had Atahualpa executed and entered Cuzco. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr323",
+      "question_en": "How many Allied soldiers were evacuated from Dunkirk during World War II?",
+      "question_nl": "Hoeveel geallieerde soldaten werden in de Tweede Wereldoorlog uit Duinkerke geëvacueerd?",
+      "answer": 338226,
+      "unit": "soldaten",
+      "category": "Geschiedenis",
+      "why_uncertain": "De capaciteit van de vloot en het aantal overtochten zijn moeilijk in te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Dunkirk_evacuation",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Er werden 338.226 militairen geevacueerd uit Duinkerke.",
+      "herkomst": {
+        "catalog_id": "text-6fc14527f39742cf",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!320"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "was 338000, grof afgerond terwijl de bron het exacte getal geeft"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Evacuation of 338,226 soldiers",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Een hele stadsbevolking aan soldaten, nu duidelijk afgebakend.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel mensen werden geëvacueerd tijdens de evacuatie van Duinkerke?",
+          "question_en": "How many people were evacuated during the evacuation of Dunkirk?"
+        }
+      },
+      "explanation_nl": "De geallieerden evacueerden 338.226 soldaten uit Duinkerke. (en.wikipedia.org)",
+      "explanation_en": "The Allies evacuated 338,226 soldiers from Dunkirk. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr40",
+      "question_en": "What year did the Battle of Waterloo take place?",
+      "question_nl": "In welk jaar vond de Slag bij Waterloo plaats?",
+      "answer": 1815,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De precieze datum van Napoleons nederlaag is vooral stampwerk.",
+      "source_url": "https://nl.wikipedia.org/wiki/Waterloo_%28Belgi%C3%AB%29",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In 1815 nam Wellington, de bevelhebber van het Brits-Nederlandse leger, na de Slag bij Quatre-Bras zijn intrek in de Bodenghien-herberg.",
+      "herkomst": {
+        "catalog_id": "text-72602f941060f5fe",
+        "plekken": [
+          "breinkrakers:bk-133",
+          "vragen/vragen_review_compleet.xlsx#Vragen!41"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "18 juni 1815",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De precieze datum van Napoleons nederlaag is vooral stampwerk.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://nl.wikipedia.org/wiki/Slag_bij_Waterloo"
+      },
+      "explanation_nl": "De slag vond plaats op 18 juni 1815. (nl.wikipedia.org)",
+      "explanation_en": "The battle took place on 18 June 1815. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr335",
+      "question_en": "How many stripes are on the flag of the United States?",
+      "question_nl": "Hoeveel strepen staan er op de vlag van de Verenigde Staten?",
+      "answer": 13,
+      "unit": "strepen",
+      "category": "Geschiedenis",
+      "why_uncertain": "De sterren trekken de aandacht, maar je kunt de banen voor je zien.",
+      "source_url": "https://nl.wikipedia.org/wiki/Verenigde_Staten",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Geografie\n\n\nBestuurlijke indeling\n\nSinds de Onafhankelijkheidsverklaring in 1776, waarbij de VS bestond uit 13 staten, groeide het land uit tot vijftig staten:\nAlabama - Alaska - Arizona - Arkansas - Californië - Colorado - Connecticut - Delaware - Florida - Georgia - Hawaï - Idaho - Illinois - Indi",
+      "herkomst": {
+        "catalog_id": "text-72b4bb5f2797b47f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!332"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "13 strepen en 50 sterren",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "dubbel met oud_04_geografie.json/oud-nr967",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De 13 strepen staan voor de oorspronkelijke koloniën. (nl.wikipedia.org)",
+      "explanation_en": "The 13 stripes represent the original colonies. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr326",
+      "question_en": "How many republics did the Soviet Union form when it was dissolved in 1991?",
+      "question_nl": "Hoeveel republieken vormden de Sovjet-Unie bij haar ontbinding in 1991?",
+      "answer": 15,
+      "unit": "republieken",
+      "category": "Geschiedenis",
+      "why_uncertain": "Dit vraagt om het opnoemen van voormalige deelrepublieken.",
+      "source_url": "https://nl.wikipedia.org/wiki/Sovjet-Unie",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "(Zie: Uiteenvallen van de Sovjet-Unie)\n\n\nRepublieken\n\nDe Sovjet-Unie bestond uit 15 republieken:\n\nArmeense SSR\nAzerbeidzjaanse SSR\nWit-Russische SSR\nEstische SSR\nGeorgische SSR\nKazachse SSR\nKirgizische SSR\nLetse SSR\nLitouwse SSR\nMoldavische SSR\nRussische Socialistische Federatieve Sovjetrepubliek (R",
+      "herkomst": {
+        "catalog_id": "text-740c32944f27618a",
+        "plekken": [
+          "breinkrakers:bk-145",
+          "race:pool-264",
+          "vragen/vragen_review_compleet.xlsx#Vragen!323"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "15 republieken",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Dit vraagt om het opnoemen van voormalige deelrepublieken.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De Sovjet-Unie telde 15 republieken. (nl.wikipedia.org)",
+      "explanation_en": "The Soviet Union comprised 15 republics. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1026",
+      "question_en": "In what year did the French Revolution begin with the storming of the Bastille?",
+      "question_nl": "In welk jaar begon de Franse Revolutie met de bestorming van de Bastille?",
+      "answer": 1789,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het jaartal van de bestorming is een schoolfeit.",
+      "source_url": "https://nl.wikipedia.org/wiki/Franse_Revolutie",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Franse Revolutie (1789–1799) was een internationaal invloedrijke politieke omwenteling, waarbij de absolute monarchie die Frankrijk ongeveer twee eeuwen had geregeerd werd afgeschaft, en de Eerste Franse Republiek werd gesticht.",
+      "herkomst": {
+        "catalog_id": "text-748eed20a562b83f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!974"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "14 juli 1789",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het jaartal van de bestorming is een schoolfeit.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "In welk jaar begon de Franse Revolutie met de bestorming van de Bastille?",
+          "question_en": ""
+        }
+      },
+      "explanation_nl": "De Bastille werd op 14 juli 1789 bestormd. (nl.wikipedia.org)",
+      "explanation_en": "The Bastille was stormed on 14 July 1789. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1029",
+      "question_en": "In what year did World War II in Asia end with the capitulation of Japan?",
+      "question_nl": "In welk jaar eindigde de Tweede Wereldoorlog in Azië met de capitulatie van Japan?",
+      "answer": 1945,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "Het Europese en Aziatische oorlogseinde vallen in hetzelfde bekende jaar.",
+      "source_url": "https://nl.wikipedia.org/wiki/Tweede_Wereldoorlog",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De Tweede Wereldoorlog was de escalatie van de Tweede Chinees-Japanse Oorlog die begon in 1937 en een Europese oorlog begonnen in 1939 tot een militair conflict dat van 1941 tot 1945 op wereldschaal werd uitgevochten tussen twee allianties: de asmogendheden en de geallieerden.",
+      "herkomst": {
+        "catalog_id": "text-74fef408cdd23c3e",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!977"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "15 augustus 1945",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het Europese en Aziatische oorlogseinde vallen in hetzelfde bekende jaar.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Japan maakte in augustus 1945 de capitulatie bekend. (nl.wikipedia.org)",
+      "explanation_en": "Japan announced its surrender in August 1945. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1030",
+      "question_en": "In what year did South Africa have its first free elections after apartheid?",
+      "question_nl": "In welk jaar had Zuid-Afrika zijn eerste vrije verkiezingen na de apartheid?",
+      "answer": 1994,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De vrijlating en verkiezing van Mandela zijn makkelijk te verwarren.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zuid-Afrika",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In 1990 werd de apartheid afgeschaft en in 1994 werd Nelson Mandela tot de eerste zwarte president van Zuid-Afrika verkozen.",
+      "herkomst": {
+        "catalog_id": "text-7531347d1e3616d0",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!978"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1994 werden er voor het eerst algemene verkiezingen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_11_geschiedenis.json/oud-nr1053",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De verkiezingen van 1994 stonden open voor alle bevolkingsgroepen. (nl.wikipedia.org)",
+      "explanation_en": "The 1994 elections were open to all racial groups. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1043",
+      "question_en": "In what year did Egypt officially become independent of Britain?",
+      "question_nl": "In welk jaar werd Egypte officieel onafhankelijk van Groot-Brittannië?",
+      "answer": 1922,
+      "unit": "jaar",
+      "category": "Geschiedenis",
+      "why_uncertain": "De Britse invloed verdween in stappen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Egypte_%28land%29",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "In 1922 werd het deels onafhankelijk van het Britse Rijk als een monarchie.",
+      "herkomst": {
+        "catalog_id": "text-76f451761913b419",
+        "plekken": [
+          "race:pool-188",
+          "vragen/vragen_review_compleet.xlsx#Vragen!991"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1922 werd het deels onafhankelijk",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De Britse invloed verdween in stappen.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Egypte werd in 1922 gedeeltelijk onafhankelijk. (nl.wikipedia.org)",
+      "explanation_en": "Egypt gained partial independence in 1922. (nl.wikipedia.org)"
+    }
+  ]
+}

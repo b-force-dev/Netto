@@ -1,0 +1,814 @@
+{
+  "theme": "Scheikunde",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 39 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr464",
+      "question_en": "How many different chemical elements are in sodium hydrogen carbonate, NaHCO₃?",
+      "question_nl": "Hoeveel verschillende chemische elementen bevat natriumwaterstofcarbonaat, NaHCO₃?",
+      "answer": 4,
+      "unit": "elementen",
+      "category": "Scheikunde",
+      "why_uncertain": "Een index in een formule telt atomen van dezelfde soort.",
+      "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-bicarbonate",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "NaHCO₃ bevat natrium, waterstof, koolstof en zuurstof: vier elementen.",
+      "herkomst": {
+        "catalog_id": "text-01f2bc6ad720e65e",
+        "plekken": [
+          "connection:017d46dd-4f8d-5b38-9f2e-bac66bdb596e",
+          "vragen/vragen_review_compleet.xlsx#Vragen!455"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De formule geeft het antwoord weg en noemt het totaal van vier niet letterlijk.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De formule geeft het antwoord weg en noemt het totaal van vier niet letterlijk. (Bron: pubchem.ncbi.nlm.nih.gov.)",
+      "explanation_en": "The formula gives away the answer without explicitly stating a total of four. (Source: pubchem.ncbi.nlm.nih.gov.)"
+    },
+    {
+      "id": "oud-nr468",
+      "question_en": "At how many degrees Celsius does pure tin melt?",
+      "question_nl": "Bij hoeveel graden Celsius smelt zuiver tin?",
+      "answer": 232,
+      "unit": "graden Celsius",
+      "category": "Scheikunde",
+      "why_uncertain": "Tin smelt veel eerder dan veel andere metalen.",
+      "source_url": "https://en.wikipedia.org/wiki/Tin",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het smeltpunt is 231,93 °C, afgerond 232 °C.",
+      "herkomst": {
+        "catalog_id": "text-036ef1270fc5b595",
+        "plekken": [
+          "connection:aa3fba76-d7d9-541c-a721-aff8777fcc7f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!459"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "231.93 °C",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Tin smelt veel eerder dan veel andere metalen.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Het smeltpunt is 231,93 °C, afgerond 232 °C. (Bron: Wikipedia.)",
+      "explanation_en": "Tin melts at 231.93 °C, rounded to 232 °C. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1517",
+      "question_en": "What is the atomic number of calcium?",
+      "question_nl": "Wat is het atoomnummer van calcium?",
+      "answer": 20,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Ca verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Calcium",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Calcium (Ca) heeft atoomnummer 20.",
+      "herkomst": {
+        "catalog_id": "text-0a2f8af3505e7f9d",
+        "plekken": [
+          "library:85988bb0-dd0d-536d-aa5a-ed7bfc1858b6",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1462"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 20",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Ca verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Calcium (Ca) heeft atoomnummer 20. (Bron: Wikipedia.)",
+      "explanation_en": "Calcium (Ca) has atomic number 20. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr476",
+      "question_en": "What is the pH of pure water at 25 °C?",
+      "question_nl": "Welke pH heeft zuiver water bij 25 °C?",
+      "answer": 7,
+      "unit": "pH",
+      "category": "Scheikunde",
+      "why_uncertain": "De neutrale waarde hangt af van de temperatuur.",
+      "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/ph-and-water",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bij 25 °C is zuiver water neutraal met een pH van 7.",
+      "herkomst": {
+        "catalog_id": "text-1842ca5599755e8b",
+        "plekken": [
+          "race:pool-256",
+          "vragen/vragen_review_compleet.xlsx#Vragen!467"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "7 being neutral",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Temperatuur vastgelegd en hulpwoord verwijderd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Welke pH-waarde heeft zuiver water bij kamertemperatuur ongeveer?",
+          "question_en": "What pH value does pure water have at room temperature about?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Bij 25 °C is zuiver water neutraal met een pH van 7. (Bron: usgs.gov.)",
+      "explanation_en": "At 25 °C pure water is neutral at pH 7. (Source: usgs.gov.)"
+    },
+    {
+      "id": "oud-nr467",
+      "question_en": "How many degrees Celsius is the melting point of aluminium?",
+      "question_nl": "Hoeveel graden Celsius is het smeltpunt van aluminium?",
+      "answer": 660,
+      "unit": "graden Celsius",
+      "category": "Scheikunde",
+      "why_uncertain": "Aluminiumfolie lijkt kwetsbaar maar verdraagt hoge temperaturen.",
+      "source_url": "https://en.wikipedia.org/wiki/Aluminium",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Aluminium smelt bij 660,32 °C, afgerond 660 °C.",
+      "herkomst": {
+        "catalog_id": "text-1cfeb5963556223d",
+        "plekken": [
+          "library:8eed8b3a-20c1-5eb3-9ac8-ac92a66958b4",
+          "race:pool-032",
+          "vragen/vragen_review_compleet.xlsx#Vragen!458"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "660.32 °C",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Duidelijke vraag. Aluminiumfolie lijkt kwetsbaar maar verdraagt hoge temperaturen.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Aluminium smelt bij 660,32 °C, afgerond 660 °C. (Bron: Wikipedia.)",
+      "explanation_en": "Aluminium melts at 660.32 °C, rounded to 660 °C. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1513",
+      "question_en": "What is the atomic number of silver?",
+      "question_nl": "Wat is het atoomnummer van zilver?",
+      "answer": 47,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Ag verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Silver",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zilver (Ag) heeft atoomnummer 47.",
+      "herkomst": {
+        "catalog_id": "text-251987207e4616fa",
+        "plekken": [
+          "library:fdf8b2c9-2ea1-53cb-92df-c3e819f4362d",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1453"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 47",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Ag verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Zilver (Ag) heeft atoomnummer 47. (Bron: Wikipedia.)",
+      "explanation_en": "Silver (Ag) has atomic number 47. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr73",
+      "question_en": "How many protons does a gold atom have?",
+      "question_nl": "Hoeveel protonen heeft een goudatoom?",
+      "answer": 79,
+      "unit": "protonen",
+      "category": "Scheikunde",
+      "why_uncertain": "De massa van een atoom telt ook neutronen mee.",
+      "source_url": "https://en.wikipedia.org/wiki/Gold",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het atoomnummer 79 geeft het aantal protonen van goud aan.",
+      "herkomst": {
+        "catalog_id": "text-296e68e9605fd057",
+        "plekken": [
+          "breinkrakers:bk-183",
+          "library:a7b57392-7e34-5204-8d93-4242d115bbc0",
+          "race:pool-071",
+          "vragen/vragen_review_compleet.xlsx#Vragen!73"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 79",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. De massa van een atoom telt ook neutronen mee.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Het atoomnummer 79 geeft het aantal protonen van goud aan. (Bron: Wikipedia.)",
+      "explanation_en": "Gold’s atomic number of 79 gives its proton count. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1516",
+      "question_en": "What is the atomic number of platinum?",
+      "question_nl": "Wat is het atoomnummer van platina?",
+      "answer": 78,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Pt verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Platinum",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Platina (Pt) heeft atoomnummer 78.",
+      "herkomst": {
+        "catalog_id": "text-2f6a32f1a7e9213f",
+        "plekken": [
+          "library:ab789406-9c9b-569b-8073-1241c0b3830f",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1455"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 78",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Pt verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Platina (Pt) heeft atoomnummer 78. (Bron: Wikipedia.)",
+      "explanation_en": "Platinum (Pt) has atomic number 78. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr463",
+      "question_en": "How many electrons does a singly charged positive sodium ion have?",
+      "question_nl": "Hoeveel elektronen heeft een enkelvoudig positief geladen natriumion?",
+      "answer": 10,
+      "unit": "elektronen",
+      "category": "Scheikunde",
+      "why_uncertain": "Het ion heeft een elektron afgestaan.",
+      "source_url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Na⁺ heeft 10 elektronen.",
+      "herkomst": {
+        "catalog_id": "text-31aad611b838c4de",
+        "plekken": [
+          "library:65c1a034-c0ff-59b3-a912-a77f147678f0",
+          "vragen/vragen_review_compleet.xlsx#Vragen!454"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "11 protons and 10 electrons",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_37_overig.json/oud-05c281b60a3f0024",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/science-learning/chem-nom-1.pdf#page=15"
+      },
+      "explanation_nl": "Na⁺ heeft 10 elektronen. (Bron: umdearborn.edu.)",
+      "explanation_en": "Na⁺ has 10 electrons. (Source: umdearborn.edu.)"
+    },
+    {
+      "id": "oud-nr1524",
+      "question_en": "What is the atomic number of krypton?",
+      "question_nl": "Wat is het atoomnummer van krypton?",
+      "answer": 36,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Kr verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Krypton",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Krypton (Kr) heeft atoomnummer 36.",
+      "herkomst": {
+        "catalog_id": "text-37a1dd2709f900d7",
+        "plekken": [
+          "library:d3b2fa6a-2ed3-5c4d-8e0d-28e09119f3cc",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1439"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 36",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Kr verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Krypton (Kr) heeft atoomnummer 36. (Bron: Wikipedia.)",
+      "explanation_en": "Krypton (Kr) has atomic number 36. (Source: Wikipedia.)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr465",
+      "question_en": "How many elements does kitchen salt, sodium chloride contain?",
+      "question_nl": "Hoeveel elementen bevat keukenzout, natriumchloride?",
+      "answer": 2,
+      "unit": "elementen",
+      "category": "Scheikunde",
+      "why_uncertain": "De samenstelling van tafelzout kan per product verschillen.",
+      "source_url": "https://en.wikipedia.org/wiki/Sodium_chloride",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "NaCl bevat twee elementen: natrium en chloor.",
+      "herkomst": {
+        "catalog_id": "text-4546c914222cbd2e",
+        "plekken": [
+          "race:pool-260",
+          "vragen/vragen_review_compleet.xlsx#Vragen!456"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De formule NaCl noemt het aantal elementen niet letterlijk.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De formule NaCl noemt het aantal elementen niet letterlijk. (Bron: Wikipedia.)",
+      "explanation_en": "The formula NaCl does not explicitly state the number of elements. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr469",
+      "question_en": "What is the density of water at 4 °C in grams per cubic centimetre?",
+      "question_nl": "Wat is de dichtheid van water bij 4 °C in gram per kubieke centimeter?",
+      "answer": 1,
+      "unit": "gram per kubieke centimeter",
+      "category": "Scheikunde",
+      "why_uncertain": "De dichtheid verandert met de temperatuur.",
+      "source_url": "https://nl.wikipedia.org/wiki/Gram_%28eenheid%29",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een kubieke centimeter water weegt bij 4 °C vrijwel precies 1 gram.",
+      "herkomst": {
+        "catalog_id": "text-46b8df3b93f41967",
+        "plekken": [
+          "connection:4e7228cf-a657-5b3f-b745-bb5fa835d58a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!460"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "water heeft een massa van 1 gram",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Temperatuur toegevoegd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel gram per kubieke centimeter is de dichtheid van water?",
+          "question_en": "How many grams per cubic centimetre is water's density?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Een kubieke centimeter water weegt bij 4 °C vrijwel precies 1 gram. (Bron: Wikipedia.)",
+      "explanation_en": "At 4 °C a cubic centimetre of water weighs almost exactly 1 gram. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1523",
+      "question_en": "What is the atomic number of xenon?",
+      "question_nl": "Wat is het atoomnummer van xenon?",
+      "answer": 54,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Xe verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Xenon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Xenon (Xe) heeft atoomnummer 54.",
+      "herkomst": {
+        "catalog_id": "text-4a977a9a09a0eab4",
+        "plekken": [
+          "library:1aaf5285-02bd-507c-b1b6-6b52e18082ac",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1444"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 54",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Xe verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Xenon (Xe) heeft atoomnummer 54. (Bron: Wikipedia.)",
+      "explanation_en": "Xenon (Xe) has atomic number 54. (Source: Wikipedia.)",
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr460",
+      "question_en": "How many atoms make up a single molecule of water?",
+      "question_nl": "Hoeveel atomen bevat één molecuul water?",
+      "answer": 3,
+      "unit": "atomen",
+      "category": "Scheikunde",
+      "why_uncertain": "Het aantal elementen verschilt van het aantal atomen.",
+      "source_url": "https://en.wikipedia.org/wiki/Properties_of_water",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een watermolecuul bestaat uit twee waterstofatomen en één zuurstofatoom: drie atomen.",
+      "herkomst": {
+        "catalog_id": "text-58b37bd500b21066",
+        "plekken": [
+          "connection:0a1dd9b3-77ea-505b-a03f-8573389be0b6",
+          "race:pool-268",
+          "vragen/vragen_review_compleet.xlsx#Vragen!451"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De bron geeft H₂O, maar noemt het totaal van drie atomen niet letterlijk.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De bron geeft H₂O, maar noemt het totaal van drie atomen niet letterlijk. (Bron: Wikipedia.)",
+      "explanation_en": "The source gives H₂O without a verified explicit total of three atoms. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1520",
+      "question_en": "What is the atomic number of silicon?",
+      "question_nl": "Wat is het atoomnummer van silicium?",
+      "answer": 14,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Si verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Silicon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Silicium (Si) heeft atoomnummer 14.",
+      "herkomst": {
+        "catalog_id": "text-5e95cb7d362870be",
+        "plekken": [
+          "library:9986f148-9c57-528b-bffb-e9fe68a24578",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1424"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 14",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Si verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Silicium (Si) heeft atoomnummer 14. (Bron: Wikipedia.)",
+      "explanation_en": "Silicon (Si) has atomic number 14. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1518",
+      "question_en": "What is the atomic number of zinc?",
+      "question_nl": "Wat is het atoomnummer van zink?",
+      "answer": 30,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Zn verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Zinc",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Zink (Zn) heeft atoomnummer 30.",
+      "herkomst": {
+        "catalog_id": "text-620853c8b4573145",
+        "plekken": [
+          "library:b85038a2-f0e6-5cf9-aaf9-b2a4ee4451f9",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1428"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 30",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Zn verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Zink (Zn) heeft atoomnummer 30. (Bron: Wikipedia.)",
+      "explanation_en": "Zinc (Zn) has atomic number 30. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr472",
+      "question_en": "What percentage of household vinegar is acetic acid?",
+      "question_nl": "Hoeveel procent azijnzuur bevat huishoudazijn?",
+      "answer": 5,
+      "unit": "procent",
+      "category": "Scheikunde",
+      "why_uncertain": "De sterkte verschilt per fles.",
+      "source_url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bestaande bron opgehaald; het antwoord staat op de pagina.",
+      "herkomst": {
+        "catalog_id": "text-68e24ca19c8b2fe1",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!463"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Hulpwoord verwijderd, geen eenduidig percentage.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_nl": "Hoeveel procent azijnzuur bevat gewone huishoudazijn ongeveer?",
+          "question_en": "How much acetic acid does ordinary household vinegar contain approximately?"
+        }
+      },
+      "explanation_nl": "Het gehalte varieert en 5% is geen vaste waarde voor huishoudazijn. (Bron: ecfr.gov.)",
+      "explanation_en": "Acidity varies and 5% is not universal for household vinegar. (Source: ecfr.gov.)"
+    },
+    {
+      "id": "oud-nr1319",
+      "question_en": "How many main products arise when reacting between vinegar and baking soda?",
+      "question_nl": "Hoeveel belangrijkste producten ontstaan bij de reactie tussen azijn en baking soda?",
+      "answer": 3,
+      "unit": "reactieproducten",
+      "category": "Scheikunde",
+      "why_uncertain": "Alleen de gasvorming is goed zichtbaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Sodium_bicarbonate",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Azijnzuur en natriumbicarbonaat geven koolstofdioxide, water en natriumacetaat.",
+      "herkomst": {
+        "catalog_id": "text-6dadd7aa6e560862",
+        "plekken": [
+          "breinkrakers:bk-50",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1226"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De vergelijking noemt geen letterlijk totaal van drie hoofdproducten.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De vergelijking noemt geen letterlijk totaal van drie hoofdproducten. (Bron: Wikipedia.)",
+      "explanation_en": "The equation does not explicitly state a total of three main products. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1325",
+      "question_en": "How many times greater is the hydrogen ion activity at pH three than at pH five?",
+      "question_nl": "Hoeveel keer groter is de waterstofionactiviteit bij pH drie dan bij pH vijf?",
+      "answer": 100,
+      "unit": "keer",
+      "category": "Scheikunde",
+      "why_uncertain": "De pH-schaal is logaritmisch.",
+      "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/ph-and-water",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Twee pH-eenheden verschil betekenen een factor honderd in waterstofionactiviteit.",
+      "herkomst": {
+        "catalog_id": "text-6faf98338d23ba6e",
+        "plekken": [
+          "library:50479f34-f304-5fd8-8d7a-975ddd5f381a",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1231"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijke factor 100 voor deze twee pH-waarden gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijke factor 100 voor deze twee pH-waarden gevonden. (Bron: usgs.gov.)",
+      "explanation_en": "No explicit factor of 100 was found for this pair of pH values. (Source: usgs.gov.)"
+    },
+    {
+      "id": "oud-nr1522",
+      "question_en": "What is the atomic number of magnesium?",
+      "question_nl": "Wat is het atoomnummer van magnesium?",
+      "answer": 12,
+      "unit": "atoomnummer",
+      "category": "Scheikunde",
+      "why_uncertain": "Het symbool Mg verraadt de plaats in de tabel niet.",
+      "source_url": "https://en.wikipedia.org/wiki/Magnesium",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Magnesium (Mg) heeft atoomnummer 12.",
+      "herkomst": {
+        "catalog_id": "text-7b807fa553b3b1f6",
+        "plekken": [
+          "library:6a4eab42-4a76-59d5-ae8c-867881a9fde4",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1413"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "atomic number 12",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Duidelijke vraag. Het symbool Mg verraadt de plaats in de tabel niet.",
+        "gekeurd_op": "2026-12-16",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Magnesium (Mg) heeft atoomnummer 12. (Bron: Wikipedia.)",
+      "explanation_en": "Magnesium (Mg) has atomic number 12. (Source: Wikipedia.)"
+    },
+    {
+      "id": "oud-nr1320",
+      "question_en": "How many electrons does a chloride ion (Cl⁻) have?",
+      "question_nl": "Hoeveel elektronen heeft een chloride-ion (Cl⁻)?",
+      "answer": 18,
+      "unit": "elektronen",
+      "category": "Scheikunde",
+      "why_uncertain": "Een negatieve lading betekent een extra elektron.",
+      "source_url": "https://nl.wikipedia.org/wiki/Chloride",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Cl⁻ heeft 17 protonen en 18 elektronen.",
+      "herkomst": {
+        "catalog_id": "text-80cf12c5bb2ad56e",
+        "plekken": [
+          "race:pool-238",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1227"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "17 protons and 18 electrons",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "De lading ontbrak in het Engels.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://umdearborn.edu/sites/default/files/unmanaged/pdf/science-learning/chem-nom-1.pdf#page=15",
+        "oud": {
+          "question_nl": "Hoeveel elektronen heeft een chloride-ion, Cl⁻?",
+          "question_en": "How many electrons does a chloride ion have, Cl?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "explanation_nl": "Cl⁻ heeft 17 protonen en 18 elektronen. (Bron: umdearborn.edu.)",
+      "explanation_en": "Cl⁻ has 17 protons and 18 electrons. (Source: umdearborn.edu.)"
+    }
+  ]
+}

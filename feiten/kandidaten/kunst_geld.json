@@ -19,9 +19,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Dimensions | 77 cm × 53 cm (30 in × 21 in)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "De bron noemt de afmetingen in één infoboxregel. Lengte 90 tekens; wat lang.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "en": "How tall is the Mona Lisa painting by Leonardo da Vinci in centimetres?",
@@ -45,9 +67,31 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Dimensions | 77 cm × 53 cm (30 in × 21 in)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "De bron noemt de afmetingen in één infoboxregel. Lengte 91 tekens; wat lang.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "en": "How wide is the Mona Lisa painting by Leonardo da Vinci in centimetres?",
@@ -386,10 +430,38 @@
         "oordeel": "goedgekeurd",
         "brongetal": "On 1 January 1852 the Netherlands issued its first series of postage stamps.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Bronzin ondersteunt het jaartal exact.",
-        "gekeurd_op": "2026-12-14"
-      }
+        "gekeurd_op": "2026-12-14",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur",
+          "labels": [
+            "alleen_nl"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-17T07:11:15Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": [
+              "alleen_nl"
+            ]
+          }
+        }
+      },
+      "alleen_nl": true
     },
     {
       "id": "first-dutch-stamp-sheet",

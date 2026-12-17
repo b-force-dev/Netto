@@ -1,0 +1,1119 @@
+{
+  "theme": "Gebouwen en infrastructuur",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 8 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr810",
+      "question_en": "How many sphinxes are there before the temple of Hatchepsut?",
+      "question_nl": "Hoeveel sfinxen staan er voor de tempel van Hatsjepsoet?",
+      "answer": 6,
+      "unit": "sfinxen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De oorspronkelijke processieweg is niet volledig bewaard.",
+      "source_url": "https://nl.wikipedia.org/wiki/Tempel_van_Hatsjepsoet",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "349-392\nNaville E., Deir el-Bahari, 6 v., 1895-1908\nSiliotto A., Dal der Koningen, 1996\nWerbrouck M., Le temple d'Hatsjepsout à Deir el-Bahari, 1948\n\n\nNoten\n\n\nExterne links\n(en)  Meer informatie over de tempel.",
+      "herkomst": {
+        "catalog_id": "text-3ccf2c75083c43b0",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!774"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "Het opgegeven antwoord (6) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (6) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen expliciet aantal van zes gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr256",
+      "question_en": "How many kilometres long is the Suez Canal?",
+      "question_nl": "Hoeveel kilometer lang is het Suezkanaal?",
+      "answer": 193,
+      "unit": "kilometer",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De route door de meren maakt de afstand lastig te schatten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Suezkanaal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Suezkanaal (Arabisch: قناة السويس Qanâ el Suweis) is een 193 km lang kanaal in de Landengte van Suez in Egypte, officieel geopend in 1869.",
+      "herkomst": {
+        "catalog_id": "text-3dae52d83cc348cd",
+        "plekken": [
+          "library:ed5eee90-f5ae-57b7-82e4-260d6aa2cc42",
+          "race:pool-210",
+          "vragen/vragen_review_compleet.xlsx#Vragen!254",
+          "vragen/vragen_review_compleet.xlsx#Vragen!562"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het Suezkanaal is 193 km lang. (Wikipedia)",
+      "explanation_en": "The Suez Canal is 193 km long. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "193 km lang kanaal",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr799",
+      "question_en": "How many metres high is Cairo Tower?",
+      "question_nl": "Hoeveel meter hoog is de Cairo Tower?",
+      "answer": 187,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Een maatstaf voor de skyline van Caïro ontbreekt vaak.",
+      "source_url": "https://nl.wikipedia.org/wiki/Cairo_Tower",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Cairo Tower is 187 meter hoog.",
+      "herkomst": {
+        "catalog_id": "text-3fb92f9864eaa41a",
+        "plekken": [
+          "race:pool-114",
+          "vragen/vragen_review_compleet.xlsx#Vragen!769"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De toren op het Nijleiland is 187 meter hoog. (Wikipedia)",
+      "explanation_en": "The tower on the Nile island is 187 metres tall. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "187 meter hoog",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Weinig bekend bouwwerk zonder sterke verrassing.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr242",
+      "question_en": "How many spectators could the Colosseum hold?",
+      "question_nl": "Hoeveel toeschouwers pasten er in het Colosseum?",
+      "answer": 50000,
+      "unit": "toeschouwers",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De antieke zitplaatsen zijn lastig te reconstrueren.",
+      "source_url": "https://nl.wikipedia.org/wiki/Colosseum",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De cavea bood plaats aan meer dan 50.000 toeschouwers.",
+      "herkomst": {
+        "catalog_id": "text-405211148f4b9a31",
+        "plekken": [
+          "library:7fba9913-d191-5436-b429-2a2011ac848e",
+          "race:pool-109",
+          "vragen/vragen_review_compleet.xlsx#Vragen!240"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De tribunes boden plaats aan meer dan 50.000 mensen. (Wikipedia)",
+      "explanation_en": "The stands accommodated over 50,000 people. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "meer dan 50.000 toeschouwers",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te ronde ondergrens.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr831",
+      "question_en": "Across how many countries is Le Corbusier's World Heritage site spread?",
+      "question_nl": "Over hoeveel landen is het werelderfgoed van Le Corbusier verspreid?",
+      "answer": 7,
+      "unit": "landen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De gebouwen liggen op verschillende continenten.",
+      "source_url": "https://whc.unesco.org/en/list/1321/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De zeventien onderdelen van het erfgoed liggen verspreid over zeven landen.",
+      "herkomst": {
+        "catalog_id": "text-41ccf86c14c859f4",
+        "plekken": [
+          "library:b2d40f6a-b276-500a-8007-e4c2a0c2998c",
+          "vragen/vragen_review_compleet.xlsx#Vragen!795"
+        ],
+        "in_spel": true
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "Het werelderfgoed is verspreid over zeven landen. (whc.unesco.org)",
+      "explanation_en": "The World Heritage property spans seven countries. (whc.unesco.org)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "zeven landen",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Te specialistische selectie van gebouwen.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr220",
+      "question_en": "How many arches does the Sydney Harbour Bridge have?",
+      "question_nl": "Uit hoeveel parallelle boogspanten bestaat de boog van de Sydney Harbour Bridge?",
+      "answer": 2,
+      "unit": "boogspanten",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Een boog kan uit meerdere spanten bestaan.",
+      "source_url": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De boog bestaat uit twee parallelle stalen boogspanten met elk 28 panelen.",
+      "herkomst": {
+        "catalog_id": "text-43242967bf7d66df",
+        "plekken": [
+          "race:pool-217",
+          "vragen/vragen_review_compleet.xlsx#Vragen!218"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (2) is voor deze vraag niet bevestigd. (Wikipedia)",
+      "explanation_en": "The proposed answer (2) could not be verified for this question. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Engels vraagt iets anders en aantal niet letterlijk gevonden.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr29",
+      "question_en": "What is the length of the Panama Canal from the Atlantic to the Pacific in km?",
+      "question_nl": "Wat is de lengte van het Panamakanaal van de Atlantische naar de Stille Oceaan in km?",
+      "answer": 82,
+      "unit": "kilometer",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De route door het meer is langer dan de smalste landstrook.",
+      "source_url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Panamakanaal is 82 kilometer lang.",
+      "herkomst": {
+        "catalog_id": "text-46e3319ffef13b57",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!30"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "Het kanaal tussen beide oceanen meet 82 km. (Wikipedia)",
+      "explanation_en": "The canal between the oceans measures 82 km. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Length 82 km",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "dubbel met schepen_zeevaart.json/canal-panama-length-82km",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr235",
+      "question_en": "What is the total length of Japan's Akashi Kaikyō suspension bridge in metres?",
+      "question_nl": "Hoeveel meter lang is de Japanse hangbrug Akashi Kaikyō in totaal?",
+      "answer": 3911,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De aanbruggen voegen veel lengte toe.",
+      "source_url": "https://en.wikipedia.org/wiki/Akashi_Kaiky%C5%8D_Bridge",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De brug is in totaal 3911 meter lang.",
+      "herkomst": {
+        "catalog_id": "text-48d02d5065494afd",
+        "plekken": [
+          "breinkrakers:bk-85",
+          "vragen/vragen_review_compleet.xlsx#Vragen!233"
+        ],
+        "in_spel": true
+      },
+      "uitleg_of_foto": true,
+      "explanation_nl": "De totale lengte is 3.911 meter. (Wikipedia)",
+      "explanation_en": "The overall length is 3,911 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "3,911 m (12,831 ft) long overall",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Deze Japanse brug is te weinig bekend om de totale lengte voor je te zien. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many meters long is the Akashi Kaikyō Bridge in Japan?",
+          "question_nl": "Hoeveel meter lang is de Akashi Kaikyōbrug in Japan?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr18",
+      "question_en": "How many rooms does Buckingham Palace have?",
+      "question_nl": "Hoeveel kamers heeft Buckingham Palace?",
+      "answer": 775,
+      "unit": "kamers",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De bekende voorgevel laat maar een deel van het paleis zien.",
+      "source_url": "https://nl.wikipedia.org/wiki/Buckingham_Palace",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het paleis heeft 775 kamers (waarvan 78 badkamers), 1514 deuren en ruim 760 vensters, die om de zes weken worden gereinigd.",
+      "herkomst": {
+        "catalog_id": "text-495cbfe331342204",
+        "plekken": [
+          "breinkrakers:bk-108",
+          "breinkrakers:bk-58",
+          "vragen/vragen_review_compleet.xlsx#Vragen!19"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Buckingham Palace telt 775 kamers, waaronder 78 badkamers. (Wikipedia)",
+      "explanation_en": "Buckingham Palace has 775 rooms, including 78 bathrooms. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "775 kamers",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr450",
+      "question_en": "How many kilograms does an average stone block of the Great Pyramid of Giza weigh?",
+      "question_nl": "Hoeveel kilogram weegt een blok van de Grote Piramide van Gizeh gemiddeld?",
+      "answer": 2500,
+      "unit": "kilogram",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De blokken verschillen sterk in grootte.",
+      "source_url": "https://nl.wikipedia.org/wiki/Piramide_van_Cheops",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een veelgebruikte schatting voor een gemiddeld blok is 2500 kilogram; individuele blokken verschillen sterk.",
+      "herkomst": {
+        "catalog_id": "text-4f2f578529c40ef0",
+        "plekken": [
+          "library:bce0db8f-718a-5781-bbd7-2998bc1c0f56",
+          "race:pool-063",
+          "vragen/vragen_review_compleet.xlsx#Vragen!443"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Een steen van de piramide weegt gemiddeld 2.500 kg. (Wikipedia)",
+      "explanation_en": "A block of the pyramid weighs 2,500 kg on average. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "gemiddeld gewicht van 2500 kilogram",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilograms does an average stone block of the Great Pyramid weigh?",
+          "question_nl": "Hoeveel kilogram weegt een blok van de Piramide van Cheops gemiddeld?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed, maar de Nederlandse zin zei 'Piramide van Cheops' en de andere vragen 'Grote Piramide van Gizeh'. Dat is dezelfde piramide; nu overal dezelfde naam, met een stippellijn die uitlegt welke het is. Niet samen in een puzzel met de vraag over het aantal blokken.",
+          "op": "2026-12-17T07:02:10Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-17T07:02:10Z",
+        "aanpassing": "'Piramide van Cheops' werd 'Grote Piramide van Gizeh', zoals in de Engelse zin en de andere vragen"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram weegt een blok van de Piramide van Cheops gemiddeld?",
+        "en": "How many kilograms does an average stone block of the Great Pyramid of Giza weigh?",
+        "herschreven_op": "2026-12-17T07:02:10Z"
+      },
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr240",
+      "question_en": "How many minarets does the Taj Mahal have?",
+      "question_nl": "Hoeveel minaretten heeft de Taj Mahal?",
+      "answer": 4,
+      "unit": "minaretten",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De centrale koepel trekt de meeste aandacht.",
+      "source_url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het mausoleum heeft vier minaretten, een op elke hoek van het platform.",
+      "herkomst": {
+        "catalog_id": "text-53d52e809e495fb9",
+        "plekken": [
+          "breinkrakers:bk-182",
+          "race:pool-248",
+          "vragen/vragen_review_compleet.xlsx#Vragen!238"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Op elk van de vier hoeken staat een minaret. (Wikipedia)",
+      "explanation_en": "A minaret stands at each of the four corners. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Four minarets",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De vier hoektorens zijn een klein herkenningsfeit. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-nr254",
+      "question_en": "What is the height of the Eiffel Tower in meters (with antenna)?",
+      "question_nl": "Wat is de hoogte van de Eiffeltoren in meters (met antenne)?",
+      "answer": 330,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De antennes steken boven de oorspronkelijke toren uit.",
+      "source_url": "https://nl.wikipedia.org/wiki/Eiffeltoren",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De toren heeft een hoogte van 330 meter, met zijn 116 antennes.",
+      "herkomst": {
+        "catalog_id": "text-598b27a078199e0f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!252"
+        ],
+        "in_spel": false
+      },
+      "explanation_nl": "Met antennes bereikt de Eiffeltoren 330 meter. (Wikipedia)",
+      "explanation_en": "Including its antennas, the Eiffel Tower reaches 330 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "330 meter, met zijn 116 antennes",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr228",
+      "question_en": "How many lions stand at the base of Nelson's Column in London's Trafalgar Square?",
+      "question_nl": "Hoeveel leeuwen staan er bij Nelson's Column op Trafalgar Square in Londen?",
+      "answer": 4,
+      "unit": "leeuwen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De beelden staan verspreid over de voet van het monument.",
+      "source_url": "https://en.wikipedia.org/wiki/Nelson%27s_Column",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Aan de voet van Nelson’s Column op Trafalgar Square liggen vier bronzen leeuwen.",
+      "herkomst": {
+        "catalog_id": "text-5b5459518e623327",
+        "plekken": [
+          "race:pool-195",
+          "vragen/vragen_review_compleet.xlsx#Vragen!226"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Vier bronzen leeuwen bewaken de voet van de zuil. (Wikipedia)",
+      "explanation_en": "Four bronze lions guard the base of the column. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four bronze lions",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het kleine aantal beelden rond één monument is lokale detailkennis. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many lions are there around the Nelsons Column in London?",
+          "question_nl": "Hoeveel leeuwen staan er rond de Nelson’s Column in Londen?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      }
+    },
+    {
+      "id": "oud-nr817",
+      "question_en": "How many tonnes does the Eiffel Tower's metal frame weigh?",
+      "question_nl": "Hoeveel ton weegt het metalen geraamte van de Eiffeltoren?",
+      "answer": 7300,
+      "unit": "ton",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De open constructie maakt het gewicht lastig te schatten.",
+      "source_url": "https://www.toureiffel.paris/en/the-monument/key-figures",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Voor de Eiffeltoren werd 7300 ton (puddel)ijzer gebruikt.",
+      "herkomst": {
+        "catalog_id": "text-5b6a9964a4b5f7f3",
+        "plekken": [
+          "breinkrakers:bk-101",
+          "breinkrakers:bk-102",
+          "breinkrakers:bk-155",
+          "race:pool-139",
+          "vragen/vragen_review_compleet.xlsx#Vragen!781"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel ton staal werd gebruikt voor de Eiffeltoren?"
+      },
+      "explanation_nl": "Het metalen geraamte weegt 7.300 ton en het geheel 10.100 ton. (toureiffel.paris)",
+      "explanation_en": "The metal frame weighs 7,300 tonnes and the whole structure 10,100 tonnes. (toureiffel.paris)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Weight of the metal frame 7,300 tons",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Beide talen vragen nu naar het gewicht van het geraamte.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many tons of steel was used for the Eiffel Tower?",
+          "question_nl": "Hoeveel ton ijzer werd gebruikt voor de Eiffeltoren?"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-16",
+          "stap": "klaar"
+        },
+        "definitief": true
+      }
+    },
+    {
+      "id": "oud-nr792",
+      "question_en": "How many metres tall is the Great Pyramid of Giza today?",
+      "question_nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh nu?",
+      "answer": 139,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De oorspronkelijke top is niet meer intact.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Oorspronkelijk 146,6 meter; door erosie nu 138,5.",
+      "herkomst": {
+        "catalog_id": "text-5d2c266b7177da3a",
+        "plekken": [
+          "breinkrakers:bk-26",
+          "breinkrakers:bk-74",
+          "breinkrakers:bk-75",
+          "library:5a788f8b-bb7a-5298-8bae-2a27f94bd337",
+          "race:pool-017",
+          "vragen/vragen_review_compleet.xlsx#Vragen!763"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De huidige hoogte is 138,5 meter. (Wikipedia)",
+      "explanation_en": "The present height is 138.5 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Current: 138.5 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many metres high is the Great Pyramid of Giza rounded to the nearest ten?",
+          "question_nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh nu?"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "todo",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": false
+      },
+      "uitleg_of_foto": true
+    },
+    {
+      "id": "oud-nr250",
+      "question_en": "How many columns does the Parthenon have on the long side?",
+      "question_nl": "Hoeveel zuilen heeft het Parthenon aan de lange zijde?",
+      "answer": 17,
+      "unit": "zuilen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De hoekzuilen horen bij twee zijden.",
+      "source_url": "https://nl.wikipedia.org/wiki/Parthenon",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De verhouding van de zuilen van de buitenste colonnade is 8 × 17 en deze telt in totaal 46 zuilen.",
+      "herkomst": {
+        "catalog_id": "text-619d281ba719fe89",
+        "plekken": [
+          "race:pool-098",
+          "vragen/vragen_review_compleet.xlsx#Vragen!248"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het Parthenon heeft acht zuilen aan de korte en zeventien aan de lange zijde. (Wikipedia)",
+      "explanation_en": "The Parthenon has eight columns on a short side and seventeen on a long side. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "8 × 17",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De precieze verdeling van de zuilen per gevel is een architectuurweetje. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      }
+    },
+    {
+      "id": "oud-q773",
+      "question_en": "How many entrances to the Colosseum were for ordinary spectators?",
+      "question_nl": "Hoeveel ingangen van het Colosseum waren bestemd voor gewone bezoekers?",
+      "answer": 76,
+      "unit": "ingangen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Ook speciale gasten hadden eigen ingangen.",
+      "source_url": "https://en.wikipedia.org/wiki/Colosseum",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Colosseum had 80 ingangen, waarvan 76 genummerde ingangen voor het publiek.",
+      "herkomst": {
+        "catalog_id": "text-62ba0fc010a24cc7",
+        "plekken": [
+          "library:dd3e1e64-1103-5337-aea9-a1cb75b010aa"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Van de tachtig ingangen waren er 76 voor gewone bezoekers. (Wikipedia)",
+      "explanation_en": "Of the eighty entrances, 76 served ordinary spectators. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "76 of which were used by ordinary spectators",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many numbered public entrances did the Colosseum have?",
+          "question_nl": "Hoeveel genummerde publieksingangen had het Colosseum?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr221",
+      "question_en": "How many centimeters does the Eiffel Tower turn off on a hot summer day?",
+      "question_nl": "Hoeveel centimeter zet de Eiffeltoren uit op een hete zomerdag?",
+      "answer": 15,
+      "unit": "centimeter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Het uitzetten van metaal hangt af van de temperatuur.",
+      "source_url": "https://www.toureiffel.paris/en/the-monument/key-figures",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Eiffeltoren kan bij warmte tot ongeveer 15 centimeter uitzetten.",
+      "herkomst": {
+        "catalog_id": "text-630fb532d4b82290",
+        "plekken": [
+          "connection:fd337ed6-c001-533a-970e-0e3d4f60be9b",
+          "race:pool-254",
+          "vragen/vragen_review_compleet.xlsx#Vragen!219"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het opgegeven antwoord (15) is voor deze vraag niet bevestigd. (toureiffel.paris)",
+      "explanation_en": "The proposed answer (15) could not be verified for this question. (toureiffel.paris)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen bevestiging van 15 cm als hoogteverschil op een hete dag.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr1247",
+      "question_en": "How many windmills are there at Kinderdijk?",
+      "question_nl": "Hoeveel windmolens staan er bij Kinderdijk?",
+      "answer": 19,
+      "unit": "windmolens",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De molens staan langs verschillende waterlopen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Kinderdijk",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De 19 windmolens zijn verdeeld in een rij van acht molens aan de Nederwaard (dit zijn de ronde stenen molens), een rij van acht rietgedekte achtkanters aan de Overwaard, met daarnaast een wipmolen; de Blokweerse molen die de polder Blokweer bemaalt en in de polder Nieuw-Lekkerland twee rietgedekte a",
+      "herkomst": {
+        "catalog_id": "text-63934223580d1027",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1156"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Bij Kinderdijk staan negentien windmolens. (Wikipedia)",
+      "explanation_en": "Kinderdijk has nineteen windmills. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "19 windmolens",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr26",
+      "question_en": "How many floors does Taipei 101 have?",
+      "question_nl": "Hoeveel verdiepingen heeft Taipei 101?",
+      "answer": 101,
+      "unit": "verdiepingen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De kelderlagen kunnen verwarring geven.",
+      "source_url": "https://nl.wikipedia.org/wiki/Taipei",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Taipei kan verwijzen naar:\n\nTaipei (stad), de hoofdstad van Taiwan\nNieuw Taipei, een stadsprovincie die de stad Taipei omringt\nChinees Taipei, een aanduiding voor Taiwan\nTaipei 101, een wolkenkrabber in de Taiwanese hoofdstad",
+      "herkomst": {
+        "catalog_id": "text-6bc8f2393df45d11",
+        "plekken": [
+          "breinkrakers:bk-107",
+          "vragen/vragen_review_compleet.xlsx#Vragen!27"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De toren telt 101 bovengrondse verdiepingen. (Wikipedia)",
+      "explanation_en": "The tower has 101 above-ground floors. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "101 floors above ground",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Naam geeft het antwoord weg.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Taipei_101"
+      }
+    },
+    {
+      "id": "oud-nr19",
+      "question_en": "How many lifts does the Burj Khalifa have?",
+      "question_nl": "Hoeveel liften heeft de Burj Khalifa?",
+      "answer": 57,
+      "unit": "liften",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Niet alle liften bedienen alle verdiepingen.",
+      "source_url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Burj Khalifa has 57 elevators and 8 escalators.",
+      "herkomst": {
+        "catalog_id": "text-6cbac49de286dc40",
+        "plekken": [
+          "race:pool-092",
+          "vragen/vragen_review_compleet.xlsx#Vragen!20"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De Burj Khalifa telt 57 liften en acht roltrappen. (Wikipedia)",
+      "explanation_en": "The Burj Khalifa has 57 elevators and eight escalators. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "57 elevators",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr24",
+      "question_en": "How many steps lead from street level to the 102nd floor of the Empire State Building?",
+      "question_nl": "Hoeveel treden leiden van straatniveau naar de 102e verdieping van het Empire State Building?",
+      "answer": 1860,
+      "unit": "traptreden",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Het gebouw heeft meerdere observatiedekken.",
+      "source_url": "https://www.esbnyc.com/about/facts-figures",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The Empire State Building has 103 floors, with 1,860 steps from street level to the 102nd floor observation deck.",
+      "herkomst": {
+        "catalog_id": "text-73a05beb58801cac",
+        "plekken": [
+          "breinkrakers:bk-40",
+          "race:pool-089",
+          "vragen/vragen_review_compleet.xlsx#Vragen!25"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Naar het dek op de 102e verdieping zijn het 1.860 treden. (esbnyc.com)",
+      "explanation_en": "There are 1,860 steps to the 102nd-floor observatory. (esbnyc.com)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "1,860 steps between street level and the 102nd Floor",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Observatiedek benoemd om verwarring met verdieping 86 te voorkomen.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many steps does the Empire State Building have from street level to observation deck?",
+          "question_nl": "Hoeveel treden heeft het Empire State Building van straatniveau tot het observatiedek?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr791",
+      "question_en": "How many meters high is the Eiffel Tower with antenna?",
+      "question_nl": "Hoeveel meter hoog is de Eiffeltoren met antenne?",
+      "answer": 330,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De antenne voegt hoogte toe.",
+      "source_url": "https://nl.wikipedia.org/wiki/Eiffeltoren",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "| hoogte = 1e etage: 57,63 m 2e etage: 115,73 m 3e etage: 276,13 m Top (incl. antenne): 330 m",
+      "herkomst": {
+        "catalog_id": "text-74c7fb75193b224c",
+        "plekken": [
+          "race:pool-200",
+          "vragen/vragen_review_compleet.xlsx#Vragen!762"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "Inclusief antenne meet de toren 330 meter. (Wikipedia)",
+      "explanation_en": "The tower reaches 330 metres with its antenna. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Top (incl. antenne): 330 m",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "dubbel met oud_08_gebouwen_en_infrastructuur.json/oud-nr254",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr801",
+      "question_en": "How many metres high is Neuschwanstein Castle?",
+      "question_nl": "Hoeveel meter hoog is kasteel Neuschwanstein?",
+      "answer": 65,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Door de hoge rots lijkt het kasteel zelf hoger.",
+      "source_url": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het kasteel meet 65 meter.",
+      "herkomst": {
+        "catalog_id": "text-7621f76a1f13c05b",
+        "plekken": [
+          "race:pool-162",
+          "vragen/vragen_review_compleet.xlsx#Vragen!770"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "explanation_nl": "De vermelde hoogte van het kasteel is 65 meter. (Wikipedia)",
+      "explanation_en": "The listed height of the castle is 65 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "65 metres",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr225",
+      "question_en": "How many tonnes does London's Big Ben bell weigh?",
+      "question_nl": "Hoeveel ton weegt de Londense luidklok Big Ben?",
+      "answer": 14,
+      "unit": "ton",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De grootte van de luidklok is vanaf de straat niet zichtbaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Big_Ben",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Great Bell weegt 13,7 ton.",
+      "herkomst": {
+        "catalog_id": "text-76fdadc02bf27223",
+        "plekken": [
+          "breinkrakers:bk-134",
+          "breinkrakers:bk-142",
+          "library:4ebdf3e9-2727-59a3-81b7-33c797b6a9ba",
+          "race:pool-091",
+          "vragen/vragen_review_compleet.xlsx#Vragen!223"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De Londense luidklok weegt 13,7 ton. (Wikipedia)",
+      "explanation_en": "The London bell weighs 13.7 tonnes. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "13.7 tonnes",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bronwaarde in metrische tonnen afgerond en luidklok verduidelijkt.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilograms does Big Ben's bell weigh?",
+          "question_nl": "Hoeveel kilogram weegt de klok van Big Ben?",
+          "answer": 13700
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr770",
+      "question_en": "How many well-known pyramids does Egypt have in total approximately (in dozens of rounded)?",
+      "question_nl": "Hoeveel piramides telt Egypte ongeveer?",
+      "answer": 120,
+      "unit": "piramides",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Nieuwe vondsten en ruïnes veranderen de telling.",
+      "source_url": "https://en.wikipedia.org/wiki/Egyptian_pyramids",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Tellingen lopen van 118 tot 138, afhankelijk van wat je meetelt.",
+      "herkomst": {
+        "catalog_id": "text-79e7a061b9e1bf88",
+        "plekken": [
+          "race:pool-009",
+          "vragen/vragen_review_compleet.xlsx#Vragen!745"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De pagina noemt onder meer een ondergrens van 138 piramides. (Wikipedia)",
+      "explanation_en": "The page gives a lower bound of 138 pyramids among other estimates. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "At least 138 identified pyramids",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Verschillende ondergrenzen zonder bevestiging van 120.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr244",
+      "question_en": "How many towers are in the design for Barcelona's Sagrada Família?",
+      "question_nl": "Hoeveel torens telt het ontwerp van de Sagrada Família in Barcelona?",
+      "answer": 18,
+      "unit": "torens",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De bouwfoto's tonen verschillende stadia van voltooiing.",
+      "source_url": "https://sagradafamilia.org/en/basilica",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het voltooide ontwerp voorziet in achttien torens.",
+      "herkomst": {
+        "catalog_id": "text-7b1488cb6cf1873c",
+        "plekken": [
+          "race:pool-076",
+          "vragen/vragen_review_compleet.xlsx#Vragen!242"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het ontwerp omvat achttien torens. (Wikipedia)",
+      "explanation_en": "The design calls for eighteen spires. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "eighteen spires",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+        "oud": {
+          "question_en": "How many towers does the Sagrada Família have according to the completed design?",
+          "question_nl": "Hoeveel torens heeft de Sagrada Família volgens het voltooide ontwerp?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr778",
+      "question_en": "How many metres long is the main span of the Golden Gate Bridge?",
+      "question_nl": "Hoeveel meter lang is de hoofdoverspanning van de Golden Gate Bridge?",
+      "answer": 1280,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De totale brug is veel langer dan het deel tussen de torens.",
+      "source_url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De hoofdoverspanning van de Golden Gate Bridge is 4200 voet lang: 1280 meter.",
+      "herkomst": {
+        "catalog_id": "text-7b9cdd457dcd8f48",
+        "plekken": [
+          "race:pool-120",
+          "vragen/vragen_review_compleet.xlsx#Vragen!751"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "explanation_nl": "De hoofdoverspanning meet 1.280 meter. (Wikipedia)",
+      "explanation_en": "The main span measures 1,280 metres. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "4,200 feet (1,280 m)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Eenheid en brugterm in het Engels hersteld.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many kilometres long is the Golden Gate Bridge main tension segment?",
+          "question_nl": "Hoeveel meter lang is de hoofdoverspanning van de Golden Gate Bridge?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr785",
+      "question_en": "How many meters deep is the foundation of the Burj Khalifa about?",
+      "question_nl": "Hoeveel meter diep ligt de fundering van de Burj Khalifa ongeveer?",
+      "answer": 50,
+      "unit": "meter",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "De funderingsplaat en de palen hebben verschillende afmetingen.",
+      "source_url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De toren staat op palen van ongeveer vijftig meter diep.",
+      "herkomst": {
+        "catalog_id": "text-7f206f5a8eaed65a",
+        "plekken": [
+          "race:pool-187",
+          "vragen/vragen_review_compleet.xlsx#Vragen!757"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "De palen zijn 43 meter lang. (Wikipedia)",
+      "explanation_en": "The piles are 43 metres long. (Wikipedia)",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "43 m in length",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Paallengte bevestigt geen funderingsdiepte van 50 meter.",
+        "gekeurd_op": "2026-12-16"
+      }
+    },
+    {
+      "id": "oud-nr773",
+      "question_en": "How many entrances did the Colosseum have at ground level in total?",
+      "question_nl": "Hoeveel ingangen had het Colosseum in totaal op straatniveau?",
+      "answer": 80,
+      "unit": "ingangen",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Niet alle ingangen waren voor het gewone publiek.",
+      "source_url": "https://en.wikipedia.org/wiki/Colosseum",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Het Colosseum had 80 ingangen, waarvan 76 genummerde ingangen voor het publiek.",
+      "herkomst": {
+        "catalog_id": "text-8535e4f16ae1d287",
+        "plekken": [
+          "race:pool-271",
+          "vragen/vragen_review_compleet.xlsx#Vragen!748"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Er waren tachtig ingangen op straatniveau, waarvan 76 voor gewone bezoekers. (Wikipedia)",
+      "explanation_en": "There were eighty ground-level entrances, including 76 for ordinary spectators. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "eighty entrances at ground level",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many entrances does the Coliseum have?",
+          "question_nl": "Hoeveel ingangen had het Colosseum?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr229",
+      "question_en": "How many elevators does the Empire State Building have?",
+      "question_nl": "Hoeveel liften heeft het Empire State Building?",
+      "answer": 73,
+      "unit": "liften",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Niet iedere lift bedient alle verdiepingen.",
+      "source_url": "https://nl.wikipedia.org/wiki/Empire_State_Building",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Van de 73 liften gaat er niet één rechtstreeks naar de bovenste verdieping.",
+      "herkomst": {
+        "catalog_id": "text-85bdc49b4b280c1f",
+        "plekken": [
+          "breinkrakers:bk-70",
+          "breinkrakers:bk-71",
+          "library:1cd49ccd-8a68-5513-acfd-3c61961763bd",
+          "race:pool-082",
+          "vragen/vragen_review_compleet.xlsx#Vragen!227"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Het gebouw telt 73 liften. (Wikipedia)",
+      "explanation_en": "The building has 73 elevators. (Wikipedia)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "73 liften",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    },
+    {
+      "id": "oud-nr820",
+      "question_en": "How many steps does the Eiffel Tower have to the top?",
+      "question_nl": "Hoeveel traptreden telt de Eiffeltoren naar de top?",
+      "answer": 1665,
+      "unit": "traptreden",
+      "category": "Gebouwen en infrastructuur",
+      "why_uncertain": "Bezoekers mogen maar een deel van de trap beklimmen.",
+      "source_url": "https://www.toureiffel.paris/en/the-monument/key-figures",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Van de begane grond tot de top zijn het 1665 treden.",
+      "herkomst": {
+        "catalog_id": "text-8632fd9627163281",
+        "plekken": [
+          "breinkrakers:bk-143",
+          "breinkrakers:bk-145",
+          "breinkrakers:bk-45",
+          "vragen/vragen_review_compleet.xlsx#Vragen!784"
+        ],
+        "in_spel": true
+      },
+      "explanation_nl": "Er zijn 1.665 treden naar de top, waarvan bezoekers er 674 mogen beklimmen. (toureiffel.paris)",
+      "explanation_en": "Of the 1,665 steps to the top, visitors may climb 674. (toureiffel.paris)",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1,665 steps from the ground to the top",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://www.toureiffel.paris/en/news/visit/take-stairs-and-discover-eiffel-tower-new-way",
+        "plezier_herkeurd": "2026-12-17"
+      }
+    }
+  ]
+}

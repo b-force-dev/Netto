@@ -1,0 +1,962 @@
+{
+  "theme": "Milieu en duurzaamheid",
+  "checked_on": "2026-12-17",
+  "source_note": "Oude vragenbank, pakket 51 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr1090",
+      "question_en": "What was the average atmospheric CO₂ concentration in parts per million in 2024?",
+      "question_nl": "Hoeveel delen CO₂ per miljoen delen lucht bevatte de atmosfeer gemiddeld in 2024?",
+      "answer": 425,
+      "unit": "ppm",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Een losse CO₂-meting hangt af van maand en meetstation en is vooral vakkennis.",
+      "source_url": "https://climate.nasa.gov/vital-signs/carbon-dioxide/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Met een peiljaar erbij hoort 425 ppm bij 2024 en veroudert het antwoord niet meer. De concentratie stijgt met ruim twee ppm per jaar.",
+      "herkomst": {
+        "catalog_id": "text-030a200da4a09a2d",
+        "plekken": [
+          "breinkrakers:bk-103",
+          "breinkrakers:bk-104",
+          "breinkrakers:bk-44",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1036"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "was: Hoeveel delen CO₂ per miljoen delen lucht meet NASA nu?"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Een losse CO₂-meting hangt af van maand en meetstation en is vooral vakkennis.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel delen CO₂ per miljoen delen lucht mat NASA in 2024?",
+          "question_en": "How many parts of CO2 per million parts of air currently call NASA a rounded value?",
+          "answer": 425,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr53",
+      "question_en": "What percentage of Earth’s freshwater is in ice caps, glaciers and permanent snow?",
+      "question_nl": "Hoeveel procent van al het zoete water op aarde zit in ijskappen, gletsjers en eeuwige sneeuw?",
+      "answer": 69,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Meren en rivieren zijn zichtbaar, maar veel zoet water ligt bevroren aan de polen.",
+      "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/where-earths-water",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Bijna zeventig procent van het zoete water zit vast in ijs en gletsjers.",
+      "herkomst": {
+        "catalog_id": "text-095255c18bc498d9",
+        "plekken": [
+          "breinkrakers:bk-31",
+          "breinkrakers:bk-32",
+          "breinkrakers:bk-79",
+          "race:pool-082",
+          "vragen/vragen_review_compleet.xlsx#Vragen!54"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "68.7",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Meren en rivieren zijn zichtbaar, maar veel zoet water ligt bevroren aan de polen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Welk percentage van het zoete water zit vast in ijs en gletsjers?",
+          "question_en": "What percentage of the fresh water is stuck in ice and glaciers?",
+          "answer": 69,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De USGS rekent ook eeuwige sneeuw mee en komt uit op 68,7 procent. (usgs.gov)",
+      "explanation_en": "The USGS includes permanent snow and puts the total at 68.7%. (usgs.gov)"
+    },
+    {
+      "id": "oud-nr1098",
+      "question_en": "How many tonnes of plastic waste does the world generate each year?",
+      "question_nl": "Hoeveel ton plastic afval produceert de wereld per jaar?",
+      "answer": 400000000,
+      "unit": "ton",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Het ronde cijfer mist een peiljaar en productie is iets anders dan afval.",
+      "source_url": "https://www.unep.org/interactives/beat-plastic-pollution/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "UNEP houdt ongeveer 400 miljoen ton plastic afval per jaar aan; dubbel met 1081.",
+      "herkomst": {
+        "catalog_id": "text-18a24086a3bd9057",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1043"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Het ronde cijfer mist een peiljaar en productie is iets anders dan afval.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel ton plastic afval produceert de mensheid jaarlijks volgens UNEP ongeveer?",
+          "question_en": "How many tonnes of plastic waste does humanity produce each year, according to UNEP estimates?",
+          "answer": 400000000,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr411",
+      "question_en": "How many kilograms of household waste per person did the Dutch collect in 2025?",
+      "question_nl": "Hoeveel kilogram huishoudelijk afval werd per inwoner ingezameld in Nederland in 2025?",
+      "answer": 449,
+      "unit": "kilogram",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Je kunt je eigen afvalzakken inschatten, maar grofvuil en tuinafval vergeet je makkelijk.",
+      "source_url": "https://www.cbs.nl/nl-nl/cijfers/detail/83558NED",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De voorlopige CBS-cijfers voor 2025 geven 449 kilogram ingezameld huishoudelijk afval per inwoner.",
+      "herkomst": {
+        "catalog_id": "text-1fb04df313533e66",
+        "plekken": [
+          "breinkrakers:bk-129",
+          "breinkrakers:bk-47",
+          "vragen/vragen_review_compleet.xlsx#Vragen!405"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "449 kilogram",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Je kunt je eigen afvalzakken inschatten, maar grofvuil en tuinafval vergeet je makkelijk.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.cbs.nl/nl-nl/nieuws/2026/29/6-kilo-minder-afval-per-inwoner-in-2025"
+      },
+      "explanation_nl": "Gemeenten zamelden in 2025 per inwoner 449 kilogram huishoudelijk afval in, zes kilo minder dan een jaar eerder. (cbs.nl)",
+      "explanation_en": "In 2025 municipalities collected 449 kg of household waste per person, six kilos less than a year earlier. (cbs.nl)"
+    },
+    {
+      "id": "oud-nr1091",
+      "question_en": "How many parts per million of CO₂ were in the atmosphere before the Industrial Revolution?",
+      "question_nl": "Hoeveel delen CO₂ per miljoen delen lucht bevatte de atmosfeer vóór de industriële revolutie?",
+      "answer": 280,
+      "unit": "ppm",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Zonder kennis van atmosferische meetwaarden is dit een schoolboekfeit.",
+      "source_url": "https://en.wikipedia.org/wiki/Carbon_dioxide_in_Earth%27s_atmosphere",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De pre-industriele concentratie wordt op ongeveer 280 ppm gesteld.",
+      "herkomst": {
+        "catalog_id": "text-397b6d04e0d86a87",
+        "plekken": [
+          "breinkrakers:bk-119",
+          "breinkrakers:bk-161",
+          "breinkrakers:bk-162",
+          "breinkrakers:bk-51",
+          "race:pool-084",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1037"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "280 ppm",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Zonder kennis van atmosferische meetwaarden is dit een schoolboekfeit.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel delen CO₂ per miljoen delen lucht zat er rond het pre-industriële referentiejaar in de atmosfeer?",
+          "question_en": "How many parts of CO2 per million parts of air were in the atmosphere around the pre-industrial reference year?",
+          "answer": 280,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Wikipedia vermeldt “280 ppm”.",
+      "explanation_en": "Wikipedia gives the figure as “280 ppm”."
+    },
+    {
+      "id": "oud-nr377",
+      "question_en": "What percentage of our food is lost or wasted?",
+      "question_nl": "Hoeveel procent van ons voedsel gaat verloren of wordt verspild?",
+      "answer": 33,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Een derde is een grove schatting en het gevraagde percentage staat er niet letterlijk.",
+      "source_url": "https://www.fao.org/4/mb060e/mb060e00.htm",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De FAO-studie uit 2011 schatte ongeveer een derde naar massa: afgerond 33 procent.",
+      "herkomst": {
+        "catalog_id": "text-3d51ce38a58ce4d1",
+        "plekken": [
+          "race:pool-067",
+          "vragen/vragen_review_compleet.xlsx#Vragen!374"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Een derde is een grove schatting en het gevraagde percentage staat er niet letterlijk.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr372",
+      "question_en": "How many million tonnes of plastic waste enter rivers, lakes and seas each year?",
+      "question_nl": "Hoeveel miljoen ton plastic afval komt jaarlijks in rivieren, meren en zeeën terecht?",
+      "answer": 19,
+      "unit": "miljoen ton",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Een ondergrens uit een bandbreedte levert geen eenduidige hoeveelheid op.",
+      "source_url": "https://www.unep.org/en/what-we-do/ocean-seas-and-coasts/ecosystem-degradation-pollution/plastic-pollution-and-marine",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "UNEP noemt een geschatte 19 tot 23 miljoen ton per jaar; de ondergrens is 19 miljoen.",
+      "herkomst": {
+        "catalog_id": "text-3f89015a02bb02bc",
+        "plekken": [
+          "breinkrakers:bk-81",
+          "race:pool-226",
+          "vragen/vragen_review_compleet.xlsx#Vragen!369"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "19-23 million tonnes",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Een ondergrens uit een bandbreedte levert geen eenduidige hoeveelheid op.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel miljoen ton plastic afval lekt jaarlijks in rivieren, meren en zeeën, volgens de ondergrens van de VN-schatting?",
+          "question_en": "How many million tonnes of plastic waste leak into rivers, lakes and seas each year, according to the lower end of the UN estimate?",
+          "answer": 19,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "unep.org vermeldt “19-23 million tonnes”.",
+      "explanation_en": "unep.org gives the figure as “19-23 million tonnes”."
+    },
+    {
+      "id": "oud-nr52",
+      "question_en": "What percentage of the Earth's surface is oceans and seas?",
+      "question_nl": "Welk percentage van het aardoppervlak bestaat uit oceanen en zeeën?",
+      "answer": 71,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Een wereldkaart geeft houvast, maar vervormt de grootte van de continenten.",
+      "source_url": "https://en.wikipedia.org/wiki/Earth",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Water beslaat 71 procent van het aardoppervlak.",
+      "herkomst": {
+        "catalog_id": "text-3fe7f89fc294909e",
+        "plekken": [
+          "breinkrakers:bk-59",
+          "breinkrakers:bk-90",
+          "breinkrakers:bk-91",
+          "race:pool-034",
+          "vragen/vragen_review_compleet.xlsx#Vragen!53"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "70.8%",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een wereldkaart geeft houvast, maar vervormt de grootte van de continenten.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Oceanen en zeeën bedekken 70,8 procent van het aardoppervlak. (Wikipedia)",
+      "explanation_en": "Oceans and seas cover 70.8% of Earth’s surface. (Wikipedia)"
+    },
+    {
+      "id": "oud-nr1095",
+      "question_en": "What percentage of global forest area was primary forest in 2010?",
+      "question_nl": "Hoeveel procent van het bos op aarde was in 2010 primair bos?",
+      "answer": 36,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "De vakterm primair bos en een oude inventarisatie maken dit te specialistisch.",
+      "source_url": "https://www.fao.org/4/i1757e/i1757e.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "FAO 2010 classificeerde 36 procent van het totale bosareaal als primair bos. Dit is niet het overgebleven aandeel van alle oorspronkelijke bossen.",
+      "herkomst": {
+        "catalog_id": "text-40bf753999ea209b",
+        "plekken": [
+          "breinkrakers:bk-87",
+          "race:pool-251",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1040"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "36 percent",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "De vakterm primair bos en een oude inventarisatie maken dit te specialistisch.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel procent van het totale bosareaal was volgens de FAO Forest Resources Assessment 2010 primair bos?",
+          "question_en": "What percentage of total forest area was primary forest according to the FAO Forest Resources Assessment 2010?",
+          "answer": 36,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "fao.org vermeldt “36 percent”.",
+      "explanation_en": "fao.org gives the figure as “36 percent”."
+    },
+    {
+      "id": "oud-nr378",
+      "question_en": "What percentage of global water withdrawals goes to agriculture?",
+      "question_nl": "Hoeveel procent van de wereldwijde wateronttrekkingen gaat naar landbouw?",
+      "answer": 70,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "De oude schatting heeft één significant cijfer en geen duidelijk jaar.",
+      "source_url": "https://www.fao.org/4/t0800e/t0800e0a.htm",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De FAO noemt circa 70 procent van de wateronttrekkingen voor landbouw; dit is niet hetzelfde als netto waterverbruik.",
+      "herkomst": {
+        "catalog_id": "text-517ce5d63d722f2b",
+        "plekken": [
+          "race:pool-111",
+          "vragen/vragen_review_compleet.xlsx#Vragen!375"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "around 70 percent",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oude schatting heeft één significant cijfer en geen duidelijk jaar.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "fao.org vermeldt “around 70 percent”.",
+      "explanation_en": "fao.org gives the figure as “around 70 percent”."
+    },
+    {
+      "id": "oud-nr373",
+      "question_en": "What percentage of Earth’s air is oxygen?",
+      "question_nl": "Hoeveel procent van de lucht op aarde is zuurstof?",
+      "answer": 21,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Een vaste luchtverhouding vraagt vooral schoolkennis.",
+      "source_url": "https://nl.wikipedia.org/wiki/Zuurstof_%28element%29",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Op zeeniveau bestaat de lucht voor ongeveer 21% uit zuurstofgas.",
+      "herkomst": {
+        "catalog_id": "text-68357a6706ba64da",
+        "plekken": [
+          "race:pool-202",
+          "vragen/vragen_review_compleet.xlsx#Vragen!370"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "21% oxygen",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Een vaste luchtverhouding vraagt vooral schoolkennis.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://science.nasa.gov/earth/facts/",
+        "oud": {
+          "question_nl": "Hoeveel procent van de atmosfeer bestaat ongeveer uit zuurstof?",
+          "question_en": "What percent of the atmosphere is about oxygen?",
+          "answer": 21,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "science.nasa.gov vermeldt “21% oxygen”.",
+      "explanation_en": "science.nasa.gov gives the figure as “21% oxygen”."
+    },
+    {
+      "id": "oud-nr370",
+      "question_en": "What was the average annual net forest loss worldwide in hectares from 2010 to 2020?",
+      "question_nl": "Hoeveel hectare bos verloor de wereld tussen 2010 en 2020 gemiddeld netto per jaar?",
+      "answer": 4700000,
+      "unit": "hectare",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Miljoenen hectaren nettoverlies zijn moeilijk te koppelen aan iets alledaags.",
+      "source_url": "https://www.fao.org/interactive/forest-resources-assessment/2020/en/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De FAO-beoordeling van 2020 geeft een netto verlies van rond de 4,7 miljoen hectare per jaar; de volgende ronde geeft een ander cijfer.",
+      "herkomst": {
+        "catalog_id": "text-7a5e91c7395ef5b8",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!367"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "4.7 million ha per year",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Miljoenen hectaren nettoverlies zijn moeilijk te koppelen aan iets alledaags.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel hectare bos gaat volgens FAO wereldwijd per jaar netto verloren?",
+          "question_en": "According to FAO, how many hectares of forest are lost net per year worldwide?",
+          "answer": 4700000,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "fao.org vermeldt “4.7 million ha per year”.",
+      "explanation_en": "fao.org gives the figure as “4.7 million ha per year”."
+    },
+    {
+      "id": "oud-nr1092",
+      "question_en": "How many million wildebeest take part in the Great Migration in the Serengeti?",
+      "question_nl": "Hoeveel miljoen gnoes doen mee aan de Grote Migratie in de Serengeti?",
+      "answer": 2,
+      "unit": "miljoen gnoes",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "In miljoenen blijft een klein gokgetal over en de exacte trek varieert.",
+      "source_url": "https://en.wikipedia.org/wiki/Serengeti",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The protected area within the region includes approximately 30,000 km2 (12,000 sq mi) of land, including the Serengeti National Park and several game reserves.",
+      "herkomst": {
+        "catalog_id": "text-7b21b42f03ab8985",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1038"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1.7 million",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "In miljoenen blijft een klein gokgetal over en de exacte trek varieert.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel miljoen gnoes trekken mee in de Grote Migratie van de Serengeti?",
+          "question_en": "How many million wildebeests participate in the Great Migration in the Serengeti (rounded to millions)?",
+          "answer": 2,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Wikipedia vermeldt “1.7 million”.",
+      "explanation_en": "Wikipedia gives the figure as “1.7 million”."
+    },
+    {
+      "id": "oud-nr375",
+      "question_en": "How much of the earth's surface is water and land together?",
+      "question_nl": "Hoeveel procent van het aardoppervlak bestaat uit water en land samen?",
+      "answer": 100,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Land en water vormen samen per definitie het hele oppervlak.",
+      "source_url": "https://nl.wikipedia.org/wiki/Water",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De temperatuurschaal van Celsius is gebaseerd op de overgang tussen deze toestanden: bij 0 °C smelt ijs en bij 100 °C kookt water (bij standaarddruk).",
+      "herkomst": {
+        "catalog_id": "text-8143b099e0d29f2d",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!372"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Land en water vormen samen per definitie het hele oppervlak.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr376",
+      "question_en": "How many percent of the Earth's land surface is covered in forest?",
+      "question_nl": "Hoeveel procent van het landoppervlak van de aarde is bedekt met bos?",
+      "answer": 31,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "De geopende bosinventarisatie noemt bijna een derde zonder het gevraagde percentage.",
+      "source_url": "https://www.fao.org/forest-resources-assessments/en/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Ongeveer 31 procent van het landoppervlak van de aarde is bedekt met bos.",
+      "herkomst": {
+        "catalog_id": "text-864dbe248261c8ee",
+        "plekken": [
+          "race:pool-188",
+          "vragen/vragen_review_compleet.xlsx#Vragen!373"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De geopende bosinventarisatie noemt bijna een derde zonder het gevraagde percentage.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr1097",
+      "question_en": "How many species worldwide are threatened with extinction?",
+      "question_nl": "Hoeveel soorten worden wereldwijd met uitsterven bedreigd?",
+      "answer": 1000000,
+      "unit": "soorten",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Een rond miljoen is een te grove schatting voor deze quiz.",
+      "source_url": "https://en.wikipedia.org/wiki/Global_Assessment_Report_on_Biodiversity_and_Ecosystem_Services",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het IPBES-rapport uit 2019 noemt ongeveer een miljoen bedreigde soorten.",
+      "herkomst": {
+        "catalog_id": "text-a3cdb3174ed79f09",
+        "plekken": [
+          "race:pool-127",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1042"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "one million species",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Een rond miljoen is een te grove schatting voor deze quiz.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel soorten worden volgens de gangbare schatting met uitsterven bedreigd?",
+          "question_en": "How many species are threatened with extinction according to the usual estimate?",
+          "answer": 1000000,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "Wikipedia vermeldt “one million species”.",
+      "explanation_en": "Wikipedia gives the figure as “one million species”."
+    },
+    {
+      "id": "oud-nr49",
+      "question_en": "What percentage of plant and animal species live in rainforests?",
+      "question_nl": "Hoeveel procent van de plant- en diersoorten leeft in regenwouden?",
+      "answer": 50,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Een ronde helft voor alle planten en dieren is onvoldoende onderbouwd.",
+      "source_url": "https://www.jica.go.jp/english/activities/issues/education/materials/science/png/__icsFiles/afieldfile/2025/04/23/g5_science_text_03.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het JICA-lesboek noemt een schatting van ongeveer 50 procent voor planten en dieren in regenwouden.",
+      "herkomst": {
+        "catalog_id": "text-b7769c13f67d05d5",
+        "plekken": [
+          "race:pool-007",
+          "vragen/vragen_review_compleet.xlsx#Vragen!50"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 1,
+        "opmerking": "Een ronde helft voor alle planten en dieren is onvoldoende onderbouwd.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr374",
+      "question_en": "How much of the extra heat from climate change is absorbed by the oceans?",
+      "question_nl": "Hoeveel procent van de extra warmte door klimaatverandering wordt door de oceanen opgenomen?",
+      "answer": 90,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Het effect is verrassend, maar de bron geeft slechts één significant cijfer.",
+      "source_url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-5/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "The excess heat generated by radiative forcing from increasing concentration of atmospheric CO 2 and other GHGs is mostly taken up by the ocean (>90%) and the residual balance partitioned between atmospheric, terrestrial and ice melting (Cross-Chapter Box 9.2; Frölicher et al., 2015 ).",
+      "herkomst": {
+        "catalog_id": "text-c218a2f7a1e468db",
+        "plekken": [
+          "race:pool-035",
+          "vragen/vragen_review_compleet.xlsx#Vragen!371"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "About 90%",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Het effect is verrassend, maar de bron geeft slechts één significant cijfer.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://science.nasa.gov/earth/explore/earth-indicators/ocean-warming/"
+      },
+      "explanation_nl": "science.nasa.gov vermeldt “About 90%”.",
+      "explanation_en": "science.nasa.gov gives the figure as “About 90%”."
+    },
+    {
+      "id": "oud-nr1100",
+      "question_en": "What percentage of plastic waste is landfilled worldwide?",
+      "question_nl": "Welk percentage van plastic afval wordt wereldwijd gestort?",
+      "answer": 46,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "De OESO vermeldt bijna de helft en bevestigt geen 46 procent.",
+      "source_url": "https://www.oecd.org/environment/plastics/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De OESO-verdeling tussen storten, verbranden en recyclen wisselt per editie.",
+      "herkomst": {
+        "catalog_id": "text-c285573d77914e20",
+        "plekken": [
+          "race:pool-245",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1045"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De OESO vermeldt bijna de helft en bevestigt geen 46 procent.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr51",
+      "question_en": "What percentage of the earth's surface is land?",
+      "question_nl": "Welk percentage van het aardoppervlak bestaat uit land?",
+      "answer": 29,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Dit is het spiegelbeeld van de oceaanvraag in hetzelfde pakket.",
+      "source_url": "https://en.wikipedia.org/wiki/Earth",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Land beslaat 29 procent van het aardoppervlak.",
+      "herkomst": {
+        "catalog_id": "text-d216ac88761fe8e2",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!52"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "29.2%",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Dit is het spiegelbeeld van de oceaanvraag in hetzelfde pakket.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "Wikipedia vermeldt “29.2%”.",
+      "explanation_en": "Wikipedia gives the figure as “29.2%”."
+    },
+    {
+      "id": "oud-nr1096",
+      "question_en": "What percentage of natural wetlands was lost between 1700 and 2022?",
+      "question_nl": "Hoeveel procent van de natuurlijke wetlands verdween tussen 1700 en 2022?",
+      "answer": 85,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "De einddatum van de meting is niet te verifiëren uit de gelinkte infographic.",
+      "source_url": "https://www.ramsar.org/sites/default/files/wwd2022_infographic_english_printhome.pdf",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De infographic uit 2022 noemt 85 procent verlies sinds de achttiende eeuw; dit is de daarin gebruikte historische schatting.",
+      "herkomst": {
+        "catalog_id": "text-d4ce66a091c153a9",
+        "plekken": [
+          "breinkrakers:bk-184",
+          "breinkrakers:bk-23",
+          "race:pool-102",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1041"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De einddatum van de meting is niet te verifiëren uit de gelinkte infographic.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr379",
+      "question_en": "What percentage of all freshwater on Earth is groundwater?",
+      "question_nl": "Hoeveel procent van al het zoete water op aarde zit in de grond als grondwater?",
+      "answer": 30,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Grondwater is onzichtbaar en het is lastig dat volume te vergelijken met meren en ijs.",
+      "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/where-earths-water",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Another 30 percent of freshwater is in the ground.",
+      "herkomst": {
+        "catalog_id": "text-d540be11ee928b6d",
+        "plekken": [
+          "breinkrakers:bk-53",
+          "library:96b8ffd7-a19a-5c17-a870-25a53ff0ac07",
+          "vragen/vragen_review_compleet.xlsx#Vragen!376"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "30.1",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Grondwater is onzichtbaar en het is lastig dat volume te vergelijken met meren en ijs.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth?qt-science_center_objects=0%23qt-science_center_objects",
+        "oud": {
+          "question_nl": "Welk percentage van het zoete water bevindt zich in grondwater?",
+          "question_en": "What percentage of fresh water is in groundwater?",
+          "answer": 30,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De USGS schrijft 30,1 procent van de zoetwatervoorraad toe aan grondwater. (usgs.gov)",
+      "explanation_en": "The USGS puts groundwater at 30.1% of all freshwater. (usgs.gov)"
+    },
+    {
+      "id": "oud-nr371",
+      "question_en": "What is the average water footprint of one kilogram of beef in litres?",
+      "question_nl": "Hoeveel liter water bedraagt de gemiddelde watervoetafdruk van één kilogram rundvlees?",
+      "answer": 15415,
+      "unit": "liter",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Het drinkwater van een koe is maar een deel van het water dat nodig is om haar voer te verbouwen.",
+      "source_url": "https://en.wikipedia.org/wiki/Water_footprint",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De watervoetafdruk van 15.415 liter omvat ook het water voor veevoer. (Wikipedia)",
+      "herkomst": {
+        "catalog_id": "text-d62a48eadf0b9b2d",
+        "plekken": [
+          "race:pool-044",
+          "vragen/vragen_review_compleet.xlsx#Vragen!368"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "15,415",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Het drinkwater van een koe is maar een deel van het water dat nodig is om haar voer te verbouwen.",
+        "gekeurd_op": "2026-12-17",
+        "oud": {
+          "question_nl": "Hoeveel liter water is volgens de gangbare berekening nodig om één kilogram rundvlees te produceren?",
+          "question_en": "How many litres of water is required according to the usual calculation to produce one kilogram of beef?",
+          "answer": 15000,
+          "unit": "",
+          "evidence_nl": "De vijftienduizend liter is de gangbare mondiale gemiddelde watervoetafdruk; de spreiding per productiesysteem is enorm."
+        }
+      },
+      "explanation_nl": "De watervoetafdruk van 15.415 liter omvat ook het water voor veevoer. (Wikipedia)",
+      "explanation_en": "The 15,415-litre footprint includes the water used to grow cattle feed. (Wikipedia)"
+    },
+    {
+      "id": "oud-nr1099",
+      "question_en": "What percentage of marine litter is plastic?",
+      "question_nl": "Hoeveel procent van het afval in zee bestaat uit plastic?",
+      "answer": 85,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "De ondergrens is geen exact aandeel en zonder die nuance verandert de betekenis.",
+      "source_url": "https://www.unep.org/interactives/beat-plastic-pollution/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "UNEP stelt dat minstens 85 procent van het mariene afval uit plastic bestaat.",
+      "herkomst": {
+        "catalog_id": "text-dde0dd18c8e6f232",
+        "plekken": [
+          "breinkrakers:bk-111",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1044"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "at least 85 per cent",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De ondergrens is geen exact aandeel en zonder die nuance verandert de betekenis.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.unep.org/en/publications/report/pollution-solution-global-assessment-marine-litter-and-plastic-pollution",
+        "oud": {
+          "question_nl": "Welk percentage van het mariene afval bestaat volgens UNEP minstens uit plastic?",
+          "question_en": "What percentage of marine waste is at least plastic according to UNEP?",
+          "answer": 85,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "unep.org vermeldt “at least 85 per cent”.",
+      "explanation_en": "unep.org gives the figure as “at least 85 per cent”."
+    },
+    {
+      "id": "oud-nr380",
+      "question_en": "What share of global plastic waste was openly dumped, burned in the open or leaked into nature in 2019?",
+      "question_nl": "Hoeveel procent van het plastic afval belandde in 2019 wereldwijd op open vuilnisbelten, in open vuur of in de natuur?",
+      "answer": 22,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Een volle afvalbak is herkenbaar, maar wat er na het ophalen gebeurt blijft buiten beeld.",
+      "source_url": "https://en.wikipedia.org/wiki/Plastic_pollution",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Volgens de OESO werd in 2019 22 procent van het plastic afval slecht beheerd.",
+      "herkomst": {
+        "catalog_id": "text-ee75ffce30bd566d",
+        "plekken": [
+          "race:pool-148",
+          "vragen/vragen_review_compleet.xlsx#Vragen!377"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "22%",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Een volle afvalbak is herkenbaar, maar wat er na het ophalen gebeurt blijft buiten beeld.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.oecd.org/en/publications/global-plastics-outlook_de747aef-en/full-report/component-5.html",
+        "oud": {
+          "question_nl": "Welk percentage van plastic afval wordt wereldwijd slecht beheerd?",
+          "question_en": "What percentage of plastic waste is poorly managed worldwide?",
+          "answer": 22,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "De OESO telt deze drie bestemmingen samen en komt op 22 procent. (oecd.org)",
+      "explanation_en": "The OECD groups these three outcomes together at 22%. (oecd.org)"
+    },
+    {
+      "id": "oud-nr415",
+      "question_en": "How many litres of water did a person in the Netherlands use at home per day on average in 2021?",
+      "question_nl": "Hoeveel liter water gebruikte een inwoner van Nederland in 2021 gemiddeld per dag thuis?",
+      "answer": 129,
+      "unit": "liter",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Je kunt douchen, wassen en doorspoelen bij elkaar denken, maar het totaal loopt snel op.",
+      "source_url": "https://www.waterspiegel.nl/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Het gemiddelde huishoudelijk waterverbruik in Nederland is ongeveer 129 liter per persoon per dag.",
+      "herkomst": {
+        "catalog_id": "text-f200a4cacbe498e6",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!409"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "129 liter",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Je kunt douchen, wassen en doorspoelen bij elkaar denken, maar het totaal loopt snel op.",
+        "gekeurd_op": "2026-12-17",
+        "bron_gezien_via": "https://www.cbs.nl/nl-nl/maatschappij/natuur-en-milieu/nieuwsbrief-leefomgeving/nieuwsbrief-leefomgeving-kwartaal-iii-2023",
+        "oud": {
+          "question_nl": "Hoeveel liter water gebruikt een gemiddeld huishouden per persoon per dag in Nederland?",
+          "question_en": "How many litres of water does an average household per person per day use in the Netherlands?",
+          "answer": 129,
+          "unit": ""
+        }
+      },
+      "explanation_nl": "In 2021 lag het dagelijkse watergebruik thuis op 129 liter per persoon. (cbs.nl)",
+      "explanation_en": "In 2021 daily household water use averaged 129 litres per person. (cbs.nl)"
+    },
+    {
+      "id": "oud-nr1094",
+      "question_en": "How much of the agricultural land is used for food that ultimately is not eaten?",
+      "question_nl": "Hoeveel procent van de landbouwgrond wordt gebruikt voor voedsel dat uiteindelijk niet wordt opgegeten?",
+      "answer": 30,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Een rond aandeel zonder meetjaar is niet terug te vinden op de overzichtspagina.",
+      "source_url": "https://www.fao.org/food-loss-reduction/en/",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "De dertig procent volgt uit de verhouding tussen voedselverlies en landgebruik; de FAO noemt dat percentage niet als zodanig.",
+      "herkomst": {
+        "catalog_id": "text-fc47156ab5d3be02",
+        "plekken": [
+          "breinkrakers:bk-40",
+          "race:pool-266",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1039"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Een rond aandeel zonder meetjaar is niet terug te vinden op de overzichtspagina.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    },
+    {
+      "id": "oud-nr50",
+      "question_en": "What percent of the Great Barrier Reef is made up of coral reefs?",
+      "question_nl": "Hoeveel procent van het Great Barrier Reef bestaat uit koraalriffen?",
+      "answer": 7,
+      "unit": "procent",
+      "category": "Milieu en duurzaamheid",
+      "why_uncertain": "Het rif en het hele beschermde zeegebied zijn verschillende oppervlakken en het aandeel is niet bevestigd.",
+      "source_url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+      "checked_on": "2026-12-17",
+      "evidence_nl": "Koraalrif beslaat ongeveer zeven procent van het beschermde gebied; dat is een afgeleide van oppervlaktecijfers, geen genoemd getal.",
+      "herkomst": {
+        "catalog_id": "text-ff4f6970ebb4dd22",
+        "plekken": [
+          "race:pool-040",
+          "vragen/vragen_review_compleet.xlsx#Vragen!51"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Het rif en het hele beschermde zeegebied zijn verschillende oppervlakken en het aandeel is niet bevestigd.",
+        "gekeurd_op": "2026-12-17"
+      },
+      "explanation_nl": "De oude antwoordwaarde kon niet worden bevestigd.",
+      "explanation_en": "The original answer could not be verified."
+    }
+  ]
+}

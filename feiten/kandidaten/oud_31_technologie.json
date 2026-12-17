@@ -1,0 +1,838 @@
+{
+  "theme": "Technologie",
+  "checked_on": "2026-12-16",
+  "source_note": "Oude vragenbank, pakket 31 (uit docs/audit/content_catalog.json); eerste keuring voltooid.",
+  "questions": [
+    {
+      "id": "oud-nr90",
+      "question_en": "In what year was the first Nintendo Game Boy released?",
+      "question_nl": "In welk jaar werd de eerste Nintendo Game Boy uitgebracht?",
+      "answer": 1989,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De lancering verschilde per werelddeel.",
+      "source_url": "https://nl.wikipedia.org/wiki/Game_Boy",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De eerste Game Boy verscheen in 1989 in Japan.",
+      "herkomst": {
+        "catalog_id": "text-084e5f700e45f100",
+        "plekken": [
+          "breinkrakers:bk-145",
+          "vragen/vragen_review_compleet.xlsx#Vragen!90"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Uitgebracht 1989",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "De eerste Game Boy verscheen in 1989 in Japan. (nl.wikipedia.org)",
+      "explanation_en": "The original Game Boy debuted in Japan in 1989. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr94",
+      "question_en": "In what year did inventor John Logie Baird first publicly demonstrate moving silhouettes on television?",
+      "question_nl": "In welk jaar liet uitvinder John Logie Baird voor het eerst publiekelijk bewegende tv-silhouetten zien?",
+      "answer": 1925,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Demonstraties gingen vooraf aan reguliere uitzendingen.",
+      "source_url": "https://en.wikipedia.org/wiki/History_of_television",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Baird demonstreerde op 25 maart 1925 bewegende silhouetten in Londen.",
+      "herkomst": {
+        "catalog_id": "text-096a52e4e965191f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!94"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "March 25, 1925",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the first television broadcast arranged?",
+          "question_nl": "In welk jaar werd de eerste televisie-uitzending verzorgd?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "Baird demonstreerde op 25 maart 1925 bewegende silhouetten in Londen. (en.wikipedia.org)",
+      "explanation_en": "Baird demonstrated moving silhouettes in London on 25 March 1925. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr554",
+      "question_en": "In what year was the first PlayStation released?",
+      "question_nl": "In welk jaar werd de eerste PlayStation uitgebracht?",
+      "answer": 1994,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De Europese lancering volgde later dan de Japanse.",
+      "source_url": "https://en.wikipedia.org/wiki/PlayStation",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De eerste PlayStation verscheen op 3 december 1994 in Japan.",
+      "herkomst": {
+        "catalog_id": "text-0c3af99f9568cc41",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!545"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "December 3, 1994",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "De eerste PlayStation verscheen op 3 december 1994 in Japan. (en.wikipedia.org)",
+      "explanation_en": "The first PlayStation launched in Japan on 3 December 1994. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1464",
+      "question_en": "In what year was Facebook founded?",
+      "question_nl": "In welk jaar werd Facebook opgericht?",
+      "answer": 2004,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Het netwerk werd pas later openbaar toegankelijk.",
+      "source_url": "https://nl.wikipedia.org/wiki/Facebook",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Facebook ontstond daadwerkelijk op 4 februari 2004 als \"The facebook\".",
+      "herkomst": {
+        "catalog_id": "text-11ce4459b8a87bbe",
+        "plekken": [
+          "breinkrakers:bk-170",
+          "race:pool-089",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1365"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "4 februari 2004",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oprichtingsdatum van 4 februari 2004 is een weinig verrassend merkfeit.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De oprichtingsdatum van 4 februari 2004 is een weinig verrassend merkfeit. (nl.wikipedia.org)",
+      "explanation_en": "The founding date of 4 February 2004 is routine brand trivia. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1463",
+      "question_en": "In what year was Apple founded?",
+      "question_nl": "In welk jaar werd Apple opgericht?",
+      "answer": 1976,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De oprichting ging vooraf aan bekende producten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Apple_Inc.",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "is een Amerikaans technologiebedrijf dat op 1 april 1976 is opgericht (toen met de naam Apple Computer, Inc.) door Steve Jobs, Steve Wozniak en Ronald Wayne.",
+      "herkomst": {
+        "catalog_id": "text-1486782f99baeeb1",
+        "plekken": [
+          "breinkrakers:bk-129",
+          "breinkrakers:bk-46",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1364"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "1 april 1976",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oprichtingsdatum van 1 april 1976 is een los merkjaartal.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De oprichtingsdatum van 1 april 1976 is een los merkjaartal. (nl.wikipedia.org)",
+      "explanation_en": "The founding date of 1 April 1976 is brand trivia. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1481",
+      "question_en": "What is the total number of pixels on a Full HD (1080p) display in thousands?",
+      "question_nl": "Hoeveel duizend beeldpunten telt een Full HD-scherm?",
+      "answer": 2074,
+      "unit": "duizend pixels",
+      "category": "Technologie",
+      "why_uncertain": "De resolutie wordt meestal als twee afmetingen geschreven.",
+      "source_url": "https://en.wikipedia.org/wiki/1080p",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Full HD is 1920 bij 1080, samen 2.073.600 beeldpunten: 2074 duizend.",
+      "herkomst": {
+        "catalog_id": "text-14a5216a8bbe3ebf",
+        "plekken": [
+          "breinkrakers:bk-189",
+          "breinkrakers:bk-190",
+          "race:pool-138",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1381"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Geen letterlijk totaal van 2.074 duizend pixels gevonden.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Geen letterlijk totaal van 2.074 duizend pixels gevonden. (en.wikipedia.org)",
+      "explanation_en": "No explicit total of 2,074 thousand pixels was found. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr548",
+      "question_en": "How many keys does a typical full-size US computer keyboard have?",
+      "question_nl": "Hoeveel toetsen heeft een gangbaar volledig Amerikaans computertoetsenbord?",
+      "answer": 104,
+      "unit": "toetsen",
+      "category": "Technologie",
+      "why_uncertain": "De indeling verschilt per land.",
+      "source_url": "https://en.wikipedia.org/wiki/Computer_keyboard",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een volledig Amerikaans toetsenbord heeft doorgaans 104 toetsen, elders vaak 105.",
+      "herkomst": {
+        "catalog_id": "text-1aebfb303b23aee3",
+        "plekken": [
+          "breinkrakers:bk-29",
+          "race:pool-101",
+          "vragen/vragen_review_compleet.xlsx#Vragen!539"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "104 keys",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "How many keys does a standard computer keyboard have about?",
+          "question_nl": "Hoeveel toetsen heeft een standaard computertoetsenbord ongeveer?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Een volledig Amerikaans toetsenbord heeft doorgaans 104 toetsen, elders vaak 105. (en.wikipedia.org)",
+      "explanation_en": "A full US keyboard typically has 104 keys, compared with 105 elsewhere. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1528",
+      "question_en": "How many bits are in an IPv4 address?",
+      "question_nl": "Hoeveel bits bevat een IPv4-adres?",
+      "answer": 32,
+      "unit": "bits",
+      "category": "Technologie",
+      "why_uncertain": "Het adres verschijnt meestal als vier decimale getallen.",
+      "source_url": "https://www.rfc-editor.org/rfc/rfc791#section-3.1",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een IPv4-adres bestaat uit vier octetten, samen 32 bits.",
+      "herkomst": {
+        "catalog_id": "text-207ad7bc56843f2d",
+        "plekken": [
+          "library:84872707-2389-5c5c-be88-9b07b9669211",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1432"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "four octets (32 bits)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Herkeuring plezier: Het aantal bits of adressen volgt uit een technische definitie of rekensom. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "Een IPv4-adres bestaat uit vier octetten, samen 32 bits. (rfc-editor.org)",
+      "explanation_en": "An IPv4 address consists of four octets totalling 32 bits. (rfc-editor.org)"
+    },
+    {
+      "id": "oud-nr1465",
+      "question_en": "What year was Google founded?",
+      "question_nl": "In welk jaar werd Google opgericht?",
+      "answer": 1998,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Het zoekproject begon vóór het bedrijf.",
+      "source_url": "https://nl.wikipedia.org/wiki/Google_LLC",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Op 4 september 1998 werd de naam Google Inc.",
+      "herkomst": {
+        "catalog_id": "text-2a68fad1c18c95be",
+        "plekken": [
+          "race:pool-059",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1366"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "4 september 1998",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oprichting op 4 september 1998 is een los merkjaartal.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De oprichting op 4 september 1998 is een los merkjaartal. (nl.wikipedia.org)",
+      "explanation_en": "The founding date of 4 September 1998 is brand trivia. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr550",
+      "question_en": "How much watts does a standard iPhone charger charge?",
+      "question_nl": "Hoeveel watt levert de standaard USB-C-lader van Apple voor de iPhone?",
+      "answer": 20,
+      "unit": "watt",
+      "category": "Technologie",
+      "why_uncertain": "Er bestaan meerdere geschikte adapters.",
+      "source_url": "https://support.apple.com/en-us/HT202105",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Apple verkoopt een 20W USB-C Power Adapter als standaardlader voor de iPhone.",
+      "herkomst": {
+        "catalog_id": "text-318f07dd8c434687",
+        "plekken": [
+          "race:pool-004",
+          "vragen/vragen_review_compleet.xlsx#Vragen!541"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "20W USB-C power adapter",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Apple noemt een adapter van 20 watt zonder unieke standaard voor alle iPhones.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "Apple noemt een adapter van 20 watt zonder unieke standaard voor alle iPhones. (support.apple.com)",
+      "explanation_en": "Apple lists a 20-watt adapter without establishing a universal iPhone standard. (support.apple.com)"
+    },
+    {
+      "id": "oud-nr1471",
+      "question_en": "In what year was Toyota founded as a car manufacturer?",
+      "question_nl": "In welk jaar werd Toyota opgericht als automerk?",
+      "answer": 1937,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Autoproductie en bedrijfsoprichting zijn verschillende momenten.",
+      "source_url": "https://en.wikipedia.org/wiki/Toyota",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "The newly formed word was trademarked and the company began trading on August 28, 1937, as the Toyota Motor Company Ltd.",
+      "herkomst": {
+        "catalog_id": "text-35e1a1428cc95c54",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1372"
+        ],
+        "in_spel": false,
+        "oude_waarschuwing": "geen bron · geen EN-vertaling"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "August 28, 1937",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oprichting op 28 augustus 1937 is een los merkjaartal.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De oprichting op 28 augustus 1937 is een los merkjaartal. (en.wikipedia.org)",
+      "explanation_en": "The founding date of 28 August 1937 is brand trivia. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr92",
+      "question_en": "In what year did printing with movable type begin in Europe?",
+      "question_nl": "In welk jaar begon in Europa het drukken met losse letters?",
+      "answer": 1450,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De techniek ontwikkelde zich geleidelijk.",
+      "source_url": "https://nl.wikipedia.org/wiki/Drukpers",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De bron plaatst het eerste Europese gebruik rond 1450 in Zuid-Duitsland.",
+      "herkomst": {
+        "catalog_id": "text-391165005a6ca419",
+        "plekken": [
+          "breinkrakers:bk-101",
+          "breinkrakers:bk-102",
+          "breinkrakers:bk-166",
+          "breinkrakers:bk-33",
+          "vragen/vragen_review_compleet.xlsx#Vragen!92"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Rond 1450",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the first printing press with loose letters used in Europe?",
+          "question_nl": "In welk jaar werd de eerste drukpers met losse letters in Europa gebruikt?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "De bron plaatst het eerste Europese gebruik rond 1450 in Zuid-Duitsland. (nl.wikipedia.org)",
+      "explanation_en": "The source places early European use around 1450 in southern Germany. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1480",
+      "question_en": "In what year did CERN make World Wide Web technology available royalty-free?",
+      "question_nl": "In welk jaar stelde CERN de technologie achter het wereldwijde web royaltyvrij beschikbaar?",
+      "answer": 1993,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De eerste website bestond al eerder.",
+      "source_url": "https://en.wikipedia.org/wiki/World_Wide_Web",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "CERN stelde de webtechnologie op 30 april 1993 royaltyvrij beschikbaar.",
+      "herkomst": {
+        "catalog_id": "text-3d327acfd66b653f",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1380"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "30 April 1993",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: Deze specialistische mijlpaal biedt te weinig houvast voor een jaartal. Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the World Wide Web released?",
+          "question_nl": "In welk jaar werd het World Wide Web publiek vrijgegeven?"
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
+      },
+      "explanation_nl": "CERN stelde de webtechnologie op 30 april 1993 royaltyvrij beschikbaar. (en.wikipedia.org)",
+      "explanation_en": "CERN made web technology royalty-free on 30 April 1993. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1460",
+      "question_en": "What year did Apple release the first iPhone?",
+      "question_nl": "In welk jaar bracht Apple de eerste iPhone uit?",
+      "answer": 2007,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Presentatie en verkoop begonnen op verschillende momenten.",
+      "source_url": "https://nl.wikipedia.org/wiki/Apple_Inc.",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De eerste iPhone verscheen op 29 juni 2007.",
+      "herkomst": {
+        "catalog_id": "text-443c23a52c418640",
+        "plekken": [
+          "breinkrakers:bk-167",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1361"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "June 29, 2007",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "De eerste iPhone verscheen op 29 juni 2007. (en.wikipedia.org)",
+      "explanation_en": "The first iPhone went on sale on 29 June 2007. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr91",
+      "question_en": "In what year did Kodak engineer Steven Sasson build his first self-contained digital camera?",
+      "question_nl": "In welk jaar bouwde Kodak-ingenieur Steven Sasson zijn eerste zelfstandige digitale camera?",
+      "answer": 1975,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Het prototype bestond lang vóór de massaverkoop.",
+      "source_url": "https://en.wikipedia.org/wiki/Digital_camera",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Steven Sasson bouwde de zelfstandige digitale camera in 1975 bij Kodak.",
+      "herkomst": {
+        "catalog_id": "text-4b06c9b08d5712e1",
+        "plekken": [
+          "breinkrakers:bk-176",
+          "breinkrakers:bk-195",
+          "vragen/vragen_review_compleet.xlsx#Vragen!91"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "digital camera at Kodak in 1975",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the first digital camera developed?",
+          "question_nl": "In welk jaar werd de eerste digitale camera ontwikkeld?"
+        },
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Steven_Sasson",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Steven Sasson bouwde de zelfstandige digitale camera in 1975 bij Kodak. (en.wikipedia.org)",
+      "explanation_en": "Steven Sasson built the self-contained digital camera at Kodak in 1975. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1476",
+      "question_en": "In what year was the first email sent over a computer network?",
+      "question_nl": "In welk jaar werd de eerste e-mail via een computernetwerk verstuurd?",
+      "answer": 1971,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Berichten binnen één computer bestonden eerder.",
+      "source_url": "https://nl.wikipedia.org/wiki/E-mail",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Ray Tomlinson verstuurde in 1971 de eerste e-mail via een computernetwerk.",
+      "herkomst": {
+        "catalog_id": "text-5c2518b153654476",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1376"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "in 1971 door Ray Tomlinson verzonden",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "dubbel met computers_games.json/email-eerste-jaar",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What year was the first e-mail sent?",
+          "question_nl": "In welk jaar werd de eerste e-mail verstuurd?"
+        }
+      },
+      "explanation_nl": "Ray Tomlinson verstuurde in 1971 de eerste e-mail via een computernetwerk. (nl.wikipedia.org)",
+      "explanation_en": "Ray Tomlinson sent the first network email in 1971. (nl.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1479",
+      "question_en": "In what year was the first website posted online?",
+      "question_nl": "In welk jaar werd de eerste website online gezet?",
+      "answer": 1991,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Lokale ingebruikname en publieke toegang vielen niet samen.",
+      "source_url": "https://info.cern.ch/",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De eerste website ging in 1991 online.",
+      "herkomst": {
+        "catalog_id": "text-6053b00bfba9f057",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1379"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De opgegeven bron was onbereikbaar en de mijlpaal is dubbelzinnig.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De opgegeven bron was onbereikbaar en de mijlpaal is dubbelzinnig. (info.cern.ch)",
+      "explanation_en": "The supplied page was unavailable and the milestone is ambiguous. (info.cern.ch)"
+    },
+    {
+      "id": "oud-nr555",
+      "question_en": "In what year was a product’s UPC barcode first scanned at a store checkout?",
+      "question_nl": "In welk jaar werd voor het eerst een product met een UPC-barcode aan een winkelkassa gescand?",
+      "answer": 1974,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De uitvinding ging vooraf aan het gebruik aan de kassa.",
+      "source_url": "https://en.wikipedia.org/wiki/Barcode",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Op 26 juni 1974 werd een pakje kauwgom gescand.",
+      "herkomst": {
+        "catalog_id": "text-61e71de3fe5b2451",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!546"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "26 June 1974",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What year was the first barcode scanned in a store?",
+          "question_nl": "In welk jaar werd de eerste barcode in een winkel gescand?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Op 26 juni 1974 werd een pakje kauwgom gescand. (en.wikipedia.org)",
+      "explanation_en": "A pack of chewing gum was scanned on 26 June 1974. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr561",
+      "question_en": "In what year was the first SMS message sent?",
+      "question_nl": "In welk jaar werd de eerste sms verstuurd?",
+      "answer": 1992,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De eerste sms kwam van een computer.",
+      "source_url": "https://en.wikipedia.org/wiki/SMS",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Neil Papworth verstuurde de eerste sms op 3 december 1992.",
+      "herkomst": {
+        "catalog_id": "text-6c148f74674ac3c6",
+        "plekken": [
+          "breinkrakers:bk-179",
+          "library:c668d0e3-92d1-5d96-b1cd-baf6766aef04",
+          "race:pool-165",
+          "vragen/vragen_review_compleet.xlsx#Vragen!552"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "3 December 1992",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What year was the first text sent?",
+          "question_nl": "In welk jaar werd de eerste sms verstuurd?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Neil Papworth verstuurde de eerste sms op 3 december 1992. (en.wikipedia.org)",
+      "explanation_en": "Neil Papworth sent the first SMS on 3 December 1992. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1458",
+      "question_en": "How many megabytes are in one gigabyte according to the binary definition?",
+      "question_nl": "Hoeveel mebibytes (MiB) zitten er in één gibibyte (GiB)?",
+      "answer": 1024,
+      "unit": "mebibytes",
+      "category": "Technologie",
+      "why_uncertain": "Decimale en binaire eenheden lijken op elkaar.",
+      "source_url": "https://physics.nist.gov/cuu/Units/binary.html",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Een GiB is 2³⁰ bytes; een MiB is 2²⁰ bytes. De verhouding is 1024.",
+      "herkomst": {
+        "catalog_id": "text-6de18cb9731d1516",
+        "plekken": [
+          "breinkrakers:bk-141",
+          "race:pool-108",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1359"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "De aangetroffen 1024 betreft bits en de Engelse eenheden wijken af.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De aangetroffen 1024 betreft bits en de Engelse eenheden wijken af. (physics.nist.gov)",
+      "explanation_en": "The cited 1024 refers to bits and the English units differ. (physics.nist.gov)"
+    },
+    {
+      "id": "oud-nr1475",
+      "question_en": "In what year did Douglas Engelbart and Bill English build the first computer mouse prototype?",
+      "question_nl": "In welk jaar bouwden Douglas Engelbart en Bill English het eerste prototype van de computermuis?",
+      "answer": 1964,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Het prototype ging vooraf aan de openbare demonstratie.",
+      "source_url": "https://en.wikipedia.org/wiki/Computer_mouse",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Bill English hielp Engelbart in 1964 met het eerste prototype.",
+      "herkomst": {
+        "catalog_id": "text-78e36ba2a40c2bf3",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1375"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "In 1964, Bill English joined ARC",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "In what year was the first computer mouse designed?",
+          "question_nl": "In welk jaar werd de eerste computer-muis ontworpen?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "Bill English hielp Engelbart in 1964 met het eerste prototype. (en.wikipedia.org)",
+      "explanation_en": "Bill English helped Engelbart build the first prototype in 1964. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr95",
+      "question_en": "How many thousands of kilometres of submarine telecom cable were in service worldwide in early 2026?",
+      "question_nl": "Hoeveel duizend kilometer onderzeese telecomkabel was begin 2026 wereldwijd in gebruik?",
+      "answer": 1500,
+      "unit": "duizend kilometer",
+      "category": "Technologie",
+      "why_uncertain": "Nieuwe kabels veranderen de totale lengte.",
+      "source_url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "TeleGeography schat de actieve kabellengte begin 2026 op ruim 1,5 miljoen km.",
+      "herkomst": {
+        "catalog_id": "text-7ccfd4c6d8be4ab5",
+        "plekken": [
+          "breinkrakers:bk-20",
+          "breinkrakers:bk-7",
+          "race:pool-074",
+          "vragen/vragen_review_compleet.xlsx#Vragen!95"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "over 1.5 million kilometers",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What is the total length of all submarine Internet cables on Earth in a thousand kilometers?",
+          "question_nl": "Wat is de totale lengte van alle onderzeese internetkabels op aarde in duizend kilometer?",
+          "answer": 1400,
+          "unit": ""
+        },
+        "bron_gezien_via": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions",
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "TeleGeography schat de actieve kabellengte begin 2026 op ruim 1,5 miljoen km. (www2.telegeography.com)",
+      "explanation_en": "TeleGeography estimates over 1.5 million km of active cables in early 2026. (www2.telegeography.com)"
+    },
+    {
+      "id": "oud-nr1473",
+      "question_en": "In what year did Motorola release its first handheld mobile phone for consumers?",
+      "question_nl": "In welk jaar verscheen de eerste draagbare mobiele telefoon van Motorola voor consumenten?",
+      "answer": 1983,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "Autotelefoons waren eerder verkrijgbaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Motorola_DynaTAC",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De Motorola DynaTAC verscheen in 1983.",
+      "herkomst": {
+        "catalog_id": "text-83c2805b975b161d",
+        "plekken": [
+          "breinkrakers:bk-51",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1373"
+        ],
+        "in_spel": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "First released March 6, 1983",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
+        "gekeurd_op": "2026-12-16",
+        "oud": {
+          "question_en": "What year was the first commercial mobile phone released?",
+          "question_nl": "In welk jaar werd de eerste commerciële mobiele telefoon uitgebracht?"
+        },
+        "plezier_herkeurd": "2026-12-17"
+      },
+      "explanation_nl": "De Motorola DynaTAC verscheen in 1983. (en.wikipedia.org)",
+      "explanation_en": "The Motorola DynaTAC debuted in 1983. (en.wikipedia.org)"
+    },
+    {
+      "id": "oud-nr1454",
+      "question_en": "How many frames per second is the standard traditional sound-film cinema projection rate?",
+      "question_nl": "Hoeveel beelden per seconde telt de traditionele standaardprojectiesnelheid van geluidsfilm in de bioscoop?",
+      "answer": 24,
+      "unit": "beelden per seconde",
+      "category": "Technologie",
+      "why_uncertain": "Televisie en bioscoop gebruiken verschillende snelheden.",
+      "source_url": "https://pub.smpte.org/pub/st194/st0194-2002_stable2012.pdf",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "De traditionele projectiesnelheid is 24 beelden per seconde.",
+      "herkomst": {
+        "catalog_id": "text-83fefc9e072bb7c6",
+        "plekken": [
+          "connection:14a9153a-a16f-52f3-b839-380742d3b311",
+          "vragen/vragen_review_compleet.xlsx#Vragen!1356"
+        ],
+        "in_spel": true,
+        "oude_waarschuwing": "geen bron"
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "24 frames per second",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Herkeuring plezier: De vraag test alleen of je een vaste norm of richtwaarde kent. Vraag en bronwaarde komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
+      },
+      "explanation_nl": "De traditionele projectiesnelheid is 24 beelden per seconde. (pub.smpte.org)",
+      "explanation_en": "Traditional projection runs at 24 frames per second. (pub.smpte.org)"
+    },
+    {
+      "id": "oud-nr1468",
+      "question_en": "In what year was NVIDIA established?",
+      "question_nl": "In welk jaar werd NVIDIA opgericht?",
+      "answer": 1993,
+      "unit": "jaar",
+      "category": "Technologie",
+      "why_uncertain": "De opkomst van grafische chips volgde later.",
+      "source_url": "https://nl.wikipedia.org/wiki/NVIDIA",
+      "checked_on": "2026-12-16",
+      "evidence_nl": "Geschiedenis\nHet bedrijf is opgericht in 1993 door Jen-Hsun Huang, Chris Malachowsky en Curtis Priem, en is gevestigd in Santa Clara, Californië, in de Verenigde Staten.",
+      "herkomst": {
+        "catalog_id": "text-8471b8b9cf082ae4",
+        "plekken": [
+          "vragen/vragen_review_compleet.xlsx#Vragen!1369"
+        ],
+        "in_spel": false
+      },
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "april 1993",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De oprichting in april 1993 is een los merkjaartal.",
+        "gekeurd_op": "2026-12-16"
+      },
+      "explanation_nl": "De oprichting in april 1993 is een los merkjaartal. (nl.wikipedia.org)",
+      "explanation_en": "The founding date in April 1993 is brand trivia. (nl.wikipedia.org)"
+    }
+  ]
+}
