@@ -1,0 +1,51 @@
+# Nieuwe vragen maken (agents)
+
+Netto is een dagelijkse schatquiz: drie vragen met een heel getal als antwoord vormen samen A op B = C.
+Engelstalig, internationaal. Je maakt alleen vragen, geen puzzels. **Kwaliteit boven kwantiteit:** liever
+20 topvragen dan 50 matige. Lees ook `docs/review_agent.md` ("Vraagregels" en "Smaak van de eigenaar").
+
+## Wat een topvraag is
+
+Een bekend ding + een getal dat verrast + je kunt redeneren naar een schatting. Voorbeelden die de
+eigenaar en testspelers top vonden: "Hoeveel cm groeit bamboe op één dag?" (91); "Hoeveel olifanten
+liepen in 1884 over de Brooklyn Bridge?" (21); "Hoeveel zanglagen nam Queen op voor Bohemian
+Rhapsody?" (180); "Hoe groot was de eerste oplage van Harry Potter?" (500); "Hoeveel jaar duurde de
+langste hikaanval?" (68). Een klein verhaal in een paar woorden mag; een onbekende naam krijgt een
+soortwoord ("de Japanse loper").
+
+Niet: schoolboek- of atlasfeiten (lengte van rivieren, oppervlakte van landen, atoomnummers),
+vakjargon, onbekende dingen zonder haak, saaie merkjaartallen, losse wedstrijdstatistieken, erg
+Nederlandse onderwerpen, rekensommen, kleine gokgetallen zonder verrassing.
+
+## Regels per vraag
+
+- Eén korte zin, hooguit ±115 tekens, NL en EN die precies hetzelfde vragen. Geen "ongeveer, minstens,
+  circa / about, roughly, approximately, at least".
+- Antwoord = het exacte getal uit de bron; alleen decimalen mag je wegronden. Metrisch. Geen aarde of
+  heelal van miljoenen of miljarden jaren.
+- Open de bron echt en citeer de zin letterlijk in `evidence_nl`. Betrouwbare bron (officiële site,
+  Guinness, Wikipedia met bron, encyclopedie).
+- Zoek eerst of de vraag al bestaat in `feiten/kandidaten/*.json` (ook `oud_*`, ook afgekeurde): geen
+  dubbele, ook geen ander getal over precies hetzelfde ding als dat er al 2 zijn.
+
+## Bestand
+
+`feiten/kandidaten/nieuw_<thema>.json`:
+`{"theme": "...", "checked_on": "2026-12-17", "source_note": "Gemaakt door <model> op 17-12-2026; nog niet gekeurd.", "puzzles": [], "questions": [...]}`
+
+Velden per vraag: `id` (kort, kebab-case), `question_en`, `question_nl`, `answer` (heel getal),
+`unit` (Nederlands), `category`, `why_uncertain`, `source_url`, `checked_on`, `evidence_nl`,
+`explanation_en`, `explanation_nl` (één zin met de leuke context). **Geen** `keuring`: een andere agent
+keurt later. UTF-8, `ensure_ascii=False`, `indent=2`. `python -X utf8 tools/controleer_kandidaten.py`
+moet 0 FOUT geven.
+
+Commit op je eigen branch (`git -c user.name="Berend-WT" commit`, zonder Co-Authored-By) en push die
+branch naar origin. Niet naar develop of main, geen PR. Meld: aantal vragen, je 5 beste, commit-hash.
+
+## Keuren van een nieuwe set (andere agent)
+
+Werk op een lokale branch vanaf de branch van de maker (`git checkout -B review-<naam> origin/<branch>`).
+Keur elke vraag volgens `docs/keuring_handleiding.md`: bron openen en het getal exact terugvinden,
+vraagregels controleren, plezier streng (twijfel tussen 3 en afkeuren = afkeuren), dubbel met de rest
+van de bank = afkeuren. Kleine zinsverbetering mag (`goedgekeurd_na_aanpassing`). Push terug met
+`git push origin HEAD:<branch>`. Meld: aantallen, redenen van afkeuren, de 3 sterkste, commit-hash.
