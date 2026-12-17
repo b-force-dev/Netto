@@ -63,7 +63,8 @@
         "oud": {
           "question_nl": "Hoeveel gram suiker zit er in een blikje Coca-Cola van 330 ml?",
           "question_en": "How many grams of sugar is there in a can of Coca-Cola of 330 ml?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Coca-Cola vermeldt 35 gram per blikje van 330 ml in Nigeria. (Bron: coca-cola.com.)",
       "explanation_en": "Coca-Cola lists 35 grams per 330 ml can in Nigeria. (Source: coca-cola.com.)"
@@ -123,7 +124,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Duidelijke vraag. Porties verschillen per land.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "De Amerikaanse Big Mac levert 580 kcal. (Bron: Wikipedia.)",
       "explanation_en": "The US Big Mac provides 580 kcal. (Source: Wikipedia.)"
@@ -218,9 +220,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "50.2 kg/cápita/año",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Duidelijke vraag. Een jaarverbruik is lastig uit losse porties af te leiden.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Het jaarverslag vermeldt 50,2 kg per inwoner, afgerond 50 kg. (Bron: magyp.gob.ar.)",
       "explanation_en": "The annual report gives 50.2 kg per person, rounded to 50 kg. (Source: magyp.gob.ar.)"
@@ -278,12 +281,14 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Dark 70% Cocoa Chocolate Bar",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Pure chocolade is in veel sterktes verkrijgbaar.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Voor deze voedingswaarde van een specifiek product ontbreekt voldoende houvast. Duidelijke vraag. Pure chocolade is in veel sterktes verkrijgbaar.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "Deze Britse Lindt Excellence-reep vermeldt 70% cacao. (Bron: lindt.co.uk.)",
       "explanation_en": "This UK Lindt Excellence bar is labelled 70% cocoa. (Source: lindt.co.uk.)"
@@ -379,7 +384,8 @@
         "oud": {
           "question_nl": "Hoeveel gram suiker zit er in een Amerikaans blikje Coca-Cola van 355 ml?",
           "question_en": "How many grams of sugar is there in a can of Coca-Cola of 12 ounces (355 ml) rounded to the nearest ten?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "Een Amerikaans blikje van 355 ml bevat 39 gram suiker. (Bron: Wikipedia.)",
       "explanation_en": "A US 355 ml can contains 39 grams of sugar. (Source: Wikipedia.)"
@@ -467,16 +473,18 @@
         "oude_waarschuwing": "was: Hoeveel dagen rijpt Parmigiano Reggiano minimaal?"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Minimum: 12 months",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "De ondergrens als naamvereiste geformuleerd.",
+        "opmerking": "Herkeuring plezier: De vraag test alleen of je een vaste norm of richtwaarde kent. De ondergrens als naamvereiste geformuleerd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_nl": "Hoeveel maanden rijpt Parmigiano Reggiano minimaal?",
           "question_en": "For at least how many months must Parmigiano Reggiano cheese mature?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       },
       "explanation_nl": "De vereiste rijping is 12 maanden, langer rijpen mag. (Bron: Wikipedia.)",
       "explanation_en": "The required ageing period is 12 months, though cheeses may mature longer. (Source: Wikipedia.)"
@@ -539,7 +547,8 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Duidelijke vraag. De keten heeft zeer uiteenlopende aantallen vestigingen per land.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       },
       "explanation_nl": "McDonald’s telde eind 2023 wereldwijd 41.822 restaurants. (Bron: corporate.mcdonalds.com.)",
       "explanation_en": "McDonald’s counted 41,822 restaurants worldwide at the end of 2023. (Source: corporate.mcdonalds.com.)"
@@ -564,12 +573,14 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "12 shell eggs",
         "bron_geopend": true,
         "plezier": 3,
-        "opmerking": "Duidelijke vraag. Verpakkingsformaten verschillen per land.",
-        "gekeurd_op": "2026-12-16"
+        "opmerking": "Herkeuring plezier: Een vast onderdeel van de verpakking of handelsmaat dat je moet kennen. Duidelijke vraag. Verpakkingsformaten verschillen per land.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       },
       "explanation_nl": "De gebruikelijke Amerikaanse doos bevat 12 eieren. (Bron: usaeggs.org.)",
       "explanation_en": "A typical US carton holds 12 eggs. (Source: usaeggs.org.)"
