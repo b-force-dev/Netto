@@ -181,7 +181,7 @@
       "explanation_en": "A team led by David Rush smashed 313 vinyl records in 30 seconds on 21 February 2026.",
       "explanation_nl": "Een team rond David Rush sloeg op 21 februari 2026 in 30 seconden 313 vinylplaten kapot.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The most vinyl records smashed in 30 seconds (team) is 313 and was achieved by David Rush and Fisher's Technology (all USA) in Boise, Idaho, USA, on 21 February 2026.",
         "bron_geopend": true,
         "plezier": 2,
@@ -194,7 +194,18 @@
           "reden_b": "Platen slopen vind ik een flauw record."
         },
         "plezier_voor_spelers": 4,
-        "twijfel": "Spelerstest: A: Ik vind het vooral zonde van de platen. / B: Platen slopen vind ik een flauw record."
+        "twijfel": "Spelerstest: A: Ik vind het vooral zonde van de platen. / B: Platen slopen vind ik een flauw record.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many vinyl records did a team of eight smash in 30 seconds in Boise, Idaho, in February 2026, for a Guinness World Record?",

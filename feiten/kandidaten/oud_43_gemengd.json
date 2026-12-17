@@ -212,7 +212,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "40,199 stores",
         "bron_geopend": true,
         "plezier": 2,
@@ -231,7 +231,18 @@
           "reden_b": "Alweer filialen tellen verveelt me."
         },
         "plezier_voor_spelers": 4,
-        "twijfel": "Spelerstest: A: Weer een keten met een jaartotaal. / B: Alweer filialen tellen verveelt me."
+        "twijfel": "Spelerstest: A: Weer een keten met een jaartotaal. / B: Alweer filialen tellen verveelt me.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Starbucks sloot het boekjaar af met 40.199 winkels. (Bron: investor.starbucks.com.)",
       "explanation_en": "Starbucks ended the fiscal year with 40,199 stores. (Source: investor.starbucks.com.)"

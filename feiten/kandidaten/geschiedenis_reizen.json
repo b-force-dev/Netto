@@ -717,10 +717,10 @@
         "opruim_reden": "Zonder beeld van het aquaduct is het aantal bogen nauwelijks te schatten.",
         "opgeruimd_op": "2026-12-17",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -733,6 +733,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 2
         }
       }
     },

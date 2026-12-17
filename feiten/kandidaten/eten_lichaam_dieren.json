@@ -449,7 +449,7 @@
     "checked_on": "2026-12-12",
     "source_note": "Wikipedia / Guinness World Records: about 1,400 lb = 635 kg at his peak (reported).",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "approximately 1,400 lb (635 kilograms)",
       "bron_geopend": true,
       "plezier": 2,
@@ -462,7 +462,18 @@
         "reden_b": "Iemands gewicht als record voelt ongemakkelijk."
       },
       "plezier_voor_spelers": 4,
-      "twijfel": "Spelerstest: A: Een extreem gewicht van een persoon is ongemakkelijk en vooral schokkende statistiek. / B: Iemands gewicht als record voelt ongemakkelijk."
+      "twijfel": "Spelerstest: A: Een extreem gewicht van een persoon is ongemakkelijk en vooral schokkende statistiek. / B: Iemands gewicht als record voelt ongemakkelijk.",
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 2
+      },
+      "eigenaar": {
+        "oordeel": "afgekeurd",
+        "opmerking": "",
+        "op": "2026-12-17",
+        "stap": "af"
+      },
+      "definitief": false
     },
     "vorige_vraag": {
       "en": "How many kilograms did Jon Brower Minnoch weigh at his peak, the heaviest person ever recorded?",
@@ -753,8 +764,8 @@
   },
   {
     "id": "eld-025",
-    "question_en": "How deep, in metres, was the deepest recorded dive of an emperor penguin?",
-    "question_nl": "Hoe diep in meters dook een keizerspinguïn bij de diepste gemeten duik?",
+    "question_en": "How deep was the deepest recorded dive of an emperor penguin?",
+    "question_nl": "Hoe diep dook een keizerspinguïn bij de diepste gemeten duik?",
     "answer": 564,
     "unit": "m",
     "category": "animals_pets",
@@ -778,22 +789,34 @@
       "plezier_voor_spelers": 4,
       "eigenaar": {
         "oordeel": "opmerking",
-        "opmerking": "is dit niet een dubbele?",
+        "opmerking": "in meters kna hier misschien wel uit of niet",
         "op": "2026-12-17",
-        "stap": "fix"
+        "stap": "fix",
+        "labels": [
+          "eenheid_weg"
+        ]
       },
       "definitief": false,
       "claude_mening": {
         "eens": true,
         "oordeel": "goed",
-        "tekst": "Geen dubbele: deze gaat over de diepte (564 m), de vraag in dieren_2 over de duur in minuten. Wel nooit samen in één puzzel.",
-        "op": "2026-12-17T15:16:30Z",
+        "tekst": "Ja, 'in meters' kan eruit: 'm' staat al bij het antwoordveld. Zin meteen iets korter.",
+        "op": "2026-12-17T15:22:15Z",
         "voor": {
           "oordeel": "opmerking",
-          "opmerking": "is dit niet een dubbele?",
-          "labels": []
+          "opmerking": "in meters kna hier misschien wel uit of niet",
+          "labels": [
+            "eenheid_weg"
+          ]
         }
-      }
+      },
+      "aangepast_op": "2026-12-17T15:22:15Z",
+      "aanpassing": "'in meters' weggehaald"
+    },
+    "vorige_vraag": {
+      "nl": "Hoe diep in meters dook een keizerspinguïn bij de diepste gemeten duik?",
+      "en": "How deep, in metres, was the deepest recorded dive of an emperor penguin?",
+      "herschreven_op": "2026-12-17T15:22:15Z"
     }
   }
 ]

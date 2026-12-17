@@ -464,11 +464,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "peak zo blijven of anders stellen?",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -515,11 +515,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "kan volle niet weg uit eenheid of ja idk",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -583,7 +583,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The oldest age recorded for a cow was 48 years and 9 months for Big Bertha (1944–93), a Dremon owned by Jerome O'Leary of Blackwatersbridge, Co. Kerry, Republic of Ireland.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Bekend dier en precies antwoord: 48 volle jaren.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -594,12 +594,12 @@
         },
         "plezier_voor_spelers": 3,
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "is dit bekend ik ken haar niet",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -612,7 +612,11 @@
           }
         },
         "aangepast_op": "2026-12-17T15:16:30Z",
-        "aanpassing": "'de oudste koe ooit' erbij; eenheid 'jaar'"
+        "aanpassing": "'de oudste koe ooit' erbij; eenheid 'jaar'",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel jaar oud werd de koe Big Bertha?",

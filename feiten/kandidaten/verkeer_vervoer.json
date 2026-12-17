@@ -82,7 +82,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "lasted 12 seconds for a total distance of 120 feet (37 m)",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Het exacte getal staat in de bron. De speelbank heeft al een vraag over de duur (12 seconden) van dezelfde vlucht; deze vraag gaat over de afstand en is dus geen duplicaat. Omgezet naar metrisch (Claude, 13-12): bron geeft dit getal zelf.",
         "gekeurd_op": "2026-12-13",
         "speler": {
@@ -93,12 +93,12 @@
         },
         "plezier_voor_spelers": 4,
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "moet gemotiriseerde erbij?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -109,6 +109,10 @@
             "opmerking": "moet gemotiriseerde erbij?",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "vorige_vraag": {
@@ -270,7 +274,7 @@
       "explanation_en": "That is exactly 25 feet. The rule comes from the circular driveway at the Savoy Hotel in London.",
       "explanation_nl": "Dat is precies 25 voet. De eis komt van de ronde oprit bij het Savoy Hotel in Londen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "specified a turning circle of just 25ft (dictated by the circular turning area at the entrance to London's Savoy hotel)",
         "bron_geopend": true,
         "plezier": 2,
@@ -283,7 +287,18 @@
           "reden_b": "De draaicirkel in centimeters is me te technisch."
         },
         "plezier_voor_spelers": 4,
-        "twijfel": "Spelerstest: A: Een draaicirkel in centimeters is een technische vervoersmaat en lastig te raden. / B: De draaicirkel in centimeters is me te technisch."
+        "twijfel": "Spelerstest: A: Een draaicirkel in centimeters is een technische vervoersmaat en lastig te raden. / B: De draaicirkel in centimeters is me te technisch.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 2
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "What is the turning circle of a London black cab, in feet?",
