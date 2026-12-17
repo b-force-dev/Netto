@@ -151,6 +151,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 4
+        },
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Meer mogelijke uitbarstingen dan verwacht.",
+          "reden_b": ""
         }
       },
       "vorige_vraag": {
@@ -191,7 +197,14 @@
           "question_en": "How many square kilometres is the North Sea about large?",
           "question_nl": "Hoeveel vierkante kilometer is de Noordzee ongeveer groot?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Nog een oppervlak uit de atlas.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -377,7 +390,14 @@
           "question_nl": "Hoeveel meter ligt de Dode Zee ongeveer onder zeeniveau?",
           "answer": 430
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Zo ver onder zeeniveau verbaast me.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -669,7 +689,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "9.065.000 vierkante kilometer",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Volledige bronschatting behouden.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -677,7 +697,14 @@
           "question_nl": "Wat is de oppervlakte van de Sahara-woestijn in miljoen vierkante kilometer?",
           "answer": 9
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik schat een flink stuk Afrika.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -715,7 +742,14 @@
           "question_en": "How many metres tall is Mount Kosciuszko?",
           "question_nl": "Hoeveel meter hoog is Mount Kosciuszko?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Kosciuszko is een minder bekende berg en de hoogte is lastig betekenisvol te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -754,7 +788,14 @@
           "question_nl": "Hoeveel miljoen inwoners telde Peru bij de volkstelling van 2025?",
           "answer": 34
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een actuele Peruaanse censusuitkomst is droge en snel verouderende statistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -936,6 +977,12 @@
               "stippellijn"
             ]
           }
+        },
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Weer dat meer in een andere maat.",
+          "reden_b": "Ook de oppervlakte van dat meer laat me koud."
         }
       },
       "uitleg_of_foto": true
@@ -972,7 +1019,14 @@
           "question_en": "How deep is the Grand Canyon at the deepest point about?",
           "question_nl": "Hoe diep is de Grand Canyon op het diepste punt ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik kijk in gedachten over de rand.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -1011,7 +1065,14 @@
           "question_nl": "Hoeveel vierkante kilometer is de oppervlakte van het Baikalmeer ongeveer?",
           "answer": 31700
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Baikal is een bekende natuurplek, al is het meeroppervlak weinig intuïtief.",
+          "reden_b": "Het meeroppervlak zegt me weinig."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -1049,7 +1110,14 @@
           "question_nl": "Hoeveel duizend kilometer lang is de kustlijn van het Australische vasteland?",
           "answer": 36
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Die grillige kust geeft weinig houvast.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -1110,7 +1178,14 @@
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Zoveel eilandjes had ik niet verwacht.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -1178,7 +1253,14 @@
           "question_en": "How many islands has Fiji approximately (rounded to the nearest hundred)?",
           "question_nl": "Hoeveel eilanden telt Fiji?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik dacht aan veel minder eilanden.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -1207,14 +1289,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Max. depth 1,470 m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters deep is Lake Tanganyika at the deepest point about?",
           "question_nl": "Hoeveel meter diep is het Tanganyikameer op het diepste punt ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Tanganyika is een indrukwekkend meer, maar de exacte diepte blijft abstract.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {

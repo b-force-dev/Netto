@@ -62,7 +62,14 @@
         "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik volg de kaart.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -281,10 +288,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "775 kamers",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Buckingham Palace is herkenbaar en het aantal kamers is verrassend groot.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       }
     },
     {
@@ -344,7 +358,13 @@
           }
         },
         "aangepast_op": "2026-12-17T07:02:10Z",
-        "aanpassing": "'Piramide van Cheops' werd 'Grote Piramide van Gizeh', zoals in de Engelse zin en de andere vragen"
+        "aanpassing": "'Piramide van Cheops' werd 'Grote Piramide van Gizeh', zoals in de Engelse zin en de andere vragen",
+        "speler": {
+          "a": 5,
+          "b": 4,
+          "reden_a": "Hoe kregen ze zulke zware blokken omhoog.",
+          "reden_b": ""
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilogram weegt een blok van de Piramide van Cheops gemiddeld?",
@@ -410,10 +430,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "330 meter, met zijn 116 antennes",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik ken het silhouet goed.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -498,7 +525,13 @@
           "op": "2026-12-16",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De metalen constructie van de Eiffeltoren weegt duizenden tonnen; dat maakt indruk.",
+          "reden_b": ""
+        }
       }
     },
     {
@@ -547,7 +580,13 @@
             "foto"
           ]
         },
-        "definitief": false
+        "definitief": false,
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Ik ken de vorm goed.",
+          "reden_b": ""
+        }
       },
       "uitleg_of_foto": true
     },
@@ -614,7 +653,14 @@
           "question_en": "How many numbered public entrances did the Colosseum have?",
           "question_nl": "Hoeveel genummerde publieksingangen had het Colosseum?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Het Colosseum is iconisch, al is het aantal ingangen wat detailgericht.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -676,7 +722,14 @@
         "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Ik zie de rij molens.",
+          "reden_b": "Zonder foto zegt dat molenpark me weinig."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -738,7 +791,14 @@
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik denk aan de ochtenddrukte.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -767,14 +827,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "1,860 steps between street level and the 102nd Floor",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Observatiedek benoemd om verwarring met verdieping 86 te voorkomen.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many steps does the Empire State Building have from street level to observation deck?",
           "question_nl": "Hoeveel treden heeft het Empire State Building van straatniveau tot het observatiedek?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "Het aantal traptreden van een wolkenkrabber is een droog en willekeurig detail.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -837,7 +904,14 @@
         "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Ik kan het kasteel voor me zien.",
+          "reden_b": "Zonder beeld is de kasteelhoogte lastig te plaatsen."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -876,7 +950,14 @@
           "question_nl": "Hoeveel kilogram weegt de klok van Big Ben?",
           "answer": 13700
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Big Ben is herkenbaar, maar het gewicht van één klok is een vrij droog feit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -943,7 +1024,14 @@
           "question_en": "How many towers does the Sagrada Família have according to the completed design?",
           "question_nl": "Hoeveel torens heeft de Sagrada Família volgens het voltooide ontwerp?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik probeer de torens te groeperen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -972,14 +1060,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "4,200 feet (1,280 m)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Eenheid en brugterm in het Engels hersteld.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres long is the Golden Gate Bridge main tension segment?",
           "question_nl": "Hoeveel meter lang is de hoofdoverspanning van de Golden Gate Bridge?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De Golden Gate Bridge is iconisch en zijn overspanning is indrukwekkend.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -1044,7 +1139,14 @@
           "question_en": "How many entrances does the Coliseum have?",
           "question_nl": "Hoeveel ingangen had het Colosseum?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik zie de bogen rondom.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -1078,7 +1180,14 @@
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De Empire State Building-liften zijn een verrassend detail, al is het aantal droog.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -1112,7 +1221,14 @@
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://www.toureiffel.paris/en/news/visit/take-stairs-and-discover-eiffel-tower-new-way",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik reken in trappen per verdieping.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     }
   ]

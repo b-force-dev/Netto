@@ -22,7 +22,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De acht rode vakken zijn een leuk detail dat veel spelers niet paraat hebben. Nacontrole Claude: tekst herschreven (krom Nederlands).",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Scrabble is herkenbaar, al vraagt dit om kennis van de bordindeling.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How many red triple word score (TWS) squares does a Scrabble set have?",
@@ -47,9 +54,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Scrabble is played on a 15x15 board, containing 225 squares.",
         "bron_geopend": true,
-        "plezier": 2,
+        "plezier": 4,
         "opmerking": "Het totaal is rechtstreeks af te leiden uit 15 bij 15; vrij makkelijk. Nacontrole Claude: tekst herschreven (krom Nederlands).",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik tel vakjes langs de rand.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 2
       },
       "vorige_vraag": {
         "en": "How many squares are on a standard Scrabble board?",
@@ -74,9 +88,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "A standard Monopoly set contains 32 houses and 12 hotels, made from plastic (in most base sets) or wood (in the original and Deluxe Edition of the game).",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Geen inhoudelijke overlap met een speelbankvraag gevonden; het aantal huizen is wel een bekend spelonderdeel. Nacontrole Claude: tekst herschreven (krom Nederlands).",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Een spel dat veel mensen kennen maakt het aantal onderdelen leuk om te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "vorige_vraag": {
         "en": "How many houses are in a standard Monopoly set?",
@@ -103,7 +124,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De vraag en bron slaan allebei op het oorspronkelijke kaartspel: 108 kaarten. De bron noemt ook de latere sets van 112. Nacontrole Claude: tekst herschreven (krom Nederlands).",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Uno kent bijna iedereen en het oorspronkelijke kaartenaantal is leuk om te raden.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "en": "How many cards are in the original Uno deck?",
@@ -217,10 +245,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The standard Go board has a 19?19 grid of lines, containing 361 points.",
         "bron_geopend": true,
-        "plezier": 2,
+        "plezier": 3,
         "opmerking": "Het bordgetal is af te leiden uit het raster en Go is hier minder bekend; korte uitleg of foto helpt. Nacontrole Claude: tekst herschreven (krom Nederlands).",
         "gekeurd_op": "2026-12-14",
-        "uitleg_of_foto": true
+        "uitleg_of_foto": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Go is een boeiend spel, maar het precieze bordpuntental is niche spelkennis.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 2
       },
       "vorige_vraag": {
         "en": "How many points are on a standard Go board?",
@@ -333,9 +368,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "To begin the game, the blocks are stacked into a solid rectangular tower of 18 layers, with three blocks per layer.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Een herkenbaar maar niet algemeen paraat spelgetal. Nacontrole Claude: tekst herschreven (krom Nederlands).",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik deel de blokjes door drie.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "vorige_vraag": {
         "en": "How many layers does the Jenga tower have at the start?",
@@ -493,9 +535,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The puzzle consists of 26 unique miniature cubes, also known as \"cubies\" or \"cubelets\".",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Een aardige puzzelvraag, al hangt het antwoord af van wat als los stuk telt. Nacontrole Claude: tekst herschreven (krom Nederlands).",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De kubus is herkenbaar, al is het tellen van zichtbare stukken wat technisch.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "vorige_vraag": {
         "en": "How many pieces are on a standard Rubik's Cube?",

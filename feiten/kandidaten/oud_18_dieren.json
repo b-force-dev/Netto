@@ -29,7 +29,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Een bekende grote loopvogel waarvan je de bouw kunt vergelijken met een struisvogel.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik vergelijk met een struisvogel.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Perth Zoo geeft voor de emoe een gewicht van 30 tot 45 kilogram. (perthzoo.wa.gov.au)",
       "explanation_en": "Perth Zoo gives a weight range of 30 to 45 kilograms for emus. (perthzoo.wa.gov.au)"
@@ -90,14 +97,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "2,000 pounds",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Bijna een ton is verrassend. De bronwaarde is naar hele kilo’s omgerekend.",
         "gekeurd_op": "2026-12-17",
         "oud": {
           "question_nl": "Hoeveel kilogram kan een mannelijke Amerikaanse bizon wegen?",
           "question_en": "How many kilograms can a male American bison weigh?",
           "answer": 900
-        }
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik vergelijk met een koe.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "De Amerikaanse parkdienst noemt 2.000 pond, omgerekend 907,18474 kilogram. (nps.gov)",
       "explanation_en": "The National Park Service lists 2,000 pounds, equivalent to 907.18474 kilograms. (nps.gov)"
@@ -162,7 +176,14 @@
           "question_nl": "Hoeveel eitjes kan een koninginnenbij per dag leggen?",
           "question_en": "How many eggs can a queen bee lay a day?",
           "answer": 2000
-        }
+        },
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "Een bijenkoningin die 1.500 eitjes per dag legt is verrassend en goed voorstelbaar.",
+          "reden_b": "Dat is meer dan een eitje per minuut."
+        },
+        "plezier_voor_spelers": 5
       },
       "explanation_nl": "Tijdens de groei van het volk in het voorjaar kan een goede koningin zo’n 1.500 eitjes per dag leggen. (en.wikipedia.org)",
       "explanation_en": "During spring colony growth, a healthy queen can lay about 1,500 eggs per day. (en.wikipedia.org)"
@@ -717,7 +738,14 @@
         "oud": {
           "question_nl": "Hoeveel jaar kan een reuzenschildpad ongeveer oud worden?",
           "question_en": "How many years can a giant turtle grow about old?"
-        }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een schildpad die anderhalve eeuw leeft is een indrukwekkend natuurfeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Smithsonian’s National Zoo noemt voor de Aldabra-reuzenschildpad een leeftijd tot 150 jaar. (nationalzoo.si.edu)",
       "explanation_en": "Smithsonian’s National Zoo gives a lifespan of up to 150 years for the Aldabra giant tortoise. (nationalzoo.si.edu)"
@@ -816,7 +844,14 @@
           "question_nl": "Hoeveel meter lang kan een volwassen nijlkrokodil worden?",
           "question_en": "How many meters long can an adult Nile crocodile are rounded to half a meter?",
           "answer": 5
-        }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een zes meter lange krokodil is een spectaculair en goed voorstelbaar dierfeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Het bij Mwanza in Tanzania gemeten mannetje was 6,45 meter lang. (en.wikipedia.org)",
       "explanation_en": "The male measured near Mwanza in Tanzania was 6.45 metres long. (en.wikipedia.org)"

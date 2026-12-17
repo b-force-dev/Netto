@@ -118,6 +118,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 4
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een magneetzweeftrein op topsnelheid is spectaculair en redelijk te schatten.",
+          "reden_b": ""
         }
       },
       "explanation_nl": "Tot mei 2021 haalde de trein 431 km/u. (en.wikipedia.org)",
@@ -209,6 +215,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 3
+        },
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "De eerste auto-patentaanvraag is een herkenbare technologische mijlpaal.",
+          "reden_b": ""
         }
       },
       "explanation_nl": "Benz vroeg op 29 januari 1886 patent aan. (group.mercedes-benz.com)",
@@ -300,6 +312,12 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De eerste hogesnelheidstrein is een herkenbare technologische mijlpaal.",
+          "reden_b": ""
         }
       },
       "explanation_nl": "De Shinkansen, de 'kogeltrein', reed voor het eerst in oktober 1964, net op tijd voor de Olympische Spelen in Tokio.",
@@ -512,6 +530,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 3
+        },
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De TGV is herkenbaar, maar topsnelheid in normale dienst voelt als een productspecificatie.",
+          "reden_b": ""
         }
       },
       "explanation_nl": "Op nieuwere lijnen rijdt de TGV tot 320 km/u. (en.wikipedia.org)",
@@ -605,6 +629,12 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Zo snel na de eerste vlucht verrast me.",
+          "reden_b": ""
         }
       },
       "explanation_nl": "Niet Lindbergh (1927) was de eerste: de Britten Alcock en Brown vlogen in juni 1919 zonder tussenstop van Newfoundland naar Ierland.",
@@ -652,7 +682,13 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik zie die drukke metrokaart.",
+          "reden_b": ""
+        }
       },
       "explanation_nl": "Het netwerk telt 321 stations, waarvan 61 overstapstations. (en.wikipedia.org)",
       "explanation_en": "The network has 321 stations, including 61 interchanges. (en.wikipedia.org)"
@@ -783,6 +819,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 3
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik vergelijk met andere cruiseschepen.",
+          "reden_b": ""
         }
       },
       "explanation_nl": "De Rotterdam uit 2021 is 299,79 meter lang, afgerond 300. (en.wikipedia.org)",
@@ -840,6 +882,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 3
+        },
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik denk aan een weekend Parijs.",
+          "reden_b": ""
         }
       },
       "explanation_nl": "De rit duurde 3 uur en 18 minuten, afgerond 3 uur. (nl.wikipedia.org)",
@@ -901,6 +949,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 5
+        },
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "De capaciteit van een specifieke containerschipklasse is droge niche-informatie.",
+          "reden_b": ""
         }
       },
       "uitleg_of_foto": true,
@@ -945,7 +999,13 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De metro van New York is iconisch, maar het aantal stations is een droog netwerkcijfer.",
+          "reden_b": ""
+        }
       },
       "explanation_nl": "De MTA telt 472 stations, of 423 als verbonden stations samen tellen. (en.wikipedia.org)",
       "explanation_en": "The MTA counts 472 stations, or 423 if station complexes count as one. (en.wikipedia.org)"
@@ -1052,7 +1112,13 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik denk aan de eerste vliegtuigen.",
+          "reden_b": ""
+        }
       },
       "explanation_nl": "De lijndienst in Florida begon op 1 januari 1914. (en.wikipedia.org)",
       "explanation_en": "The Florida service began on 1 January 1914. (en.wikipedia.org)"
@@ -1228,7 +1294,13 @@
             "foto"
           ]
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De A380 is herkenbaar en zijn lengte geeft een goed voorstelbare schaal.",
+          "reden_b": ""
+        }
       },
       "explanation_nl": "De A380 is 73 meter lang en bijna 80 meter breed. (airbus.com)",
       "explanation_en": "The A380 is 73 metres long with a wingspan of nearly 80 metres. (airbus.com)",
@@ -1295,7 +1367,13 @@
           }
         },
         "aangepast_op": "2026-12-17T14:06:34Z",
-        "aanpassing": "eenheid uit de vraag"
+        "aanpassing": "eenheid uit de vraag",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik vergelijk met gewone vluchten.",
+          "reden_b": ""
+        }
       },
       "explanation_nl": "De hoogste gemeten snelheid was 2.370 km/u, boven de normale kruissnelheid. (en.wikipedia.org)",
       "explanation_en": "The peak speed of 2,370 km/h exceeded normal cruising speed. (en.wikipedia.org)",

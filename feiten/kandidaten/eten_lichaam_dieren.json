@@ -14,10 +14,17 @@
       "oordeel": "goedgekeurd",
       "brongetal": "Energy 680 kcal per 100 g",
       "bron_geopend": true,
-      "plezier": 4,
+      "plezier": 3,
       "opmerking": "De opgegeven pagina is een JavaScript-app en toont zonder browser geen inhoud. Getal gezien in de gegevens van hetzelfde USDA-record (zelfde site).",
       "gekeurd_op": "2026-12-12",
-      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/171009"
+      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/171009",
+      "speler": {
+        "a": 2,
+        "b": 3,
+        "reden_a": "Calorieën in mayonaise voelen als een voedingslabelvraag zonder leuke verrassing.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     }
   },
   {
@@ -38,7 +45,14 @@
       "plezier": 3,
       "opmerking": "De opgegeven pagina is een JavaScript-app en toont zonder browser geen inhoud. Getal gezien in de gegevens van hetzelfde USDA-record (zelfde site).",
       "gekeurd_op": "2026-12-12",
-      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/171705"
+      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/171705",
+      "speler": {
+        "a": 3,
+        "b": 3,
+        "reden_a": "Ik ken avocado van mijn ontbijt.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 3
     }
   },
   {
@@ -59,7 +73,14 @@
       "plezier": 3,
       "opmerking": "De opgegeven pagina is een JavaScript-app en toont zonder browser geen inhoud. Getal gezien in de gegevens van hetzelfde USDA-record (zelfde site).",
       "gekeurd_op": "2026-12-12",
-      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/170273"
+      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/170273",
+      "speler": {
+        "a": 3,
+        "b": 3,
+        "reden_a": "Ik denk aan een hele reep.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 3
     }
   },
   {
@@ -80,7 +101,14 @@
       "plezier": 3,
       "opmerking": "De opgegeven pagina is een JavaScript-app en toont zonder browser geen inhoud. Getal gezien in de gegevens van hetzelfde USDA-record (zelfde site).",
       "gekeurd_op": "2026-12-12",
-      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/170848"
+      "bron_gezien_via": "https://fdc.nal.usda.gov/portal-data/external/170848",
+      "speler": {
+        "a": 3,
+        "b": 3,
+        "reden_a": "Ik denk aan de verpakking.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 3
     }
   },
   {
@@ -98,9 +126,17 @@
       "oordeel": "goedgekeurd",
       "brongetal": "192 million tonnes (tabel: 192.3)",
       "bron_geopend": true,
-      "plezier": 3,
+      "plezier": 2,
       "opmerking": "Getal staat in tekst en tabel van de Wikipedia-pagina (FAOSTAT).",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 2,
+        "b": 2,
+        "reden_a": "De wereldproductie van tomaten is droge landbouwstatistiek zonder menselijk haakje.",
+        "reden_b": "Het wereldtotaal aan tomaten blijft abstract."
+      },
+      "plezier_voor_spelers": 3,
+      "twijfel": "Spelerstest: A: De wereldproductie van tomaten is droge landbouwstatistiek zonder menselijk haakje. / B: Het wereldtotaal aan tomaten blijft abstract."
     }
   },
   {
@@ -118,9 +154,17 @@
       "oordeel": "goedgekeurd",
       "brongetal": "1,893,805",
       "bron_geopend": true,
-      "plezier": 3,
+      "plezier": 2,
       "opmerking": "Exact getal staat in de tabel van de Wikipedia-pagina (FAOSTAT).",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 2,
+        "b": 2,
+        "reden_a": "De totale honingproductie wereldwijd is een abstract en droog landbouwcijfer.",
+        "reden_b": "Zo?n jaarproductie kan ik amper plaatsen."
+      },
+      "plezier_voor_spelers": 3,
+      "twijfel": "Spelerstest: A: De totale honingproductie wereldwijd is een abstract en droog landbouwcijfer. / B: Zo?n jaarproductie kan ik amper plaatsen."
     }
   },
   {
@@ -140,7 +184,15 @@
       "bron_geopend": true,
       "plezier": 2,
       "opmerking": "Getal staat op de pagina; decimaal naar heel getal is toegestaan. Weinig plezier: klein antwoord en droge statistiek.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 2,
+        "b": 2,
+        "reden_a": "Wereldproductie in tonnen blijft vaag.",
+        "reden_b": "Wereldwijde oogstcijfers blijven abstract."
+      },
+      "plezier_voor_spelers": 2,
+      "twijfel": "Spelerstest: A: Wereldproductie in tonnen blijft vaag. / B: Wereldwijde oogstcijfers blijven abstract."
     }
   },
   {
@@ -168,7 +220,15 @@
         "question_nl": "Hoeveel duizend ton cacaobonen werd er in 2022 wereldwijd geoogst?",
         "answer": 5870,
         "unit": "thousand tonnes"
-      }
+      },
+      "speler": {
+        "a": 2,
+        "b": 2,
+        "reden_a": "Wereldwijde cacaoproductie is abstracte landbouwstatistiek en lastig te schatten.",
+        "reden_b": "Wereldproductie in tonnen blijft abstract."
+      },
+      "plezier_voor_spelers": 2,
+      "twijfel": "Spelerstest: A: Wereldwijde cacaoproductie is abstracte landbouwstatistiek en lastig te schatten. / B: Wereldproductie in tonnen blijft abstract."
     }
   },
   {
@@ -186,9 +246,17 @@
       "oordeel": "goedgekeurd",
       "brongetal": "91 million tonnes",
       "bron_geopend": true,
-      "plezier": 3,
+      "plezier": 2,
       "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 2,
+        "b": 2,
+        "reden_a": "Eieren in tonnen vind ik lastig.",
+        "reden_b": "Eieren in megatonnen kan ik me moeilijk voorstellen."
+      },
+      "plezier_voor_spelers": 3,
+      "twijfel": "Spelerstest: A: Eieren in tonnen vind ik lastig. / B: Eieren in megatonnen kan ik me moeilijk voorstellen."
     }
   },
   {
@@ -208,7 +276,15 @@
       "bron_geopend": true,
       "plezier": 2,
       "opmerking": "Getal staat op de pagina; 22,6 wordt 23. Weinig plezier: technische afbakening en droge statistiek.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 2,
+        "b": 2,
+        "reden_a": "Wereldwijde kaasproductie is abstracte landbouwstatistiek.",
+        "reden_b": "Die specifieke kaasstatistiek boeit me weinig."
+      },
+      "plezier_voor_spelers": 2,
+      "twijfel": "Spelerstest: A: Wereldwijde kaasproductie is abstracte landbouwstatistiek. / B: Die specifieke kaasstatistiek boeit me weinig."
     },
     "vorige_vraag": {
       "en": "How many million tonnes of cheese made from whole cow's milk were produced worldwide in 2022?",
@@ -231,10 +307,17 @@
       "oordeel": "goedgekeurd",
       "brongetal": "75,3 kg (op basis van karkasgewicht)",
       "bron_geopend": true,
-      "plezier": 4,
+      "plezier": 3,
       "opmerking": "De WUR-bibliotheek blokkeert automatisch ophalen (403). Getal gezien in de archiefkopie van dezelfde pdf.",
       "gekeurd_op": "2026-12-12",
-      "bron_gezien_via": "https://web.archive.org/web/20260101011212/https://edepot.wur.nl/672943"
+      "bron_gezien_via": "https://web.archive.org/web/20260101011212/https://edepot.wur.nl/672943",
+      "speler": {
+        "a": 2,
+        "b": 3,
+        "reden_a": "Een Nederlands consumptiecijfer is droog en minder herkenbaar voor internationale spelers.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     },
     "vorige_vraag": {
       "en": "How many kilograms of meat and meat products (carcass weight) did the average Dutch person consume in 2023?",
@@ -260,7 +343,14 @@
       "plezier": 3,
       "opmerking": "De WUR-bibliotheek blokkeert automatisch ophalen (403). Getal gezien in tabel 3.1 van de archiefkopie van dezelfde pdf.",
       "gekeurd_op": "2026-12-12",
-      "bron_gezien_via": "https://web.archive.org/web/20251226034251/https://edepot.wur.nl/632307"
+      "bron_gezien_via": "https://web.archive.org/web/20251226034251/https://edepot.wur.nl/632307",
+      "speler": {
+        "a": 2,
+        "b": 4,
+        "reden_a": "Een Nederlands kaasconsumptiecijfer is lokaal en droog voor een internationaal spel.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 3
     },
     "vorige_vraag": {
       "en": "How many kilograms of cheese (including quark) did the average Dutch person consume in 2022?",
@@ -286,7 +376,14 @@
       "plezier": 3,
       "opmerking": "De WUR-bibliotheek blokkeert automatisch ophalen (403). Getal gezien in tabel 3.1 van de archiefkopie. Overlapt met de bestaande vraag 'Hoeveel liter melk drinkt een Nederlander per jaar?' (antwoord 50): niet samen plannen.",
       "gekeurd_op": "2026-12-12",
-      "bron_gezien_via": "https://web.archive.org/web/20251226034251/https://edepot.wur.nl/632307"
+      "bron_gezien_via": "https://web.archive.org/web/20251226034251/https://edepot.wur.nl/632307",
+      "speler": {
+        "a": 3,
+        "b": 3,
+        "reden_a": "Ik reken in pakken per week.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 3
     }
   },
   {
@@ -306,13 +403,20 @@
       "oordeel": "goedgekeurd_na_aanpassing",
       "brongetal": "an average of 2,693,000 Scoville Heat Units",
       "bron_geopend": true,
-      "plezier": 5,
+      "plezier": 4,
       "opmerking": "Getal staat letterlijk op de Guinness-pagina. 'Guinness World Records' uit de vraag gehaald.",
       "gekeurd_op": "2026-12-12",
       "oud": {
         "question_en": "What was the average heat of the hottest chilli pepper ever certified by Guinness World Records (Pepper X), in Scoville heat units?",
         "question_nl": "Hoeveel Scoville-eenheden haalt de heetste peper ter wereld volgens Guinness World Records (Pepper X) gemiddeld?"
-      }
+      },
+      "speler": {
+        "a": 3,
+        "b": 4,
+        "reden_a": "Het record boeit me meer dan de eenheid.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 5
     }
   },
   {
@@ -330,9 +434,17 @@
       "oordeel": "goedgekeurd",
       "brongetal": "approximately 1,400 lb (635 kilograms)",
       "bron_geopend": true,
-      "plezier": 4,
+      "plezier": 2,
       "opmerking": "Getal staat op de Wikipedia-pagina. Het is een schatting van een arts; hij kon niet gewogen worden.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 2,
+        "b": 2,
+        "reden_a": "Een extreem gewicht van een persoon is ongemakkelijk en vooral schokkende statistiek.",
+        "reden_b": "Iemands gewicht als record voelt ongemakkelijk."
+      },
+      "plezier_voor_spelers": 4,
+      "twijfel": "Spelerstest: A: Een extreem gewicht van een persoon is ongemakkelijk en vooral schokkende statistiek. / B: Iemands gewicht als record voelt ongemakkelijk."
     },
     "vorige_vraag": {
       "en": "How many kilograms did Jon Brower Minnoch weigh at his peak, the heaviest person ever recorded?",
@@ -357,7 +469,14 @@
       "bron_geopend": true,
       "plezier": 4,
       "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 5,
+        "b": 2,
+        "reden_a": "Bijna een half miljard luchtblaasjes verbaast me.",
+        "reden_b": "Honderden miljoenen longblaasjes is een medisch getal zonder bruikbaar gevoel voor de schaal."
+      },
+      "plezier_voor_spelers": 4
     }
   },
   {
@@ -375,9 +494,16 @@
       "oordeel": "goedgekeurd",
       "brongetal": "Approximately 2.4 million new erythrocytes per second",
       "bron_geopend": true,
-      "plezier": 5,
+      "plezier": 4,
       "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 2,
+        "b": 5,
+        "reden_a": "Miljoenen rode bloedcellen per seconde is te abstract en biologisch technisch.",
+        "reden_b": "Miljoenen nieuwe cellen per seconde vind ik spectaculair."
+      },
+      "plezier_voor_spelers": 5
     }
   },
   {
@@ -395,9 +521,16 @@
       "oordeel": "goedgekeurd",
       "brongetal": "9095 kilogram",
       "bron_geopend": true,
-      "plezier": 4,
+      "plezier": 3,
       "opmerking": "Getal staat letterlijk op de CBS-pagina. Overlapt met de bestaande vraag 'Hoeveel liter melk geeft een gemiddelde Nederlandse koe per jaar?' (antwoord 9200): niet samen plannen.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 2,
+        "b": 4,
+        "reden_a": "Een Nederlands melkproductiecijfer is droog en erg lokaal.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     }
   },
   {
@@ -417,7 +550,14 @@
       "bron_geopend": true,
       "plezier": 5,
       "opmerking": "Getal staat op de Wikipedia-pagina.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 5,
+        "b": 5,
+        "reden_a": "Een paard van 62 zou ik meteen noemen.",
+        "reden_b": "Een paard dat de zestig passeert vertel ik door."
+      },
+      "plezier_voor_spelers": 5
     }
   },
   {
@@ -457,7 +597,7 @@
       "oordeel": "goedgekeurd_na_aanpassing",
       "brongetal": "371 eggs in 364 days",
       "bron_geopend": true,
-      "plezier": 4,
+      "plezier": 5,
       "opmerking": "De opgegeven Guinness-pagina opent, maar noemt alleen 322 eieren (gemiddelde van een koppel); 371 staat er niet. Het getal wel gezien op Wikipedia 'Chicken'. 'Guinness World Records' uit de vraag gehaald, 'in een jaar' is 'in 364 dagen' geworden, bron-URL vervangen.",
       "gekeurd_op": "2026-12-12",
       "bron_gezien_via": "https://en.wikipedia.org/wiki/Chicken",
@@ -466,7 +606,14 @@
         "question_nl": "Hoeveel eieren legde de recordhouder onder de kippen in een jaar volgens Guinness World Records?",
         "unit": "eggs (in 364 days)",
         "source_url": "https://www.guinnessworldrecords.com/world-records/70773-most-eggs-laid-by-birds-in-a-year"
-      }
+      },
+      "speler": {
+        "a": 5,
+        "b": 5,
+        "reden_a": "Meer eieren dan dagen vertel ik door.",
+        "reden_b": "Meer eieren dan dagen had ik niet voor mogelijk gehouden."
+      },
+      "plezier_voor_spelers": 4
     }
   },
   {
@@ -504,6 +651,12 @@
           "opmerking": "ook hier mee",
           "labels": []
         }
+      },
+      "speler": {
+        "a": 5,
+        "b": 5,
+        "reden_a": "Een hond die duizend speeltjes kent vertel ik door.",
+        "reden_b": "Die hond kent meer speeltjes dan ik namen van mensen."
       }
     }
   },
@@ -524,12 +677,19 @@
       "oordeel": "goedgekeurd_na_aanpassing",
       "brongetal": "2,992 m",
       "bron_geopend": true,
-      "plezier": 4,
+      "plezier": 5,
       "opmerking": "Getal staat op de Wikipedia-pagina. Nederlandse naam verbeterd: het dier heet 'dolfijn van Cuvier', niet 'Cuvier-snaveldolfijn'.",
       "gekeurd_op": "2026-12-12",
       "oud": {
         "question_nl": "Hoe diep in meters reikte de diepste gemeten duik van een Cuvier-snaveldolfijn (het record onder zoogdieren)?"
-      }
+      },
+      "speler": {
+        "a": 4,
+        "b": 5,
+        "reden_a": "Bijna drie kilometer diep duiken is verbazingwekkend voor een walvis.",
+        "reden_b": "Bijna drie kilometer omlaag op ??n adem is spectaculair."
+      },
+      "plezier_voor_spelers": 4
     },
     "vorige_vraag": {
       "en": "How deep, in metres, did the deepest recorded dive of a Cuvier's beaked whale go (the record among mammals)?",
@@ -554,7 +714,14 @@
       "bron_geopend": true,
       "plezier": 5,
       "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 5,
+        "b": 5,
+        "reden_a": "Een vogel die bijna 14.000 kilometer non-stop vliegt is buitengewoon en vertelwaardig.",
+        "reden_b": "Zo ver vliegen zonder pauze is haast onvoorstelbaar."
+      },
+      "plezier_voor_spelers": 5
     },
     "vorige_vraag": {
       "en": "How far, in kilometres, did a satellite-tagged bar-tailed godwit fly non-stop from Alaska to Tasmania (record non-stop distance for a bird)?",
@@ -577,9 +744,16 @@
       "oordeel": "goedgekeurd",
       "brongetal": "564 m",
       "bron_geopend": true,
-      "plezier": 4,
+      "plezier": 5,
       "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 4,
+        "b": 5,
+        "reden_a": "Een keizerspinguïn die uitzonderlijk diep duikt is een leuk en onverwacht dierfeit.",
+        "reden_b": "Een pingu?n die zo diep duikt verbaast me."
+      },
+      "plezier_voor_spelers": 4
     }
   }
 ]

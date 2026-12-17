@@ -131,7 +131,14 @@
         "plezier": 3,
         "opmerking": "Duidelijke vraag. De aanbruggen zijn langer dan je vanaf de rivier ziet.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik schat de wandeltijd.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De totale lengte is 1.825 meter, met een hoofdoverspanning van 486 meter. (Bron: Wikipedia.)",
       "explanation_en": "The bridge is 1,825 metres long, with a main span of 486 metres. (Source: Wikipedia.)"
@@ -167,7 +174,14 @@
           "question_nl": "Hoeveel verdiepingen heeft de Shanghai Tower?",
           "question_en": "How many floors does the Shanghai Tower have?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Die verdiepingen heb ik al geschat.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De toren telt 128 verdiepingen boven en 5 onder de grond. (Bron: Wikipedia.)",
       "explanation_en": "The tower has 128 floors above ground and 5 below. (Source: Wikipedia.)"
@@ -240,7 +254,13 @@
           "op": "2026-12-16",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik denk aan het scheikundelokaal.",
+          "reden_b": ""
+        }
       },
       "explanation_nl": "De reeks loopt van waterstof tot en met element 118, oganesson. (Bron: Wikipedia.)",
       "explanation_en": "The table runs from hydrogen to element 118, oganesson. (Source: Wikipedia.)"
@@ -441,7 +461,13 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Uranus' ringen zijn een aardig ruimtefeit, maar het bekende aantal is beperkt verrassend.",
+          "reden_b": ""
+        }
       },
       "explanation_nl": "Er zijn 13 ringen rond Uranus bekend. (Bron: Wikipedia.)",
       "explanation_en": "Uranus has 13 known rings. (Source: Wikipedia.)"
@@ -499,10 +525,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "22 wheels",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Duidelijke vraag. Een deel van het landingsgestel is vanaf de zijkant verborgen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "Dit herhaalt vrijwel dezelfde A380-wielenvraag uit blok 02.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Het landingsgestel telt in totaal 22 wielen. (Bron: Wikipedia.)",
       "explanation_en": "The landing gear has 22 wheels in total. (Source: Wikipedia.)"

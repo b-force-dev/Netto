@@ -129,7 +129,14 @@
           "question_nl": "Hoeveel miljoen inwoners heeft Colombia?",
           "answer": 52
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Ik vergelijk met buurlanden.",
+          "reden_b": "Een actueel exact bevolkingscijfer voor Colombia is groot, droog en moeilijk te schatten."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -167,7 +174,14 @@
           "question_nl": "Wat is de hoogte van de Mont Blanc in de Alpen in meters?",
           "answer": 4808
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Mont Blanc is beroemd, maar de actuele hoogte is een feitje zonder veel schatplezier.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -369,7 +383,14 @@
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Het Great Barrier Reef is wereldberoemd en zijn lengte is indrukwekkend.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -408,7 +429,14 @@
           "question_nl": "Hoeveel miljoen inwoners had Brazilië in 2024?",
           "answer": 212
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een actuele bevolkingsomvang van Brazilië is droog en moeilijk te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -504,11 +532,18 @@
         "oordeel": "goedgekeurd",
         "brongetal": "covering 98% of the Antarctic continent",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik twijfel hoeveel rots er blootligt.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -627,7 +662,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Max. length 359 km",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Oude antwoord was de breedte.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -635,7 +670,15 @@
           "question_nl": "Hoeveel kilometer lang is het Victoriameer ongeveer?",
           "answer": 337
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Ik ken de vorm nauwelijks.",
+          "reden_b": "De lengte van een meer voelt als topografie leren."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Ik ken de vorm nauwelijks. / B: De lengte van een meer voelt als topografie leren."
       }
     },
     {
@@ -726,14 +769,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "only one time zone",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Hulpwoord verwijderd en landelijke tijd verduidelijkt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many official civil time zones does mainland China use?",
           "question_nl": "Hoeveel officiële burgerlijke tijdzones gebruikt het Chinese vasteland?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "Dat China officieel maar één tijdzone gebruikt is een verrassende onthulling.",
+          "reden_b": "E?n tijdzone voor zo?n enorm land verrast me."
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -770,7 +820,14 @@
           "question_nl": "Wat is de gemiddelde diepte van alle wereldzeeën en oceanen in meters?",
           "answer": 3688
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De gemiddelde oceaandiepte is interessant, maar lastig in te schatten zonder houvast.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -862,7 +919,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "660,809 people",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Exacte telling en peildatum behouden.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -870,7 +927,15 @@
           "question_nl": "Ruim hoeveel duizend inwoners had Luxemburg op 1 januari 2023?",
           "answer": 660
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Die precieze peildatum voelt droog.",
+          "reden_b": "Een exact inwonertal van Luxemburg op een specifieke datum is weinig boeiend en lastig te benaderen."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Die precieze peildatum voelt droog. / B: Een exact inwonertal van Luxemburg op een specifieke datum is weinig boeiend en lastig te benaderen."
       }
     },
     {
@@ -1152,7 +1217,14 @@
           "question_en": "How many kilometres long is the Dutch coastline about?",
           "question_nl": "Hoeveel kilometer lang is de Nederlandse kustlijn ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik volg de kust in gedachten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -1181,7 +1253,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "average annual flow rate is 2,400 m 3 /s",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Eenheid uit de bron gebruikt en gemiddelde gespecificeerd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -1189,7 +1261,14 @@
           "question_nl": "Hoeveel liter water stroomt per seconde over de Niagarawatervallen?",
           "answer": 2400000
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De hoeveelheid water die over Niagara stroomt is een indrukwekkende natuurschaal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       }
     },
     {

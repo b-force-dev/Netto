@@ -236,9 +236,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "54 wooden blocks",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Je kunt je de toren voorstellen, maar hoeveel lagen telde hij ook alweer?",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Jenga is bekend en het blokkenaantal is een fijne snelle schatting.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Een standaard Jenga-toren begint met 54 houten blokken. (Wikipedia)",
       "explanation_en": "A standard Jenga tower starts with 54 wooden blocks. (Wikipedia)"
@@ -324,6 +331,12 @@
             "opmerking": "🤔 twijfel: ja beetje idk",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 5,
+          "b": 4,
+          "reden_a": "Elke seconde een flinke bouwdoos vol verbaast me.",
+          "reden_b": ""
         }
       },
       "explanation_nl": "Een LEGO-medewerker noemde in 2020 een productie van 1.300 steentjes per seconde. (derstandard.at)",
@@ -582,10 +595,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "28 Title Deed Cards",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Je kunt het bord langsgaan, maar vergeet makkelijk de stations en nutsbedrijven.",
         "gekeurd_op": "2026-12-17",
-        "bron_gezien_via": "https://instructions.hasbro.com/en-gb/instruction/monopoly-game"
+        "bron_gezien_via": "https://instructions.hasbro.com/en-gb/instruction/monopoly-game",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Monopoly is bekend, maar vakjes tellen is een spelborddetail.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Het spel bevat 28 eigendomskaarten, ook voor de stations en nutsbedrijven. (instructions.hasbro.com)",
       "explanation_en": "The game contains 28 Title Deed cards, including the stations and utilities. (instructions.hasbro.com)"

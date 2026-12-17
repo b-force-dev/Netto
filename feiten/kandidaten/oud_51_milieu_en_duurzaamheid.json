@@ -76,7 +76,14 @@
           "question_en": "What percentage of the fresh water is stuck in ice and glaciers?",
           "answer": 69,
           "unit": ""
-        }
+        },
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een betekenisvolle vraag, al is het percentage moeilijk intuïtief te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "De USGS rekent ook eeuwige sneeuw mee en komt uit op 68,7 procent. (usgs.gov)",
       "explanation_en": "The USGS includes permanent snow and puts the total at 68.7%. (usgs.gov)"
@@ -142,10 +149,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "449 kilogram",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Je kunt je eigen afvalzakken inschatten, maar grofvuil en tuinafval vergeet je makkelijk.",
         "gekeurd_op": "2026-12-17",
-        "bron_gezien_via": "https://www.cbs.nl/nl-nl/nieuws/2026/29/6-kilo-minder-afval-per-inwoner-in-2025"
+        "bron_gezien_via": "https://www.cbs.nl/nl-nl/nieuws/2026/29/6-kilo-minder-afval-per-inwoner-in-2025",
+        "speler": {
+          "a": 4,
+          "b": 2,
+          "reden_a": "Ik reken mijn vuilniszakken om.",
+          "reden_b": "Het Nederlandse afvalcijfer per persoon is een droge statistiek zonder verrassend verhaal."
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Gemeenten zamelden in 2025 per inwoner 449 kilogram huishoudelijk afval in, zes kilo minder dan een jaar eerder. (cbs.nl)",
       "explanation_en": "In 2025 municipalities collected 449 kg of household waste per person, six kilos less than a year earlier. (cbs.nl)"
@@ -283,9 +297,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "70.8%",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Een wereldkaart geeft houvast, maar vervormt de grootte van de continenten.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Het grootste deel van de aarde is water; het percentage is bekend maar nog leuk om te raden.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Oceanen en zeeën bedekken 70,8 procent van het aardoppervlak. (Wikipedia)",
       "explanation_en": "Oceans and seas cover 70.8% of Earth’s surface. (Wikipedia)"
@@ -736,7 +757,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "30.1",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Grondwater is onzichtbaar en het is lastig dat volume te vergelijken met meren en ijs.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth?qt-science_center_objects=0%23qt-science_center_objects",
@@ -745,7 +766,14 @@
           "question_en": "What percentage of fresh water is in groundwater?",
           "answer": 30,
           "unit": ""
-        }
+        },
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Grondwater als deel van zoetwater is een relevant en verrassend percentage.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De USGS schrijft 30,1 procent van de zoetwatervoorraad toe aan grondwater. (usgs.gov)",
       "explanation_en": "The USGS puts groundwater at 30.1% of all freshwater. (usgs.gov)"
@@ -807,7 +835,13 @@
           }
         },
         "aangepast_op": "2026-12-17T14:06:34Z",
-        "aanpassing": "eenvoudiger zin, zonder 'watervoetafdruk'"
+        "aanpassing": "eenvoudiger zin, zonder 'watervoetafdruk'",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Zoveel water voor een kilo vlees blijft hangen.",
+          "reden_b": "Die hoeveelheid water voor een kilo vlees verbaast me enorm."
+        }
       },
       "explanation_nl": "De watervoetafdruk van 15.415 liter omvat ook het water voor veevoer. (Wikipedia)",
       "explanation_en": "The 15,415-litre footprint includes the water used to grow cattle feed. (Wikipedia)",
@@ -886,7 +920,14 @@
           "question_en": "What percentage of plastic waste is poorly managed worldwide?",
           "answer": 22,
           "unit": ""
-        }
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een zorgelijk maar interessant aandeel.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De OESO telt deze drie bestemmingen samen en komt op 22 procent. (oecd.org)",
       "explanation_en": "The OECD groups these three outcomes together at 22%. (oecd.org)"
@@ -913,7 +954,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "129 liter",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Je kunt douchen, wassen en doorspoelen bij elkaar denken, maar het totaal loopt snel op.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://www.cbs.nl/nl-nl/maatschappij/natuur-en-milieu/nieuwsbrief-leefomgeving/nieuwsbrief-leefomgeving-kwartaal-iii-2023",
@@ -922,7 +963,14 @@
           "question_en": "How many litres of water does an average household per person per day use in the Netherlands?",
           "answer": 129,
           "unit": ""
-        }
+        },
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "Een Nederlands waterverbruikscijfer is droog en minder internationaal herkenbaar.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "In 2021 lag het dagelijkse watergebruik thuis op 129 liter per persoon. (cbs.nl)",
       "explanation_en": "In 2021 daily household water use averaged 129 litres per person. (cbs.nl)"

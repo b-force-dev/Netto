@@ -27,14 +27,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "14,200,000 km 2",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Hulpwoorden verwijderd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many square kilometres is Antarctica about large?",
           "question_nl": "Hoeveel vierkante kilometer is Antarctica ongeveer groot?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Antarctica's enorme oppervlakte is abstract en voelt als droge geografiekennis.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -144,7 +151,14 @@
           "question_nl": "Hoeveel duizend vierkante kilometer groot is Australië?",
           "answer": 7692
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Australië is herkenbaar, maar een landoppervlakte is lastig intuïtief te gokken.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -204,7 +218,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "about 510 million km 2",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Afrondingsinstructies verwijderd.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Earth",
@@ -212,7 +226,14 @@
           "question_en": "How many million square kilometres is Earth’s total surface area, including oceans, rounded to the nearest million?",
           "question_nl": "Hoeveel miljoen vierkante kilometer bedraagt het totale aardoppervlak, inclusief oceanen, afgerond op hele miljoenen?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik denk aan de wereldbol.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -319,7 +340,14 @@
           "question_en": "How many kilometres long is the Yangtze about?",
           "question_nl": "Hoeveel kilometer lang is de Yangtze ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Yangtze is bekend, maar de precieze lengte van een rivier is moeilijk te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -346,14 +374,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "7641 eilanden",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Bronverwijzing uit de vraag gehaald.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many islands do the Philippines officially have (according to NAMRIA)?",
           "question_nl": "Hoeveel eilanden telt de Filipijnen officieel (volgens NAMRIA)?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De Filipijnen bestaan uit veel eilanden, maar het precieze aantal is abstract.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       }
     },
     {
@@ -612,7 +647,14 @@
           "question_en": "How many kilometres is Earth's circumference around the equator?",
           "question_nl": "Wat is de omtrek van de Aarde rond de evenaar in kilometers?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik herinner me de aardrijkskundeles.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -647,7 +689,14 @@
         "plezier": 3,
         "opmerking": "Het getal staat letterlijk in de bron.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een vertrouwde bergvraag.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -715,7 +764,14 @@
           "question_en": "How much of the Netherlands is below sea level?",
           "question_nl": "Hoeveel procent van Nederland ligt onder zeeniveau?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een percentage van Nederland onder zeeniveau is herkenbaar, maar lastig te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -915,6 +971,12 @@
           "answer": 1410,
           "source_url": "https://nl.wikipedia.org/wiki/Bevolking_van_China",
           "brongetal": "1410 miljoen personen (2023)"
+        },
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een actuele bevolkingsschatting van China is droge statistiek zonder verrassende invalshoek.",
+          "reden_b": ""
         }
       },
       "vorige_vraag": {
@@ -979,7 +1041,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Coastline 29,751 km",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Volledige lengte uit de tabel gebruikt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -987,7 +1049,14 @@
           "question_nl": "Hoeveel kilometer lang is de kustlijn van Japan ongeveer?",
           "answer": 29750
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Japan heeft een lange kustlijn, maar het precieze cijfer is abstract.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -1023,7 +1092,14 @@
           "question_en": "How many kilometers long is the Kongor River approximately (rounded to the nearest thousand of km)?",
           "question_nl": "Hoeveel kilometer lang is de Kongo?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Congo is een indrukwekkende rivier, maar de exacte lengte is moeilijk te gokken.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -1185,7 +1261,14 @@
           "question_en": "How many separate reefs does the Great Barrier Reef include?",
           "question_nl": "Hoeveel afzonderlijke riffen omvat het Great Barrier Reef ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een beroemd rifstelsel is boeiend, al is het aantal losse riffen nogal niche.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -1289,7 +1372,14 @@
           "question_en": "How many meters wide is the Victoria Falls approximately (rounded to the nearest hundred of meters)?",
           "question_nl": "Hoeveel meter breed zijn de Victoriawatervallen?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Bijna twee kilometer watergeweld maakt indruk.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -1323,14 +1413,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "deepest point being 108 m",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Maximum onderscheiden van gemiddelde op basis van UNESCO.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters high is the Victoria Falls rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog zijn de Victoriawatervallen?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Een wereldberoemde waterval en een indrukwekkende hoogte zijn leuk om te raden.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -1376,7 +1473,13 @@
           "op": "2026-12-16",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Groenland is enorm, maar dit oppervlaktecijfer is abstract en voelt als dubbeling met de ijskapvraag.",
+          "reden_b": ""
+        }
       }
     }
   ]

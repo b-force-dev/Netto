@@ -61,6 +61,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 4
+        },
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Tanganyika is een indrukwekkend meer, maar de lengte herhaalt een eerder meerfeit.",
+          "reden_b": ""
         }
       },
       "vorige_vraag": {
@@ -193,14 +199,22 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "about 46,000 km",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "Het getal staat letterlijk in de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres long is the coastline of the Mediterranean?",
           "question_nl": "Hoeveel kilometer lang is de kustlijn van de Middellandse Zee ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Die kust is te grillig voor mij.",
+          "reden_b": "Die grillige kust kan ik nergens aan afmeten."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Die kust is te grillig voor mij. / B: Die grillige kust kan ik nergens aan afmeten."
       }
     },
     {
@@ -299,7 +313,14 @@
           "question_en": "How many square kilometres is the area of Iceland about?",
           "question_nl": "Hoeveel vierkante kilometer is de oppervlakte van IJsland ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een kale oppervlakte blijft lastig.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -485,7 +506,14 @@
           "question_en": "How many time zones does Russia span its entire territory?",
           "question_nl": "Hoeveel tijdzones overspant Rusland over zijn gehele grondgebied?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ruslands enorme breedte maakt het aantal tijdzones verrassend en voorstelbaar.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -643,7 +671,14 @@
           "question_en": "How many meters high is the Aconcagua (highest peak of the Andes and outside Asia) rounded to the nearest hundred?",
           "question_nl": "Hoeveel meter hoog is de Aconcagua?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De berg is indrukwekkend, maar de exacte hoogte is moeilijk te benaderen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -670,14 +705,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "6,76 m onder NAP",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Referentiepeil verduidelijkt en decimaal afgerond.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters below sea level is the deepest point in the Netherlands?",
           "question_nl": "Hoeveel meter onder zeeniveau ligt het diepste punt van Nederland?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een Nederlands laagtepunt is voorstelbaar, maar het NAP is lokaal en minder internationaal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -772,7 +814,14 @@
           "question_en": "How many kilometers long is the Danube river approximately (finished in thousands of km)?",
           "question_nl": "Hoeveel kilometer lang is de Donau?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik volg de rivier door Europa.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -869,7 +918,14 @@
           "question_en": "How many kilometres long is the Rhine river approximately (rounded to the nearest hundred of km)?",
           "question_nl": "Hoeveel kilometer lang is de Rijn?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Rijn is bekend, maar een exacte rivierlengte is moeilijk te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -940,7 +996,14 @@
           "question_nl": "Hoeveel vierkante kilometer is de oppervlakte van Japan ongeveer?",
           "answer": 378000
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Japan is bekend, maar de oppervlakte van een land is lastig exact in te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -999,7 +1062,13 @@
           }
         },
         "aangepast_op": "2026-12-17T13:54:56Z",
-        "aanpassing": "'de Challengerdiepte in de Marianentrog' werd 'het diepste punt van de Marianentrog'"
+        "aanpassing": "'de Challengerdiepte in de Marianentrog' werd 'het diepste punt van de Marianentrog'",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De diepste plek in de oceaan is een extreme en fascinerende schaalvraag.",
+          "reden_b": ""
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep is de Challengerdiepte in de Marianentrog?",
@@ -1131,7 +1200,14 @@
         "plezier": 4,
         "opmerking": "Het getal staat letterlijk in de bron.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Ik denk aan de Andes.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {

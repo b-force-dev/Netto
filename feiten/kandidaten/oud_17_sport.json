@@ -275,7 +275,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Bekend uitje en een verrassend hoge bonus voor strikes.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik herinner me het scorebord.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Twaalf strikes op rij leveren een perfecte score van 300 op. (en.wikipedia.org)",
       "explanation_en": "Twelve consecutive strikes produce a perfect score of 300. (en.wikipedia.org)"
@@ -334,14 +341,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "199 km: Leeuwarden",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Het parcours varieert met het ijs. De editie maakt de afstand eenduidig.",
         "gekeurd_op": "2026-12-17",
         "oud": {
           "question_nl": "Hoeveel kilometer lang is de Elfstedentocht?",
           "question_en": "How many kilometres long is the Elfstedentocht?"
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "De Elfstedentocht is erg Nederlands en de routeafstand voelt als een quizfeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "De route van 1997 eindigde na 199 kilometer in Leeuwarden. (en.wikipedia.org)",
       "explanation_en": "The 1997 route finished in Leeuwarden after 199 kilometres. (en.wikipedia.org)"
@@ -673,13 +687,20 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "99.354 plaatsen",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Deze enorme capaciteit hoort bij de verbouwing van 1994. Engelse zin toegevoegd.",
         "gekeurd_op": "2026-12-17",
         "oud": {
           "question_nl": "Wat is de toeschouwerscapaciteit van Camp Nou?",
           "question_en": ""
-        }
+        },
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een specifiek oud stadioncapaciteitscijfer voelt als een toetsfeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Na de verbouwing van 1994 had Camp Nou 99.354 plaatsen. (nl.wikipedia.org)",
       "explanation_en": "After the 1994 renovation, Camp Nou had 99,354 seats. (nl.wikipedia.org)"
@@ -770,7 +791,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Een afstand die je kunt vergelijken met je eigen zwembad.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een vertrouwde zwemafstand.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Een olympisch zwembad is 50 meter lang en 25 meter breed. (nl.wikipedia.org)",
       "explanation_en": "An Olympic pool is 50 metres long and 25 metres wide. (nl.wikipedia.org)"
@@ -902,7 +930,14 @@
           "question_nl": "Hoeveel meter bedroeg Felix Baumgartners spronghoogte op 14 oktober 2012 volgens de FAI, afgerond op duizendtallen?",
           "question_en": "How many metres was Felix Baumgartner’s exit altitude on 14 October 2012 according to the FAI, rounded to the nearest thousand?",
           "answer": 39000
-        }
+        },
+        "speler": {
+          "a": 5,
+          "b": 4,
+          "reden_a": "Een sprong vanaf bijna 39 kilometer is adembenemend en het antwoord is vertelwaardig.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       },
       "explanation_nl": "Het recordoverzicht vermeldt 38.969,4 meter als uitstaphoogte, niet als vrije valafstand. (en.wikipedia.org)",
       "explanation_en": "The record listing gives an exit altitude of 38,969.4 metres, distinct from the freefall distance. (en.wikipedia.org)"

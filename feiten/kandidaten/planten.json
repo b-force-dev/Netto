@@ -73,6 +73,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
+        },
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een gigantische boom is boeiend, al is kubieke meter hout lastig voor te stellen.",
+          "reden_b": ""
         }
       },
       "uitleg_of_foto": true,
@@ -112,7 +118,13 @@
           "op": "2026-12-17",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Bamboe dat bijna een meter per dag groeit is een spectaculair natuurfeit.",
+          "reden_b": "Bijna een meter groei per dag zou ik willen filmen."
+        }
       }
     },
     {
@@ -132,9 +144,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The tallest sunflower measures 10.90 m (35 ft 9 in)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Een zonnebloem van bijna elf meter is een leuk en controleerbaar record.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Een zonnebloem van bijna elf meter is ongelooflijk en makkelijk door te vertellen.",
+          "reden_b": "Een zonnebloem boven het dak wil ik zien."
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -154,9 +173,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The flower of Rafflesia arnoldii grows to a diameter of around 1 m (3 ft 3 in), and weighs up to 11 kg (24 lb).",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "De rafflesia is wereldberoemd als grootste bloem; het gewicht is verrassend. Het woord around slaat op de diameter, niet op het gevraagde gewicht.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "De grootste bloem ter wereld weegt verrassend veel en is een boeiend natuurfeit.",
+          "reden_b": "Een bloem van elf kilo wil ik zien."
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "nl": "Wat is het maximale gewicht van de grootste bloem ter wereld?",
@@ -180,9 +206,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The mature seeds weighing 10–25 kg (22–55 lb) are the world's heaviest.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Het wereldrecord voor zwaarste zaad is een herkenbaar, verrassend weetje; de bron noemt een bereik en het antwoord kiest de bovengrens.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Een zaadje van 25 kilo vertel ik door.",
+          "reden_b": "Een zaadje zo zwaar als een volle koffer vertel ik door."
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilogram kan het zwaarste zaad ter wereld wegen?",
@@ -250,9 +283,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Victoria amazonica has very large leaves ..., up to 3 m (10 ft) in diameter",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Het reuzenblad is een aansprekend record; gekozen als beste weetje over deze plant.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 5,
+          "b": 4,
+          "reden_a": "Een blad zo breed als een kamer vertel ik door.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "nl": "Hoe breed kan een blad van de reuzenwaterlelie worden?",
@@ -276,9 +316,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "A large Baobab can store as much as 136,400 liters of water.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "De baobab is bekend en de wateropslag is een verrassend groot getal.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Een boom als enorm waterreservoir vertel ik door.",
+          "reden_b": "Een boom met een zwembad aan water vertel ik door."
+        },
+        "plezier_voor_spelers": 4
       },
       "vorige_vraag": {
         "nl": "Hoeveel liter water kan een grote kremetart in zijn stam opslaan?",
@@ -590,7 +637,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De bron noemt het instortingsjaar duidelijk; een degelijk historisch getal, al is het minder verrassend.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik denk aan de Gouden Eeuw.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {

@@ -28,7 +28,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De naoorlogse deling geeft een bruikbaar tijdsanker.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een bekend schoolfeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Op 13 augustus 1961 begon de afsluiting van West-Berlijn. (nl.wikipedia.org)",
       "explanation_en": "West Berlin was sealed off on 13 August 1961. (nl.wikipedia.org)"
@@ -245,7 +252,14 @@
         "oud": {
           "question_nl": "Hoeveel jaar bestond de Berlijnse Muur?",
           "question_en": "How many years was the Berlin Wall?"
-        }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik kan de jaartallen combineren.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Van augustus 1961 tot november 1989 stond de Muur ruim 28 jaar overeind. (nl.wikipedia.org)",
       "explanation_en": "The Wall stood for just over 28 years, from August 1961 to November 1989. (nl.wikipedia.org)"
@@ -427,13 +441,20 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "51–30 BC (21 years)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De Engelse afrondingsinstructie botste met de bron.",
         "gekeurd_op": "2026-12-17",
         "oud": {
           "question_nl": "Hoeveel jaar regeerde Cleopatra VII?",
           "question_en": "How many years did Cleopatra VII govern approximately (finished in tens of years)?"
-        }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Cleopatra's lange regeerperiode is een toegankelijk en interessant historisch feit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Cleopatra VII regeerde van 51 tot 30 v.Chr., een periode van 21 jaar. (en.wikipedia.org)",
       "explanation_en": "Cleopatra VII reigned for 21 years, from 51 to 30 BC. (en.wikipedia.org)"
@@ -589,13 +610,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "army of 68,000",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Bekende veldslag met een voorstelbare schaal, hulpwoord verwijderd.",
         "gekeurd_op": "2026-12-17",
         "oud": {
           "question_nl": "Hoeveel soldaten telde het Brits-geallieerde leger van Wellington bij Waterloo ongeveer?",
           "question_en": "Approximately how many soldiers were in Wellington's Anglo-Allied army at Waterloo?"
-        }
+        },
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een droog legercijfer.",
+          "reden_b": "Een legersterkte op één slagveld blijft blind gokken."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Een droog legercijfer. / B: Een legersterkte op één slagveld blijft blind gokken."
       },
       "explanation_nl": "Britannica noemt 68.000 soldaten onder Wellington, exclusief de Pruisische versterkingen. (web.archive.org)",
       "explanation_en": "Britannica puts Wellington’s army at 68,000, excluding Prussian reinforcements. (web.archive.org)"
@@ -623,9 +652,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "14 december 1911",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Een herkenbare mijlpaal in de ontdekkingsreizen.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De Zuidpoolrace is bekend, maar de vraag naar het precieze jaar is vrij schools.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Roald Amundsen en zijn ploeg bereikten de Zuidpool op 14 december 1911. (nl.wikipedia.org)",
       "explanation_en": "Roald Amundsen and his team reached the South Pole on 14 December 1911. (nl.wikipedia.org)"
@@ -874,9 +910,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "9 november 1989",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bekend omslagpunt dat je aan de hereniging kunt koppelen.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 5,
+          "b": 3,
+          "reden_a": "De val van de Berlijnse Muur is een bekend historisch kantelpunt met een memorabel jaar.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De grens ging op 9 november 1989 open. (nl.wikipedia.org)",
       "explanation_en": "The border opened on 9 November 1989. (nl.wikipedia.org)"

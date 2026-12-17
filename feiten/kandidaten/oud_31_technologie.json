@@ -26,10 +26,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Uitgebracht 1989",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Dat roept jeugdherinneringen op.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De eerste Game Boy verscheen in 1989 in Japan. (nl.wikipedia.org)",
       "explanation_en": "The original Game Boy debuted in Japan in 1989. (nl.wikipedia.org)"
@@ -91,10 +98,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "December 3, 1994",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "PlayStation is wereldwijd herkenbaar en de generatiegeschiedenis helpt bij schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De eerste PlayStation verscheen op 3 december 1994 in Japan. (en.wikipedia.org)",
       "explanation_en": "The first PlayStation launched in Japan on 3 December 1994. (en.wikipedia.org)"
@@ -219,14 +233,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "104 keys",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many keys does a standard computer keyboard have about?",
           "question_nl": "Hoeveel toetsen heeft een standaard computertoetsenbord ongeveer?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een toetsenbord is herkenbaar, maar het precieze aantal toetsen is vrij technisch.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Een volledig Amerikaans toetsenbord heeft doorgaans 104 toetsen, elders vaak 105. (en.wikipedia.org)",
       "explanation_en": "A full US keyboard typically has 104 keys, compared with 105 elsewhere. (en.wikipedia.org)"
@@ -381,14 +402,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Rond 1450",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "In what year was the first printing press with loose letters used in Europe?",
           "question_nl": "In welk jaar werd de eerste drukpers met losse letters in Europa gebruikt?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "De introductie van losse drukletters in Europa is een grote technologische verandering.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De bron plaatst het eerste Europese gebruik rond 1450 in Zuid-Duitsland. (nl.wikipedia.org)",
       "explanation_en": "The source places early European use around 1450 in southern Germany. (nl.wikipedia.org)"
@@ -452,11 +480,18 @@
         "oordeel": "goedgekeurd",
         "brongetal": "June 29, 2007",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "De eerste iPhone is een herkenbare technologische mijlpaal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De eerste iPhone verscheen op 29 juni 2007. (en.wikipedia.org)",
       "explanation_en": "The first iPhone went on sale on 29 June 2007. (en.wikipedia.org)"
@@ -493,7 +528,14 @@
           "question_nl": "In welk jaar werd de eerste digitale camera ontwikkeld?"
         },
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Steven_Sasson",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De eerste digitale camera is een herkenbare technologische doorbraak.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Steven Sasson bouwde de zelfstandige digitale camera in 1975 bij Kodak. (en.wikipedia.org)",
       "explanation_en": "Steven Sasson built the self-contained digital camera at Kodak in 1975. (en.wikipedia.org)"
@@ -589,7 +631,14 @@
           "question_en": "What year was the first barcode scanned in a store?",
           "question_nl": "In welk jaar werd de eerste barcode in een winkel gescand?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik denk aan de kassa van vroeger.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Op 26 juni 1974 werd een pakje kauwgom gescand. (en.wikipedia.org)",
       "explanation_en": "A pack of chewing gum was scanned on 26 June 1974. (en.wikipedia.org)"
@@ -619,14 +668,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "3 December 1992",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "What year was the first text sent?",
           "question_nl": "In welk jaar werd de eerste sms verstuurd?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik denk aan mijn eerste sms.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Neil Papworth verstuurde de eerste sms op 3 december 1992. (en.wikipedia.org)",
       "explanation_en": "Neil Papworth sent the first SMS on 3 December 1992. (en.wikipedia.org)"
@@ -691,7 +747,14 @@
           "question_en": "In what year was the first computer mouse designed?",
           "question_nl": "In welk jaar werd de eerste computer-muis ontworpen?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Zo vroeg al een muis verrast me.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Bill English hielp Engelbart in 1964 met het eerste prototype. (en.wikipedia.org)",
       "explanation_en": "Bill English helped Engelbart build the first prototype in 1964. (en.wikipedia.org)"
@@ -732,7 +795,14 @@
           "unit": ""
         },
         "bron_gezien_via": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De enorme afstand maakt indruk.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "TeleGeography schat de actieve kabellengte begin 2026 op ruim 1,5 miljoen km. (www2.telegeography.com)",
       "explanation_en": "TeleGeography estimates over 1.5 million km of active cables in early 2026. (www2.telegeography.com)"
@@ -760,14 +830,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "First released March 6, 1983",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "What year was the first commercial mobile phone released?",
           "question_nl": "In welk jaar werd de eerste commerciële mobiele telefoon uitgebracht?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De eerste mobiele telefoon is een herkenbare innovatie met een leuk jaartal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De Motorola DynaTAC verscheen in 1983. (en.wikipedia.org)",
       "explanation_en": "The Motorola DynaTAC debuted in 1983. (en.wikipedia.org)"

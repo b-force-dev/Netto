@@ -44,7 +44,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De Game Boy is bekend en het gewicht is een verrassend, goed te schatten getal. De vraag noemt gram.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Nostalgisch voor veel spelers en gewicht is goed te benaderen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -132,7 +139,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De iPhone is bekend; het gewicht van het eerste model is een verrassend en goed schatbaar getal. De vraag noemt gram.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik vergelijk met mijn mobiel.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -193,7 +207,13 @@
           "tekst": "Eens. Bron: een set van 176 pictogrammen.",
           "op": "2026-12-16T16:06:15Z"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De eerste emoji-set is een leuk stukje digitale geschiedenis met een verrassend getal.",
+          "reden_b": ""
+        }
       }
     },
     {
@@ -248,7 +268,13 @@
           "op": "2026-12-16",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik zie mijn vinger in dat gat.",
+          "reden_b": ""
+        }
       },
       "vorige_vraag": {
         "en": "How wide is the hole in the middle of a CD, in millimetres?",
@@ -297,7 +323,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Windows 95 is bekend en dertien floppy?s is een verrassend concreet aantal. De vraag noemt floppy?s.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Windows 95 op floppy's roept nostalgie op en het aantal schijven is leuk.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -451,7 +484,14 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Pok?mon is breed bekend en 151 soorten is een verrassend, exact getal. De vraag noemt Pok?mon-soorten.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "De oorspronkelijke Pokédex is nostalgisch en veel spelers hebben een grove schatting.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -471,9 +511,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "An integer overflow causes the 256th level to load improperly, rendering it impossible to complete.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Pac-Man is bekend en het beruchte level 256 is een verrassend spelweetje. De vraag noemt het level.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "De beruchte Pac-Man glitch op level 256 is een leuk gameverhaal.",
+          "reden_b": "Een spel met een ingebouwde doodlopende weg blijft leuk."
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -521,7 +568,13 @@
           }
         },
         "aangepast_op": "2026-12-17T06:56:03Z",
-        "aanpassing": "'over een netwerk' werd 'met een @'"
+        "aanpassing": "'over een netwerk' werd 'met een @'",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik gebruik dat teken elke dag.",
+          "reden_b": ""
+        }
       },
       "vorige_vraag": {
         "nl": "In welk jaar werd de eerste e-mail over een netwerk verstuurd?",
@@ -546,9 +599,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Fusajiro Yamauchi founded the company in 1889 to produce handmade hanafuda playing cards.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Nintendo is zeer bekend en de oprichting in 1889 is verrassend. De vraag vraagt expliciet naar het jaar.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Dat Nintendo al in de negentiende eeuw begon is een verrassende gamegeschiedenis-onthulling.",
+          "reden_b": "Nintendo in de negentiende eeuw is een prachtige verrassing."
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -570,7 +630,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Doom is bekend bij een deel van het publiek; het jaartal is exact en redelijk te schatten. De vraag vraagt expliciet naar het jaar.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik denk aan oude computers.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -614,6 +681,12 @@
             "opmerking": "",
             "labels": []
           }
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een herkenbaar internetmijlpaal die een verrassend vroeg jaartal oplevert.",
+          "reden_b": ""
         }
       }
     },
@@ -634,9 +707,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "1978 video game",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Space Invaders is een bekend klassiek spel; het jaartal is redelijk te schatten. De vraag vraagt expliciet naar het jaar.",
-        "gekeurd_op": "2026-12-15"
+        "gekeurd_op": "2026-12-15",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Een iconisch spel en een mooi jaartal voor een korte nostalgische onthulling.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     }
   ],

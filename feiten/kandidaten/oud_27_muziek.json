@@ -119,6 +119,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 5
+        },
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik denk aan haar lange carri?re.",
+          "reden_b": ""
         }
       },
       "explanation_nl": "Na de uitreiking van 2025 had Beyoncé 35 Grammy’s. (nl.wikipedia.org)",
@@ -539,7 +545,14 @@
         "plezier": 3,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "De verdeling van pianotoetsen is een technische weetvraag zonder verrassing.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Een piano heeft 52 witte en 36 zwarte toetsen. (en.wikipedia.org)",
       "explanation_en": "A piano has 52 white keys and 36 black keys. (en.wikipedia.org)"
@@ -668,14 +681,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "47 strings",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many strings has a standard concert pedal harp?",
           "question_nl": "Hoeveel snaren heeft een standaard concert-pedaalharp?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Ik zie de snarenwaaier.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Een concertpedaalharp heeft gewoonlijk 47 snaren. (en.wikipedia.org)",
       "explanation_en": "A concert pedal harp typically has 47 strings. (en.wikipedia.org)"

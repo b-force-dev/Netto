@@ -209,13 +209,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "maximum 90 m",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Een veld is goed voor te stellen. De Engelse zin vroeg naar internationale wedstrijden.",
         "gekeurd_op": "2026-12-17",
         "oud": {
           "question_nl": "Hoeveel meter breed mag een voetbalveld maximaal zijn buiten internationale wedstrijden?",
           "question_en": "How many meters wide can an international football field be?"
-        }
+        },
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Een maximale veldbreedte volgens regels is droge sportreglementkennis.",
+          "reden_b": "Die uitzondering in het reglement boeit me weinig."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Een maximale veldbreedte volgens regels is droge sportreglementkennis. / B: Die uitzondering in het reglement boeit me weinig."
       },
       "explanation_nl": "IFAB staat voor de doellijn maximaal 90 meter toe buiten internationale wedstrijden. (theifab.com)",
       "explanation_en": "IFAB allows a maximum goal line length of 90 metres for non-international matches. (theifab.com)"
@@ -558,7 +566,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Herkenbare afstand die ook recreatieve lopers kunnen benaderen.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een bekend sportfeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De marathonafstand is 42,195 kilometer, oftewel 42.195 meter. (nl.wikipedia.org)",
       "explanation_en": "A marathon covers 42.195 kilometres, or 42,195 metres. (nl.wikipedia.org)"
@@ -593,7 +608,14 @@
         "oud": {
           "question_nl": "Hoeveel Australian Open-titels in het enkelspel had Djokovic eind 2024?",
           "question_en": "How many Australian Open singles titles had Djokovic won by 2024?"
-        }
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Djokovic is bekend, maar het aantal titels is een vrij voorspelbare sportstatistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Djokovic won tien keer het enkelspel in Melbourne. (en.wikipedia.org)",
       "explanation_en": "Djokovic won ten singles titles in Melbourne. (en.wikipedia.org)"
@@ -658,7 +680,14 @@
         "oud": {
           "question_nl": "Hoeveel doelpunten maakte Robin van Persie voor het Nederlands elftal?",
           "question_en": "How many NL goals did Robin van Persie complete for the Dutch Team in his career at dozens?"
-        }
+        },
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een doelpuntentotaal van een Nederlandse speler is lokaal en droge sportstatistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Van Persie scoorde 50 keer in 102 interlands. (en.wikipedia.org)",
       "explanation_en": "Van Persie scored 50 goals in 102 international appearances. (en.wikipedia.org)"
@@ -687,14 +716,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "vijftien officieel erkende Elfstedentochten van de 20e eeuw",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "De zeldzaamheid van deze bekende tocht verrast.",
         "gekeurd_op": "2026-12-17",
         "oud": {
           "question_nl": "Hoeveel keer is de Elfstedentocht in de 20e eeuw geschaatst?",
           "question_en": "How many times has the Elfstedentocht been skated in the 20th century?"
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "De Elfstedentocht is erg Nederlands en het precieze aantal voelt als quizkennis.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "In de twintigste eeuw kon de tocht maar vijftien keer doorgaan. (nl.wikipedia.org)",
       "explanation_en": "The skating race could be held just 15 times in the 20th century. (nl.wikipedia.org)"
@@ -969,7 +1005,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De lange dominantie van een bekende club is te schatten.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik ken hun reputatie.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "In 2024 behaalde Real Madrid de vijftiende titel. (en.wikipedia.org)",
       "explanation_en": "Real Madrid won its 15th title in 2024. (en.wikipedia.org)"

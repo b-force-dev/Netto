@@ -20,9 +20,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Lowest sea-level air pressure (excluding tornadoes): 870 hPa 12/October/1979; Eye of Typhoon Tip.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 2,
         "opmerking": "De WMO-tabel noemt exact 870 hPa bij Typhoon Tip.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 1,
+          "b": 2,
+          "reden_a": "Bij hectopascal haak ik af.",
+          "reden_b": "Bij luchtdruk mis ik gevoel voor de schaal."
+        },
+        "plezier_voor_spelers": 4,
+        "twijfel": "Spelerstest: A: Bij hectopascal haak ik af. / B: Bij luchtdruk mis ik gevoel voor de schaal."
       }
     },
     {
@@ -68,7 +76,13 @@
           }
         },
         "aangepast_op": "2026-12-16T16:20:15Z",
-        "aanpassing": "duidelijker: langste droogte ooit gemeten, haakjes weg"
+        "aanpassing": "duidelijker: langste droogte ooit gemeten, haakjes weg",
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "Meer dan veertien jaar zonder regen is een verbazingwekkend klimaatrecord.",
+          "reden_b": "Veertien jaar droogte klinkt onwerkelijk."
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel maanden duurde de langste droogte ooit in Arica (Chili)?",
@@ -115,9 +129,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Soundings taken from the lake's Central Basin revealed it to be 1,642 metres (5,387 feet) deep.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Guinness vermeldt exact 1.642 meter als diepte van het Baikalmeer.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 5,
+          "b": 4,
+          "reden_a": "Anderhalve kilometer diep voor een meer vertel ik door.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -139,7 +160,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De bron vermeldt exact 725 meter als maximale diepte van de Noorse geul.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 2,
+          "reden_a": "Verrassend diep voor de Noordzee.",
+          "reden_b": "Deze zeebodem ken ik te slecht om te schatten."
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -161,7 +189,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De bron vermeldt exact 1.500 m zonder about, conform de afgesproken uitzondering.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Middellandse Zee is herkenbaar, maar de gemiddelde diepte is lastig te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -183,7 +218,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De bron noemt 7.290 meter en zegt dat dit het diepste punt van de Indische Oceaan is.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik vergelijk met andere oceanen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -205,7 +247,14 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De bron vermeldt exact 580 kilometer breedte.",
-        "gekeurd_op": "2026-12-14"
+        "gekeurd_op": "2026-12-14",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Noordzee is herkenbaar, maar haar breedte is lastig zonder kaart in gedachten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     }
   ],

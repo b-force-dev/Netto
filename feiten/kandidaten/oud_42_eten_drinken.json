@@ -29,7 +29,14 @@
         "opmerking": "Duidelijke vraag. Het formaat van de burger kan misleiden.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://www.mcdonalds.com/us/en-us/product/cheeseburger.html",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een burgercaloriegetal is droog en voelt als voedingsinformatie van een verpakking.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "McDonald’s VS vermeldt 300 kcal per cheeseburger. (Bron: mcdonalds.com.)",
       "explanation_en": "McDonald’s lists 300 kcal per US cheeseburger. (Source: mcdonalds.com.)"
@@ -659,7 +666,13 @@
           "op": "2026-12-16",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een Marsreep is herkenbaar, maar het gewicht verschilt per formaat en markt.",
+          "reden_b": ""
+        }
       },
       "explanation_nl": "De beschreven standaardreep weegt circa 51 gram. (Bron: Wikipedia.)",
       "explanation_en": "The standard bar described weighs about 51 grams. (Source: Wikipedia.)"

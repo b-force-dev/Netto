@@ -16,13 +16,20 @@
       "oordeel": "goedgekeurd_na_aanpassing",
       "brongetal": "up to 125,000rpm",
       "bron_geopend": true,
-      "plezier": 4,
+      "plezier": 3,
       "opmerking": "Getal staat letterlijk op de Dyson-pagina. 'Volgens Dyson' uit de vraag gehaald.",
       "gekeurd_op": "2026-12-12",
       "oud": {
         "question_en": "At most how many revolutions per minute does the motor of a Dyson V15 Detect cordless vacuum cleaner spin, according to Dyson?",
         "question_nl": "Hoeveel toeren per minuut draait de motor van een Dyson V15 Detect snoerloze stofzuiger maximaal, volgens Dyson?"
-      }
+      },
+      "speler": {
+        "a": 2,
+        "b": 4,
+        "reden_a": "Een motortoerental blijft een wilde gok.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     },
     "vorige_vraag": {
       "en": "How many revolutions per minute does the motor of a Dyson V15 Detect cordless vacuum cleaner reach at top speed?",
@@ -47,13 +54,20 @@
       "oordeel": "goedgekeurd_na_aanpassing",
       "brongetal": "Speed: 110,000 rpm",
       "bron_geopend": true,
-      "plezier": 3,
+      "plezier": 5,
       "opmerking": "Getal staat in de pdf. Bron uit de vraag gehaald. Lijkt sterk op hs-001: niet samen in één puzzel.",
       "gekeurd_op": "2026-12-12",
       "oud": {
         "question_en": "At most how many revolutions per minute does the motor of the Dyson Supersonic hair dryer (HD07) spin, according to Dyson's US tech spec?",
         "question_nl": "Hoeveel toeren per minuut draait de motor van de Dyson Supersonic haardroger (HD07) maximaal, volgens het Amerikaanse Dyson-spec-blad?"
-      }
+      },
+      "speler": {
+        "a": 5,
+        "b": 4,
+        "reden_a": "Zoveel toeren in een f?hn klinkt absurd.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 3
     },
     "vorige_vraag": {
       "en": "How many revolutions per minute does the motor of the Dyson Supersonic hair dryer (HD07) spin?",
@@ -86,7 +100,14 @@
         "question_en": "About how many lumens of light does a traditional 60-watt incandescent bulb give?",
         "question_nl": "Ongeveer hoeveel lumen licht geeft een traditionele gloeilamp van 60 watt?",
         "source_url": "https://www.consumer.ftc.gov/articles/0164-shopping-light-bulbs"
-      }
+      },
+      "speler": {
+        "a": 3,
+        "b": 2,
+        "reden_a": "Een ouderwetse gloeilamp is herkenbaar, maar lumens zijn een technische maat.",
+        "reden_b": "Lumen omrekenen vind ik droog."
+      },
+      "plezier_voor_spelers": 3
     }
   },
   {
@@ -106,7 +127,14 @@
       "bron_geopend": true,
       "plezier": 4,
       "opmerking": "Getal staat letterlijk op de GS1-pagina. Bestaande vraag gaat over het jaartal, niet over de prijs.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 4,
+        "b": 4,
+        "reden_a": "Het eerste product met een barcode is een leuk alledaags stukje technologiegeschiedenis.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     },
     "vorige_vraag": {
       "en": "The first product ever scanned with a barcode (1974, Marsh supermarket, Ohio) was a 10-pack of Wrigley's Juicy Fruit gum. What did it cost, in US cents?",
@@ -131,13 +159,21 @@
       "oordeel": "goedgekeurd_na_aanpassing",
       "brongetal": "19 billion transistors",
       "bron_geopend": true,
-      "plezier": 4,
+      "plezier": 2,
       "opmerking": "Getal staat op de Wikipedia-pagina (infobox en tekst). 'Volgens Apple' uit de vraag gehaald.",
       "gekeurd_op": "2026-12-12",
       "oud": {
         "question_en": "How many transistors does Apple's A17 Pro chip (iPhone 15 Pro, 2023) contain, according to Apple?",
         "question_nl": "Hoeveel transistors bevat de A17 Pro-chip van Apple (iPhone 15 Pro, 2023), volgens Apple?"
-      }
+      },
+      "speler": {
+        "a": 1,
+        "b": 2,
+        "reden_a": "Bij chipdetails en miljarden nullen haak ik af.",
+        "reden_b": "Negentien miljard transistors is een onvoorstelbaar chipcijfer zonder bruikbaar gevoel voor een schatting."
+      },
+      "plezier_voor_spelers": 4,
+      "twijfel": "Spelerstest: A: Bij chipdetails en miljarden nullen haak ik af. / B: Negentien miljard transistors is een onvoorstelbaar chipcijfer zonder bruikbaar gevoel voor een schatting."
     }
   },
   {
@@ -189,7 +225,13 @@
         }
       },
       "aangepast_op": "2026-12-16T16:20:15Z",
-      "aanpassing": "zin korter"
+      "aanpassing": "zin korter",
+      "speler": {
+        "a": 3,
+        "b": 3,
+        "reden_a": "Een iPhone is herkenbaar, al voelt het gewicht als een productdetail.",
+        "reden_b": ""
+      }
     },
     "vorige_vraag": {
       "nl": "Hoeveel gram weegt een gewone Apple iPhone 16 (6,1 inch)?",
@@ -214,7 +256,14 @@
       "bron_geopend": true,
       "plezier": 4,
       "opmerking": "Getal staat letterlijk in het persbericht van Apple uit 1984.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 4,
+        "b": 4,
+        "reden_a": "Ik vergelijk met een laptop nu.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     },
     "vorige_vraag": {
       "en": "What was the suggested US retail price of the first Apple Macintosh at its launch in January 1984, in US dollars?",
@@ -239,7 +288,14 @@
       "bron_geopend": true,
       "plezier": 4,
       "opmerking": "Introductieprijs US$299 staat in de infobox van de Wikipedia-pagina.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 4,
+        "b": 4,
+        "reden_a": "Ik vergelijk met consoles van nu.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     },
     "vorige_vraag": {
       "en": "What was the launch price of the Sony PlayStation in the US in September 1995, in US dollars?",
@@ -264,7 +320,14 @@
       "bron_geopend": true,
       "plezier": 4,
       "opmerking": "Getal staat letterlijk in het IEEE Spectrum-artikel.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 4,
+        "b": 4,
+        "reden_a": "De eerste magnetron klinkt als een leuk stukje dagelijks-technologiegeschiedenis.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     },
     "vorige_vraag": {
       "en": "The Amana Radarange (1967) was the first microwave oven for a home countertop. What did it cost, in US dollars?",
@@ -289,7 +352,14 @@
       "bron_geopend": true,
       "plezier": 4,
       "opmerking": "Getal staat letterlijk in het persbericht van Apple. Zelfde antwoord als hs-012.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 4,
+        "b": 4,
+        "reden_a": "De eerste iPod is nostalgisch en de introductieprijs is een leuke onthulling.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     },
     "vorige_vraag": {
       "en": "What was the suggested US retail price of the first iPod (5 GB), announced in October 2001, in US dollars?",
@@ -314,7 +384,14 @@
       "bron_geopend": true,
       "plezier": 4,
       "opmerking": "Getal staat letterlijk in het persbericht van Apple. Let op: de bronnotitie noemt een tweejarig contract, dat staat niet op deze pagina.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 4,
+        "b": 4,
+        "reden_a": "De oorspronkelijke iPhone is nostalgisch en de introductieprijs een leuk vergelijkingspunt.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     },
     "vorige_vraag": {
       "en": "What was the US price of the first iPhone (4 GB model) as announced by Apple in January 2007, in US dollars?",
@@ -337,9 +414,16 @@
       "oordeel": "goedgekeurd",
       "brongetal": "$399",
       "bron_geopend": true,
-      "plezier": 3,
+      "plezier": 4,
       "opmerking": "Getal staat letterlijk in het persbericht van Amazon. Zelfde antwoord als hs-010: niet samen gebruiken.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 4,
+        "b": 4,
+        "reden_a": "Ik vergelijk met de prijs van boeken.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 3
     },
     "vorige_vraag": {
       "en": "What was the launch price of the first Amazon Kindle e-reader in November 2007, in US dollars?",
@@ -362,9 +446,17 @@
       "oordeel": "goedgekeurd",
       "brongetal": "Rated battery capacity 4 200 mAh",
       "bron_geopend": true,
-      "plezier": 2,
+      "plezier": 1,
       "opmerking": "Getal staat in het EU-energielabel (pdf). Weinig plezier: nichetoestel en een eenheid die weinig mensen kennen.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 1,
+        "b": 1,
+        "reden_a": "Accuspecificaties van ??n model sla ik over.",
+        "reden_b": "Bij een accucapaciteit uit de handleiding haak ik af."
+      },
+      "plezier_voor_spelers": 2,
+      "twijfel": "Spelerstest: A: Accuspecificaties van ??n model sla ik over. / B: Bij een accucapaciteit uit de handleiding haak ik af."
     }
   },
   {
@@ -412,7 +504,13 @@
           "labels": []
         }
       },
-      "definitief": true
+      "definitief": true,
+      "speler": {
+        "a": 5,
+        "b": 4,
+        "reden_a": "Een kwart miljard van ??n telefoon vertel ik door.",
+        "reden_b": ""
+      }
     },
     "vorige_vraag": {
       "en": "How many units of the Nokia 1100 (2003), the best-selling mobile phone ever, were sold?",
@@ -437,7 +535,14 @@
       "bron_geopend": true,
       "plezier": 4,
       "opmerking": "Getal staat op GSMArena.",
-      "gekeurd_op": "2026-12-12"
+      "gekeurd_op": "2026-12-12",
+      "speler": {
+        "a": 4,
+        "b": 4,
+        "reden_a": "Ik voel dat oude toestel haast weer.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     }
   },
   {
@@ -465,7 +570,14 @@
         "question_en": "How much does a typical Energizer E91 AA alkaline battery weigh, in grams, according to Energizer's datasheet?",
         "question_nl": "Hoeveel weegt een gewone Energizer E91 AA-alkalinebatterij, in gram, volgens het datablad van Energizer?",
         "source_url": "https://data.energizer.com/pdfs/E91_Max_NA.pdf"
-      }
+      },
+      "speler": {
+        "a": 3,
+        "b": 3,
+        "reden_a": "Ik voel een batterijtje in mijn hand.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 3
     }
   },
   {
@@ -485,7 +597,7 @@
       "oordeel": "goedgekeurd_na_aanpassing",
       "brongetal": "179 billion packs",
       "bron_geopend": true,
-      "plezier": 4,
+      "plezier": 2,
       "opmerking": "De live pagina toont inmiddels het jaar 2025 (174 billion). Het getal 179 billion voor 2023 gezien in de archiefkopie van december 2024. Bron uit de vraag gehaald; bron-URL vervangen door de archiefkopie.",
       "gekeurd_op": "2026-12-12",
       "bron_gezien_via": "https://web.archive.org/web/20241209140104/https://www.tetralaval.com/annual-report/tetra-pak/comments-by-the-ceo",
@@ -493,7 +605,15 @@
         "question_en": "How many packages (cartons) did Tetra Pak deliver worldwide in 2023, according to the Tetra Laval annual report?",
         "question_nl": "Hoeveel verpakkingen (pakken) leverde Tetra Pak in 2023 wereldwijd, volgens het jaarverslag van Tetra Laval?",
         "source_url": "https://tetralaval.com/annual-report/tetra-pak/comments-by-the-ceo"
-      }
+      },
+      "speler": {
+        "a": 1,
+        "b": 2,
+        "reden_a": "Bijna 180 miljard verpakkingen is te abstract en voelt als bedrijfscijfer-gokken.",
+        "reden_b": "Een leveringscijfer uit een jaarverslag boeit me weinig."
+      },
+      "plezier_voor_spelers": 4,
+      "twijfel": "Spelerstest: A: Bijna 180 miljard verpakkingen is te abstract en voelt als bedrijfscijfer-gokken. / B: Een leveringscijfer uit een jaarverslag boeit me weinig."
     }
   },
   {
@@ -519,7 +639,14 @@
       "oud": {
         "question_en": "According to the European Commission, how many litres of fresh water does it take to make one cotton T-shirt (estimate)?",
         "question_nl": "Volgens de Europese Commissie, hoeveel liter zoet water is er nodig om één katoenen T-shirt te maken (schatting)?"
-      }
+      },
+      "speler": {
+        "a": 5,
+        "b": 5,
+        "reden_a": "Zoveel water voor ??n shirt vertel ik door.",
+        "reden_b": "Duizenden liters voor één shirt blijven hangen."
+      },
+      "plezier_voor_spelers": 5
     }
   },
   {
@@ -582,7 +709,14 @@
       "oud": {
         "question_en": "How many grams does the Samsung Galaxy S25 Ultra weigh, according to Samsung's specifications?",
         "question_nl": "Hoeveel gram weegt de Samsung Galaxy S25 Ultra, volgens de specificaties van Samsung?"
-      }
+      },
+      "speler": {
+        "a": 2,
+        "b": 3,
+        "reden_a": "Het gewicht van een specifiek telefoonmodel is productinformatie die snel veroudert.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 3
     }
   },
   {
@@ -610,7 +744,14 @@
         "question_en": "According to the Food Industry Association (FMI), how many items did the average US supermarket carry in 2024?",
         "question_nl": "Hoeveel artikelen had de gemiddelde Amerikaanse supermarkt in 2024 in het assortiment, volgens de Food Industry Association (FMI)?",
         "source_url": "https://fmi.org/our-research/food-industry-facts"
-      }
+      },
+      "speler": {
+        "a": 4,
+        "b": 4,
+        "reden_a": "Ik tel denkbeeldige schappen.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     }
   },
   {
@@ -650,13 +791,20 @@
       "oordeel": "goedgekeurd_na_aanpassing",
       "brongetal": "22.4 billion pairs",
       "bron_geopend": true,
-      "plezier": 4,
+      "plezier": 3,
       "opmerking": "Getal staat letterlijk op de pagina. Bron en 'afgerond op 0,1 miljard' uit de vraag gehaald.",
       "gekeurd_op": "2026-12-12",
       "oud": {
         "question_en": "According to the World Footwear Yearbook 2024, how many pairs of shoes were made worldwide in 2023 (rounded to 0.1 billion)?",
         "question_nl": "Volgens het World Footwear Yearbook 2024, hoeveel paar schoenen zijn er in 2023 wereldwijd gemaakt (afgerond op 0,1 miljard)?"
-      }
+      },
+      "speler": {
+        "a": 1,
+        "b": 4,
+        "reden_a": "Wereldwijde schoenproductie is zo'n enorm en abstract cijfer dat het puur gokken wordt.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     }
   },
   {
@@ -682,7 +830,14 @@
       "oud": {
         "question_en": "About how many grams does an empty 330 ml aluminium drinks can weigh, according to the International Aluminium Institute?",
         "question_nl": "Ongeveer hoeveel gram weegt een leeg aluminium drankblikje van 330 ml, volgens het International Aluminium Institute?"
-      }
+      },
+      "speler": {
+        "a": 3,
+        "b": 4,
+        "reden_a": "Een leeg blikje is herkenbaar, maar het exacte gewicht is een klein productdetail.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 4
     }
   },
   {
@@ -708,7 +863,14 @@
       "oud": {
         "question_en": "How much does a Nintendo Switch OLED model weigh with both Joy-Con controllers attached, in grams, according to Nintendo?",
         "question_nl": "Hoeveel weegt een Nintendo Switch OLED-model met beide Joy-Con-controllers eraan, in gram, volgens Nintendo?"
-      }
+      },
+      "speler": {
+        "a": 3,
+        "b": 3,
+        "reden_a": "Ik vergelijk met een tablet.",
+        "reden_b": ""
+      },
+      "plezier_voor_spelers": 3
     },
     "vorige_vraag": {
       "en": "How many grams does a Nintendo Switch OLED model weigh with both Joy-Con controllers attached?",

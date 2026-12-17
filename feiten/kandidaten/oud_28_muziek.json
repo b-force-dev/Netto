@@ -468,7 +468,13 @@
           "op": "2026-12-16",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Een standaardpiano is herkenbaar, maar het aantal toetsen is vrij schoolse kennis.",
+          "reden_b": ""
+        }
       },
       "explanation_nl": "Een standaardpiano heeft 88 toetsen. (yamaha.com)",
       "explanation_en": "A standard piano has 88 keys. (yamaha.com)"

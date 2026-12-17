@@ -305,13 +305,20 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "21 day-long stages",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De duur van de ronde biedt houvast.",
         "gekeurd_op": "2026-12-17",
         "oud": {
           "question_nl": "Hoeveel etappes telt de Tour de France doorgaans?",
           "question_en": "How many stages does the Tour de France usually have?"
-        }
+        },
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik trek rustdagen af.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Een moderne Tour heeft 21 etappes verspreid over 23 of 24 dagen. (en.wikipedia.org)",
       "explanation_en": "A modern Tour comprises 21 stages over 23 or 24 days. (en.wikipedia.org)"
@@ -558,7 +565,14 @@
           "question_nl": "Hoeveel meter lang mag een internationaal voetbalveld maximaal zijn?",
           "question_en": "How many meters long can an international football field be?",
           "answer": 120
-        }
+        },
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een reglementaire maximale veldlengte is droge sportregelkennis.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Voor internationale duels geldt maximaal 110 meter. De grens van 120 meter geldt voor andere wedstrijden. (theifab.com)",
       "explanation_en": "International pitches may be up to 110 metres long. The 120-metre limit applies to other matches. (theifab.com)"
@@ -685,7 +699,14 @@
         "oud": {
           "question_nl": "Hoeveel keer won Frankrijk de Tour de France bij de mannen tot 2024?",
           "question_en": "How many times did France win the Tour de France in the men until 2024?"
-        }
+        },
+        "speler": {
+          "a": 2,
+          "b": 3,
+          "reden_a": "Een historisch totaal aan Tourzeges per nationaliteit is niche sportstatistiek.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "De landenlijst telt 36 Franse overwinningen door 21 verschillende renners. (en.wikipedia.org)",
       "explanation_en": "The table credits 21 different French riders with 36 victories. (en.wikipedia.org)"
@@ -964,7 +985,14 @@
         "oud": {
           "question_nl": "Hoeveel meter lang is een officiële atletiekbaan op de binnenbaan?",
           "question_en": "How many meters long is an official track on the court?"
-        }
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik herinner me de gymles.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "Een standaard wedstrijdbaan is 400 meter lang. (nl.wikipedia.org)",
       "explanation_en": "A standard outdoor track measures 400 metres. (nl.wikipedia.org)"

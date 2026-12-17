@@ -63,7 +63,14 @@
           "question_en": "How many meters long is a saltwater crocodile rounded to the nearest meter?",
           "question_nl": "Hoeveel meter lang wordt een zoutwaterkrokodil maximaal?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Een krokodil van zes meter is angstaanjagend en goed voor te stellen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Grote mannetjes halen 6 meter en komen zelden boven 6,3 meter. (en.wikipedia.org)",
       "explanation_en": "Large males reach 6 metres and rarely exceed 6.3 metres. (en.wikipedia.org)"
@@ -190,7 +197,14 @@
         "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Dat koala's twintig uur slapen klinkt verrassend en maakt hun gedrag memorabel.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Een koala kan tot 20 uur per dag slapen om energie te sparen. (animals.sandiegozoo.org)",
       "explanation_en": "Koalas can sleep up to 20 hours a day to conserve energy. (animals.sandiegozoo.org)"
@@ -476,10 +490,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "weigh about 220 kg",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een volwassen tijger is aansprekend, maar het precieze gewicht is lastig te schatten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       },
       "explanation_nl": "SeaWorld noemt voor een volwassen mannetje zo’n 220 kg. (seaworld.org)",
       "explanation_en": "SeaWorld puts an adult male at about 220 kg. (seaworld.org)"
@@ -569,7 +590,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "1,260 beats per minute",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -578,7 +599,14 @@
           "answer": 1200,
           "unit": ""
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Meer dan twintig hartslagen per seconde verbaast me.",
+          "reden_b": "Ruim twintig hartslagen per seconde vind ik verbluffend."
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Bij een blauwkeelkolibrie is een hartslag van 1.260 slagen per minuut gemeten. (en.wikipedia.org)",
       "explanation_en": "A blue-throated hummingbird was recorded at 1,260 beats per minute. (en.wikipedia.org)"
@@ -608,7 +636,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "150 tot 170 ton zwaar worden",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -617,7 +645,14 @@
           "answer": 150,
           "unit": ""
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik reken in olifanten.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       },
       "explanation_nl": "De bron geeft 150 tot 170 ton als bereik voor zware exemplaren. (nl.wikipedia.org)",
       "explanation_en": "The source gives a range of 150 to 170 tonnes for heavy individuals. (nl.wikipedia.org)"
@@ -652,7 +687,14 @@
           "question_en": "How many kilograms does a blue whale's tongue weigh?",
           "question_nl": "Hoeveel kilogram weegt een blauwe-vinvistong?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 5,
+          "reden_a": "De tong van een blauwe vinvis weegt verrassend veel en maakt het dier tastbaar.",
+          "reden_b": "Alleen de tong al weegt meerdere tonnen."
+        },
+        "plezier_voor_spelers": 5
       },
       "explanation_nl": "IFAW noemt 2,7 ton voor de tong, oftewel 2.700 kilogram. (s3.amazonaws.com)",
       "explanation_en": "IFAW gives 2.7 tonnes for the tongue, equivalent to 2,700 kilograms. (s3.amazonaws.com)"
@@ -679,14 +721,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "beat up to 80 times per second",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many wing strokes per second can a hummingbird make in full flight?",
           "question_nl": "Hoeveel vleugelslagen per seconde kan een kolibrie in volle vlucht maken?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 5,
+          "b": 5,
+          "reden_a": "Die vleugeltjes zijn onvoorstelbaar snel.",
+          "reden_b": "Tachtig slagen in één seconde verklaren die wazige vleugeltjes."
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Kolibries kunnen in de vlucht tot 80 vleugelslagen per seconde maken. (en.wikipedia.org)",
       "explanation_en": "Hummingbirds can beat their wings up to 80 times per second. (en.wikipedia.org)"
@@ -786,7 +835,14 @@
           "question_en": "How many kilograms of food (leaves, grass, branches) eats an adult African elephant a day?",
           "question_nl": "Hoeveel kilogram voedsel (bladeren, gras, takken) eet een volwassen Afrikaanse olifant per dag?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Ik zie een berg groenvoer.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       },
       "explanation_nl": "Een volwassen savanneolifant kan per dag 150 kg planten eten. (en.wikipedia.org)",
       "explanation_en": "An adult African bush elephant can eat 150 kg of vegetation per day. (en.wikipedia.org)"

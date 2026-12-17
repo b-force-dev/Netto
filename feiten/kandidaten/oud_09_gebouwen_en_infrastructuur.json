@@ -48,7 +48,13 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Miljoenen klinknagels in de Eiffeltoren is een indrukwekkend verborgen detail.",
+          "reden_b": ""
+        }
       }
     },
     {
@@ -77,14 +83,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Height 73 m",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many metres high is the Taj Mahal rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog is de Taj Mahal?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "De Taj Mahal is beroemd, maar de hoogte zegt minder dan haar uiterlijk of geschiedenis.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -136,6 +149,12 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
+        },
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Petronas-torens zijn herkenbaar, maar de verdiepingstelling is vrij willekeurig.",
+          "reden_b": ""
         }
       }
     },
@@ -176,7 +195,14 @@
           "question_nl": "Hoeveel kilometer lang was Route 66?",
           "answer": 3945
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Route 66 is iconisch en de routeafstand roept een duidelijk reisbeeld op.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -269,7 +295,14 @@
         "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik vergelijk met de skyline.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -336,7 +369,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "1,056,006 tiles",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 3,
         "opmerking": "Exacte telling gebruikt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -344,7 +377,14 @@
           "question_nl": "Hoeveel tegels bedekken ongeveer het dak van het Sydney Opera House?",
           "answer": 1000000
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "Meer dan een miljoen daktegels is een droog en lastig te schatten bouwdetail.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 5
       }
     },
     {
@@ -409,7 +449,14 @@
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "alleen_nl": true,
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Domtoren is herkenbaar, maar deze Utrechtse vraag is minder internationaal.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -470,14 +517,22 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "5,989 feet (1,825 m)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 2,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many metres is the Brooklyn Bridge from Centre Street to Sands Street?",
           "question_nl": "Hoeveel meter lang is de Brooklyn Bridge van Centre Street tot Sands Street?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 2,
+          "reden_a": "Diezelfde brug kwam net langs.",
+          "reden_b": "De straatnamen maken die bruglengte niet spannender."
+        },
+        "plezier_voor_spelers": 3,
+        "twijfel": "Spelerstest: A: Diezelfde brug kwam net langs. / B: De straatnamen maken die bruglengte niet spannender."
       }
     },
     {
@@ -512,7 +567,14 @@
           "question_nl": "Hoeveel meter hoog zijn de torens van de Brooklyn Bridge?",
           "answer": 84
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik zie de stenen bogen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -543,7 +605,14 @@
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Dit herhaalt de vraag over Witte Huis-badkamers en voelt als weinig nieuwe informatie.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -676,7 +745,14 @@
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "alleen_nl": true,
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik denk aan de autorit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -706,7 +782,7 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "roof height of 1,250 feet (380 m)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Metrische vermelding voor het dak gebruikt.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Empire_State_Building",
@@ -715,7 +791,14 @@
           "question_nl": "Wat is de dakhoogte van het Empire State Building in New York in meters?",
           "answer": 381
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 4,
+          "reden_a": "Een Empire State Building-hoogte, opnieuw als gebouwmaat, voegt weinig nieuws toe.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -813,10 +896,17 @@
         "oordeel": "goedgekeurd",
         "brongetal": "8,981 feet (2,737 m)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 3,
+          "reden_a": "Ik schat hoe lang je erover loopt.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -855,7 +945,14 @@
           "question_en": "How many tons does the Eiffel Tower weigh?",
           "question_nl": "Hoeveel ton weegt de Eiffeltoren in totaal?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Dat ijzer maakt me nieuwsgierig.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -882,14 +979,21 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "2,909 stairs from the ground floor to the 160th floor",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Begin- en eindpunt toegevoegd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many steps does the Burj Khalifa have in Dubai?",
           "question_nl": "Hoeveel treden heeft de Burj Khalifa in Dubai?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 2,
+          "b": 4,
+          "reden_a": "Het aantal traptreden van de Burj Khalifa is willekeurig en moeilijk te benaderen.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -988,7 +1092,14 @@
           "question_en": "How many metres high is the Golden Gate Bridge above the water?",
           "question_nl": "Hoeveel meter steken de torens van de Golden Gate Bridge boven het water uit?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "Ik schat vanaf de brugfoto.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
@@ -1021,7 +1132,14 @@
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 4,
+          "b": 4,
+          "reden_a": "Het Vrijheidsbeeld is wereldwijd herkenbaar en de totale hoogte verrast mogelijk.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 4
       }
     },
     {
@@ -1057,7 +1175,14 @@
           "question_en": "How many metres high is the Petronas Twin Tower?",
           "question_nl": "Hoeveel meter hoog is de Petronas Twin Tower?"
         },
-        "plezier_herkeurd": "2026-12-17"
+        "plezier_herkeurd": "2026-12-17",
+        "speler": {
+          "a": 3,
+          "b": 3,
+          "reden_a": "De Petronas-torens zijn herkenbaar, maar de exacte hoogte is een standaard maatfeit.",
+          "reden_b": ""
+        },
+        "plezier_voor_spelers": 3
       }
     },
     {
