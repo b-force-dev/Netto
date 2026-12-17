@@ -62,13 +62,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "2,460 metres",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters long is the Millauviaduct in France?",
           "question_nl": "Hoeveel meter lang is het Millauviaduct in Frankrijk?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -97,13 +98,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "height of Taipei 101 as 508 m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many metres tall is Taipei 101?",
           "question_nl": "Hoeveel meter hoog is Taipei 101?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -227,7 +229,8 @@
         "plezier": 5,
         "opmerking": "Engelstalige bron bevestigt badkamers in plaats van toiletten.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/White_House"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/White_House",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -263,7 +266,8 @@
           "question_nl": "Hoeveel kilometer lang is de Westerscheldetunnel?",
           "answer": 6
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -298,7 +302,8 @@
           "question_en": "How many meters high is the Euromast from the ground to the top of the Space Tower?",
           "question_nl": "Hoeveel meter hoog is de Euromast vanaf de grond tot de top van de Space Tower?"
         },
-        "alleen_nl": true
+        "alleen_nl": true,
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -389,12 +394,14 @@
       "explanation_nl": "De Blauwe Moskee heeft zes minaretten. (Wikipedia)",
       "explanation_en": "The Blue Mosque has six minarets. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "six minarets",
         "bron_geopend": true,
-        "plezier": 4,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het kleine aantal minaretten is een detail dat je op een foto moet hebben gezien. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -424,7 +431,8 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -460,7 +468,8 @@
           "question_en": "How many kilometres long is the Metro of Mexico City network approximately (finished in hundreds of km)?",
           "question_nl": "Hoeveel kilometer lang is het metronet van Mexico-Stad?",
           "answer": 226
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -490,9 +499,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "96.3 m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -520,9 +530,10 @@
         "oordeel": "goedgekeurd",
         "brongetal": "1,576 steps",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -548,16 +559,18 @@
       "explanation_nl": "De tempelzaal had 134 zuilen van ongeveer 15 meter hoog. (Wikipedia)",
       "explanation_en": "The temple hall had 134 columns about 15 metres tall. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "134 zuilen",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De precieze zuilenzaal is te onbekend om de indeling voor je te zien. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many columns are in Karnak's Great Hypostyle Hall?",
           "question_nl": "Hoeveel zuilen telt de Grote Zuilenzaal van Karnak?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -583,13 +596,15 @@
       "explanation_nl": "De residentie beslaat vier hoofdverdiepingen, van de begane grond tot de derde verdieping. (Wikipedia)",
       "explanation_en": "The residence occupies four main floors, from the ground floor through the third floor. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "four floors",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Het kleine aantal bouwlagen hangt af van kennis van de residentie. Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Executive_Residence"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Executive_Residence",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -623,7 +638,8 @@
         "oud": {
           "question_en": "How many years separate the start of Hagia Sophia’s construction in 532 from its completion in 537?",
           "question_nl": "Hoeveel jaar liggen tussen de bouwstart van de Hagia Sophia in 532 en de voltooiing in 537?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -651,13 +667,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "50.46-kilometre",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many kilometres is the Channel Tunnel?",
           "question_nl": "Hoeveel kilometer lang is de Kanaaltunnel?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -713,13 +730,15 @@
       "explanation_nl": "Langs de muren van het Kremlin staan twintig torens. (Wikipedia)",
       "explanation_en": "Twenty towers stand along the Kremlin walls. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "twenty towers survived",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De torens in de ommuring zijn een specifiek architectuurdetail zonder houvast. Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
-        "bron_gezien_via": "https://en.wikipedia.org/wiki/Kremlin_Wall"
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Kremlin_Wall",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -744,12 +763,14 @@
       "explanation_nl": "Gizeh heeft drie hoofdpiramides naast kleinere piramides. (Wikipedia)",
       "explanation_en": "Giza has three main pyramids alongside smaller ones. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "three main pyramids",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Waarde en vraag komen overeen.",
-        "gekeurd_op": "2026-12-16"
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De drie grote piramides vormen een klein vast rijtje. Waarde en vraag komen overeen.",
+        "gekeurd_op": "2026-12-16",
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd"
       }
     },
     {
@@ -778,16 +799,18 @@
       "explanation_nl": "Sydney Tower bereikt een hoogte van 309 meter. (Wikipedia)",
       "explanation_en": "Sydney Tower reaches 309 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "309 meter",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: Deze specifieke toren is te weinig herkenbaar om de hoogte te schatten. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many metres high is the Sydney Tower rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog is de Sydney Tower?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -851,13 +874,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "332.9 meters",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many metres high is the Tokyo Tower rounded to the nearest ten?",
           "question_nl": "Hoeveel meter hoog is de Tokyo Tower?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -913,16 +937,18 @@
       "explanation_nl": "De langste overspanning meet 1.991 meter. (Wikipedia)",
       "explanation_en": "The longest span measures 1,991 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Longest span 1,991 metres",
         "bron_geopend": true,
-        "plezier": 3,
-        "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
+        "plezier": 2,
+        "opmerking": "Herkeuring plezier: De hoofdoverspanning van deze weinig bekende brug is een technisch detail. Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters long is the longest span of the Akashi Kaikyō Bridge?",
           "question_nl": "Hoeveel meter lang is de langste overspanning van de Akashi Kaikyōbrug?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17",
+        "oordeel_voor_herkeuring": "goedgekeurd_na_aanpassing"
       }
     },
     {
@@ -986,7 +1012,8 @@
         "oud": {
           "question_en": "How many steps does the staircase of the CN Tower have about?",
           "question_nl": "Hoeveel treden heeft de trap van de CN Tower ongeveer?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -1022,7 +1049,8 @@
           "question_en": "How many kilometres of wire are in the Golden Gate Bridge's main cables?",
           "question_nl": "Hoeveel kilometer staaldraad zit er in de hoofdkabels van de Golden Gate Bridge?",
           "answer": 128000
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
@@ -1050,13 +1078,14 @@
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "632-meter-tall",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 3,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
           "question_en": "How many meters high is the Shanghai Tower rounded to the nearest hundred?",
           "question_nl": "Hoeveel meter hoog is de Shanghai Tower?"
-        }
+        },
+        "plezier_herkeurd": "2026-12-17"
       }
     },
     {
