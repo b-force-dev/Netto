@@ -87,8 +87,8 @@
     },
     {
       "id": "ocean_salinity",
-      "question_en": "How much salt is in a kilogram of seawater on average?",
-      "question_nl": "Hoeveel zout zit er gemiddeld in een kilogram zeewater?",
+      "question_en": "How much salt is in a kilogram of seawater?",
+      "question_nl": "Hoeveel zout zit er in een kilo zeewater?",
       "answer": 35,
       "unit": "gram",
       "category": "water",
@@ -112,10 +112,17 @@
         "aanpassing": "De eenheid staat al bij het antwoord."
       },
       "vorige_vraag": {
+        "nl": "Hoeveel zout zit er gemiddeld in een kilogram zeewater?",
+        "en": "How much salt is in a kilogram of seawater on average?",
+        "herschreven_op": "2026-12-18T11:28:55Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel gram zout zit gemiddeld in een kilogram zeewater?",
         "en": "How many grams of salt are in a kilogram of seawater on average?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "explanation_nl": "Dat is het gemiddelde van alle oceanen. In de Oostzee zit veel minder zout, in de Rode Zee meer.",
+      "explanation_en": "That is the average across all oceans. The Baltic Sea is much less salty, the Red Sea saltier."
     },
     {
       "id": "ocean_volume",
@@ -2118,8 +2125,8 @@
     },
     {
       "id": "liver_weight",
-      "question_en": "How much does a human liver weigh on average?",
-      "question_nl": "Hoe zwaar is een menselijke lever gemiddeld?",
+      "question_en": "How much does a human liver weigh?",
+      "question_nl": "Hoe zwaar is een menselijke lever?",
       "answer": 1500,
       "unit": "gram",
       "category": "lichaam",
@@ -2161,10 +2168,17 @@
         "definitief": false
       },
       "vorige_vraag": {
+        "nl": "Hoe zwaar is een menselijke lever gemiddeld?",
+        "en": "How much does a human liver weigh on average?",
+        "herschreven_op": "2026-12-18T11:28:55Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel gram weegt een menselijke lever gemiddeld?",
         "en": "How many grams does a human liver weigh on average?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "explanation_nl": "Gemiddeld anderhalve kilo. Het is het zwaarste orgaan binnen in je lichaam.",
+      "explanation_en": "About one and a half kilos on average. It is the heaviest organ inside your body."
     },
     {
       "id": "heart_weight",

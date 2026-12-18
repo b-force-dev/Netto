@@ -403,8 +403,8 @@
     },
     {
       "id": "oud-nr357",
-      "question_en": "How long does a cow's pregnancy last on average?",
-      "question_nl": "Hoe lang is een koe gemiddeld drachtig?",
+      "question_en": "How long is a cow pregnant?",
+      "question_nl": "Hoe lang is een koe drachtig?",
       "answer": 283,
       "unit": "dagen",
       "category": "Landbouw en industrie",
@@ -448,6 +448,11 @@
       "explanation_nl": "Bij koeien geldt 283 dagen als gebruikelijk gemiddelde. De duur verschilt per ras. (k-state.edu)",
       "explanation_en": "The usual average for cattle is 283 days. Gestation varies by breed. (k-state.edu)",
       "vorige_vraag": {
+        "nl": "Hoe lang is een koe gemiddeld drachtig?",
+        "en": "How long does a cow's pregnancy last on average?",
+        "herschreven_op": "2026-12-18T11:28:55Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel dagen is een koe gemiddeld drachtig?",
         "en": "How many days does a cow’s pregnancy last on average?",
         "herschreven_op": "2026-12-17"

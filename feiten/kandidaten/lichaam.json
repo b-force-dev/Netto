@@ -262,8 +262,8 @@
     },
     {
       "id": "lic-007",
-      "question_en": "How much does an adult man's tongue weigh on average?",
-      "question_nl": "Wat weegt de tong van een volwassen man gemiddeld?",
+      "question_en": "How much does an adult man's tongue weigh?",
+      "question_nl": "Wat weegt de tong van een volwassen man?",
       "answer": 99,
       "unit": "gram",
       "category": "spieren",
@@ -271,8 +271,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Tongue",
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia (Tongue): \"The average weight of the human tongue from adult males is 99g and for adult females 79g.\"",
-      "explanation_en": "The tongue of an adult woman weighs about 79 grams on average.",
-      "explanation_nl": "De tong van een volwassen vrouw weegt gemiddeld ongeveer 79 gram.",
+      "explanation_en": "That is the average. An adult woman's tongue weighs 79 grams on average.",
+      "explanation_nl": "Dat is het gemiddelde. De tong van een volwassen vrouw weegt gemiddeld 79 gram.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The average weight of the human tongue from adult males is 99g and for adult females 79g.",
@@ -308,6 +308,11 @@
         "definitief": false
       },
       "vorige_vraag": {
+        "nl": "Wat weegt de tong van een volwassen man gemiddeld?",
+        "en": "How much does an adult man's tongue weigh on average?",
+        "herschreven_op": "2026-12-18T11:28:55Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel weegt de tong van een volwassen man, in grammen?",
         "en": "How much does the tongue of an adult man weigh, in grams?",
         "herschreven_op": "2026-12-17"
