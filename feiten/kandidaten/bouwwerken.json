@@ -96,12 +96,12 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: not sure",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "spelers": {
           "gem": 2.4,
           "kent": 2.2,
@@ -129,6 +129,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "uitleg_of_foto": true

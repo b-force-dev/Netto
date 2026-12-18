@@ -468,7 +468,7 @@
       "explanation_en": "Big Ben is the name of the great bell at the top; the tower itself is the Elizabeth Tower. It is 281 steps to the clock faces.",
       "explanation_nl": "Big Ben is de naam van de grote klok bovenin; de toren zelf heet Elizabeth Tower. Tot de wijzerplaten zijn het 281 treden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "281 steps to the clock faces and 334 steps to the Belfry where Big Ben, the Great Bell, hangs.",
         "bron_geopend": true,
         "plezier": 3,
@@ -495,10 +495,10 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: wacht idt klotp toch niet of hoe werk tdat? t",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "spelers": {
@@ -528,6 +528,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       },
       "vorige_vraag": {

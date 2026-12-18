@@ -674,12 +674,12 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: stippellijn?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "spelers": {
           "gem": 3.2,
           "kent": 2.8,
@@ -707,6 +707,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
@@ -2693,7 +2697,7 @@
       "explanation_en": "A well-known story says the city has 9,999 rooms, but Wikipedia says survey evidence does not support this (it counts 8,886 bays).",
       "explanation_nl": "Een bekend verhaal zegt dat er 9.999 kamers zijn, maar volgens Wikipedia wordt dat niet door onderzoek bevestigd (er zijn 8.886 vakken).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It consists of 980 surviving buildings with 8,886 bays of rooms",
         "bron_geopend": true,
         "plezier": 4,
@@ -2718,10 +2722,10 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: ken ik eig niet",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "spelers": {
@@ -2751,6 +2755,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "uitleg_of_foto": true

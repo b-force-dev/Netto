@@ -365,12 +365,12 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: weet ik eige niet anders formulerne",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:18:56Z",
         "spelers": {
           "gem": 3.4,
@@ -399,6 +399,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
@@ -805,12 +809,12 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "doe maar aardse dagen",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:18:56Z",
         "aanpassing": "'Van onze dagen' wordt 'aardse dagen'.",
         "spelers": {
@@ -840,6 +844,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {

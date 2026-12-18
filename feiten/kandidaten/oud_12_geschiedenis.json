@@ -535,7 +535,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "66 days",
         "bron_geopend": true,
         "plezier": 4,
@@ -565,10 +565,10 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "jaj wat is mayflower nou",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "spelers": {
@@ -598,6 +598,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
         }
       },
       "explanation_nl": "In 1620 bracht de Mayflower 66 dagen op zee door. (plimoth.org)",

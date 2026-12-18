@@ -1284,7 +1284,7 @@
       "explanation_nl": "Het ontwerp omvat achttien torens. (Wikipedia)",
       "explanation_en": "The design calls for eighteen spires. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "eighteen spires",
         "bron_geopend": true,
         "plezier": 4,
@@ -1315,12 +1315,12 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: opzich wel leuk maar in barcelona misschien weg of niet?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:18:56Z",
         "aanpassing": "'In Barcelona' en 'telt het ontwerp' weggehaald.",
         "spelers": {
@@ -1350,6 +1350,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
         }
       },
       "vorige_vraag": {

@@ -446,7 +446,7 @@
       "explanation_en": "The number is an estimate by researchers; 960 of the instruments were violins.",
       "explanation_nl": "Het aantal is een schatting van onderzoekers; 960 van de instrumenten waren violen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is estimated that Stradivari produced 1,116 instruments, of which 960 were violins; The Hills Violin Shop estimates that Stradivari produced 1,116 instruments",
         "bron_geopend": true,
         "plezier": 4,
@@ -472,10 +472,10 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: wie is dat",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "spelers": {
@@ -505,6 +505,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
@@ -2402,12 +2406,12 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: goeie?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "spelers": {
           "gem": 3.2,
           "kent": 3.8,
@@ -2435,6 +2439,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
@@ -2592,7 +2600,7 @@
       "explanation_en": "The weight is not an exact measurement: the source gives approximately 760 kilograms. The stone is 112.3 cm high, 75.7 cm wide and 28.4 cm thick.",
       "explanation_nl": "Het gewicht is niet precies gemeten: de bron noemt ongeveer 760 kilogram. De steen is 112,3 cm hoog, 75,7 cm breed en 28,4 cm dik.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "It weighs approximately 760 kilograms (1,680 lb)",
         "bron_geopend": true,
         "plezier": 4,
@@ -2622,10 +2630,10 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "ik ken steen van rosetta neit",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "spelers": {
@@ -2655,6 +2663,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
