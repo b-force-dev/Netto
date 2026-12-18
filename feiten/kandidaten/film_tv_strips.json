@@ -106,15 +106,10 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De film als herkenningspunt gebruikt.",
-        "voorgedragen": {
-          "door": "Claude",
-          "op": "2026-12-18",
-          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
-        },
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
         }
       },
@@ -575,6 +570,71 @@
         "nl": "In welk jaar verscheen Donald Duck voor het eerst?",
         "en": "In what year did Donald Duck first appear?",
         "herschreven_op": "2026-12-18T12:34:02Z"
+      }
+    },
+    {
+      "id": "donald-duck-weekblad-first-year",
+      "question_en": "In what year did the first issue of the Dutch Donald Duck weekly magazine come out?",
+      "question_nl": "In welk jaar verscheen het eerste nummer van het weekblad Donald Duck?",
+      "answer": 1952,
+      "unit": "jaar",
+      "category": "Strips",
+      "why_uncertain": "Bijna iedereen heeft hem gelezen, maar hoe lang bestaat het blad al?",
+      "source_url": "https://en.wikipedia.org/wiki/Donald_Duck_Weekblad",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: 'first published on October 25, 1952'.",
+      "explanation_nl": "Het eerste nummer kwam uit op 25 oktober 1952. Alle abonnees van Margriet kregen het gratis: 2,5 miljoen stuks. Daarom staan er madeliefjes in het logo.",
+      "explanation_en": "The first issue came out on 25 October 1952. Every subscriber of the women's magazine Margriet got it free: 2.5 million copies. That is why the logo has daisies in it.",
+      "alleen_nl": true,
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "first published on October 25, 1952",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Nieuw op verzoek van de eigenaar (naast de tekenfilmvraag).",
+        "gekeurd_op": "2026-12-18",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Bijna elke Nederlander kent het blad, en het jaartal verrast.",
+          "op": "2026-12-18T12:36:01Z"
+        }
+      }
+    },
+    {
+      "id": "donald-duck-daily-strip-year",
+      "question_en": "In what year did Donald Duck get his own daily newspaper comic strip?",
+      "question_nl": "In welk jaar kreeg Donald Duck een eigen strip in de krant?",
+      "answer": 1938,
+      "unit": "jaar",
+      "category": "Strips",
+      "why_uncertain": "Je kent Donald uit tekenfilms en strips, maar welke kwam eerst?",
+      "source_url": "https://en.wikipedia.org/wiki/Donald_Duck_(comic_strip)",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: de dagelijkse krantenstrip begon op 7 februari 1938.",
+      "explanation_nl": "De dagelijkse krantenstrip begon in februari 1938, getekend door Al Taliaferro. Hij liep tot 1995.",
+      "explanation_en": "The daily newspaper strip started in February 1938, drawn by Al Taliaferro. It ran until 1995.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Donald Duck daily strip, launched February 7, 1938",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Nieuw op verzoek van de eigenaar (naast de tekenfilmvraag).",
+        "gekeurd_op": "2026-12-18",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De wereldwijde variant van de stripvraag; past naast de tekenfilmvraag (1934).",
+          "op": "2026-12-18T12:36:01Z"
+        }
       }
     },
     {

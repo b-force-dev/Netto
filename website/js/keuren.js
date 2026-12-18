@@ -298,6 +298,9 @@
   // Claude keek al vóór jou en twijfelt of zou afkeuren: jij beslist (Definitief of Afkeuren).
   const claudeDoubt = q => status(q) === 'todo' && !proposed(q) && !!opinion(q) && claudeVerdict(q) !== 'goed';
   const claudeNo = q => (status(q) === 'herkeur' && claudeVerdict(q) !== 'goed') || claudeDoubt(q);
+  // Claude keek al vóór jou en vindt hem goed: eigen bak, jij beslist per vraag (niet in Final selection).
+  const claudeLikes = q => status(q) === 'todo' && !proposed(q) && !!opinion(q) && claudeVerdict(q) === 'goed';
+  const claudeSaw = q => claudeDoubt(q) || claudeLikes(q);
 
   // Wat is er aan de vraag veranderd? eigenaar = na jouw opmerking of label
   // (keuring.aangepast_op), herschreven = door Claude (vorige_vraag),
@@ -321,12 +324,13 @@
     if (bak === 'afgekeurd') return rejected(q);
     if (rejected(q)) return false;
     switch (bak) {
-      case 'todo': return status(q) === 'todo' && !proposed(q) && !claudeDoubt(q);
+      case 'todo': return status(q) === 'todo' && !proposed(q) && !claudeSaw(q);
+      case 'goed': return claudeLikes(q);
       case 'final': return inFinal(q);
       case 'nee': return claudeNo(q);
       case 'fix': return status(q) === 'fix';
       case 'mijn': return status(q) === 'klaar';
-      case 'twijfel': return !!doubt(q) && status(q) === 'todo' && !claudeDoubt(q);
+      case 'twijfel': return !!doubt(q) && status(q) === 'todo' && !claudeSaw(q);
       case 'geen': return modelVerdict(q) === 'geen';
       case 'nl': return isNl(q);
       case 'herschreven': return !!changeKind(q);
@@ -337,6 +341,7 @@
     const s = status(q);
     if (s === 'herkeur') return { goed: '⭐ Final selection', twijfel: '⚠️ Claude twijfelt', afkeuren: '🤖 Claude zou afkeuren' }[claudeVerdict(q)];
     if (claudeDoubt(q)) return { twijfel: '⚠️ Claude twijfelt', afkeuren: '🤖 Claude zou afkeuren' }[claudeVerdict(q)];
+    if (claudeLikes(q)) return '👍 Claude vindt deze goed';
     if (proposed(q)) return '⭐ Voorgedragen door agent';
     if (s !== 'fix') return STATUS_NAMES[s];
     const m = state.mine.get(q.key);
@@ -573,7 +578,7 @@
       !again && (b.dataset.o === 'twijfel' ? isDoubt(mine) : mine?.oordeel === b.dataset.o)));
     renderTags();
     $('cNote').value = again ? '' : userText(mine);
-    $('cMine').textContent = (mine && status(q) !== 'todo') || proposed(q) || claudeDoubt(q) ? statusText(q) : '';
+    $('cMine').textContent = (mine && status(q) !== 'todo') || proposed(q) || claudeSaw(q) ? statusText(q) : '';
   }
 
   // Bij opnieuw keuren beginnen de aanpas-labels leeg; foto blijft staan.
@@ -661,7 +666,7 @@
       const body = el('div', 'row-body');
       const head = el('div', 'row-head');
       const agent = agentText(q);
-      if ((mine && st !== 'todo') || claudeDoubt(q)) head.append(el('span', `pill st st-${st}` + (claudeNo(q) ? ' st-nee' : ''), statusText(q)));
+      if ((mine && st !== 'todo') || claudeSaw(q)) head.append(el('span', `pill st st-${st}` + (claudeNo(q) ? ' st-nee' : ''), statusText(q)));
       if (proposed(q)) { const p = el('span', 'pill st st-herkeur', '⭐ Voorgedragen door agent'); p.title = q.keuring.voorgedragen.reden || ''; head.append(p); }
       head.append(el('span', agent.cls, agent.text));
       if ((st === 'herkeur' || st === 'klaar') && hasVerdict(mine)) head.append(el('span', 'pill p-quiet', `jij: ${LABELS[mine.oordeel].toLowerCase()}`));
@@ -732,7 +737,7 @@
         b.onclick = fn;
         rateBox.append(b);
       };
-      if (again || claudeDoubt(q) || (st === 'herkeur' && state.bak === 'final')) {
+      if (again || claudeSaw(q) || (st === 'herkeur' && state.bak === 'final')) {
         // Claude heeft gekeken, of je staat in Final selection: jij beslist.
         rateBox.classList.add('two');
         btn('r-goed big', '✅ Definitief', () => finalize([q.key]), 'Deze vraag is klaar voor het spel');
@@ -937,7 +942,7 @@
     const labels = [...state.tags];
     // Na de review van Claude is jouw oordeel meteen definitief, behalve als je
     // iets nieuws vraagt (opmerking of aanpas-label): dan gaat hij terug naar Claude.
-    const deciding = st === 'klaar' || seenByClaude || claudeDoubt(q) || (st === 'herkeur' && state.bak === 'final');
+    const deciding = st === 'klaar' || seenByClaude || claudeSaw(q) || (st === 'herkeur' && state.bak === 'final');
     const final = !!oordeel && oordeel !== 'afgekeurd' && deciding && !text && !labels.some(l => FIX_TAGS.has(l));
     if (final) text = DONE;
     else if (isDoubt(had) && !seenByClaude && oordeel && oordeel !== 'afgekeurd') text = withDoubt(text);
