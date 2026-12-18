@@ -6,7 +6,7 @@
   <title>Netto · Vragenbank</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/keuren.css?v=17">
+  <link rel="stylesheet" href="css/keuren.css?v=18">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -176,23 +176,37 @@
 
   <!-- ===== Puzzels ===== -->
   <main class="page" id="tabPuzzels" hidden>
-    <p id="pSummary"></p>
+    <div class="pz-top">
+      <div class="chips" id="pModes"></div>
+      <div class="pz-stats" id="pSummary" title="Definitieve puzzels per bewerking"></div>
+    </div>
     <div id="pControls">
       <div class="filters">
-        <select id="pMode" aria-label="Puzzelbak"><option value="new">Voorstellen</option><option value="done">Definitief</option><option value="bad">⚠️ Ongeldig</option></select>
-        <select id="pOp" aria-label="Bewerking"><option value="">Alle bewerkingen</option></select>
-        <select id="pCat" aria-label="Categorie"><option value="">Alle categorieën</option></select>
-        <input id="pSearch" type="search" placeholder="Zoek in puzzels…">
+        <div class="tabs" id="pView"><button type="button" data-v="puzzels">🧩 Beste puzzels</button><button type="button" data-v="vragen">📋 Per vraag</button></div>
+        <div class="tabs pz-ops" id="pOps" aria-label="Bewerking"></div>
+        <select id="pCat" aria-label="Onderwerp"><option value="">Alle onderwerpen</option></select>
+        <input id="pSearch" type="search" placeholder="🔍 Zoek op woord of getal…" autocomplete="off">
       </div>
-      <div class="pz" id="pRules"></div>
-      <div class="filters">
-        <label id="pUsage"><input type="checkbox" id="pUsed"> Toon ook puzzels met gebruikte vragen</label>
-        <button id="pFocus" hidden></button>
-        <strong id="pCount"></strong>
+      <details class="pz-rules"><summary id="pRulesSum">⚙️ Regels</summary><div id="pRules"></div></details>
+    </div>
+    <div class="pz-bar" id="pBar">
+      <button type="button" id="pFocus" class="pz-focus" hidden></button>
+      <select id="pQSort" aria-label="Vragen sorteren" hidden>
+        <option value="weinig">Minste puzzels eerst</option>
+        <option value="veel">Meeste puzzels eerst</option>
+        <option value="leuk">Leukste vraag eerst</option>
+        <option value="onderwerp">Per onderwerp</option>
+      </select>
+      <label class="pz-used"><input type="checkbox" id="pUsed"> Ook gebruikte vragen</label>
+      <strong id="pCount"></strong>
+    </div>
+    <div class="pz-split" id="pSplit">
+      <ol class="pz-qlist" id="pQList" hidden></ol>
+      <div class="pz-main">
+        <div class="cards" id="puzzles"></div>
+        <button type="button" id="pMore" class="pz-more" hidden>Meer puzzels</button>
       </div>
     </div>
-    <div class="cards" id="puzzles"></div>
-    <button id="pMore" hidden>Meer puzzels</button>
   </main>
 
   <!-- ===== Daily ===== -->
@@ -211,6 +225,6 @@
 
   <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="toast" id="toast" hidden></div>
-  <script src="js/keuren.js?v=25"></script>
+  <script src="js/keuren.js?v=26"></script>
 </body>
 </html>
