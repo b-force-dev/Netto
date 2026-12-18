@@ -1,7 +1,7 @@
 {
   "theme": "verhalen 3",
   "checked_on": "2026-12-18",
-  "source_note": "Gemaakt door GPT-6.3 Astra op 18-12-2026; nog niet gekeurd.",
+  "source_note": "Gemaakt door GPT-6.3 Astra op 18-12-2026; gekeurd op 18-12-2026.",
   "puzzles": [],
   "questions": [
     {
@@ -16,7 +16,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "In the following days, 76 beavers were parachuted into meadows, 75 of which survived.",
       "explanation_en": "In 1948 Idaho dropped crates of beavers into mountain meadows to move them away from populated areas.",
-      "explanation_nl": "In 1948 liet Idaho kisten met bevers boven bergweiden vallen om de dieren uit bewoond gebied te halen."
+      "explanation_nl": "In 1948 liet Idaho kisten met bevers boven bergweiden vallen om de dieren uit bewoond gebied te halen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "In the following days, 76 beavers were parachuted into meadows, 75 of which survived.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "76 gevonden (75 overleefden, de vraag telt alle gedropte). Beeldend en kort, maar geen aanknopingspunt om naar te redeneren: een gok met een wauw. Plezier 3, geen dubbel.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "koord-twin-towers",
@@ -30,7 +38,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "He performed for 45 minutes, making eight passes along the wire",
       "explanation_en": "In 1974 Philippe Petit crossed eight times and even lay down on the wire.",
-      "explanation_nl": "Philippe Petit stak in 1974 acht keer over en ging zelfs op de kabel liggen."
+      "explanation_nl": "Philippe Petit stak in 1974 acht keer over en ging zelfs op de kabel liggen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "He performed for 45 minutes, making eight passes along the wire",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "45 minuten gevonden. Heel bekend verhaal (Philippe Petit), je kunt ernaar redeneren en 45 minuten is langer dan je denkt. Geen dubbel.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "ijs-vliegdekschip",
@@ -44,7 +60,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "a small prototype was constructed at Patricia Lake, Alberta, measuring 60 by 30 feet (18 metres by 9 metres)",
       "explanation_en": "On a Canadian lake, a one-horsepower motor kept the prototype frozen.",
-      "explanation_nl": "Op een Canadees meer hield een motortje van één paardenkracht het proefmodel bevroren."
+      "explanation_nl": "Op een Canadees meer hield een motortje van één paardenkracht het proefmodel bevroren.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a small prototype was constructed at Patricia Lake, Alberta, measuring 60 by 30 feet (18 metres by 9 metres)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "18 meter staat in de bron (naast 60 voet). Maar het is een proefmodel van een onbekend project (Habakkuk): niets om naar te redeneren, een pure gok. Onderwerp niet bekend genoeg voor plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "onderzeese-astronaut",
@@ -58,7 +82,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Each team spent 15 days in the habitat, but aquanaut/former astronaut Scott Carpenter remained below for a record 30 days.",
       "explanation_en": "Astronaut Scott Carpenter stayed underwater for two crew shifts and got help from Tuffy the dolphin.",
-      "explanation_nl": "Astronaut Scott Carpenter bleef twee ploegen lang onder water en kreeg hulp van de dolfijn Tuffy."
+      "explanation_nl": "Astronaut Scott Carpenter bleef twee ploegen lang onder water en kreeg hulp van de dolfijn Tuffy.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Each team spent 15 days in the habitat, but aquanaut/former astronaut Scott Carpenter remained below for a record 30 days.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "30 dagen staat in de bron. Rond getal (twee ploegendiensten van 15 dagen), SEALAB is onbekend en er is geen wauw. Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "blaine-luchtkist",
@@ -72,7 +104,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The stunt lasted 44 days, during which Blaine drank 1.2 US gallons (4.5 litres) of water per day and did not eat.",
       "explanation_en": "In 2003 Blaine hung in a clear Plexiglas box on the bank of the Thames.",
-      "explanation_nl": "In 2003 hing Blaine in een doorzichtige kist van plexiglas aan de oever van de Theems."
+      "explanation_nl": "In 2003 hing Blaine in een doorzichtige kist van plexiglas aan de oever van de Theems.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The stunt lasted 44 days, during which Blaine drank 1.2 US gallons (4.5 litres) of water per day and did not eat.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "44 dagen gevonden. Bekende stunt, je kunt redeneren (dagen? weken?) en 44 dagen zonder eten is een wauw. Geen dubbel.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "vreedzame-kernproeven",
@@ -86,7 +126,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "As part of the program, 35 nuclear warheads were detonated in 27 separate tests.",
       "explanation_en": "In 27 tests the US explored whether nuclear blasts could dig harbours and other large excavations.",
-      "explanation_nl": "Met 27 proeven onderzocht Amerika of het met kernexplosies onder meer havens kon graven."
+      "explanation_nl": "Met 27 proeven onderzocht Amerika of het met kernexplosies onder meer havens kon graven.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "As part of the program, 35 nuclear warheads were detonated in 27 separate tests.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "35 staat in de bron (met voetnoot; 27 tests). Mooi verhaal, maar het getal is een gok zonder aanknopingspunt en Plowshare is onbekend. Twijfel tussen 3 en afkeuren: afkeuren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "apollo-film-zweven",
@@ -100,12 +148,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "each one with 23 seconds of weightlessness.",
       "explanation_en": "Director Ron Howard filmed aboard a plane used to train astronauts in weightlessness.",
-      "explanation_nl": "Regisseur Ron Howard filmde in een vliegtuig waarin astronauten gewichtloosheid oefenden."
+      "explanation_nl": "Regisseur Ron Howard filmde in een vliegtuig waarin astronauten gewichtloosheid oefenden.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "each one with 23 seconds of weightlessness.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "23 seconden staat in een interview met Ron Howard (loc.gov, PDF geopend). Het is een losse herinnering van de regisseur; andere bronnen noemen 20 tot 25 seconden. Weinig wauw. Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "voyager-restbrandstof",
-      "question_en": "How much fuel did Voyager have left after flying around the world?",
-      "question_nl": "Hoeveel brandstof had de Voyager na zijn vlucht rond de aarde over?",
+      "question_en": "How much fuel was left in the Voyager plane after its flight around the world?",
+      "question_nl": "Hoeveel brandstof had het vliegtuig Voyager over na zijn vlucht rond de wereld?",
       "answer": 48,
       "unit": "kilogram",
       "category": "geschiedenis",
@@ -114,7 +170,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "There were 106 pounds (48 kg) of fuel remaining in the tanks",
       "explanation_en": "In 1986 Voyager became the first plane to fly around the world without stopping or refuelling.",
-      "explanation_nl": "De Voyager vloog in 1986 als eerste vliegtuig zonder tussenstop of bijtanken rond de wereld."
+      "explanation_nl": "De Voyager vloog in 1986 als eerste vliegtuig zonder tussenstop of bijtanken rond de wereld.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "There were 106 pounds (48 kg) of fuel remaining in the tanks",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "48 kg staat in de bron (metrisch naast 106 pond, dus geen eigen omrekening). \"Voyager\" kon ook de ruimtesonde zijn: \"het vliegtuig\" toegevoegd. Wauw: bijna leeg na negen dagen, maar een gok. Plezier 3.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How much fuel did Voyager have left after flying around the world?",
+          "question_nl": "Hoeveel brandstof had de Voyager na zijn vlucht rond de aarde over?"
+        }
+      }
     },
     {
       "id": "mars-op-aarde",
@@ -128,12 +196,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The 520-day final stage of the experiment, which was intended to simulate a full-length crewed mission",
       "explanation_en": "The Mars-500 crew even simulated three walks on Mars.",
-      "explanation_nl": "De bemanning van Mars-500 speelde zelfs drie wandelingen op Mars na."
+      "explanation_nl": "De bemanning van Mars-500 speelde zelfs drie wandelingen op Mars na.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The 520-day final stage of the experiment, which was intended to simulate a full-length crewed mission",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "520 dagen is de laatste fase; het experiment begon met een fase van 105 dagen. Weinig verrassing, onbekend experiment, en de naam (Mars-500) hint al naar het antwoord. Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "scholier-wakker",
-      "question_en": "How long did a schoolboy stay awake for a sleep experiment in 1964?",
-      "question_nl": "Hoe lang bleef een scholier wakker voor een slaapexperiment in 1964?",
+      "question_en": "How long did a schoolboy stay awake for a sleep experiment?",
+      "question_nl": "Hoe lang bleef een scholier wakker voor een slaapexperiment?",
       "answer": 264,
       "unit": "uur",
       "category": "geschiedenis",
@@ -142,7 +218,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "the then 17-year-old Gardner stayed awake for 11 days and 25 minutes (264.4 hours)",
       "explanation_en": "Seventeen-year-old Randy Gardner stayed awake for eleven days and 25 minutes in his sleep experiment.",
-      "explanation_nl": "De 17-jarige Randy Gardner bleef elf dagen en 25 minuten wakker tijdens zijn slaapexperiment."
+      "explanation_nl": "De 17-jarige Randy Gardner bleef elf dagen en 25 minuten wakker tijdens zijn slaapexperiment.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "the then 17-year-old Gardner stayed awake for 11 days and 25 minutes (264.4 hours)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "264,4 uur gevonden, 264 na afronding van de decimaal. Jaartal 1964 weggehaald (de stunt liep van december 1963 tot januari 1964 en het jaar is niet nodig). Beroemd experiment, redeneerbaar, wauw. Geen dubbel.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How long did a schoolboy stay awake for a sleep experiment in 1964?",
+          "question_nl": "Hoe lang bleef een scholier wakker voor een slaapexperiment in 1964?"
+        }
+      }
     },
     {
       "id": "onderwaterprofessor",
@@ -156,7 +244,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Dituri spent 100 days living underwater at the Jules' Undersea Lodge in Key Largo, Florida.",
       "explanation_en": "Joseph Dituri stayed in an underwater hotel in the Florida Keys for an experiment.",
-      "explanation_nl": "Joseph Dituri verbleef voor een experiment in een onderwaterhotel bij de Florida Keys."
+      "explanation_nl": "Joseph Dituri verbleef voor een experiment in een onderwaterhotel bij de Florida Keys.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Dituri spent 100 days living underwater at the Jules' Undersea Lodge in Key Largo, Florida.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "100 dagen staat in de bron, maar het is het van tevoren gekozen doel: rond getal, makkelijk te gokken. Onbekende persoon, weinig wauw. Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "kerstdropping",
@@ -170,7 +266,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The 2006 operation saw 140 boxes dropped to 59 islands.",
       "explanation_en": "The air force delivered Christmas supplies by parachute to 59 Pacific islands.",
-      "explanation_nl": "De luchtmacht bezorgde de kerstpakketten per parachute op 59 eilanden in de Stille Oceaan."
+      "explanation_nl": "De luchtmacht bezorgde de kerstpakketten per parachute op 59 eilanden in de Stille Oceaan.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The 2006 operation saw 140 boxes dropped to 59 islands.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "140 dozen gevonden. Obscure militaire actie in één willekeurig jaar (2006): niets om naar te redeneren, geen wauw. Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "postraket-oostenrijk",
@@ -184,7 +288,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Friedrich Schmiedl launched the first rocket mail (V-7, Experimental Rocket 7) with 102 pieces of mail between the Austrian towns of Schöckl and St. Radegund.",
       "explanation_en": "The mail flew by rocket from Mount Schöckl to the village of Sankt Radegund.",
-      "explanation_nl": "De post vloog per raket van de berg Schöckl naar het dorp Sankt Radegund."
+      "explanation_nl": "De post vloog per raket van de berg Schöckl naar het dorp Sankt Radegund.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Friedrich Schmiedl launched the first rocket mail (V-7, Experimental Rocket 7) with 102 pieces of mail between the Austrian towns of Schöckl and St. Radegund.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "102 gevonden. Onbekend onderwerp zonder haak, het getal is puur een gok (alles kan). Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "ballonsprong-1960",
@@ -198,12 +310,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "In the free-fall stage, he reached a top speed of 614 miles per hour (988 km/h).",
       "explanation_en": "Joe Kittinger jumped from over 31 kilometres up and fell at nearly the speed of sound.",
-      "explanation_nl": "Joe Kittinger sprong op ruim 31 kilometer hoogte en viel bijna zo snel als het geluid."
+      "explanation_nl": "Joe Kittinger sprong op ruim 31 kilometer hoogte en viel bijna zo snel als het geluid.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "In the free-fall stage, he reached a top speed of 614 miles per hour (988 km/h).",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "988 km/u gevonden (metrisch staat in de bron). Bekend verhaal (voor Baumgartner), je kunt redeneren naar bijna geluidssnelheid. Jaartal blijft: het onderscheidt de sprong van die van 2012. Geen dubbel.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "eerste-blijvende-kunsthart",
-      "question_en": "How long did the first patient with a permanent artificial heart live?",
-      "question_nl": "Hoe lang leefde de eerste patiënt met een permanent kunsthart?",
+      "question_en": "How long did the first permanent artificial heart patient live after the operation?",
+      "question_nl": "Hoe lang leefde de eerste patiënt met een permanent kunsthart na de operatie?",
       "answer": 112,
       "unit": "dagen",
       "category": "geschiedenis",
@@ -212,26 +332,50 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "In 1982, the first patient, Seattle dentist Barney Clark, lived for 112 days after the Jarvik 7 was implanted into his chest cavity",
       "explanation_en": "In 1982 an American dentist received an artificial heart intended to replace his own for good.",
-      "explanation_nl": "Een Amerikaanse tandarts kreeg in 1982 een kunsthart dat zijn eigen hart voorgoed moest vervangen."
+      "explanation_nl": "Een Amerikaanse tandarts kreeg in 1982 een kunsthart dat zijn eigen hart voorgoed moest vervangen.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "In 1982, the first patient, Seattle dentist Barney Clark, lived for 112 days after the Jarvik 7 was implanted into his chest cavity",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "112 dagen gevonden (MIT Lemelson). \"Na de operatie\" toegevoegd: anders kan \"hoe lang leefde hij\" over zijn leeftijd gaan. Bekend onderwerp, redeneerbaar, matige wauw. Plezier 3.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How long did the first patient with a permanent artificial heart live?",
+          "question_nl": "Hoe lang leefde de eerste patiënt met een permanent kunsthart?"
+        }
+      }
     },
     {
       "id": "trapvlucht-kreta",
-      "question_en": "How far did a cyclist fly from Crete towards Santorini?",
-      "question_nl": "Hoe ver vloog een fietser van Kreta richting Santorini?",
+      "question_en": "How far did a pedal-powered plane fly from Crete to Santorini?",
+      "question_nl": "Hoe ver vloog een trapvliegtuig van Kreta naar Santorini?",
       "answer": 115,
       "unit": "kilometer",
       "category": "geschiedenis",
-      "why_uncertain": "De gemeten vliegafstand van 115,11 kilometer is afgerond op hele kilometers.",
+      "why_uncertain": "De afstand Kreta-Santorini is te schatten, maar niet dat een trapvliegtuig die kan vliegen.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/longest-human-powered-flight-%28distance%29",
       "checked_on": "2026-12-18",
       "evidence_nl": "Kanellos Kanellopoulos (Greece) pedalled his Daedalus 88 aircraft 115.11 km (71.52 miles) from Heraklion, Crete, to the Greek island of Santorini on 23 April 1988.",
       "explanation_en": "Just off Santorini a gust snapped the tail off the pedal-powered plane.",
-      "explanation_nl": "Vlak voor de kust van Santorini brak een windvlaag de staart van het trapvliegtuig af."
+      "explanation_nl": "Vlak voor de kust van Santorini brak een windvlaag de staart van het trapvliegtuig af.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Kanellos Kanellopoulos (Greece) pedalled his Daedalus 88 aircraft 115.11 km (71.52 miles) from Heraklion, Crete, to the Greek island of Santorini on 23 April 1988.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "115,11 km (Guinness) wordt 115. \"Richting\" vervangen door \"naar\" (volgens Guinness vloog hij naar Santorini) en de zin ingekort. Je kunt naar de afstand Kreta-Santorini redeneren, een mensenkrachtvliegtuig over zee is een wauw. Los van de Kanaaloversteek (36 km) die al in de bank staat.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How far did a cyclist fly from Crete towards Santorini?",
+          "question_nl": "Hoe ver vloog een fietser van Kreta richting Santorini?"
+        }
+      }
     },
     {
       "id": "bungeeval-macau",
-      "question_en": "How far did the bungee jumper fall from Macau Tower in 2006?",
-      "question_nl": "Hoe ver viel de bungeejumper van de Macau Tower in 2006?",
+      "question_en": "How far did a bungee jumper fall from Macau Tower in the record jump?",
+      "question_nl": "Hoe ver viel een bungeejumper bij de recordsprong van de Macau Tower?",
       "answer": 199,
       "unit": "meter",
       "category": "geschiedenis",
@@ -240,7 +384,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The highest bungee jump from a building is 199 m (652 ft 10 in)",
       "explanation_en": "The jump started 233 metres up and stopped 34 metres above the ground.",
-      "explanation_nl": "De sprong begon op 233 meter hoogte en eindigde 34 meter boven de grond."
+      "explanation_nl": "De sprong begon op 233 meter hoogte en eindigde 34 meter boven de grond.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The highest bungee jump from a building is 199 m (652 ft 10 in)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "199 m gevonden (Guinness). Jaartal 2006 weggehaald (het blijft het record) en \"recordsprong\" toegevoegd zodat duidelijk is welke sprong. Bekend onderwerp, redeneerbaar, wauw.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How far did the bungee jumper fall from Macau Tower in 2006?",
+          "question_nl": "Hoe ver viel de bungeejumper van de Macau Tower in 2006?"
+        }
+      }
     },
     {
       "id": "gewicht-eerste-magnetron",
@@ -254,12 +410,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "weighed 340 kilograms (750 lb).",
       "explanation_en": "A melted candy bar in a radar engineer’s pocket gave him the idea for the microwave oven.",
-      "explanation_nl": "Een gesmolten snoepreep in de zak van een radartechnicus zette hem op het idee voor de magnetron."
+      "explanation_nl": "Een gesmolten snoepreep in de zak van een radartechnicus zette hem op het idee voor de magnetron.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "weighed 340 kilograms (750 lb).",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "340 kg gevonden (metrisch in de bron). Een magnetron kent iedereen, het gewicht verrast enorm en je kunt ernaar redeneren. Geen dubbel (de andere Radarange-vragen gaan over prijs en frequentie).",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "arts-raketslee",
-      "question_en": "How fast did a doctor go on a rocket sled for a braking test in 1954?",
-      "question_nl": "Hoe hard ging een arts op een raketslee voor een remproef in 1954?",
+      "question_en": "How fast did a doctor go on a rocket sled in 1954?",
+      "question_nl": "Hoe hard ging een arts in 1954 op een raketslee?",
       "answer": 1017,
       "unit": "kilometer per uur",
       "category": "geschiedenis",
@@ -268,7 +432,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Stapp reached a speed of 632 mph (1,017 km/h), which exceeded the land speed record and made him the fastest man on Earth.",
       "explanation_en": "In 1954 physician John Stapp came to a stop in 1.4 seconds to test what the body could withstand.",
-      "explanation_nl": "In 1954 liet arts John Stapp zich in 1,4 seconde afremmen om te onderzoeken wat het lichaam aankan."
+      "explanation_nl": "In 1954 liet arts John Stapp zich in 1,4 seconde afremmen om te onderzoeken wat het lichaam aankan.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Stapp reached a speed of 632 mph (1,017 km/h), which exceeded the land speed record and made him the fastest man on Earth.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "1.017 km/u gevonden (metrisch in de bron). \"Voor een remproef\" geschrapt (hoort in de uitleg). Een mens sneller dan het landsnelheidsrecord is een wauw. Lijkt qua getal op de ballonsprong (988): niet in dezelfde puzzel zetten.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How fast did a doctor go on a rocket sled for a braking test in 1954?",
+          "question_nl": "Hoe hard ging een arts op een raketslee voor een remproef in 1954?"
+        }
+      }
     },
     {
       "id": "gouden-arm-donaties",
@@ -282,7 +458,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "On 11 May 2018, he made his 1,173rd and last donation in compliance with Australian policy prohibiting blood donations from those past age 81.",
       "explanation_en": "Antibodies from James Harrison’s blood helped doctors protect babies from a blood disorder.",
-      "explanation_nl": "Met antistoffen uit het bloed van James Harrison konden artsen baby’s beschermen tegen een bloedziekte."
+      "explanation_nl": "Met antistoffen uit het bloed van James Harrison konden artsen baby’s beschermen tegen een bloedziekte.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "known as the \"Man with the Golden Arm\" for his prolific history of donations, 1,173 times between the ages 18 to 81.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "1.173 gevonden (laatste donatie 2018). De bijnaam is de haak, je kunt redeneren (om de twee weken, zestig jaar) en het is een wauw. Geen dubbel.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "sprong-vangnet",
@@ -296,7 +480,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Aikins jumped from an aircraft without any parachute or wingsuit at an altitude of 25,000 feet (7,620 m)",
       "explanation_en": "In 2016 Luke Aikins landed in a net measuring 30 by 30 metres in California.",
-      "explanation_nl": "Luke Aikins landde in 2016 in Californië in een net van 30 bij 30 meter."
+      "explanation_nl": "Luke Aikins landde in 2016 in Californië in een net van 30 bij 30 meter.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Aikins jumped from an aircraft without any parachute or wingsuit at an altitude of 25,000 feet (7,620 m)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "De bron geeft 25.000 voet; 7.620 meter is de omrekening van dat ronde getal en niet te raden. Afgekeurd (omrekening uit voet).",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "kogels-emoeoorlog",
@@ -310,7 +502,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "in his report, he claimed 986 confirmed kills with 9,860 rounds",
       "explanation_en": "In 1932 the army took machine guns into battle against emus raiding farmers’ fields.",
-      "explanation_nl": "In 1932 trok het leger met machinegeweren ten strijde tegen emoes die akkers plunderden."
+      "explanation_nl": "In 1932 trok het leger met machinegeweren ten strijde tegen emoes die akkers plunderden.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "in his report, he claimed 986 confirmed kills with 9,860 rounds, at a rate of exactly 10 rounds per confirmed kill",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "9.860 staat in de bron, maar het is een bewering uit het rapport van de majoor (\"exactly 10 rounds per kill\"), terwijl dezelfde pagina zegt dat er op 8 november pas 2.500 kogels verschoten waren en 10.000 waren meegenomen. Geen betrouwbaar vast getal. Afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "london-bridge-arizona",
@@ -324,21 +524,41 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "After it was dismantled, each of the bridge's 10,276 exterior granite blocks from the original bridge was shipped to Lake Havasu City.",
       "explanation_en": "Each stone got a number so the bridge could be put back together in the desert.",
-      "explanation_nl": "De stenen kregen elk een nummer zodat de brug in de woestijn weer in elkaar kon worden gezet."
+      "explanation_nl": "De stenen kregen elk een nummer zodat de brug in de woestijn weer in elkaar kon worden gezet.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "After it was dismantled, each of its 10,276 exterior granite blocks from the original bridge was shipped to Lake Havasu City.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "10.276 staat op golakehavasu.com/london-bridge (de opgegeven PDF geeft 404; Wikipedia noemt het getal niet). Vijfcijferig getal zonder aanknopingspunt, niet te schatten. Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "tunnelvlucht-istanbul",
-      "question_en": "How long was the road tunnel a pilot flew through near Istanbul?",
-      "question_nl": "Hoe lang was de autotunnel waar een piloot bij Istanbul door vloog?",
+      "question_en": "How long is the longest tunnel an airplane has flown through?",
+      "question_nl": "Hoe lang is de langste tunnel waar ooit een vliegtuig doorheen vloog?",
       "answer": 1730,
       "unit": "meter",
       "category": "geschiedenis",
-      "why_uncertain": "Alleen de langste tunnel van de stunt telt, zonder het stuk in de open lucht.",
+      "why_uncertain": "Je kent tunnellengtes, maar niet hoe lang een tunnel mag zijn om er met een vliegtuig door te passen.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/671782-longest-tunnel-flown-through-with-an-airplane",
       "checked_on": "2026-12-18",
       "evidence_nl": "The longest tunnel flown through with an airplane measures 1,730 m (5675 ft 10.23 in)",
-      "explanation_en": "In 2021 Dario Costa flew a racing plane through the Turkish motorway tunnel.",
-      "explanation_nl": "In 2021 vloog Dario Costa met een racevliegtuig door de Turkse snelwegtunnel."
+      "explanation_en": "In 2021 Dario Costa flew a racing plane through a tunnel near Istanbul.",
+      "explanation_nl": "In 2021 vloog Dario Costa met een racevliegtuig door een tunnel bij Istanbul.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The longest tunnel flown through with an airplane measures 1,730 m (5675 ft 10.23 in)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "1.730 m gevonden (Guinness, metrisch). Vraag omgezet naar het record zelf: \"autotunnel\" staat niet in de bron en de piloot hoeft niet bekend te zijn. Je kunt redeneren naar tunnellengtes en een vliegtuig door een tunnel is een wauw. Uitleg aangepast: geen \"snelwegtunnel\".",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How long was the road tunnel a pilot flew through near Istanbul?",
+          "question_nl": "Hoe lang was de autotunnel waar een piloot bij Istanbul door vloog?"
+        }
+      }
     }
   ]
 }
