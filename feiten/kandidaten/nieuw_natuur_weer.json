@@ -22,7 +22,12 @@
         "brongetal": "at a rate of as much as 60 cm (2 ft) per day",
         "bron_geopend": true,
         "opmerking": "Bron zegt \"as much as 60 cm\": een bovengrens onder ideale omstandigheden, geen vast gemeten getal. Ook rond getal. Wel leuk onderwerp, maar het antwoord is een maximum.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Bron zegt \"as much as 60 cm\": een bovengrens onder ideale omstandigheden, geen vast gemeten getal. Ook rond getal. Wel leuk onderwerp, maar het antwoord is een maximum.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -69,7 +74,12 @@
         "brongetal": "global sea level would rise approximately 70 meters (approximately 230 feet)",
         "bron_geopend": true,
         "opmerking": "Bron zegt \"approximately 70 meters\" en noemt het zelf onzeker: ronde schatting van een denkbeeldig scenario. Afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Bron zegt \"approximately 70 meters\" en noemt het zelf onzeker: ronde schatting van een denkbeeldig scenario. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -134,7 +144,12 @@
         "brongetal": "may be 90 cm (3 ft) thick at the base of the columnar trunk",
         "bron_geopend": true,
         "opmerking": "Bron zegt \"may be 90 cm thick\": bovengrens (\"kan worden\"), en rond getal. Afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Bron zegt \"may be 90 cm thick\": bovengrens (\"kan worden\"), en rond getal. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -155,7 +170,12 @@
         "brongetal": "an average annual temperature of 34.6 °C (94.3 °F) was recorded between the years 1960 and 1966",
         "bron_geopend": true,
         "opmerking": "Getal klopt (34,6), maar het is één meetreeks uit 1960-1966 en het antwoord (35) ligt dicht bij een gewone gok (30-40); weinig wauw, onbekende plek. Twijfel tussen 3 en afkeuren: afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (34,6), maar het is één meetreeks uit 1960-1966 en het antwoord (35) ligt dicht bij een gewone gok (30-40); weinig wauw, onbekende plek. Twijfel tussen 3 en afkeuren: afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -176,7 +196,12 @@
         "brongetal": "the clover with the most leaflets ever found had 63 of them, and was discovered by Yoshiharu Watanabe ... on 2 August 2023",
         "bron_geopend": true,
         "opmerking": "Recent Guinness-record (2023, vorige 56) dat zo weer verbroken kan worden. Ook een kleine gok zonder aanknopingspunt. Afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Recent Guinness-record (2023, vorige 56) dat zo weer verbroken kan worden. Ook een kleine gok zonder aanknopingspunt. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -245,7 +270,12 @@
         "brongetal": "had no companions for 400 kilometers in every direction",
         "bron_geopend": true,
         "opmerking": "Rond getal (400 km) dat een omrekening is van \"250 miles\" in dezelfde bron: geen gemeten getal. Afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Rond getal (400 km) dat een omrekening is van \"250 miles\" in dezelfde bron: geen gemeten getal. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -310,7 +340,12 @@
         "brongetal": "a volcanic eruption which began 130 metres (430 feet) below sea level",
         "bron_geopend": true,
         "opmerking": "Getal klopt, maar Surtsey is voor gewone spelers onbekend en 130 meter is niet te redeneren. Onbekend onderwerp: geen 3. Afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt, maar Surtsey is voor gewone spelers onbekend en 130 meter is niet te redeneren. Onbekend onderwerp: geen 3. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -331,7 +366,12 @@
         "brongetal": "They can exceed speeds of 300 km/h (190 mph)",
         "bron_geopend": true,
         "opmerking": "\"can exceed 300 km/h\": geen vast getal maar een ondergrens, en rond getal. Afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "\"can exceed 300 km/h\": geen vast getal maar een ondergrens, en rond getal. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -352,7 +392,12 @@
         "brongetal": "Rodrigues near Mauritius, 4,800 kilometres (3,000 mi) away",
         "bron_geopend": true,
         "opmerking": "Dubbel met nieuw_verhalen_2/krakatau-knal (4800 km, goedgekeurd). Afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Dubbel met nieuw_verhalen_2/krakatau-knal (4800 km, goedgekeurd). Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -395,7 +440,12 @@
         "brongetal": "an estimated 390 billion individual trees in about 16,000 species",
         "bron_geopend": true,
         "opmerking": "Rond geschat getal (\"about 16,000\", \"estimated\"). Aantal soorten is niet te redeneren. Afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Rond geschat getal (\"about 16,000\", \"estimated\"). Aantal soorten is niet te redeneren. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -416,7 +466,12 @@
         "brongetal": "sprouted a preserved 2,000-year-old seed",
         "bron_geopend": true,
         "opmerking": "Rond getal (2.000) en koolstofdatering met marge. Afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Rond getal (2.000) en koolstofdatering met marge. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -437,7 +492,12 @@
         "brongetal": "the oldest recorded lotus germination being from seeds 1,300 years old",
         "bron_geopend": true,
         "opmerking": "Geschatte leeftijd (1.300 ± 270 jaar), rond getal, en een record dat verbroken kan worden. Afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Geschatte leeftijd (1.300 ± 270 jaar), rond getal, en een record dat verbroken kan worden. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -458,7 +518,12 @@
         "brongetal": "On February 14, 1912, 3020 cherry trees of twelve cultivars were shipped on board the Awa Maru",
         "bron_geopend": true,
         "opmerking": "Getal klopt (3020), maar het is een aantal uit een cadeau-verhaal zonder wauw en zonder houvast om te schatten. Twijfel tussen 3 en afkeuren: afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (3020), maar het is een aantal uit een cadeau-verhaal zonder wauw en zonder houvast om te schatten. Twijfel tussen 3 en afkeuren: afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -505,7 +570,12 @@
         "brongetal": "Frost fair, 1814 (last frost fair)",
         "bron_geopend": true,
         "opmerking": "Jaartal verrast niet en de bank heeft al veel \"in welk jaar\"-vragen. Zonder de olifant in de vraag is er geen haak. Twijfel tussen 3 en afkeuren: afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Jaartal verrast niet en de bank heeft al veel \"in welk jaar\"-vragen. Zonder de olifant in de vraag is er geen haak. Twijfel tussen 3 en afkeuren: afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     },
     {
@@ -526,7 +596,12 @@
         "brongetal": "The year 1816 is known as the Year Without a Summer",
         "bron_geopend": true,
         "opmerking": "De naam geeft het onderwerp weg en het jaartal is puur kennis: geen schatting mogelijk, weinig verrassing. Afkeuren.",
-        "gekeurd_op": "2026-12-18"
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "De naam geeft het onderwerp weg en het jaartal is puur kennis: geen schatting mogelijk, weinig verrassing. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
       }
     }
   ]
