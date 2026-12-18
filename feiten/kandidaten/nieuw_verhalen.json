@@ -412,8 +412,8 @@
     },
     {
       "id": "miura-everest-age-heart-surgery",
-      "question_en": "How old was Japanese climber Yuichiro Miura when he summited Everest in 2013 after four heart operations?",
-      "question_nl": "Hoe oud was de Japanse klimmer Yuichiro Miura toen hij in 2013 na vier hartoperaties de Everest beklom?",
+      "question_en": "How old was the oldest person to reach the summit of Mount Everest?",
+      "question_nl": "Hoe oud was de oudste mens die de top van de Mount Everest bereikte?",
       "answer": 80,
       "unit": "jaar",
       "category": "Bergsport",
@@ -421,8 +421,8 @@
       "source_url": "https://www.theguardian.com/world/2013/may/23/nepalese-everest-climb-oldest-record",
       "checked_on": "2026-12-17",
       "evidence_nl": "I never imagined I could make it to the top of Mount Everest at age 80.",
-      "explanation_en": "Miura was 80 when he reached the summit in 2013. He called home from the top of Everest.",
-      "explanation_nl": "Miura was 80 toen hij in 2013 de top bereikte. Vanaf de top van de Everest belde hij naar huis.",
+      "explanation_en": "Japanese climber Yuichiro Miura was 80 when he reached the summit in 2013, after four heart operations. He phoned home from the top.",
+      "explanation_nl": "De Japanse klimmer Yuichiro Miura was 80 toen hij in 2013 de top bereikte, na vier hartoperaties. Vanaf de top belde hij naar huis.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Yuichiro Miura, who has had four heart surgery operations ... at age 80",
@@ -433,9 +433,9 @@
         "aanpassing": "Nationaliteit gelijkgetrokken en de zin ingekort."
       },
       "vorige_vraag": {
-        "nl": "Hoe oud was klimmer Yuichiro Miura toen hij in 2013 na vier hartoperaties de top van de Everest bereikte?",
-        "en": "How old was Japanese climber Yuichiro Miura when he reached Everest’s summit in 2013 after four heart operations?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe oud was de Japanse klimmer Yuichiro Miura toen hij in 2013 na vier hartoperaties de Everest beklom?",
+        "en": "How old was Japanese climber Yuichiro Miura when he summited Everest in 2013 after four heart operations?",
+        "herschreven_op": "2026-12-18T10:37:45Z"
       }
     },
     {
@@ -486,7 +486,13 @@
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Esther_Vergeer",
         "plezier": 3,
         "opmerking": "Bron van de aanbieder gaf een lege pagina; 470 gezien op Wikipedia. Groot getal, maar de speler kent haar niet per se: plezier 3.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Persoon die internationale spelers niet kennen; losse sportstatistiek.",
+          "op": "2026-12-18T10:37:45Z"
+        }
       }
     },
     {

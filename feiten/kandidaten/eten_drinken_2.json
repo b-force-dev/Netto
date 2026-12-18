@@ -459,7 +459,13 @@
           "reden_b": "Ik zie die eindeloze sandwich al liggen."
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig maakrecord: zo groot als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:37:45Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter lang is het langste broodje ooit gemaakt?",

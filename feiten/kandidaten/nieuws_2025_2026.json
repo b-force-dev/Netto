@@ -1138,11 +1138,7 @@
         },
         "plezier_voor_spelers": 5,
         "aanpassing": "De bergbeklimmer en de berg duidelijker aangeduid.",
-        "voorgedragen": {
-          "door": "GPT-6.3 Astra",
-          "op": "2026-12-17",
-          "reden": "Zelfs één beklimming is uitzonderlijk en hier gaat het om tientallen."
-        },
+        "voorgedragen": null,
         "eigenaar": {
           "oordeel": "opmerking",
           "opmerking": "🤔 twijfel: Kan niet meeste ofzo dit is random man lijkt het geen houvast",
@@ -1153,13 +1149,15 @@
         "claude_mening": {
           "eens": false,
           "oordeel": "afkeuren",
-          "tekst": "Eens: onbekende man, geen houvast om te schatten, en het getal loopt elk jaar op.",
-          "op": "2026-12-18T07:26:51Z",
-          "voor": {
-            "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel: Kan niet meeste ofzo dit is random man lijkt het geen houvast",
-            "labels": []
-          }
+          "tekst": "Persoon die spelers niet kennen, en het getal veroudert bij elke nieuwe klim.",
+          "op": "2026-12-18T10:37:45Z"
+        },
+        "voorgedragen_ingetrokken": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Zelfs één beklimming is uitzonderlijk en hier gaat het om tientallen.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
         }
       },
       "vorige_vraag": {

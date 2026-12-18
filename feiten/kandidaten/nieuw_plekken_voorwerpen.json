@@ -448,7 +448,13 @@
         "plezier": 3,
         "opmerking": "1.100 kg staat letterlijk in de Emirates-bron (vierde A380). Plezier 3: beeld klopt, vraag wat specifiek.",
         "gekeurd_op": "2026-12-17",
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Obscuur onderwerp dat spelers niets zegt.",
+          "op": "2026-12-18T10:37:45Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilo verf gebruikte Emirates om zijn vierde Airbus A380 opnieuw te schilderen?",
