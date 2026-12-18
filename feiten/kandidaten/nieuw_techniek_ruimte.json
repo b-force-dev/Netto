@@ -1,0 +1,614 @@
+{
+  "theme": "techniek en ruimte",
+  "checked_on": "2026-12-18",
+  "source_note": "Gemaakt door GPT-6.3 Astra op 18-12-2026; nog niet gekeurd. Gekeurd op 18-12-2026.",
+  "puzzles": [],
+  "questions": [
+    {
+      "id": "falcon-heavy-motoren",
+      "question_en": "How many engines lift the Falcon Heavy rocket off the launch pad?",
+      "question_nl": "Hoeveel motoren stuwen de Falcon Heavy bij de start omhoog?",
+      "answer": 27,
+      "unit": "motoren",
+      "category": "Ruimtevaart",
+      "why_uncertain": "De raket lijkt uit drie delen te bestaan, maar elk deel heeft meerdere motoren.",
+      "source_url": "https://en.wikipedia.org/wiki/Falcon_Heavy",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "from the 27 Merlin 1D engines",
+      "explanation_en": "Each of the three side-by-side rocket cores has nine engines at its base.",
+      "explanation_nl": "Elk van de drie raketdelen naast elkaar heeft onderaan negen motoren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "from the 27 Merlin 1D engines",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron: totale stuwkracht bij de start komt van 27 Merlin 1D-motoren. Beroemde raket, je kunt redeneren (drie delen, veel motoren), 27 verrast. Geen dubbel in de bank.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "maanwagen-snelheid",
+      "question_en": "How fast did the fastest astronaut drive on the Moon?",
+      "question_nl": "Hoe hard reed de snelste astronaut op de maan?",
+      "answer": 18,
+      "unit": "kilometer per uur",
+      "category": "Ruimtevaart",
+      "why_uncertain": "Een maanwagen rijdt over maanstof en stenen zonder verharde weg.",
+      "source_url": "https://en.wikipedia.org/wiki/Lunar_Roving_Vehicle",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Eugene Cernan recorded a maximum speed of 11.2 mph (18.0 km/h)",
+      "explanation_en": "Eugene Cernan set the unofficial lunar driving record during Apollo 17.",
+      "explanation_nl": "Eugene Cernan vestigde tijdens Apollo 17 het onofficiële snelheidsrecord op de maan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Eugene Cernan recorded a maximum speed of 11.2 mph (18.0 km/h), giving him the (unofficial) lunar land-speed record",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geeft 18,0 km/h (onofficieel record Cernan). Verrassend langzaam voor een record: goed om naar te schatten. Geen dubbel.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "philae-winterslaap",
+      "question_en": "How long did comet lander Philae stay awake after separation?",
+      "question_nl": "Hoe lang bleef komeetlander Philae na het loskoppelen wakker?",
+      "answer": 64,
+      "unit": "uur",
+      "category": "Ruimtevaart",
+      "why_uncertain": "De batterij moest zowel de afdaling als het onderzoek op de komeet overbruggen.",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/rosetta/science-on-the-surface-of-a-comet",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Some 80% of the first science sequence was completed in the 64 hours following separation before Philae fell into hibernation",
+      "explanation_en": "Philae completed four fifths of its first science programme before going into hibernation.",
+      "explanation_nl": "Philae voerde al vier vijfde van het eerste onderzoeksprogramma uit voor hij in slaap viel.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Some 80% of the first science sequence was completed in the 64 hours following separation before Philae fell into hibernation",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (64 uur, ESA). Afgekeurd: voor veel spelers een onbekende sonde, gokken zonder houvast en weinig wauw. Twijfel tussen 3 en afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (64 uur, ESA). Afgekeurd: voor veel spelers een onbekende sonde, gokken zonder houvast en weinig wauw. Twijfel tussen 3 en afkeuren.",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "spruce-goose-spanwijdte",
+      "question_en": "How wide was the wooden Spruce Goose flying boat from tip to tip?",
+      "question_nl": "Hoe breed was de houten vliegboot Spruce Goose van tip tot tip?",
+      "answer": 98,
+      "unit": "meter",
+      "category": "Luchtvaart",
+      "why_uncertain": "De vleugels moesten een enorm transportvliegtuig uit het water tillen.",
+      "source_url": "https://en.wikipedia.org/wiki/Hughes_H-4_Hercules",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wingspan: 319 ft 11 in (97.51 m)",
+      "explanation_en": "The flying boat had a wingspan of 97.51 metres and made its only flight in 1947.",
+      "explanation_nl": "De vliegboot met een spanwijdte van 97,51 meter maakte in 1947 zijn enige vlucht.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Wingspan: 319 ft 11 in (97.51 m)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron 97,51 m, afgerond op een heel getal (98). Bekend beeld uit The Aviator, groter dan een voetbalveld; je kunt vergelijken met een gewoon vliegtuig. Let op: Airbus A380-spanwijdte (80 m) staat al in de bank, dus niet in dezelfde puzzel zetten.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "kanaal-trapvliegtuig",
+      "question_en": "How far did the first pedal-powered plane to cross the English Channel fly?",
+      "question_nl": "Hoe ver vloog het eerste trapvliegtuig dat het Kanaal overstak?",
+      "answer": 36,
+      "unit": "kilometer",
+      "category": "Luchtvaart",
+      "why_uncertain": "De kortste afstand tussen Engeland en Frankrijk geeft een aanwijzing.",
+      "source_url": "https://en.wikipedia.org/wiki/Gossamer_Albatross",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Allen completed the 22.2-mile (35.7 km) crossing in 2 hours and 49 minutes",
+      "explanation_en": "Bryan Allen pedalled the Gossamer Albatross from England to France in 2 hours and 49 minutes.",
+      "explanation_nl": "Bryan Allen trapte de Gossamer Albatross in 2 uur en 49 minuten van Engeland naar Frankrijk.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Allen completed the 22.2-mile (35.7 km) crossing in 2 hours and 49 minutes",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron 35,7 km, afgerond op 36. Leuk verhaal (op spierkracht over het Kanaal) en het antwoord is af te leiden uit de breedte van het Kanaal. Plezier 3: de speler kan het vrij makkelijk raden.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "steilste-tandradbaan",
+      "question_en": "How steep is the world's steepest cog railway?",
+      "question_nl": "Hoe steil is de steilste tandradspoorlijn ter wereld?",
+      "answer": 48,
+      "unit": "procent",
+      "category": "Treinen",
+      "why_uncertain": "Tandwielen geven de trein grip waar gewone treinwielen zouden slippen.",
+      "source_url": "https://en.wikipedia.org/wiki/Pilatus_Railway",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "the steepest rack railway in the world, with a maximum gradient of 48% and an average gradient of 35%",
+      "explanation_en": "On the steepest stretch of Switzerland’s Pilatus Railway, the train climbs 48 metres for every 100 metres horizontally.",
+      "explanation_nl": "Op het steilste stuk van de Zwitserse Pilatusbahn stijgt de trein 48 meter per 100 meter horizontale afstand.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the steepest rack railway in the world, with a maximum gradient of 48% and an average gradient of 35%",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (48%). Afgekeurd: hellingspercentage is lastig te voelen (velen denken in graden, 100% = 45 graden) en de Pilatusbahn is een regionaal ding. Twijfel.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (48%). Afgekeurd: hellingspercentage is lastig te voelen (velen denken in graden, 100% = 45 graden) en de Pilatusbahn is een regionaal ding. Twijfel.",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "dart-kortere-omloop",
+      "question_en": "How much shorter did the asteroid’s orbit get after NASA hit it?",
+      "question_nl": "Hoeveel korter werd de omlooptijd van de planetoïde die NASA ramde?",
+      "answer": 32,
+      "unit": "minuten",
+      "category": "Ruimtevaart",
+      "why_uncertain": "Een klein ruimtevaartuig moest de baan van een veel zwaarder rotsblok veranderen.",
+      "source_url": "https://en.wikipedia.org/wiki/DART_(spacecraft)",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The collision shortened Dimorphos's orbit around Didymos by 32 minutes, greatly in excess of the pre-defined success threshold of 73 seconds.",
+      "explanation_en": "After NASA’s DART spacecraft hit it, Dimorphos circled the larger asteroid Didymos faster.",
+      "explanation_nl": "Na de botsing met NASA’s ruimtesonde DART draaide Dimorphos sneller om de grotere planetoïde Didymos.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The collision shortened Dimorphos's orbit around Didymos by 32 minutes",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (32 minuten). Afgekeurd: zonder de oorspronkelijke omlooptijd (ruim 11 uur) is het puur gokken, en het gaat om het maantje Dimorphos, niet de planetoïde zelf (vraag is vaag).",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (32 minuten). Afgekeurd: zonder de oorspronkelijke omlooptijd (ruim 11 uur) is het puur gokken, en het gaat om het maantje Dimorphos, niet de planetoïde zelf (vraag is vaag).",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "galaxy-wielen",
+      "question_en": "How many wheels does the giant C-5 Galaxy cargo plane have?",
+      "question_nl": "Hoeveel wielen heeft het enorme vrachtvliegtuig C-5 Galaxy?",
+      "answer": 28,
+      "unit": "wielen",
+      "category": "Luchtvaart",
+      "why_uncertain": "Het gewicht van de lading moet over de landingsbaan worden verdeeld.",
+      "source_url": "https://en.wikipedia.org/wiki/Lockheed_C-5_Galaxy",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Its high-flotation main landing gear provides 28 wheels to distribute the weight on paved or earth surfaces.",
+      "explanation_en": "The wheels spread the weight so the plane can land on unpaved runways too.",
+      "explanation_nl": "De vele wielen verdelen het gewicht zodat het toestel ook op onverharde banen kan landen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Its high-flotation main landing gear provides 28 wheels to distribute the weight",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (28). Afgekeurd: Amerikaans militair vrachtvliegtuig dat een Europeaan niet kent, typenummer zonder anker, puur gokken.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (28). Afgekeurd: Amerikaans militair vrachtvliegtuig dat een Europeaan niet kent, typenummer zonder anker, puur gokken.",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "venera-hitte",
+      "question_en": "How long did the longest-surviving lander on Venus keep working?",
+      "question_nl": "Hoe lang hield de langst werkende lander op Venus het uit?",
+      "answer": 127,
+      "unit": "minuten",
+      "category": "Ruimtevaart",
+      "why_uncertain": "De elektronica moest op een gloeiend heet oppervlak blijven werken.",
+      "source_url": "https://ntrs.nasa.gov/api/citations/20205007297/downloads/Venus%20Platform%20white%20paper%20-%20final%209-8-2020.pdf?attachment=true#page=2",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "the longest surviving asset (Venera 13) lasted only 127 minutes [2] before succumbing to the extreme temperature.",
+      "explanation_en": "Venera 13 worked for 127 minutes on the surface before the 457 °C heat shut it down; it was built to last about 32 minutes.",
+      "explanation_nl": "De Sovjetlander Venera 13 werkte 127 minuten op het oppervlak voor de hitte van 457 °C hem uitschakelde; hij was gebouwd voor ongeveer 32 minuten.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "the longest surviving asset (Venera 13) lasted only 127 minutes [2] before succumbing to the extreme temperature.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Brongetal 127 minuten in de NASA-paper (PDF geopend; Wikipedia Venera 13 zegt ook 127 min). Onbekende naam Venera 13 uit de vraag gehaald: nu de langst werkende lander op Venus, naam staat in de uitleg. Verrassend kort voor een hete planeet.",
+        "gekeurd_op": "2026-12-18",
+        "bron_gezien_via": "NASA-PDF uit source_url (127 minutes) en https://en.wikipedia.org/wiki/Venera_13",
+        "oud": {
+          "question_en": "How long did the Venera 13 probe survive on Venus?",
+          "question_nl": "Hoe lang hield de ruimtesonde Venera 13 het uit op Venus?"
+        }
+      }
+    },
+    {
+      "id": "belaz-laadvermogen",
+      "question_en": "How much cargo can the world's largest mining truck carry?",
+      "question_nl": "Hoeveel lading kan de grootste mijntruck ter wereld vervoeren?",
+      "answer": 450,
+      "unit": "ton",
+      "category": "Voertuigen",
+      "why_uncertain": "De laadbak van een mijntruck torent boven gewone vrachtwagens uit.",
+      "source_url": "https://en.wikipedia.org/wiki/BelAZ_75710",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The 75710 is claimed to carry a 450-tonne (440-long-ton; 500-short-ton) load.",
+      "explanation_en": "The BelAZ 75710 is claimed to carry 450 tonnes, more than its own empty weight of 360 tonnes.",
+      "explanation_nl": "De BelAZ 75710 kan meer vervoeren dan hij zelf leeg weegt, want zonder lading weegt hij 360 ton.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The 75710 is claimed to carry a 450-tonne (440-long-ton; 500-short-ton) load.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron: 450 ton, \"claimed\", en 360 ton leeggewicht. Typenummer BelAZ 75710 is onbekend: vervangen door \"de grootste mijntruck ter wereld\" (bron: world's largest haul truck, 2013). Verrassend getal naast een gewone vrachtwagen.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How much cargo can a BelAZ 75710 mining truck carry?",
+          "question_nl": "Hoeveel lading kan de mijntruck BelAZ 75710 vervoeren?"
+        }
+      }
+    },
+    {
+      "id": "deep-blue-stellingen",
+      "question_en": "How many chess positions could Deep Blue evaluate per second?",
+      "question_nl": "Hoeveel schaakstellingen kon Deep Blue per seconde beoordelen?",
+      "answer": 200,
+      "unit": "miljoen stellingen",
+      "category": "Computers",
+      "why_uncertain": "De computer kon bij elke mogelijke zet hele reeksen tegenzetten bekijken.",
+      "source_url": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "with its capability of evaluating 200 million positions per second",
+      "explanation_en": "In 1997 IBM’s chess computer beat world champion Garry Kasparov in a match.",
+      "explanation_nl": "In 1997 versloeg de schaakcomputer van IBM wereldkampioen Garri Kasparov in een match.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "with its capability of evaluating 200 million positions per second",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt. Afgekeurd: het antwoord is een orde-van-grootte-gok zonder aanknopingspunt en \"stellingen beoordelen\" is schaakjargon. Twijfel tussen 3 en afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt. Afgekeurd: het antwoord is een orde-van-grootte-gok zonder aanknopingspunt en \"stellingen beoordelen\" is schaakjargon. Twijfel tussen 3 en afkeuren.",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "nasa-rupsplaat",
+      "question_en": "How heavy is one track shoe on NASA’s rocket transporter?",
+      "question_nl": "Hoe zwaar is één plaat van een rupsband van NASA’s rakettransporter?",
+      "answer": 998,
+      "unit": "kilogram",
+      "category": "Voertuigen",
+      "why_uncertain": "Eén plaat draagt maar een klein deel van het gewicht van een raket.",
+      "source_url": "https://en.wikipedia.org/wiki/Crawler-transporter",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Each track has 57 shoes, and each shoe weighs 998 kg (2,200 lb)",
+      "explanation_en": "The transporter runs on eight tracks with 57 of these steel shoes apiece.",
+      "explanation_nl": "De transporter rijdt op acht rupsbanden met elk 57 van die stalen platen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Each track has 57 shoes, and each shoe weighs 998 kg (2,200 lb)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (998 kg). Afgekeurd: de rakettransporter en zijn \"rupsplaten\" zijn vakjargon en onbekend; speler heeft geen houvast.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (998 kg). Afgekeurd: de rakettransporter en zijn \"rupsplaten\" zijn vakjargon en onbekend; speler heeft geen houvast.",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "trein-recordsnelheid",
+      "question_en": "How fast did the fastest train ever travel with people on board?",
+      "question_nl": "Hoe hard reed de snelste trein ooit met mensen aan boord?",
+      "answer": 603,
+      "unit": "kilometer per uur",
+      "category": "Treinen",
+      "why_uncertain": "Een trein die boven de baan zweeft heeft geen last van rollende wielen.",
+      "source_url": "https://en.wikipedia.org/wiki/SCMaglev",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "holds the record for fastest crewed rail vehicle with a record speed of 603 km/h (375 mph).",
+      "explanation_en": "Magnets lifted Japan’s L0 above the test track during its record run.",
+      "explanation_nl": "De Japanse L0 zweefde tijdens de recordrit dankzij magneten boven de testbaan.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "holds the record for fastest crewed rail vehicle with a record speed of 603 km/h (375 mph)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (603 km/h). Afgekeurd: te veel snelheidsvragen in deze set en in de bank (Shanghai Maglev 431, TGV), en 603 ligt dicht bij wat spelers verwachten.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (603 km/h). Afgekeurd: te veel snelheidsvragen in deze set en in de bank (Shanghai Maglev 431, TGV), en 603 ligt dicht bij wat spelers verwachten.",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "bennu-monster",
+      "question_en": "How much material did NASA bring back to Earth from asteroid Bennu?",
+      "question_nl": "Hoeveel materiaal haalde NASA van de planetoïde Bennu naar de aarde?",
+      "answer": 122,
+      "unit": "gram",
+      "category": "Ruimtevaart",
+      "why_uncertain": "Een ruimtesonde moest het gruis in één keer opscheppen en veilig terugbrengen.",
+      "source_url": "https://en.wikipedia.org/wiki/OSIRIS-REx",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Following the successful collection of material (121.6 grams (4.29 oz))",
+      "explanation_en": "OSIRIS-REx sent back 121.6 grams of debris in a 46-kilogram capsule.",
+      "explanation_nl": "De sonde OSIRIS-REx stuurde 121,6 gram gruis terug in een capsule van 46 kilogram.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Following the successful collection of material (121.6 grams (4.29 oz))",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron 121,6 gram, afgerond op 122. Een hele planetoïde-missie voor een handvol gruis: de meeste spelers gokken kilo's. Goede verrassing.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "ibm-simon-gewicht",
+      "question_en": "How heavy was the first smartphone, the IBM Simon?",
+      "question_nl": "Hoe zwaar was de eerste smartphone, de IBM Simon?",
+      "answer": 510,
+      "unit": "gram",
+      "category": "Apparaten",
+      "why_uncertain": "Vroege mobieltjes hadden een flinke batterij en deze had ook een aanraakscherm.",
+      "source_url": "https://en.wikipedia.org/wiki/IBM_Simon",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Weight | 18 oz (510 g)",
+      "explanation_en": "The IBM Simon could already send emails and faxes in 1994.",
+      "explanation_nl": "De IBM Simon uit 1994 kon al e-mails en faxen versturen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Weight | 18 oz (510 g)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (infobox): 18 oz (510 g). Een halve kilo is verrassend zwaar naast een moderne telefoon; goed redeneerbaar. Geen dubbel.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "hudson-overlevenden",
+      "question_en": "How many people survived the emergency landing on the Hudson River?",
+      "question_nl": "Hoeveel mensen overleefden de noodlanding op de Hudson?",
+      "answer": 155,
+      "unit": "mensen",
+      "category": "Luchtvaart",
+      "why_uncertain": "Het aantal rijen in een passagiersvliegtuig helpt om de bezetting te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/US_Airways_Flight_1549",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "All 155 people on board survived and were rescued by nearby boats",
+      "explanation_en": "After geese knocked out both engines, the Airbus landed on the river and boats rescued everyone aboard.",
+      "explanation_nl": "Nadat ganzen beide motoren hadden uitgeschakeld, landde de Airbus op de rivier en redden boten alle inzittenden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "All 155 people on board survived and were rescued by nearby boats",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron: alle 155 inzittenden overleefden. Wereldberoemd verhaal (Sully), maar het getal zelf is makkelijk te raden uit de grootte van het vliegtuig. Plezier 3, net genoeg.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "laserdisc-diameter",
+      "question_en": "How wide was a standard LaserDisc for movies?",
+      "question_nl": "Hoe breed was een standaard LaserDisc voor films?",
+      "answer": 300,
+      "unit": "millimeter",
+      "category": "Apparaten",
+      "why_uncertain": "Een film op een glimmende schijf doet al snel aan een dvd denken.",
+      "source_url": "https://en.wikipedia.org/wiki/LaserDisc",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "A standard LaserDisc used for home video was 300 millimeters (11.8 in) in diameter, roughly the same size as a 12-inch (305 mm) phonograph record.",
+      "explanation_en": "A LaserDisc was almost the same size as a vinyl LP.",
+      "explanation_nl": "Een LaserDisc was bijna even groot als een vinylplaat voor een heel album.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "A standard LaserDisc used for home video was 300 millimeters (11.8 in) in diameter",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (300 mm). Afgekeurd: voor jonge spelers onbekend, schoolboekachtige afmeting zonder wauw.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (300 mm). Afgekeurd: voor jonge spelers onbekend, schoolboekachtige afmeting zonder wauw.",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "kanaal-hovercraft",
+      "question_en": "How many passengers fit on the largest English Channel hovercraft?",
+      "question_nl": "Hoeveel passagiers pasten in de grootste hovercraft op het Kanaal?",
+      "answer": 418,
+      "unit": "passagiers",
+      "category": "Voertuigen",
+      "why_uncertain": "Dit luchtkussenvoertuig nam naast reizigers ook een heel dek vol auto’s mee.",
+      "source_url": "https://en.wikipedia.org/wiki/SR.N4",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "increasing capacity to 418 passengers and 60 cars",
+      "explanation_en": "After the SR.N4 was stretched into the Mark III, it could also carry 60 cars.",
+      "explanation_nl": "Na de verlenging van de SR.N4 tot de Mark III konden er ook nog 60 auto’s mee.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "increasing capacity to 418 passengers and 60 cars",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (418, Mark III). Afgekeurd: erg Brits onderwerp en \"grootste hovercraft\" is dubbelzinnig (eerst 254 passagiers, later 418).",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (418, Mark III). Afgekeurd: erg Brits onderwerp en \"grootste hovercraft\" is dubbelzinnig (eerst 254 passagiers, later 418).",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "solar-impulse-cellen",
+      "question_en": "How many solar cells flew around the world on Solar Impulse 2?",
+      "question_nl": "Hoeveel zonnecellen vlogen met Solar Impulse 2 de wereld rond?",
+      "answer": 17248,
+      "unit": "zonnecellen",
+      "category": "Luchtvaart",
+      "why_uncertain": "De vleugels boden veel ruimte, maar elke cel moest ook licht genoeg zijn.",
+      "source_url": "https://en.wikipedia.org/wiki/Solar_Impulse",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "17,248 photovoltaic solar cells cover the top of the wings, fuselage and tailplane",
+      "explanation_en": "Solar Impulse 2 even had solar cells on its fuselage and tail.",
+      "explanation_nl": "Bij Solar Impulse 2 lagen er zelfs zonnecellen op de romp en de staart.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "17,248 photovoltaic solar cells cover the top of the wings, fuselage and tailplane",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (17.248, Solar Impulse 2). Afgekeurd: aantal zonnecellen is een gok zonder houvast, weinig wauw.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (17.248, Solar Impulse 2). Afgekeurd: aantal zonnecellen is een gok zonder houvast, weinig wauw.",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "blusvliegtuig-water",
+      "question_en": "How much water can a CL-415 firefighting plane scoop up in one pass?",
+      "question_nl": "Hoeveel water schept een blusvliegtuig van het type CL-415 per keer?",
+      "answer": 6137,
+      "unit": "liter",
+      "category": "Luchtvaart",
+      "why_uncertain": "Het blusvliegtuig moet met volle tanks meteen weer kunnen opstijgen.",
+      "source_url": "https://en.wikipedia.org/wiki/Canadair_CL-415",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "scoop 6,137 L (1,350 imp gal; 1,621 US gal) of water during a twelve-second 410-metre-long (1,350 ft) run",
+      "explanation_en": "The firefighting plane fills its tanks in twelve seconds as it skims the water.",
+      "explanation_nl": "Het blusvliegtuig vult zijn tanks in twaalf seconden terwijl het over het water glijdt.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "scoop 6,137 L (1,350 imp gal; 1,621 US gal) of water during a twelve-second 410-metre-long (1,350 ft) run",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (6.137 liter). Afgekeurd: onbekend typenummer CL-415 en een meetdetail (\"per keer\") in de vraag; speler heeft geen houvast.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (6.137 liter). Afgekeurd: onbekend typenummer CL-415 en een meetdetail (\"per keer\") in de vraag; speler heeft geen houvast.",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "auto-geluidsbarriere",
+      "question_en": "How fast did the fastest car ever go?",
+      "question_nl": "Hoe hard reed de snelste auto ooit?",
+      "answer": 1228,
+      "unit": "kilometer per uur",
+      "category": "Voertuigen",
+      "why_uncertain": "De snelheid van geluid in lucht geeft een ondergrens.",
+      "source_url": "https://en.wikipedia.org/wiki/ThrustSSC",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "when it achieved a speed of 1,228 km/h (763 mph) and it became the first and only land vehicle to officially break the sound barrier",
+      "explanation_en": "Andy Green broke the sound barrier in the jet-powered ThrustSSC in the Nevada desert in 1997.",
+      "explanation_nl": "Andy Green reed in 1997 met de straalauto ThrustSSC door de geluidsbarrière in de woestijn van Nevada.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Thrust SSC holds the world land speed record ... when it achieved a speed of 1,228 km/h (763 mph) and it became the first and only land vehicle to officially break the sound barrier",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Bron 1.228 km/h. Het woord \"geluidsbarrière\" gaf het antwoord weg (geluid is ~1.235 km/h, staat al in de bank). Nu \"de snelste auto ooit\": record, geen jaartal of naam nodig, grote verrassing naast een sportauto. Mijn sterkste vraag.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How fast did the first car to break the sound barrier go?",
+          "question_nl": "Hoe hard reed de eerste auto die de geluidsbarrière doorbrak?"
+        }
+      }
+    },
+    {
+      "id": "bagger-gewicht",
+      "question_en": "How heavy is the giant Bagger 288 excavator?",
+      "question_nl": "Hoe zwaar is de reusachtige graafmachine Bagger 288?",
+      "answer": 13500,
+      "unit": "ton",
+      "category": "Machines",
+      "why_uncertain": "De machine graaft in een open mijn en rijdt op meerdere rupsbanden.",
+      "source_url": "https://en.wikipedia.org/wiki/Bagger_288",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Weight | 13,500 t (29,800,000 lb)",
+      "explanation_en": "When the excavator moved to another mine, the 22-kilometre trip took three weeks.",
+      "explanation_nl": "Toen de graafmachine naar een andere mijn moest, duurde de rit van 22 kilometer drie weken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Weight | 13,500 t (29,800,000 lb)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron: 13.500 ton. Naam Bagger 288 krijgt het soortwoord \"reusachtige graafmachine\". Niet \"zwaarste ter wereld\" zeggen: Bagger 293 is zwaarder. Wauw-getal, redeneerbaar via de Eiffeltoren.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "spirit-contact",
+      "question_en": "How long did Mars rover Spirit stay in touch with Earth after landing?",
+      "question_nl": "Hoe lang bleef Marsrover Spirit na de landing in contact met de aarde?",
+      "answer": 2269,
+      "unit": "dagen",
+      "category": "Ruimtevaart",
+      "why_uncertain": "De zonnepanelen gingen veel langer mee dan NASA voor de missie had gepland.",
+      "source_url": "https://en.wikipedia.org/wiki/Spirit_(rover)",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Actual: 2,208 sols (2,269 days),",
+      "explanation_en": "From landing to the last signal, 2,269 Earth days passed on a mission planned for 90 Martian days.",
+      "explanation_nl": "Van de landing tot het laatste signaal verstreken 2.269 aardse dagen, terwijl NASA op 90 Marsdagen had gerekend.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Actual: 2,208 sols (2,269 days), landing to final contact",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (2.269 dagen). Afgekeurd: al veel Mars-rovervragen in de bank (Curiosity, Opportunity, Ingenuity) en \"laatste contact\" is vaag; antwoord in dagen is niet te voelen.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (2.269 dagen). Afgekeurd: al veel Mars-rovervragen in de bank (Curiosity, Opportunity, Ingenuity) en \"laatste contact\" is vaag; antwoord in dagen is niet te voelen.",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    },
+    {
+      "id": "mir-bemand",
+      "question_en": "For how many days in total was the Mir space station occupied?",
+      "question_nl": "Hoeveel dagen was ruimtestation Mir in totaal bewoond?",
+      "answer": 4592,
+      "unit": "dagen",
+      "category": "Ruimtevaart",
+      "why_uncertain": "Het ruimtestation bleef ook zonder bemanning rond de aarde draaien.",
+      "source_url": "https://en.wikipedia.org/wiki/Mir",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Days occupied | 4,592",
+      "explanation_en": "Mir spent 5,511 days orbiting Earth, with people aboard for 4,592 of them.",
+      "explanation_nl": "Van de 5.511 dagen dat Mir om de aarde draaide, waren er 4.592 met mensen aan boord.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Days occupied | 4,592",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (4.592, infobox). Afgekeurd: groot dagengetal zonder houvast, weinig wauw. Twijfel tussen 3 en afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (4.592, infobox). Afgekeurd: groot dagengetal zonder houvast, weinig wauw. Twijfel tussen 3 en afkeuren.",
+          "op": "2026-12-18T21:11:09Z"
+        }
+      }
+    }
+  ]
+}

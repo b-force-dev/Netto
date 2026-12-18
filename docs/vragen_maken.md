@@ -63,3 +63,20 @@ Keur elke vraag volgens `docs/keuring_handleiding.md`: bron openen en het getal 
 vraagregels controleren, plezier streng (twijfel tussen 3 en afkeuren = afkeuren), dubbel met de rest
 van de bank = afkeuren. Kleine zinsverbetering mag (`goedgekeurd_na_aanpassing`). Push terug met
 `git push origin HEAD:<branch>`. Meld: aantallen, redenen van afkeuren, de 3 sterkste, commit-hash.
+
+## Lessen uit de keuringen (18-12-2026)
+
+Zo vielen de meeste vragen af; vermijd ze vooraf:
+
+- **Bovengrens of bereik in de bron** ("up to 150", "between 5,000 and 7,000", "some 280 lb", "about 1,000"):
+  geen exact getal, dus afkeuren. Zoek een bron met één vast, gemeten getal.
+- **Ronde schattingen** (500 acteurs, 1.200 figuranten, 2.000 eitjes, 5.000 jaar): afkeuren.
+- **Omgerekend uit mijl/acre/pond** terwijl de bron geen metrisch getal geeft: liever niet; dan is het antwoord
+  een afronding die de speler niet kan raden.
+- **Regelboekmaten en spelaantallen** (puck, golfbal, Stratego 40, Boggle 16): weet je of niet, niet te schatten.
+- **"Hoeveel mensen werkten aan film X"**: saai en meestal rond. Kies liever een getal met een verhaal (Jaws:
+  159 opnamedagen in plaats van 55).
+- **Aantal inzittenden of deelnemers** waarbij de verrassing in "allemaal" zit en niet in het getal.
+- **Bekende onderwerpen met een "wauw"** scoorden het best: vleermuisbom (1.040), tuinstoel met ballonnen (42),
+  gier op vlieghoogte (11.300 meter), ijsbeer die 687 kilometer zwom, Schwarzenegger met 17 regels tekst.
+- Tekens: schrijf UTF-8 (é, ë, ï, ’), geen `?` in plaats van een accent.
