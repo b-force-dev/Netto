@@ -44,7 +44,7 @@
     all: [], puzzles: [], dailies: null, tab: 'vragen', mine: new Map(), cat: '', bak: 'alles', search: '',
     queue: [], index: 0, client: null, useDb: false, tags: new Set(), busy: false,
     view: localStorage.getItem(VIEW_KEY) === 'kaart' ? 'kaart' : 'lijst', sort: localStorage.getItem(SORT_KEY) === 'plezier' ? 'plezier' : '', offset: 0, frozen: null, pageSize: 25,
-    rowTags: new Map(), resend: [],
+    rowTags: new Map(), resend: [], overviewCat: '', randomKey: '',
   };
 
   // ---------- dagteller en streak ----------
@@ -165,8 +165,8 @@
         fileCache.set(f.name, { sha: f.sha, d });
       }
       const qs = Array.isArray(d) ? d : (d.questions || Object.values(d).find(Array.isArray) || []);
-      const theme = (!Array.isArray(d) && d.theme) || f.name.replace(/\.json$/, '').replace(/_/g, ' ');
-      if (!Array.isArray(d) && Array.isArray(d.puzzles)) puzzles.push(...d.puzzles.map(p => ({ ...p, theme, file: f.name })));
+      const theme = categoryFor(f.name);
+      if (Array.isArray(d.puzzles)) puzzles.push(...d.puzzles.map(p => ({ ...p, theme: d.theme || theme, file: f.name })));
       return qs.map(q => ({ ...q, file: f.name, theme, key: `${f.name.replace(/\.json$/, '')}/${q.id}` }));
     }));
     state.puzzles = puzzles;
@@ -365,64 +365,91 @@
     const i = keepKey ? state.queue.findIndex(q => q.key === keepKey) : -1;
     state.index = i >= 0 ? i : Math.min(state.index, Math.max(state.queue.length - 1, 0));
     renderNews();
-    renderCats();
     renderView(state.queue[state.index]?.key !== prevKey);
   }
 
   const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
 
-  // Een vrolijk plaatje per categorie (eerste trefwoord dat past).
-  const THEME_ICONS = [
-    ['aardrijkskunde', '🌍'], ['popmuziek', '🎤'], ['muziekinstrument', '🎻'], ['muziek, film', '🎭'], ['boeken', '📚'],
-    ['bouwwerken', '🏛️'], ['computers', '💻'], ['dagelijks', '🛒'], ['dieren', '🐾'], ['eten', '🍫'], ['feestdagen', '🎄'],
-    ['kerst', '🎄'], ['film', '📺'], ['geschiedenis', '📜'], ['kleding', '👕'], ['kunst', '🖼️'], ['lichaam', '🫀'],
-    ['wereldrecords', '🏆'], ['merken', '🏷️'], ['natuur', '🔬'], ['nieuws', '📰'], ['olympische', '🏅'], ['planten', '🌱'],
-    ['pretparken', '🎢'], ['ruimtevaart', '🚀'], ['schepen', '🚢'], ['school', '📎'], ['spellen', '🎲'], ['sport', '⚽'],
-    ['verkeer', '🚗'], ['weer', '🌊'], ['gebouwde', '⚙️'], ['huis', '🏠'],
+  // Alleen voor de indeling halen we reeksnummers weg. De sleutel blijft bestand/id.
+  const CATEGORIES = [
+    ['Aardrijkskunde', '🌍', ['aardrijkskunde_europa', 'aardrijkskunde_wereld', 'geografie']],
+    ['Dagelijks leven', '🛒', ['dagelijks_leven', 'huis_spullen', 'kleding', 'school_kantoor', 'gewone_dingen', 'economie_geld']],
+    ['Dieren', '🐾', ['dieren']],
+    ['Eten & drinken', '🍫', ['eten_drinken']],
+    ['Feestdagen', '🎄', ['feestdagen', 'kerst_winter']],
+    ['Gebouwen', '🏛️', ['bouwwerken', 'gebouwen_en_infrastructuur', 'pretparken_tunnels']],
+    ['Gemengd', '🧩', ['gemengd', 'overig', 'eten_lichaam_dieren', 'achter_de_schermen', 'dieren_eten', 'lichaam_uitvindingen',
+      'plekken_voorwerpen', 'sport_natuur', 'verhalen', 'verrassend']],
+    ['Geschiedenis', '📜', ['geschiedenis', 'geschiedenis_reizen']],
+    ['Kunst & cultuur', '🎭', ['boeken_taal', 'cultuur', 'film_tv_strips', 'kunst_geld', 'muziek_instrumenten', 'popcultuur',
+      'muziek', 'films_en_series', 'boeken_en_literatuur', 'taal', 'filosofie_psychologie_en_relig', 'kunst_en_cultuur', 'popmuziek']],
+    ['Lichaam', '🫀', ['lichaam', 'biologie_gezondheid']],
+    ['Natuur & wetenschap', '🌱', ['natuur_wetenschap', 'planten', 'weer_zee', 'scheikunde', 'wiskunde', 'milieu_en_duurzaamheid']],
+    ['Nieuws & politiek', '📰', ['nieuws', 'politiek_en_recht']],
+    ['Records', '🏆', ['mensenrecords', 'records_en_vergelijkingen']],
+    ['Ruimte', '🚀', ['ruimtevaart', 'sterrenkunde_ruimte']],
+    ['Spellen', '🎲', ['spellen_speelgoed', 'spellen_en_speelgoed']],
+    ['Sport', '⚽', ['sport', 'olympische_spelen_wk']],
+    ['Technologie', '💻', ['computers_games', 'merken_uitvindingen', 'technologie', 'wereld_techniek', 'landbouw_en_industrie']],
+    ['Vervoer', '🚗', ['vervoer', 'verkeer_vervoer', 'schepen_zeevaart']],
   ];
-  const themeIcon = t => (THEME_ICONS.find(([w]) => t.toLowerCase().includes(w)) || [, '•'])[1];
+  function categoryFor(file) {
+    const topic = file.replace(/\.json$/, '').replace(/^(oud_\d+|nieuw)_/, '')
+      .replace(/^nieuws_(?:week_)?\d+_\d+$/, 'nieuws').replace(/_\d+$/, '');
+    return CATEGORIES.find(([, , topics]) => topics.includes(topic))?.[0] || 'Gemengd';
+  }
+  const themeIcon = name => CATEGORIES.find(([label]) => label === name)?.[1] || '📋';
+  const usable = q => modelVerdict(q) === 'goedgekeurd' && !rejected(q);
+  const progress = t => `${fmt(t.done)} van ${fmt(t.usable)} · ${pct(t.done, t.usable)}%`;
+  function progressBar(t) {
+    const bar = el('span', 'bar');
+    const fill = el('i');
+    fill.style.width = `${pct(t.done, t.usable)}%`;
+    bar.append(fill);
+    return bar;
+  }
 
-  // Zijbalk: per categorie het aantal getoonde vragen en hoeveel procent een
-  // agent heeft goedgekeurd.
   function renderCats() {
+    const counts = () => ({ usable: 0, done: 0, shown: 0 });
     const themes = new Map();
-    const sum = { all: 0, ok: 0, shown: 0 };
-    let mineCount = 0, done = 0, todo = 0;
+    const sum = counts();
+    let mineCount = 0, todo = 0;
     for (const q of state.all) {
-      const t = themes.get(q.theme) || { all: 0, ok: 0, shown: 0 };
-      t.all++; sum.all++;
-      if (modelVerdict(q) === 'goedgekeurd') { t.ok++; sum.ok++; }
-      if (bakOk(q)) { t.shown++; sum.shown++; }
+      const t = themes.get(q.theme) || counts();
+      if (usable(q)) {
+        t.usable++; sum.usable++;
+        if (status(q) === 'klaar') { t.done++; sum.done++; }
+      }
+      if (matches(q) && bakOk(q)) { t.shown++; sum.shown++; }
       if (state.mine.has(q.key)) mineCount++;
-      if (!rejected(q)) { if (status(q) === 'klaar') done++; if (status(q) === 'todo' && !proposed(q)) todo++; }
+      if (bakOk(q, 'todo')) todo++;
       themes.set(q.theme, t);
     }
-    $('totalLabel').textContent = 'Goedgekeurd door agents';
-    $('totalPct').textContent = fmt(sum.ok);
-    $('totalFill').style.width = `${pct(sum.ok, sum.all)}%`;
-    // In dezelfde balk, donkerder: wat jij al definitief hebt gemaakt.
-    $('doneFill').style.width = `${pct(done, sum.all)}%`;
-    const txt = $('totalText');
-    txt.textContent = `${pct(sum.ok, sum.all)}% van ${fmt(sum.all)} vragen · `;
-    txt.append(el('span', 'done-dot', `✅ ${fmt(done)} definitief`), ` · 👀 ${fmt(todo)} nog te bekijken · 👤 ${mineCount} door jou bekeken`);
+    $('totalPct').textContent = progress(sum);
+    $('totalFill').style.width = `${pct(sum.done, sum.usable)}%`;
+    $('totalText').textContent = `👀 ${fmt(todo)} nog te bekijken · 👤 ${fmt(mineCount)} door jou bekeken`;
 
-    const row = (name, label, t) => {
-      const b = el('button', state.cat === name ? 'on' : '');
+    const overview = state.view === 'overzicht';
+    const active = overview ? state.overviewCat : state.cat;
+    const row = (name, t) => {
+      const b = el('button', active === name ? 'on' : '');
       b.type = 'button';
-      b.title = `${t.ok} van ${t.all} goedgekeurd door een agent`;
-      const bar = el('div', 'bar');
-      const fill = el('i');
-      fill.style.width = `${pct(t.ok, t.all)}%`;
-      bar.append(fill);
-      b.append(el('span', 'cat-name', `${name ? themeIcon(name) : '📋'} ${label}`), el('span', 'pct', `${t.shown} · ${pct(t.ok, t.all)}%`), bar);
-      b.onclick = () => { state.cat = state.cat === name ? '' : name; state.index = 0; state.offset = 0; state.frozen = null; rebuild(); };
+      b.title = `${t.done} van ${t.usable} bruikbare vragen door jou definitief gemaakt (${pct(t.done, t.usable)}%)`;
+      const count = overview ? t.usable : t.shown;
+      b.append(el('span', 'cat-name', `${themeIcon(name)} ${name || 'Alle categorieën'}`),
+        el('span', 'pct', `${count} · ${pct(t.done, t.usable)}%`), progressBar(t));
+      b.onclick = () => {
+        const next = active === name ? '' : name;
+        if (overview) return openOverview(next);
+        state.cat = next; state.index = 0; state.offset = 0; state.frozen = null; rebuild();
+      };
       const li = el('li');
       li.append(b);
       return li;
     };
-    $('cats').replaceChildren(row('', 'Alle categorieën', sum),
-      ...[...themes].sort((a, b) => a[0].localeCompare(b[0], 'nl'))
-        .map(([name, t]) => row(name, name[0].toUpperCase() + name.slice(1), t)));
+    const sorted = [...themes].sort(([a], [b]) => a.localeCompare(b, 'nl'));
+    $('cats').replaceChildren(row('', sum), ...sorted.map(([name, t]) => row(name, t)));
+    return sorted;
   }
 
   // ---------- tonen ----------
@@ -437,9 +464,80 @@
     return e;
   }
 
+  // Het overzicht staat los van de zoekterm, filters en positie in de keurlijst.
+  function openOverview(category = '', randomKey = '') {
+    state.overviewCat = category;
+    state.randomKey = randomKey;
+    renderView();
+    $('overviewTitle').focus({ preventScroll: true });
+    $('overview').scrollIntoView({ block: 'start' });
+  }
+
+  function quizCard(q) {
+    const card = el('button', 'quiz-card');
+    card.type = 'button';
+    const label = status(q) === 'klaar' ? STATUS_NAMES.klaar : inFinal(q) ? STATUS_NAMES.herkeur : 'Open';
+    const answer = el('span', 'quiz-answer', `${fmtAns(q)} ${q.unit || ''}`.trim());
+    const prompt = el('span', 'quiz-prompt', 'Toon antwoord');
+    answer.hidden = true;
+    card.setAttribute('aria-expanded', 'false');
+    card.append(el('span', 'muted', label), el('strong', '', q.question_nl), prompt, answer);
+    card.onclick = () => {
+      answer.hidden = !answer.hidden;
+      prompt.hidden = !answer.hidden;
+      card.setAttribute('aria-expanded', String(!answer.hidden));
+    };
+    return card;
+  }
+
+  function renderOverview(themes) {
+    const grid = $('overviewGrid');
+    const cat = state.overviewCat;
+    const ready = state.all.filter(q => status(q) === 'klaar');
+    const random = ready.find(q => q.key === state.randomKey);
+    $('randomQuestion').disabled = !ready.length;
+    $('randomQuestion').onclick = () => {
+      const pool = ready.length > 1 ? ready.filter(q => q !== random) : ready;
+      openOverview('', pool[Math.floor(Math.random() * pool.length)].key);
+    };
+    $('overviewBack').hidden = !cat && !random;
+    const name = random?.theme || cat;
+    $('overviewTitle').textContent = name ? `${themeIcon(name)} ${name}` : 'Categorieën';
+    grid.classList.toggle('questions', !!name);
+    grid.classList.toggle('single', !!random);
+    if (name) {
+      const questions = random ? [random] : state.all.filter(q => q.theme === cat && usable(q));
+      $('overviewHint').textContent = questions.length ? 'Raad het antwoord en tik op de kaart om het te zien.' : 'Nog geen bruikbare vragen in deze categorie.';
+      grid.replaceChildren(...questions.map(quizCard));
+      return;
+    }
+    $('overviewHint').textContent = 'Per categorie zie je hoeveel bruikbare vragen je definitief maakte.' +
+      (ready.length ? '' : ' Maak eerst een vraag definitief om te kunnen dobbelen.');
+    grid.replaceChildren(...themes.map(([name, t]) => {
+      const tile = el('button', 'category-tile');
+      tile.type = 'button';
+      tile.append(el('span', 'tile-icon', themeIcon(name)), el('strong', '', name),
+        el('span', 'muted', `${t.done} van ${t.usable} definitief`), progressBar(t));
+      tile.onclick = () => openOverview(name);
+      return tile;
+    }));
+  }
+
   function renderView(animate = true) {
-    document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === state.view));
+    const themes = renderCats();
+    const overview = state.view === 'overzicht';
+    $('tabVragen').classList.toggle('overview-mode', overview);
+    $('overview').hidden = !overview;
+    document.querySelectorAll('#viewSeg button').forEach(b => {
+      b.classList.toggle('on', b.dataset.v === state.view);
+      b.setAttribute('aria-pressed', String(b.dataset.v === state.view));
+    });
     $('keys').hidden = state.view !== 'kaart';
+    if (overview) {
+      $('empty').hidden = $('card').hidden = $('list').hidden = true;
+      renderOverview(themes);
+      return;
+    }
     const empty = !state.queue.length;
     $('empty').hidden = !empty;
     if (empty) {
@@ -732,7 +830,7 @@
     state.rowTags.delete(q.key);
     toast(on ? '🤔 Twijfel: Claude kijkt ernaar' : 'Twijfel weg');
     // Kaart: de vraag blijft staan, zodat je er nog een oordeel bij kunt geven.
-    if (state.view === 'kaart') { render(false); renderNews(); return; }
+    if (state.view === 'kaart') { render(false); renderNews(); renderCats(); return; }
     rebuild();
   }
 
@@ -804,7 +902,9 @@
     else return null;
     if (m && entry && m.oordeel === entry.oordeel && (m.opmerking || '') === opmerking
       && (m.labels || []).join() === labels.join()) return null;
-    return persist(q.key, entry);
+    const error = await persist(q.key, entry);
+    if (state.view === 'kaart') renderCats();
+    return error;
   }
 
   function openCard(key) {
@@ -1122,10 +1222,12 @@
     $('dWhen').onchange = renderDailies;
     let t;
     $('search').oninput = e => { clearTimeout(t); t = setTimeout(() => { state.search = e.target.value.trim().toLowerCase(); reset(); }, 150); };
+    $('overviewBack').onclick = () => openOverview();
     $('viewSeg').onclick = e => {
       const b = e.target.closest('button');
       if (!b || b.dataset.v === state.view) return;
       state.view = b.dataset.v;
+      if (state.view === 'overzicht') return openOverview();
       localStorage.setItem(VIEW_KEY, state.view);
       if (state.view === 'lijst') { state.offset = Math.floor(state.index / state.pageSize) * state.pageSize; state.frozen = null; }
       renderView();
@@ -1187,7 +1289,7 @@
         return;
       }
       const key = e.key.toLowerCase();
-      if (state.tab !== 'vragen') return;
+      if (state.tab !== 'vragen' || state.view === 'overzicht') return;
       if (e.key === '/') { e.preventDefault(); $('search').focus(); return; }
       if (state.view !== 'kaart') {
         if (e.key === 'ArrowRight' && !$('pgNext').disabled) $('pgNext').click();
