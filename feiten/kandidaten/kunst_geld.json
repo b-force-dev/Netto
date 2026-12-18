@@ -588,7 +588,7 @@
       "explanation_en": "The Mauritshuis, which holds the largest collection of Vermeer paintings, acknowledges 36 known works by the artist.",
       "explanation_nl": "Het Mauritshuis, dat de grootste collectie Vermeer-schilderijen bezit, erkent 36 bekende werken van de kunstenaar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "We know of only 36 paintings by him.",
         "bron_geopend": true,
         "plezier": 4,
@@ -606,7 +606,18 @@
           "oordeel": "goed",
           "tekst": "Simpel en goed.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many paintings are known by Johannes Vermeer?",

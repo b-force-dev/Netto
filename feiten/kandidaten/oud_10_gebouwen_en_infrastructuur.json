@@ -239,7 +239,7 @@
       "explanation_nl": "Vier kanten van 91 treden, plus het platform bovenop, maakt 365: één trede voor elke dag van het jaar.",
       "explanation_en": "Four sides of 91 steps, plus the platform on top, makes 365: one step for each day of the year.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "approximately 91 steps",
         "bron_geopend": true,
         "plezier": 4,
@@ -269,14 +269,21 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: ik zou zin korter en stippellijn wel peak",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:06:27Z",
-        "aanpassing": "Zin korter; stippellijn bij 'El Castillo'."
+        "aanpassing": "Zin korter; stippellijn bij 'El Castillo'.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel treden telt elke zijde van de Mayapiramide El Castillo in Mexico?",
@@ -519,7 +526,7 @@
       "explanation_nl": "Vanaf de bovenkant van het voetstuk zijn het 162 treden naar de kroon. (nps.gov)",
       "explanation_en": "There are 162 steps from the top of the pedestal to the crown. (nps.gov)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "162 steps from the top of the pedestal",
         "bron_geopend": true,
         "plezier": 4,
@@ -544,7 +551,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel traptreden leiden van de bovenkant van de sokkel van het Vrijheidsbeeld naar de kroon?",

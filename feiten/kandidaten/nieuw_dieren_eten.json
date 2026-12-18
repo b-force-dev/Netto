@@ -191,14 +191,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "JA SURE is dit goed denk je?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:06:27Z",
-        "aanpassing": "Zin simpeler."
+        "aanpassing": "Zin simpeler.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Welk percentage van zijn gewicht moet een zeeotter dagelijks eten?",

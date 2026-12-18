@@ -273,9 +273,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T19:08:14Z"
-        }
+          "tekst": "Wereldberoemde plek; nu met een stippellijn.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: kken ik niet",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: kken ik niet",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe hoog boven zeeniveau ligt de Incastad Machu Picchu?",
@@ -286,7 +298,8 @@
         "nl": "Op hoeveel meter boven zeeniveau ligt de Inca-stad Machu Picchu?",
         "en": "At how many metres above sea level is the Inca city of Machu Picchu?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "k2-hoogte",

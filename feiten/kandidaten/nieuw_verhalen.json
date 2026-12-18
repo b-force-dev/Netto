@@ -639,7 +639,7 @@
       "explanation_en": "The cargo included 7,200 each of four animals – ducks, frogs, turtles and beavers. Some washed up in Alaska.",
       "explanation_nl": "Het waren 7.200 eendjes, 7.200 kikkers, 7.200 schildpadden en 7.200 bevers. Een deel spoelde aan in Alaska.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "When 28,800 bath toys fell off a cargo ship in the Pacific 20 years ago",
         "bron_geopend": true,
         "plezier": 4,
@@ -658,12 +658,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "sporry ken ik niet?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel plastic baddiertjes vielen in 1992 van een vrachtschip in de Stille Oceaan?",

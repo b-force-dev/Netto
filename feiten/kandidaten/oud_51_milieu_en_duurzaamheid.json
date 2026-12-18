@@ -65,7 +65,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "68.7",
         "bron_geopend": true,
         "plezier": 4,
@@ -89,7 +89,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De USGS rekent ook eeuwige sneeuw mee en komt uit op 68,7 procent. (usgs.gov)",
       "explanation_en": "The USGS includes permanent snow and puts the total at 68.7%. (usgs.gov)",

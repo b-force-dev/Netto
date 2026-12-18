@@ -339,7 +339,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Victoria amazonica has very large leaves ..., up to 3 m (10 ft) in diameter",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Het reuzenblad is een aansprekend record; gekozen als beste weetje over deze plant.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -355,7 +355,18 @@
           "oordeel": "goed",
           "tekst": "Simpel en goed.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter breed kan een blad van de reuzenwaterlelie worden?",
@@ -726,7 +737,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The major acceleration started in 1634 and then dramatically collapsed in February 1637.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De bron noemt het instortingsjaar duidelijk; een degelijk historisch getal, al is het minder verrassend.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -748,14 +759,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: misschien stippellijn? en misschien alleen nl of meer uitleg wel kort houden idk",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:06:27Z",
-        "aanpassing": "Zin korter; stippellijn bij 'tulpomanie'."
+        "aanpassing": "Zin korter; stippellijn bij 'tulpomanie'.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "In welk jaar stortte de tulpenmarkt in tijdens de tulpomanie?",

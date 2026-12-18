@@ -339,14 +339,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: het is eigenlijk wel peak maar kan hij iets korte rof duidelijker of niet?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:06:27Z",
-        "aanpassing": "Zin korter; 'alle filmbeeldjes samen' staat in de uitleg."
+        "aanpassing": "Zin korter; 'alle filmbeeldjes samen' staat in de uitleg.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel vlekken op de honden tel je in alle filmbeeldjes van Disney’s originele 101 Dalmatiërs samen?",

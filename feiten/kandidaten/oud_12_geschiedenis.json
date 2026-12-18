@@ -500,9 +500,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Simpel en goed.",
-          "op": "2026-12-18T19:08:14Z"
-        }
+          "tekst": "De Mayflower bracht in 1620 de Pelgrimsvaders naar Amerika. Er staat nu een stippellijn bij.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "jaj wat is mayflower nou",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "jaj wat is mayflower nou",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "explanation_nl": "In 1620 bracht de Mayflower 66 dagen op zee door. (plimoth.org)",
       "explanation_en": "The Mayflower spent 66 days at sea in 1620. (plimoth.org)",
@@ -865,7 +877,7 @@
         "oude_waarschuwing": "was 338000, grof afgerond terwijl de bron het exacte getal geeft"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Evacuation of 338,226 soldiers",
         "bron_geopend": true,
         "plezier": 4,
@@ -887,7 +899,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "De geallieerden evacueerden 338.226 soldaten uit Duinkerke. (en.wikipedia.org)",
       "explanation_en": "The Allies evacuated 338,226 soldiers from Dunkirk. (en.wikipedia.org)",

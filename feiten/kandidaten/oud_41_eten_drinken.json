@@ -132,7 +132,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "the Big Mac has 580 kcal",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Duidelijke vraag. Porties verschillen per land.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -156,13 +156,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "wrm like in de vs",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T19:06:27Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "explanation_nl": "Dit is de Amerikaanse Big Mac. In Europa heeft hij iets minder calorieën.",
       "explanation_en": "This is the American Big Mac. In Europe it has slightly fewer calories.",

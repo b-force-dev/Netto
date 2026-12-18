@@ -35,15 +35,15 @@
     },
     {
       "id": "oud-nr664",
-      "question_en": "How long can a saltwater crocodile grow?",
-      "question_nl": "Hoe lang kan een zoutwaterkrokodil worden?",
-      "answer": 6,
-      "unit": "meter",
+      "question_en": "How long was the longest saltwater crocodile ever measured?",
+      "question_nl": "Hoe lang was de langste zoutwaterkrokodil ooit gemeten?",
+      "answer": 617,
+      "unit": "centimeter",
       "category": "Dieren",
       "why_uncertain": "Mannetjes worden veel groter dan vrouwtjes.",
-      "source_url": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
-      "checked_on": "2026-12-16",
-      "evidence_nl": "Grote mannetjes halen 6 meter en komen zelden boven 6,3 meter.",
+      "source_url": "https://en.wikipedia.org/wiki/Lolong",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: Lolong was 6,17 m (20 ft 3 in) lang, door Guinness erkend als de langste krokodil in gevangenschap ooit gemeten.",
       "herkomst": {
         "catalog_id": "text-4ef70e74ba4fa0f6",
         "plekken": [
@@ -54,7 +54,7 @@
       },
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "a length of 6 m (20 ft)",
+        "brongetal": "6.17 m (20 ft 3 in)",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
@@ -71,15 +71,15 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "Record in plaats van 'kan worden'; antwoord 617 cm (was 6 m).",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Ja, het klopt: grote mannetjes worden 6 meter. De langste ooit gemeten (Lolong, Filipijnen) was 6,17 meter.",
-          "op": "2026-12-18T19:06:27Z",
+          "tekst": "Gedaan: nu het record, 617 cm (Lolong). Antwoord en bron zijn aangepast.",
+          "op": "2026-12-18T19:18:56Z",
           "voor": {
             "oordeel": "goed",
-            "opmerking": "na 6 idk klopt dit?",
+            "opmerking": "🤔 twijfel: verander naar 617 langste zou ik doen",
             "labels": []
           }
         },
@@ -89,18 +89,19 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "na 6 idk klopt dit?",
+          "opmerking": "🤔 twijfel: verander naar 617 langste zou ik doen",
           "op": "2026-12-18",
           "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:18:56Z"
       },
-      "explanation_nl": "Grote mannetjes worden 6 meter. De langste ooit gemeten was Lolong uit de Filipijnen: 6,17 meter.",
-      "explanation_en": "Large males reach 6 metres. The longest ever measured was Lolong from the Philippines: 6.17 metres.",
+      "explanation_nl": "Dat was Lolong, gevangen in 2011 op de Filipijnen. Gewone grote mannetjes worden zo'n 5 meter.",
+      "explanation_en": "That was Lolong, caught in the Philippines in 2011. Ordinary large males reach about 5 metres.",
       "vorige_vraag": {
-        "nl": "Hoe lang kan een groot mannetje van de zoutwaterkrokodil worden?",
-        "en": "How long can a large male saltwater crocodile grow?",
-        "herschreven_op": "2026-12-18T18:49:35Z"
+        "nl": "Hoe lang kan een zoutwaterkrokodil worden?",
+        "en": "How long can a saltwater crocodile grow?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
       },
       "vorige_vraag_2": {
         "nl": "Hoeveel meter lang kan een grote mannelijke zoutwaterkrokodil worden?",
@@ -586,11 +587,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:06:27Z"
       },
       "explanation_nl": "SeaWorld noemt voor een volwassen mannetje zo’n 220 kg. (seaworld.org)",

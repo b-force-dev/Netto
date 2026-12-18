@@ -969,7 +969,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Length: 245 m (803 ft 10 in)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Getal staat in de specificaties op de pagina.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -983,15 +983,32 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Simpel en goed.",
-          "op": "2026-12-18T19:08:14Z"
-        }
+          "tekst": "Stippellijn toegevoegd.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "komt me bekend voor maar wist niet misschien stipppellijn",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "komt me bekend voor maar wist niet misschien stipppellijn",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe lang was de Hindenburg, in meter?",
         "en": "How long was the Hindenburg airship, in metres?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "hindenburg-gas",
@@ -1073,7 +1090,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel passagiers en bemanningsleden waren er aan boord van de Titanic?",
@@ -1283,8 +1311,8 @@
     },
     {
       "id": "an225-mtow",
-      "question_en": "How heavy could the heaviest aircraft ever be at take-off?",
-      "question_nl": "Hoe zwaar mocht het zwaarste vliegtuig ooit zijn bij het opstijgen?",
+      "question_en": "How heavy was the heaviest aircraft ever when fully loaded?",
+      "question_nl": "Hoe zwaar was het zwaarste vliegtuig ooit, volgeladen?",
       "answer": 640,
       "unit": "ton",
       "category": "Transport",
@@ -1295,7 +1323,7 @@
       "explanation_en": "That was the Antonov An-225, a Ukrainian cargo plane with six engines. It was destroyed in the war in 2022.",
       "explanation_nl": "Dat was de Antonov An-225, een Oekraïens vrachtvliegtuig met zes motoren. Hij werd in 2022 in de oorlog verwoest.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "maximum takeoff weight of 640 tonnes; Max takeoff weight: 640,000 kg",
         "bron_geopend": true,
         "plezier": 4,
@@ -1312,18 +1340,35 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Het vliegtuigtype verduidelijkt en de eenheid weggelaten.",
+        "aanpassing": "'Mocht zijn bij het opstijgen' wordt 'volgeladen'.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T19:08:14Z"
-        }
+          "tekst": "Simpeler: 'volgeladen' zegt hetzelfde als het maximale gewicht bij het opstijgen.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: ik zou anders fomruleren missch hoe zwaar idk maar aj",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: ik zou anders fomruleren missch hoe zwaar idk maar aj",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:18:56Z"
       },
       "vorige_vraag": {
-        "nl": "Wat was het maximale startgewicht van het vrachtvliegtuig Antonov An-225?",
-        "en": "What was the maximum take-off weight of the Antonov An-225 cargo plane?",
-        "herschreven_op": "2026-12-18T19:08:14Z"
+        "nl": "Hoe zwaar mocht het zwaarste vliegtuig ooit zijn bij het opstijgen?",
+        "en": "How heavy could the heaviest aircraft ever be at take-off?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
       },
       "vorige_vraag_2": {
         "nl": "Wat was het maximale startgewicht van de Antonov An-225, in ton?",
@@ -2514,7 +2559,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 16 veren.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It has 16 feathers with each feather 62 to 70 mm in length",
         "bron_geopend": true,
         "plezier": 4,
@@ -2532,7 +2577,18 @@
           "oordeel": "goed",
           "tekst": "Simpel en goed.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -2762,7 +2818,18 @@
           "oordeel": "goed",
           "tekst": "Simpel en goed.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoe hoog is het London Eye, in meter?",
@@ -2802,8 +2869,8 @@
     },
     {
       "id": "londoneye-capsules",
-      "question_en": "How many passenger capsules does the London Eye have?",
-      "question_nl": "Hoeveel passagierscapsules heeft het London Eye?",
+      "question_en": "How many capsules does the London Eye have?",
+      "question_nl": "Hoeveel cabines heeft het London Eye?",
       "answer": 32,
       "unit": "capsules",
       "category": "Bouwwerken",
@@ -2828,10 +2895,34 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Simpel en goed.",
-          "op": "2026-12-18T19:08:14Z"
-        }
-      }
+          "tekst": "'Cabines' is een gewoner woord. Stippellijn bij London Eye.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:18:56Z",
+        "aanpassing": "'Passagierscapsules' wordt 'cabines'; stippellijn bij 'London Eye'."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel passagierscapsules heeft het London Eye?",
+        "en": "How many passenger capsules does the London Eye have?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
+      },
+      "uitleg_of_foto": true
     }
   ],
   "puzzles": [

@@ -299,8 +299,8 @@
     },
     {
       "id": "ruimte-saturnv-hoogte",
-      "question_en": "How tall was the Saturn V, the rocket of the Moon missions?",
-      "question_nl": "Hoe hoog was de Saturn V, de raket van de maanreizen?",
+      "question_en": "How tall was the rocket that took people to the Moon?",
+      "question_nl": "Hoe hoog was de raket die mensen naar de maan bracht?",
       "answer": 111,
       "unit": "m",
       "category": "Raketten",
@@ -308,8 +308,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Saturn_V",
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Height 111 m (363 ft)\".",
-      "explanation_en": "De Saturn V bracht twaalf Apollo-bemanningen naar de ruimte tussen 1967 en 1973.",
-      "explanation_nl": "De Saturn V bracht twaalf Apollo-bemanningen naar de ruimte tussen 1967 en 1973.",
+      "explanation_en": "That was the Saturn V, with the Apollo spacecraft on top. It was taller than the Statue of Liberty including its pedestal.",
+      "explanation_nl": "Dat was de Saturn V, met het Apollo-ruimteschip erop. Hij was hoger dan het Vrijheidsbeeld met voetstuk.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "With the Apollo spacecraft on top, the Saturn V stood 363 ft (111 m) tall, and, ignoring the fins, had a diameter of 33 ft (10 m) at its base.",
@@ -324,18 +324,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De raket met Apollo erbovenop expliciet benoemd.",
+        "aanpassing": "Vraag over 'de maanraket'; de naam Saturn V staat in de uitleg.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T19:08:14Z"
-        }
+          "tekst": "Anders geformuleerd: de raket naar de maan is het haakje, de naam Saturn V staat in de uitleg.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: weet ik eige niet anders formulerne",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: weet ik eige niet anders formulerne",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:18:56Z"
       },
       "vorige_vraag": {
-        "nl": "Hoe hoog was de Saturn V-raket met het Apollo-ruimtevaartuig erop?",
-        "en": "How tall was the Saturn V rocket with the Apollo spacecraft on top?",
-        "herschreven_op": "2026-12-18T19:08:14Z"
+        "nl": "Hoe hoog was de Saturn V, de raket van de maanreizen?",
+        "en": "How tall was the Saturn V, the rocket of the Moon missions?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
       },
       "vorige_vraag_2": {
         "nl": "Hoe hoog is de Saturn V raket, in meter?",
@@ -671,8 +684,8 @@
     },
     {
       "id": "ruimte-mars-jaar",
-      "question_en": "How many of our days does a year on Mars last?",
-      "question_nl": "Hoeveel van onze dagen duurt een jaar op Mars?",
+      "question_en": "How many Earth days does a year on Mars last?",
+      "question_nl": "Hoeveel aardse dagen duurt een jaar op Mars?",
       "answer": 687,
       "unit": "dagen",
       "category": "Planeten",
@@ -699,28 +712,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "'Aardedagen' is weg. 'Van onze dagen' zegt hetzelfde, maar gewoner.",
-          "op": "2026-12-18T19:06:27Z",
+          "tekst": "Gedaan: 'aardse dagen'.",
+          "op": "2026-12-18T19:18:56Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel: beetje raar geformuleerd van aardedagen we haddent och ook ja hij sie gienlijk wel leuk maar doe anders gevragad",
+            "opmerking": "doe maar aardse dagen",
             "labels": []
           }
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: beetje raar geformuleerd van aardedagen we haddent och ook ja hij sie gienlijk wel leuk maar doe anders gevragad",
+          "opmerking": "doe maar aardse dagen",
           "op": "2026-12-18",
           "stap": "fix"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T19:06:27Z",
-        "aanpassing": "'Aardedagen' vervangen door 'van onze dagen'."
+        "aangepast_op": "2026-12-18T19:18:56Z",
+        "aanpassing": "'Van onze dagen' wordt 'aardse dagen'."
       },
       "vorige_vraag": {
-        "nl": "Hoeveel Aardedagen duurt één jaar op Mars?",
-        "en": "How many Earth days does one year on Mars last?",
-        "herschreven_op": "2026-12-18T19:06:27Z"
+        "nl": "Hoeveel van onze dagen duurt een jaar op Mars?",
+        "en": "How many of our days does a year on Mars last?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
       }
     },
     {

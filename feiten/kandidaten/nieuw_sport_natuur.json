@@ -424,11 +424,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter sneeuw viel er in de sneeuwrijkste twaalf maanden ooit gemeten op één plek?",
@@ -517,7 +517,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel dagen duurde de langste tropische cycloon ooit gemeten?",
@@ -661,10 +672,10 @@
       "explanation_en": "Darwin's bark spider in Madagascar stretches a thread from one riverbank to the other and hangs its web from it.",
       "explanation_nl": "Darwins schorsspin in Madagaskar spant een draad van de ene rivieroever naar de andere en hangt daar haar web aan.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "spanning up to 25 m",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "De twee oevers maken de overspanning goed voorstelbaar. De bron noemt een maximum.",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -683,14 +694,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "wrm over een web niet gwn in totaal",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:06:27Z",
-        "aanpassing": "Gewoon het record; de rivier staat in de uitleg."
+        "aanpassing": "Gewoon het record; de rivier staat in de uitleg.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe ver kan een spin haar web over een rivier spannen?",
@@ -782,15 +797,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T19:08:14Z"
-        }
+          "tekst": "Ja, stippellijn toegevoegd.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: stippellijn ofn iet?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: stippellijn ofn iet?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer reed de Marswagen Opportunity in zijn veertien jaar op Mars?",
         "en": "How many kilometres did NASA’s Opportunity rover drive in its 14 years on Mars?",
         "herschreven_op": "2026-12-18T19:08:14Z"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "perseverance-passenger-names",

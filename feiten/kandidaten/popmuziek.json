@@ -173,7 +173,7 @@
       "explanation_en": "Only seven countries took part in the first Eurovision Song Contest in 1956.",
       "explanation_nl": "Aan het eerste Eurovisiesongfestival in 1956 deden slechts zeven landen mee.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Broadcasters from seven countries participated in the inaugural edition of the contest, and the first winner was the host country Switzerland, with the song \"Refrain\" performed by Lys Assia.",
         "bron_geopend": true,
         "plezier": 4,
@@ -191,7 +191,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel landen deden mee aan het eerste Eurovisiesongfestival in 1956?",
@@ -213,7 +224,7 @@
       "explanation_en": "Bohemian Rhapsody lasts 5 minutes and 55 seconds, which is 355 seconds.",
       "explanation_nl": "Bohemian Rhapsody duurt 5 minuten en 55 seconden, dat is 355 seconden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "When the band wanted to release the single in 1975, various executives suggested to them that due to its length of 5 minutes and 55 seconds, it was too long and would never be a hit.",
         "bron_geopend": true,
         "plezier": 4,
@@ -232,7 +243,18 @@
           "oordeel": "goed",
           "tekst": "Simpel en goed.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel seconden duurt het nummer Bohemian Rhapsody van Queen?",
@@ -388,7 +410,7 @@
       "explanation_en": "Thriller spent 37 non-consecutive weeks at number one on the US Billboard album chart.",
       "explanation_nl": "Thriller stond 37 niet-opeenvolgende weken op nummer 1 in de Amerikaanse Billboard-albumlijst.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Thriller was Jackson's first number-one album on the Billboard Top LPs & Tape chart and topped the chart record 37 non-consecutive weeks.",
         "bron_geopend": true,
         "plezier": 4,
@@ -406,7 +428,18 @@
           "oordeel": "goed",
           "tekst": "Simpel en goed.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many non-consecutive weeks did Thriller top the US Billboard album chart?",

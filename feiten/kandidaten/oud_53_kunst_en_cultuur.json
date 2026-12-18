@@ -655,7 +655,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "12.5 tonnes",
         "bron_geopend": true,
         "plezier": 4,
@@ -680,7 +680,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg. Stippellijn toegevoegd.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Het gebruikelijke gewicht van een moai is 12,5 ton, oftewel 12.500 kilogram. (Wikipedia)",
       "explanation_en": "A typical moai weighs 12.5 metric tonnes, or 12,500 kilograms. (Wikipedia)",

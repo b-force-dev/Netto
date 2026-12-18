@@ -445,7 +445,7 @@
       "explanation_en": "A hexagon at the centre of each medal holds 18 grams of iron from the tower. The gold medal weighs 529 grams in all.",
       "explanation_nl": "Midden in elke medaille zit een zeshoek met 18 gram ijzer van de toren. De gouden medaille weegt in totaal 529 gram.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "18g of iron from the Eiffel Tower",
         "bron_geopend": false,
         "bron_gezien_via": "zoekresultaten: olympics.com, NPR, paris.fr (olympics.com-pagina zelf gaf time-out)",
@@ -465,12 +465,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: wrm van parijs 2024 zegt niet heel veel im not sure",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram ijzer van de Eiffeltoren zit er in elke olympische medaille van Parijs 2024?",
@@ -574,14 +578,21 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "dit ken ik nite misschien stippellijn en korter /duidelijekr",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:06:27Z",
-        "aanpassing": "Zin korter; stippellijn bij 'Alcatraz'."
+        "aanpassing": "Zin korter; stippellijn bij 'Alcatraz'.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Voor hoeveel gevangenen was er plaats in de federale gevangenis op Alcatraz?",
@@ -604,7 +615,7 @@
       "explanation_en": "The laboratory in Houston recorded 21.55 kg of samples. The astronauts spent just over two and a half hours outside the lunar module.",
       "explanation_nl": "Het laboratorium in Houston noteerde 21,55 kilo aan monsters. De astronauten waren iets meer dan tweeënhalf uur buiten de maanlander.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the collected samples totaled 47.51 pounds (21.55 kg)",
         "bron_geopend": true,
         "plezier": 4,
@@ -615,7 +626,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilo maanstenen en maangrond verzamelden de astronauten van Apollo 11?",

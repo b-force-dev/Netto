@@ -872,7 +872,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "ISO 838: hartafstand van de gaten \"80 ± 0.5 mm\" (gatdiameter 6 mm), volgens het voorbeeld van de norm (via zoekresultaat). Wikipedia (Hole punch) noemt de norm ook.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "- distance between centres of holes : 80 + 0,5 mm",
         "bron_geopend": true,
         "plezier": 4,
@@ -890,7 +890,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_en": "Measured from centre to centre. It is the same everywhere in the world, so every binder fits.",
       "explanation_nl": "Gemeten van midden tot midden. Het is overal ter wereld hetzelfde, zodat alle ordners passen.",

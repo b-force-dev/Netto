@@ -251,7 +251,18 @@
           "oordeel": "goed",
           "tekst": "Simpel en goed.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Een standaard Jenga-toren begint met 54 houten blokken. (Wikipedia)",
       "explanation_en": "A standard Jenga tower starts with 54 wooden blocks. (Wikipedia)"

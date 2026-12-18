@@ -1096,8 +1096,8 @@
     },
     {
       "id": "oud-nr244",
-      "question_en": "How many towers are in the design for Barcelona's Sagrada Família?",
-      "question_nl": "Hoeveel torens telt het ontwerp van de Sagrada Família in Barcelona?",
+      "question_en": "How many towers will the Sagrada Família have?",
+      "question_nl": "Hoeveel torens krijgt de Sagrada Família?",
       "answer": 18,
       "unit": "torens",
       "category": "Gebouwen en infrastructuur",
@@ -1138,10 +1138,30 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Simpel en goed.",
-          "op": "2026-12-18T19:08:14Z"
-        }
-      }
+          "tekst": "'In Barcelona' is weg; dat staat in de stippellijn.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: opzich wel leuk maar in barcelona misschien weg of niet?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: opzich wel leuk maar in barcelona misschien weg of niet?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:18:56Z",
+        "aanpassing": "'In Barcelona' en 'telt het ontwerp' weggehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel torens telt het ontwerp van de Sagrada Família in Barcelona?",
+        "en": "How many towers are in the design for Barcelona's Sagrada Família?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr778",
@@ -1241,7 +1261,7 @@
       "explanation_nl": "Er waren tachtig ingangen op straatniveau, waarvan 76 voor gewone bezoekers. (Wikipedia)",
       "explanation_en": "There were eighty ground-level entrances, including 76 for ordinary spectators. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "eighty entrances at ground level",
         "bron_geopend": true,
         "plezier": 4,
@@ -1264,7 +1284,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel ingangen had het Colosseum in totaal op straatniveau?",

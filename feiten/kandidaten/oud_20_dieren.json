@@ -478,7 +478,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "a top speed of 74.1 km/h",
         "bron_geopend": true,
         "plezier": 4,
@@ -503,7 +503,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Bij een leeuw werd 74,1 km/u gemeten, afgerond 74 km/u. (en.wikipedia.org)",
       "explanation_en": "A lion was recorded at 74.1 km/h, which rounds to 74 km/h. (en.wikipedia.org)",

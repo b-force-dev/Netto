@@ -437,8 +437,8 @@
       "source_url": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/",
       "checked_on": "2026-12-13",
       "evidence_nl": "UK Parliament (Facts and figures: Big Ben and Elizabeth Tower): \"281 steps to the clock faces and 334 steps to the Belfry where Big Ben, the Great Bell, hangs.\"",
-      "explanation_en": "Another 65 steps lead to the Ayrton Light above the belfry.",
-      "explanation_nl": "Nog eens 65 treden leiden naar het Ayrton Light boven de belfort.",
+      "explanation_en": "Big Ben is the name of the great bell at the top; the tower itself is the Elizabeth Tower. It is 281 steps to the clock faces.",
+      "explanation_nl": "Big Ben is de naam van de grote klok bovenin; de toren zelf heet Elizabeth Tower. Tot de wijzerplaten zijn het 281 treden.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "281 steps to the clock faces and 334 steps to the Belfry where Big Ben, the Great Bell, hangs.",
@@ -458,9 +458,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T19:08:14Z"
-        }
+          "tekst": "Het klopt wel: Big Ben is eigenlijk de naam van de grote klok bovenin, de toren heet Elizabeth Tower. Tot de klok zijn het 334 treden. Dat staat nu ook in de uitleg.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wacht idt klotp toch niet of hoe werk tdat? t",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: wacht idt klotp toch niet of hoe werk tdat? t",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower in Londen naar de klokkenkamer waar Big Ben hangt?",

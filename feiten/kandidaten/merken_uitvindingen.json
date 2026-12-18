@@ -49,7 +49,7 @@
       "explanation_en": "Playmobil figures are 7.5 cm tall, built to a 1:24 scale.",
       "explanation_nl": "Playmobil-poppetjes zijn 7,5 cm hoog en horen bij een schaal van 1:24.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The signature Playmobil toy is a 7.5 cm (3.0 in) tall (1:24 scale) human figure with a smiling face.",
         "bron_geopend": true,
         "plezier": 4,
@@ -68,7 +68,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe groot is een klassiek Playmobil-poppetje?",
@@ -165,10 +176,23 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Simpel en goed.",
-          "op": "2026-12-18T19:08:14Z"
-        }
-      }
+          "tekst": "Stippellijn toegevoegd. 'Grootste uitvinder' zet ik er niet in: tegenwoordig hebben sommige uitvinders veel meer patenten.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: misschien stippellijn en grootste uitivnder ofzo isd at zo?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: misschien stippellijn en grootste uitivnder ofzo isd at zo?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "piano-zwarte-toetsen",

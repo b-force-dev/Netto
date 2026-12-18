@@ -63,7 +63,7 @@
       "explanation_en": "The 236 episodes ran for ten seasons; the reunion special shown later is counted separately from the series episodes.",
       "explanation_nl": "De 236 afleveringen liepen over tien seizoenen; de reüniespecial van later telt apart van de serieafleveringen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "No. of episodes 236 (+ 1 special)",
         "bron_geopend": true,
         "plezier": 4,
@@ -81,7 +81,18 @@
           "oordeel": "goed",
           "tekst": "Simpel en goed.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

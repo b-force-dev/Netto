@@ -73,7 +73,7 @@
       "explanation_en": "The page gives the distance as 6,900 km in one place and 6,980 km in another, which is why this question asks for the days.",
       "explanation_nl": "De pagina noemt de afstand op één plek 6.900 km en op een andere 6.980 km; daarom wordt hier naar de dagen gevraagd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "sailed the raft for 101 days over 6,900 km (4,300 miles); verderop: a distance of around 6,980 km (4,340 mi; 3,770 nmi) in 101 days",
         "bron_geopend": true,
         "plezier": 4,
@@ -92,7 +92,18 @@
           "oordeel": "goed",
           "tekst": "Simpel en goed. Stippellijn toegevoegd.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel dagen deed het Kon-Tiki-vlot over de Grote Oceaan?",
@@ -570,9 +581,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T19:08:14Z"
-        }
+          "tekst": "Stippellijn toegevoegd.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: stippellijn?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: stippellijn?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe lang is de Grote Sfinx van Gizeh van voorpoten tot staart?",
@@ -585,7 +608,8 @@
         "herschreven_op": "2026-12-17"
       },
       "explanation_nl": "Gemeten van de voorpoten tot de staart.",
-      "explanation_en": "Measured from the front paws to the tail."
+      "explanation_en": "Measured from the front paws to the tail.",
+      "uitleg_of_foto": true
     },
     {
       "id": "trans-siberian-time-zones",
@@ -2349,10 +2373,23 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Simpel en goed.",
-          "op": "2026-12-18T19:08:14Z"
-        }
-      }
+          "tekst": "Wereldberoemd paleis in China; voor wie het niet kent staat er nu een stippellijn bij.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: ken ik eig niet",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: ken ik eig niet",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "nauru-area-km2",

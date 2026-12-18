@@ -214,12 +214,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "is dit niet erg nederlands of?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       }
     },
     {
@@ -834,13 +838,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "voor mannen of gwn in helemaal?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T19:06:27Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hoog ligt het wereldrecord hoogspringen voor mannen?",
@@ -893,13 +901,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: voor mannen of vor yk alle mensen? ik zou korter doen",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T19:06:27Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe ver is het wereldrecord verspringen voor mannen?",
@@ -1739,7 +1751,7 @@
       "explanation_en": "The source counts 108 double stitches, which is 216 individual stitches.",
       "explanation_nl": "De bron telt 108 dubbele steken; dat zijn 216 losse steken.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "There are 108 stitches on a regulation baseball; verderop: There are 108 double stitches on a baseball, or 216 individual stitches",
         "bron_geopend": true,
         "plezier": 3,
@@ -1762,7 +1774,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel dubbele steken houden een honkbal bij elkaar?",

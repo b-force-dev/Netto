@@ -463,9 +463,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T19:08:14Z"
-        }
+          "tekst": "De beroemdste vioolbouwer ooit; nu met een stippellijn.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wie is dat",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: wie is dat",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel instrumenten maakte vioolbouwer Antonio Stradivari?",
@@ -476,7 +488,8 @@
         "nl": "Hoeveel instrumenten maakte Antonio Stradivari?",
         "en": "How many instruments did Antonio Stradivari make?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "tsar-bell-kg",
@@ -766,7 +779,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'a private dinner with 36 banquet tables, where 270 people attended, and tickets cost $5'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "270 people attended the event, which lasted 15 minutes; a private dinner with 36 banquet tables, where 270 people attended",
         "bron_geopend": true,
         "plezier": 4,
@@ -784,7 +797,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel mensen waren er bij het allereerste Oscardiner in 1929?",
@@ -1202,7 +1226,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'known for her 66 detective novels and 14 short-story collections'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "known for her 66 detective novels and 14 short-story collections",
         "bron_geopend": true,
         "plezier": 4,
@@ -1220,7 +1244,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel detectiveromans schreef Agatha Christie tussen 1920 en haar dood in 1976?",
@@ -2218,9 +2253,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T19:08:14Z"
-        }
+          "tekst": "Ja, goeie: wereldberoemd schilderij, en weinig mensen weten hoe groot het is. Nu met een stippellijn.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: goeie?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: goeie?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe breed is de muurschildering Het Laatste Avondmaal van Da Vinci?",
@@ -2236,7 +2283,8 @@
         "en": "How wide is Leonardo da Vinci's wall painting The Last Supper in Milan, in centimetres?",
         "nl": "Hoe breed is de muurschildering Het Laatste Avondmaal van Leonardo da Vinci in Milaan, in centimeter?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "school-of-athens-width-cm",
@@ -2397,9 +2445,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Simpel en goed.",
-          "op": "2026-12-18T19:08:14Z"
-        }
+          "tekst": "Wereldberoemd stuk in het British Museum; nu met een stippellijn.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ik ken steen van rosetta neit",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "ik ken steen van rosetta neit",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe zwaar is de Steen van Rosetta, in kilogram?",
@@ -2415,7 +2475,8 @@
         "en": "How heavy is the Rosetta Stone in the British Museum, in kilograms?",
         "nl": "Hoe zwaar is de Steen van Rosetta in het British Museum, in kilogram?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "faberge-imperial-eggs",

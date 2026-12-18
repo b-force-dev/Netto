@@ -87,10 +87,23 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Simpel en goed.",
-          "op": "2026-12-18T19:08:14Z"
-        }
-      }
+          "tekst": "Ik zou hem houden: het getal verrast. Nu met een stippellijn.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: not sure",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: not sure",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "charles-bridge-statues",

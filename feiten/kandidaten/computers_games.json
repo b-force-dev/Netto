@@ -58,13 +58,28 @@
           "oordeel": "goed",
           "tekst": "Simpel en goed.",
           "op": "2026-12-18T19:08:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram weegt de originele Game Boy?",
         "en": "How much does the original Game Boy weigh, in grams?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "gameboy-camera-hoogte",
@@ -567,14 +582,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "ja isi dat goed wrm like in de alleerseerst epokemon spellen sorry geen expert",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:06:27Z",
-        "aanpassing": "'Pokémon-soorten' en 'allereerste' simpeler gemaakt."
+        "aanpassing": "'Pokémon-soorten' en 'allereerste' simpeler gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel Pokémon-soorten zaten er in de allereerste Pokémon-spellen?",
