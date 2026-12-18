@@ -449,8 +449,8 @@
     },
     {
       "id": "rubik-god",
-      "question_en": "With perfect play, how many moves does the hardest Rubik's Cube position take to solve?",
-      "question_nl": "Hoeveel zetten kost de kortste oplossing van een Rubiks kubus in het lastigste geval?",
+      "question_en": "In how many moves can any Rubik's Cube be solved?",
+      "question_nl": "In hoeveel zetten kun je elke Rubiks kubus oplossen?",
       "answer": 20,
       "unit": "zetten",
       "category": "Spellen",
@@ -458,8 +458,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Rubik's_Cube",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"God's number for Rubik's Cube is 20. This means that all initial configurations can be solved in 20 moves or less, and some (in fact millions) require 20.\"",
-      "explanation_en": "A half turn counts as one move. Some positions really need all 20.",
-      "explanation_nl": "Een halve draai telt als één zet. Sommige standen hebben echt alle 20 zetten nodig.",
+      "explanation_en": "With perfect moves every position can be solved in at most 20, and some positions really need all 20. A half turn counts as one move.",
+      "explanation_nl": "Met de beste zetten lukt elke stand in hoogstens 20 zetten, en sommige standen hebben er echt 20 nodig. Een halve draai telt als één zet.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "proved that the so-called \"God's number\" for Rubik's Cube is 20. This means that all initial configurations can be solved in 20 moves or less",
@@ -474,7 +474,7 @@
           "reden_b": "Dat twintig zetten altijd volstaan verbaast me."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Duidelijk gemaakt dat de kortste oplossing in het moeilijkste geval telt.",
+        "aanpassing": "korter, op verzoek van de eigenaar (blijft definitief)",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
@@ -521,11 +521,17 @@
         }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel zetten kost de kortste oplossing van een Rubiks kubus in het lastigste geval?",
+        "en": "With perfect play, how many moves does the hardest Rubik's Cube position take to solve?",
+        "herschreven_op": "2026-12-18T20:47:01Z",
+        "op_verzoek_eigenaar": true
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel zetten zijn altijd genoeg om elke Rubiks kubus op te lossen?",
         "en": "How many moves are always enough to solve any Rubik's Cube?",
         "herschreven_op": "2026-12-17"
       },
-      "vorige_vraag_2": {
+      "vorige_vraag_3": {
         "en": "How many moves are always enough to solve any scrambled Rubik's Cube, if you solve it in the best possible way?",
         "nl": "Hoeveel zetten zijn bij slim oplossen altijd genoeg voor elke door elkaar gedraaide Rubiks kubus?",
         "herschreven_op": "2026-12-13"
@@ -915,7 +921,7 @@
       "question_en": "What is the high jump world record?",
       "question_nl": "Wat is het wereldrecord hoogspringen?",
       "answer": 245,
-      "unit": "cm",
+      "unit": "centimeter",
       "category": "Sport",
       "why_uncertain": "Het record ligt boven de meeste mensen hun hoofd; de precieze hoogte is lastig te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/High_jump",
@@ -1006,7 +1012,7 @@
       "question_en": "What is the long jump world record?",
       "question_nl": "Wat is het wereldrecord verspringen?",
       "answer": 895,
-      "unit": "cm",
+      "unit": "centimeter",
       "category": "Sport",
       "why_uncertain": "Bijna negen meter ver springen is te groot om je goed bij voor te stellen.",
       "source_url": "https://en.wikipedia.org/wiki/Long_jump",
@@ -1866,7 +1872,7 @@
       "question_en": "How wide is a gymnastics balance beam?",
       "question_nl": "Hoe breed is een turnbalk?",
       "answer": 10,
-      "unit": "cm",
+      "unit": "centimeter",
       "category": "Sport",
       "why_uncertain": "Turners lopen er salto's op; de balk is smaller dan je denkt.",
       "source_url": "https://en.wikipedia.org/wiki/Balance_beam",
@@ -1994,7 +2000,7 @@
       "question_en": "How many grams does the FIFA World Cup trophy weigh?",
       "question_nl": "Hoeveel gram weegt de wereldbeker van het WK voetbal?",
       "answer": 6175,
-      "unit": "g",
+      "unit": "gram",
       "category": "Sport",
       "why_uncertain": "De beker wordt hoog gehouden alsof hij licht is; het gewicht is een verrassing.",
       "source_url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_Trophy",
@@ -2101,7 +2107,7 @@
       "question_en": "How long is a men's Olympic barbell, in centimetres?",
       "question_nl": "Hoe lang is een olympische halterstang voor mannen, in centimeter?",
       "answer": 220,
-      "unit": "cm",
+      "unit": "centimeter",
       "category": "Sport",
       "why_uncertain": "De stang lijkt op beeld erg lang, maar de echte lengte weet je niet zomaar.",
       "source_url": "https://en.wikipedia.org/wiki/Barbell",
@@ -2265,7 +2271,7 @@
       "question_en": "How far did the winning car travel in the 2010 24 Hours of Le Mans?",
       "question_nl": "Hoe ver reed de winnende auto tijdens de 24 uur van Le Mans in 2010?",
       "answer": 5410,
-      "unit": "km",
+      "unit": "kilometer",
       "category": "Sport",
       "why_uncertain": "Een etmaal racen is onvoorstelbaar ver; het totaal is moeilijk te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/24_Hours_of_Le_Mans",
@@ -2489,7 +2495,7 @@
       "question_en": "What was the combined length of the six stages of the first Tour de France?",
       "question_nl": "Hoe lang waren de zes etappes van de eerste Tour de France samen?",
       "answer": 2428,
-      "unit": "km",
+      "unit": "kilometer",
       "category": "Sport",
       "why_uncertain": "Het waren zes etappes in negentien dagen; de totale lengte is een schaal die je alleen kunt schatten.",
       "source_url": "https://en.wikipedia.org/wiki/1903_Tour_de_France",

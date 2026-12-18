@@ -70,6 +70,8 @@ python tools/puzzel_kandidaten.py --json uit.json   alles, om zelf te filteren
 python tools/puzzel_kandidaten.py --controleer      toets claude_voorstel.json
 ```
 
+Een voorstel kan een definitieve puzzel vervangen met `"vervangt": "<oude sleutel>"` (bijvoorbeeld om een dubbel feit weg te halen). Keurt de eigenaar het goed, dan gaat de oude puzzel naar 👎 Afgekeurd.
+
 Een goed voorstel: één bekend getal als houvast (pianotoetsen, Mandela, de cheeta), twee
 verrassende schattingen, drie heel verschillende werelden, een verhouding waarbij het verband
 echt helpt, en over de hele reeks ongeveer evenveel +, −, × en ÷. Geen vragen die alleen

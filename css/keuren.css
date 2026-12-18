@@ -503,6 +503,7 @@ kbd {
 .pz-sum i { font-style: normal; color: var(--accent); padding: 0 2px; }
 .pz-score { cursor: help; }
 .pz-claude { margin: 0 0 6px; font-size: 13px; line-height: 1.4; color: #3b4a8c; background: #eef1fb; border-radius: 8px; padding: 6px 9px; }
+.pz-swapnote { margin: 0 0 6px; font-size: 13px; line-height: 1.4; color: var(--doubt); background: #fff4e0; border-radius: 8px; padding: 6px 9px; }
 .pz-reason { margin: 2px 0 6px; font-size: 13px; color: var(--af); }
 .p-row { display: flex; align-items: stretch; border-top: 1px solid var(--line); }
 .p-question { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 9px 4px; background: none; border: none; text-align: left; font-size: 14px; line-height: 1.35; border-radius: 8px; }

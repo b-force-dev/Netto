@@ -3,6 +3,12 @@
  "uitleg": "Puzzels die Claude voordraagt. De eigenaar beslist in de Vragenbank (Puzzels → 🤖 Claude stelt voor).",
  "puzzels": [
   {
+   "sleutel": "puzzel:planten/victoria_leaf|÷|geschiedenis_reizen/montgolfier-flight-minutes|nieuw_gewone_dingen/kangoeroe-sprong",
+   "som": "300 ÷ 25 = 12",
+   "vervangt": "puzzel:planten/victoria_leaf|÷|geschiedenis_reizen/montgolfier-flight-minutes|oud_30_biologie_gezondheid/oud-nr120",
+   "waarom": "Ribben kwamen twee keer voor (24 ribben en 12 paar ribben). Hier springt de rode reuzenkangoeroe 12 meter in plaats van de ribparen."
+  },
+  {
    "sleutel": "puzzel:dieren/dier-002|+|planten/coco_de_mer_seed|oud_28_muziek/oud-nr398",
    "som": "63 + 25 = 88",
    "waarom": "88 pianotoetsen is het bekende anker; hond drachtig en het zwaarste zaad zijn schattingen."
