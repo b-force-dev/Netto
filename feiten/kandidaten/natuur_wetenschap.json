@@ -1858,15 +1858,15 @@
       "id": "hubble_altitude",
       "question_en": "How many kilometers above Earth does the Hubble Space Telescope orbit?",
       "question_nl": "Hoeveel kilometer boven de aarde vliegt de Hubble-ruimtetelescoop?",
-      "answer": 540,
+      "answer": 480,
       "unit": "kilometer",
       "category": "ruimte",
-      "why_uncertain": "Ongeveer 540 kilometer; de baan verandert licht.",
-      "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
-      "checked_on": "2026-12-12",
+      "why_uncertain": "Hubble zakt langzaam: bij de lancering in 1990 vloog hij nog op zo'n 610 kilometer.",
+      "source_url": "https://hst-docs.stsci.edu/hstos",
+      "checked_on": "2026-12-18",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "approximately 540 kilometers",
+        "brongetal": "480 km (STScI, 2026)",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal staat letterlijk op de pagina.",
@@ -1902,7 +1902,10 @@
           "reden_b": ""
         }
       },
-      "uitleg_of_foto": true
+      "uitleg_of_foto": true,
+      "evidence_nl": "STScI (HST Overview and Status): Hubble werkt nu op een hoogte van 480 km.",
+      "explanation_nl": "Hubble zakt elk jaar een stukje. Bij de lancering in 1990 vloog hij nog op zo'n 610 kilometer.",
+      "explanation_en": "Hubble sinks a little every year. When it was launched in 1990, it flew at about 610 kilometres."
     },
     {
       "id": "gps_altitude",
