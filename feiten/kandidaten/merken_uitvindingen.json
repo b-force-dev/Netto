@@ -37,8 +37,8 @@
     },
     {
       "id": "playmobil-hoogte",
-      "question_en": "How tall is a classic Playmobil figure?",
-      "question_nl": "Hoe groot is een klassiek Playmobil-poppetje?",
+      "question_en": "How tall is a Playmobil figure?",
+      "question_nl": "Hoe groot is een Playmobil-poppetje?",
       "answer": 75,
       "unit": "mm",
       "category": "speelgoed",
@@ -49,7 +49,7 @@
       "explanation_en": "Playmobil figures are 7.5 cm tall, built to a 1:24 scale.",
       "explanation_nl": "Playmobil-poppetjes zijn 7,5 cm hoog en horen bij een schaal van 1:24.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The signature Playmobil toy is a 7.5 cm (3.0 in) tall (1:24 scale) human figure with a smiling face.",
         "bron_geopend": true,
         "plezier": 4,
@@ -62,9 +62,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
+        "nl": "Hoe groot is een klassiek Playmobil-poppetje?",
+        "en": "How tall is a classic Playmobil figure?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel millimeter is een klassiek Playmobil-poppetje hoog?",
         "en": "How many millimetres tall is a classic Playmobil figure?",
         "herschreven_op": "2026-12-17"
@@ -150,8 +172,55 @@
           "reden_a": "Duizend idee?n op naam maakt indruk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
-      }
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn toegevoegd. 'Grootste uitvinder' zet ik er niet in: tegenwoordig hebben sommige uitvinders veel meer patenten.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: misschien stippellijn en grootste uitivnder ofzo isd at zo?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: misschien stippellijn en grootste uitivnder ofzo isd at zo?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "spelers": {
+          "gem": 3,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Edison kent iedereen, vast honderden patenten."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Edison had loads of patents. A thousand, roughly."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Edison was prolific; five hundred patents, maybe?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Over a thousand patents."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Famous patent count"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "piano-zwarte-toetsen",
@@ -186,6 +255,45 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
           "op": "2026-12-18T10:48:28Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 4.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Zwarte toetsen, ergens rond de veertig denk ik."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Thirty-six black keys, my piano teacher drilled that into me."
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Piano keys, I think 36 black ones. Not thrilling."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Thirty-six black keys; I play a little piano."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Seven octaves plus one"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -683,7 +791,7 @@
       "explanation_en": "The classic 32-panel ball has 12 pentagons and 20 hexagons.",
       "explanation_nl": "De klassieke bal met 32 panelen heeft 12 vijfhoeken en 20 zeshoeken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The 32-panel ball design was joined by balls with different number of panels, as few as 4.",
         "bron_geopend": true,
         "plezier": 4,
@@ -701,7 +809,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Te bekend of te klein getal, weinig te schatten). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

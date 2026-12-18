@@ -83,8 +83,8 @@
     },
     {
       "id": "oud-nr20",
-      "question_en": "How many metres high is the CN Tower?",
-      "question_nl": "Hoeveel meter hoog is de CN Tower?",
+      "question_en": "How tall is the CN Tower?",
+      "question_nl": "Hoe hoog is de CN Tower?",
       "answer": 553,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -107,7 +107,7 @@
       "explanation_nl": "De CN Tower in Toronto is 553,3 meter hoog. (Wikipedia)",
       "explanation_en": "Toronto's CN Tower stands 553.3 metres tall. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "553.3-metre-high",
         "bron_geopend": true,
         "plezier": 3,
@@ -124,9 +124,25 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Droge maat of specificatie, weinig plezier). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
-        }
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is de CN Tower?",
+        "en": "How many metres high is the CN Tower?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -200,8 +216,8 @@
     },
     {
       "id": "oud-nr813",
-      "question_en": "How many steps are on each side of the Maya pyramid El Castillo in Mexico?",
-      "question_nl": "Hoeveel treden telt elke zijde van de Mayapiramide El Castillo in Mexico?",
+      "question_en": "How many steps are on each side of El Castillo?",
+      "question_nl": "Hoeveel treden heeft elke kant van El Castillo?",
       "answer": 91,
       "unit": "treden",
       "category": "Gebouwen en infrastructuur",
@@ -220,10 +236,10 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "Aan elke zijde liggen naar schatting 91 treden. (Wikipedia)",
-      "explanation_en": "Each side has an estimated 91 steps. (Wikipedia)",
+      "explanation_nl": "Vier kanten van 91 treden, plus het platform bovenop, maakt 365: één trede voor elke dag van het jaar.",
+      "explanation_en": "Four sides of 91 steps, plus the platform on top, makes 365: one step for each day of the year.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "approximately 91 steps",
         "bron_geopend": true,
         "plezier": 4,
@@ -244,10 +260,65 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Korter, met een stippellijn. In de uitleg staat waarom het getal zo mooi is: alle treden samen zijn de dagen van een jaar.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: ik zou zin korter en stippellijn wel peak",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Zin korter; stippellijn bij 'El Castillo'.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 1.4,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Klinkt als een Mexicaanse piramide, van treden heb ik geen idee."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Pyramid steps, ninety-odd per side I'd guess."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "No idea. Maybe sixty steps on each side?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Ninety-one steps, one for each day? Something like that."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Which El Castillo?"
+            }
+          },
+          "op": "2026-12-18"
         }
-      }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel treden telt elke zijde van de Mayapiramide El Castillo in Mexico?",
+        "en": "How many steps are on each side of the Maya pyramid El Castillo in Mexico?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr248",
@@ -292,8 +363,8 @@
     },
     {
       "id": "oud-nr782",
-      "question_en": "How many kilometres of the Channel Tunnel run beneath the sea?",
-      "question_nl": "Hoeveel kilometer van de Kanaaltunnel ligt onder zee?",
+      "question_en": "How far does the Channel Tunnel run under the sea?",
+      "question_nl": "Hoe ver loopt de Kanaaltunnel onder de zee door?",
       "answer": 38,
       "unit": "kilometer",
       "category": "Gebouwen en infrastructuur",
@@ -314,10 +385,10 @@
       "explanation_nl": "Van het traject ligt 37,9 km onder zee. (Wikipedia)",
       "explanation_en": "The undersea section measures 37.9 km. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "37.9 km (23.5 mi) under the sea",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -331,7 +402,67 @@
           "reden_a": "Ik schat de tijd onder water.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "misschien gwn effe duidelijk maken van engelsand tot frankrijk fozo",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Tunnel naar Engeland, vijftig kilometer lijkt me goed."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Channel Tunnel under the sea, forty km or so."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Under the sea, forty kilometres I'd guess."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Fifty kilometres under the sea."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Excluding land sections"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "uitleg_of_foto": true,
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer van de Kanaaltunnel ligt onder zee?",
+        "en": "How many kilometres of the Channel Tunnel run beneath the sea?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
       }
     },
     {
@@ -431,8 +562,8 @@
     },
     {
       "id": "oud-nr247",
-      "question_en": "How many steps lead from the top of the Statue of Liberty's pedestal to the crown?",
-      "question_nl": "Hoeveel traptreden leiden van de bovenkant van de sokkel van het Vrijheidsbeeld naar de kroon?",
+      "question_en": "How many steps does the spiral staircase inside the Statue of Liberty have up to the crown?",
+      "question_nl": "Hoeveel treden heeft de wenteltrap in het Vrijheidsbeeld naar de kroon?",
       "answer": 162,
       "unit": "traptreden",
       "category": "Gebouwen en infrastructuur",
@@ -451,7 +582,7 @@
       "explanation_nl": "Vanaf de bovenkant van het voetstuk zijn het 162 treden naar de kroon. (nps.gov)",
       "explanation_en": "There are 162 steps from the top of the pedestal to the crown. (nps.gov)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "162 steps from the top of the pedestal",
         "bron_geopend": true,
         "plezier": 4,
@@ -470,7 +601,57 @@
           "reden_a": "Ik voel de klim al.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Vast honderden treden naar de kroon, dat lijkt me wel."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Statue of Liberty stairs, no idea. Three hundred-ish."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Crown stairs are narrow; one-fifty steps, I'd guess."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Three hundred and fifty-four steps."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Starting from ground level?"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel traptreden leiden van de bovenkant van de sokkel van het Vrijheidsbeeld naar de kroon?",
+        "en": "How many steps lead from the top of the Statue of Liberty's pedestal to the crown?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
@@ -676,7 +857,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "163 verdiepingen",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -686,13 +867,52 @@
           "reden_a": "Ik reken met verdiepingshoogte.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Ik denk ergens rond de honderdzestig verdiepingen."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Burj Khalifa, a hundred-something floors, I'm guessing."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Tallest building, I think it has around 160 floors."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "More than a hundred and sixty floors."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "I remember the lift diagrams"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
       "id": "oud-nr787",
-      "question_en": "How tall is Christ the Redeemer in Rio de Janeiro without its pedestal?",
-      "question_nl": "Hoe hoog is het Christusbeeld in Rio de Janeiro zonder sokkel?",
+      "question_en": "How tall is Christ the Redeemer in Rio de Janeiro?",
+      "question_nl": "Hoe hoog is het Christusbeeld in Rio de Janeiro?",
       "answer": 30,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -709,10 +929,10 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "Het beeld zelf is 30 meter hoog en de sokkel acht meter. (Wikipedia)",
-      "explanation_en": "The statue is 30 metres tall and its pedestal eight metres. (Wikipedia)",
+      "explanation_nl": "Het beeld zelf is 30 meter hoog. Het staat op een sokkel van 8 meter, boven op een berg van 700 meter.",
+      "explanation_en": "The statue itself is 30 metres tall. It stands on an 8-metre pedestal on top of a 700-metre mountain.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "30 metres (98 ft) high",
         "bron_geopend": true,
         "plezier": 4,
@@ -730,18 +950,63 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "aanpassing": "'Zonder sokkel' weggehaald.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Zonder sokkel' is weg. Het beeld zelf is 30 meter; de sokkel van 8 meter staat in de uitleg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: dit is opzich prima alelen vink jammer zonder sokkel of ja eweet je maakt zin beetje goedkoop",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Dat beeld staat op een berg, dus dertig meter denk ik."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Christ the Redeemer, around thirty-five metres, I'd guess."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Rio statue, maybe around 30 metres tall?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Thirty metres, without the pedestal."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Does the base count?"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter hoog is het Christusbeeld in Rio de Janeiro zonder sokkel?",
-        "en": "How many metres tall is Christ the Redeemer in Rio de Janeiro without its pedestal?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe hoog is het Christusbeeld in Rio de Janeiro zonder sokkel?",
+        "en": "How tall is Christ the Redeemer in Rio de Janeiro without its pedestal?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {
@@ -807,6 +1072,34 @@
           "b": 3,
           "reden_a": "Ik schat vanaf de skyline.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 3.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Dat gebouw is hoog, misschien vierhonderdtwintig meter."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Empire State, four-fifty with the antenna, give or take."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Empire State with antenna, probably around 440 metres."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "With the antenna, a little more than 440."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Antenna makes a difference"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -1050,6 +1343,34 @@
           "b": 4,
           "reden_a": "Miljoenen blokken stapelen lijkt me onvoorstelbaar.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Miljoenen blokken? Ik denk tweeënhalf miljoen."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Two million blocks, the pyramid is enormous. Sounds right."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Millions of blocks, probably around 2.3 million."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Two million blocks, they taught us at school."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Volume divided by block size"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },

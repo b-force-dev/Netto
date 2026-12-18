@@ -35,15 +35,15 @@
     },
     {
       "id": "oud-nr664",
-      "question_en": "How long can a large male saltwater crocodile grow?",
-      "question_nl": "Hoe lang kan een groot mannetje van de zoutwaterkrokodil worden?",
-      "answer": 6,
-      "unit": "meter",
+      "question_en": "How long was the longest saltwater crocodile ever measured?",
+      "question_nl": "Hoe lang was de langste zoutwaterkrokodil ooit gemeten?",
+      "answer": 617,
+      "unit": "centimeter",
       "category": "Dieren",
       "why_uncertain": "Mannetjes worden veel groter dan vrouwtjes.",
-      "source_url": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
-      "checked_on": "2026-12-16",
-      "evidence_nl": "Grote mannetjes halen 6 meter en komen zelden boven 6,3 meter.",
+      "source_url": "https://en.wikipedia.org/wiki/Lolong",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: Lolong was 6,17 m (20 ft 3 in) lang, door Guinness erkend als de langste krokodil in gevangenschap ooit gemeten.",
       "herkomst": {
         "catalog_id": "text-4ef70e74ba4fa0f6",
         "plekken": [
@@ -53,8 +53,8 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
-        "brongetal": "a length of 6 m (20 ft)",
+        "oordeel": "goedgekeurd",
+        "brongetal": "6.17 m (20 ft 3 in)",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
@@ -71,17 +71,67 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "Record in plaats van 'kan worden'; antwoord 617 cm (was 6 m).",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Gedaan: nu het record, 617 cm (Lolong). Antwoord en bron zijn aangepast.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: verander naar 617 langste zou ik doen",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: verander naar 617 langste zou ik doen",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:18:56Z",
+        "spelers": {
+          "gem": 3.4,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Zoutwaterkrokodillen zijn gigantisch, vier meter misschien."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Saltwater crocodile, long beast. Five metres?"
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Huge croc; five and a half metres, maybe?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Six metres of crocodile."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Lolong perhaps"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
-      "explanation_nl": "Grote mannetjes halen 6 meter en komen zelden boven 6,3 meter. (en.wikipedia.org)",
-      "explanation_en": "Large males reach 6 metres and rarely exceed 6.3 metres. (en.wikipedia.org)",
+      "explanation_nl": "Dat was Lolong, gevangen in 2011 op de Filipijnen. Gewone grote mannetjes worden zo'n 5 meter.",
+      "explanation_en": "That was Lolong, caught in the Philippines in 2011. Ordinary large males reach about 5 metres.",
       "vorige_vraag": {
+        "nl": "Hoe lang kan een zoutwaterkrokodil worden?",
+        "en": "How long can a saltwater crocodile grow?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel meter lang kan een grote mannelijke zoutwaterkrokodil worden?",
         "en": "How many metres long can a large male saltwater crocodile grow?",
         "herschreven_op": "2026-12-17"
@@ -240,7 +290,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Koala's slapen de hele dag, dus bijna twintig uur."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Koalas sleep loads. Twenty hours a day?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Koalas sleep most of the day; twenty hours, sounds right."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Twenty hours of sleep."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Eucalyptus lifestyle"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Een koala slaapt 18 tot 22 uur per dag, meestal zo'n 20 uur. Zijn voedsel, eucalyptusbladeren, levert weinig energie op, dus hij spaart die door veel te slapen.",
       "explanation_en": "A koala sleeps 18 to 22 hours a day, usually around 20. Its food, eucalyptus leaves, provides little energy, so it saves energy by sleeping a lot.",
@@ -514,8 +592,8 @@
     },
     {
       "id": "oud-nr647",
-      "question_en": "How much does an adult male Bengal tiger weigh?",
-      "question_nl": "Wat weegt een volwassen mannetje van de Bengaalse tijger?",
+      "question_en": "How much does a male Bengal tiger weigh?",
+      "question_nl": "Hoe zwaar is een mannetje van de Bengaalse tijger?",
       "answer": 220,
       "unit": "kilogram",
       "category": "Dieren",
@@ -547,20 +625,65 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "'Wat weegt een volwassen mannetje' wordt 'Hoe zwaar is een mannetje'.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Droge maat of specificatie, weinig plezier). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Simpele, goede dierenvraag; zin iets gewoner gemaakt.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "spelers": {
+          "gem": 3,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Tijgers zijn zwaar, rond de honderdtachtig kilo?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Bengal tigers are big. Two hundred kilos?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Bengal tigers are massive; two hundred kilos, I'd guess."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A tiger of two hundred kilos."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Several adult humans"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "SeaWorld noemt voor een volwassen mannetje zo’n 220 kg. (seaworld.org)",
       "explanation_en": "SeaWorld puts an adult male at about 220 kg. (seaworld.org)",
       "vorige_vraag": {
-        "nl": "Hoeveel kilogram weegt een volwassen mannelijke Bengaalse tijger?",
-        "en": "How many kilograms does an adult male Bengal tiger weigh?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Wat weegt een volwassen mannetje van de Bengaalse tijger?",
+        "en": "How much does an adult male Bengal tiger weigh?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       }
     },
     {
@@ -693,7 +816,35 @@
           }
         },
         "aangepast_op": "2026-12-18T07:26:51Z",
-        "aanpassing": "'kan kloppen' vervangen door 'op zijn snelst'"
+        "aanpassing": "'kan kloppen' vervangen door 'op zijn snelst'",
+        "spelers": {
+          "gem": 3.8,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Kolibrie-hart klopt super snel, vijfhonderd per minuut?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Hummingbird heart, no clue. A thousand?"
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "A thousand beats a minute? Hummingbird hearts race."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Twelve hundred beats a minute!"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Twenty beats per second"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Bij een blauwkeelkolibrie is een hartslag van 1.260 slagen per minuut gemeten. (en.wikipedia.org)",
       "explanation_en": "A blue-throated hummingbird was recorded at 1,260 beats per minute. (en.wikipedia.org)",
@@ -725,7 +876,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "150 tot 170 ton zwaar worden",
         "bron_geopend": true,
         "plezier": 4,
@@ -751,6 +902,45 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Grootste dier ooit, dus vast tientallen tonnen of meer."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Blue whales are massive. A hundred and fifty tonnes?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Blue whales are gigantic; a hundred and fifty tonnes?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A hundred and fifty tonnes of whale."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Biggest animal ever"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "De bron geeft 150 tot 170 ton als bereik voor zware exemplaren. (nl.wikipedia.org)",
@@ -815,7 +1005,35 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.6,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Walvistong, vast honderden kilo's."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Blue whale tongue, two tonnes? In kilos, two thousand."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Two thousand kilos for a whale tongue, maybe? Wild."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A tongue of almost three tonnes."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Elephant comparison sounds familiar"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "IFAW noemt 2,7 ton voor de tong, oftewel 2.700 kilogram. (s3.amazonaws.com)",
       "explanation_en": "IFAW gives 2.7 tonnes for the tongue, equivalent to 2,700 kilograms. (s3.amazonaws.com)",
@@ -885,7 +1103,35 @@
         },
         "definitief": true,
         "aangepast_op": "2026-12-18T11:07:04Z",
-        "aanpassing": "korter; 'kleine' maakt het getal eenduidig"
+        "aanpassing": "korter; 'kleine' maakt het getal eenduidig",
+        "spelers": {
+          "gem": 3.6,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Kolibries vliegen super snel, vijftig slagen per seconde?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Hummingbird wing beats, fifty a second?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Tiny birds flap fast; fifty beats a second, maybe?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Fifty beats a second; a blur."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Tiny biological motors"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Kleine soorten halen 80 slagen per seconde. De grootste kolibrie, de reuzenkolibrie, maar 12.",
       "explanation_en": "Small species reach 80 beats per second. The largest, the giant hummingbird, only 12.",
@@ -961,8 +1207,8 @@
     },
     {
       "id": "oud-nr644",
-      "question_en": "How much plant matter can an adult African bush elephant eat in a day?",
-      "question_nl": "Hoeveel plantaardig voedsel kan een volwassen Afrikaanse savanneolifant per dag eten?",
+      "question_en": "How much plant food can an elephant eat in a day?",
+      "question_nl": "Hoeveel plantenvoer kan een olifant per dag eten?",
       "answer": 150,
       "unit": "kilogram",
       "category": "Dieren",
@@ -980,7 +1226,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Adults can consume up to 150 kg (330 lb) of food per day.",
         "bron_geopend": true,
         "plezier": 4,
@@ -1002,13 +1248,57 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Olifanten eten de hele dag, honderd kilo lijkt me goed."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Elephants eat loads. A hundred and fifty kilos?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "A hundred fifty kilos a day, plausible for an elephant."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "An elephant eats all day."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Several giraffes worth"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Een volwassen savanneolifant kan per dag 150 kg planten eten. (en.wikipedia.org)",
       "explanation_en": "An adult African bush elephant can eat 150 kg of vegetation per day. (en.wikipedia.org)",
       "vorige_vraag": {
+        "nl": "Hoeveel plantaardig voedsel kan een volwassen Afrikaanse savanneolifant per dag eten?",
+        "en": "How much plant matter can an adult African bush elephant eat in a day?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel kilogram planten kan een volwassen Afrikaanse savanneolifant per dag eten?",
         "en": "How many kilograms of vegetation can an adult African bush elephant eat in a day?",
         "herschreven_op": "2026-12-17"

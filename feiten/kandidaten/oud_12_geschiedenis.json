@@ -113,7 +113,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Lange muur door Berlijn, honderd km denk ik."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Berlin Wall, roughly a hundred and fifty km."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Around 150 km of wall cutting the city; I recall that."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "One hundred and fifty-five kilometres."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Entire perimeter around West Berlin"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "De volledige grens rond West-Berlijn was 155 km lang. (en.wikipedia.org)",
       "explanation_en": "The border around West Berlin ran for 155 km. (en.wikipedia.org)",
@@ -173,7 +201,35 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Honderd jaar oorlog, toch? Dat klinkt ergens logisch."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Hundred Years' War, a hundred and sixteen years."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "A century-ish, I'd guess. Long war."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A hundred and sixteen years, in fact."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Famous trick question"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "De oorlog besloeg 116 jaar, inclusief perioden van vrede. (nl.wikipedia.org)",
       "explanation_en": "The war spanned 116 years, including periods of peace. (nl.wikipedia.org)",
@@ -496,7 +552,53 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De Mayflower bracht in 1620 de Pelgrimsvaders naar Amerika. Er staat nu een stippellijn bij.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "jaj wat is mayflower nou",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "jaj wat is mayflower nou",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Een oversteek over de oceaan, misschien twee maanden."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Mayflower, two months at sea, roughly sixty days."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Two months or so on that old ship. Around 66 days?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Two months at sea in a small ship."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Two months seems fair"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "In 1620 bracht de Mayflower 66 dagen op zee door. (plimoth.org)",
       "explanation_en": "The Mayflower spent 66 days at sea in 1620. (plimoth.org)",
@@ -586,7 +688,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 4.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Hij zat heel lang, misschien vijfentwintig jaar."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Mandela, twenty-seven years, that sounds right."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Twenty-seven years, I am fairly sure."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Twenty-seven years; I remember his release."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Famous number"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Mandela zat 27 jaar gevangen, onder meer op Robbeneiland. (en.wikipedia.org)",
       "explanation_en": "Mandela spent 27 years in prison, including time on Robben Island. (en.wikipedia.org)",
@@ -739,7 +869,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.6,
+          "kent": 4.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Tsjernobyl, dat was in 1986 toch?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Chernobyl, 1986. Hard to forget."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Nineteen eighty-six. Everyone remembers that one."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Chernobyl, 1986; I remember it well."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Remember nuclear safety documentaries"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "De ramp vond plaats op 26 april 1986. (nl.wikipedia.org)",
       "explanation_en": "The disaster occurred on 26 April 1986. (nl.wikipedia.org)"
@@ -841,8 +999,8 @@
     },
     {
       "id": "oud-nr323",
-      "question_en": "How many Allied soldiers were evacuated from Dunkirk during World War II?",
-      "question_nl": "Hoeveel geallieerde soldaten werden in de Tweede Wereldoorlog uit Duinkerke geëvacueerd?",
+      "question_en": "How many Allied soldiers were rescued from Dunkirk in 1940?",
+      "question_nl": "Hoeveel geallieerde soldaten werden er in 1940 uit Duinkerken gered?",
       "answer": 338226,
       "unit": "soldaten",
       "category": "Geschiedenis",
@@ -859,7 +1017,7 @@
         "oude_waarschuwing": "was 338000, grof afgerond terwijl de bron het exacte getal geeft"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Evacuation of 338,226 soldiers",
         "bron_geopend": true,
         "plezier": 4,
@@ -875,10 +1033,32 @@
           "reden_a": "De evacuatie bij Duinkerke is een groot menselijk verhaal met indrukwekkende schaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "De geallieerden evacueerden 338.226 soldaten uit Duinkerke. (en.wikipedia.org)",
-      "explanation_en": "The Allies evacuated 338,226 soldiers from Dunkirk. (en.wikipedia.org)"
+      "explanation_en": "The Allies evacuated 338,226 soldiers from Dunkirk. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel geallieerde soldaten werden in de Tweede Wereldoorlog uit Duinkerke geëvacueerd?",
+        "en": "How many Allied soldiers were evacuated from Dunkirk during World War II?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      }
     },
     {
       "id": "oud-nr40",

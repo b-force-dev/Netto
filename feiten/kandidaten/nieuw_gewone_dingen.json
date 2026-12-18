@@ -104,7 +104,35 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.6,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Hikken duurt toch even? Wat, jaren? Ik gok vijf."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Years of hiccups? Surely a joke, hours at most."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Hiccups for years? Maybe five years at most?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Hiccups for sixty-eight years? Poor man."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Years sounds absolutely miserable"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel jaar duurde de langste hikaanval ooit?",
@@ -282,7 +310,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 1.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Bolletjes op een hoorntje, zes lijkt me al knap."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Ice cream scoops, world record. Fifty?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Fifteen scoops on one cone sounds like a wobbly tower."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "A hundred scoops on one cone."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Must be tiny scoops"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
@@ -321,7 +377,7 @@
       "explanation_en": "Chad Fell’s hands-free bubble measured 20 inches, which is 50.8 cm.",
       "explanation_nl": "De bel van Chad Fell, geblazen zonder handen, mat 20 inch, oftewel 50,8 cm.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "20 inches (51 cm)",
         "bron_geopend": true,
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Bubble_gum",
@@ -338,7 +394,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter was de doorsnee van de grootste kauwgombel die iemand zonder handen blies?",
@@ -389,18 +456,29 @@
       "explanation_en": "Britney Gallivan spent eight hours crawling along the floor to fold the strip for a maths challenge.",
       "explanation_nl": "Britney Gallivan kroop acht uur over de vloer om de strook te vouwen voor een uitdaging van haar wiskundeleraar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "fold the paper in half 12 times",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Strook van 1.219 m (4.000 ft) en 12 keer staan in de Guinness-bron. Je kunt redeneren (elke vouw verdubbelt de dikte) en 12 verrast.",
         "gekeurd_op": "2026-12-17",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Over een onbekende scholier, en het record is later verbeterd. Jij beslist.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -580,10 +658,49 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The heaviest watermelon weighs 159 kg",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Getal exact in de Guinness-bron (Hamilton, Ohio klopt). Bekend ding, groot getal.",
         "gekeurd_op": "2026-12-17",
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.4,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Een watermeloen van negentig kilo lijkt me te zwaar."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Watermelon fifty kilos? Sounds mad but fine."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Giant watermelon, maybe around 60 kilos?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Two hundred kilos of watermelon!"
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Imagine slicing that"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilo woog de zwaarste watermeloen ooit gemeten?",
@@ -593,8 +710,8 @@
     },
     {
       "id": "kangoeroe-sprong",
-      "question_en": "How far can a red kangaroo jump in one leap when escaping danger?",
-      "question_nl": "Hoe ver kan een rode reuzenkangoeroe in één sprong komen als hij vlucht?",
+      "question_en": "How far can a red kangaroo go in a single leap?",
+      "question_nl": "Hoe ver kan een rode reuzenkangoeroe in één sprong komen?",
       "answer": 12,
       "unit": "meter",
       "category": "dieren",
@@ -611,12 +728,63 @@
         "plezier": 4,
         "opmerking": "San Diego Zoo noemt 12 meter, ook de 3 m hoogte klopt. Je kunt redeneren en 12 m verrast.",
         "gekeurd_op": "2026-12-17",
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "'Als hij vlucht' weggehaald.",
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Als hij vlucht' is weg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "moet als hij vlucht erbij?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.2,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Kangoeroe die ver springt, zes meter ongeveer?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Kangaroo leaps, no idea. Eight metres?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Roos cover huge distances; eight metres per leap, maybe?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Eight metres in one jump."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Almost long jump distance"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter ver kan een rode reuzenkangoeroe in één sprong komen als hij vlucht?",
-        "en": "How many metres can a red kangaroo cover in one leap when escaping danger?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe ver kan een rode reuzenkangoeroe in één sprong komen als hij vlucht?",
+        "en": "How far can a red kangaroo jump in one leap when escaping danger?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {

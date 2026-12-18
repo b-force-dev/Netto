@@ -323,7 +323,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.6,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Paleis van de koningin, honderden kamers."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Buckingham Palace, six hundred rooms, sounds grand."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Lots of rooms in the palace, around 775?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Buckingham Palace has many rooms."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Familiar London trivia"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
@@ -384,6 +412,34 @@
           "b": 4,
           "reden_a": "Hoe kregen ze zulke zware blokken omhoog.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 2.6,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Zware stenen, duizend kilo per blok lijkt me veel."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Pyramid blocks are huge. Two and a half tonnes?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Two tonnes for one stone block, I'd guess. Heavy."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Two and a half tonnes per block."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Surely blocks varied considerably"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -483,7 +539,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Ongeveer driehonderddertig meter, denk ik."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Eiffel with antenna, three hundred-odd metres. Seen it on telly."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Eiffel Tower with antenna, around 330 metres."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "With the antenna, 330 metres."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "New antenna added recently"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Wat is de hoogte van de Eiffeltoren in meters (met antenne)?",
@@ -579,13 +663,41 @@
           "b": 4,
           "reden_a": "De metalen constructie van de Eiffeltoren weegt duizenden tonnen; dat maakt indruk.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Staal is zwaar, dus duizenden tonnen waarschijnlijk."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Iron tower, seven thousand tonnes sounds about right."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Iron frame, thousands of tonnes; seven thousand is my guess."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "The iron alone, 7,300 tonnes."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Subtracting platforms from earlier guess"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
     {
       "id": "oud-nr792",
-      "question_en": "How many metres tall is the Great Pyramid of Giza today?",
-      "question_nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh nu?",
+      "question_en": "How tall is the Great Pyramid of Giza?",
+      "question_nl": "Hoe hoog is de Grote Piramide van Gizeh?",
       "answer": 139,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -606,10 +718,10 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "De huidige hoogte is 138,5 meter. (Wikipedia)",
-      "explanation_en": "The present height is 138.5 metres. (Wikipedia)",
+      "explanation_nl": "Hij is nu 138,5 meter. Toen hij net af was, was hij 146,6 meter, maar de top is in de loop van de eeuwen verdwenen.",
+      "explanation_en": "Today it is 138.5 metres. When it was finished it stood 146.6 metres, but the top has worn away over the centuries.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Current: 138.5 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -620,23 +732,80 @@
           "question_nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh nu?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
+          "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-17",
-          "stap": "todo",
+          "op": "2026-12-18",
+          "stap": "klaar",
           "labels": [
             "foto"
           ]
         },
-        "definitief": false,
+        "definitief": true,
         "speler": {
           "a": 3,
           "b": 4,
           "reden_a": "Ik ken de vorm goed.",
           "reden_b": ""
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wrm staat er 'nu'?",
+            "labels": [
+              "foto"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.2,
+          "kent": 4,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Ergens rond de honderdveertig meter denk ik."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Great Pyramid, around a hundred and forty metres high."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Pyramid heights, I think around 140 metres."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "It has lost its top; originally higher."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Original or remaining height?"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
-      "uitleg_of_foto": true
+      "uitleg_of_foto": true,
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh?",
+        "en": "How many metres tall is the Great Pyramid of Giza?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
+      },
+      "vorige_vraag_2": {
+        "nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh nu?",
+        "en": "How many metres tall is the Great Pyramid of Giza today?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
+      }
     },
     {
       "id": "oud-nr250",
@@ -852,7 +1021,46 @@
           "reden_a": "Ik denk aan de ochtenddrukte.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Die toren is enorm, vast tientallen liften."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Burj Khalifa has loads of lifts. Sixty, I'd guess."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Lifts in a tower that tall; sixty sounds plausible."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Fifty-seven lifts, a city in a tower."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Lift scheduling sounds fascinating"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
@@ -1056,8 +1264,8 @@
     },
     {
       "id": "oud-nr244",
-      "question_en": "How many towers are in the design for Barcelona's Sagrada Família?",
-      "question_nl": "Hoeveel torens telt het ontwerp van de Sagrada Família in Barcelona?",
+      "question_en": "How many towers will the Sagrada Família have?",
+      "question_nl": "Hoeveel torens krijgt de Sagrada Família?",
       "answer": 18,
       "unit": "torens",
       "category": "Gebouwen en infrastructuur",
@@ -1094,8 +1302,62 @@
           "reden_a": "Ik probeer de torens te groeperen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
-      }
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'In Barcelona' is weg; dat staat in de stippellijn.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: opzich wel leuk maar in barcelona misschien weg of niet?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: opzich wel leuk maar in barcelona misschien weg of niet?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:18:56Z",
+        "aanpassing": "'In Barcelona' en 'telt het ontwerp' weggehaald.",
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Gaudí, misschien achttien torens."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Sagrada Familia, eighteen towers, Gaudi's big plan."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Sagrada Familia towers, I think eighteen."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Gaudí's church, with many towers."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Twelve apostles plus others"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel torens telt het ontwerp van de Sagrada Família in Barcelona?",
+        "en": "How many towers are in the design for Barcelona's Sagrada Família?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr778",
@@ -1175,8 +1437,8 @@
     },
     {
       "id": "oud-nr773",
-      "question_en": "How many entrances did the Colosseum have at ground level in total?",
-      "question_nl": "Hoeveel ingangen had het Colosseum in totaal op straatniveau?",
+      "question_en": "How many entrances did the Colosseum have?",
+      "question_nl": "Hoeveel ingangen had het Colosseum?",
       "answer": 80,
       "unit": "ingangen",
       "category": "Gebouwen en infrastructuur",
@@ -1195,7 +1457,7 @@
       "explanation_nl": "Er waren tachtig ingangen op straatniveau, waarvan 76 voor gewone bezoekers. (Wikipedia)",
       "explanation_en": "There were eighty ground-level entrances, including 76 for ordinary spectators. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "eighty entrances at ground level",
         "bron_geopend": true,
         "plezier": 4,
@@ -1212,7 +1474,57 @@
           "reden_a": "Ik zie de bogen rondom.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Het Colosseum heeft vast een paar ingangen, acht?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Colosseum had loads of gates. Eighty, roughly."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Huge stadium, lots of gates; eighty, I'd guess."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Eighty entrances, for the crowds."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Roman crowd planning"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel ingangen had het Colosseum in totaal op straatniveau?",
+        "en": "How many entrances did the Colosseum have at ground level in total?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
@@ -1261,8 +1573,8 @@
     },
     {
       "id": "oud-nr820",
-      "question_en": "How many steps does the Eiffel Tower have to the top?",
-      "question_nl": "Hoeveel traptreden telt de Eiffeltoren naar de top?",
+      "question_en": "How many steps lead to the top of the Eiffel Tower?",
+      "question_nl": "Hoeveel treden heeft de trap naar de top van de Eiffeltoren?",
       "answer": 1665,
       "unit": "traptreden",
       "category": "Gebouwen en infrastructuur",
@@ -1286,7 +1598,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "1,665 steps from the ground to the top",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://www.toureiffel.paris/en/news/visit/take-stairs-and-discover-eiffel-tower-new-way",
@@ -1297,7 +1609,59 @@
           "reden_a": "Ik reken in trappen per verdieping.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z"
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Trap naar de top, misschien duizendvijfhonderd treden."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Eiffel Tower steps, a thousand-odd I reckon."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Eiffel Tower stairs, probably a bit under two thousand?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "One thousand six hundred and sixty-five, I think."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Estimating from riser height"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel traptreden telt de Eiffeltoren naar de top?",
+        "en": "How many steps does the Eiffel Tower have to the top?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
       }
     }
   ]

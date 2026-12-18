@@ -925,8 +925,8 @@
     },
     {
       "id": "oud-nr264",
-      "question_en": "At what altitude in metres did Felix Baumgartner jump from his capsule over New Mexico?",
-      "question_nl": "Op hoeveel meter hoogte sprong Felix Baumgartner uit zijn capsule boven New Mexico?",
+      "question_en": "From what height did Felix Baumgartner jump in 2012?",
+      "question_nl": "Van hoe hoog sprong Felix Baumgartner in 2012?",
       "answer": 38969,
       "unit": "meter",
       "category": "Sport",
@@ -945,7 +945,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Exit Altitude (#16670) 38,969.4 metres",
         "bron_geopend": true,
         "plezier": 5,
@@ -967,12 +967,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
-      "explanation_nl": "Het recordoverzicht vermeldt 38.969,4 meter als uitstaphoogte, niet als vrije valafstand. (en.wikipedia.org)",
-      "explanation_en": "The record listing gives an exit altitude of 38,969.4 metres, distinct from the freefall distance. (en.wikipedia.org)"
+      "explanation_nl": "Hij stapte uit een capsule onder een heliumballon boven New Mexico en brak tijdens zijn val de geluidsbarrière.",
+      "explanation_en": "He stepped out of a capsule under a helium balloon above New Mexico and broke the sound barrier as he fell.",
+      "vorige_vraag": {
+        "nl": "Op hoeveel meter hoogte sprong Felix Baumgartner uit zijn capsule boven New Mexico?",
+        "en": "At what altitude in metres did Felix Baumgartner jump from his capsule over New Mexico?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      }
     },
     {
       "id": "oud-nr1405",

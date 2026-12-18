@@ -62,7 +62,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Vinger van de statue, anderhalve meter of meer?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Statue of Liberty finger, two metres maybe. Big finger."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "That finger must be big, maybe 2.4 metres?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A finger two metres long!"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Scaling from my own hand"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter lang is de wijsvinger van het Vrijheidsbeeld?",
@@ -72,8 +100,8 @@
     },
     {
       "id": "big-ben-hour-hand-weight",
-      "question_en": "How much does one hour hand on Big Ben’s tower weigh including its counterweights?",
-      "question_nl": "Hoe zwaar is één uurwijzer van de Big Ben-toren inclusief tegengewichten?",
+      "question_en": "How much does an hour hand of the clock on the Elizabeth Tower weigh?",
+      "question_nl": "Hoe zwaar is een uurwijzer van de klok op de Elizabeth Tower?",
       "answer": 300,
       "unit": "kilogram",
       "category": "bouwwerken",
@@ -81,28 +109,73 @@
       "source_url": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/great-clock-facts/",
       "checked_on": "2026-12-17",
       "evidence_nl": "“Weight: 300kg including counterweights”",
-      "explanation_en": "The UK Parliament includes the counterweights in the 300 kg. The longer minute hand weighs just 100 kg with its counterweights.",
-      "explanation_nl": "Het Britse parlement telt de contragewichten mee in die 300 kilo. De langere minutenwijzer weegt met contragewichten maar 100 kilo.",
+      "explanation_en": "That includes the counterweights. The longer minute hand weighs just 100 kg with its counterweights.",
+      "explanation_nl": "Dat is met tegengewichten. De langere minutenwijzer weegt met tegengewichten maar 100 kilo.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Weight: 300kg including counterweights",
         "bron_geopend": false,
         "bron_gezien_via": "zoekresultaten die parliament.uk-pagina's citeren (bron zelf geeft 403)",
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Getal is 300 kg voor één wijzer incl. contragewichten (uitleg noemt dit). Bron zelf niet geopend; bevestigd via Parliament-pagina's in zoekresultaten. Plezier 3: wijzers lijken licht.",
         "gekeurd_op": "2026-12-17",
-        "aanpassing": "Verduidelijkt dat de tegengewichten meetellen.",
+        "aanpassing": "'Big Ben-toren inclusief tegengewichten' vervangen door 'de klok op de Elizabeth Tower'.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin simpeler en nu 'Elizabeth Tower', net als de andere vragen (met stippellijn). De tegengewichten staan in de uitleg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "dit zegt nu rare zin terwijl het wel leuk is maar die inclusief tegengewichten is en elizabetht tower noemde je bij andere vraag?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Grote wijzers, misschien vijftig kilo."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Clock hands weigh what? A hundred kilos, maybe."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Big Ben hands are heavy; a hundred kilos feels right?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Three hundred kilos for one hand."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Heavy even with counterbalance"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel kilo weegt één uurwijzer op de toren van Big Ben?",
-        "en": "How many kilograms does one hour hand on Big Ben’s tower weigh?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe zwaar is één uurwijzer van de Big Ben-toren inclusief tegengewichten?",
+        "en": "How much does one hour hand on Big Ben’s tower weigh including its counterweights?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {
@@ -151,6 +224,34 @@
             "opmerking": "bekend genoeg?",
             "labels": []
           }
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Die zaal is beroemd, dus honderden spiegels misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Hundreds of mirrors, that place must be dazzling. Three hundred?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Probably several hundred mirrors. Say 350?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "I would love to see that hall once."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Counting panels sounds tedious"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -171,7 +272,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "775 rooms 19 state rooms 1,514 doors 760 windows",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "1.514 staat letterlijk op royal.uk. Verwant aan de goedgekeurde vraag over 775 kamers; liever niet in dezelfde puzzel.",
         "gekeurd_op": "2026-12-17",
         "claude_mening": {
@@ -179,6 +280,45 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.4,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Veel kamers in dat paleis, dus vast ook veel deuren."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Buckingham Palace, loads of rooms. Six hundred doors?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "A palace with hundreds of rooms; five hundred doors, maybe?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Seven hundred doors, they say."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Twice the room count"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -210,8 +350,8 @@
     },
     {
       "id": "picasso-guernica-width",
-      "question_en": "How wide is Picasso’s painting Guernica in centimetres?",
-      "question_nl": "Hoeveel centimeter breed is Picasso’s schilderij Guernica?",
+      "question_en": "How wide is Picasso's painting Guernica?",
+      "question_nl": "Hoe breed is Picasso's schilderij Guernica?",
       "answer": 777,
       "unit": "centimeter",
       "category": "kunst",
@@ -222,7 +362,7 @@
       "explanation_en": "Madrid’s Reina Sofía museum lists the canvas as 776.6 cm wide and 349.3 cm high. It takes up nearly eight metres of wall.",
       "explanation_nl": "Volgens het Reina Sofía in Madrid is het doek 776,6 cm breed en 349,3 cm hoog. Het neemt bijna acht meter muur in beslag.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Dimensiones 349,3 x 776,6 cm",
         "bron_geopend": true,
         "plezier": 3,
@@ -231,9 +371,25 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter breed is Picasso’s schilderij Guernica?",
+        "en": "How wide is Picasso’s painting Guernica in centimetres?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -335,7 +491,7 @@
       "explanation_en": "The mechanical dragon lives under Sleeping Beauty Castle. At 24 metres long, it weighs more than two tonnes.",
       "explanation_nl": "De mechanische draak woont onder het kasteel van Doornroosje. Hij is 24 meter lang en weegt meer dan twee ton.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is 24 meters (79 feet) long and it weighs more than 2 tons.",
         "bron_geopend": true,
         "plezier": 4,
@@ -347,7 +503,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter lang is de draak onder het kasteel van Disneyland Paris?",
@@ -390,7 +557,7 @@
       "explanation_en": "A hexagon at the centre of each medal holds 18 grams of iron from the tower. The gold medal weighs 529 grams in all.",
       "explanation_nl": "Midden in elke medaille zit een zeshoek met 18 gram ijzer van de toren. De gouden medaille weegt in totaal 529 gram.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "18g of iron from the Eiffel Tower",
         "bron_geopend": false,
         "bron_gezien_via": "zoekresultaten: olympics.com, NPR, paris.fr (olympics.com-pagina zelf gaf time-out)",
@@ -399,10 +566,26 @@
         "gekeurd_op": "2026-12-17",
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Eens: leuk weetje, maar 'Parijs 2024' en 'gram ijzer' zijn lastig te schatten. Ik zou hem weglaten.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wrm van parijs 2024 zegt niet heel veel im not sure",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
@@ -425,7 +608,7 @@
       "explanation_en": "LEGO’s 149 cm tower comes in at just one piece over ten thousand. The model even has lifts and a French flag at the top.",
       "explanation_nl": "De toren van 149 cm telt precies één onderdeel meer dan tienduizend. Het model heeft zelfs liften en een Franse vlag in de top.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the 10,001 piece set",
         "bron_geopend": true,
         "plezier": 4,
@@ -436,7 +619,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -466,8 +660,8 @@
     },
     {
       "id": "alcatraz-prison-capacity",
-      "question_en": "How many prisoners could Alcatraz hold as a federal prison?",
-      "question_nl": "Voor hoeveel gevangenen was er plaats in de federale gevangenis op Alcatraz?",
+      "question_en": "How many prisoners could Alcatraz hold?",
+      "question_nl": "Hoeveel gevangenen konden er in Alcatraz?",
       "answer": 336,
       "unit": "gevangenen",
       "category": "geschiedenis",
@@ -487,15 +681,70 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Korter, met een stippellijn bij Alcatraz.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "dit ken ik nite misschien stippellijn en korter /duidelijekr",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Zin korter; stippellijn bij 'Alcatraz'.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Uit de films, Alcatraz was niet heel groot toch."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Alcatraz, a few hundred prisoners at most. Guessing 300."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Movies make it sound big; maybe three hundred inmates?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "A prison for a few hundred."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Small island prison"
+            }
+          },
+          "op": "2026-12-18"
         }
-      }
+      },
+      "vorige_vraag": {
+        "nl": "Voor hoeveel gevangenen was er plaats in de federale gevangenis op Alcatraz?",
+        "en": "How many prisoners could Alcatraz hold as a federal prison?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "apollo-11-lunar-samples",
-      "question_en": "How many kilograms of Moon rocks and soil did the Apollo 11 astronauts collect?",
-      "question_nl": "Hoeveel kilo maanstenen en maangrond verzamelden de astronauten van Apollo 11?",
+      "question_en": "How much Moon rock did Apollo 11 bring back to Earth?",
+      "question_nl": "Hoeveel maansteen nam Apollo 11 mee terug naar de aarde?",
       "answer": 22,
       "unit": "kilogram",
       "category": "ruimtevaart",
@@ -506,12 +755,34 @@
       "explanation_en": "The laboratory in Houston recorded 21.55 kg of samples. The astronauts spent just over two and a half hours outside the lunar module.",
       "explanation_nl": "Het laboratorium in Houston noteerde 21,55 kilo aan monsters. De astronauten waren iets meer dan tweeënhalf uur buiten de maanlander.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the collected samples totaled 47.51 pounds (21.55 kg)",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "NASA geeft 21,55 kg; 22 is afronding van een decimaal en mag. Verrassend weinig.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilo maanstenen en maangrond verzamelden de astronauten van Apollo 11?",
+        "en": "How many kilograms of Moon rocks and soil did the Apollo 11 astronauts collect?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
@@ -562,6 +833,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 3
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Verf op een vliegtuig, vast honderden kilo's."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "A380 paint, no clue. Five hundred kilos?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Huge plane; hundreds of kilos of paint, I'd guess."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "A tonne of paint on one plane."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Surface area times coating thickness"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -606,7 +905,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.6,
+          "kent": 1.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Heel veel kisten, misschien tweehonderd."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Statue of Liberty in crates, hundreds of them, I'd think."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Statue in pieces, maybe about 200 crates?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Two hundred and fourteen crates, they say."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Depends how finely dismantled"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {

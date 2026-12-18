@@ -53,7 +53,35 @@
           }
         },
         "aangepast_op": "2026-12-18T07:26:51Z",
-        "aanpassing": "korter, 'mannenbadminton' en 'in km/u' weg"
+        "aanpassing": "korter, 'mannenbadminton' en 'in km/u' weg",
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Badminton gaat snel, tweehonderd km per uur?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Badminton smash, three hundred km/h?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Badminton smash at two-fifty km/h? Sure, why not."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "A shuttlecock at 490 km/h."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Shuttle slows incredibly quickly"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe snel vloog de shuttle bij de hardste slag ooit gemeten in het mannenbadminton, in km/u?",
@@ -145,8 +173,8 @@
     },
     {
       "id": "football-throw-in",
-      "question_en": "How far in metres did the ball travel on the longest throw-in in men’s football?",
-      "question_nl": "Hoeveel meter vloog de bal bij de verste ingooi ooit in het mannenvoetbal?",
+      "question_en": "How far did the ball travel on the longest throw-in ever?",
+      "question_nl": "Hoe ver vloog de bal bij de verste ingooi ooit?",
       "answer": 60,
       "unit": "meter",
       "category": "Sport",
@@ -157,7 +185,7 @@
       "explanation_en": "Michael Lewis threw the ball 59.817 metres, enough to clear the halfway line from the goal line on a typical pitch.",
       "explanation_nl": "Michael Lewis gooide de bal 59,817 meter, op een doorsnee veld genoeg om vanaf de achterlijn voorbij de middenlijn te komen.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "59.817 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -170,9 +198,25 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter vloog de bal bij de verste ingooi ooit in het mannenvoetbal?",
+        "en": "How far in metres did the ball travel on the longest throw-in in men’s football?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -263,8 +307,8 @@
     },
     {
       "id": "horse-high-jump",
-      "question_en": "How many centimetres high was the highest obstacle ever cleared by a horse with a rider?",
-      "question_nl": "Hoeveel centimeter hoog was de hoogste hindernis waar een paard met ruiter ooit overheen sprong?",
+      "question_en": "What is the world record high jump for horses?",
+      "question_nl": "Wat is het wereldrecord hoogspringen voor paarden?",
       "answer": 247,
       "unit": "centimeter",
       "category": "Sport",
@@ -284,15 +328,59 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Paarden springen wel hoog, maar 2,4 meter?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Horses jumping that high? Impressive if true."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Horses jumping that high? Surely under two and a half metres."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Horses jumping over a wall."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Similar to human record?"
+            }
+          },
+          "op": "2026-12-18"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter hoog was de hoogste hindernis waar een paard met ruiter ooit overheen sprong?",
+        "en": "How many centimetres high was the highest obstacle ever cleared by a horse with a rider?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
       "id": "cycling-slipstream-speed",
-      "question_en": "What is the speed record in km/h for a cyclist riding in the slipstream of a vehicle?",
-      "question_nl": "Wat is het snelheidsrecord in km/u voor een fietser die uit de wind achter een voertuig rijdt?",
+      "question_en": "What is the speed record on a bicycle, riding in the slipstream of a car?",
+      "question_nl": "Wat is het snelheidsrecord op een fiets, achter een auto uit de wind?",
       "answer": 296,
       "unit": "km/u",
       "category": "Sport",
@@ -303,7 +391,7 @@
       "explanation_en": "At 296.009 km/h, Denise Mueller-Korenek broke both the women’s and men’s records on a Utah salt flat in 2018.",
       "explanation_nl": "Met 296,009 km/u verbeterde Denise Mueller-Korenek in 2018 op een zoutvlakte in Utah zowel het vrouwen- als het mannenrecord.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "296.009 km/h",
         "bron_geopend": true,
         "plezier": 5,
@@ -312,9 +400,25 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "vorige_vraag": {
+        "nl": "Wat is het snelheidsrecord in km/u voor een fietser die uit de wind achter een voertuig rijdt?",
+        "en": "What is the speed record in km/h for a cyclist riding in the slipstream of a vehicle?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -341,8 +445,8 @@
     },
     {
       "id": "snowfall-twelve-months",
-      "question_en": "How many metres of snow fell in the snowiest 12 months ever recorded in one place?",
-      "question_nl": "Hoeveel meter sneeuw viel er in de sneeuwrijkste twaalf maanden ooit gemeten op één plek?",
+      "question_en": "What is the record for the most snow in one place in one year?",
+      "question_nl": "Wat is het record voor de meeste sneeuw op één plek in één jaar?",
       "answer": 31,
       "unit": "meter",
       "category": "Natuur",
@@ -362,15 +466,64 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Ik zou hem houden: iedereen kent sneeuw, en 31 meter verrast. De plek (Mount Rainier in de VS) staat in de uitleg.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.8,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Twintig meter sneeuw in een jaar, dat lijkt me veel."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Snow in one place, ten metres in a year? Mad if so."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Snow records, I'd guess around 20 metres."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Thirty metres of snow in one year?"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Could Japan hold this record?"
+            }
+          },
+          "op": "2026-12-18"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter sneeuw viel er in de sneeuwrijkste twaalf maanden ooit gemeten op één plek?",
+        "en": "How many metres of snow fell in the snowiest 12 months ever recorded in one place?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
       "id": "alaska-tsunami-runup",
-      "question_en": "How high up a mountainside did the tallest tsunami ever recorded reach?",
-      "question_nl": "Hoe hoog spoelde de hoogste tsunami ooit gemeten tegen een berghelling op?",
+      "question_en": "How high up a mountain did the tallest tsunami ever surge?",
+      "question_nl": "Hoe hoog sloeg de hoogste tsunami ooit tegen een berg op?",
       "answer": 524,
       "unit": "meter",
       "category": "Natuur",
@@ -384,31 +537,68 @@
         "oordeel": "goedgekeurd",
         "brongetal": "524m (1,719 ft) above sea level",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "De vraag meet precies hoe hoog het water aan land kwam. De bestaande vraag gaat over snelheid op zee.",
         "gekeurd_op": "2026-12-17",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Dit is de hoogste tsunami ooit gemeten, maar dat stond er niet bij. Nu vraagt de vraag naar het record zelf, en Alaska en 1958 staan in de uitleg.",
-          "op": "2026-12-18T12:34:02Z",
+          "tekst": "Terechte twijfel: de golf zelf was niet 524 meter hoog. Het water sloeg zo hoog tegen een berg op. Dat staat er nu.",
+          "op": "2026-12-18T18:34:56Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "misschien luek maar wgaat dit over?",
+            "opmerking": "🤔 twijfel",
             "labels": []
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "misschien luek maar wgaat dit over?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T12:34:02Z",
-        "aanpassing": "Vraag gaat nu over het record; plaats en jaar staan in de uitleg."
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:34:56Z",
+        "aanpassing": "Klopt nu precies: het gaat om hoe hoog het water tegen de berg op kwam.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "spelers": {
+          "gem": 3.6,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 5,
+              "reactie": "Wat? Een tsunami op een berg, misschien driehonderd meter?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Wave splashing up a mountain, hundreds of metres. Mad."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "A wave climbing a mountain? Maybe 500 metres up."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A wall of water up a mountain; frightening."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Lituya Bay was terrifying"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoe hoog was de hoogste tsunami ooit gemeten?",
+        "en": "How high was the tallest tsunami ever recorded?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Tot hoeveel meter boven zeeniveau kwam het water aan land bij de tsunami in Alaska in 1958?",
         "en": "How many metres above sea level did the 1958 tsunami in Alaska reach on shore?",
         "herschreven_op": "2026-12-18T12:34:02Z"
@@ -416,8 +606,8 @@
     },
     {
       "id": "cyclone-lifetime",
-      "question_en": "How many days did the longest tropical cyclone on record last?",
-      "question_nl": "Hoeveel dagen duurde de langste tropische cycloon ooit gemeten?",
+      "question_en": "How long did the longest-lasting hurricane ever recorded last?",
+      "question_nl": "Hoe lang duurde de langste orkaan ooit gemeten?",
       "answer": 36,
       "unit": "dagen",
       "category": "Natuur",
@@ -433,7 +623,57 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vanuit een storm die na een dag overwaait is ruim een maand verrassend. De uitleg noemt de juiste grens voor stormkracht.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Orkanen duren een week of twee, denk ik."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Hurricanes don't last that long, surely. Twenty days?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Hurricanes can drag on for weeks; twenty days maybe."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A month of storm."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "A month of storms"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen duurde de langste tropische cycloon ooit gemeten?",
+        "en": "How many days did the longest tropical cyclone on record last?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
@@ -450,7 +690,7 @@
       "explanation_en": "The first strike hit American park ranger Roy Sullivan in 1942 and the last came 35 years later.",
       "explanation_nl": "De Amerikaanse boswachter Roy Sullivan werd in 1942 voor het eerst getroffen en 35 jaar later voor het laatst.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "struck by lightning seven times",
         "bron_geopend": true,
         "plezier": 4,
@@ -461,13 +701,24 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "volcanic-plume-height",
-      "question_en": "How many kilometres into the sky did the ash cloud from Tonga’s volcanic eruption in 2022 rise?",
-      "question_nl": "Hoeveel kilometer de lucht in schoot de aswolk bij de vulkaanuitbarsting in Tonga in 2022?",
+      "question_en": "How high did the tallest volcanic ash cloud ever recorded rise?",
+      "question_nl": "Hoe hoog kwam de hoogste aswolk ooit gemeten?",
       "answer": 57,
       "unit": "kilometer",
       "category": "Natuur",
@@ -475,10 +726,10 @@
       "source_url": "https://www.ox.ac.uk/news/2022-11-04-tonga-volcano-had-highest-plume-ever-recorded-new-study-confirms",
       "checked_on": "2026-12-17",
       "evidence_nl": "At 57km high (35 miles), the ash cloud generated by the eruption is also the first to have been observed in the mesosphere, a layer of the atmosphere more commonly associated with shooting stars.",
-      "explanation_en": "The highest volcanic plume ever recorded reached the layer of the atmosphere where we see shooting stars.",
-      "explanation_nl": "De hoogste uitbarstingswolk ooit gemeten bereikte de luchtlaag waar we vallende sterren zien.",
+      "explanation_en": "That was the 2022 eruption in Tonga. The cloud reached the layer of the sky where we see shooting stars.",
+      "explanation_nl": "Dat was bij de uitbarsting in Tonga in 2022. De wolk kwam tot in de luchtlaag waar we vallende sterren zien.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "57km high",
         "bron_geopend": true,
         "plezier": 4,
@@ -487,9 +738,25 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer de lucht in schoot de aswolk bij de vulkaanuitbarsting in Tonga in 2022?",
+        "en": "How many kilometres into the sky did the ash cloud from Tonga’s volcanic eruption in 2022 rise?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -517,13 +784,52 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.8,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Wortels gaan diep maar niet heel ver, twintig meter?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Tree roots going underground that far? Thirty metres maybe."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Roots going that deep is wild. Maybe 30 metres?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Roots deeper than a house is tall?"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Desert trees chasing water"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
     {
       "id": "spider-web-river",
-      "question_en": "What is the maximum span in metres of a single spider’s web across a river in Madagascar?",
-      "question_nl": "Hoeveel meter kan een spinnenweb boven een rivier in Madagaskar maximaal overspannen?",
+      "question_en": "How long is the longest spider web ever found?",
+      "question_nl": "Hoe lang is het langste spinnenweb ooit gevonden?",
       "answer": 25,
       "unit": "meter",
       "category": "Natuur",
@@ -531,13 +837,13 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/longest-cobwebs",
       "checked_on": "2026-12-17",
       "evidence_nl": "The world’s longest cobwebs, spanning up to 25 m (82 ft), are woven by a newly-discovered species of Madagascan spider known as Darwin’s bark spider (Caerostris darwini).",
-      "explanation_en": "In Madagascar, Darwin’s bark spider stretches its threads from one riverbank to the other.",
-      "explanation_nl": "In Madagaskar spant de spin haar draden van de ene rivieroever naar de andere.",
+      "explanation_en": "Darwin's bark spider in Madagascar stretches a thread from one riverbank to the other and hangs its web from it.",
+      "explanation_nl": "Darwins schorsspin in Madagaskar spant een draad van de ene rivieroever naar de andere en hangt daar haar web aan.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "spanning up to 25 m",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "De twee oevers maken de overspanning goed voorstelbaar. De bron noemt een maximum.",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -547,9 +853,60 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed punt: nu gewoon het langste spinnenweb ooit. Hoe het zit met de rivier staat in de uitleg.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wrm over een web niet gwn in totaal",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Gewoon het record; de rivier staat in de uitleg.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 1.6,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Dat zou ik echt leuk vinden om te weten, vijftig meter gok ik."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Spider webs, no clue. Twenty metres maybe."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Spider webs in the wild, maybe tens of metres? Say 20."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A spider web that long sounds unpleasant."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "One strand or entire web?"
+            }
+          },
+          "op": "2026-12-18"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoe ver kan een spin haar web over een rivier spannen?",
+        "en": "How far can a spider stretch its web across a river?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       }
     },
     {
@@ -566,7 +923,7 @@
       "explanation_en": "Ingenuity went on to scout routes for the Perseverance rover and flew on Mars for nearly three years.",
       "explanation_nl": "Ingenuity ging routes verkennen voor de Marswagen Perseverance en vloog bijna drie jaar op Mars.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "72 historic flights",
         "bron_geopend": true,
         "plezier": 5,
@@ -577,7 +934,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -604,8 +972,8 @@
     },
     {
       "id": "opportunity-total-drive",
-      "question_en": "How many kilometres did NASA’s Opportunity rover drive in its 14 years on Mars?",
-      "question_nl": "Hoeveel kilometer reed de Marswagen Opportunity in zijn veertien jaar op Mars?",
+      "question_en": "How far did the Opportunity rover drive in its fourteen years on Mars?",
+      "question_nl": "Hoe ver reed Marswagen Opportunity in zijn veertien jaar op Mars?",
       "answer": 45,
       "unit": "kilometer",
       "category": "Ruimtevaart",
@@ -621,8 +989,60 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Veertien jaar rijden en dan nauwelijks verder dan een marathon komen is een mooie tegenstelling.",
-        "gekeurd_op": "2026-12-17"
-      }
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, stippellijn toegevoegd.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: stippellijn ofn iet?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: stippellijn ofn iet?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "spelers": {
+          "gem": 3.4,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Rover reed ver op Mars, vijfhonderd kilometer?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Opportunity rover drove a long way. Forty km?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Fourteen years on Mars; tens of kilometres, maybe thirty."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Forty-five kilometres on Mars."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "More than a marathon"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer reed de Marswagen Opportunity in zijn veertien jaar op Mars?",
+        "en": "How many kilometres did NASA’s Opportunity rover drive in its 14 years on Mars?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "perseverance-passenger-names",
@@ -638,7 +1058,7 @@
       "explanation_en": "NASA used an electron beam to write the names on three chips the size of fingernails.",
       "explanation_nl": "NASA schreef de namen met een elektronenbundel op drie chips ter grootte van een vingernagel.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "10,932,295 people",
         "bron_geopend": true,
         "plezier": 4,
@@ -649,7 +1069,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -666,7 +1097,7 @@
       "explanation_en": "The first cookie came out underbaked after 25 minutes, even though the same dough takes just 16 to 18 minutes on Earth.",
       "explanation_nl": "Het eerste koekje was na 25 minuten nog niet gaar, terwijl hetzelfde deeg op aarde maar 16 tot 18 minuten nodig heeft.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "130 minutes",
         "bron_geopend": true,
         "plezier": 5,
@@ -677,7 +1108,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -694,7 +1136,7 @@
       "explanation_en": "Water cools the astronaut in the inner layers while the outer ones protect against tiny space rocks.",
       "explanation_nl": "Water in de binnenste lagen koelt de astronaut, terwijl de buitenste lagen beschermen tegen piepkleine ruimtestenen.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The flexible parts of the suit are made from as many as 16 layers of material.",
         "bron_geopend": true,
         "plezier": 3,
@@ -711,7 +1153,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     }
   ]

@@ -1070,6 +1070,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Grotten zijn soms heel uitgestrekt, zeshonderd km misschien."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Mammoth Cave passages, three hundred km maybe. Not sure."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Cave passages add up. Maybe 600 kilometres?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Caves go on for hundreds of kilometres."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Mammoth Cave keeps growing"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {

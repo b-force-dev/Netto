@@ -75,7 +75,35 @@
         },
         "definitief": true,
         "aangepast_op": "2026-12-18T11:23:54Z",
-        "aanpassing": "'voor de scheepvaart' weg"
+        "aanpassing": "'voor de scheepvaart' weg",
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Suezkanaal, toen al? Misschien rond 1880."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Suez Canal, around the 1860s or 70s. Guessing 1870."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Sometime in the 1860s, I'd guess, Victorian engineering."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "The Suez Canal, 1869."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Before Panama"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "In welk jaar werd het Suezkanaal voor de scheepvaart geopend?",
@@ -249,20 +277,20 @@
     },
     {
       "id": "ship-titanic-height-bridge-32m",
-      "question_en": "How tall was the Titanic from keel to bridge?",
-      "question_nl": "Hoe hoog was de Titanic van de kiel tot de brug?",
-      "answer": 32,
+      "question_en": "How tall was the Titanic?",
+      "question_nl": "Hoe hoog was de Titanic?",
+      "answer": 53,
       "unit": "meter",
       "category": "Schepen",
       "why_uncertain": "De afmetingen van de Titanic zijn indrukwekkend, maar de hoogte van kiel tot brug is onbekend.",
-      "source_url": "https://en.wikipedia.org/wiki/Titanic",
-      "checked_on": "2026-12-15",
-      "evidence_nl": "Wikipedia (Titanic): \"the ship's total height, measured from the base of the keel to the top of the bridge, was 104 feet (32 m)\"",
-      "explanation_en": "That height is about the same as a ten-storey building.",
-      "explanation_nl": "Die hoogte is ongeveer gelijk aan een gebouw van tien verdiepingen.",
+      "source_url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/history-of-rms-titanic",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "WHOI: 175 feet from the keel to the top of the four stacks (53,3 m); Wikipedia noemt ook 53,3 m.",
+      "explanation_en": "From the bottom of the hull to the top of the four funnels it was 53 metres. Almost 11 metres of that was below the waterline.",
+      "explanation_nl": "Van de onderkant van het schip tot de top van de vier schoorstenen was het 53 meter. Bijna 11 meter daarvan lag onder water.",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "The ship's total height, measured from the base of the keel to the top of the bridge, was 104 ft (32 m).",
+        "brongetal": "175 feet tall from the keel to the top of the four stacks",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Exact 32 m in de bron. Verrassend getal bij een wereldberoemd schip. Let op: eenheid staat achteraan ('in meter'); eigenaar wil liever 'Hoeveel meter ...'.",
@@ -274,18 +302,68 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "'Tot de top van zijn schoorstenen' weggehaald; staat in de uitleg.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "53 meter is gewoon de hoogte die overal voor de Titanic genoemd wordt, dus 'tot de schoorstenen' kan weg. Dat staat in de uitleg.",
+          "op": "2026-12-18T18:34:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:34:56Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 3,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Het schip was enorm, veertig meter hoog?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Titanic height, roughly sixty metres."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Titanic was enormous; fifty metres, I'd say."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Fifty-three metres high."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Keel to funnels?"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter hoog was de Titanic, van kiel tot brug?",
-        "en": "How many metres tall was the Titanic, from keel to bridge?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe hoog was de Titanic tot de top van zijn schoorstenen?",
+        "en": "How tall was the Titanic up to the top of its funnels?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
+      },
+      "vorige_vraag_2": {
+        "nl": "Hoe hoog was de Titanic van de kiel tot de brug?",
+        "en": "How tall was the Titanic from keel to bridge?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {
@@ -346,7 +424,7 @@
       "explanation_en": "The Carpathia reached the lifeboats in the early morning after the sinking.",
       "explanation_nl": "De Carpathia bereikte de reddingsboten in de vroege ochtend na het zinken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Carpathia arrived about an hour and a half after the sinking and rescued all of the 710 survivors by 09:15 on 15 April.",
         "bron_geopend": true,
         "plezier": 4,
@@ -365,7 +443,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel overlevenden van de Titanic-ramp werden gered door de RMS Carpathia?",
@@ -444,6 +533,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 3
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Panamakanaal, misschien tachtig kilometer."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Panama Canal, around eighty km."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Panama Canal, around eighty kilometres, I'd say."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Eighty-two kilometres, I believe."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Narrow bit of Central America"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {

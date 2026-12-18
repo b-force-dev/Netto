@@ -197,6 +197,34 @@
           "b": 3,
           "reden_a": "Ik denk aan de eerste wintersporten.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.2,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Winter, dus sporten als ski, misschien vijftien onderdelen."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "First Winter Olympics, twelve events, I think."
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Winter sports, not my thing. Sixteen maybe?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Sixteen events at the first winter games."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Far fewer sports then"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -365,7 +393,7 @@
       "explanation_en": "Students in Houghton, Michigan, rolled it in 2013; 10.04 metres equals 1,004 centimetres, with a diameter of 3.20 metres.",
       "explanation_nl": "Studenten in Houghton (Michigan) rolden hem in 2013; 10,04 meter is 1.004 centimeter, met een diameter van 3,20 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The largest snowball measures 10.04 m (32.94 ft) in circumference and was rolled by students from ASME Michigan Technological University (USA), in Houghton, Michigan, USA, on 29 March 2013.",
         "bron_geopend": true,
         "plezier": 4,
@@ -385,7 +413,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig maakrecord: zo groot als de makers wilden.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Wat was de omtrek in centimeter van de grootste sneeuwbal ooit gemaakt?",
@@ -901,6 +940,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 5
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Het liedje is van de jaren tachtig, dus toen zal het zijn."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Came out in 1984, but number one? Wouldn't surprise me later."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Pop classic from 1984, no idea when it topped charts."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "A Christmas song; I know it from shops."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Heard this every December here"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {

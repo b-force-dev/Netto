@@ -112,8 +112,8 @@
     },
     {
       "id": "oud-nr13",
-      "question_en": "How much energy does a McDonald's Big Mac provide in the US?",
-      "question_nl": "Hoeveel energie levert een Big Mac van McDonald's in de VS?",
+      "question_en": "How many calories are in a Big Mac?",
+      "question_nl": "Hoeveel calorieën zitten er in een Big Mac?",
       "answer": 580,
       "unit": "kilocalorieën",
       "category": "Eten & drinken",
@@ -132,7 +132,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "the Big Mac has 580 kcal",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Duidelijke vraag. Porties verschillen per land.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -143,20 +143,65 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "'In de VS' en 'energie' weggehaald; het verschil per land staat in de uitleg.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
-          "op": "2026-12-18T10:48:28Z"
+          "tekst": "'In de VS' stond er omdat de Big Mac per land iets verschilt. Dat staat nu in de uitleg; het verschil is klein genoeg voor een schatting.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wrm like in de vs",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Big Mac ken ik wel, calorieen rond de 500 denk ik."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Ate plenty of them in my time. Roughly five hundred and fifty."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "I check nutrition labels at work; around 550 I'd guess."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Five hundred and fifty calories."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Depends on country"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
-      "explanation_nl": "De Amerikaanse Big Mac levert 580 kcal. (Bron: Wikipedia.)",
-      "explanation_en": "The US Big Mac provides 580 kcal. (Source: Wikipedia.)",
+      "explanation_nl": "Dit is de Amerikaanse Big Mac. In Europa heeft hij iets minder calorieën.",
+      "explanation_en": "This is the American Big Mac. In Europe it has slightly fewer calories.",
       "vorige_vraag": {
-        "nl": "Hoeveel kilocalorieën bevat een Amerikaanse McDonald’s Big Mac?",
-        "en": "How many kilocalories does an American McDonald's Big Mac contain?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoeveel energie levert een Big Mac van McDonald's in de VS?",
+        "en": "How much energy does a McDonald's Big Mac provide in the US?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       }
     },
     {
@@ -221,6 +266,34 @@
           "b": 3,
           "reden_a": "Ik denk aan de burgers.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Veel vlees in een Big Mac, misschien vijfentwintig gram eiwit."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Big Mac, twenty-five grams of protein sounds about right."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Big Mac protein, maybe 25 grams?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "A hamburger is not a health food."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Two thin patties"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Dit is de Amerikaanse Big Mac; in andere landen scheelt het een paar gram.",
@@ -420,10 +493,10 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "39 grams of sugar",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Onjuiste afronding en Amerikaanse maateenheid verwijderd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -444,6 +517,45 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Zoveel suiker? Misschien negenendertig gram."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Fizzy drinks are sugary, around forty grams a can."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Coke has loads of sugar. Around 39 grams, I think."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Thirty-nine grams of sugar; too much."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "About eleven percent sugar"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Een Amerikaans blikje van 355 ml bevat 39 gram suiker. (Bron: Wikipedia.)",

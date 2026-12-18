@@ -154,7 +154,7 @@
     "checked_on": "2026-12-12",
     "source_note": "GS1 article says the pack cost 67 cents; confirmed via search snippet, page text not retrievable by direct fetch.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "cost 67 cents",
       "bron_geopend": true,
       "plezier": 4,
@@ -169,11 +169,22 @@
       "plezier_voor_spelers": 4,
       "aanpassing": "Kauwgom, barcode en jaartal in beide talen vermeld.",
       "claude_mening": {
-        "eens": true,
-        "oordeel": "goed",
-        "tekst": "leuk en met aanknopingspunt.",
-        "op": "2026-12-18T12:31:02Z"
-      }
+        "eens": false,
+        "oordeel": "twijfel",
+        "tekst": "Leuk weetje, maar de prijs van kauwgom in 1974 is moeilijk te schatten en zegt weinig. Jij beslist.",
+        "op": "2026-12-18T18:49:35Z"
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "afgekeurd",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "af"
+      },
+      "definitief": false
     },
     "vorige_vraag": {
       "nl": "Wat kostte het pakje Juicy Fruit dat in 1974 als eerste werd gescand?",
@@ -284,6 +295,34 @@
         "b": 3,
         "reden_a": "Een iPhone is herkenbaar, al voelt het gewicht als een productdetail.",
         "reden_b": ""
+      },
+      "spelers": {
+        "gem": 2,
+        "kent": 3.4,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 2,
+            "reactie": "Telefoon van rond de tweehonderd gram, denk ik."
+          },
+          "Mark": {
+            "leuk": 1,
+            "reactie": "iPhone weight, roughly a hundred and seventy grams."
+          },
+          "Priya": {
+            "leuk": 2,
+            "reactie": "Phones are about 170 to 190 grams, I'd say."
+          },
+          "Lena": {
+            "leuk": 1,
+            "reactie": "A telephone of 170 grams."
+          },
+          "Aiko": {
+            "leuk": 4,
+            "reactie": "Base model feels light"
+          }
+        },
+        "op": "2026-12-18"
       }
     },
     "vorige_vraag": {
@@ -345,6 +384,34 @@
       "model_oordeel": {
         "oordeel": "goedgekeurd",
         "plezier": 4
+      },
+      "spelers": {
+        "gem": 2.8,
+        "kent": 3,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 2,
+            "reactie": "Apple was toen al duur, tweeduizend dollar misschien."
+          },
+          "Mark": {
+            "leuk": 3,
+            "reactie": "First Mac, pricey. Two thousand dollars?"
+          },
+          "Priya": {
+            "leuk": 3,
+            "reactie": "Two thousand dollars for an early Mac? That sounds right."
+          },
+          "Lena": {
+            "leuk": 1,
+            "reactie": "Two and a half thousand dollars."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Original Macintosh launch trivia"
+          }
+        },
+        "op": "2026-12-18"
       }
     },
     "vorige_vraag": {
@@ -355,10 +422,10 @@
   },
   {
     "id": "hs-008",
-    "question_en": "What was the Sony PlayStation's US launch price in 1995?",
-    "question_nl": "Wat kostte de PlayStation in de VS bij de introductie in 1995?",
+    "question_en": "How much did the first PlayStation cost in the US?",
+    "question_nl": "Wat kostte de eerste PlayStation in Amerika?",
     "answer": 299,
-    "unit": "US dollars",
+    "unit": "dollar",
     "category": "toys and games (price with year)",
     "why_uncertain": "Consoles today cost 400-600 dollars; in 1995 money the price is not obvious.",
     "source_url": "https://en.wikipedia.org/wiki/PlayStation_(console)",
@@ -377,13 +444,65 @@
         "reden_a": "Ik vergelijk met consoles van nu.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+        "op": "2026-12-18T19:08:14Z"
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "goed",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "klaar"
+      },
+      "definitief": true,
+      "spelers": {
+        "gem": 2.6,
+        "kent": 3,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 3,
+            "reactie": "Rond driehonderd dollar, denk ik."
+          },
+          "Mark": {
+            "leuk": 2,
+            "reactie": "First PlayStation, three hundred dollars I'd guess."
+          },
+          "Priya": {
+            "leuk": 3,
+            "reactie": "PlayStation was around 300 dollars at launch?"
+          },
+          "Lena": {
+            "leuk": 1,
+            "reactie": "A game machine; not my world."
+          },
+          "Aiko": {
+            "leuk": 4,
+            "reactie": "Famous Sony price announcement"
+          }
+        },
+        "op": "2026-12-18"
+      }
     },
     "vorige_vraag": {
+      "nl": "Wat kostte de PlayStation in de VS bij de introductie in 1995?",
+      "en": "What was the Sony PlayStation's US launch price in 1995?",
+      "herschreven_op": "2026-12-18T19:08:14Z"
+    },
+    "vorige_vraag_2": {
       "en": "What was the launch price of the Sony PlayStation in the US in September 1995, in US dollars?",
       "nl": "Wat was de introductieprijs van de Sony PlayStation in de VS in september 1995, in Amerikaanse dollars?",
       "herschreven_op": "2026-12-13"
-    }
+    },
+    "explanation_nl": "Zo duur was hij in 1995, toen hij in de VS in de winkel kwam.",
+    "explanation_en": "That was the price in 1995, when it went on sale in the US."
   },
   {
     "id": "hs-009",
@@ -472,10 +591,10 @@
   },
   {
     "id": "hs-011",
-    "question_en": "What did the first iPhone (4 GB) cost at launch in 2007?",
-    "question_nl": "Wat kostte de eerste iPhone (4 GB) bij de lancering in 2007?",
+    "question_en": "How much did the cheapest version of the first iPhone cost?",
+    "question_nl": "Wat kostte de goedkoopste versie van de eerste iPhone?",
     "answer": 499,
-    "unit": "US dollars",
+    "unit": "dollar",
     "category": "everyday technology (price with year)",
     "why_uncertain": "Today's phones cost 800-1,200 dollars; the 2007 price (with contract) is easy to misjudge.",
     "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
@@ -494,13 +613,67 @@
         "reden_a": "De oorspronkelijke iPhone is nostalgisch en de introductieprijs een leuk vergelijkingspunt.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "goed",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "klaar"
+      },
+      "definitief": true,
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Er waren twee versies (499 en 599 dollar), dus zonder iets erbij is de vraag niet eerlijk. '4 GB' is vervangen door 'de goedkoopste versie'.",
+        "op": "2026-12-18T18:16:40Z",
+        "voor": {
+          "oordeel": "goed",
+          "opmerking": "moet 4gb erbij>",
+          "labels": []
+        }
+      },
+      "aangepast_op": "2026-12-18T18:16:40Z",
+      "aanpassing": "'4 GB' en jaartal vervangen door 'de goedkoopste versie'; details in de uitleg.",
+      "spelers": {
+        "gem": 3.6,
+        "kent": 3.4,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 4,
+            "reactie": "Rond de vijfhonderd dollar, dat klinkt als het begin."
+          },
+          "Mark": {
+            "leuk": 4,
+            "reactie": "First iPhone, five hundred dollars, I remember that much."
+          },
+          "Priya": {
+            "leuk": 3,
+            "reactie": "I remember roughly 500 dollars, maybe with a contract."
+          },
+          "Lena": {
+            "leuk": 2,
+            "reactie": "A telephone, that is all it is."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Remember that keynote slide"
+          }
+        },
+        "op": "2026-12-18"
+      }
     },
     "vorige_vraag": {
-      "en": "What was the US price of the first iPhone (4 GB model) as announced by Apple in January 2007, in US dollars?",
-      "nl": "Wat was de prijs in de VS van de eerste iPhone (model van 4 GB) zoals Apple die in januari 2007 aankondigde, in Amerikaanse dollars?",
-      "herschreven_op": "2026-12-13"
-    }
+      "nl": "Wat kostte de eerste iPhone (4 GB) bij de lancering in 2007?",
+      "en": "What did the first iPhone (4 GB) cost at launch in 2007?",
+      "herschreven_op": "2026-12-18T18:16:40Z"
+    },
+    "explanation_nl": "In 2007 kostte de iPhone met 4 GB 499 dollar en die met 8 GB 599 dollar.",
+    "explanation_en": "In 2007 the 4 GB iPhone cost $499 and the 8 GB model $599."
   },
   {
     "id": "hs-012",
@@ -619,6 +792,34 @@
         "b": 4,
         "reden_a": "Een kwart miljard van ??n telefoon vertel ik door.",
         "reden_b": ""
+      },
+      "spelers": {
+        "gem": 3.2,
+        "kent": 3,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 3,
+            "reactie": "Nokia, honderden miljoenen verkocht misschien."
+          },
+          "Mark": {
+            "leuk": 3,
+            "reactie": "Nokia 1100 sold hundreds of millions, I reckon."
+          },
+          "Priya": {
+            "leuk": 3,
+            "reactie": "Everyone had one. Probably around 250 million."
+          },
+          "Lena": {
+            "leuk": 2,
+            "reactie": "A simple phone, sold in millions."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Indestructible little phone"
+          }
+        },
+        "op": "2026-12-18"
       }
     },
     "vorige_vraag": {
@@ -793,7 +994,35 @@
           "labels": []
         }
       },
-      "aangepast_op": "2026-12-18T07:26:51Z"
+      "aangepast_op": "2026-12-18T07:26:51Z",
+      "spelers": {
+        "gem": 4.2,
+        "kent": 3,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 4,
+            "reactie": "Katoen kost veel water, misschien duizenden liters."
+          },
+          "Mark": {
+            "leuk": 4,
+            "reactie": "Crikey, thousands of litres for one shirt? That's wild."
+          },
+          "Priya": {
+            "leuk": 4,
+            "reactie": "Huge amount for one shirt. Around 2,000 litres?"
+          },
+          "Lena": {
+            "leuk": 4,
+            "reactie": "Cotton is thirsty; I did not know it was that thirsty."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Cotton farming uses loads"
+          }
+        },
+        "op": "2026-12-18"
+      }
     },
     "vorige_vraag": {
       "nl": "Hoeveel zoet water is er nodig om één katoenen T-shirt te maken?",
@@ -995,7 +1224,7 @@
     "question_en": "How much does an empty 330 ml aluminium drinks can weigh?",
     "question_nl": "Hoe zwaar is een leeg aluminium drankblikje van 330 ml?",
     "answer": 13,
-    "unit": "grams",
+    "unit": "gram",
     "category": "packaging",
     "why_uncertain": "A can feels weightless; guesses range from 5 to 30 grams.",
     "source_url": "https://alustory.international-aluminium.org/packaging/lightweight/",
@@ -1004,7 +1233,7 @@
     "explanation_en": "The International Aluminium Institute gives about 13 grams; the first cans weighed more than 80 grams.",
     "explanation_nl": "Het International Aluminium Institute noemt ongeveer 13 gram; de eerste blikjes wogen meer dan 80 gram.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "about 13 grams",
       "bron_geopend": true,
       "plezier": 4,
@@ -1027,7 +1256,18 @@
         "oordeel": "goed",
         "tekst": "leuk en met aanknopingspunt.",
         "op": "2026-12-18T12:31:02Z"
-      }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "afgekeurd",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "af"
+      },
+      "definitief": false
     },
     "vorige_vraag": {
       "nl": "Hoeveel gram weegt een leeg aluminium drankblikje van 330 ml?",

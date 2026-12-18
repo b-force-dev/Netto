@@ -55,7 +55,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 1.8,
+          "kent": 4.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Dertien strepen, zeven rood en zes wit toch?"
+            },
+            "Mark": {
+              "leuk": 1,
+              "reactie": "Thirteen stripes on the American flag."
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Thirteen stripes, the thirteen colonies. Easy."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Thirteen stripes, of course."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Original colonies"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
@@ -477,10 +505,10 @@
       "explanation_nl": "Uluru steekt 348 meter boven de vlakte uit en ligt op 863 meter boven zee. (Wikipedia)",
       "explanation_en": "Uluru rises 348 metres above the plain to 863 metres above sea level. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "348 m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Referentiepunt verduidelijkt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -495,7 +523,46 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Uluru ook in het Engels als rots aangeduid."
+        "aanpassing": "Uluru ook in het Engels als rots aangeduid.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Uluru is hoog, maar ik denk tweehonderd meter."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Uluru, a few hundred metres above the plain."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Big rock but flattish; maybe three hundred metres?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Uluru, 348 metres above the plain."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Looks massive on flat ground"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter steekt de Australische rots Uluru boven de vlakte uit?",
@@ -1044,7 +1111,7 @@
       "explanation_nl": "De Grand Canyon is 446 km lang. (Wikipedia)",
       "explanation_en": "The Grand Canyon is 446 km long. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "446 km",
         "bron_geopend": true,
         "plezier": 4,
@@ -1068,6 +1135,45 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
           "op": "2026-12-18T10:48:28Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "De Grand Canyon is enorm, dus honderden kilometers zeker."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Grand Canyon, hundreds of kilometres, four-fifty feels right."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Grand Canyon runs hundreds of kilometres. Maybe 400?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "I have seen photos; it is enormous."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Following the river presumably"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {

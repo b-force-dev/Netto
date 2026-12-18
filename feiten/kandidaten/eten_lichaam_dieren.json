@@ -459,7 +459,7 @@
     "explanation_en": "Guinness World Records recognised Pepper X in 2023 at an average of 2,693,000 Scoville heat units.",
     "explanation_nl": "Guinness World Records erkende Pepper X in 2023 met gemiddeld 2.693.000 Scoville-eenheden.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "an average of 2,693,000 Scoville Heat Units",
       "bron_geopend": true,
       "plezier": 4,
@@ -478,11 +478,22 @@
       "plezier_voor_spelers": 5,
       "aanpassing": "De schaal van Scoville natuurlijker benoemd.",
       "claude_mening": {
-        "eens": true,
-        "oordeel": "goed",
-        "tekst": "leuk en met aanknopingspunt.",
-        "op": "2026-12-18T12:31:02Z"
-      }
+        "eens": false,
+        "oordeel": "twijfel",
+        "tekst": "Klopt, maar de Scoville-schaal kent bijna niemand: lastig te schatten. Jij beslist.",
+        "op": "2026-12-18T18:49:35Z"
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "afgekeurd",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "af"
+      },
+      "definitief": false
     },
     "vorige_vraag": {
       "nl": "Hoeveel Scoville-eenheden haalt Pepper X, de heetste peper ter wereld, gemiddeld?",
@@ -569,7 +580,7 @@
     "question_en": "How many new red blood cells does the bone marrow of an adult produce every second?",
     "question_nl": "Hoeveel nieuwe rode bloedcellen maakt het beenmerg van een volwassene elke seconde aan?",
     "answer": 2400000,
-    "unit": "cells per second",
+    "unit": "bloedcellen per seconde",
     "category": "human_body",
     "why_uncertain": "The scale is invisible: 1,000 per second or 100 million per second would both sound plausible.",
     "source_url": "https://en.wikipedia.org/wiki/Red_blood_cell",
@@ -594,6 +605,45 @@
         "oordeel": "goed",
         "tekst": "leuk en met aanknopingspunt.",
         "op": "2026-12-18T12:31:02Z"
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "goed",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "klaar"
+      },
+      "definitief": true,
+      "spelers": {
+        "gem": 3,
+        "kent": 2.6,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 2,
+            "reactie": "Bloedcellen maken, vast duizenden per seconde."
+          },
+          "Mark": {
+            "leuk": 2,
+            "reactie": "Bone marrow, no idea. A million a second seems a lot."
+          },
+          "Priya": {
+            "leuk": 3,
+            "reactie": "Nurse brain says millions a second; two million, maybe?"
+          },
+          "Lena": {
+            "leuk": 3,
+            "reactie": "Two million cells every second."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Replacing billions daily"
+          }
+        },
+        "op": "2026-12-18"
       }
     }
   },
@@ -650,7 +700,19 @@
         ]
       },
       "definitief": true,
-      "aangepast_op": "2026-12-18T11:07:04Z"
+      "aangepast_op": "2026-12-18T11:07:04Z",
+      "spelers": {
+        "gem": 2,
+        "kent": 2,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 2,
+            "reactie": "Koeien geven veel melk, misschien zevenduizend kilo per jaar?"
+          }
+        },
+        "op": "2026-12-18"
+      }
     },
     "vorige_vraag": {
       "nl": "Hoeveel melk gaf een Nederlandse melkkoe gemiddeld in 2023?",
@@ -704,7 +766,35 @@
         "op": "2026-12-17",
         "stap": "klaar"
       },
-      "definitief": true
+      "definitief": true,
+      "spelers": {
+        "gem": 2.2,
+        "kent": 1.8,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 3,
+            "reactie": "Paarden worden dertig, veertig jaar misschien."
+          },
+          "Mark": {
+            "leuk": 2,
+            "reactie": "Horses don't last that long, thirty years tops."
+          },
+          "Priya": {
+            "leuk": 2,
+            "reactie": "Horses usually live to about thirty. Forty for a record?"
+          },
+          "Lena": {
+            "leuk": 2,
+            "reactie": "A horse of sixty years is ancient."
+          },
+          "Aiko": {
+            "leuk": 2,
+            "reactie": "Double a normal lifespan"
+          }
+        },
+        "op": "2026-12-18"
+      }
     },
     "vorige_vraag": {
       "nl": "Hoe oud werd Old Billy, het oudst geworden paard ooit, in jaren?",
@@ -787,7 +877,35 @@
         "op": "2026-12-18",
         "stap": "klaar"
       },
-      "definitief": true
+      "definitief": true,
+      "spelers": {
+        "gem": 3.4,
+        "kent": 2,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 4,
+            "reactie": "Een kip legt maar één per dag, dus minder dan driehonderdvijfenzestig."
+          },
+          "Mark": {
+            "leuk": 3,
+            "reactie": "A hen laying every day? Three hundred and something, surely."
+          },
+          "Priya": {
+            "leuk": 3,
+            "reactie": "Hens lay a lot, but not that many. Maybe 300?"
+          },
+          "Lena": {
+            "leuk": 3,
+            "reactie": "One egg a day would be 365."
+          },
+          "Aiko": {
+            "leuk": 4,
+            "reactie": "Can she exceed one daily?"
+          }
+        },
+        "op": "2026-12-18"
+      }
     },
     "vorige_vraag": {
       "nl": "Hoeveel eieren legde de recordkip in 364 dagen?",
@@ -845,8 +963,8 @@
   },
   {
     "id": "eld-023",
-    "question_en": "How deep was the deepest recorded dive by a Cuvier's beaked whale?",
-    "question_nl": "Hoe diep was de diepste gemeten duik van een dolfijn van Cuvier?",
+    "question_en": "What is the deepest dive ever recorded by a mammal?",
+    "question_nl": "Wat is de diepste duik ooit gemeten van een zoogdier?",
     "answer": 2992,
     "unit": "m",
     "category": "animals_pets",
@@ -854,13 +972,13 @@
     "source_url": "https://en.wikipedia.org/wiki/Cuvier%27s_beaked_whale",
     "checked_on": "2026-12-12",
     "source_note": "Wikipedia 'Cuvier's beaked whale' (citing Schorr et al. 2014): recorded dives reached 2,992 m, the deepest among mammals.",
-    "explanation_en": "In 2014 researchers recorded a dive of 2,992 metres off California, the deepest known for any mammal.",
-    "explanation_nl": "In 2014 maten onderzoekers bij Californië een duik van 2.992 meter, de diepste die van een zoogdier bekend is.",
+    "explanation_en": "A Cuvier's beaked whale dived 2,992 metres deep off California in 2014.",
+    "explanation_nl": "Een spitssnuitdolfijn van Cuvier dook in 2014 bij Californië 2.992 meter diep.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "goedgekeurd",
       "brongetal": "2,992 m",
       "bron_geopend": true,
-      "plezier": 5,
+      "plezier": 4,
       "opmerking": "Getal staat op de Wikipedia-pagina. Nederlandse naam verbeterd: het dier heet 'dolfijn van Cuvier', niet 'Cuvier-snaveldolfijn'.",
       "gekeurd_op": "2026-12-12",
       "oud": {
@@ -876,11 +994,60 @@
       "claude_mening": {
         "eens": true,
         "oordeel": "goed",
-        "tekst": "leuk en met aanknopingspunt.",
-        "op": "2026-12-18T12:31:02Z"
+        "tekst": "Ik zou hem houden: walvissen en dolfijnen zijn ook zoogdieren, dus je kunt goed redeneren (hoe diep duikt een potvis?). Welk dier het is, staat in de uitleg.",
+        "op": "2026-12-18T19:06:27Z",
+        "voor": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "labels": []
+        }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 5
+      },
+      "eigenaar": {
+        "oordeel": "goed",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "klaar"
+      },
+      "definitief": true,
+      "spelers": {
+        "gem": 4,
+        "kent": 3,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 4,
+            "reactie": "Walvis misschien, twee kilometer diep?"
+          },
+          "Mark": {
+            "leuk": 3,
+            "reactie": "Whales go deep, two kilometres for a mammal, maybe."
+          },
+          "Priya": {
+            "leuk": 4,
+            "reactie": "Whales dive deep. Maybe two kilometres for a mammal?"
+          },
+          "Lena": {
+            "leuk": 4,
+            "reactie": "A whale diving almost three kilometres down."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Probably a beaked whale"
+          }
+        },
+        "op": "2026-12-18"
       }
     },
     "vorige_vraag": {
+      "nl": "Hoe diep was de diepste gemeten duik van een dolfijn van Cuvier?",
+      "en": "How deep was the deepest recorded dive by a Cuvier's beaked whale?",
+      "herschreven_op": "2026-12-18T18:49:35Z"
+    },
+    "vorige_vraag_2": {
       "en": "How deep, in metres, did the deepest recorded dive of a Cuvier's beaked whale go (the record among mammals)?",
       "nl": "Hoe diep in meters reikte de diepste gemeten duik van een dolfijn van Cuvier (het record onder zoogdieren)?",
       "herschreven_op": "2026-12-13"
@@ -939,6 +1106,34 @@
       "model_oordeel": {
         "oordeel": "goedgekeurd",
         "plezier": 5
+      },
+      "spelers": {
+        "gem": 4,
+        "kent": 2.6,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 5,
+            "reactie": "Vogels vliegen ver, misschien tienduizend km zonder landen."
+          },
+          "Mark": {
+            "leuk": 3,
+            "reactie": "Birds flying thousands of km without landing, impressive."
+          },
+          "Priya": {
+            "leuk": 3,
+            "reactie": "Birds flying nonstop for thousands of kilometres? Maybe 5,000."
+          },
+          "Lena": {
+            "leuk": 4,
+            "reactie": "A bird over the ocean, without landing."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Pacific migration is amazing"
+          }
+        },
+        "op": "2026-12-18"
       }
     },
     "vorige_vraag": {
@@ -999,6 +1194,34 @@
       "model_oordeel": {
         "oordeel": "goedgekeurd",
         "plezier": 5
+      },
+      "spelers": {
+        "gem": 4,
+        "kent": 2.8,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 4,
+            "reactie": "Pinguïns duiken diep, misschien tweehonderd meter."
+          },
+          "Mark": {
+            "leuk": 3,
+            "reactie": "Penguins diving that deep? Three hundred sounds plausible."
+          },
+          "Priya": {
+            "leuk": 4,
+            "reactie": "Penguins dive deep. I think over 500 metres."
+          },
+          "Lena": {
+            "leuk": 4,
+            "reactie": "Penguins dive deeper than I expected."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Astonishing breath control"
+          }
+        },
+        "op": "2026-12-18"
       }
     },
     "vorige_vraag": {

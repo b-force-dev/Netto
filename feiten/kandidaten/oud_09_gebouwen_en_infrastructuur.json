@@ -54,6 +54,34 @@
           "b": 4,
           "reden_a": "Miljoenen klinknagels in de Eiffeltoren is een indrukwekkend verborgen detail.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Een Eiffeltoren vol klinknagels, miljoenen ongetwijfeld."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Rivets on the Eiffel Tower, millions. Two million?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Two million rivets, maybe? Eiffel is all metal joints."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Two and a half million rivets."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "More Eiffel hardware"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -98,13 +126,60 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Een van de bekendste gebouwen ter wereld; nu met een stippellijn.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: ken ik niet?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: ken ik niet?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Een gebouw van zeventig meter lijkt me wel te kunnen."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Taj Mahal, sixty metres with the dome, I reckon."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Famous, but I have never measured it. Around 70 metres?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "I have never been to India, sadly."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Including the finial?"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is de Taj Mahal?",
         "en": "How many metres high is the Taj Mahal?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr25",
@@ -161,6 +236,34 @@
           "b": 3,
           "reden_a": "De Petronas-torens zijn herkenbaar, maar de verdiepingstelling is vrij willekeurig.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Die torens zijn hoog, tot 100 verdiepingen misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Petronas towers, eighty-odd floors. Eighty-eight rings a bell."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Skyscrapers in Kuala Lumpur, ninety storeys? Guessing."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Eighty-eight floors."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Auspicious floor count"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -190,7 +293,7 @@
       "explanation_nl": "De opgegeven lengte is 3.940 km. (Wikipedia)",
       "explanation_en": "The listed length is 3,940 km. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "2,448 mi (3,940 km)",
         "bron_geopend": true,
         "plezier": 4,
@@ -209,13 +312,64 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn toegevoegd.",
+          "op": "2026-12-18T18:34:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wat was route 66 ook alweer misschien stippellijnen",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Route 66 hoor je vaak, vast een paar duizend km."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Route 66, the Mother Road. Four thousand km?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Route 66 is a road trip legend; four thousand km?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Route 66, almost four thousand kilometres."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Chicago to California"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer lang was Route 66?",
         "en": "How many kilometres long was Route 66?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr829",
@@ -381,10 +535,10 @@
       "explanation_nl": "De 1.056.006 tegels zijn glanzend wit of mat crèmekleurig. (Wikipedia)",
       "explanation_en": "The 1,056,006 tiles are glossy white or matte cream. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "1,056,006 tiles",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Exacte telling gebruikt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -405,8 +559,51 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Een dak vol tegels, vast tienduizenden stuks."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Opera House tiles, a million? Loads of them."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Lots of tiles on that roof; around eight hundred thousand?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "A million tiles on the roof."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Love those patterned shells"
+            }
+          },
+          "op": "2026-12-18"
         }
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr218",
@@ -466,7 +663,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "112,32 meter hoge Domtoren",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "alleen_nl": true,
@@ -483,8 +680,35 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Te Nederlands onderwerp voor een internationaal spel). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar",
+          "labels": [
+            "alleen_nl"
+          ]
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 5,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Mijn stad, de Dom is hoog, ik zeg honderdtien."
+            }
+          },
+          "op": "2026-12-18"
         }
-      }
+      },
+      "alleen_nl": true
     },
     {
       "id": "oud-nr569",
@@ -635,7 +859,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "132 kamers",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -645,7 +869,46 @@
           "reden_a": "Dit herhaalt de vraag over Witte Huis-badkamers en voelt als weinig nieuwe informatie.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.6,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Veel kamers, misschien honderddertig."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "White House, a hundred-odd rooms, bigger than you'd think."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "White House has a lot of rooms. Maybe 132?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "A hundred and thirty-two rooms."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Seen on a tour programme"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
@@ -963,7 +1226,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.8,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "De brug is lang, misschien bijna drie kilometer."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Golden Gate, two and a half kilometres, roughly."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Golden Gate, I think about 2.7 kilometres."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "The span or the whole bridge? Unclear to me."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Including approaches I assume"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter lang is de Golden Gate Bridge?",
@@ -973,8 +1264,8 @@
     },
     {
       "id": "oud-nr818",
-      "question_en": "How much does the Eiffel Tower weigh in total?",
-      "question_nl": "Hoeveel weegt de Eiffeltoren in totaal?",
+      "question_en": "How much does the Eiffel Tower weigh?",
+      "question_nl": "Hoe zwaar is de Eiffeltoren?",
       "answer": 10100,
       "unit": "ton",
       "category": "Gebouwen en infrastructuur",
@@ -997,7 +1288,7 @@
       "explanation_nl": "De hele toren weegt 10.100 ton, inclusief het metalen geraamte. (toureiffel.paris)",
       "explanation_en": "The entire tower weighs 10,100 tonnes including its metal frame. (toureiffel.paris)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Total weight 10,100 tons",
         "bron_geopend": true,
         "plezier": 4,
@@ -1019,11 +1310,55 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Heel zwaar, misschien tienduizend ton."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Eiffel Tower in tonnes, eight thousand? Hard to picture."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "All that iron. Maybe 10,000 tonnes?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Ten thousand tonnes of iron."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Including everything on it"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel weegt de Eiffeltoren in totaal?",
+        "en": "How much does the Eiffel Tower weigh in total?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel ton weegt de Eiffeltoren in totaal?",
         "en": "How many tonnes does the Eiffel Tower weigh in total?",
         "herschreven_op": "2026-12-17"
@@ -1031,8 +1366,8 @@
     },
     {
       "id": "oud-nr22",
-      "question_en": "How many steps lead from ground level to the 160th floor of Dubai's Burj Khalifa?",
-      "question_nl": "Hoeveel treden leiden van de begane grond naar de 160e verdieping van de Burj Khalifa in Dubai?",
+      "question_en": "How many steps does the staircase in the Burj Khalifa have?",
+      "question_nl": "Hoeveel treden heeft de trap in de Burj Khalifa?",
       "answer": 2909,
       "unit": "treden",
       "category": "Gebouwen en infrastructuur",
@@ -1047,13 +1382,13 @@
         ],
         "in_spel": false
       },
-      "explanation_nl": "De trap van de begane grond tot de 160e verdieping telt 2.909 treden. (Wikipedia)",
-      "explanation_en": "There are 2,909 steps from ground level to the 160th floor. (Wikipedia)",
+      "explanation_nl": "De trap loopt van de begane grond tot de 160e verdieping.",
+      "explanation_en": "The staircase runs from the ground floor to the 160th floor.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "2,909 stairs from the ground floor to the 160th floor",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Begin- en eindpunt toegevoegd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -1071,9 +1406,53 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
-          "op": "2026-12-18T10:48:28Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.4,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Een gebouw dat zo hoog is, vast duizenden treden."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Burj Khalifa steps, thousands?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Thousands of steps; three thousand, I'd guess."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "Almost three thousand steps."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Eighteen steps per floor"
+            }
+          },
+          "op": "2026-12-18"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel treden leiden van de begane grond naar de 160e verdieping van de Burj Khalifa in Dubai?",
+        "en": "How many steps lead from ground level to the 160th floor of Dubai's Burj Khalifa?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -1187,15 +1566,15 @@
     },
     {
       "id": "oud-nr352",
-      "question_en": "How tall is the Statue of Liberty including its pedestal?",
-      "question_nl": "Hoe hoog is het Vrijheidsbeeld inclusief voetstuk?",
-      "answer": 93,
+      "question_en": "How tall is the Statue of Liberty itself?",
+      "question_nl": "Hoe hoog is het Vrijheidsbeeld zelf?",
+      "answer": 46,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
       "why_uncertain": "Het voetstuk is ongeveer even hoog als het beeld.",
-      "source_url": "https://nl.wikipedia.org/wiki/Vrijheidsbeeld_%28New_York%29",
-      "checked_on": "2026-12-16",
-      "evidence_nl": "Inclusief voetstuk is het beeld 93 meter hoog; het beeld alleen 46 meter.",
+      "source_url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia (infobox): 'Height of copper statue: 151 ft 1 in (46 m)'; 'Foundation of pedestal (ground) to tip of torch: 305 ft 1 in (93 m)'.",
       "herkomst": {
         "catalog_id": "text-c506463d26d093f6",
         "plekken": [
@@ -1206,11 +1585,11 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "Het beeld zelf is 46 meter hoog en met voetstuk 93 meter. (Wikipedia)",
-      "explanation_en": "The statue alone is 46 metres tall and reaches 93 metres with its pedestal. (Wikipedia)",
+      "explanation_nl": "Het beeld zelf is 46 meter. Met het voetstuk erbij is het van de grond tot de fakkel 93 meter.",
+      "explanation_en": "The statue itself is 46 metres. Including the pedestal it is 93 metres from the ground to the torch.",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "93 meter als de sokkel wordt meegerekend",
+        "brongetal": "Height of copper statue: 151 ft 1 in (46 m)",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
@@ -1223,12 +1602,63 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "Vraag gaat nu over het beeld zonder voetstuk: 46 m (was 93 m).",
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Van de grond tot de fakkel' bleef omslachtig. Nu vraagt hij naar het beeld zelf (46 m), net als bij het Christusbeeld; met voetstuk (93 m) staat in de uitleg. Antwoord is aangepast.",
+          "op": "2026-12-18T18:34:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T18:34:56Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 3.2,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Wat bedoelen ze met zelf, zonder sokkel dan?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Just the statue itself, not the pedestal? Guessing 46."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Lady Liberty is tall, maybe fifty metres without the pedestal?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Forty-six metres, without the pedestal."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Without that massive base"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter hoog is het Vrijheidsbeeld inclusief voetstuk?",
-        "en": "How many meters high is the Statue of Liberty including pedestal?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe hoog is het Vrijheidsbeeld, van de grond tot de fakkel?",
+        "en": "How tall is the Statue of Liberty from the ground to the torch?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
       }
     },
     {

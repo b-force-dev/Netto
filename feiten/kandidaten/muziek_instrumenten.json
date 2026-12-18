@@ -423,13 +423,41 @@
           "b": 4,
           "reden_a": "Ik vergelijk met een kamerbreedte.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Die wijzerplaten zijn groot, vijf meter misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Clock dial, seven metres across?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Clock faces are huge; seven metres, I'd guess."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Seven metres across."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Judging from Westminster Bridge"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
     {
       "id": "elizabeth-toren-treden",
-      "question_en": "How many steps lead from the base of London’s Elizabeth Tower to the belfry housing Big Ben?",
-      "question_nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower in Londen naar de klokkenkamer waar Big Ben hangt?",
+      "question_en": "How many steps lead up the Elizabeth Tower to Big Ben?",
+      "question_nl": "Hoeveel treden heeft de trap naar Big Ben in de Elizabeth Tower?",
       "answer": 334,
       "unit": "treden",
       "category": "klokken",
@@ -437,8 +465,8 @@
       "source_url": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/",
       "checked_on": "2026-12-13",
       "evidence_nl": "UK Parliament (Facts and figures: Big Ben and Elizabeth Tower): \"281 steps to the clock faces and 334 steps to the Belfry where Big Ben, the Great Bell, hangs.\"",
-      "explanation_en": "Another 65 steps lead to the Ayrton Light above the belfry.",
-      "explanation_nl": "Nog eens 65 treden leiden naar het Ayrton Light boven de belfort.",
+      "explanation_en": "Big Ben is the name of the great bell at the top; the tower itself is the Elizabeth Tower. It is 281 steps to the clock faces.",
+      "explanation_nl": "Big Ben is de naam van de grote klok bovenin; de toren zelf heet Elizabeth Tower. Tot de wijzerplaten zijn het 281 treden.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "281 steps to the clock faces and 334 steps to the Belfry where Big Ben, the Great Bell, hangs.",
@@ -454,14 +482,65 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
-        "aangepast_op": "2026-12-17"
+        "aangepast_op": "2026-12-17",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het klopt wel: Big Ben is eigenlijk de naam van de grote klok bovenin, de toren heet Elizabeth Tower. Tot de klok zijn het 334 treden. Dat staat nu ook in de uitleg.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wacht idt klotp toch niet of hoe werk tdat? t",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: wacht idt klotp toch niet of hoe werk tdat? t",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Die klokkentoren heeft veel trappen, dus misschien driehonderd."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Elizabeth Tower steps to Big Ben, three hundred-ish."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Tower of steps; four hundred, I'd think."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Three hundred steps to the bell."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Estimating from clock height"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower in Londen naar de klokkenkamer waar Big Ben hangt?",
+        "en": "How many steps lead from the base of London’s Elizabeth Tower to the belfry housing Big Ben?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower in Londen naar de klokkenkamer van Big Ben?",
         "en": "How many steps lead from the base of London’s Elizabeth Tower to the belfry housing Big Ben?",
         "herschreven_op": "2026-12-17"
       },
-      "vorige_vraag_2": {
+      "vorige_vraag_3": {
         "nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower naar de belfort?",
         "en": "How many steps lead from the base of the Elizabeth Tower to the belfry?",
         "herschreven_op": "2026-12-17"

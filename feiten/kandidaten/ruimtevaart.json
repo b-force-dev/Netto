@@ -71,7 +71,7 @@
       "explanation_en": "The 18 hexagonal beryllium segments are gold-plated and together form a 6.5-metre mirror.",
       "explanation_nl": "De 18 achthoekige beryllium-segmenten zijn verguld met goud en vormen samen een spiegel van 6,5 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Webb has a 6.5-meter-diameter (21-foot) gold-coated beryllium primary mirror made up of 18 separate hexagonal mirrors.",
         "bron_geopend": true,
         "plezier": 4,
@@ -89,7 +89,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -193,6 +204,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 5
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Satelliet van een halve meter misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Sputnik, the first satellite, about a metre across? Guess."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Sputnik was a small ball, maybe 58 cm across?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A metal ball, smaller than I imagined."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Beach ball with aerials"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -288,8 +327,8 @@
     },
     {
       "id": "ruimte-saturnv-hoogte",
-      "question_en": "How tall was the Saturn V rocket with the Apollo spacecraft on top?",
-      "question_nl": "Hoe hoog was de Saturn V-raket met het Apollo-ruimtevaartuig erop?",
+      "question_en": "How tall was the rocket that took people to the Moon?",
+      "question_nl": "Hoe hoog was de raket die mensen naar de maan bracht?",
       "answer": 111,
       "unit": "m",
       "category": "Raketten",
@@ -297,8 +336,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Saturn_V",
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: \"Height 111 m (363 ft)\".",
-      "explanation_en": "De Saturn V bracht twaalf Apollo-bemanningen naar de ruimte tussen 1967 en 1973.",
-      "explanation_nl": "De Saturn V bracht twaalf Apollo-bemanningen naar de ruimte tussen 1967 en 1973.",
+      "explanation_en": "That was the Saturn V, with the Apollo spacecraft on top. It was taller than the Statue of Liberty including its pedestal.",
+      "explanation_nl": "Dat was de Saturn V, met het Apollo-ruimteschip erop. Hij was hoger dan het Vrijheidsbeeld met voetstuk.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "With the Apollo spacecraft on top, the Saturn V stood 363 ft (111 m) tall, and, ignoring the fins, had a diameter of 33 ft (10 m) at its base.",
@@ -313,9 +352,61 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De raket met Apollo erbovenop expliciet benoemd."
+        "aanpassing": "Vraag over 'de maanraket'; de naam Saturn V staat in de uitleg.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Anders geformuleerd: de raket naar de maan is het haakje, de naam Saturn V staat in de uitleg.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: weet ik eige niet anders formulerne",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: weet ik eige niet anders formulerne",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:18:56Z",
+        "spelers": {
+          "gem": 3.4,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Zo'n raket is vast honderd meter of meer."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Saturn V was huge. About a hundred and ten metres."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Saturn V was huge; around a hundred metres, I think."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "The Saturn V, 111 metres."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Saturn V is iconic"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoe hoog was de Saturn V, de raket van de maanreizen?",
+        "en": "How tall was the Saturn V, the rocket of the Moon missions?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe hoog is de Saturn V raket, in meter?",
         "en": "How tall is the Saturn V rocket, in metres?",
         "herschreven_op": "2026-12-17"
@@ -639,6 +730,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Op de maan geweest, ik denk tien of twaalf mensen."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Twelve walked on the Moon, so a couple dozen flew there."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Twelve walked, but total flyers maybe two dozen? Not sure."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Twenty-four flew there; twelve walked."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Counting repeat astronauts once"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -649,8 +768,8 @@
     },
     {
       "id": "ruimte-mars-jaar",
-      "question_en": "How many Earth days does one year on Mars last?",
-      "question_nl": "Hoeveel Aardedagen duurt één jaar op Mars?",
+      "question_en": "How many Earth days does a year on Mars last?",
+      "question_nl": "Hoeveel aardse dagen duurt een jaar op Mars?",
       "answer": 687,
       "unit": "dagen",
       "category": "Planeten",
@@ -677,9 +796,56 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): schoolboekfeit, weinig verrassing). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Gedaan: 'aardse dagen'.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "doe maar aardse dagen",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "doe maar aardse dagen",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:18:56Z",
+        "aanpassing": "'Van onze dagen' wordt 'aardse dagen'.",
+        "spelers": {
+          "gem": 3.4,
+          "kent": 3.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Mars draait langzamer, dus rond zevenhonderd dagen."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Mars year is longer, about six hundred and eighty-seven days."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Almost two Earth years, so around six hundred eighty days."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A Mars year, 687 days."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Nearly two Earth years"
+            }
+          },
+          "op": "2026-12-18"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel van onze dagen duurt een jaar op Mars?",
+        "en": "How many of our days does a year on Mars last?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
       }
     },
     {
@@ -793,6 +959,34 @@
           "b": 3,
           "reden_a": "Ik plaats de ruimterace.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3.2,
+          "kent": 4.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Eerste satelliet, jaren vijftig, dat weet ik wel."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Sputnik, fifty-seven, Cold War space race."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Sputnik, the space race. 1957, I think."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Sputnik, the little beeping ball."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Start of space age"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -840,7 +1034,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Ongeveer anderhalf uur, zoals een ISS-baan zou ik zeggen."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Hubble goes round in about an hour and a half, so ninety-odd."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Orbit times, maybe about 90 to 95 minutes?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "About an hour and a half, I would say."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Low orbit means roughly ninety minutes"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel minuten doet de Hubble-ruimtetelescoop over één baan om de Aarde?",

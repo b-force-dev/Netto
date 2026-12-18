@@ -6,10 +6,10 @@
   "questions": [
     {
       "id": "chaplin-flower-takes",
-      "question_en": "What is the world record for the most takes of a single film scene?",
-      "question_nl": "Wat is het wereldrecord voor het aantal takes van één filmscène?",
+      "question_en": "What is the world record for how many times one film scene was shot?",
+      "question_nl": "Wat is het wereldrecord voor hoe vaak één filmscène opnieuw is opgenomen?",
       "answer": 342,
-      "unit": "takes",
+      "unit": "keer",
       "category": "film",
       "why_uncertain": "Een bloem kopen lijkt zo gepiept, maar hoe vaak wil een perfectionist dat overdoen?",
       "source_url": "https://www.guinnessworldrecords.com/world-records/69807-most-retakes-for-one-scene",
@@ -18,7 +18,7 @@
       "explanation_en": "Charlie Chaplin did it in City Lights: the scene where he buys a flower from a blind girl. In the end he used the sound of a car door slamming so she would think he was rich.",
       "explanation_nl": "Charlie Chaplin deed het in City Lights: de scène waarin hij een bloem koopt van een blind meisje. Uiteindelijk liet hij een autodeur dichtslaan, zodat zij dacht dat hij rijk was.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "sells the little tramp a flower in the mistaken belief he is a wealthy tycoon, took 342 takes.",
         "bron_geopend": true,
         "plezier": 5,
@@ -27,8 +27,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Het is het wereldrecord voor de meeste takes van één filmscène, maar de vraag zei dat niet. Nu vraagt hij naar het record; Chaplin staat in de uitleg.",
-          "op": "2026-12-18T12:34:02Z",
+          "tekst": "Het woord 'takes' kent niet iedereen. Nu staat er: hoe vaak één filmscène opnieuw is opgenomen.",
+          "op": "2026-12-18T12:41:22Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "wat is dit?",
@@ -36,16 +36,25 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "wat is dit?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T12:34:02Z",
-        "aanpassing": "Vraag gaat nu over het record; Chaplin en City Lights staan in de uitleg."
+        "aangepast_op": "2026-12-18T12:41:22Z",
+        "aanpassing": "'Takes' vervangen door gewone woorden: hoe vaak een scène opnieuw is opgenomen.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
+        "nl": "Wat is het wereldrecord voor het aantal takes van één filmscène?",
+        "en": "What is the world record for the most takes of a single film scene?",
+        "herschreven_op": "2026-12-18T12:41:22Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel takes had Charlie Chaplin nodig voor de scène waarin hij in City Lights een bloem koopt?",
         "en": "How many takes did Charlie Chaplin need for the scene where he buys a flower in City Lights?",
         "herschreven_op": "2026-12-18T12:34:02Z"
@@ -65,7 +74,7 @@
       "explanation_en": "Once the house was airborne, Pixar used just 10,297 balloons in most shots.",
       "explanation_nl": "Toen het huis eenmaal in de lucht hing, gebruikte Pixar voor de meeste beelden nog maar 10.297 ballonnen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "We ended up using 10,297 for most of the floating scenes, and 20,622 when it actually lifts off.",
         "bron_geopend": true,
         "plezier": 5,
@@ -76,13 +85,24 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "rap-god-words",
-      "question_en": "How many words are in Eminem’s 6-minute, 4-second song ‘Rap God’, including the intro?",
-      "question_nl": "Hoeveel woorden telt Eminems 6 minuten en 4 seconden durende nummer ‘Rap God’, inclusief de intro?",
+      "question_en": "How many words are in Eminem's song 'Rap God'?",
+      "question_nl": "Hoeveel woorden telt het nummer 'Rap God' van Eminem?",
       "answer": 1560,
       "unit": "woorden",
       "category": "muziek",
@@ -90,10 +110,10 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/112754-most-words-in-a-hit-single",
       "checked_on": "2026-12-17",
       "evidence_nl": "“\"Rap God\" by Eminem (USA) packs 1,560 words into a fast and furious 6 min 4 sec”",
-      "explanation_en": "Guinness counts 1,560 words including the intro, of which 1,460 are in the verses and choruses. In one burst, Eminem fits 97 words into just 15 seconds.",
-      "explanation_nl": "Guinness telt 1.560 woorden inclusief de intro, waarvan 1.460 in de coupletten en refreinen. In één uitbarsting perst Eminem 97 woorden in slechts 15 seconden.",
+      "explanation_en": "The song lasts 6 minutes 4 seconds; Guinness counts the intro too. In one burst Eminem fits 97 words into 15 seconds.",
+      "explanation_nl": "Het nummer duurt 6 minuten en 4 seconden; Guinness telt de intro mee. In één stuk perst Eminem 97 woorden in 15 seconden.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "\"Rap God\" by Eminem (USA) packs 1,560 words into a fast and furious 6 min 4 sec",
         "bron_geopend": true,
         "plezier": 4,
@@ -106,9 +126,25 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel woorden telt Eminems 6 minuten en 4 seconden durende nummer ‘Rap God’, inclusief de intro?",
+        "en": "How many words are in Eminem’s 6-minute, 4-second song ‘Rap God’, including the intro?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -164,7 +200,7 @@
       "explanation_en": "For some of the jumps, Cruise even wore a camera rig to film his face in close-up.",
       "explanation_nl": "Bij sommige sprongen droeg Cruise zelfs een camera om zijn gezicht van dichtbij te filmen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The star leapt out of a helicopter 16 times while strapped to a parachute pre-soaked in fuel and lit ablaze",
         "bron_geopend": true,
         "plezier": 4,
@@ -175,7 +211,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -235,7 +282,7 @@
       "explanation_en": "‘Hello’ beat both ‘Despacito’ and ‘Shape of You’ to a billion views by nine days.",
       "explanation_nl": "‘Hello’ haalde de miljard negen dagen sneller dan zowel ‘Despacito’ als ‘Shape of You’.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Adele - Hello - 88 days",
         "bron_geopend": true,
         "plezier": 3,
@@ -246,13 +293,24 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "dalmatians-spots-film",
-      "question_en": "How many dog spots are there across all the frames of Disney’s original 101 Dalmatians?",
-      "question_nl": "Hoeveel vlekken op de honden tel je in alle filmbeeldjes van Disney’s originele 101 Dalmatiërs samen?",
+      "question_en": "How many spots were drawn for the film 101 Dalmatians?",
+      "question_nl": "Hoeveel vlekken zijn er getekend voor de film 101 Dalmatiërs?",
       "answer": 6469952,
       "unit": "vlekken",
       "category": "animatiefilm",
@@ -260,8 +318,8 @@
       "source_url": "https://d23.com/painting-of-spots-huge-job-in-producing-disneys-dalmatians/",
       "checked_on": "2026-12-17",
       "evidence_nl": "“In all, there are exactly 6,469,952 spots on the back of 101 heart-warming dogs and puppies as they appear in 113,760 frames”",
-      "explanation_en": "Pongo sports 72 spots and Perdita has 68, so even a short walk together adds up fast.",
-      "explanation_nl": "Pongo heeft 72 vlekken en Perdita 68, dus zelfs een korte wandeling samen tikt flink aan.",
+      "explanation_en": "The artists added up every spot on all 113,760 frames of the original 1961 film.",
+      "explanation_nl": "De tekenaars telden alle vlekken op alle 113.760 beeldjes van de originele film uit 1961 bij elkaar op.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "In all, there are exactly 6,469,952 spots on the back of 101 heart-warming dogs and puppies as they appear in 113,760 frames",
@@ -272,9 +330,60 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Korter gemaakt. Dat het om alle beeldjes samen gaat, staat in de uitleg.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: het is eigenlijk wel peak maar kan hij iets korte rof duidelijker of niet?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Zin korter; 'alle filmbeeldjes samen' staat in de uitleg.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Honderd-en-een hondjes, dus misschien ook 101 vlekken?"
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Dalmatians, Disney. Hundreds of spots, but how many?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "A thousand spots? That film is all spots."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "Six million spots? Someone counted them all."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Frames times visible dogs times spots"
+            }
+          },
+          "op": "2026-12-18"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel vlekken op de honden tel je in alle filmbeeldjes van Disney’s originele 101 Dalmatiërs samen?",
+        "en": "How many dog spots are there across all the frames of Disney’s original 101 Dalmatians?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       }
     },
     {
@@ -313,7 +422,7 @@
       "explanation_en": "Madonna’s wardrobe included 39 hats and 45 pairs of shoes.",
       "explanation_nl": "Madonna droeg voor de film onder meer 39 hoeden en 45 paar schoenen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Madonna (USA) (b.16 August 1958) changed costume 85 times in Evita (USA 1996) as well as donning 39 hats, 45 pairs of shoes",
         "bron_geopend": true,
         "plezier": 4,
@@ -324,7 +433,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -363,7 +483,7 @@
       "explanation_en": "Guinness lists 25 versions sung by 22 women, counting Dutch and Flemish separately.",
       "explanation_nl": "Guinness noemt 25 versies van 22 zangeressen en telt Nederlands en Vlaams apart.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "A 25-language version of \"Let It Go\", the award-winning song from Disney's Frozen",
         "bron_geopend": true,
         "plezier": 3,
@@ -379,7 +499,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -396,7 +527,7 @@
       "explanation_en": "Guinness reports that 532 cars were destroyed. Director Michael Bay said the cars had already been damaged in a flood and came from the film’s insurer.",
       "explanation_nl": "Guinness meldt dat er 532 auto’s werden vernield. Volgens regisseur Michael Bay kwamen de auto’s van de filmverzekeraar en hadden ze al waterschade.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "532 cars were reportedly destroyed in the making of Transformers: Dark of the Moon (2011), easily surpassing the record of 150",
         "bron_geopend": true,
         "plezier": 4,
@@ -407,7 +538,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -424,7 +566,7 @@
       "explanation_en": "Guinness puts total attendance at 10,168,008 across the 149 shows. Swift took the show to 51 cities on five continents in less than two years.",
       "explanation_nl": "Guinness vermeldt 10.168.008 bezoeken aan de 149 shows samen. Swift trad in minder dan twee jaar op in 51 steden op vijf continenten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Taylor Swift (USA) presented her Eras Tour to 10,168,008 fans in 21 countries and 51 cities across five continents",
         "bron_geopend": true,
         "plezier": 3,
@@ -435,7 +577,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -475,7 +628,7 @@
       "explanation_en": "Pixar built a special system called Fitz to make Sulley’s fur move.",
       "explanation_nl": "Pixar bouwde speciaal voor de beweging van Sulleys vacht een systeem dat Fitz heette.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "his 2,320,413 blue hairs were all rendered in the physics engine Fitz, which Pixar created specifically to animate Sulley.",
         "bron_geopend": true,
         "plezier": 4,
@@ -486,7 +639,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

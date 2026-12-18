@@ -47,7 +47,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"A standard Monopoly set contains 32 houses and 12 hotels\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A standard Monopoly set contains 32 houses and 12 hotels",
         "bron_geopend": true,
         "plezier": 4,
@@ -65,7 +65,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -194,8 +205,52 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
-          "op": "2026-12-18T10:48:28Z"
+          "tekst": "Rummikub komt uit Israël en wordt in heel veel landen gespeeld, al is het in Nederland extra populair. Ik zou hem voor iedereen houden.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "is dit niet erg nederlands of?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Rummikub heeft veel stenen, honderd ongeveer."
+            },
+            "Mark": {
+              "leuk": 1,
+              "reactie": "Rummikub tiles, around a hundred."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "A hundred tiles, I think. Board game nights at home."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A hundred and six tiles."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Two sets plus jokers"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -356,6 +411,34 @@
           "b": 4,
           "reden_a": "Dat er een ondergrens is vertel ik andere puzzelaars.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3.6,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Ik hoorde ooit iets van zeventien cijfers, geloof ik."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Seventeen, my dad swore by that one on the train."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Sudoku puzzles, I would guess 17 or so."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Fewer clues than one would think."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Love this exhaustive search problem"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -407,7 +490,35 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Ik denk twintig zetten, maar het is vast een slimme vraag."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Rubik's cube hardest position, twenty moves, that's God's number."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "God's number for the Rubik's Cube, twenty I believe."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "A puzzle toy; twenty moves, they say."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "God's number in half turns"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel zetten zijn altijd genoeg om elke Rubiks kubus op te lossen?",
@@ -470,6 +581,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.6,
+          "kent": 2.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 5,
+              "reactie": "Dominostenen vallen, honderdduizend stenen wow."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Domino records, hundreds of thousands of stones?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "A hundred thousand dominoes, maybe? That's still a lot."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Four million dominoes!"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Setup time must be staggering"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -640,7 +779,7 @@
       "explanation_en": "The fifth set alone had 138 games (70–68) and the match took 11 hours and 5 minutes. The match was between John Isner and Nicolas Mahut.",
       "explanation_nl": "De vijfde set alleen telde al 138 games (70–68) en de wedstrijd duurde 11 uur en 5 minuten. De wedstrijd ging tussen John Isner en Nicolas Mahut.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "183 games were played, which were also the most in a single match",
         "bron_geopend": true,
         "plezier": 4,
@@ -659,7 +798,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel games telde de langste tenniswedstrijd ooit, op Wimbledon in 2010?",
@@ -762,8 +912,8 @@
     },
     {
       "id": "sotomayor-cm",
-      "question_en": "How high is the men's high jump world record?",
-      "question_nl": "Hoe hoog ligt het wereldrecord hoogspringen voor mannen?",
+      "question_en": "What is the high jump world record?",
+      "question_nl": "Wat is het wereldrecord hoogspringen?",
       "answer": 245,
       "unit": "cm",
       "category": "Sport",
@@ -771,8 +921,8 @@
       "source_url": "https://en.wikipedia.org/wiki/High_jump",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Javier Sotomayor (Cuba) is the world record holder with a jump of 2.45 m set in 1993\".",
-      "explanation_en": "The source gives 2.45 metres; it is the longest-standing record in the men's high jump. The record belongs to Javier Sotomayor of Cuba.",
-      "explanation_nl": "De bron noemt 2,45 meter; het is het langst staande record bij het hoogspringen voor mannen. Het record is van de Cubaan Javier Sotomayor.",
+      "explanation_en": "Javier Sotomayor of Cuba jumped 2.45 metres in 1993. The women's record is 2.10 metres.",
+      "explanation_nl": "Javier Sotomayor uit Cuba sprong in 1993 2,45 meter. Het vrouwenrecord is 2,10 meter.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Javier Sotomayor (Cuba) is the world record holder with a jump of 2.45 m (8 ft 1⁄4 in) set in 1993",
@@ -787,18 +937,63 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "'Voor mannen' weggehaald; mannen- en vrouwenrecord in de uitleg.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): losse sportrecord-maat, weinig plezier). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Het mannenrecord is ook het hoogste record overall, dus 'voor mannen' kan weg. Het vrouwenrecord staat in de uitleg.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "voor mannen of gwn in helemaal?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.8,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Hoogspringen, misschien twee meter veertig."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "High jump record, two-forty-ish, nearly eight feet."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "High jump record, a bit over two metres I guess."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Two metres forty-five."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Which category again?"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
-        "nl": "Hoe hoog is het wereldrecord hoogspringen voor mannen, in centimeter?",
-        "en": "How high is the men's high jump world record, in centimetres?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe hoog ligt het wereldrecord hoogspringen voor mannen?",
+        "en": "How high is the men's high jump world record?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       },
       "vorige_vraag_2": {
         "en": "How high is the men's high jump world record, unbeaten since 1993, in centimetres?",
@@ -808,8 +1003,8 @@
     },
     {
       "id": "powell-cm",
-      "question_en": "How far was the men's world record long jump?",
-      "question_nl": "Hoe ver is er bij het wereldrecord verspringen voor mannen gesprongen?",
+      "question_en": "What is the long jump world record?",
+      "question_nl": "Wat is het wereldrecord verspringen?",
       "answer": 895,
       "unit": "cm",
       "category": "Sport",
@@ -817,8 +1012,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Long_jump",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Powell's record of 8.95 m\" (1991).",
-      "explanation_en": "The source gives 8.95 metres. It beat Bob Beamon's 8.90 metres from 1968. The record belongs to Mike Powell of the United States.",
-      "explanation_nl": "De bron noemt 8,95 meter. Het verbeterde de 8,90 meter van Bob Beamon uit 1968. Het record is van de Amerikaan Mike Powell.",
+      "explanation_en": "Mike Powell jumped 8.95 metres in 1991. The women's record is 7.52 metres.",
+      "explanation_nl": "Mike Powell sprong in 1991 8,95 meter. Het vrouwenrecord is 7,52 meter.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Powell's record of 8.95 m (29 ft 4+1⁄4 in)",
@@ -833,20 +1028,70 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "'Voor mannen' weggehaald; staat in de uitleg.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): losse sportrecord-maat, weinig plezier). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Net als bij hoogspringen: het mannenrecord is het verste overall, dus 'voor mannen' kan weg.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: voor mannen of vor yk alle mensen? ik zou korter doen",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.8,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Verspringen, misschien acht en een halve meter."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Bob Beamon's jump, nearly nine metres. Legend that."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Long jump, close to nine metres I suppose. 890 cm?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Almost nine metres; a leap across a room."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Assuming men's outdoor"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
+        "nl": "Hoe ver is het wereldrecord verspringen voor mannen?",
+        "en": "How far is the men's long jump world record?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe ver is het wereldrecord verspringen voor mannen, in centimeter?",
         "en": "How far is the men's long jump world record, in centimetres?",
         "herschreven_op": "2026-12-17"
       },
-      "vorige_vraag_2": {
+      "vorige_vraag_3": {
         "en": "How far is the men's long jump world record, unbeaten since 1991, in centimetres?",
         "nl": "Hoe ver is het wereldrecord verspringen bij de mannen, dat al sinds 1991 staat, in centimeter?",
         "herschreven_op": "2026-12-13"
@@ -866,7 +1111,7 @@
       "explanation_en": "Of the 28 medals, 23 are gold.",
       "explanation_nl": "Van de 28 medailles zijn er 23 van goud.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "He won more Olympic medals than any other athlete, a total of 28 medals across four Olympic Games.",
         "bron_geopend": true,
         "plezier": 4,
@@ -884,7 +1129,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): bekend getal, dus er valt weinig te schatten). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1276,6 +1532,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 5
+        },
+        "spelers": {
+          "gem": 2,
+          "kent": 1.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Australie en een grote zege, misschien tien doelpunten?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Australia gave someone a proper hammering. Twenty goals?"
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Football scores do not interest me. Twenty goals?"
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "Thirty-one to nothing? I would not know."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Vaguely remember ridiculous score"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -1419,7 +1703,7 @@
       "explanation_en": "Her first perfect 10 appeared as '1.00' on the scoreboard, which could not display a 10.",
       "explanation_nl": "Haar eerste perfecte 10 verscheen als '1.00' op het scorebord, dat geen 10 kon laten zien.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "she was awarded the first perfect 10 in Olympic gymnastics; she earned six more perfect 10s; 'four of her seven 10s on the uneven bars'",
         "bron_geopend": true,
         "plezier": 4,
@@ -1438,7 +1722,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel keer kreeg Nadia Comăneci een perfecte 10 op de Spelen van 1976?",
@@ -1580,7 +1875,7 @@
       "explanation_en": "The beam is 125 cm high and 500 cm long.",
       "explanation_nl": "De balk is 125 cm hoog en 500 cm lang.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Width: 10 centimetres (3.9 in)",
         "bron_geopend": true,
         "plezier": 3,
@@ -1599,7 +1894,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe breed is een turnbalk, in centimeter?",
@@ -1629,8 +1935,8 @@
     },
     {
       "id": "baseball-stitches",
-      "question_en": "How many double stitches hold a regulation baseball together?",
-      "question_nl": "Hoeveel dubbele steken houden een honkbal bij elkaar?",
+      "question_en": "How many stitches are on a baseball?",
+      "question_nl": "Hoeveel steken zitten er in een honkbal?",
       "answer": 108,
       "unit": "dubbele steken",
       "category": "Sport",
@@ -1641,7 +1947,7 @@
       "explanation_en": "The source counts 108 double stitches, which is 216 individual stitches.",
       "explanation_nl": "De bron telt 108 dubbele steken; dat zijn 216 losse steken.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "There are 108 stitches on a regulation baseball; verderop: There are 108 double stitches on a baseball, or 216 individual stitches",
         "bron_geopend": true,
         "plezier": 3,
@@ -1658,7 +1964,29 @@
           "reden_a": "De naden van een honkbal zijn een niche sportdetail en moeilijk te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dubbele steken houden een honkbal bij elkaar?",
+        "en": "How many double stitches hold a regulation baseball together?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
@@ -1712,6 +2040,34 @@
           "b": 4,
           "reden_a": "Een iconische trofee is interessant, maar het gewicht voelt als een detail.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Die gouden beker is zwaar, misschien vijf kilo."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "World Cup trophy, heavy gold-plated thing. Five kilos?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Heavy gold trophy; five kilos-ish, I'd say."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Six kilos of gold."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Gold is dense"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -1862,6 +2218,34 @@
           "b": 3,
           "reden_a": "Ik stel me het parcours voor.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Paardenrace met hindernissen, twintig misschien."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Grand National, thirty fences, I think."
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Horse race fences, thirty? Not my sport at all."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Thirty fences to jump."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Heard it on British TV"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -2149,7 +2533,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2,
+          "kent": 1.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Eerste Tour was vast al een flink stuk, duizenden km?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "First Tour de France, long old stages. Two thousand km?"
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Cycling isn't my thing; two thousand km, I'd guess."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "The first Tour, 1903; no idea really."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Brutal daily distances"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer waren de zes etappes van de eerste Tour de France samen?",
@@ -2198,6 +2610,34 @@
           "b": 4,
           "reden_a": "Het aantal starters van de eerste Tour is een aardig sporthistorisch contrast.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 1.6,
+          "kent": 1.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Veel renners in 1903, misschien veertig?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "First Tour had loads of riders. Sixty, maybe."
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Old race, fifty riders maybe? Sports history isn't my thing."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "Sixty cyclists at the start."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Pure guess on rider count"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -2243,7 +2683,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"contested on grass courts by 22 players who each paid one guinea to participate\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "contested on grass courts by 22 players who each paid one guinea to participate",
         "bron_geopend": true,
         "plezier": 4,
@@ -2261,7 +2701,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -2417,6 +2868,34 @@
           "b": 3,
           "reden_a": "Weer dat droge aantal onderdelen.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.2,
+          "kent": 2.6,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Medaille-onderdelen, geen idee wat er precies geteld wordt."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Paris Olympics, loads of medal events, three hundred maybe."
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Olympics events, not my thing. Maybe 330?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Three hundred and twenty-nine events."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Around ten per sport"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {

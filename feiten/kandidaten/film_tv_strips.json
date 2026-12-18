@@ -63,7 +63,7 @@
       "explanation_en": "The 236 episodes ran for ten seasons; the reunion special shown later is counted separately from the series episodes.",
       "explanation_nl": "De 236 afleveringen liepen over tien seizoenen; de reüniespecial van later telt apart van de serieafleveringen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "No. of episodes 236 (+ 1 special)",
         "bron_geopend": true,
         "plezier": 4,
@@ -75,7 +75,24 @@
           "reden_a": "Ik tel seizoenen terug.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -92,7 +109,7 @@
       "explanation_en": "The steps are grouped into six sections: the top set has seven steps, while the lower five have thirteen each.",
       "explanation_nl": "De trap bestaat uit zes delen: het bovenste deel heeft zeven treden en de vijf lagere delen hebben er elk dertien.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Rocky Steps is an informal name to the 72 stone steps leading up to the East entrance of the Philadelphia Museum of Art",
         "bron_geopend": true,
         "plezier": 4,
@@ -111,7 +128,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel stenen treden zijn de Rocky Steps in Philadelphia?",
@@ -168,6 +196,34 @@
           "b": 3,
           "reden_a": "Mickey's debuutjaar is een leuk en wereldwijd herkenbaar stukje popcultuurgeschiedenis.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Mickey, vast jaren twintig of dertig, dat past wel."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Steamboat Willie, late twenties, nineteen twenty-eight."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Mickey's big debut, I believe it was 1928."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "The same year as the penicillin, I think."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Animation landmark"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "uitleg_of_foto": true
@@ -214,6 +270,34 @@
           "b": 4,
           "reden_a": "Walt Disney's 22 competitieve Oscars zijn een indrukwekkend filmrecord.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 3.2,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Disney had er veel toch? Het woord competitief snap ik niet."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Disney had loads of Oscars, twenty-odd I suppose."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Disney won loads of Oscars. Maybe around twenty-two?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Many little statues, I imagine."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "So many animation shorts"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -317,6 +401,34 @@
           "b": 3,
           "reden_a": "Ik denk aan mijn oude stripalbums.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Asterix is oud, begin jaren zestig misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Asterix first album, sixties I think."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Asterix in the sixties, probably 1961 or thereabouts."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Asterix, in 1961."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "More familiar with manga"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "uitleg_of_foto": true,
@@ -554,16 +666,44 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: wacht, maar nu lijkt het alsof de strip donald duck uitkwam, wat ooke en leuke vraag is?!",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T12:34:02Z",
         "aanpassing": "Duidelijk gemaakt dat het om de tekenfilm gaat, niet de strip.",
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Donald Duck begon denk ik in de jaren dertig."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Donald Duck first cartoon, thirties sounds right. 1934."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Donald Duck early on, probably the mid-1930s."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Donald Duck is older than I thought."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "After Mickey obviously"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -602,6 +742,25 @@
           "oordeel": "goed",
           "tekst": "Bijna elke Nederlander kent het blad, en het jaartal verrast.",
           "op": "2026-12-18T12:36:01Z"
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Donald Duck weekblad, midden vorige eeuw ongeveer."
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -634,6 +793,41 @@
           "oordeel": "goed",
           "tekst": "De wereldwijde variant van de stripvraag; past naast de tekenfilmvraag (1934).",
           "op": "2026-12-18T12:36:01Z"
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 1.8,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Geen idee, vast eind jaren dertig."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Donald Duck strips, mid-thirties I'd say. 1936."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Donald had a daily strip in the thirties, I think."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Comics came later than the films."
+            },
+            "Aiko": {
+              "leuk": 1,
+              "reactie": "Another Donald date already"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -1028,7 +1222,7 @@
       "explanation_en": "Scholars believe as many as seven to ten pairs were made, but MGM production records were destroyed, so the exact number made is unknown.",
       "explanation_nl": "Onderzoekers denken dat er zeven tot tien paren zijn gemaakt, maar de productieregistratie van MGM is vernietigd, dus het exacte aantal is onbekend.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "This pair of ruby slippers is one of four film-worn pairs known to have survived after production wrapped",
         "bron_geopend": true,
         "plezier": 4,
@@ -1047,7 +1241,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel paren ruby slippers uit The Wizard of Oz bleven bewaard?",

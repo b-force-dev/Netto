@@ -67,6 +67,34 @@
           "b": 4,
           "reden_a": "Tanganyika is een indrukwekkend meer, maar de lengte herhaalt een eerder meerfeit.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Langste zoetwatermeer, misschien vijfhonderd km?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Lake Tanganyika is long. Six hundred km?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Long African lake; five hundred kilometres, I'd guess."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Almost seven hundred kilometres long."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Long thin rift lake"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -483,8 +511,8 @@
     },
     {
       "id": "oud-nr296",
-      "question_en": "How many time zones does Russia span?",
-      "question_nl": "Hoeveel tijdzones overspant Rusland over zijn gehele grondgebied?",
+      "question_en": "How many time zones does Russia have?",
+      "question_nl": "Hoeveel tijdzones heeft Rusland?",
       "answer": 11,
       "unit": "tijdzones",
       "category": "Geografie",
@@ -523,8 +551,13 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): bekend weetje, weinig verrassing). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Goede vraag, alleen de zin was stijf. Nu kort. (Er is ook een vraag over de Trans-Siberische spoorlijn: 8 tijdzones. Ander getal, mag samen.)",
+          "op": "2026-12-18T18:34:56Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         },
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
@@ -536,7 +569,42 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:34:56Z",
+        "aanpassing": "'Overspant over zijn gehele grondgebied' vervangen door 'heeft'.",
+        "spelers": {
+          "gem": 2.6,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Rusland is enorm, dus misschien elf tijdzones."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Russia is massive, eleven time zones feels right."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Huge country, lots of time zones. Maybe 11?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Russia is wide; eleven sounds right."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Remember seeing a time map"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel tijdzones overspant Rusland over zijn gehele grondgebied?",
+        "en": "How many time zones does Russia span?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
       }
     },
     {
@@ -1106,6 +1174,34 @@
           "b": 4,
           "reden_a": "De diepste plek in de oceaan is een extreme en fascinerende schaalvraag.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3.8,
+          "kent": 3.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Diepe zee, tienduizend meter klinkt logisch."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Mariana Trench, eleven thousand metres."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Challenger Deep, around eleven kilometres down, I think."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Almost eleven kilometres down."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Challenger Deep near eleven kilometres"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {

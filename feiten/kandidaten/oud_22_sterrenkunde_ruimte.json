@@ -159,6 +159,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 5
+        },
+        "spelers": {
+          "gem": 3.8,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Venus draait traag, misschien driehonderd dagen."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Venus spins backwards and slowly, days drag on forever."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Venus spins super slowly. Maybe 200 days?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Venus turns very slowly."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Longer than its year"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Eén draai duurt 243 aardse dagen, langer dan een Venusjaar. (nl.wikipedia.org)",
@@ -171,8 +199,8 @@
     },
     {
       "id": "oud-nr1419",
-      "question_en": "How many astronauts walked on the Moon during NASA’s Apollo programme?",
-      "question_nl": "Hoeveel astronauten liepen op de maan tijdens NASA’s Apolloprogramma?",
+      "question_en": "How many people have ever walked on the Moon?",
+      "question_nl": "Hoeveel mensen hebben ooit op de maan gelopen?",
       "answer": 12,
       "unit": "astronauten",
       "category": "Sterrenkunde & ruimte",
@@ -207,12 +235,64 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): bekend getal, dus er valt weinig te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Goed idee, zo is hij korter. Gemarkeerd als verouderend: met Artemis kunnen er weer mensen bij komen.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ik zou er van maken hoeveel mannen hebben in totaal op maang elopen",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Korter: 'tijdens NASA's Apolloprogramma' naar de uitleg.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.6,
+          "kent": 4.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Twaalf mensen, Apollo-missies, dat zou kloppen."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Twelve, Armstrong and his mates. Only twelve."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Only twelve, I think. Apollo missions."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Twelve men have walked there."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Six successful landings"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
-      "explanation_nl": "Tijdens het Apolloprogramma liepen twaalf mensen op de maan. (science.nasa.gov)",
-      "explanation_en": "Twelve people walked on the Moon during the Apollo programme. (science.nasa.gov)"
+      "explanation_nl": "Alle twaalf waren Amerikaanse mannen van het Apolloprogramma, tussen 1969 en 1972.",
+      "explanation_en": "All twelve were American men from the Apollo programme, between 1969 and 1972.",
+      "vorige_vraag": {
+        "nl": "Hoeveel astronauten liepen op de maan tijdens NASA’s Apolloprogramma?",
+        "en": "How many astronauts walked on the Moon during NASA’s Apollo programme?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
+      },
+      "veroudert": true
     },
     {
       "id": "oud-nr1420",
@@ -315,6 +395,34 @@
           "b": 5,
           "reden_a": "De zon is zo enorm dat de vergelijking met aardes een verrassend beeld oplevert.",
           "reden_b": "Een miljoen aardes in de zon blijft duizelingwekkend."
+        },
+        "spelers": {
+          "gem": 4.2,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "De zon is enorm, misschien anderhalf miljoen aardes."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Sun is massive, a million Earths easily. Blimey."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "The Sun is enormous. Maybe 1.3 million Earths?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A million and more Earths."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Cube the diameter ratio"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Het volume van de zon is zo’n 1,3 miljoen keer dat van de aarde. (en.wikipedia.org)",
@@ -510,7 +618,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.4,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "De grens met de ruimte, honderd km klinkt logisch."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Karman line, a hundred km up. Classic."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "The edge of space is a hundred kilometres, I think."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "One hundred kilometres up."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Beautifully round space boundary"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "De FAI legt deze grens van de ruimte op 100 km hoogte. (nl.wikipedia.org)",
       "explanation_en": "The FAI places this boundary of space at 100 km. (nl.wikipedia.org)",
@@ -600,6 +736,45 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.6,
+          "kent": 4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Veel sneller dan een vliegtuig, zo'n achtentwintigduizend."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "ISS goes round fast. Around 28,000 km/h."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "About 28,000 km/h, circling every ninety minutes or so."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Twenty-eight thousand kilometres per hour."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Eight kilometres per second roughly"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "De snelheid bedraagt zo’n 28.000 km/u. (nasa.gov)",
@@ -697,6 +872,34 @@
           "b": 3,
           "reden_a": "Een heel bekend jaartal.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3.2,
+          "kent": 4.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Dat was Armstrong, toch? Ik denk eind jaren zestig."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Moon landing, Apollo 11. Sixty-nine, easy one."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Apollo 11, 1969. Everybody knows that one."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Nineteen sixty-nine; I remember watching."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Apollo eleven"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Apollo 11 bracht in 1969 de eerste mensen op de maan. (nasa.gov)",
@@ -1012,7 +1215,35 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.4,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Neptunus is ver weg, dus een jaar van honderden jaren?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Neptune's orbit is ages long, around 165 years."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Neptune's year is very long, maybe 165 years?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Neptune's year is very long."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "One orbit since discovery recently"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Neptunus doet zo’n 165 aardse jaren over één baan. (science.nasa.gov)",
       "explanation_en": "Neptune completes one orbit in about 165 Earth years. (science.nasa.gov)"

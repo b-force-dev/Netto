@@ -561,7 +561,35 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.6,
+          "kent": 3.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Oudste mens ooit, dus vast boven de honderd jaar."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Calment lived over a hundred and twenty, I think."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Oldest person ever, over 110 I think. Maybe 115."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Jeanne Calment, 122 years; I remember the news."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Famous longevity record"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe oud werd Jeanne Calment, de oudste mens ooit, in jaren?",
@@ -646,7 +674,35 @@
           }
         },
         "aangepast_op": "2026-12-17T15:22:15Z",
-        "aanpassing": "naam en jaartal naar de uitleg; zin ingekort"
+        "aanpassing": "naam en jaartal naar de uitleg; zin ingekort",
+        "spelers": {
+          "gem": 3.6,
+          "kent": 2.4,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Vijf minuten onder water is al knap, dus vijfhonderd seconden?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Breath-holding underwater, no clue. Ten minutes?"
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Ten minutes underwater would be wild; six hundred seconds?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Eleven minutes without breathing."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "With oxygen beforehand?"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel seconden hield de Kroaat Vitomir Maričić in 2025 zijn adem in onder water, een wereldrecord?",

@@ -43,7 +43,7 @@
   const state = {
     all: [], puzzles: [], dailies: null, tab: 'vragen', mine: new Map(), cat: '', bak: 'alles', search: '',
     queue: [], index: 0, client: null, useDb: false, tags: new Set(), busy: false,
-    view: localStorage.getItem(VIEW_KEY) === 'kaart' ? 'kaart' : 'lijst', sort: localStorage.getItem(SORT_KEY) === 'plezier' ? 'plezier' : '', offset: 0, frozen: null, pageSize: 25,
+    view: localStorage.getItem(VIEW_KEY) === 'kaart' ? 'kaart' : 'lijst', sort: ['plezier', 'spelers', 'spelers-laag'].includes(localStorage.getItem(SORT_KEY)) ? localStorage.getItem(SORT_KEY) : '', offset: 0, frozen: null, pageSize: 25,
     rowTags: new Map(), resend: [], overviewCat: '', randomKey: '',
   };
 
@@ -222,6 +222,9 @@
     if (state.bak === 'mijn') list.sort((a, b) => stamp(state.mine.get(b.key)?.op) - stamp(state.mine.get(a.key)?.op));
     // Sorteren op plezier: meeste sterren eerst; bij gelijke sterren blijft de volgorde van hierboven.
     if (state.sort === 'plezier') list.sort((a, b) => (b.keuring?.plezier || 0) - (a.keuring?.plezier || 0));
+    // Sorteren op de spelerstest; vragen zonder score komen achteraan.
+    if (state.sort === 'spelers') list.sort((a, b) => (spOf(b)?.gem ?? -1) - (spOf(a)?.gem ?? -1));
+    if (state.sort === 'spelers-laag') list.sort((a, b) => (spOf(a)?.gem ?? 9) - (spOf(b)?.gem ?? 9));
     return list;
   }
   // Het oordeel van de agent zelf. Na het verwerken van jouw oordeel staat dat
@@ -469,6 +472,25 @@
     return e;
   }
 
+  // Spelerstest: hoe nieuwsgierig vijf AI-spelers naar het antwoord zijn
+  // (keuring.spelers = { gem, kent, onduidelijk, scores: { Sanne: { leuk, reactie } } }).
+  const SPELERS = ['Sanne', 'Mark', 'Priya', 'Lena', 'Aiko'];
+  const SPELER_INFO = 'Sanne 17 NL · Mark 46 UK · Priya 29 CA · Lena 62 DE · Aiko 35 JP';
+  function spOf(q) { return q.keuring?.spelers || null; }
+  const fmt1 = x => x.toFixed(1).replace('.', ',');
+  const spClass = x => 'sp' + Math.min(5, Math.max(1, Math.round(x)));
+  const spTitle = s => 'Spelerstest: hoe nieuwsgierig zijn spelers? (1–5)\n' +
+    SPELERS.filter(n => s.scores?.[n]).map(n => `${n} ${s.scores[n].leuk} · ${s.scores[n].reactie}`).join('\n');
+  function spelersEl(q) {
+    const s = spOf(q);
+    if (!s) return null;
+    const box = el('span', 'sp');
+    box.title = spTitle(s);
+    box.append(el('b', spClass(s.gem), `👥 ${fmt1(s.gem)}`));
+    for (const n of SPELERS) if (s.scores?.[n]) box.append(el('i', spClass(s.scores[n].leuk)));
+    return box;
+  }
+
   // Het overzicht staat los van de zoekterm, filters en positie in de keurlijst.
   function openOverview(category = '', randomKey = '') {
     state.overviewCat = category;
@@ -487,6 +509,7 @@
     answer.hidden = true;
     card.setAttribute('aria-expanded', 'false');
     card.append(el('span', 'muted', label), el('strong', '', q.question_nl), prompt, answer);
+    if (spOf(q)) card.append(spelersEl(q));
     card.onclick = () => {
       answer.hidden = !answer.hidden;
       prompt.hidden = !answer.hidden;
@@ -495,11 +518,87 @@
     return card;
   }
 
+  function renderSpelersChart(show) {
+    const box = $('overviewChart');
+    const qs = state.all.filter(q => usable(q) && spOf(q));
+    box.hidden = !show || !qs.length;
+    if (box.hidden) return;
+    const avg = list => list.reduce((t, q) => t + spOf(q).gem, 0) / list.length;
+
+    // Verdeling in halve punten (1–1,5 … 4,5–5).
+    const bins = [];
+    for (let lo = 1; lo < 5; lo += 0.5) {
+      bins.push({ lo, n: qs.filter(q => spOf(q).gem >= lo && (spOf(q).gem < lo + 0.5 || lo === 4.5)).length });
+    }
+    const max = Math.max(1, ...bins.map(b => b.n));
+    const hist = el('div', 'sp-hist');
+    for (const b of bins) {
+      const col = el('div', 'sp-col');
+      col.title = `${b.n} vragen tussen ${fmt1(b.lo)} en ${fmt1(b.lo + 0.5)}`;
+      const track = el('div', 'sp-bar');
+      const bar = el('i', spClass(b.lo + 0.25));
+      bar.style.height = `${Math.round(100 * b.n / max)}%`;
+      track.append(bar);
+      col.append(el('span', 'sp-n', String(b.n)), track, el('span', 'sp-lo', fmt1(b.lo)));
+      hist.append(col);
+    }
+
+    // Per categorie: gemiddelde, klik voor de vragen.
+    const cats = [...new Set(qs.map(q => q.theme))]
+      .map(name => { const list = qs.filter(q => q.theme === name); return { name, n: list.length, avg: avg(list) }; })
+      .sort((a, b) => b.avg - a.avg);
+    const catBox = el('div', 'sp-cats');
+    for (const c of cats) {
+      const row = el('button', 'sp-cat');
+      row.type = 'button';
+      row.title = `${c.n} vragen · klik om ze te bekijken`;
+      const track = el('span', 'sp-track');
+      const fill = el('i', spClass(c.avg));
+      fill.style.width = `${Math.round((c.avg - 1) / 4 * 100)}%`;
+      track.append(fill);
+      row.append(el('span', 'sp-name', `${themeIcon(c.name)} ${c.name}`), track, el('b', '', fmt1(c.avg)));
+      row.onclick = () => openOverview(c.name);
+      catBox.append(row);
+    }
+
+    // De leukste en saaiste vragen; klik om de kaart te openen.
+    const sorted = [...qs].sort((a, b) => spOf(b).gem - spOf(a).gem);
+    const list = (title, items) => {
+      const wrap = el('div', 'sp-box');
+      wrap.append(el('h3', '', title));
+      const ol = el('ol', 'sp-list');
+      for (const q of items) {
+        const li = el('li');
+        const btn = el('button', '');
+        btn.type = 'button';
+        btn.title = spTitle(spOf(q));
+        btn.append(el('b', spClass(spOf(q).gem), fmt1(spOf(q).gem)), el('span', '', q.question_nl));
+        btn.onclick = () => openOverview('', q.key);
+        li.append(btn);
+        ol.append(li);
+      }
+      wrap.append(ol);
+      return wrap;
+    };
+    const card = (title, body) => { const c = el('div', 'sp-box'); c.append(el('h3', '', title), body); return c; };
+
+    const head = el('h2', '', '👥 Spelerstest');
+    head.id = 'spTitle';
+    box.replaceChildren(head,
+      el('p', 'muted', `Vijf AI-spelers (${SPELER_INFO}) gaven elke vraag 1 tot 5 voor hoe nieuwsgierig ze zijn naar het antwoord. ` +
+        `Gemiddeld ${fmt1(avg(qs))} over ${qs.length} vragen.`),
+      Object.assign(el('div', 'sp-grid'), {}),
+    );
+    const grid = box.lastChild;
+    grid.append(card('Verdeling', hist), card('Per categorie', catBox),
+      list('⭐ Leukste 10', sorted.slice(0, 10)), list('😴 Saaiste 10', sorted.slice(-10).reverse()));
+  }
+
   function renderOverview(themes) {
     const grid = $('overviewGrid');
     const cat = state.overviewCat;
     const ready = state.all.filter(q => status(q) === 'klaar');
-    const random = ready.find(q => q.key === state.randomKey);
+    const random = state.all.find(q => q.key === state.randomKey);
     $('randomQuestion').disabled = !ready.length;
     $('randomQuestion').onclick = () => {
       const pool = ready.length > 1 ? ready.filter(q => q !== random) : ready;
@@ -514,8 +613,10 @@
       const questions = random ? [random] : state.all.filter(q => q.theme === cat && usable(q));
       $('overviewHint').textContent = questions.length ? 'Raad het antwoord en tik op de kaart om het te zien.' : 'Nog geen bruikbare vragen in deze categorie.';
       grid.replaceChildren(...questions.map(quizCard));
+      renderSpelersChart(false);
       return;
     }
+    renderSpelersChart(true);
     $('overviewHint').textContent = 'Per categorie zie je hoeveel bruikbare vragen je definitief maakte.' +
       (ready.length ? '' : ' Maak eerst een vraag definitief om te kunnen dobbelen.');
     grid.replaceChildren(...themes.map(([name, t]) => {
@@ -616,6 +717,19 @@
     $('cSource').textContent = q.source_url || '';
     $('cSource').href = q.source_url || '#';
     $('cExpl').textContent = q.explanation_nl || '';
+    const sp = spOf(q);
+    $('cSpelers').hidden = !sp;
+    $('cSpelers').replaceChildren();
+    if (sp) {
+      $('cSpelers').append(el('strong', '', `👥 Spelerstest: ${fmt1(sp.gem)} van 5`));
+      for (const n of SPELERS) {
+        const v = sp.scores?.[n];
+        if (!v) continue;
+        const row = el('div', 'sp-r');
+        row.append(el('i', spClass(v.leuk), String(v.leuk)), el('b', '', n), el('span', '', v.reactie));
+        $('cSpelers').append(row);
+      }
+    }
     $('cDoubt').hidden = !doubt(q);
     $('cDoubt').textContent = doubt(q);
     const kind = changeKind(q);
@@ -677,6 +791,7 @@
       const op = opinion(q);
       const k = q.keuring || {};
       if (k.plezier) head.append(el('span', 'stars', '★'.repeat(k.plezier) + '☆'.repeat(5 - k.plezier)));
+      if (spOf(q)) head.append(spelersEl(q));
       if (!state.cat) head.append(el('span', 'row-theme', `${themeIcon(q.theme)} ${q.theme}`));
       body.append(head);
 

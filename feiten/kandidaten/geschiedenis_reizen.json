@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "montgolfier-flight-minutes",
-      "question_en": "How long did the first free manned balloon flight last in 1783?",
-      "question_nl": "Hoe lang duurde de eerste vrije bemande ballonvlucht in 1783?",
+      "question_en": "How long did the first balloon flight with people on board last?",
+      "question_nl": "Hoe lang duurde de eerste ballonvlucht met mensen aan boord?",
       "answer": 25,
       "unit": "minuten",
       "category": "Luchtvaart",
@@ -33,11 +33,55 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.4,
+          "kent": 2.6,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Eerste ballonvlucht, dertig minuten misschien."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "First balloon flight, half an hour?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Balloons, thirty minutes maybe? That's a long ride."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Twenty-five minutes in the air."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Free flight or tethered?"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
+        "nl": "Hoe lang duurde de eerste vrije bemande ballonvlucht in 1783?",
+        "en": "How long did the first free manned balloon flight last in 1783?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "en": "How many minutes did the first free flight of a hot-air balloon with people on board last in 1783?",
         "nl": "Hoeveel minuten duurde de eerste vrije vlucht van een heteluchtballon met mensen aan boord in 1783?",
         "herschreven_op": "2026-12-13"
@@ -57,7 +101,7 @@
       "explanation_en": "The page gives the distance as 6,900 km in one place and 6,980 km in another, which is why this question asks for the days.",
       "explanation_nl": "De pagina noemt de afstand op één plek 6.900 km en op een andere 6.980 km; daarom wordt hier naar de dagen gevraagd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "sailed the raft for 101 days over 6,900 km (4,300 miles); verderop: a distance of around 6,980 km (4,340 mi; 3,770 nmi) in 101 days",
         "bron_geopend": true,
         "plezier": 4,
@@ -70,7 +114,24 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed. Stippellijn toegevoegd.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel dagen deed het Kon-Tiki-vlot over de Grote Oceaan?",
@@ -81,7 +142,8 @@
         "en": "How many days did Thor Heyerdahl's raft Kon-Tiki take to cross the Pacific Ocean in 1947?",
         "nl": "Hoeveel dagen deed Thor Heyerdahls vlot Kon-Tiki in 1947 over de oversteek van de Grote Oceaan?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "mallard-record-mph",
@@ -97,7 +159,7 @@
       "explanation_en": "That is 126 mph; the record for steam locomotives still stands.",
       "explanation_nl": "Dat is 126 mijl per uur; het record voor stoomlocomotieven staat nog steeds.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "broke the world speed record for steam locomotives at 126 mph (203 km/h)",
         "bron_geopend": true,
         "plezier": 5,
@@ -115,7 +177,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How fast did the steam locomotive Mallard go in its world-record run of 1938, in miles per hour?",
@@ -174,7 +247,7 @@
       "explanation_en": "Bly set out to beat Phileas Fogg, the fictional traveller of Jules Verne's novel Around the World in Eighty Days.",
       "explanation_nl": "Bly wilde de fictieve Phileas Fogg uit Jules Vernes roman 'In tachtig dagen de wereld rond' verslaan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "her record-breaking trip around the world in 72 days in emulation of Jules Verne's fictional character Phileas Fogg",
         "bron_geopend": true,
         "plezier": 4,
@@ -189,11 +262,22 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "Beroep toegevoegd en de dubbele tijdseenheid weggehaald.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Leuk verhaal, maar weinig spelers kennen Nellie Bly. Jij beslist.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel dagen deed Nellie Bly over haar reis om de wereld?",
@@ -260,7 +344,7 @@
       "explanation_en": "Shackleton sailed with a crew of 27 men, which makes 28 in all. A ship's cat and 69 sledge dogs came along too.",
       "explanation_nl": "Shackleton voer met een bemanning van 27 man; samen zijn dat er 28. Er gingen ook een scheepskat en 69 sledehonden mee.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The crew of Endurance on her final voyage was made up of the 28 men, including Sir Ernest Shackleton; inleiding: Sir Ernest Shackleton and a crew of 27 men",
         "bron_geopend": true,
         "plezier": 4,
@@ -282,7 +366,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many men were on board Ernest Shackleton's ship Endurance on its final voyage?",
@@ -344,8 +439,8 @@
     },
     {
       "id": "amundsen-dogs",
-      "question_en": "How many sled dogs did Amundsen set out with for the South Pole in 1911?",
-      "question_nl": "Met hoeveel sledehonden vertrok Amundsen in 1911 naar de Zuidpool?",
+      "question_en": "How many sled dogs did Amundsen set out with for the South Pole?",
+      "question_nl": "Met hoeveel sledehonden vertrok Amundsen naar de Zuidpool?",
       "answer": 52,
       "unit": "honden",
       "category": "Ontdekkingsreizen",
@@ -353,10 +448,10 @@
       "source_url": "https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'On 19 October 1911 the five men, with four sledges and fifty-two dogs, began their journey.'",
-      "explanation_en": "Only 11 of the 52 dogs were still alive when the party got back to its base at Framheim.",
-      "explanation_nl": "Slechts 11 van de 52 honden leefden nog toen de groep terugkwam bij zijn basis Framheim.",
+      "explanation_en": "Roald Amundsen set out in 1911 with four men and 52 dogs and was first to the South Pole. Only 11 dogs came back: the rest were used as food along the way.",
+      "explanation_nl": "Roald Amundsen vertrok in 1911 met vier man en 52 honden, en was als eerste op de Zuidpool. Maar 11 honden kwamen terug: de rest diende onderweg als voedsel.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "On 19 October 1911 the five men, with four sledges and fifty-two dogs, began their journey; verderop: Of the 52 dogs that had started in October, 11 had survived",
         "bron_geopend": true,
         "plezier": 4,
@@ -373,24 +468,70 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Het vertrek als telmoment verduidelijkt.",
+        "aanpassing": "Zin korter; stippellijn bij 'Amundsen'.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De zin was te lang. Nu kort met Amundsen erin; de stippellijn zegt dat hij als eerste op de Zuidpool was.",
+          "op": "2026-12-18T18:34:56Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:34:56Z",
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Sledehonden, twintig lijkt me een gok."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Amundsen's sled dogs, fifty?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Sled dogs by the dozen; sixty, maybe?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Fifty-two dogs at the start."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Several teams of dogs"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel sledehonden nam Amundsen mee naar de Zuidpool in 1911?",
-        "en": "How many sled dogs did Amundsen take to the South Pole in 1911?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Met hoeveel sledehonden vertrokken de eerste mensen die de Zuidpool bereikten?",
+        "en": "How many sled dogs did the first people to reach the South Pole set out with?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
       },
       "vorige_vraag_2": {
         "en": "How many sled dogs did Roald Amundsen and his four companions take when they set out for the South Pole in 1911?",
         "nl": "Hoeveel sledehonden namen Roald Amundsen en zijn vier metgezellen mee toen ze in 1911 naar de Zuidpool vertrokken?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "grand-bazaar-streets",
@@ -441,6 +582,34 @@
           "b": 4,
           "reden_a": "De bazaar is een levendige plek, maar het aantal straten is een willekeurig detail.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 1.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Overdekte straatjes, misschien een stuk of veertig."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Grand Bazaar, a warren of covered streets, sixty-ish."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Covered streets, maybe sixty? No real idea."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A bazaar with streets under a roof."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Never visited"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "uitleg_of_foto": true
@@ -469,8 +638,8 @@
     },
     {
       "id": "sphinx-length-m",
-      "question_en": "How long is the Great Sphinx of Giza from its front paws to its tail?",
-      "question_nl": "Hoe lang is de Grote Sfinx van Gizeh van voorpoten tot staart?",
+      "question_en": "How long is the Great Sphinx of Giza?",
+      "question_nl": "Hoe lang is de Grote Sfinx van Gizeh?",
       "answer": 73,
       "unit": "m",
       "category": "Oude bouwwerken",
@@ -492,13 +661,67 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn toegevoegd.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: stippellijn?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: stippellijn?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "De Sfinx is groot maar niet gigantisch, rond de veertig meter."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Sphinx is big but sixty metres long? Feels about right."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Big statue, maybe around 70 metres long?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "That lion has looked at me from photos all my life."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Trying to picture tourists beside it"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoe lang is de Grote Sfinx van Gizeh van voorpoten tot staart?",
+        "en": "How long is the Great Sphinx of Giza from its front paws to its tail?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe lang is de Grote Sfinx van Gizeh, van de poten tot de staart, in meter?",
         "en": "How long is the Great Sphinx of Giza, from its paws to its tail, in metres?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "explanation_nl": "Gemeten van de voorpoten tot de staart.",
+      "explanation_en": "Measured from the front paws to the tail.",
+      "uitleg_of_foto": true
     },
     {
       "id": "trans-siberian-time-zones",
@@ -526,17 +749,62 @@
         },
         "plezier_voor_spelers": 2,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn toegevoegd, dan is hij duidelijk.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: opzich leuk is trans-siberichte spporlijn duidleijk?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Een hele lange spoorlijn, misschien zes tijdzones."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Trans-Siberian, seven time zones I think. Long old journey."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Crosses a lot of zones, maybe seven?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Across Siberia, many clocks."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Moscow to Vladivostok mentally"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
         "en": "Across how many time zones does the Trans-Siberian Railway run between Moscow and Vladivostok?",
         "nl": "Door hoeveel tijdzones rijdt de Trans-Siberische spoorlijn tussen Moskou en Vladivostok?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "moscow-metro-1935-stations",
@@ -758,7 +1026,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Een hele stad bouwen, dat duurt vast jaren, ongeveer vier."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Brasilia was a fast build. Maybe three years."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Three years to build a capital? Thirty-six months, guessing."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Brasília was built quickly."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Planned cities fascinate me"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel maanden duurde het om de Braziliaanse hoofdstad Brasília te bouwen?",
@@ -973,7 +1269,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'HMS Victory is a 104-gun first-rate wooden sailing ship of the line'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "HMS Victory is a 104-gun first-rate wooden sailing ship of the line; verderop, over Trafalgar: 104 guns in total",
         "bron_geopend": true,
         "plezier": 4,
@@ -991,7 +1287,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1104,6 +1411,34 @@
           "b": 4,
           "reden_a": "Interessante geschiedenis, maar dit specifieke aantal voelt behoorlijk obscuur.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 1.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Chinese vloot van lang geleden, honderd schepen misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Chinese treasure fleet, big but no figure. Two hundred."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Two hundred ships? A big fleet, I'd guess."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Two hundred ships of treasure."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Zheng He had huge ships"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -1384,11 +1719,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "dat is peak maar misschien stippelijn en dan zonder 1948-149 en dan die in begrip van berlijnse luchtbrug snpa je???",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1400,7 +1735,35 @@
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-18T12:34:02Z"
+        "aangepast_op": "2026-12-18T12:34:02Z",
+        "spelers": {
+          "gem": 3,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Heel veel vluchten, honderdduizenden misschien."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Berlin Airlift flights, hundreds of thousands, big operation."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Huge airlift, probably around 200,000 flights?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "The aeroplanes over Berlin; I was a child."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Many flights every hour"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel vluchten waren er tijdens de Berlijnse luchtbrug van 1948–1949?",
@@ -1498,7 +1861,7 @@
       "explanation_en": "There were 36 passengers and 61 crew members on board.",
       "explanation_nl": "Er waren 36 passagiers en 61 bemanningsleden aan boord.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The accident caused 35 fatalities (13 passengers and 22 crewmen) among the 97 people on board (36 passengers and 61 crewmen)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1517,7 +1880,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel mensen waren aan boord van de Hindenburg bij de brand?",
@@ -1564,7 +1938,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The railway was hailed a success, carrying 38,000 passengers on the opening day'; geopend op 10 januari 1863.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The railway was hailed a success, carrying 38,000 passengers on the opening day",
         "bron_geopend": true,
         "plezier": 5,
@@ -1589,12 +1963,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "ja idk eetje random",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "en": "How many passengers did London's first underground railway carry on its opening day in 1863?",
@@ -1634,6 +2012,45 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Trein rechtdoor honderden kilometers, zoiets denk ik."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Straight rail track for hundreds of km, sounds impressive. Guessing 300."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Prairie lines feel endless; maybe three hundred kilometres?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A straight line across Australia."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Across Australia perhaps"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -1700,6 +2117,45 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Atlas- of schoolboekfeit zonder verrassing). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Lange grens, maar ik heb geen idee van het getal."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Canada's massive, so the border's long. Eight thousand km, roughly."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Canadian here: the longest border on earth, around nine thousand."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "The longest friendly border."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Including Alaska presumably"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -1908,6 +2364,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.2,
+          "kent": 1.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Een brug vol klinknagels, miljoenen zeker."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Sydney Harbour Bridge rivets, millions?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "A million rivets? Bridges are full of them."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "Six million rivets; I had no idea."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Scaling from Eiffel Tower"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -1923,7 +2407,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'On that first day, a total of 1,800 vehicles and 150,300 people crossed the span.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On that first day, a total of 1,800 vehicles and 150,300 people crossed the span",
         "bron_geopend": true,
         "plezier": 4,
@@ -1942,7 +2426,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel mensen liepen er op de openingsdag in 1883 over de Brooklyn Bridge?",
@@ -1962,7 +2457,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'In total the temples were cut into 1,036 blocks.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In total the temples were cut into 1,036 blocks",
         "bron_geopend": true,
         "plezier": 4,
@@ -1976,11 +2471,22 @@
         },
         "plezier_voor_spelers": 5,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Mooi verhaal, maar weinig spelers kennen Aboe Simbel en het getal zegt weinig. Jij beslist.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "Into how many blocks were the Abu Simbel temples cut to move them to higher ground in the 1960s?",
@@ -2040,6 +2546,34 @@
           "b": 5,
           "reden_a": "De vondsten in Toetanchamons graf roepen nieuwsgierigheid op en het aantal verrast.",
           "reden_b": "Duizenden spullen in ??n graf maken me nieuwsgierig."
+        },
+        "spelers": {
+          "gem": 3.6,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Veel schatten in zo'n graf, duizend voorwerpen misschien."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Tutankhamun's tomb, loads of stuff. Five thousand?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Tutankhamun's tomb was stuffed with stuff; three thousand?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Five thousand objects in the tomb."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Tiny jewellery counts too"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "uitleg_of_foto": true
@@ -2171,8 +2705,55 @@
           "reden_a": "Bijna duizend gebouwen maakt de naam logisch.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
-      }
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Wereldberoemd paleis in China; voor wie het niet kent staat er nu een stippellijn bij.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: ken ik eig niet",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: ken ik eig niet",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "spelers": {
+          "gem": 2.4,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Enorm paleis, dus honderden gebouwen waarschijnlijk."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Forbidden City, loads of buildings, a thousand sounds about right."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Lots of buildings in that palace complex. Maybe 800?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A whole city inside walls."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Courtyard after courtyard"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "nauru-area-km2",
@@ -2393,7 +2974,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'by the end of the exhibition there had been 1,896,987 visitors.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "by the end of the exhibition there had been 1,896,987 visitors",
         "bron_geopend": true,
         "plezier": 4,
@@ -2411,7 +2992,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     }
   ],

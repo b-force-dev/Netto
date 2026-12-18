@@ -79,25 +79,53 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Zo'n beest eet heel veel, tienduizend misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Anteaters eat loads. Thirty thousand, I think."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Thousands a day; thirty thousand, I'd guess. Anteaters eat a lot."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Thirty thousand insects a day."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Busy tongue indeed"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
       "id": "longest-dog-tongue",
-      "question_en": "How long is the longest tongue on a living dog, in centimetres?",
-      "question_nl": "Hoeveel centimeter lang is de langste tong van een levende hond?",
-      "answer": 20,
+      "question_en": "How long was the longest tongue ever on a dog?",
+      "question_nl": "Hoe lang was de langste hondentong ooit?",
+      "answer": 43,
       "unit": "cm",
       "category": "Dieren",
       "why_uncertain": "Een hondentong lijkt heel lang als hij buiten hangt, maar het record is extreem.",
-      "source_url": "https://www.guinnessworldrecords.com/world-records/longest-tongue-current-dog",
-      "checked_on": "2026-12-17",
-      "evidence_nl": "The longest tongue on a living dog is 19.89 cm (7.83 in) and was achieved by Ozzy Pick (USA) in Oklahoma City, Oklahoma, USA, on 12 September 2025.",
-      "explanation_en": "Ozzy Pick, a four-year-old Bullmastiff, had a tongue of 19.89 cm.",
-      "explanation_nl": "Ozzy Pick, een vierjarige Bullmastiff, had een tong van 19,89 cm.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/longest-tongue-ever-dog",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Guinness World Records: de langste tong ooit bij een hond was 43 cm (17 in), van bokser Brandy.",
+      "explanation_en": "Brandy, a boxer from Michigan, had a 43 cm tongue. The longest tongue on a dog alive today is only about half as long.",
+      "explanation_nl": "De tong van bokser Brandy uit Michigan was 43 centimeter. De langste tong van een hond die nu leeft is maar ongeveer half zo lang.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
-        "brongetal": "19.89 cm",
+        "oordeel": "goedgekeurd",
+        "brongetal": "43 cm (17 in)",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Beide talen vragen nu naar het record voor een levende hond. De gemeten 19,89 cm wordt 20 cm.",
@@ -107,11 +135,62 @@
           "question_nl": "Hoe lang was de tong van de hond met het wereldrecord, in centimeters?"
         },
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed punt: 'levende hond' veroudert ook. Nu is het het record ooit: 43 cm (bokser Brandy). Antwoord en bron zijn aangepast.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wrm van een leende hond niet gwn hond",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "aanpassing": "Record ooit in plaats van levende hond; antwoord 43 cm (was 20 cm).",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 1.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Hondentong, twintig centimeter denk ik."
+            },
+            "Mark": {
+              "leuk": 1,
+              "reactie": "Dog tongue, no idea. Fifteen centimetres?"
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Dog tongue record? Twenty centimetres, maybe? Dogs are funny."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Eleven centimetres of tongue."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "So many tongues today"
+            }
+          },
+          "op": "2026-12-18"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter lang is de langste tong van een levende hond?",
+        "en": "How long is the longest tongue on a living dog, in centimetres?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {
@@ -138,8 +217,8 @@
     },
     {
       "id": "sea-otter-daily-intake",
-      "question_en": "What percentage of its body weight does a sea otter need to eat daily?",
-      "question_nl": "Welk percentage van zijn gewicht moet een zeeotter dagelijks eten?",
+      "question_en": "What percentage of its body weight does a sea otter eat each day?",
+      "question_nl": "Hoeveel procent van zijn gewicht eet een zeeotter per dag?",
       "answer": 25,
       "unit": "procent",
       "category": "Eten en drinken",
@@ -159,9 +238,60 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Ja, goed: verrassend veel, en je kunt het vergelijken met wat jij zelf eet. Zin iets simpeler gemaakt.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "JA SURE is dit goed denk je?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Zin simpeler.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.6,
+          "kent": 2.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Zeeotter eet veel, misschien een kwart van zijn gewicht."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Sea otters eat a huge amount, a quarter of their weight."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Sea otters eat constantly. Maybe 25 percent a day?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A quarter of its weight in food!"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Cold water burns energy"
+            }
+          },
+          "op": "2026-12-18"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Welk percentage van zijn gewicht moet een zeeotter dagelijks eten?",
+        "en": "What percentage of its body weight does a sea otter need to eat daily?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       }
     },
     {
@@ -178,7 +308,7 @@
       "explanation_en": "The zoo offers each panda around 45 kg of bamboo a day, but the bears eat only the parts they like.",
       "explanation_nl": "De dierentuin biedt elke panda zo’n 45 kg bamboe per dag aan, maar de dieren eten alleen de delen die ze lekker vinden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "around 95 pounds (45 kilograms)",
         "bron_geopend": true,
         "plezier": 4,
@@ -189,7 +319,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -216,8 +357,8 @@
     },
     {
       "id": "dung-beetle-strength",
-      "question_en": "How many times its own weight did a horned dung beetle pull in a test?",
-      "question_nl": "Hoeveel keer zijn eigen gewicht trok een gehoornde mestkever tijdens een proef?",
+      "question_en": "How many times its own weight can a dung beetle pull?",
+      "question_nl": "Hoeveel keer zijn eigen gewicht kan een mestkever trekken?",
       "answer": 1141,
       "unit": "keer eigen gewicht",
       "category": "Dieren",
@@ -228,10 +369,10 @@
       "explanation_en": "That pull would equal a person dragging six double-decker buses at once.",
       "explanation_nl": "Die trekkracht zou overeenkomen met een mens die zes dubbeldekkers tegelijk voortsleept.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "pulling 1,141 times its own body weight",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "De vraag gaat nu over de gemeten prestatie. De vergelijking met zes dubbeldekkers maakt de kracht voorstelbaar.",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -241,9 +382,53 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 4,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Mestkever trekt veel, tien keer zijn gewicht?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Dung beetle pulling its own weight, sounds mad. Fifty times?"
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Beetles pulling fifty times their weight? Strong little bugs."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A thousand times its own weight!"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Relative strength is fascinating"
+            }
+          },
+          "op": "2026-12-18"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel keer zijn eigen gewicht trok een gehoornde mestkever tijdens een proef?",
+        "en": "How many times its own weight did a horned dung beetle pull in a test?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {

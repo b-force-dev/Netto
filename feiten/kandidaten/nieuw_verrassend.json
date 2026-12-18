@@ -18,7 +18,7 @@
       "explanation_en": "The squirrels spent 19 weeks in training, learning skills like cracking walnuts on a bar stool.",
       "explanation_nl": "De eekhoorns kregen 19 weken training en leerden onder meer om op een barkruk walnoten te kraken.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Forty rescue squirrels were trained over 19 weeks",
         "bron_geopend": true,
         "plezier": 4,
@@ -33,7 +33,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -93,7 +104,7 @@
       "explanation_en": "Each bulb used 20 watts, and a separate illuminated dot below the sign drew even more attention.",
       "explanation_nl": "Elke lamp verbruikte 20 watt en onder het bord trok een aparte lichtgevende stip nog eens extra aandacht.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Sign itself featured 4,000 20-watt bulbs",
         "bron_geopend": true,
         "plezier": 4,
@@ -104,7 +115,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -193,6 +215,45 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Eieren zijn klein, dus een record van honderdvijftig gram?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Chicken egg record, a few hundred grams?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "A hundred grams for an enormous egg? Maybe."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Two hundred grams for one egg!"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Breakfast for several people"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -210,18 +271,29 @@
       "explanation_en": "The plates were cut with computer precision and welded together so the seams disappeared.",
       "explanation_nl": "De platen werden met computerhulp op maat gesneden en zo aan elkaar gelast dat de naden verdwenen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "precisely cut 168 massive steel plates",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Beroemd kunstwerk, je ziet geen naden, dus 168 platen verrast.",
         "gekeurd_op": "2026-12-18",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Buiten Amerika kennen weinig mensen The Bean. Jij beslist.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -646,6 +718,45 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.6,
+          "kent": 1.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 5,
+              "reactie": "Wat? Honderden steken overleven, dat is krankzinnig."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Bee stings survived, that's extreme. A thousand?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Hundreds of stings, I'd guess. Scary."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Two thousand stings and survived."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Horrible to imagine"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },

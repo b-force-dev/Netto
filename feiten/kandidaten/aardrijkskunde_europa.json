@@ -83,7 +83,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Venetie is op water gebouwd, geen idee hoeveel eilandjes."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Venice is built on loads of little islands. A hundred, roughly."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Venice is a bunch of little islands; a hundred maybe?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Venice on 118 little islands."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Bridges everywhere"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
@@ -133,6 +161,34 @@
           "b": 5,
           "reden_a": "De Noorse kust is fascinerend, maar honderdduizenden eilanden zijn abstract.",
           "reden_b": "Zoveel eilanden langs ??n kust overrompelt me."
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 1.6,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Noorwegen heeft fjorden, dus waarschijnlijk duizenden eilanden."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Norway has thousands of islands, fifty thousand sounds plausible."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Norway has tons of tiny islands along the coast."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Norway has countless little islands, surely."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "What qualifies as an island?"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -300,6 +356,34 @@
           "b": 3,
           "reden_a": "Mount Fuji is wereldwijd bekend en zijn hoogte is een leuke schatting.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "De Fuji is hoog, ik denk bijna vierduizend meter."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Fuji is around three and a half thousand metres. Roughly."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Fuji is about 3,800 metres, I think."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Fuji, 3,776 metres."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Learned this at school"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -382,6 +466,34 @@
           "b": 3,
           "reden_a": "Vesuvius is een bekende vulkaan en de hoogte geeft een concreet beeld.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Vulkaan, misschien twaalfhonderd meter."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Vesuvius, over a thousand metres, near Naples I think."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Vesuvius, maybe around 1,200 metres high?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Vesuvius, above Naples."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Near Naples"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -627,6 +739,34 @@
           "b": 4,
           "reden_a": "De Kaspische Zee is groot en bekend, maar diepte is lastig voor te stellen.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Geen idee, ergens rond de duizend meter misschien?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Caspian is quite deep, a kilometre maybe."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Deep sea, but no idea. Maybe 1000 metres?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "The Caspian is a sea pretending to be a lake."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Surprisingly deep for inland water"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "uitleg_of_foto": true
@@ -665,8 +805,8 @@
     },
     {
       "id": "titicacameer-hoogte",
-      "question_en": "How high above sea level is Lake Titicaca in the Andes?",
-      "question_nl": "Hoe hoog boven zeeniveau ligt het Titicacameer in de Andes?",
+      "question_en": "How high is Lake Titicaca?",
+      "question_nl": "Hoe hoog ligt het Titicacameer?",
       "answer": 3812,
       "unit": "meter",
       "category": "meren",
@@ -680,7 +820,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "With a surface area of 8,372 km2 (3,232 sq mi) and an elevation of 3,812 m (12,507 ft), Lake Titicaca is often called the highest navigable lake in the world.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "",
         "gekeurd_op": "2026-12-14",
         "speler": {
@@ -690,13 +830,65 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "Zin korter; stippellijn bij 'Titicacameer'.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Er was er nog een, maar die is al afgekeurd als dubbel; deze blijft dus over. Het is niet het hoogste meer ooit, wel het hoogste meer waar grote boten varen. Dat staat nu in een stippellijn.",
+          "op": "2026-12-18T18:34:56Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "🤔 twijfel: zat er al niet zon vraag in en is het niet het hoogste meer",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T18:34:56Z",
+        "spelers": {
+          "gem": 3,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Hoog gelegen meer in de Andes, misschien drieduizend-achthonderd."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Lake Titicaca, high up in the Andes, around 3800 metres."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Lake Titicaca is high up. Maybe 3,800 metres?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "The highest lake, in the Andes."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "High Andean lake"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter boven zeeniveau ligt het Titicacameer in de Andes?",
-        "en": "How many metres above sea level is Lake Titicaca in the Andes?",
-        "herschreven_op": "2026-12-17"
-      }
+        "nl": "Hoe hoog boven zeeniveau ligt het Titicacameer in de Andes?",
+        "en": "How high above sea level is Lake Titicaca in the Andes?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "michiganmeer-lengte",
@@ -843,13 +1035,41 @@
           "b": 2,
           "reden_a": "Een kronkelkust is lastig te schatten.",
           "reden_b": "De kronkels van Kreta maken dit een blinde gok."
+        },
+        "spelers": {
+          "gem": 2.2,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Kreta is groot, vijfhonderd kilometer kust?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Crete's a big island. Seven hundred km of coast?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Islands have long coasts; five hundred kilometres, maybe?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A thousand kilometres of coast."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Lots of little bays"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
     {
       "id": "finland-meren-aantal",
-      "question_en": "How many lakes over 500 square metres does Finland have?",
-      "question_nl": "Hoeveel meren boven 500 vierkante meter telt Finland?",
+      "question_en": "How many lakes does Finland have?",
+      "question_nl": "Hoeveel meren heeft Finland?",
       "answer": 187888,
       "unit": "meren",
       "category": "meren",
@@ -857,8 +1077,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Lakes_in_Finland",
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"and 187,888 lakes larger than five ares (500 square metres / 5,382 sq.ft.)\"",
-      "explanation_en": "Finland's many lakes were left behind when the land-ice melted after the last ice age.",
-      "explanation_nl": "De vele meren van Finland bleven achter toen het landijs na de laatste ijstijd smolt.",
+      "explanation_en": "Only lakes larger than 500 square metres are counted. They were left behind when the ice sheet melted after the last ice age.",
+      "explanation_nl": "Alleen meren groter dan 500 vierkante meter tellen mee. De vele meren bleven achter toen het landijs na de laatste ijstijd smolt.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "and 187,888 lakes larger than five ares (500 square metres / 5,382 sq.ft.)",
@@ -876,9 +1096,53 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.2,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Finland heeft veel meren, misschien honderdduizend."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Finland is all lakes, tens of thousands I'd guess."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Finland is all lakes. Maybe 180,000?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "The land of a thousand lakes, and more."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Minimum lake size matters"
+            }
+          },
+          "op": "2026-12-18"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meren boven 500 vierkante meter telt Finland?",
+        "en": "How many lakes over 500 square metres does Finland have?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -930,6 +1194,34 @@
           "b": 5,
           "reden_a": "Ik dacht vooral aan vier grote eilanden.",
           "reden_b": "Naast die paar grote eilanden verwachtte ik er nooit zoveel."
+        },
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Japan heeft veel eilanden, misschien een paar duizend."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Japan has thousands of islands, four thousand I'd guess."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Japan has lots of islands, several thousand I think."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Japan is made of islands, thousands perhaps."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Japan recounted recently"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -980,6 +1272,34 @@
           "b": 4,
           "reden_a": "De totale lengte van de Chinese Muur is een indrukwekkende schaalvraag.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Heel lang, misschien twintigduizend kilometer in totaal."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Great Wall, twenty thousand kilometres, sounds about right."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Huge wall, probably over 20,000 km with branches."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "All the walls together, not one line."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Counting branches too"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     }

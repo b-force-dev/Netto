@@ -390,6 +390,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "McDonald's is overal, dus veertigduizend ongeveer."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "McDonald's everywhere. Forty thousand restaurants?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Everywhere in Toronto; around forty thousand worldwide, I'd say."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Forty thousand restaurants."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "London seems full of them"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Zoveel waren het er eind 2025. Bijna 14.000 daarvan staan in de Verenigde Staten.",

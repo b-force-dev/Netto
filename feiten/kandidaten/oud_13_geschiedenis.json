@@ -246,7 +246,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "ruim 28 jaar",
         "bron_geopend": true,
         "plezier": 4,
@@ -269,6 +269,45 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): uit te rekenen (1961 tot 1989), dus er valt niets te schatten). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 2.6,
+          "kent": 4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Van 1961 tot 1989, dus achtentwintig jaar."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Berlin Wall, 1961 to 1989. Twenty-eight years."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Nineteen sixty-one to eighty-nine, so twenty-eight years."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Twenty-eight years, from 1961."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "From 1961 to 1989"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Van augustus 1961 tot november 1989 stond de Muur ruim 28 jaar overeind. (nl.wikipedia.org)",
@@ -453,7 +492,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "51–30 BC (21 years)",
         "bron_geopend": true,
         "plezier": 4,
@@ -476,7 +515,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Cleopatra VII regeerde van 51 tot 30 v.Chr., een periode van 21 jaar. (en.wikipedia.org)",
       "explanation_en": "Cleopatra VII reigned for 21 years, from 51 to 30 BC. (en.wikipedia.org)",

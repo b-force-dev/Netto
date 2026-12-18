@@ -49,6 +49,34 @@
           "b": 4,
           "reden_a": "De Mona Lisa is herkenbaar, maar de kleine schilderijmaat is niet heel verrassend.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Het schilderij is best klein, rond de zestig centimeter?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Mona Lisa's not that big. Eighty centimetres, I reckon."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Smaller than people expect; sixty centimetres, maybe."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Seventy-seven centimetres high."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Earlier width gives proportions"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -103,6 +131,34 @@
           "b": 4,
           "reden_a": "Dit vormt samen met de Mona Lisa-hoogtevraag een aardig, maar herhaald maatweetje.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Mona Lisa kleiner dan ik dacht, zestig cm misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Mona Lisa is small, about fifty centimetres wide."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Mona Lisa is small. Maybe 53 cm wide?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Fifty-three by seventy-seven centimetres."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Smaller than people expect"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -497,6 +553,18 @@
           "b": 2,
           "reden_a": "De eerste Nederlandse postzegel is een aardig verleden, al is het jaartal lokaal.",
           "reden_b": "Nederlandse postgeschiedenis is wel erg lokaal."
+        },
+        "spelers": {
+          "gem": 1,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 1,
+              "reactie": "Postzegels, jaren vijftig van de negentiende eeuw?"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "alleen_nl": true
@@ -588,7 +656,7 @@
       "explanation_en": "The Mauritshuis, which holds the largest collection of Vermeer paintings, acknowledges 36 known works by the artist.",
       "explanation_nl": "Het Mauritshuis, dat de grootste collectie Vermeer-schilderijen bezit, erkent 36 bekende werken van de kunstenaar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "We know of only 36 paintings by him.",
         "bron_geopend": true,
         "plezier": 4,
@@ -600,7 +668,24 @@
           "reden_a": "Zo weinig voor zo'n bekende schilder verrast me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many paintings are known by Johannes Vermeer?",

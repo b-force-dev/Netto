@@ -61,7 +61,35 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Het beeld is groot, dus vijfhonderd centimeter ongeveer."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "David statue, big marble lad, five metres. Centimetres though."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "David is about five metres, I think. Around 500 cm."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Michelangelo's David, a bit over five metres."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Much bigger than life"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "De David in Florence meet 517 centimeter, ruim vijf meter. (Wikipedia)",
       "explanation_en": "The David in Florence stands 517 centimetres tall, just over five metres. (Wikipedia)",
@@ -235,7 +263,35 @@
         },
         "definitief": true,
         "aangepast_op": "2026-12-18T11:07:04Z",
-        "aanpassing": "bijgewerkt naar 2025"
+        "aanpassing": "bijgewerkt naar 2025",
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Het Louvre is enorm, acht miljoen mensen misschien."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Louvre, Mona Lisa crowds. Eight million visitors, maybe."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Louvre is huge; around eight million visitors, I'd say."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Nine million visitors."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Daily visitors times opening days"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Ongeveer drie op de vier bezoekers kwamen van buiten Frankrijk.",
       "explanation_en": "About three in four visitors came from outside France.",
@@ -634,8 +690,8 @@
     },
     {
       "id": "oud-nr1062",
-      "question_en": "How much does a typical moai statue on Easter Island weigh?",
-      "question_nl": "Wat weegt een doorsnee moai-beeld op Paaseiland?",
+      "question_en": "How much does a moai on Easter Island weigh on average?",
+      "question_nl": "Hoe zwaar is een moai op Paaseiland gemiddeld?",
       "answer": 12500,
       "unit": "kilogram",
       "category": "Kunst en cultuur",
@@ -655,7 +711,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "12.5 tonnes",
         "bron_geopend": true,
         "plezier": 4,
@@ -674,15 +730,66 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg. Stippellijn toegevoegd.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.4,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Die stenen beelden zijn zwaar, misschien vijf ton."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Moai are big stone heads, five thousand kilos roughly."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Those statues are massive. Ten tonnes, maybe?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Those stone heads; heavy, I am sure."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "How did they move them?"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Het gebruikelijke gewicht van een moai is 12,5 ton, oftewel 12.500 kilogram. (Wikipedia)",
       "explanation_en": "A typical moai weighs 12.5 metric tonnes, or 12,500 kilograms. (Wikipedia)",
       "vorige_vraag": {
+        "nl": "Wat weegt een doorsnee moai-beeld op Paaseiland?",
+        "en": "How much does a typical moai statue on Easter Island weigh?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel kilogram weegt een typisch moai-beeld op Paaseiland?",
         "en": "How many kilograms does a typical moai statue on Easter Island weigh?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr1066",
@@ -824,7 +931,35 @@
           "reden_b": "Bijna een half miljard voor één schilderij is verbijsterend."
         },
         "aangepast_op": "2026-12-17T14:14:01Z",
-        "aanpassing": "'het duurste schilderij ooit' erbij"
+        "aanpassing": "'het duurste schilderij ooit' erbij",
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Heel veel geld, misschien honderd miljoen dollar."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Da Vinci at auction, hundred million? Insane money."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Hundreds of millions for a painting. Maybe 300 million?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "An enormous sum for one painting."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "That auction made headlines"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "De verkoopprijs bij Christie’s in 2017 was 450.312.500 dollar inclusief koperspremie. (christies.com)",
       "explanation_en": "The 2017 sale price at Christie’s was $450,312,500 including the buyer’s premium. (christies.com)",

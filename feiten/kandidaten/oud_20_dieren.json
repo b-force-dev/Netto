@@ -98,6 +98,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Kangoeroes zijn best zwaar, maar ik weet het echt niet."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Big lads, those kangaroos. No idea on the exact weight."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Big roo, maybe around 60 kilos? Just guessing."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A big kangaroo is a heavy animal."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Built like a boxer"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Voor mannetjes ligt het gebruikelijke bereik tussen 55 en 90 kg. (en.wikipedia.org)",
@@ -460,8 +488,8 @@
     },
     {
       "id": "oud-nr657",
-      "question_en": "What top speed in kilometres per hour was recorded for a sprinting lion?",
-      "question_nl": "Hoeveel kilometer per uur haalde een leeuw bij een meting van zijn topsnelheid?",
+      "question_en": "How fast can a lion run?",
+      "question_nl": "Hoe hard kan een leeuw rennen?",
       "answer": 74,
       "unit": "kilometer per uur",
       "category": "Dieren",
@@ -478,7 +506,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "a top speed of 74.1 km/h",
         "bron_geopend": true,
         "plezier": 4,
@@ -497,10 +525,60 @@
           "reden_a": "Een sprintende leeuw is boeiend, maar topsnelheden van dieren blijven lastig te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Leeuwen rennen snel, zestig per uur misschien."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Lions are quick but fifty km/h feels a bit low."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Lions are fast, maybe around 75 km/h."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A short sprint, but very fast."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Short bursts only"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Bij een leeuw werd 74,1 km/u gemeten, afgerond 74 km/u. (en.wikipedia.org)",
-      "explanation_en": "A lion was recorded at 74.1 km/h, which rounds to 74 km/h. (en.wikipedia.org)"
+      "explanation_en": "A lion was recorded at 74.1 km/h, which rounds to 74 km/h. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer per uur haalde een leeuw bij een meting van zijn topsnelheid?",
+        "en": "What top speed in kilometres per hour was recorded for a sprinting lion?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      }
     },
     {
       "id": "oud-nr163",
@@ -747,6 +825,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Pinguins zijn best dik, maar hoeveel precies?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Penguins are chunkier than you'd think, but not that big."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Big penguins, maybe fifteen kilos? Seems plausible."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Fifteen kilos, in winter more."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Smaller than emperor penguins"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "uitleg_of_foto": true,

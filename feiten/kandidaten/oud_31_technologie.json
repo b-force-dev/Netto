@@ -600,7 +600,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Digicam, dat was denk ik in de jaren negentig."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Digital cameras, mid-seventies? No real idea."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Digital cameras, early eighties I'd think. Not my area."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "The seventies, I would guess."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Kodak prototype used cassette tape"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Steven Sasson bouwde de zelfstandige digitale camera in 1975 bij Kodak. (en.wikipedia.org)",
       "explanation_en": "Steven Sasson built the self-contained digital camera at Kodak in 1975. (en.wikipedia.org)",
@@ -691,7 +719,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "26 June 1974",
         "bron_geopend": true,
         "plezier": 4,
@@ -714,7 +742,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Op 26 juni 1974 werd een pakje kauwgom gescand. (en.wikipedia.org)",
       "explanation_en": "A pack of chewing gum was scanned on 26 June 1974. (en.wikipedia.org)"
@@ -775,7 +814,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Begin jaren negentig denk ik."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Early nineties, when the first text came through. 1992."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Texting started in the nineties, maybe 1992?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "The early nineties, I think."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Merry Christmas from Britain"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Neil Papworth verstuurde de eerste sms op 3 december 1992. (en.wikipedia.org)",
       "explanation_en": "Neil Papworth sent the first SMS on 3 December 1992. (en.wikipedia.org)"
@@ -813,8 +880,8 @@
     },
     {
       "id": "oud-nr1475",
-      "question_en": "In what year did Douglas Engelbart and Bill English build the first computer mouse prototype?",
-      "question_nl": "In welk jaar bouwden Douglas Engelbart en Bill English het eerste prototype van de computermuis?",
+      "question_en": "In what year was the first prototype of the computer mouse built?",
+      "question_nl": "In welk jaar werd het eerste prototype van de computermuis gebouwd?",
       "answer": 1964,
       "unit": "jaar",
       "category": "Technologie",
@@ -830,7 +897,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "In 1964, Bill English joined ARC",
         "bron_geopend": true,
         "plezier": 4,
@@ -851,12 +918,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
-      "explanation_nl": "Bill English hielp Engelbart in 1964 met het eerste prototype. (en.wikipedia.org)",
-      "explanation_en": "Bill English helped Engelbart build the first prototype in 1964. (en.wikipedia.org)"
+      "explanation_nl": "Douglas Engelbart en Bill English bouwden hem van hout, met twee wieltjes eronder.",
+      "explanation_en": "Douglas Engelbart and Bill English built it from wood, with two wheels underneath.",
+      "vorige_vraag": {
+        "nl": "In welk jaar bouwden Douglas Engelbart en Bill English het eerste prototype van de computermuis?",
+        "en": "In what year did Douglas Engelbart and Bill English build the first computer mouse prototype?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      }
     },
     {
       "id": "oud-nr95",

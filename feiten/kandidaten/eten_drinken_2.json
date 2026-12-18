@@ -145,7 +145,7 @@
       "question_en": "How long was the longest cucumber ever measured?",
       "question_nl": "Hoe lang was de langste komkommer ooit gemeten?",
       "answer": 1134,
-      "unit": "millimetres",
+      "unit": "millimeter",
       "category": "Groente en records",
       "why_uncertain": "Komkommers uit de winkel zijn veel korter dan een meter.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/longest-cucumber",
@@ -157,7 +157,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The longest specimen of cucumber (Cucumis sativus) measures 113.4 cm (3 ft 8.64 in) and was grown by Sebastian Suski (Poland/UK) in Southampton, Hampshire, UK, as confirmed by the UK National Vegetable Society on 20 August 2022.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Komkommer is alledaags; een exemplaar langer dan een meter is verrassend.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -167,7 +167,46 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 2.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Komkommers zijn meestal kort, misschien een meter."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Giant cucumber, a metre long? Sounds like a tall tale."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Giant cucumber, close to a metre? Maybe 900 mm."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A cucumber almost a metre long."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Ridiculously long maki roll"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel millimeter lang is de langste komkommer ooit gemeten?",
@@ -222,6 +261,34 @@
           "b": 5,
           "reden_a": "Een citroen van meer dan vijf kilo is onverwacht en leuk om te vertellen.",
           "reden_b": "Een citroen van vijf kilo wil ik zien."
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Citroen van driehonderd gram, dat lijkt me veel."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Lemon weight, no idea. A kilo?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Giant lemon, five hundred grams? Lemons aren't that big."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A lemon of five kilos!"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "That's a lot of zest"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -273,7 +340,35 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.6,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Aardbeien wegen weinig, misschien twintig gram."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Giant strawberries sound silly. Quarter kilo, perhaps."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Giant strawberry, a hundred grams? Sounds generous."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A strawberry of 250 grams!"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Hoping for a Japanese strawberry"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram woog de zwaarste aardbei ooit gemeten?",
@@ -354,7 +449,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "On 15 September, he presented the world’s heaviest onion – an eye-watering 8.97-kg (19-lb 12.4-oz) monster – at the Harrogate Autumn Flower Show in North Yorkshire.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Een gewone ui met een gewicht van bijna negen kilo is een verrassend record.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -366,12 +461,12 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "goed?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -382,6 +477,38 @@
             "opmerking": "goed?",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Reuzenui, vast een paar kilo."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Onion records are odd, a few kilos maybe."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Giant onion, maybe about five kilos? Seems plausible."
+            },
+            "Lena": {
+              "leuk": 5,
+              "reactie": "An onion of eight kilos! My garden is jealous."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Enough curry for everyone"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -552,7 +679,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.8,
+          "kent": 2.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Een peer van bijna een kilo misschien? Dat zou gek zijn."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Giant pear, a kilo sounds about right to me."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Huge pear, close to a kilo would surprise me less."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A pear the size of a small melon!"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Japanese pears can be enormous"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram woog de zwaarste peer ooit gemeten?",
@@ -670,6 +825,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 5
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Een druiventros van een halve kilo lijkt me al zwaar."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Grape bunch, no clue. Five kilos?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Giant grapes, a kilo maybe? Sounds like a lot of grapes."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Eight kilos of grapes in one bunch!"
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Enormous fruit platter"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {

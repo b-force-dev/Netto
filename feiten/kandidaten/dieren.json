@@ -47,6 +47,34 @@
           "b": 4,
           "reden_a": "Die dunne poten dragen heel wat.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Giraffen zijn groot, dus misschien ruim duizend kilo."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Big lads, male giraffe maybe over a tonne."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Giraffes are huge. Maybe a tonne or so?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A tall animal needs heavy bones."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Those legs carry serious weight"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -104,6 +132,34 @@
           "b": 4,
           "reden_a": "Hondenzwangerschap is herkenbaar, maar de duur is vooral een droog dierenfeit.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Honden zijn ongeveer twee maanden drachtig, dus zestig dagen."
+            },
+            "Mark": {
+              "leuk": 1,
+              "reactie": "Dog pregnancy, about sixty-three days."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Dogs around two months, so sixty-three days?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Nine weeks, like most dogs."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "About nine weeks"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -208,6 +264,34 @@
           "b": 3,
           "reden_a": "Paarden zijn bekend, maar botten tellen in een skelet is wat schoolboekachtig.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Paarden hebben veel botten, maar ik weet het niet."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Horses have a lot of bones. Two hundred, roughly."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Horses are close to us structurally; maybe 210 bones?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A horse has about two hundred bones."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Similar skeleton different proportions"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -265,7 +349,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Kuiken is klein, vast enkele honderden grammen."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Fluffy little chick, maybe three hundred grams."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Chicks are tiny, but a few hundred grams sounds right."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A small grey chick, about a bag of sugar."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Smaller than a kitten"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe zwaar weegt een keizerspinguïnkuiken net na het uitkomen, in gram?",
@@ -320,13 +432,41 @@
           "b": 3,
           "reden_a": "Ik denk aan kuikentjes.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.2,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Kippen broeden zo'n drie weken, toch?"
+            },
+            "Mark": {
+              "leuk": 1,
+              "reactie": "Chicken eggs take about three weeks. Twenty-one days."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Chicken eggs take three weeks, so twenty-one days."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Three weeks in the nest."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Three weeks to hatch"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
     {
       "id": "dier-007",
-      "question_en": "What is the fastest reliably recorded speed of a running cheetah?",
-      "question_nl": "Hoe hard liep een cheeta bij de snelste betrouwbare meting?",
+      "question_en": "How fast can a cheetah run?",
+      "question_nl": "Hoe hard kan een cheeta rennen?",
       "answer": 104,
       "unit": "km/h",
       "category": "speed",
@@ -334,8 +474,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Cheetah",
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Cheetah): \"The highest reliably reported running speed is 104 km/h (65 mph).\"",
-      "explanation_en": "An often-quoted 114 km/h turned out to come from a faulty measurement method.",
-      "explanation_nl": "Een vaak genoemde 114 km/u bleek afkomstig uit een foutieve meetmethode.",
+      "explanation_en": "This is the fastest reliable measurement. The often-quoted 114 km/h turned out to come from a faulty method.",
+      "explanation_nl": "Dit is de snelste betrouwbare meting. De vaak genoemde 114 km/u bleek van een foute meetmethode te komen.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The highest reliably reported running speed is 104 km/h (65 mph).",
@@ -350,12 +490,63 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De betrouwbaar gemeten topsnelheid korter gevraagd."
+        "aanpassing": "Zin simpeler; de meting staat in de uitleg.",
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Snelste betrouwbare meting' is weg; dat staat nu in de uitleg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "kan snelst betrouwbare meting ja doei",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 4.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Cheeta's zijn super snel, dat heb ik in documentaires gezien."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Cheetahs are quick, around a hundred km/h, I'd reckon."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Cheetahs are the fastest; I'd say around 110."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A cheetah, the fastest runner."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Classic animal fact"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
-        "nl": "Wat is de hoogste betrouwbaar gemeten loopsnelheid van een cheeta, in km/u?",
-        "en": "What is the highest reliably reported running speed of a cheetah, in km/h?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe hard liep een cheeta bij de snelste betrouwbare meting?",
+        "en": "What is the fastest reliably recorded speed of a running cheetah?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {
@@ -405,6 +596,34 @@
           "b": 3,
           "reden_a": "Het gebit van een cheeta is een droog anatomisch detailfeit.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Katachtigen hebben er veel, dertig lijkt me goed."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Cheetah teeth, thirty?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Cats have thirty teeth, I'm fairly sure."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Thirty teeth, like a cat."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Like domestic cats"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -499,6 +718,34 @@
           "b": 4,
           "reden_a": "Ik vergelijk met een gazelle.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 1.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Wat is een gaffelbok? Antilope ofzo, zeventig misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Pronghorn, a fast deer-type thing. Sixty km/h?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Pronghorns are fast, so maybe around 80 km/h."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "An American antelope, very fast."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "American antelope perhaps"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -644,6 +891,34 @@
           "b": 4,
           "reden_a": "Ik vergelijk met een koe.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Nijlpaard heeft een rare maag, drie vakken?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Hippo stomachs, a few chambers. Three?"
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Hippos have a few stomach chambers; three, I believe."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Four chambers, like a cow?"
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Guessing like other herbivores"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -698,6 +973,34 @@
           "b": 4,
           "reden_a": "Een langlevend nijlpaard is een aansprekend en verrassend dierfeit.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 1.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Nijlpaarden leven lang, zestig jaar misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Hippos live long? Fifty years, maybe."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Hippos live about forty years. Oldest maybe sixty?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "A hippo of fifty-five; long."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Zoo animal probably"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -753,6 +1056,34 @@
           "b": 4,
           "reden_a": "Een struisvogel op topsnelheid is leuk, maar de snelheid is lastig te gokken.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 3.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Struisvogels zijn echt snel, misschien zestig per uur."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Ostriches are fast, seventy maybe. Quicker than me down the pub."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Ostriches are fast, I think about 70 km/h."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Faster than a bicycle, certainly."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Faster than city traffic"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -812,6 +1143,34 @@
           "b": 4,
           "reden_a": "Ik vergelijk met een kippenei.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Struisvogeleieren zijn groot, misschien vijftien centimeter."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Ostrich egg, fifteen centimetres?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Ostrich egg, about fifteen centimetres, maybe."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Fifteen centimetres, a big egg."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "About three chicken eggs lengthwise"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -893,6 +1252,34 @@
           "b": 5,
           "reden_a": "Een blauwe vinvishart is indrukwekkend, maar de vraag herhaalt het eerdere tonggewichtthema.",
           "reden_b": "Dat ene hart weegt meer dan twee volwassenen."
+        },
+        "spelers": {
+          "gem": 3.2,
+          "kent": 2.2,
+          "onduidelijk": 2,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Walvishart, tientallen kilo's denk ik."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Awkward wording, but a whale heart is huge. Two hundred kilos?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Confusing wording, but a whale heart surely weighs a couple hundred kilos."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A heart of six hundred kilos."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Huge pump for huge animal"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -952,6 +1339,34 @@
           "b": 4,
           "reden_a": "Een walvis ouder dan een eeuw maakt indruk.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Walvissen worden oud, misschien negentig jaar."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Blue whales live long, a hundred years, maybe."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Whales can live very long. A hundred years?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Whales can live very long."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Similar to humans maybe"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -1007,6 +1422,34 @@
           "b": 4,
           "reden_a": "Een klein dier maakt het weetje leuk, hoewel het aantal poten best obscuur is.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3.2,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Zeven paar poten, dus veertien?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Woodlouse legs, seven pairs so fourteen, I reckon."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Woodlice have lots of legs. Fourteen, I think."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Fourteen legs; they are not insects."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Seven pairs maybe"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -1079,6 +1522,34 @@
           "b": 4,
           "reden_a": "Kangoeroes zijn bekend, maar de exacte draagtijd is een aardig weetje.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Kangoeroe-draagtijd, dertig dagen ongeveer."
+            },
+            "Mark": {
+              "leuk": 1,
+              "reactie": "Kangaroo gestation, thirty days?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Short pregnancies for roos; thirty days, I think."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A month of pregnancy."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Tiny joey develops in pouch"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },

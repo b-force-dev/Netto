@@ -54,7 +54,7 @@
       "explanation_en": "The board has 15 by 15 squares, so the total is 225.",
       "explanation_nl": "Het bord heeft 15 bij 15 squares, dus het totaal is 225.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Scrabble is played on a 15x15 board, containing 225 squares.",
         "bron_geopend": true,
         "plezier": 4,
@@ -72,7 +72,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many squares are on a standard Scrabble board?",
@@ -143,7 +154,46 @@
           "reden_a": "Uno kent bijna iedereen en het oorspronkelijke kaartenaantal is leuk om te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Uno heeft er vast ongeveer honderd of zo."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Uno deck, a hundred and eight I think, like Monopoly's cousin."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Uno deck, I think 108 cards. Played it a lot."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "We played Uno with the grandchildren."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Four colours plus wilds"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "en": "How many cards are in the original Uno deck?",
@@ -380,7 +430,7 @@
       "explanation_en": "The Jenga tower starts with 18 layers of three blocks each.",
       "explanation_nl": "De Jenga-toren begint met 18 lagen van drie blokken elk.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "To begin the game, the blocks are stacked into a solid rectangular tower of 18 layers, with three blocks per layer.",
         "bron_geopend": true,
         "plezier": 4,
@@ -398,7 +448,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many layers does the Jenga tower have at the start?",
@@ -553,7 +614,7 @@
       "explanation_en": "A standard Rubik's Cube consists of 26 unique miniature cubes, called cubies.",
       "explanation_nl": "Een standaard Rubik's Cube bestaat uit 26 unieke miniaturen, ook wel cubies genoemd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The puzzle consists of 26 unique miniature cubes, also known as \"cubies\" or \"cubelets\".",
         "bron_geopend": true,
         "plezier": 4,
@@ -571,7 +632,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many pieces are on a standard Rubik's Cube?",

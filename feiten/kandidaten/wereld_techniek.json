@@ -338,6 +338,34 @@
           "b": 4,
           "reden_a": "Ik denk aan het ijzeren geraamte.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Zo'n groot ding, vast duizenden onderdelen."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Loads of iron bits, surely over ten thousand pieces."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Tens of thousands of pieces, probably. Eiffel is huge."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Eighteen thousand pieces of iron."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Assembly must have been intricate"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -399,6 +427,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Die toren fonkelt echt, vast duizenden lampjes."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Eiffel Tower sparkle, loads of bulbs. Twenty thousand?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Tower lights are everywhere; around twenty thousand bulbs?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Twenty thousand little lamps."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Wonder how they synchronise them"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -508,6 +564,34 @@
           "b": 4,
           "reden_a": "Ramen tellen in een paleis is een droog en willekeurig gebouwdetail.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Zo'n paleis heeft vast honderden of duizend ramen."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Versailles, loads of windows. Two thousand?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Massive palace, maybe a thousand windows?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Two thousand windows."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "More palace counting"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -557,7 +641,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 1.8,
+          "kent": 1.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Veel schoorstenen, misschien vijftig stuks."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Versailles, loads of chimneys, a hundred maybe."
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Palace chimneys, no idea. Maybe eighty?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "A palace needs many chimneys."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Palace trivia again"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
@@ -640,6 +752,34 @@
           "b": 4,
           "reden_a": "Ik probeer de driehoekjes te tellen.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Geen idee, honderden glasdelen lijkt me logisch."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Louvre pyramid, hundreds of glass panes, seven hundred-ish."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Probably hundreds of glass panes. Maybe 600?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A glass pyramid; someone counted the panes."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "I remember a Louvre myth"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -665,10 +805,10 @@
     },
     {
       "id": "christ-weight",
-      "question_en": "How much does the Christ the Redeemer statue in Rio de Janeiro weigh?",
-      "question_nl": "Wat weegt het beeld Christus de Verlosser in Rio de Janeiro?",
+      "question_en": "How much does Christ the Redeemer in Rio de Janeiro weigh?",
+      "question_nl": "Hoe zwaar is het Christusbeeld in Rio de Janeiro?",
       "answer": 635,
-      "unit": "t",
+      "unit": "ton",
       "category": "Bouwwerken",
       "why_uncertain": "Het beeld is bekend van foto's, maar het gewicht van beton en speksteen is een onverwachte schaal.",
       "source_url": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
@@ -678,7 +818,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The statue weighs 635 metric tons (625 long, 700 short tons)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Getal staat op de pagina.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -688,9 +828,60 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z"
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Groot beeld, misschien zeshonderd ton."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Christ the Redeemer, hundreds of tonnes of concrete and soapstone."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Statue is huge, maybe 600 tonnes?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "That statue is concrete and soapstone, I read."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Concrete plus stone cladding"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
+        "nl": "Wat weegt het beeld Christus de Verlosser in Rio de Janeiro?",
+        "en": "How much does the Christ the Redeemer statue in Rio de Janeiro weigh?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel ton weegt het Christus de Verlosser-beeld?",
         "en": "How much does the Christ the Redeemer statue weigh, in tonnes?",
         "herschreven_op": "2026-12-17"
@@ -791,6 +982,34 @@
           "b": 4,
           "reden_a": "De Grote Piramide is herkenbaar en een zijde van 230 meter geeft een indrukwekkende schaal.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Een paar honderd meter per zijde, ik denk ongeveer tweehonderd-plus."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Great Pyramid side, about two hundred metres, like a football ground."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "One side of the pyramid, around 210 metres I'd think."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "About two hundred and thirty metres, I believe."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Geometry helps here"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -884,6 +1103,34 @@
           "b": 4,
           "reden_a": "Ik denk aan de glazenwassers.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Enorm gebouw, misschien zesduizend ramen."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Empire State Building, thousands of windows, six thousand-ish."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Lots of windows. Maybe 6,500?"
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "Six and a half thousand windows."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Sixty per floor roughly"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -946,7 +1193,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Length: 245 m (803 ft 10 in)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Getal staat in de specificaties op de pagina.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -956,13 +1203,64 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Ook in het Nederlands luchtschip toegevoegd en de eenheid weggelaten."
+        "aanpassing": "Ook in het Nederlands luchtschip toegevoegd en de eenheid weggelaten.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn toegevoegd.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "komt me bekend voor maar wist niet misschien stipppellijn",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "komt me bekend voor maar wist niet misschien stipppellijn",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "spelers": {
+          "gem": 3.4,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Die zeppelin was vast groter dan een voetbalveld, ongeveer 150."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Hindenburg was huge, bigger than a football pitch. Guessing 220."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Airship was enormous; two hundred metres maybe? Not sure."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "The airship was as long as a street."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Flying ocean liner"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang was de Hindenburg, in meter?",
         "en": "How long was the Hindenburg airship, in metres?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "hindenburg-gas",
@@ -1016,8 +1314,8 @@
     },
     {
       "id": "titanic-people",
-      "question_en": "How many passengers and crew were aboard the Titanic?",
-      "question_nl": "Hoeveel passagiers en bemanningsleden waren er aan boord van de Titanic?",
+      "question_en": "How many people were on board the Titanic?",
+      "question_nl": "Hoeveel mensen waren er aan boord van de Titanic?",
       "answer": 2207,
       "unit": "personen",
       "category": "Transport",
@@ -1038,7 +1336,57 @@
           "reden_a": "Ik stel me de volle dekken voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 4.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Duizenden mensen aan boord, rond de tweeduizend."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Titanic, around twenty-two hundred people aboard."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "The Titanic movie is a classic; around 2,200 people?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Two thousand two hundred people."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Including crew"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel passagiers en bemanningsleden waren er aan boord van de Titanic?",
+        "en": "How many passengers and crew were aboard the Titanic?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
@@ -1243,19 +1591,19 @@
     },
     {
       "id": "an225-mtow",
-      "question_en": "What was the maximum take-off weight of the Antonov An-225 cargo plane?",
-      "question_nl": "Wat was het maximale startgewicht van het vrachtvliegtuig Antonov An-225?",
+      "question_en": "How heavy was the heaviest aircraft ever when fully loaded?",
+      "question_nl": "Hoe zwaar was het zwaarste vliegtuig ooit, volgeladen?",
       "answer": 640,
-      "unit": "t",
+      "unit": "ton",
       "category": "Transport",
       "why_uncertain": "Het grootste vliegtuig ooit is bekend, maar het maximale startgewicht is een schaal die je zelden tegenkomt.",
       "source_url": "https://en.wikipedia.org/wiki/Antonov_An-225",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 640 t.",
-      "explanation_en": "The only completed An-225 could take off at 640 tonnes; it was destroyed in 2022 during the Battle of Antonov Airport.",
-      "explanation_nl": "De enige voltooide An-225 mocht met 640 ton opstijgen; het toestel is in 2022 vernield bij de slag om het vliegveld Antonov.",
+      "explanation_en": "That was the Antonov An-225, a Ukrainian cargo plane with six engines. It was destroyed in the war in 2022.",
+      "explanation_nl": "Dat was de Antonov An-225, een Oekraïens vrachtvliegtuig met zes motoren. Hij werd in 2022 in de oorlog verwoest.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "maximum takeoff weight of 640 tonnes; Max takeoff weight: 640,000 kg",
         "bron_geopend": true,
         "plezier": 4,
@@ -1272,9 +1620,65 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Het vliegtuigtype verduidelijkt en de eenheid weggelaten."
+        "aanpassing": "'Mocht zijn bij het opstijgen' wordt 'volgeladen'.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpeler: 'volgeladen' zegt hetzelfde als het maximale gewicht bij het opstijgen.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: ik zou anders fomruleren missch hoe zwaar idk maar aj",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: ik zou anders fomruleren missch hoe zwaar idk maar aj",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:18:56Z",
+        "spelers": {
+          "gem": 3.2,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Enorm vliegtuig, misschien zeshonderd ton."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Heaviest plane loaded, five hundred tonnes? No idea really."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Heaviest loaded plane, maybe around 600 tonnes?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "The big Russian cargo plane."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Antonov cargo giant"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoe zwaar mocht het zwaarste vliegtuig ooit zijn bij het opstijgen?",
+        "en": "How heavy could the heaviest aircraft ever be at take-off?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Wat was het maximale startgewicht van de Antonov An-225, in ton?",
         "en": "What was the maximum take-off weight of the Antonov An-225, in tonnes?",
         "herschreven_op": "2026-12-17"
@@ -1442,7 +1846,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 6,5 m, omgerekend 650 cm.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Diameter: 6.5 m (21 ft); 6.5-meter-diameter mirror",
         "bron_geopend": true,
         "plezier": 4,
@@ -1461,7 +1865,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe breed is de hoofdspiegel van de James Webb-telescoop, in centimeter?",
@@ -1481,7 +1896,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 899 kg.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Curiosity has a mass of 899 kg (1,982 lb)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1500,7 +1915,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilogram weegt de Curiosity-rover?",
@@ -1585,6 +2011,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 5
+        },
+        "spelers": {
+          "gem": 3.8,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Een helikopter op Mars, vast een paar kilo. Ik zeg 1800 gram."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "The little Mars helicopter, two kilos at most, surely."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "NASA helicopter, surely heavier than a drone. Two kilos?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A tiny helicopter on Mars; that I did read."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Loved watching those test flights"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -1723,6 +2177,34 @@
           "b": 3,
           "reden_a": "Een wereldwijd satellietnetwerk is interessant, maar het minimumaantal is technisch.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.2,
+          "kent": 2.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Veel satellieten, misschien honderd."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Satellites round the whole planet, a hundred I suppose."
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "No idea, but sixty-six rings a bell."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "Satellites for telephones; no idea."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Six orbital planes"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "uitleg_of_foto": true
@@ -1865,7 +2347,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 117 km.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Length: 73 miles (117 km); 80 Roman miles, equivalent to 73 modern miles or 117 kilometres",
         "bron_geopend": true,
         "plezier": 4,
@@ -1884,7 +2366,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe lang was de Muur van Hadrianus, in kilometer?",
@@ -1997,6 +2490,34 @@
           "b": 3,
           "reden_a": "Ik zie de haarspeldbocht.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Monaco is erg bochtig, dus misschien vijftien."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Monaco circuit, tight and twisty, fifteen corners maybe."
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Motor racing is not my thing. Nineteen, I guess."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "A racing circuit; not my world."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Mentally tracing the harbour"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -2184,6 +2705,34 @@
           "b": 3,
           "reden_a": "Ik zie het veld voor me.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Basketbalveld is best lang, dertig meter."
+            },
+            "Mark": {
+              "leuk": 1,
+              "reactie": "Basketball court, roughly twenty-eight metres."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Basketball court around twenty-eight metres, not sure."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Twenty-eight metres long."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Slightly shorter than NBA"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -2244,10 +2793,10 @@
     },
     {
       "id": "shotput-weight",
-      "question_en": "How much does the shot weigh in men's shot put?",
-      "question_nl": "Wat weegt de kogel bij het kogelstoten voor mannen?",
+      "question_en": "How heavy is the shot in men's shot put?",
+      "question_nl": "Hoe zwaar is de kogel bij kogelstoten voor mannen?",
       "answer": 7260,
-      "unit": "g",
+      "unit": "gram",
       "category": "Sport",
       "why_uncertain": "De kogel lijkt zwaar, maar het exacte gewicht in grammen is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Shot_put",
@@ -2257,7 +2806,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "the men's shot weighs 7.26 kilograms (16 lb)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina; 7,26 kilogram is precies 7.260 gram. Zelfde antwoord als de vraag over kogelslingeren: niet samen plannen.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -2267,15 +2816,65 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: dit is toch eigenlijk best wel leuke vraag?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "spelers": {
+          "gem": 2,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Die kogel is zwaar, misschien een paar kilo, dus vijfduizend gram."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Shot put is a heavy lump, seven kilos sounds right."
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Shot put, maybe about 7 kilos. Not my sport."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Seven kilos of iron, thrown far."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Sixteen pounds converted"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
+        "nl": "Wat weegt de kogel bij het kogelstoten voor mannen?",
+        "en": "How much does the shot weigh in men's shot put?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel gram weegt een kogel bij het kogelstoten voor mannen?",
         "en": "How much does a men's competition shot put weigh, in grams?",
         "herschreven_op": "2026-12-17"
@@ -2358,6 +2957,34 @@
           "b": 4,
           "reden_a": "Ik stel me de worp voor.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.2,
+          "kent": 2.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Speer van een paar honderd gram, achthonderd misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Javelin, a bit under a kilo I'd guess."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Javelin, probably around 800 grams?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "A spear of eight hundred grams."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Lighter than expected probably"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -2408,7 +3035,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 16 veren.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It has 16 feathers with each feather 62 to 70 mm in length",
         "bron_geopend": true,
         "plezier": 4,
@@ -2420,7 +3047,24 @@
           "reden_a": "Ik draai de shuttle in gedachten rond.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -2470,6 +3114,34 @@
           "b": 3,
           "reden_a": "Parijs is herkenbaar, maar het aantal arrondissementen is administratieve kennis.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.2,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Twintig arrondissementen, dat klinkt logisch."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Paris has twenty, spiralling out from the centre."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Twenty districts, that is my guess."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Twenty, like the fingers on my hands."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "The spiral map helps"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "uitleg_of_foto": true
@@ -2644,7 +3316,52 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Reuzenrad toegevoegd en de eenheid weggelaten."
+        "aanpassing": "Reuzenrad toegevoegd en de eenheid weggelaten.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Groot reuzenrad in Londen, honderd twintig meter?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "London Eye, about a hundred and thirty-five metres."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Giant wheel in London; around a hundred and twenty metres."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A hundred and thirty-five metres."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Familiar skyline reference"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hoog is het London Eye, in meter?",
@@ -2684,8 +3401,8 @@
     },
     {
       "id": "londoneye-capsules",
-      "question_en": "How many passenger capsules does the London Eye have?",
-      "question_nl": "Hoeveel passagierscapsules heeft het London Eye?",
+      "question_en": "How many capsules does the London Eye have?",
+      "question_nl": "Hoeveel cabines heeft het London Eye?",
       "answer": 32,
       "unit": "capsules",
       "category": "Bouwwerken",
@@ -2706,8 +3423,66 @@
           "reden_a": "Het London Eye is bekend en het aantal capsules is een leuk concreet detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
-      }
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Cabines' is een gewoner woord. Stippellijn bij London Eye.",
+          "op": "2026-12-18T19:18:56Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:18:56Z",
+        "aanpassing": "'Passagierscapsules' wordt 'cabines'; stippellijn bij 'London Eye'.",
+        "spelers": {
+          "gem": 2.6,
+          "kent": 3.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Ik denk dertig-ish, het is een grote draaiende reus."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "London Eye has thirty-two capsules, I've been on it."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Capsules on the wheel, I think thirty-two."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Thirty-two little glass rooms."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "One per London borough"
+            }
+          },
+          "op": "2026-12-18"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel passagierscapsules heeft het London Eye?",
+        "en": "How many passenger capsules does the London Eye have?",
+        "herschreven_op": "2026-12-18T19:18:56Z"
+      },
+      "uitleg_of_foto": true
     }
   ],
   "puzzles": [
