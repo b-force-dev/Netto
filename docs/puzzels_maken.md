@@ -46,3 +46,31 @@ Puzzeloordelen gaan naar `puzzels/definitief.json`. Alleen gewone vraagoordelen
 werken de kandidaatbestanden bij. De controle gebruikt de actuele antwoorden
 en de opgeslagen stap van de eigenaar. ONGELDIG vraagt om nakijken in de
 Vragenbank. FOUT betekent een verkeerde bestandsstructuur en geeft exitcode 1.
+
+## Per vraag en wisselen
+
+**📋 Per vraag** toont links alle vrije definitieve vragen met het aantal puzzels waarin
+ze nog passen (sorteer op minste of meeste puzzels, leukste vraag of onderwerp). Rechts
+staan de puzzels met de gekozen vraag. Begin bij "minste puzzels eerst": die vragen zijn
+het lastigst te plaatsen.
+
+Hebben meerdere vragen hetzelfde antwoord, dan staat er bij een vraag 🔁 met het aantal
+andere vragen. Klik om te wisselen; de som blijft gelijk.
+
+## Voorstellen van Claude
+
+`puzzels/claude_voorstel.json` bevat puzzels die Claude voordraagt (sleutel, som, waarom).
+In de Vragenbank staan ze in het bakje **🤖 Claude stelt voor**, zolang alle drie de vragen
+definitief en vrij zijn en de eigenaar er nog niet over besliste. Voor agents:
+
+```
+python tools/puzzel_kandidaten.py --top 60          beste kandidaten, met alle gegevens
+python tools/puzzel_kandidaten.py --met "Titanic"   puzzels met een bepaalde vraag
+python tools/puzzel_kandidaten.py --json uit.json   alles, om zelf te filteren
+python tools/puzzel_kandidaten.py --controleer      toets claude_voorstel.json
+```
+
+Een goed voorstel: één bekend getal als houvast (pianotoetsen, Mandela, de cheeta), twee
+verrassende schattingen, drie heel verschillende werelden, een verhouding waarbij het verband
+echt helpt, en over de hele reeks ongeveer evenveel +, −, × en ÷. Geen vragen die alleen
+voor Nederlanders leuk zijn.

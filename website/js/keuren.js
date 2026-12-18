@@ -173,6 +173,10 @@
       const b = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/feiten/begrippen.json`).then(r => r.json());
       setTerms(Array.isArray(b?.begrippen) ? b.begrippen : []);
     } catch { setTerms([]); }
+    try {
+      const v = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/puzzels/claude_voorstel.json`).then(r => r.ok ? r.json() : null);
+      claudePick = new Map((v?.puzzels || []).map(x => [x.sleutel, x.waarom || '']));
+    } catch { claudePick = new Map(); }
     loadedSha = sha;
     return parts.flat();
   }
@@ -1146,7 +1150,7 @@
   const ops = Object.keys(operations);
   const used = new Map();
   let saved = [], candidates, focused = '', limit = 24;
-  const category = q => q.category || q.theme;
+  const category = q => q.theme && q.theme !== 'Gemengd' ? q.theme : String(q.category || 'Gemengd').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
   const question = q => q.question_nl || q.question_en;
   const calculation = ([a,b,c], op) => `${fmtAns(a)} ${op} ${fmtAns(b)} = ${fmtAns(c)}`;
   const usage = q => used.has(q.key) ? '🧩 in puzzel: ' + used.get(q.key).join(' · ') : '';
@@ -1225,7 +1229,8 @@
     const groups = new Map();
     for (const p of result) {
       const id = p.qs.map(q => q.key).sort().join('|') + (['+','−'].includes(p.op) ? '+' : '×');
-      if (!groups.has(id)) groups.set(id, { ...p, id, variants: [] });
+      const num = p.qs.map(q => q.answer).sort((x, y) => x - y).join('|') + id.slice(-1);
+      if (!groups.has(id)) groups.set(id, { ...p, id, num, variants: [] });
       groups.get(id).variants.push(p);
     }
     return [...groups.values()].sort((a,b) => b.score-a.score);
@@ -1240,65 +1245,109 @@
     return [...g.variants].sort((a,b) => count(a.op)-count(b.op) || OP_ORDER.indexOf(a.op)-OP_ORDER.indexOf(b.op) || a.key.localeCompare(b.key))[0];
   }
 
+  const RULES = ['Geen × 1, ÷ 1 of drie getallen onder 20', 'Bij + en − is het kleinste getal minstens 10% van het grootste',
+    'Drie verschillende onderwerpen', 'Geen gedeeld kernwoord', 'Hoogstens één jaartal', 'Hoogstens één begrip of foto',
+    'Geen verouderende vragen', 'Minstens één topvraag (goed, fantastisch of hoge spelersscore)'];
+  const pz = { mode: 'new', view: 'puzzels', op: '', chosen: false };
+  let claudePick = new Map();
+  const swapped = new Map();
+
   function bindMaker() {
-    const rules = ['Geen × 1, ÷ 1 of drie getallen onder 20', 'Bij + en − is het kleinste getal minstens 10% van het grootste',
-      'Drie categorieën', 'Geen gedeeld kernwoord', 'Hoogstens één jaartal', 'Hoogstens één begrip of foto',
-      'Geen verouderende vragen', 'Minstens één topvraag (goed, fantastisch of hoge spelersscore)'];
-    for (const title of rules) {
+    for (const title of RULES) {
       const label = el('label');
       label.append(Object.assign(el('input'), {type:'checkbox',checked:true}), ' ' + title);
       $('pRules').append(label);
     }
-    for (const op of ops) $('pOp').add(new Option(op,op));
-    $('pControls').oninput = () => { limit = 24; renderPuzzles(); };
-    $('pFocus').onclick = () => { focused = ''; renderPuzzles(); };
+    $('pOps').replaceChildren(...['', ...ops].map(op => {
+      const b = el('button', op ? 'op' : '', op || 'Alle');
+      b.type = 'button';
+      b.dataset.op = op;
+      b.title = op ? {'+':'Optellen','−':'Aftrekken','×':'Vermenigvuldigen','÷':'Delen'}[op] : 'Alle bewerkingen';
+      return b;
+    }));
+    const again = () => { limit = 24; renderPuzzles(); };
+    $('pOps').onclick = e => { const b = e.target.closest('button'); if (b) { pz.op = b.dataset.op; again(); } };
+    $('pModes').onclick = e => { const b = e.target.closest('button'); if (b) { pz.mode = b.dataset.m; pz.chosen = true; again(); } };
+    $('pView').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      pz.view = b.dataset.v; if (pz.view === 'vragen') { pz.mode = 'new'; pz.chosen = true; } else focused = ''; again();
+    };
+    $('pControls').oninput = again;
+    $('pBar').oninput = e => { if (e.target.id === 'pQSort') focused = ''; again(); };
+    $('pFocus').onclick = () => { focused = ''; again(); };
     $('pMore').onclick = () => { limit += 24; renderPuzzles(); };
   }
 
+  function pickQuestion(key) {
+    focused = key; limit = 24;
+    if (pz.view !== 'vragen') { pz.mode = 'new'; $('pSearch').value = ''; }
+    renderPuzzles();
+    if (pz.view !== 'vragen' || matchMedia('(max-width: 760px)').matches) $('pBar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function puzzleCard(p) {
-    const box = el('article','pz');
+    const box = el('article','pz' + (p.reason ? ' pz-bad' : !p.checks ? ' pz-done' : ''));
     const head = el('div','pz-head');
-    head.append(el('b','',p.qs.every(Boolean) ? calculation(p.qs,p.op) : 'Vraag ontbreekt'),
-      el('span','muted',p.reason ? '⚠️ Ongeldig' : p.checks ? p.score+' punten' : 'Definitief'));
+    const sum = el('div','pz-sum');
+    if (p.qs.every(Boolean)) {
+      const [a,b,c] = p.qs.map(fmtAns);
+      sum.append(a + ' ', el('i','',p.op), ' ' + b + ' = ' + c);
+    } else sum.textContent = 'Vraag ontbreekt';
+    const badge = p.reason ? el('span','pill p-no','⚠️ Ongeldig') : !p.checks ? el('span','pill st st-klaar','✅ Definitief')
+      : el('span','pill pz-score', p.score + ' punten');
+    if (p.explanation) badge.title = p.explanation;
+    head.append(sum, badge);
     box.append(head);
+    if (p.reason) box.append(el('p','pz-reason',p.reason));
+    if (p.claude) box.append(el('p','pz-claude','🤖 ' + p.claude));
     for (const q of p.qs.filter(Boolean)) {
-      const btn = el('button','p-question');
-      const label = el('span');
+      const row = el('div','p-row');
+      const btn = el('button','p-question' + (q.key === focused ? ' on' : ''));
+      btn.type = 'button';
+      btn.title = 'Alle puzzels met deze vraag';
+      const label = el('span','p-text');
       setQuestionText(label,question(q));
-      btn.append(label,el('b','row-ans',`${fmtAns(q)} ${isYear(q) && q.answer >= 1000 ? '' : q.unit || ''}`.trim()),el('small','muted',category(q)+(used.has(q.key) ? ' · gebruikt' : '')));
-      btn.onclick = () => {
-        focused = q.key;
-        $('pMode').value = 'new';
-        $('pSearch').value = $('pCat').value = $('pOp').value = '';
-        $('pUsed').checked = true;
-        limit = 24;
-        renderPuzzles();
-        $('pControls').scrollIntoView();
-      };
-      box.append(btn);
+      const ans = el('span','p-ans');
+      ans.append(el('b','',fmtAns(q)), el('small','',isYear(q) && q.answer >= 1000 ? '' : q.unit || ''));
+      btn.append(label, ans, el('small','p-cat',`${themeIcon(category(q))} ${category(q)}` + (used.has(q.key) && p.checks ? ' · al gebruikt' : '')));
+      btn.onclick = () => pickQuestion(q.key);
+      row.append(btn);
+      // Andere vragen met hetzelfde antwoord: wisselen zonder dat de som verandert.
+      const swaps = p.swaps?.get(q.key) || [];
+      if (swaps.length) {
+        const sw = el('button','p-swap','🔁 ' + swaps.length);
+        sw.type = 'button';
+        sw.title = `Wissel: nog ${swaps.length} ${swaps.length === 1 ? 'vraag' : 'vragen'} met antwoord ${fmtAns(q)}`;
+        sw.onclick = () => { swapped.set(p.num, swaps[0].id); renderPuzzles(); };
+        row.append(sw);
+      }
+      box.append(row);
     }
     const others = (p.group?.variants || []).filter(v => v.key !== p.key);
     if (others.length) {
       const forms = el('div','pz-forms');
-      forms.append(el('span','muted','Andere vorm:'));
+      forms.append(el('span','','Of:'));
       for (const v of others) {
         const b = el('button','',calculation(v.qs,v.op));
-        b.onclick = () => { picked.set(p.group.id, v.key); if ($('pOp').value) $('pOp').value = ''; renderPuzzles(); };
+        b.type = 'button';
+        b.title = 'Gebruik deze vorm';
+        b.onclick = () => { picked.set(p.group.id, v.key); pz.op = ''; renderPuzzles(); };
         forms.append(b);
       }
       box.append(forms);
     }
-    box.append(el('p','muted',p.reason || p.explanation || ''));
     const occupied = p.checks && p.qs.some(q => used.has(q.key));
-    if (occupied) box.append(el('p','muted','Al in een definitieve puzzel. Je kunt deze vragen niet opnieuw gebruiken.'));
-    const actions = el('div','bulk-btns');
+    if (occupied) box.append(el('p','pz-reason','Een vraag zit al in een definitieve puzzel.'));
+    const actions = el('div','pz-actions');
     for (const verdict of p.checks ? ['goed','afgekeurd'] : ['afgekeurd']) {
       const yes = verdict === 'goed';
-      const btn = el('button','',yes ? '👍 Definitief' : '👎 Niet');
+      const btn = el('button', yes ? 'r-goed' : 'r-af', yes ? '👍 Definitief' : p.checks ? '👎 Niet' : '↩️ Toch niet');
+      btn.type = 'button';
       btn.disabled = yes && occupied;
       btn.onclick = () => {
         if (yes && p.qs.some(q => used.has(q.key))) return;
         persist(p.key,{oordeel:verdict,opmerking:yes ? DONE : '',op:new Date().toISOString(),labels:[]});
+        if (yes) toast('Puzzel definitief: ' + calculation(p.qs,p.op));
         rebuild();
       };
       actions.append(btn);
@@ -1311,33 +1360,130 @@
     indexPuzzles();
     const pool = state.all.filter(q => status(q) === 'klaar' && Number.isSafeInteger(q.answer));
     const valid = saved.filter(p => !p.reason);
-    $('pSummary').textContent = [valid.length+' definitief', ...ops.map(op => op+' '+valid.filter(p => p.op === op).length),
-      (saved.length-valid.length)+' ongeldig', (pool.length-used.size)+' vrije definitieve vragen'].join('  ·  ');
-    const mode = $('pMode').value, fresh = mode === 'new';
-    $('pRules').hidden = $('pUsage').hidden = !fresh;
-    const cat = $('pCat').value, op = $('pOp').value, w = words('pSearch');
-    const enabled = [...$('pRules').querySelectorAll('input')].map(i => i.checked);
-    if (!candidates && fresh) {
+    if (!candidates) {
       candidates = generate(pool);
+      const cat = $('pCat').value;
       $('pCat').length = 1;
-      for (const name of [...new Set(state.all.map(category))].sort()) $('pCat').add(new Option(name,name));
+      for (const name of [...new Set(pool.map(category))].sort((a,b) => a.localeCompare(b,'nl'))) $('pCat').add(new Option(name,name));
       $('pCat').value = cat;
     }
-    $('pFocus').hidden = !focused;
-    $('pFocus').textContent = '× ' + (question(state.all.find(q => q.key === focused) || {}) || focused);
-    const source = fresh ? candidates : saved.filter(p => Boolean(p.reason) === (mode === 'bad'));
-    const list = source.filter(p => {
+    const enabled = [...$('pRules').querySelectorAll('input')].map(i => i.checked);
+    $('pRulesSum').textContent = `⚙️ Regels · ${enabled.filter(Boolean).length} van ${enabled.length} aan`;
+    const showUsed = $('pUsed').checked, cat = $('pCat').value, op = pz.op, w = words('pSearch');
+    const fits = (p, withFocus = true) => {
       if (op && !(p.variants || [p]).some(v => v.op === op)) return false;
-      if (fresh && ((p.variants || [p]).some(v => state.mine.has(v.key)) || enabled.some((on,i) => on && !p.checks[i])
-          || (!$('pUsed').checked && p.qs.some(q => used.has(q.key))))) return false;
-      if (focused && !p.qs.some(q => q?.key === focused)) return false;
+      if (p.checks && ((p.variants || [p]).some(v => state.mine.has(v.key)) || enabled.some((on,i) => on && !p.checks[i])
+          || (!showUsed && p.qs.some(q => used.has(q.key))))) return false;
+      if (withFocus && focused && !p.qs.some(q => q?.key === focused)) return false;
       if (cat && !p.qs.some(q => q && category(q) === cat)) return false;
       return !w.length || hit((p.meta || p.qs.filter(Boolean).map(describe)).map(m => m.text).join(' '),w);
+    };
+    const fresh = candidates.filter(p => fits(p, false));
+    // Voorstellen van Claude: alleen zolang alle drie de vragen definitief en vrij zijn en je nog niet koos.
+    const variantAt = new Map();
+    for (const g of candidates) for (const v of g.variants) variantAt.set(v.key, g);
+    const claude = [...claudePick.keys()].flatMap(key => {
+      const g = variantAt.get(key);
+      if (!g || g.variants.some(v => state.mine.has(v.key)) || g.qs.some(q => used.has(q.key))) return [];
+      if ((op && !g.variants.some(v => v.op === op)) || (cat && !g.qs.some(q => category(q) === cat))) return [];
+      if (focused && !g.qs.some(q => q.key === focused)) return [];
+      if (w.length && !hit(g.meta.map(m => m.text).join(' '), w)) return [];
+      return [{ ...g.variants.find(v => v.key === key), group: g, num: g.num, claude: claudePick.get(key) }];
     });
-    $('pCount').textContent = fmt(list.length)+' puzzels';
-    $('puzzles').replaceChildren(...list.slice(0,limit).map(g => puzzleCard(fresh ? { ...variantOf(g, op), group: g } : g)));
-    $('pMore').hidden = list.length <= limit;
-    if (!list.length) $('puzzles').append(el('div','empty','Geen puzzels bij deze keuze.'));
+    const lists = { new: fresh, claude, done: valid, bad: saved.filter(p => p.reason) };
+    if (!pz.chosen && claude.length && pz.mode === 'new') pz.mode = 'claude';
+    if (pz.mode === 'claude' && !claude.length && !claudePick.size) pz.mode = 'new';
+
+    // Bovenaan: de bakjes en de stand.
+    if (pz.mode === 'bad' && !lists.bad.length) pz.mode = 'new';
+    const names = { claude: '🤖 Claude stelt voor', new: '💡 Alle voorstellen', done: '✅ Definitief', bad: '⚠️ Ongeldig' };
+    $('pModes').replaceChildren(...Object.keys(names).filter(m => (m !== 'bad' || lists.bad.length) && (m !== 'claude' || claudePick.size)).map(m => {
+      const b = el('button', (pz.mode === m ? 'on' : '') + (m === 'bad' ? ' hot' : ''), names[m]);
+      b.type = 'button';
+      b.dataset.m = m; b.append(el('b','',fmt(m === 'new' ? new Set(fresh.map(g => g.num)).size : lists[m].length)));
+      return b;
+    }));
+    $('pSummary').replaceChildren(...ops.map(o => el('span','pz-stat',`${o} ${valid.filter(p => p.op === o).length}`)),
+      el('span','pz-stat',`${fmt(pool.length - used.size)} vrije vragen`));
+    $('pOps').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.op === op));
+    $('pView').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === pz.view));
+
+    // Per vraag: elke vraag met het aantal puzzels waarin hij nog past.
+    const perQuestion = pz.view === 'vragen' && pz.mode === 'new';
+    $('pQList').hidden = $('pQSort').hidden = !perQuestion;
+    $('pSplit').classList.toggle('split', perQuestion);
+    if (perQuestion) {
+      const nums = new Map(pool.map(q => [q.key, new Set()]));
+      for (const p of fresh) for (const q of p.qs) nums.get(q.key)?.add(p.num);
+      const count = new Map([...nums].map(([k, v]) => [k, v.size]));
+      const qsort = $('pQSort').value;
+      const points = new Map(pool.map(q => [q.key, describe(q).points]));
+      const qs = pool.filter(q => (showUsed || !used.has(q.key)) && (!cat || category(q) === cat)
+        && (!w.length || hit(describe(q).text, w)));
+      qs.sort(qsort === 'veel' ? (a,b) => count.get(b.key) - count.get(a.key)
+        : qsort === 'leuk' ? (a,b) => points.get(b.key) - points.get(a.key)
+        : qsort === 'onderwerp' ? (a,b) => category(a).localeCompare(category(b),'nl') || question(a).localeCompare(question(b),'nl')
+        : (a,b) => (count.get(a.key) || 1e9) - (count.get(b.key) || 1e9));
+      if (!focused || !qs.some(q => q.key === focused)) focused = qs.find(q => count.get(q.key))?.key || '';
+      $('pQList').replaceChildren(...qs.map(q => {
+        const li = el('li'), b = el('button', q.key === focused ? 'on' : '');
+        b.type = 'button';
+        const n = count.get(q.key) || 0;
+        b.append(el('span','q-text',question(q)), el('span','q-n' + (n ? '' : ' zero'), fmt(n)));
+        b.title = `${fmtAns(q)} ${q.unit || ''} · ${category(q)} · past in ${n} puzzels`;
+        b.onclick = () => pickQuestion(q.key);
+        li.append(b);
+        return li;
+      }));
+      if (!qs.length) $('pQList').append(el('li','muted','Geen vragen bij deze keuze.'));
+      $('pQList').querySelector('button.on')?.scrollIntoView({ block: 'nearest' });
+    }
+
+    // Eén kaart per som: drietallen met dezelfde getallen (andere vraag, zelfde antwoord) zijn wisselvragen.
+    const sums = new Map();
+    if (pz.mode === 'new') {
+      for (const g of fresh) {
+        if (focused && !g.qs.some(q => q.key === focused)) continue;
+        if (!sums.has(g.num)) sums.set(g.num, []);
+        sums.get(g.num).push(g);
+      }
+    }
+    const shown = g => {
+      if (g.claude !== undefined) return g;
+      const list = sums.get(g.num);
+      const cur = list.find(x => x.id === swapped.get(g.num)) || list[0];
+      const v = { ...variantOf(cur, op), group: cur, num: cur.num, swaps: new Map() };
+      // Per vraag: de drietallen die de andere twee vragen houden; de volgende komt eerst.
+      const at = list.indexOf(cur);
+      const ring = [...list.slice(at + 1), ...list.slice(0, at)];
+      for (const q of cur.qs) {
+        const rest = cur.qs.filter(x => x !== q).map(x => x.key);
+        v.swaps.set(q.key, ring.filter(x => rest.every(k => x.qs.some(y => y.key === k))));
+      }
+      const pick = cur.variants.find(x => claudePick.has(x.key));
+      if (pick) v.claude = claudePick.get(pick.key);
+      return v;
+    };
+    let source = pz.mode === 'new' ? [...sums.values()].map(list => list[0]) : pz.mode === 'claude' ? claude : lists[pz.mode].filter(p => fits(p, false));
+    if (pz.mode === 'new' && !focused) {
+      // Afwisseling: eerst puzzels met vragen die hoger in de lijst nog niet voorkwamen.
+      const seen = new Set(), first = [], later = [];
+      for (const g of source) {
+        if (g.qs.some(q => seen.has(q.key))) later.push(g);
+        else { first.push(g); g.qs.forEach(q => seen.add(q.key)); }
+      }
+      source = [...first, ...later];
+    }
+    const fq = state.all.find(q => q.key === focused);
+    $('pFocus').hidden = !fq || perQuestion;
+    $('pFocus').replaceChildren(el('span','','Met: ' + (fq ? question(fq) : '')), el('b','','×'));
+    $('pCount').textContent = fmt(source.length) + (source.length === 1 ? ' puzzel' : ' puzzels');
+    $('puzzles').replaceChildren(...source.slice(0,limit).map(g => puzzleCard(['new','claude'].includes(pz.mode) ? shown(g) : g)));
+    $('pMore').hidden = source.length <= limit;
+    $('pMore').textContent = `Meer puzzels (nog ${fmt(source.length - limit)})`;
+    if (!source.length) $('puzzles').append(el('div','empty', pz.mode === 'done' ? 'Nog geen definitieve puzzels. Kies er een bij de voorstellen.'
+      : pz.mode === 'claude' ? 'Alle voorstellen van Claude zijn bekeken. Typ "review" in de chat voor nieuwe.'
+      : perQuestion && focused ? 'Deze vraag past met deze regels in geen enkele puzzel.' : 'Geen puzzels bij deze keuze.'));
   }
 
   async function loadDailies() {
