@@ -16,7 +16,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The shot took 156 takes and 16 hours to accomplish.",
       "explanation_en": "The crew glued the tray to Maguire’s hand, and the shot still took 16 hours.",
-      "explanation_nl": "Zelfs met het dienblad aan Maguires hand gelijmd kostte de opname 16 uur."
+      "explanation_nl": "Zelfs met het dienblad aan Maguires hand gelijmd kostte de opname 16 uur.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The shot took 156 takes and 16 hours to accomplish.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: bekende filmlegende (156 takes), niet hard bevestigd; aantal takes wisselt in verhalen.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "nike-swoosh-fee",
@@ -30,7 +38,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "For her services, the company paid her $35 (equivalent to $278 in 2025) citing that she worked 17.5 hours on creating the Swoosh, although Davidson said that she is certain she worked more hours on the design.",
       "explanation_en": "Nike paid for 17½ hours of work, though Davidson said she spent longer on the design.",
-      "explanation_nl": "Nike betaalde voor 17½ uur werk, al zei Davidson dat ze er langer mee bezig was."
+      "explanation_nl": "Nike betaalde voor 17½ uur werk, al zei Davidson dat ze er langer mee bezig was.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "For her services, the company paid her $35",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend logo, bedrag verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "coraline-puppets",
@@ -44,7 +60,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "There were 28 identical puppets of Coraline.",
       "explanation_en": "Each puppet took three to four months to make, usually with a team of ten people.",
-      "explanation_nl": "Aan elke pop werkte meestal een team van tien mensen drie à vier maanden."
+      "explanation_nl": "Aan elke pop werkte meestal een team van tien mensen drie à vier maanden.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "There were 28 identical puppets of Coraline.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Afgekeurd: getal weinig verrassend, geen duidelijke schatting, plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "pink-floyd-school-choir",
@@ -58,7 +82,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The children's choir in the recording featured 23 students, who practised for about a week to prepare.",
       "explanation_en": "Their teacher kept the lyrics from the headteacher for fear she would stop the recording.",
-      "explanation_nl": "Hun leraar hield de tekst voor de schooldirectrice verborgen uit angst dat ze de opname zou tegenhouden."
+      "explanation_nl": "Hun leraar hield de tekst voor de schooldirectrice verborgen uit angst dat ze de opname zou tegenhouden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The children's choir in the recording featured 23 students",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Beroemd lied, aantal kinderen is te schatten en verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "dyson-prototypes",
@@ -68,11 +100,19 @@
       "unit": "prototypes",
       "category": "Techniek",
       "why_uncertain": "De weg van een simpel idee naar een werkende stofzuiger was lang.",
-      "source_url": "https://www.dyson.com/discover/innovation/behind-the-invention/dyson-relentless-engineerin",
+      "source_url": "https://en.wikipedia.org/wiki/James_Dyson",
       "checked_on": "2026-12-18",
-      "evidence_nl": "Creating 5,127 prototypes, to reach the first bagless vacuum.",
+      "evidence_nl": "Dyson said: \"I made about 5,127 prototypes of my vacuum before I got it right.\" (Fast Company, 2007)",
       "explanation_en": "Dyson got the idea for his vacuum’s cyclone from a sawmill and started work in a coach house.",
-      "explanation_nl": "Dyson haalde het idee voor de cycloon in zijn stofzuiger uit een houtzagerij en ging in een koetshuis aan de slag."
+      "explanation_nl": "Dyson haalde het idee voor de cycloon in zijn stofzuiger uit een houtzagerij en ging in een koetshuis aan de slag.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "I made about 5,127 prototypes of my vacuum before I got it right.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend merk, groot getal. Het getal is Dysons eigen telling. Bronlink vervangen: dyson.com gaf geen toegang.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "peter-rabbit-print",
@@ -86,7 +126,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The Tale of Peter Rabbit was first published in December 1901 in a print run of 250; Potter published it herself after six publishers had declined the manuscript.",
       "explanation_en": "Six publishers turned the story down before Potter printed it herself with black-and-white illustrations.",
-      "explanation_nl": "Zes uitgevers wezen het verhaal af voordat Potter het zelf liet drukken met zwart-witillustraties."
+      "explanation_nl": "Zes uitgevers wezen het verhaal af voordat Potter het zelf liet drukken met zwart-witillustraties.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "first published in December 1901 in a print run of 250",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Net als Harry Potter: kleine eerste oplage van een wereldboek.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "warhol-soup-canvases",
@@ -96,11 +144,19 @@
       "unit": "doeken",
       "category": "Kunst",
       "why_uncertain": "De blikken lijken identiek, maar de etiketten verschillen.",
-      "source_url": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/andy-warhol-campbells-soup-cans-1962/",
+      "source_url": "https://en.wikipedia.org/wiki/Campbell%27s_Soup_Cans",
       "checked_on": "2026-12-18",
-      "evidence_nl": "At the time, Campbell’s sold 32 soup varieties; each one of Warhol’s 32 canvases corresponds to a different flavor.",
+      "evidence_nl": "The series consisted of 32 hand-painted canvases, each depicting a different variety of Campbell's soup.",
       "explanation_en": "Warhol painted one canvas for every flavour of soup Campbell’s sold at the time.",
-      "explanation_nl": "Warhol schilderde voor elke smaak soep die Campbell’s toen verkocht een apart doek."
+      "explanation_nl": "Warhol schilderde voor elke smaak soep die Campbell’s toen verkocht een apart doek.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The series consisted of 32 hand-painted canvases",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Beroemd kunstwerk, aantal doeken verrast. Bronlink vervangen: moma.org gaf geen toegang.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "mad-max-survivors",
@@ -114,7 +170,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Of the 150 vehicles constructed, only 88 survived to the end of filming, with the others built to facilitate their intended method of destruction.",
       "explanation_en": "Some vehicles were designed around the exact way they would be wrecked on camera.",
-      "explanation_nl": "Bij het ontwerpen van sommige voertuigen stond al vast hoe ze voor de camera kapot zouden gaan."
+      "explanation_nl": "Bij het ontwerpen van sommige voertuigen stond al vast hoe ze voor de camera kapot zouden gaan.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Of the 150 vehicles constructed, only 88 survived",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Afgekeurd: plezier 3; gokken tussen 0 en 150 zonder houvast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "slinky-debut",
@@ -128,7 +192,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "It was an instant hit; the first 400 units were sold in 90 minutes.",
       "explanation_en": "The inventors set up a ramp in the toy department to show the spring in motion.",
-      "explanation_nl": "De uitvinders zetten op de speelgoedafdeling een helling neer om de veer te laten lopen."
+      "explanation_nl": "De uitvinders zetten op de speelgoedafdeling een helling neer om de veer te laten lopen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the first 400 units were sold in 90 minutes",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Afgekeurd: plezier 3; willekeurig getal, Slinky staat al in de bank.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "take-on-me-sketches",
@@ -142,7 +214,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Approximately 3,000 frames were rotoscoped, which took 16 weeks to complete.",
       "explanation_en": "Artists traced the filmed action frame by frame to make the comic strip come alive.",
-      "explanation_nl": "Tekenaars trokken de opnames beeldje voor beeldje over om de strip tot leven te wekken."
+      "explanation_nl": "Tekenaars trokken de opnames beeldje voor beeldje over om de strip tot leven te wekken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Approximately 3,000 frames were rotoscoped, which took 16 weeks to complete.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Beroemde clip, je kunt redeneren naar een schatting.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "space-mountain-astronauts",
@@ -156,7 +236,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Six of the original seven Mercury astronauts attended Space Mountain's opening – Scott Carpenter, Gordon Cooper, Sen. John Glenn, Wally Schirra, Alan Shepard, and Deke Slayton.",
       "explanation_en": "Among the guests was Alan Shepard, the first American in space.",
-      "explanation_nl": "Onder de gasten was Alan Shepard, de eerste Amerikaan in de ruimte."
+      "explanation_nl": "Onder de gasten was Alan Shepard, de eerste Amerikaan in de ruimte.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Six of the original seven Mercury astronauts attended",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: klein gokgetal (zes van zeven), obscuur evenement.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "paddington-writing",
@@ -170,7 +258,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The bear inspired Bond to write a story and in ten days, he had written the first book.",
       "explanation_en": "Bond got the idea from a lonely teddy bear he bought for his wife on Christmas Eve.",
-      "explanation_nl": "Het idee kwam van een eenzame teddybeer die Bond op kerstavond voor zijn vrouw kocht."
+      "explanation_nl": "Het idee kwam van een eenzame teddybeer die Bond op kerstavond voor zijn vrouw kocht.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "in ten days, he had written the first book",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Afgekeurd: rond klein getal, weinig verrassing.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "hey-jude-orchestra",
@@ -184,7 +280,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "They then added a 36-piece orchestra over the coda, scored by Martin.",
       "explanation_en": "Paul McCartney climbed onto the grand piano to conduct the orchestra himself.",
-      "explanation_nl": "Paul McCartney klom op de vleugel om het orkest zelf te dirigeren."
+      "explanation_nl": "Paul McCartney klom op de vleugel om het orkest zelf te dirigeren.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a 36-piece orchestra over the coda",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Afgekeurd: bronnen noemen ook 40 muzikanten; getal niet hard en weinig verrassend.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "blues-brothers-police-cars",
@@ -198,7 +302,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "For the large car chases, filmmakers purchased 60 police cars at $400 each, and most were destroyed at the completion of the filming.",
       "explanation_en": "The crew ran a repair shop around the clock to keep the cars going.",
-      "explanation_nl": "De filmploeg hield dag en nacht een garage open om de auto’s weer aan de praat te krijgen."
+      "explanation_nl": "De filmploeg hield dag en nacht een garage open om de auto’s weer aan de praat te krijgen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "purchased 60 police cars at $400 each",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Afgekeurd: plezier 3; ronde gok zonder haak.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "tower-bridge-workers",
@@ -212,7 +324,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "It took eight years, five major contractors and the relentless labour of 432 construction workers each day to build Tower Bridge under the watchful eye of Sir John Wolfe Barry.",
       "explanation_en": "The work took eight years and included divers digging foundations in the riverbed.",
-      "explanation_nl": "De bouw duurde acht jaar en duikers groeven in de rivierbodem voor de fundering."
+      "explanation_nl": "De bouw duurde acht jaar en duikers groeven in de rivierbodem voor de fundering.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "432 construction workers each day",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Afgekeurd: droog bouwgetal, niet te schatten.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "disney-castle-lollipops",
@@ -226,7 +346,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "With 55,040 tablespoons of pink paint in three different shades, this cake was rich enough to satisfy any sweet tooth with its 50 gumballs, 30 lollipops, 4 Life Savers, 12 gumdrops, 16 red candy hearts and 16 green candy stars.",
       "explanation_en": "For Disney World’s 25th birthday, the castle got three shades of pink paint and even giant candy hearts.",
-      "explanation_nl": "Voor de 25e verjaardag van Disney World kreeg het kasteel drie tinten roze verf en zelfs reusachtige snoepharten."
+      "explanation_nl": "Voor de 25e verjaardag van Disney World kreeg het kasteel drie tinten roze verf en zelfs reusachtige snoepharten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "30 lollipops",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: obscuur eenmalig versieringsdetail.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "wall-e-sounds",
@@ -240,7 +368,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "He recorded 2,500 sounds for the film, which was twice the average number for a Star Wars film, and a record in his career.",
       "explanation_en": "Burtt spent two years experimenting with ways to turn his own voice into robot sounds.",
-      "explanation_nl": "Burtt experimenteerde twee jaar met manieren om van zijn eigen stem robotgeluiden te maken."
+      "explanation_nl": "Burtt experimenteerde twee jaar met manieren om van zijn eigen stem robotgeluiden te maken.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "He recorded 2,500 sounds for the film",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Afgekeurd: plezier 3; vakgetal van geluidsontwerp zonder houvast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "hemingway-endings",
@@ -254,7 +390,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "However, a 2012 edition of the book included no fewer than 47 alternate endings.",
       "explanation_en": "Hemingway himself said he wrote 39 versions before he was happy with the ending.",
-      "explanation_nl": "Hemingway zei zelf dat hij 39 versies schreef voordat hij tevreden was met het einde."
+      "explanation_nl": "Hemingway zei zelf dat hij 39 versies schreef voordat hij tevreden was met het einde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "no fewer than 47 alternate endings",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Beroemd schrijver, verrassend veel eindes.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "hot-wheels-first-models",
@@ -268,7 +412,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "There were sixteen castings released, eleven of them designed by Harry Bentley Bradley with assistance from Handler and Ryan.",
       "explanation_en": "The very first car off the production line was a dark blue Custom Camaro.",
-      "explanation_nl": "De eerste auto die van de band rolde was een donkerblauwe Custom Camaro."
+      "explanation_nl": "De eerste auto die van de band rolde was een donkerblauwe Custom Camaro.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "There were sixteen castings released",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Afgekeurd: plezier 3; klein gokgetal voor verzamelaars.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "lincoln-marble-blocks",
@@ -282,7 +434,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The statue, though, is made up of not just one stone, but 28 blocks placed together to make one figure, just like our nation and just as Lincoln believed, to be one nation, it takes all the states connected together to make the whole.",
       "explanation_en": "The National Park Service compares the blocks forming one figure to the states forming one country.",
-      "explanation_nl": "De Amerikaanse parkdienst vergelijkt de blokken die samen één beeld vormen met de staten die samen één land vormen."
+      "explanation_nl": "De Amerikaanse parkdienst vergelijkt de blokken die samen één beeld vormen met de staten die samen één land vormen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "made up of not just one stone, but 28 blocks placed together",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend beeld, verrassend dat het uit blokken bestaat.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "shawshank-baseball",
@@ -296,7 +456,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "For example, the scene where Andy first approaches Red to procure a rock hammer took nine hours to film and featured Freeman throwing and catching a baseball with another inmate throughout it.",
       "explanation_en": "Freeman came to work the next day with his arm in a sling.",
-      "explanation_nl": "De volgende dag verscheen Freeman met zijn arm in een mitella op de set."
+      "explanation_nl": "De volgende dag verscheen Freeman met zijn arm in een mitella op de set.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "took nine hours to film",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Afgekeurd: plezier 3; filmtrivia over een detail, bron is een bijzin.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "cat-hat-vocabulary",
@@ -310,7 +478,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The story is 1629 words in length and uses a vocabulary of only 236 distinct words, of which 54 occur once and 33 twice.",
       "explanation_en": "The story runs to 1,629 words, but only 54 of them appear just once.",
-      "explanation_nl": "Het verhaal telt 1.629 woorden, maar slechts 54 daarvan komen één keer voor."
+      "explanation_nl": "Het verhaal telt 1.629 woorden, maar slechts 54 daarvan komen één keer voor.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "uses a vocabulary of only 236 distinct words",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend kinderboek met verrassend kleine woordenschat.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "et-voice-pay",
@@ -324,7 +500,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "She spent nine-and-a-half hours recording her part, and was paid $380 by Burtt for her services.",
       "explanation_en": "Welsh spent nine and a half hours recording her part, and animal sounds were mixed into E.T.’s voice too.",
-      "explanation_nl": "Na negen en een half uur opnemen zat Welsh’ werk erop, maar voor de stem van E.T. waren ook dierengeluiden nodig."
+      "explanation_nl": "Na negen en een half uur opnemen zat Welsh’ werk erop, maar voor de stem van E.T. waren ook dierengeluiden nodig.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "was paid $380 by Burtt for her services",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Beroemde filmstem voor een verrassend klein bedrag.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "lion-king-stampede",
@@ -338,7 +522,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Five specially trained animators and technicians spent more than two years creating the two-and-a-half-minute stampede.",
       "explanation_en": "The team spent more than two years on a stampede that lasts just two and a half minutes.",
-      "explanation_nl": "Het team werkte meer dan twee jaar aan een stormloop die maar tweeënhalve minuut duurt."
+      "explanation_nl": "Het team werkte meer dan twee jaar aan een stormloop die maar tweeënhalve minuut duurt.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Five specially trained animators and technicians",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: klein gokgetal, onbekende mensen, weinig verrassing.",
+        "gekeurd_op": "2026-12-18"
+      }
     }
   ]
 }
