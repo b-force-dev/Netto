@@ -616,7 +616,35 @@
         "op": "2026-12-18",
         "stap": "klaar"
       },
-      "definitief": true
+      "definitief": true,
+      "spelers": {
+        "gem": 3,
+        "kent": 2.6,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 2,
+            "reactie": "Bloedcellen maken, vast duizenden per seconde."
+          },
+          "Mark": {
+            "leuk": 2,
+            "reactie": "Bone marrow, no idea. A million a second seems a lot."
+          },
+          "Priya": {
+            "leuk": 3,
+            "reactie": "Nurse brain says millions a second; two million, maybe?"
+          },
+          "Lena": {
+            "leuk": 3,
+            "reactie": "Two million cells every second."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Replacing billions daily"
+          }
+        },
+        "op": "2026-12-18"
+      }
     }
   },
   {
@@ -672,7 +700,19 @@
         ]
       },
       "definitief": true,
-      "aangepast_op": "2026-12-18T11:07:04Z"
+      "aangepast_op": "2026-12-18T11:07:04Z",
+      "spelers": {
+        "gem": 2,
+        "kent": 2,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 2,
+            "reactie": "Koeien geven veel melk, misschien zevenduizend kilo per jaar?"
+          }
+        },
+        "op": "2026-12-18"
+      }
     },
     "vorige_vraag": {
       "nl": "Hoeveel melk gaf een Nederlandse melkkoe gemiddeld in 2023?",
@@ -726,7 +766,35 @@
         "op": "2026-12-17",
         "stap": "klaar"
       },
-      "definitief": true
+      "definitief": true,
+      "spelers": {
+        "gem": 2.2,
+        "kent": 1.8,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 3,
+            "reactie": "Paarden worden dertig, veertig jaar misschien."
+          },
+          "Mark": {
+            "leuk": 2,
+            "reactie": "Horses don't last that long, thirty years tops."
+          },
+          "Priya": {
+            "leuk": 2,
+            "reactie": "Horses usually live to about thirty. Forty for a record?"
+          },
+          "Lena": {
+            "leuk": 2,
+            "reactie": "A horse of sixty years is ancient."
+          },
+          "Aiko": {
+            "leuk": 2,
+            "reactie": "Double a normal lifespan"
+          }
+        },
+        "op": "2026-12-18"
+      }
     },
     "vorige_vraag": {
       "nl": "Hoe oud werd Old Billy, het oudst geworden paard ooit, in jaren?",
@@ -809,7 +877,35 @@
         "op": "2026-12-18",
         "stap": "klaar"
       },
-      "definitief": true
+      "definitief": true,
+      "spelers": {
+        "gem": 3.4,
+        "kent": 2,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 4,
+            "reactie": "Een kip legt maar één per dag, dus minder dan driehonderdvijfenzestig."
+          },
+          "Mark": {
+            "leuk": 3,
+            "reactie": "A hen laying every day? Three hundred and something, surely."
+          },
+          "Priya": {
+            "leuk": 3,
+            "reactie": "Hens lay a lot, but not that many. Maybe 300?"
+          },
+          "Lena": {
+            "leuk": 3,
+            "reactie": "One egg a day would be 365."
+          },
+          "Aiko": {
+            "leuk": 4,
+            "reactie": "Can she exceed one daily?"
+          }
+        },
+        "op": "2026-12-18"
+      }
     },
     "vorige_vraag": {
       "nl": "Hoeveel eieren legde de recordkip in 364 dagen?",
@@ -916,7 +1012,35 @@
         "op": "2026-12-18",
         "stap": "klaar"
       },
-      "definitief": true
+      "definitief": true,
+      "spelers": {
+        "gem": 4,
+        "kent": 3,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 4,
+            "reactie": "Walvis misschien, twee kilometer diep?"
+          },
+          "Mark": {
+            "leuk": 3,
+            "reactie": "Whales go deep, two kilometres for a mammal, maybe."
+          },
+          "Priya": {
+            "leuk": 4,
+            "reactie": "Whales dive deep. Maybe two kilometres for a mammal?"
+          },
+          "Lena": {
+            "leuk": 4,
+            "reactie": "A whale diving almost three kilometres down."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Probably a beaked whale"
+          }
+        },
+        "op": "2026-12-18"
+      }
     },
     "vorige_vraag": {
       "nl": "Hoe diep was de diepste gemeten duik van een dolfijn van Cuvier?",
@@ -982,6 +1106,34 @@
       "model_oordeel": {
         "oordeel": "goedgekeurd",
         "plezier": 5
+      },
+      "spelers": {
+        "gem": 4,
+        "kent": 2.6,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 5,
+            "reactie": "Vogels vliegen ver, misschien tienduizend km zonder landen."
+          },
+          "Mark": {
+            "leuk": 3,
+            "reactie": "Birds flying thousands of km without landing, impressive."
+          },
+          "Priya": {
+            "leuk": 3,
+            "reactie": "Birds flying nonstop for thousands of kilometres? Maybe 5,000."
+          },
+          "Lena": {
+            "leuk": 4,
+            "reactie": "A bird over the ocean, without landing."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Pacific migration is amazing"
+          }
+        },
+        "op": "2026-12-18"
       }
     },
     "vorige_vraag": {
@@ -1042,6 +1194,34 @@
       "model_oordeel": {
         "oordeel": "goedgekeurd",
         "plezier": 5
+      },
+      "spelers": {
+        "gem": 4,
+        "kent": 2.8,
+        "onduidelijk": 0,
+        "scores": {
+          "Sanne": {
+            "leuk": 4,
+            "reactie": "Pinguïns duiken diep, misschien tweehonderd meter."
+          },
+          "Mark": {
+            "leuk": 3,
+            "reactie": "Penguins diving that deep? Three hundred sounds plausible."
+          },
+          "Priya": {
+            "leuk": 4,
+            "reactie": "Penguins dive deep. I think over 500 metres."
+          },
+          "Lena": {
+            "leuk": 4,
+            "reactie": "Penguins dive deeper than I expected."
+          },
+          "Aiko": {
+            "leuk": 5,
+            "reactie": "Astonishing breath control"
+          }
+        },
+        "op": "2026-12-18"
       }
     },
     "vorige_vraag": {

@@ -165,7 +165,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Uno heeft er vast ongeveer honderd of zo."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Uno deck, a hundred and eight I think, like Monopoly's cousin."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Uno deck, I think 108 cards. Played it a lot."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "We played Uno with the grandchildren."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Four colours plus wilds"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "en": "How many cards are in the original Uno deck?",

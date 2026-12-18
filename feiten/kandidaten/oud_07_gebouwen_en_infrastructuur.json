@@ -294,7 +294,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Het Witte Huis is groot, vast twintig badkamers."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "White House has loads of rooms. Thirty bathrooms?"
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Big house, lots of rooms; thirty bathrooms seems fair."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Thirty-five bathrooms."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Another room inventory"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
@@ -454,6 +482,34 @@
           "b": 4,
           "reden_a": "Christus de Verlosser is herkenbaar; met sokkel vormt dit een duidelijke vergelijking.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.4,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Met sokkel misschien veertig meter."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Christ the Redeemer with the plinth, forty metres ish."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Pedestal adds a bit, maybe around 38 metres?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "With the pedestal, thirty-eight."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Finally clear about pedestal"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -547,7 +603,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 2.6,
+          "onduidelijk": 1,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Een kathedraal bouwen duurt eeuwen, dus driehonderd jaar?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Cologne Cathedral took ages. Three hundred years?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Centuries to build, I think; three hundred years maybe?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Six hundred years to finish Cologne!"
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Including construction pauses?"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel jaar duurde de bouw van de Dom van Keulen?",
@@ -855,7 +939,35 @@
           ]
         },
         "definitief": true,
-        "aangepast_op": "2026-12-18T11:08:17Z"
+        "aangepast_op": "2026-12-18T11:08:17Z",
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Oud gebouw, maar hoe lang het duurde weet ik niet, tien jaar?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Hagia Sophia took years, ten maybe. Hard to say."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Built ages ago. Maybe six years?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Churches were built faster in those days."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Apparently built remarkably quickly"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang duurde de bouw van de huidige Hagia Sophia in Istanbul?",
@@ -1327,6 +1439,34 @@
           "b": 5,
           "reden_a": "De opgegeven kabellengte in kilometers klinkt verwarrend en bijna niet te beredeneren.",
           "reden_b": "Dat draad kan meermaals om de aarde."
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 1.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Kabels zijn enorm, misschien vijftigduizend km draad."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Tens of thousands of kilometres of wire, I'd imagine."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Cables are huge. Tens of thousands of kilometres?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Wire enough to go around the world."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Thousands of parallel strands"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "uitleg_of_foto": true

@@ -226,7 +226,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Eieren zijn klein, dus een record van honderdvijftig gram?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Chicken egg record, a few hundred grams?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "A hundred grams for an enormous egg? Maybe."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Two hundred grams for one egg!"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Breakfast for several people"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
@@ -701,7 +729,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.6,
+          "kent": 1.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 5,
+              "reactie": "Wat? Honderden steken overleven, dat is krankzinnig."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Bee stings survived, that's extreme. A thousand?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Hundreds of stings, I'd guess. Scary."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Two thousand stings and survived."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Horrible to imagine"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {

@@ -204,6 +204,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 5
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Satelliet van een halve meter misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Sputnik, the first satellite, about a metre across? Guess."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Sputnik was a small ball, maybe 58 cm across?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "A metal ball, smaller than I imagined."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Beach ball with aerials"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -343,7 +371,35 @@
           "stap": "fix"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T19:18:56Z"
+        "aangepast_op": "2026-12-18T19:18:56Z",
+        "spelers": {
+          "gem": 3.4,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Zo'n raket is vast honderd meter of meer."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Saturn V was huge. About a hundred and ten metres."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Saturn V was huge; around a hundred metres, I think."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "The Saturn V, 111 metres."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Saturn V is iconic"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hoog was de Saturn V, de raket van de maanreizen?",
@@ -674,6 +730,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Op de maan geweest, ik denk tien of twaalf mensen."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Twelve walked on the Moon, so a couple dozen flew there."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Twelve walked, but total flyers maybe two dozen? Not sure."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Twenty-four flew there; twelve walked."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Counting repeat astronauts once"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -728,7 +812,35 @@
         },
         "definitief": false,
         "aangepast_op": "2026-12-18T19:18:56Z",
-        "aanpassing": "'Van onze dagen' wordt 'aardse dagen'."
+        "aanpassing": "'Van onze dagen' wordt 'aardse dagen'.",
+        "spelers": {
+          "gem": 3.4,
+          "kent": 3.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Mars draait langzamer, dus rond zevenhonderd dagen."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Mars year is longer, about six hundred and eighty-seven days."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Almost two Earth years, so around six hundred eighty days."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "A Mars year, 687 days."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Nearly two Earth years"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel van onze dagen duurt een jaar op Mars?",
@@ -847,6 +959,34 @@
           "b": 3,
           "reden_a": "Ik plaats de ruimterace.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3.2,
+          "kent": 4.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Eerste satelliet, jaren vijftig, dat weet ik wel."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Sputnik, fifty-seven, Cold War space race."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Sputnik, the space race. 1957, I think."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Sputnik, the little beeping ball."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Start of space age"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -894,7 +1034,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Ongeveer anderhalf uur, zoals een ISS-baan zou ik zeggen."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Hubble goes round in about an hour and a half, so ninety-odd."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Orbit times, maybe about 90 to 95 minutes?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "About an hour and a half, I would say."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Low orbit means roughly ninety minutes"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel minuten doet de Hubble-ruimtetelescoop over één baan om de Aarde?",

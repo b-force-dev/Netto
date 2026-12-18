@@ -190,7 +190,35 @@
           "op": "2026-12-18",
           "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "spelers": {
+          "gem": 3,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Edison kent iedereen, vast honderden patenten."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Edison had loads of patents. A thousand, roughly."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Edison was prolific; five hundred patents, maybe?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Over a thousand patents."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Famous patent count"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "uitleg_of_foto": true
     },
@@ -238,7 +266,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 4.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Zwarte toetsen, ergens rond de veertig denk ik."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Thirty-six black keys, my piano teacher drilled that into me."
+            },
+            "Priya": {
+              "leuk": 1,
+              "reactie": "Piano keys, I think 36 black ones. Not thrilling."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Thirty-six black keys; I play a little piano."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Seven octaves plus one"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel zwarte toetsen heeft een standaard piano?",

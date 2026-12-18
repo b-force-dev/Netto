@@ -262,7 +262,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Jenga heeft er vast zoveel, vierenvijftig."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Jenga, fifty-odd blocks in a standard set I'd guess."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Jenga, I think there are fifty-four blocks."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Fifty-four blocks; we played it."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Eighteen layers of three"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Een standaard Jenga-toren begint met 54 houten blokken. (Wikipedia)",
       "explanation_en": "A standard Jenga tower starts with 54 wooden blocks. (Wikipedia)"
@@ -356,7 +384,35 @@
           "reden_b": ""
         },
         "aangepast_op": "2026-12-18T12:34:02Z",
-        "aanpassing": "Jaartal uit de vraag gehaald; het staat in de uitleg."
+        "aanpassing": "Jaartal uit de vraag gehaald; het staat in de uitleg.",
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Per seconde al honderd steentjes, dat klinkt veel."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "LEGO bricks per second, no idea. Thirty-six?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Thirty bricks a second? No idea but it's a lot."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "Twelve hundred bricks a second?"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Injection moulding at scale"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Dit getal noemde een LEGO-medewerker in 2020 (derstandard.at). Dat zijn ruim 100 miljoen steentjes per dag.",
       "explanation_en": "A LEGO employee gave this figure in 2020 (derstandard.at). That is over 100 million bricks a day.",
@@ -654,6 +710,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Straten en stations, ik denk een stuk of dertig."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Monopoly, twenty-two properties, the green and purple ones."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Board game properties, twenty-eight sounds right."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "I always lose at Monopoly."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Including utilities and stations"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Het bord heeft 40 vakjes. 28 daarvan kun je kopen: 22 straten, 4 stations en 2 nutsbedrijven.",

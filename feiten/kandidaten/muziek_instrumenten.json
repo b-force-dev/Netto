@@ -423,6 +423,34 @@
           "b": 4,
           "reden_a": "Ik vergelijk met een kamerbreedte.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Die wijzerplaten zijn groot, vijf meter misschien."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Clock dial, seven metres across?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Clock faces are huge; seven metres, I'd guess."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Seven metres across."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Judging from Westminster Bridge"
+            }
+          },
+          "op": "2026-12-18"
         }
       }
     },
@@ -472,7 +500,35 @@
           "op": "2026-12-18",
           "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Die klokkentoren heeft veel trappen, dus misschien driehonderd."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Elizabeth Tower steps to Big Ben, three hundred-ish."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Tower of steps; four hundred, I'd think."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Three hundred steps to the bell."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Estimating from clock height"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower in Londen naar de klokkenkamer waar Big Ben hangt?",

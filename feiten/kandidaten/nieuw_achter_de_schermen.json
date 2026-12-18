@@ -69,6 +69,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.8,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Dat logo is simpel, misschien vijfendertig dollar."
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Swoosh cost them what, fifty dollars? Surely more."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Heard the Nike swoosh cost very little. Thirty-five?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Thirty-five dollars for that swoosh?"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Design school anecdote"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {

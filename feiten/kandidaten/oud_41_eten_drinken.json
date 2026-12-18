@@ -166,6 +166,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 3
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Big Mac ken ik wel, calorieen rond de 500 denk ik."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Ate plenty of them in my time. Roughly five hundred and fifty."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "I check nutrition labels at work; around 550 I'd guess."
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Five hundred and fifty calories."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Depends on country"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Dit is de Amerikaanse Big Mac. In Europa heeft hij iets minder calorieën.",
@@ -238,6 +266,34 @@
           "b": 3,
           "reden_a": "Ik denk aan de burgers.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Veel vlees in een Big Mac, misschien vijfentwintig gram eiwit."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Big Mac, twenty-five grams of protein sounds about right."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Big Mac protein, maybe 25 grams?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "A hamburger is not a health food."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Two thin patties"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Dit is de Amerikaanse Big Mac; in andere landen scheelt het een paar gram.",
@@ -472,7 +528,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Zoveel suiker? Misschien negenendertig gram."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Fizzy drinks are sugary, around forty grams a can."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Coke has loads of sugar. Around 39 grams, I think."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Thirty-nine grams of sugar; too much."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "About eleven percent sugar"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Een Amerikaans blikje van 355 ml bevat 39 gram suiker. (Bron: Wikipedia.)",
       "explanation_en": "A US 355 ml can contains 39 grams of sugar. (Source: Wikipedia.)",

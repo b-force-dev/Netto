@@ -56,7 +56,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.4,
+          "kent": 2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Harde schijf, toen computers net begonnen, rond 1980."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Hard drives, no idea. Probably later than people think."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Computers aren't my thing; early eighties, I'd guess."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "A machine of my childhood."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "IBM RAMAC filled a room"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "IBM kondigde de schijf in 1956 aan bij de RAMAC-computer. (en.wikipedia.org)",
       "explanation_en": "IBM announced the drive in 1956 with its RAMAC computer. (en.wikipedia.org)"
@@ -317,6 +345,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Google is enorm, dus misschien honderdduizend per seconde."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Google searches per second, tens of thousands I'd say."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Google gets crazy amounts. Maybe 90,000 a second?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "Millions of people, every second."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Curious about infrastructure load"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "Google zei in 2025 dat het meer dan 5 biljoen zoekopdrachten per jaar krijgt. Dat is zo’n 14 miljard per dag.",
@@ -572,7 +628,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.6,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Begin jaren tachtig, toen kwam de cd op."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Early eighties, the CD era. Nineteen eighty-two?"
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "CDs in the eighties, maybe 1982?"
+            },
+            "Lena": {
+              "leuk": 2,
+              "reactie": "I bought my first one soon after."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Sony launched in Japan"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "De cd verscheen in oktober 1982 in Japan en in 1983 in Europa. (en.wikipedia.org)",
       "explanation_en": "The CD debuted in Japan in October 1982 and in Europe in 1983. (en.wikipedia.org)"

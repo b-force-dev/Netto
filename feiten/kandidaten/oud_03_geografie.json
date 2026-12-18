@@ -157,6 +157,34 @@
           "b": 3,
           "reden_a": "Meer mogelijke uitbarstingen dan verwacht.",
           "reden_b": ""
+        },
+        "spelers": {
+          "gem": 3,
+          "kent": 2,
+          "onduidelijk": 2,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Wat bedoelen ze met zonder die op de oceaanbodem?"
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Volcanoes that could still erupt? Hard to know. A guess."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Hundreds of active volcanoes; maybe a thousand on land?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Fifteen hundred volcanoes, still sleeping."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Pacific rim alone has hundreds"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -424,6 +452,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Dode Zee ligt laag, misschien vierhonderdtwintig meter."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Dead Sea is well below sea level, four hundred-ish."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Dead Sea is way below sea level. Maybe 430 metres?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "The lowest place on land."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Keeps dropping apparently"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -1025,6 +1081,34 @@
           "b": 2,
           "reden_a": "Weer dat meer in een andere maat.",
           "reden_b": "Ook de oppervlakte van dat meer laat me koud."
+        },
+        "spelers": {
+          "gem": 2.6,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Enorm meer in Afrika, vijftigduizend vierkante kilometer."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Lake Victoria is huge, so tens of thousands of square km."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Huge African lake; seventy thousand square kilometres, maybe?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Nearly seventy thousand square kilometres."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Nearly Ireland sized"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "uitleg_of_foto": true
@@ -1080,7 +1164,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Diepste punt misschien anderhalve kilometer of meer."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Grand Canyon, roughly a mile deep. Sixteen hundred metres."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Deep canyon, maybe around 1,800 metres?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Nearly two kilometres down."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "A mile down"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep is de Grand Canyon op zijn diepste punt?",
@@ -1267,7 +1379,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3,
+          "kent": 2.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Veel kleine eilandjes, misschien duizenden zelfs."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Maldives, a thousand-odd tiny islands, I'd guess."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Maldives has loads of islands, around 1,200?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Many islands, few of them large."
+            },
+            "Aiko": {
+              "leuk": 2,
+              "reactie": "Hard to count atolls"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {

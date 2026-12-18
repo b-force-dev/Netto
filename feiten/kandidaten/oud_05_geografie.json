@@ -208,6 +208,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 3
+        },
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Alpen, misschien vierduizend-achthonderd meter."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Mont Blanc, nearly five kilometres up, I'd say."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Highest in Europe, maybe around 4,800 metres."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Mont Blanc, the roof of Europe."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Snow changes this slightly"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -598,7 +626,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.4,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Bijna het hele continent is ijs, dus rond de negentig procent."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Antarctica is mostly ice. Ninety-something percent."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Antarctica is mostly ice; ninety percent sounds right."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Ninety-eight percent ice."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Only tiny exposed areas"
+            }
+          },
+          "op": "2026-12-18"
+        }
       }
     },
     {
@@ -913,7 +969,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3.4,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Oceanen zijn diep, viertausend meter gemiddeld?"
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Oceans are deep. Around three thousand metres."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Oceans are deep; three thousand metres on average, I think."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Three and a half kilometres deep, on average."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Deep water dominates"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep zijn de oceanen gemiddeld?",
@@ -1390,6 +1474,34 @@
               "stippellijn"
             ]
           }
+        },
+        "spelers": {
+          "gem": 3.8,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Duizenden kubieke meters? Die waterval is gewoon enorm."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Niagara is massive, so thousands of cubic metres a second, surely."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Niagara is basically my backyard; thousands of cubic metres, surely."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Two thousand cubic metres every second."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Width times depth times velocity"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {

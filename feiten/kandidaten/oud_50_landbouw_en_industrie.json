@@ -454,7 +454,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.8,
+          "kent": 3,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Negen maanden dracht, dus rond tweehonderdtachtig dagen."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Cows are pregnant about nine months, so around 280 days."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Cows gestate about nine months, so around 280 days."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Nine months, like us."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Similar to humans"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Bij koeien geldt 283 dagen als gebruikelijk gemiddelde. De duur verschilt per ras. (k-state.edu)",
       "explanation_en": "The usual average for cattle is 283 days. Gestation varies by breed. (k-state.edu)",

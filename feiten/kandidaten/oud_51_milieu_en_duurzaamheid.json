@@ -100,7 +100,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 3.8,
+          "kent": 3.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 4,
+              "reactie": "Veel ijs op de polen, dus zo'n zeventig procent denk ik."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Most of our fresh water is frozen, seventy percent sounds right."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Heard it is most fresh water, so maybe around 70 percent."
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Most of our fresh water is frozen, I believe."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Antarctica dominates"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "De USGS rekent ook eeuwige sneeuw mee en komt uit op 68,7 procent. (usgs.gov)",
       "explanation_en": "The USGS includes permanent snow and puts the total at 68.7%. (usgs.gov)",
@@ -348,7 +376,35 @@
           "op": "2026-12-18",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "spelers": {
+          "gem": 2.4,
+          "kent": 4.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Het meeste is water, zeventig procent ongeveer."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Oceans cover most of the Earth. Seventy percent."
+            },
+            "Priya": {
+              "leuk": 2,
+              "reactie": "Most of the planet is water; seventy percent, probably."
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Seventy-one percent of the Earth."
+            },
+            "Aiko": {
+              "leuk": 3,
+              "reactie": "Familiar blue planet statistic"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "Oceanen en zeeën bedekken 70,8 procent van het aardoppervlak. (Wikipedia)",
       "explanation_en": "Oceans and seas cover 70.8% of Earth’s surface. (Wikipedia)"
@@ -839,7 +895,35 @@
         },
         "definitief": true,
         "aangepast_op": "2026-12-18T11:07:04Z",
-        "aanpassing": "'als grondwater' wordt 'onder de grond'"
+        "aanpassing": "'als grondwater' wordt 'onder de grond'",
+        "spelers": {
+          "gem": 3.2,
+          "kent": 2.6,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Veel grondwater, misschien dertig procent."
+            },
+            "Mark": {
+              "leuk": 2,
+              "reactie": "Underground fresh water, thirty percent sounds plausible."
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "Groundwater is a lot. Maybe 30 percent?"
+            },
+            "Lena": {
+              "leuk": 4,
+              "reactie": "Much of it lies under the ground."
+            },
+            "Aiko": {
+              "leuk": 4,
+              "reactie": "Earlier ice question helps"
+            }
+          },
+          "op": "2026-12-18"
+        }
       },
       "explanation_nl": "De USGS schrijft 30,1 procent van de zoetwatervoorraad toe aan grondwater. (usgs.gov)",
       "explanation_en": "The USGS puts groundwater at 30.1% of all freshwater. (usgs.gov)",
@@ -913,6 +997,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
           "plezier": 5
+        },
+        "spelers": {
+          "gem": 3.4,
+          "kent": 2.8,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 2,
+              "reactie": "Vlees kost veel water, duizenden liters misschien."
+            },
+            "Mark": {
+              "leuk": 3,
+              "reactie": "Beef takes thousands of litres of water, must be at least that."
+            },
+            "Priya": {
+              "leuk": 4,
+              "reactie": "Beef takes huge water. Maybe 15,000 litres per kilo?"
+            },
+            "Lena": {
+              "leuk": 3,
+              "reactie": "Fifteen thousand litres for one kilo!"
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Feed crops add up"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "explanation_nl": "De watervoetafdruk van 15.415 liter omvat ook het water voor veevoer. (Wikipedia)",

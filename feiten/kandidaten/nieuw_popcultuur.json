@@ -350,6 +350,34 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
+        },
+        "spelers": {
+          "gem": 3.2,
+          "kent": 3.2,
+          "onduidelijk": 0,
+          "scores": {
+            "Sanne": {
+              "leuk": 3,
+              "reactie": "Honderd-en-een hondjes, dus misschien ook 101 vlekken?"
+            },
+            "Mark": {
+              "leuk": 4,
+              "reactie": "Dalmatians, Disney. Hundreds of spots, but how many?"
+            },
+            "Priya": {
+              "leuk": 3,
+              "reactie": "A thousand spots? That film is all spots."
+            },
+            "Lena": {
+              "leuk": 1,
+              "reactie": "Six million spots? Someone counted them all."
+            },
+            "Aiko": {
+              "leuk": 5,
+              "reactie": "Frames times visible dogs times spots"
+            }
+          },
+          "op": "2026-12-18"
         }
       },
       "vorige_vraag": {
