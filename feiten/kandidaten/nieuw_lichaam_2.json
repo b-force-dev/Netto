@@ -16,7 +16,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Sean Keaney (UK) of Newbury, Berkshire was born on 10 April 1990 with 12 teeth. They were, however, extracted to prevent possible feeding problems.",
       "explanation_en": "Sean Keaney was born with 12 teeth, which doctors removed to prevent feeding problems.",
-      "explanation_nl": "Sean Keaney had bij zijn geboorte al 12 tanden, die artsen trokken om problemen met voeden te voorkomen."
+      "explanation_nl": "Sean Keaney had bij zijn geboorte al 12 tanden, die artsen trokken om problemen met voeden te voorkomen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Sean Keaney (UK) of Newbury, Berkshire was born on 10 April 1990 with 12 teeth.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal exact in de Guinness-bron. Iedereen weet dat baby's geen tanden hebben; 12 tanden bij de geboorte verrast en je kunt ernaar redeneren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "toes-at-birth",
@@ -30,7 +38,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most fingers and toes at birth are 14 fingers (7 on each hand) and 20 toes (10 on each foot) and belonged to a Akshat Saxena (India).",
       "explanation_en": "Akshat Saxena had 10 toes on each foot and 7 fingers on each hand.",
-      "explanation_nl": "Akshat Saxena had aan elke voet 10 tenen en aan elke hand 7 vingers."
+      "explanation_nl": "Akshat Saxena had aan elke voet 10 tenen en aan elke hand 7 vingers.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most fingers and toes at birth are 14 fingers (7 on each hand) and 20 toes (10 on each foot)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt, maar het record gaat over vingers én tenen samen en de vraag pikt alleen de tenen eruit: onhandig. 20 is bovendien gewoon dubbel zoveel als normaal, kleine gok zonder wauw.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "single-eyebrow-hair",
@@ -44,12 +60,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The longest eyebrow hair belongs to Zheng Shusen (China) and was 19.1 cm (7.5 in) when measured at Manzhouli, Inner Mongolia, China, on 6 January 2016. The claimant was 81 years old when he measured his eyebrow.",
       "explanation_en": "A single eyebrow hair on 81-year-old Zheng Shusen measured 19.1 centimetres.",
-      "explanation_nl": "Bij de 81-jarige Zheng Shusen mat één wenkbrauwhaar 19,1 centimeter."
+      "explanation_nl": "Bij de 81-jarige Zheng Shusen mat één wenkbrauwhaar 19,1 centimeter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The longest eyebrow hair belongs to Zheng Shusen (China) and was 19.1 cm (7.5 in)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "19,1 cm naar 19 (alleen decimalen afgerond). Iedereen kent een wenkbrauwhaar en weet dat die kort is; 19 centimeter is een duidelijke verrassing.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "highest-body-heat",
       "question_en": "What was the highest body temperature anyone survived?",
-      "question_nl": "Wat is de hoogste lichaamstemperatuur die iemand overleefde?",
+      "question_nl": "Wat was de hoogste lichaamstemperatuur die iemand overleefde?",
       "answer": 47,
       "unit": "graden Celsius",
       "category": "Lichaam",
@@ -58,7 +82,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Willie Jones (USA) was admitted to Grady Memorial Hospital, Atlanta, Georgia, USA on 10 July 1980 with heatstroke on a day when the temperature reached 32.2°C (90°F) with 44 % humidity. His temperature was found to be 46.5°C (115.7°F). He was discharged after 24 days.",
       "explanation_en": "Willie Jones was admitted with heatstroke at 46.5 °C and left hospital 24 days later.",
-      "explanation_nl": "Willie Jones had bij opname een hitteberoerte en een lichaamstemperatuur van 46,5 °C en mocht na 24 dagen naar huis."
+      "explanation_nl": "Willie Jones had bij opname een hitteberoerte en een lichaamstemperatuur van 46,5 °C en mocht na 24 dagen naar huis.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "His temperature was found to be 46.5°C (115.7°F). He was discharged after 24 days.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "46,5 graden naar 47 (alleen decimalen afgerond; de uitleg noemt 46,5). Iedereen kent 37 en koorts van 40; zo hoog en toch overleefd verrast. NL-zin gelijkgetrokken met de Engelse ('was' in plaats van 'is').",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "What was the highest body temperature anyone survived?",
+          "question_nl": "Wat is de hoogste lichaamstemperatuur die iemand overleefde?"
+        }
+      }
     },
     {
       "id": "tennis-balls-one-hand",
@@ -72,7 +108,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most tennis balls held in the hand is 27, and was achieved by Mithlesh Choudary (India) in Jaipur, India, on 9 December 2018.",
       "explanation_en": "Mithlesh Choudary held 27 tennis balls in one hand in Jaipur, India, in 2018.",
-      "explanation_nl": "Mithlesh Choudary hield in 2018 in de Indiase stad Jaipur 27 tennisballen in één hand."
+      "explanation_nl": "Mithlesh Choudary hield in 2018 in de Indiase stad Jaipur 27 tennisballen in één hand.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most tennis balls held in the hand is 27",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt, maar het is een stuntrecord zonder gewone maat: de eigenaar wil geen willekeurige records waar niets aan te schatten valt.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "longest-human-appendix",
@@ -86,7 +130,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The longest appendix measured 26 cm (10.24 in) when it was removed from 72-year-old Safranco August (Croatia) during an autopsy at the Ljudevit Jurak University Department of Pathology, Zagreb, Croatia, on 26 August 2006.",
       "explanation_en": "The appendix of a 72-year-old man in Zagreb measured 26 centimetres.",
-      "explanation_nl": "Bij een 72-jarige man in Zagreb bleek het aanhangsel van de blinde darm 26 centimeter lang."
+      "explanation_nl": "Bij een 72-jarige man in Zagreb bleek het aanhangsel van de blinde darm 26 centimeter lang.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The longest appendix measured 26 cm (10.24 in)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt. Weinig mensen weten hoe lang een blinde darm normaal is (ongeveer 9 centimeter), dus de verrassing is klein. Twijfel tussen 3 en afkeuren: afkeuren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "worms-after-sashimi",
@@ -100,7 +152,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "She complained of severe gastric pain and nausea brought on by eating sashimi (sliced raw fish). Fifty-six white, thread-like worms were discovered in her stomach and thereby removed during a 90-minute operation.",
       "explanation_en": "A Japanese woman developed stomach pain after eating raw fish, and doctors removed 56 worms in 90 minutes.",
-      "explanation_nl": "Een Japanse vrouw kreeg buikpijn na het eten van rauwe vis en artsen verwijderden in anderhalf uur 56 wormen."
+      "explanation_nl": "Een Japanse vrouw kreeg buikpijn na het eten van rauwe vis en artsen verwijderden in anderhalf uur 56 wormen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Fifty-six white, thread-like worms were discovered in her stomach",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (in woorden geschreven). Maar een gok zonder houvast: 5, 56 of 500 is even logisch, en het is één onbekende patiënt. Plezier 3: afkeuren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "record-feet-shoe-size",
@@ -114,7 +174,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "He needs specially large shoes that are made just for him in Germany. According to cordwainer Georg Wessels, who makes bespoke shoes for giants around the world, Jeison needs a European size-69 shoe!",
       "explanation_en": "Jeison Rodríguez has feet over 40 centimetres long and gets his size 69 shoes custom-made in Germany.",
-      "explanation_nl": "Jeison Rodríguez heeft voeten van ruim 40 centimeter en laat zijn schoenen in maat 69 in Duitsland maken."
+      "explanation_nl": "Jeison Rodríguez heeft voeten van ruim 40 centimeter en laat zijn schoenen in maat 69 in Duitsland maken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "According to cordwainer Georg Wessels ... Jeison needs a European size-69 shoe!",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal exact in de bron. Iedereen kent zijn eigen schoenmaat (42, 45), dus je kunt redeneren; maat 69 verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "smallest-surviving-baby",
@@ -128,7 +196,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The lowest birthweight recorded for a surviving infant, of which there is definitive evidence, is 212 g (7.48 oz) in the case of Kwek Yu Xuan (Singapore), who was delivered by emergency Caesarian section four months early at the National University Hospital, Singapore, on 9 June 2020 at a gestational age of 24 weeks 6 days.",
       "explanation_en": "Kwek Yu Xuan weighed 212 grams at birth and 6.3 kilograms when she went home 13 months later.",
-      "explanation_nl": "Kwek Yu Xuan woog bij haar geboorte 212 gram en toen ze na 13 maanden naar huis mocht 6,3 kilo."
+      "explanation_nl": "Kwek Yu Xuan woog bij haar geboorte 212 gram en toen ze na 13 maanden naar huis mocht 6,3 kilo.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The lowest birthweight recorded for a surviving infant, of which there is definitive evidence, is 212 g (7.48 oz)",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal exact in de bron. Iedereen kent het beeld van een te vroeg geboren baby; 212 gram is minder dan een blikje frisdrank. Sterk.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "kidney-stone-weight",
@@ -142,7 +218,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The heaviest kidney stone is 800 g (1.76 lb), and was removed from Canistus Coonghe (Sri Lanka) in Colombo, Sri Lanka, on 1 June 2023.",
       "explanation_en": "The kidney stone removed in Sri Lanka weighed 800 grams and was over 13 centimetres long.",
-      "explanation_nl": "De niersteen die artsen in Sri Lanka verwijderden woog 800 gram en was ruim 13 centimeter lang."
+      "explanation_nl": "De niersteen die artsen in Sri Lanka verwijderden woog 800 gram en was ruim 13 centimeter lang.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The heaviest kidney stone is 800 g (1.76 lb)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal exact in de bron. Een niersteen kent iedereen als klein korreltje; bijna een kilo is een echte wauw.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "longest-female-leg",
@@ -156,7 +240,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The longest legs (female) belong to Maci Currin (USA) and measure 135.267 cm (53.255 in) for the left leg and 134.3 cm (52.874 in) for the right leg, as measured in Cedar Park, Texas, USA, on 21 February 2020.",
       "explanation_en": "Maci Currin’s left leg measured 135.267 centimetres and her right leg 134.3 centimetres.",
-      "explanation_nl": "Bij Maci Currin mat het linkerbeen 135,267 centimeter en het rechterbeen 134,3 centimeter."
+      "explanation_nl": "Bij Maci Currin mat het linkerbeen 135,267 centimeter en het rechterbeen 134,3 centimeter.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The longest legs (female) belong to Maci Currin (USA) and measure 135.267 cm (53.255 in) for the left leg and 134.3 cm (52.874 in) for the right leg",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Twee benen met verschillende lengte (135,267 en 134,3 centimeter): 'het langste been' is dus niet eenduidig. Kleine verrassing, de speler kent de maat van een been niet.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "loudest-male-burp",
@@ -170,7 +262,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The loudest burp (male) is 112.4 db and was achieved by Neville Sharp (Australia), in Darwin, Northern Territory, Australia, on 29 July 2021.",
       "explanation_en": "Neville Sharp learnt to burp from his sister at six and later reached 112.4 decibels.",
-      "explanation_nl": "Neville Sharp leerde op zijn zesde boeren van zijn zus en haalde later 112,4 decibel."
+      "explanation_nl": "Neville Sharp leerde op zijn zesde boeren van zijn zus en haalde later 112,4 decibel.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The loudest burp (male) is 112.4 db",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (112,4 naar 112), maar decibel zegt spelers niets: puur gokken. Dezelfde reden waarom de kat-spin-vraag werd afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "sneezing-fit-days",
@@ -184,7 +284,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Who Donna Griffiths What 976 day(s) Where United Kingdom When 15 September 1983 The longest sneezing fit ever recorded is that of Donna Griffiths (UK, b. 1969) who started sneezing on 13 January 1981 and surpassed the previous duration record of 194 days on 26 July 1981.",
       "explanation_en": "Donna Griffiths started sneezing in January 1981 and did not have a sneeze-free day until day 977.",
-      "explanation_nl": "Donna Griffiths begon in januari 1981 te niezen en had pas op dag 977 weer een dag zonder nies."
+      "explanation_nl": "Donna Griffiths begon in januari 1981 te niezen en had pas op dag 977 weer een dag zonder nies.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The longest sneezing fit ever recorded is that of Donna Griffiths (UK, b. 1969) ... 976 day(s)",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal exact in de bron (976 dagen; eerste niesvrije dag was dag 977). Iedereen kent niezen; bijna drie jaar achter elkaar is een grote wauw en je kunt ernaar redeneren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "finger-snaps-minute",
@@ -198,7 +306,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most finger snaps in one minute is 437, and was achieved by Cory Macellaro (USA) in Wading River, New York, USA, on 18 April 2021.",
       "explanation_en": "Cory Macellaro set out to test what he called his pointless skills and snapped his fingers 437 times in a minute.",
-      "explanation_nl": "Cory Macellaro wilde zijn naar eigen zeggen nutteloze talent testen en knipte 437 keer in één minuut."
+      "explanation_nl": "Cory Macellaro wilde zijn naar eigen zeggen nutteloze talent testen en knipte 437 keer in één minuut.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most finger snaps in one minute is 437",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt, maar het is een stuntrecord (de recordhouder noemt het zelf zijn 'pointless skills') zonder gewone maat om aan te schatten.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "human-whistle-volume",
@@ -212,7 +328,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The loudest whistle is 125.0 dB(A) and was achieved by Luca Zocchi (Italy) at Rock & Music, Varese, Italy, on 7 July 2014. The measurement was made from 2.5 metres away.",
       "explanation_en": "Luca Zocchi’s whistle registered 125 decibels from 2.5 metres away.",
-      "explanation_nl": "Op 2,5 meter afstand mat de geluidsmeter bij Luca Zocchi nog 125 decibel."
+      "explanation_nl": "Op 2,5 meter afstand mat de geluidsmeter bij Luca Zocchi nog 125 decibel.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The loudest whistle is 125.0 dB(A)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt, maar decibel zegt spelers niets: puur gokken. Bovendien hangt het af van de meetafstand (2,5 meter).",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "most-operations-patient",
@@ -226,7 +350,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "From 22 July 1954 to the end of 1994, Charles Jensen (USA) had 970 operations to remove the tumours associated with basal cell naevus syndrome.",
       "explanation_en": "From 1954 to the end of 1994, Charles Jensen underwent 970 operations to remove tumours.",
-      "explanation_nl": "Tussen 1954 en eind 1994 onderging Charles Jensen 970 operaties om tumoren te verwijderen."
+      "explanation_nl": "Tussen 1954 en eind 1994 onderging Charles Jensen 970 operaties om tumoren te verwijderen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "From 22 July 1954 to the end of 1994, Charles Jensen (USA) had 970 operations to remove the tumours associated with basal cell naevus syndrome.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal exact in de bron. Iedereen heeft een idee van een operatie (een paar per leven); bijna duizend verrast enorm. De vraag noemt geen onbekende naam.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "scuba-record-depth",
@@ -240,7 +372,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The deepest scuba dive (male) was achieved by Ahmed Gabr (Egypt) who dived to a depth of 332.35 m (1,090 ft 4.5 in) in the Red Sea of Dahab, Egypt, on 18 September 2014.",
       "explanation_en": "Ahmed Gabr reached a depth of 332.35 metres in the Red Sea off Egypt.",
-      "explanation_nl": "Ahmed Gabr bereikte in de Rode Zee voor de Egyptische kust een diepte van 332,35 meter."
+      "explanation_nl": "Ahmed Gabr bereikte in de Rode Zee voor de Egyptische kust een diepte van 332,35 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The deepest scuba dive (male) was achieved by Ahmed Gabr (Egypt) who dived to a depth of 332.35 m",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "332,35 meter naar 332 (alleen decimalen afgerond). Spelers kennen het duiken tot 30-40 meter; meer dan 300 meter is een echte verrassing.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "earliest-baby-days",
@@ -254,7 +394,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most premature baby is Nash Keen, who was born to Mollie and Randall Keen (all USA) at 9.51 a.m. on 5 July 2024 at University of Iowa Health Care in Iowa City, Iowa, USA, at a gestational age of exactly 21 weeks, or 147 days, making him 133 days premature.",
       "explanation_en": "Nash Keen was born in Iowa at exactly 21 weeks, 133 days before his due date.",
-      "explanation_nl": "Nash Keen werd in Iowa geboren na precies 21 weken zwangerschap, 133 dagen voor de uitgerekende datum."
+      "explanation_nl": "Nash Keen werd in Iowa geboren na precies 21 weken zwangerschap, 133 dagen voor de uitgerekende datum.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "at a gestational age of exactly 21 weeks, or 147 days, making him 133 days premature",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (133 dagen). Maar 'dagen te vroeg' is een onnatuurlijke maat en het thema te vroeg geboren zit al in de lichtste-baby-vraag, die veel sterker is. Twijfel: afkeuren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "cards-memorised-hour",
@@ -268,12 +416,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most playing cards memorized in an hour is 2,530 cards, achieved by Kim Surim (North Korea), at the 2019 World Memory Championships held in Wuhan City, Hubei, China, from 4 to 8 December 2019.",
       "explanation_en": "Kim Surim memorised the order of 2,530 cards in one hour at the 2019 World Memory Championships.",
-      "explanation_nl": "Kim Surim onthield op het WK geheugensport in 2019 in één uur de volgorde van 2.530 kaarten."
+      "explanation_nl": "Kim Surim onthield op het WK geheugensport in 2019 in één uur de volgorde van 2.530 kaarten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most playing cards memorized in an hour is 2,530 cards",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt, maar 'kaarten onthouden' is een stuntrecord zonder gewone maat; een speler kan er niet naar redeneren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "breast-milk-donated",
       "question_en": "What is the most breast milk ever donated by one woman?",
-      "question_nl": "Hoeveel moedermelk doneerde één vrouw bij het wereldrecord?",
+      "question_nl": "Wat is de grootste hoeveelheid moedermelk die één vrouw ooit doneerde?",
       "answer": 10351,
       "unit": "liter",
       "category": "Lichaam",
@@ -282,7 +438,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The largest donation of breastmilk by an individual is 10,350.73 litres (350,000 fl oz), and was achieved by Elisabeth Anderson-Sierra (USA), as verified in Milan, Italy, on 23 January 2025.",
       "explanation_en": "Elisabeth Anderson-Sierra donated 10,350.73 litres of breast milk to a milk bank that helps premature babies.",
-      "explanation_nl": "Elisabeth Anderson-Sierra doneerde 10.350,73 liter moedermelk aan een melkbank die te vroeg geboren baby’s helpt."
+      "explanation_nl": "Elisabeth Anderson-Sierra doneerde 10.350,73 liter moedermelk aan een melkbank die te vroeg geboren baby’s helpt.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The largest donation of breastmilk by an individual is 10,350.73 litres (350,000 fl oz)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "10.350,73 liter naar 10.351 (alleen decimalen afgerond). Je kunt redeneren (een moeder geeft ongeveer een liter per dag) en het getal is een grote verrassing. NL-zin aangepast zodat hij hetzelfde vraagt als de Engelse.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "What is the most breast milk ever donated by one woman?",
+          "question_nl": "Hoeveel moedermelk doneerde één vrouw bij het wereldrecord?"
+        }
+      }
     },
     {
       "id": "rope-skips-hour",
@@ -296,7 +464,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most skips over a rope in one hour by an individual is 14,657, and was achieved by Jordan Coen (Canada) in Grimshaw, Alberta, Canada, on 19 February 2022.",
       "explanation_en": "Jordan Coen got hooked on skipping after a school demonstration at seven and went on to make 14,657 jumps in an hour.",
-      "explanation_nl": "Jordan Coen raakte op zijn zevende verslingerd aan touwtjespringen na een demonstratie op school en haalde later 14.657 sprongen in een uur."
+      "explanation_nl": "Jordan Coen raakte op zijn zevende verslingerd aan touwtjespringen na een demonstratie op school en haalde later 14.657 sprongen in een uur.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most skips over a rope in one hour by an individual is 14,657",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt, maar het is een sportstunt zonder gewone maat: een gok tussen 1.000 en 100.000, zonder wauw.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "blood-one-operation",
@@ -310,7 +486,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "A 50-year-old haemophiliac, Warren C. Jyrich (USA), required 2,400 donor units of blood, equivalent to 1,080 litres (237 gal/ 285 US gal), when undergoing open-heart surgery at the Michael Reese Hospital, Chicago, Illinois, USA in December 1970.",
       "explanation_en": "A patient with haemophilia needed 2,400 units of blood totalling 1,080 litres during open-heart surgery in Chicago.",
-      "explanation_nl": "Bij een openhartoperatie in Chicago had een patiënt met hemofilie 2.400 eenheden bloed nodig, samen 1.080 liter."
+      "explanation_nl": "Bij een openhartoperatie in Chicago had een patiënt met hemofilie 2.400 eenheden bloed nodig, samen 1.080 liter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "required 2,400 donor units of blood, equivalent to 1,080 litres",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Getal exact in de bron (2.400 eenheden = 1.080 liter). Iedereen weet dat je ongeveer 5 liter bloed hebt; meer dan duizend liter voor één operatie is een grote wauw.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "jumping-jacks-hour",
@@ -324,7 +508,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most jumping jacks in one hour is 4,754 and was achieved by Luis Portela (Panama), in Panama City, Panama, on 4 July 2021.",
       "explanation_en": "Luis Portela started training at home during the pandemic and went on to do 4,754 jumping jacks in an hour.",
-      "explanation_nl": "Toen Luis Portela tijdens de pandemie thuis ging trainen, legde hij de basis voor zijn record van 4.754 jumping jacks in een uur."
+      "explanation_nl": "Toen Luis Portela tijdens de pandemie thuis ging trainen, legde hij de basis voor zijn record van 4.754 jumping jacks in een uur.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most jumping jacks in one hour is 4,754",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt, maar het is een sportstunt zonder gewone maat, een gok zonder wauw.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "longest-coma-days",
@@ -338,7 +530,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "When Edwarda O’Bara died on 21 November 2012, she had survived 15,663 days (about 42 years) in a coma.",
       "explanation_en": "Edwarda O’Bara fell into a coma at 16 and was cared for by her family for 15,663 days.",
-      "explanation_nl": "Edwarda O’Bara raakte op haar zestiende in coma en werd 15.663 dagen lang door haar familie verzorgd."
+      "explanation_nl": "Edwarda O’Bara raakte op haar zestiende in coma en werd 15.663 dagen lang door haar familie verzorgd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "she had survived 15,663 days (about 42 years) in a coma",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal exact in de bron (15.663 dagen; de bron zegt er zelf 'about 42 years' bij). Iedereen kent een coma; 42 jaar is een grote wauw en je kunt redeneren via de jaren.",
+        "gekeurd_op": "2026-12-18"
+      }
     }
   ]
 }
