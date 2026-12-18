@@ -41,7 +41,7 @@
   const SORT_KEY = 'netto-keuren-sorteren';
   const MIN = 60 * 1000;
   const state = {
-    all: [], puzzles: [], dailies: null, tab: 'vragen', mine: new Map(), cat: '', bak: 'alles', search: '',
+    all: [], dailies: null, tab: 'vragen', mine: new Map(), cat: '', bak: 'alles', search: '',
     queue: [], index: 0, client: null, useDb: false, tags: new Set(), busy: false,
     view: localStorage.getItem(VIEW_KEY) === 'kaart' ? 'kaart' : 'lijst', sort: ['plezier', 'spelers', 'spelers-laag'].includes(localStorage.getItem(SORT_KEY)) ? localStorage.getItem(SORT_KEY) : '', offset: 0, frozen: null, pageSize: 25,
     rowTags: new Map(), resend: [], overviewCat: '', randomKey: '',
@@ -112,11 +112,12 @@
 
   async function persist(key, entry, quiet = false) {
     const q = state.all.find(x => x.key === key);
+    if (!key.startsWith('puzzel:')) candidates = null;
     if (entry) state.mine.set(key, entry); else state.mine.delete(key);
     saveLocal();
     if (!state.useDb) return null;
     const { error } = await state.client.rpc('netto_keur_opslaan', {
-      p_vraag_id: key, p_bestand: q?.file || '', p_oordeel: entry ? entry.oordeel : 'wissen',
+      p_vraag_id: key, p_bestand: key.startsWith('puzzel:') ? 'puzzels' : q?.file || '', p_oordeel: entry ? entry.oordeel : 'wissen',
       p_opmerking: entry?.opmerking || '', p_gok: entry?.gok ?? null, p_labels: entry?.labels || [],
     });
     if (error && !quiet) toast('Niet in de database opgeslagen (wel in deze browser): ' + error.message, true);
@@ -156,7 +157,6 @@
       if (!names.length) throw err;
       files = names.map(name => ({ name, sha: '' }));
     }
-    const puzzles = [];
     const parts = await Promise.all(files.map(async f => {
       const had = fileCache.get(f.name);
       let d = had && f.sha && had.sha === f.sha ? had.d : null;
@@ -166,10 +166,8 @@
       }
       const qs = Array.isArray(d) ? d : (d.questions || Object.values(d).find(Array.isArray) || []);
       const theme = categoryFor(f.name);
-      if (Array.isArray(d.puzzles)) puzzles.push(...d.puzzles.map(p => ({ ...p, theme: d.theme || theme, file: f.name })));
       return qs.map(q => ({ ...q, file: f.name, theme, key: `${f.name.replace(/\.json$/, '')}/${q.id}` }));
     }));
-    state.puzzles = puzzles;
     // Begrippen met een stippellijn (zelfde idee als in het spel).
     try {
       const b = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/feiten/begrippen.json`).then(r => r.json());
@@ -360,7 +358,11 @@
   };
 
   function rebuild(keepKey) {
-    const base = state.all.filter(q => (!state.cat || q.theme === state.cat) && matches(q));
+    if ($('qUsage').value) state.frozen = null;
+    if (state.tab === 'puzzels') renderPuzzles();
+    else indexPuzzles();
+    const filter = $('qUsage').value;
+    const base = state.all.filter(q => (!filter || used.has(q.key) === (filter === 'used')) && (!state.cat || q.theme === state.cat) && matches(q));
     const prevKey = state.queue[state.index]?.key;
     document.querySelectorAll('#bakken button').forEach(b => {
       const n = base.filter(q => bakOk(q, b.dataset.b)).length;
@@ -668,6 +670,7 @@
     $('cCat').textContent = `${themeIcon(q.theme)} ${q.theme}`;
     $('cPos').textContent = `${state.index + 1} / ${state.queue.length}`;
     setQuestionText($('cQ'), q.question_nl || q.question_en);
+    $('cUsage').textContent = usage(q);
     $('cQen').textContent = q.question_nl ? q.question_en : '';
 
     const mine = state.mine.get(q.key);
@@ -778,6 +781,7 @@
       const li = el('li', `row s-${st}` + (claudeNo(q) ? ' s-nee' : '') + (rejected(q) && state.bak !== 'afgekeurd' ? ' dim' : ''));
 
       const body = el('div', 'row-body');
+      if (used.has(q.key)) body.append(el('div','muted',usage(q)));
       const head = el('div', 'row-head');
       const agent = agentText(q);
       if ((mine && st !== 'todo') || claudeSaw(q)) head.append(el('span', `pill st st-${st}` + (claudeNo(q) ? ' st-nee' : ''), statusText(q)));
@@ -1098,7 +1102,7 @@
     const byKey = new Map(state.all.map(q => [q.key, q]));
     const items = [...state.mine].map(([key, m]) => {
       const q = byKey.get(key);
-      return { vraag_id: key, bestand: q?.file, vraag_nl: q?.question_nl, antwoord: q?.answer, stap: q ? status(q) : '', ...m };
+      return { vraag_id: key, bestand: key.startsWith('puzzel:') ? 'puzzels' : q?.file, vraag_nl: q?.question_nl, antwoord: q?.answer, stap: q ? status(q) : '', ...m };
     });
     const blob = new Blob([JSON.stringify({ versie: 2, gemaakt_op: new Date().toISOString(), meekijken, beoordelingen: items }, null, 2)], { type: 'application/json' });
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `netto-beoordelingen-${today()}.json` });
@@ -1135,15 +1139,177 @@
     return box;
   }
 
+  const operations = {
+    '+': (a,b) => a+b, '−': (a,b) => a-b, '×': (a,b) => a*b,
+    '÷': (a,b) => b && a % b === 0 ? a/b : NaN,
+  };
+  const ops = Object.keys(operations);
+  const used = new Map();
+  let saved = [], candidates, focused = '', limit = 24;
+  const category = q => q.category || q.theme;
+  const question = q => q.question_nl || q.question_en;
+  const calculation = ([a,b,c], op) => `${fmtAns(a)} ${op} ${fmtAns(b)} = ${fmtAns(c)}`;
+  const usage = q => used.has(q.key) ? '🧩 in puzzel: ' + used.get(q.key).join(' · ') : '';
+
+  function indexPuzzles() {
+    used.clear();
+    saved = [];
+    const byKey = new Map(state.all.map(q => [q.key,q]));
+    // Bij herstel van een oude puzzel houdt de nieuwste keuze voorrang.
+    const decisions = [...state.mine].filter(([key,m]) => key.startsWith('puzzel:') && isDone(m));
+    decisions.sort((a,b) => stamp(b[1].op) - stamp(a[1].op) || a[0].localeCompare(b[0]));
+    for (const [key] of decisions) {
+      const [a,op,b,c] = key.slice(7).split('|');
+      const qs = [a,b,c].map(k => byKey.get(k));
+      const missing = [a,b,c].filter(k => !byKey.has(k));
+      const reason = missing.length ? 'Verdwenen: ' + missing.join(', ')
+        : qs.some(q => status(q) !== 'klaar') ? 'Niet meer definitief: ' + qs.filter(q => status(q) !== 'klaar').map(question).join(' ')
+        : !ops.includes(op) || new Set(qs).size !== 3 || !qs.every(q => Number.isSafeInteger(q.answer))
+          || operations[op](qs[0].answer,qs[1].answer) !== qs[2].answer ? 'De som klopt niet meer.'
+        : qs.some(q => used.has(q.key)) ? 'Een vraag zit al in een nieuwere definitieve puzzel.' : '';
+      saved.push({key,op,qs,reason});
+      if (!reason) for (const q of qs) used.set(q.key, [...(used.get(q.key) || []), calculation(qs,op)]);
+    }
+  }
+
+  const stop = new Set('about after again against although among around because before being between could does during every first from have having many much number other over since some than that their there these they this those through total under until were what when where which while whose will with within without would world whole ever most more only each into also then them been official officially originally exactly approximately theres often'.split(' '));
+  function describe(q) {
+    const owner = state.mine.get(q.key)?.oordeel || q.keuring?.eigenaar?.oordeel;
+    const gem = Number(q.keuring?.spelers?.gem) || 0;
+    const rating = {oke:3,goed:4,fantastisch:5}[owner] || 0;
+    return {
+      keywords: (q.question_en?.toLowerCase().match(/[a-z]{5,}/g) || []).filter(w => !stop.has(w)),
+      term: !!(q.uitleg_of_foto || q.begrip || (termRe && question(q)?.match(termRe)) ||
+        state.mine.get(q.key)?.labels?.some(l => ['foto','stippellijn'].includes(l))),
+      year: isYear(q) && q.answer >= 1000 && q.answer <= 2100,
+      top: rating >= 4 || gem >= 3.5,
+      points: rating + (q.keuring?.plezier || 0) + gem,
+      text: [question(q),q.question_en,q.answer,q.unit,category(q)].join(' ').toLowerCase(),
+    };
+  }
+
+  // Eén index op antwoord. Voor elk paar zoeken we alleen passende derde vragen.
+  function generate(pool) {
+    const answers = new Map(), result = [];
+    const info = new Map();
+    for (const q of pool) {
+      if (!answers.has(q.answer)) answers.set(q.answer, []);
+      answers.get(q.answer).push(q);
+      info.set(q,describe(q));
+    }
+    for (const a of pool) for (const b of pool) {
+      if (a === b) continue;
+      for (const op of ops) {
+        if ((op === '+' || op === '×') && a.key > b.key) continue;
+        const matches = answers.get(operations[op](a.answer,b.answer));
+        if (!matches) continue;
+        for (const c of matches) {
+          if (c === a || c === b) continue;
+          const qs = [a,b,c], meta = qs.map(q => info.get(q));
+          const nums = qs.map(q => q.answer), max = Math.max(...nums);
+          const simple = max < 20 || (op === '×' && nums.slice(0,2).includes(1)) || (op === '÷' && b.answer === 1);
+          const balanced = !['+','−'].includes(op) || Math.min(...nums)*10 >= max;
+          const varied = new Set(qs.map(category)).size === 3;
+          const distinct = !meta.some((m,i) => meta.slice(i+1).some(n => m.keywords.some(w => n.keywords.includes(w))));
+          const checks = [!simple, balanced, varied, distinct, meta.filter(m => m.year).length <= 1,
+            meta.filter(m => m.term).length <= 1, !qs.some(q => q.veroudert), meta.some(m => m.top)];
+          const quality = Math.round(meta.reduce((s,m) => s+m.points,0));
+          const bonus = varied ? 5 : 0, help = balanced && !simple ? 5 : 0;
+          result.push({key:`puzzel:${a.key}|${op}|${b.key}|${c.key}`, op,qs,checks,meta,
+            score:quality+bonus+help, explanation:`Vragen (plezier, jij en spelers) ${quality} · variatie ${bonus} · verband ${help}`});
+        }
+      }
+    }
+    return result.sort((a,b) => b.score-a.score);
+  }
+
+  function bindMaker() {
+    const rules = ['Geen × 1, ÷ 1 of drie getallen onder 20', 'Bij + en − is het kleinste getal minstens 10% van het grootste',
+      'Drie categorieën', 'Geen gedeeld kernwoord', 'Hoogstens één jaartal', 'Hoogstens één begrip of foto',
+      'Geen verouderende vragen', 'Minstens één topvraag (goed, fantastisch of hoge spelersscore)'];
+    for (const title of rules) {
+      const label = el('label');
+      label.append(Object.assign(el('input'), {type:'checkbox',checked:true}), ' ' + title);
+      $('pRules').append(label);
+    }
+    for (const op of ops) $('pOp').add(new Option(op,op));
+    $('pControls').oninput = () => { limit = 24; renderPuzzles(); };
+    $('pFocus').onclick = () => { focused = ''; renderPuzzles(); };
+    $('pMore').onclick = () => { limit += 24; renderPuzzles(); };
+  }
+
+  function puzzleCard(p) {
+    const box = el('article','pz');
+    const head = el('div','pz-head');
+    head.append(el('b','',p.qs.every(Boolean) ? calculation(p.qs,p.op) : 'Vraag ontbreekt'),
+      el('span','muted',p.reason ? '⚠️ Ongeldig' : p.checks ? p.score+' punten' : 'Definitief'));
+    box.append(head);
+    for (const q of p.qs.filter(Boolean)) {
+      const btn = el('button','p-question');
+      const label = el('span');
+      setQuestionText(label,question(q));
+      btn.append(label,el('b','row-ans',fmtAns(q)),el('small','muted',category(q)+(used.has(q.key) ? ' · gebruikt' : '')));
+      btn.onclick = () => {
+        focused = q.key;
+        $('pMode').value = 'new';
+        $('pSearch').value = $('pCat').value = $('pOp').value = '';
+        $('pUsed').checked = true;
+        limit = 24;
+        renderPuzzles();
+        $('pControls').scrollIntoView();
+      };
+      box.append(btn);
+    }
+    box.append(el('p','muted',p.reason || p.explanation || ''));
+    const occupied = p.checks && p.qs.some(q => used.has(q.key));
+    if (occupied) box.append(el('p','muted','Al in een definitieve puzzel. Je kunt deze vragen niet opnieuw gebruiken.'));
+    const actions = el('div','bulk-btns');
+    for (const verdict of p.checks ? ['goed','afgekeurd'] : ['afgekeurd']) {
+      const yes = verdict === 'goed';
+      const btn = el('button','',yes ? '👍 Definitief' : '👎 Niet');
+      btn.disabled = yes && occupied;
+      btn.onclick = () => {
+        if (yes && p.qs.some(q => used.has(q.key))) return;
+        persist(p.key,{oordeel:verdict,opmerking:yes ? DONE : '',op:new Date().toISOString(),labels:[]});
+        rebuild();
+      };
+      actions.append(btn);
+    }
+    box.append(actions);
+    return box;
+  }
+
   function renderPuzzles() {
-    const w = words('pSearch');
-    const list = state.puzzles.filter(p => hit(JSON.stringify(p).toLowerCase(), w));
-    $('pCount').textContent = `${list.length} puzzels`;
-    $('puzzles').replaceChildren(...list.map(p => {
-      const qs = (p.questions || []).map(q => ({ q: q.question_nl || q.question_en, a: `${fmtAns(q)} ${isYear(q) ? '' : q.unit || ''}`.trim() }));
-      return threeQuestions(p.calculation || `Puzzel ${p.number || ''}`, `${p.theme} · ${p.id || ''}`, qs);
-    }));
-    if (!list.length) $('puzzles').append(el('div', 'empty', state.puzzles.length ? 'Niets gevonden.' : 'Nog geen puzzels in de kandidaten.'));
+    indexPuzzles();
+    const pool = state.all.filter(q => status(q) === 'klaar' && Number.isSafeInteger(q.answer));
+    const valid = saved.filter(p => !p.reason);
+    $('pSummary').textContent = [valid.length+' definitief', ...ops.map(op => op+' '+valid.filter(p => p.op === op).length),
+      (saved.length-valid.length)+' ongeldig', (pool.length-used.size)+' vrije definitieve vragen'].join('  ·  ');
+    const mode = $('pMode').value, fresh = mode === 'new';
+    $('pRules').hidden = $('pUsage').hidden = !fresh;
+    const cat = $('pCat').value, op = $('pOp').value, w = words('pSearch');
+    const enabled = [...$('pRules').querySelectorAll('input')].map(i => i.checked);
+    if (!candidates && fresh) {
+      candidates = generate(pool);
+      $('pCat').length = 1;
+      for (const name of [...new Set(state.all.map(category))].sort()) $('pCat').add(new Option(name,name));
+      $('pCat').value = cat;
+    }
+    $('pFocus').hidden = !focused;
+    $('pFocus').textContent = '× ' + (question(state.all.find(q => q.key === focused) || {}) || focused);
+    const source = fresh ? candidates : saved.filter(p => Boolean(p.reason) === (mode === 'bad'));
+    const list = source.filter(p => {
+      if (op && p.op !== op) return false;
+      if (fresh && (state.mine.has(p.key) || enabled.some((on,i) => on && !p.checks[i])
+          || (!$('pUsed').checked && p.qs.some(q => used.has(q.key))))) return false;
+      if (focused && !p.qs.some(q => q?.key === focused)) return false;
+      if (cat && !p.qs.some(q => q && category(q) === cat)) return false;
+      return !w.length || hit((p.meta || p.qs.filter(Boolean).map(describe)).map(m => m.text).join(' '),w);
+    });
+    $('pCount').textContent = fmt(list.length)+' puzzels';
+    $('puzzles').replaceChildren(...list.slice(0,limit).map(puzzleCard));
+    $('pMore').hidden = list.length <= limit;
+    if (!list.length) $('puzzles').append(el('div','empty','Geen puzzels bij deze keuze.'));
   }
 
   async function loadDailies() {
@@ -1228,6 +1394,7 @@
       const before = fresh().length;
       const all = await loadQuestions(sha);
       if (typing() || state.busy) return;
+      candidates = null;
       state.all = all;
       headSha = loadedSha;
       state.rowTags.clear();
@@ -1337,7 +1504,8 @@
       if (b) { state.bak = state.bak === b.dataset.b ? 'alles' : b.dataset.b; reset(); }
     };
     $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.t); };
-    $('pSearch').oninput = renderPuzzles;
+    bindMaker();
+    $('qUsage').onchange = reset;
     $('dSearch').oninput = renderDailies;
     $('dWhen').onchange = renderDailies;
     let t;
@@ -1433,6 +1601,7 @@
     try {
       const [questions, db] = await Promise.all([loadQuestions(), initDb().catch(() => false)]);
       state.all = questions;
+      candidates = null;
       state.useDb = db;
       const badge = $('storeBadge');
       badge.textContent = db ? 'Bewaard in database' : 'Alleen in deze browser';
