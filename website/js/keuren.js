@@ -1149,7 +1149,7 @@
   };
   const ops = Object.keys(operations);
   const used = new Map();
-  let saved = [], candidates, focused = '', limit = 24;
+  let saved = [], rejectedPuzzles = [], candidates, focused = '', limit = 24;
   const category = q => q.theme && q.theme !== 'Gemengd' ? q.theme : String(q.category || 'Gemengd').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
   const question = q => q.question_nl || q.question_en;
   const calculation = ([a,b,c], op) => `${fmtAns(a)} ${op} ${fmtAns(b)} = ${fmtAns(c)}`;
@@ -1174,6 +1174,10 @@
       saved.push({key,op,qs,reason});
       if (!reason) for (const q of qs) used.set(q.key, [...(used.get(q.key) || []), calculation(qs,op)]);
     }
+    // Afgekeurde puzzels: terug te halen, nieuwste eerst.
+    rejectedPuzzles = [...state.mine].filter(([key,m]) => key.startsWith('puzzel:') && m.oordeel === 'afgekeurd')
+      .sort((a,b) => stamp(b[1].op) - stamp(a[1].op))
+      .map(([key]) => { const [a,op,b,c] = key.slice(7).split('|'); return {key, op, qs: [a,b,c].map(k => byKey.get(k)), rejected: true}; });
   }
 
   const stop = new Set('about after again against although among around because before being between could does during every first from have having many much number other over since some than that their there these they this those through total under until were what when where which while whose will with within without would world whole ever most more only each into also then them been official officially originally exactly approximately theres often weigh weighs metres meters recorded record records grams heaviest kilometres deepest oldest tallest second seconds largest biggest smallest fastest longest highest people great above below centimetres millimetres kilograms measured built standard reach heavy hours minutes years known point level published height length weight long tall single place holds'.split(' '));
@@ -1293,7 +1297,7 @@
       const [a,b,c] = p.qs.map(fmtAns);
       sum.append(a + ' ', el('i','',p.op), ' ' + b + ' = ' + c);
     } else sum.textContent = 'Vraag ontbreekt';
-    const badge = p.reason ? el('span','pill p-no','⚠️ Ongeldig') : !p.checks ? el('span','pill st st-klaar','✅ Definitief')
+    const badge = p.rejected ? el('span','pill p-no','👎 Afgekeurd') : p.reason ? el('span','pill p-no','⚠️ Ongeldig') : !p.checks ? el('span','pill st st-klaar','✅ Definitief')
       : el('span','pill pz-score', p.score + ' punten');
     if (p.explanation) badge.title = p.explanation;
     head.append(sum, badge);
@@ -1336,16 +1340,19 @@
       }
       box.append(forms);
     }
-    const occupied = p.checks && p.qs.some(q => used.has(q.key));
+    const occupied = (p.checks || p.rejected) && p.qs.some(q => q && used.has(q.key));
     if (occupied) box.append(el('p','pz-reason','Een vraag zit al in een definitieve puzzel.'));
     const actions = el('div','pz-actions');
-    for (const verdict of p.checks ? ['goed','afgekeurd'] : ['afgekeurd']) {
+    const usable = p.qs.every(q => q && status(q) === 'klaar');
+    for (const verdict of p.rejected ? ['goed','wissen'] : p.checks ? ['goed','afgekeurd'] : ['afgekeurd']) {
       const yes = verdict === 'goed';
-      const btn = el('button', yes ? 'r-goed' : 'r-af', yes ? '👍 Definitief' : p.checks ? '👎 Niet' : '↩️ Toch niet');
+      const btn = el('button', yes ? 'r-goed' : verdict === 'wissen' ? 'r-ok' : 'r-af',
+        yes ? '👍 Definitief' : verdict === 'wissen' ? '↩️ Terug naar voorstellen' : p.checks ? '👎 Niet' : '↩️ Toch niet');
       btn.type = 'button';
-      btn.disabled = yes && occupied;
+      btn.disabled = yes && (occupied || !usable);
       btn.onclick = () => {
-        if (yes && p.qs.some(q => used.has(q.key))) return;
+        if (yes && p.qs.some(q => !q || used.has(q.key))) return;
+        if (verdict === 'wissen') { persist(p.key, null); toast('Terug bij de voorstellen: ' + calculation(p.qs,p.op)); rebuild(); return; }
         persist(p.key,{oordeel:verdict,opmerking:yes ? DONE : '',op:new Date().toISOString(),labels:[]});
         if (yes) toast('Puzzel definitief: ' + calculation(p.qs,p.op));
         rebuild();
@@ -1390,14 +1397,14 @@
       if (w.length && !hit(g.meta.map(m => m.text).join(' '), w)) return [];
       return [{ ...g.variants.find(v => v.key === key), group: g, num: g.num, claude: claudePick.get(key) }];
     });
-    const lists = { new: fresh, claude, done: valid, bad: saved.filter(p => p.reason) };
+    const lists = { new: fresh, claude, done: valid, bad: saved.filter(p => p.reason), nee: rejectedPuzzles };
     if (!pz.chosen && claude.length && pz.mode === 'new') pz.mode = 'claude';
     if (pz.mode === 'claude' && !claude.length && !claudePick.size) pz.mode = 'new';
 
     // Bovenaan: de bakjes en de stand.
-    if (pz.mode === 'bad' && !lists.bad.length) pz.mode = 'new';
-    const names = { claude: '🤖 Claude stelt voor', new: '💡 Alle voorstellen', done: '✅ Definitief', bad: '⚠️ Ongeldig' };
-    $('pModes').replaceChildren(...Object.keys(names).filter(m => (m !== 'bad' || lists.bad.length) && (m !== 'claude' || claudePick.size)).map(m => {
+    if ((pz.mode === 'bad' || pz.mode === 'nee') && !lists[pz.mode].length) pz.mode = 'new';
+    const names = { claude: '🤖 Claude stelt voor', new: '💡 Alle voorstellen', done: '✅ Definitief', nee: '👎 Afgekeurd', bad: '⚠️ Ongeldig' };
+    $('pModes').replaceChildren(...Object.keys(names).filter(m => (!['bad','nee'].includes(m) || lists[m].length) && (m !== 'claude' || claudePick.size)).map(m => {
       const b = el('button', (pz.mode === m ? 'on' : '') + (m === 'bad' ? ' hot' : ''), names[m]);
       b.type = 'button';
       b.dataset.m = m; b.append(el('b','',fmt(m === 'new' ? new Set(fresh.map(g => g.num)).size : lists[m].length)));
