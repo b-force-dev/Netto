@@ -126,7 +126,7 @@
       "explanation_en": "Rubber mallets tap 37 selected stalactites, spread over about 3.5 acres of the caverns.",
       "explanation_nl": "Rubberen hamertjes tikken op 37 uitgekozen druipstenen, verspreid over een deel van de grotten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the selected thirty-seven naturally formed stalactites",
         "bron_geopend": true,
         "plezier": 4,
@@ -145,7 +145,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel druipstenen tikt het Great Stalacpipe Organ met hamers?",
@@ -240,7 +251,7 @@
       "explanation_en": "The inscription on the score is mostly read as an instruction to repeat the motif 840 times; the first marathon performance took place in New York in 1963.",
       "explanation_nl": "Het opschrift in de partituur wordt meestal gelezen als de opdracht het motief 840 keer te herhalen; de eerste marathonuitvoering was in 1963 in New York.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In order to play the motif 840 times in succession (opschrift in de partituur); mostly interpreted as an instruction that the page of music should be played 840 times, although this may not have been Satie's intention",
         "bron_geopend": true,
         "plezier": 5,
@@ -259,7 +270,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe vaak moeten pianisten Saties Vexations-motief herhalen?",
@@ -556,8 +578,8 @@
     },
     {
       "id": "bohemian-rhapsody-overdubs",
-      "question_en": "How many vocal tracks did Queen layer in Bohemian Rhapsody?",
-      "question_nl": "Hoeveel zangopnames legde Queen over elkaar in Bohemian Rhapsody?",
+      "question_en": "From how many separate vocal recordings did Queen build the choir in Bohemian Rhapsody?",
+      "question_nl": "Uit hoeveel losse zangopnames bouwde Queen het koor in Bohemian Rhapsody?",
       "answer": 180,
       "unit": "zangopnames (overdubs)",
       "category": "Muziek",
@@ -593,18 +615,31 @@
           "op": "2026-12-17",
           "reden": "De bekende koorzang krijgt een verrassende schaal als je hoort hoeveel lagen Queen opnam."
         },
-        "aanpassing": "Het opnameproces en de band in beide talen benoemd.",
+        "aanpassing": "uitgelegd wat de opnames zijn",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Een van de topvoorbeelden.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Duidelijker: het koor bestaat uit losse opnames van hun eigen stemmen.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "geen idee wat dit is",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "geen idee wat dit is",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T10:44:20Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel zangopnames zijn over elkaar gelegd in Bohemian Rhapsody?",
-        "en": "How many vocal overdubs are in Queen's Bohemian Rhapsody?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoeveel zangopnames legde Queen over elkaar in Bohemian Rhapsody?",
+        "en": "How many vocal tracks did Queen layer in Bohemian Rhapsody?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       },
       "vorige_vraag_2": {
         "en": "How many separate vocal recordings were layered to create the choir effect in Queen's Bohemian Rhapsody?",
@@ -978,8 +1013,8 @@
     },
     {
       "id": "peanuts-strips",
-      "question_en": "How many Peanuts comic strips did Charles M. Schulz draw between 1950 and 2000?",
-      "question_nl": "Hoeveel Peanuts-stripjes tekende Charles M. Schulz tussen 1950 en 2000?",
+      "question_en": "How many Peanuts strips with Snoopy were published in total?",
+      "question_nl": "Hoeveel Peanuts-strips met Snoopy verschenen er in totaal?",
       "answer": 17897,
       "unit": "stripjes",
       "category": "Boeken",
@@ -1009,15 +1044,31 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Groot getal, maar je kunt redeneren: 50 jaar, elke dag één.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Eens: Schulz kent niemand, Snoopy wel. Naam weg, Snoopy erin.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ja maar niemand kent deze gast toch?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "ja maar niemand kent deze gast toch?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "aanpassing": "Schulz weg, Snoopy erin"
       },
       "vorige_vraag": {
-        "en": "How many Peanuts comic strips did Charles M. Schulz draw?",
-        "nl": "Hoeveel Peanuts-stripjes tekende Charles M. Schulz?",
-        "herschreven_op": "2026-12-13"
-      }
+        "nl": "Hoeveel Peanuts-stripjes tekende Charles M. Schulz tussen 1950 en 2000?",
+        "en": "How many Peanuts comic strips did Charles M. Schulz draw between 1950 and 2000?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
+      },
+      "explanation_nl": "Charles M. Schulz tekende ze bijna 50 jaar lang helemaal zelf, van 1950 tot 2000.",
+      "explanation_en": "Charles M. Schulz drew them all himself for almost 50 years, from 1950 to 2000."
     },
     {
       "id": "christie-detective-novels",
@@ -1105,7 +1156,7 @@
       "explanation_en": "Editor Bennett Cerf bet $50 that Seuss could not write an engaging book with only 50 different words.",
       "explanation_nl": "Uitgever Bennett Cerf wedde om $50 dat Seuss geen boeiend boek kon schrijven met maar 50 verschillende woorden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "using a vocabulary of only 50 distinct words; the book was written using only 50 distinct words",
         "bron_geopend": true,
         "plezier": 5,
@@ -1129,7 +1180,18 @@
           "oordeel": "goed",
           "tekst": "Mooi verhaal: een weddenschap.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel verschillende woorden telt Green Eggs and Ham van Dr. Seuss?",
@@ -1772,8 +1834,8 @@
     },
     {
       "id": "harry-potter-first-print-run",
-      "question_en": "What was the first print run of Harry Potter and the Philosopher's Stone?",
-      "question_nl": "Hoe groot was de eerste oplage van Harry Potter and the Philosopher's Stone?",
+      "question_en": "How many copies of the first Harry Potter book were printed the very first time?",
+      "question_nl": "Hoeveel exemplaren van het eerste Harry Potter-boek werden er de allereerste keer gedrukt?",
       "answer": 500,
       "unit": "exemplaren",
       "category": "Boeken",
@@ -1805,14 +1867,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Een van de topvoorbeelden.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Duidelijker: hoeveel boeken er de allereerste keer gedrukt werden.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wat bedeole j hiermee",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "wat bedeole j hiermee",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "aanpassing": "'oplage' uitgelegd"
       },
       "vorige_vraag": {
-        "en": "How many copies were in the first print run of Harry Potter and the Philosopher's Stone (1997)?",
-        "nl": "Hoeveel exemplaren telde de eerste oplage van Harry Potter and the Philosopher's Stone (1997)?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe groot was de eerste oplage van Harry Potter and the Philosopher's Stone?",
+        "en": "What was the first print run of Harry Potter and the Philosopher's Stone?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       }
     },
     {

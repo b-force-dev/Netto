@@ -538,10 +538,10 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "digital camera at Kodak in 1975",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -567,7 +567,18 @@
           "oordeel": "goed",
           "tekst": "Jaartal, maar verrassend vroeg.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Steven Sasson bouwde de zelfstandige digitale camera in 1975 bij Kodak. (en.wikipedia.org)",
       "explanation_en": "Steven Sasson built the self-contained digital camera at Kodak in 1975. (en.wikipedia.org)",

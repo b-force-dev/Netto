@@ -1133,8 +1133,8 @@
     },
     {
       "id": "australia-31",
-      "question_en": "How many goals did Australia score in the biggest win in men's international football?",
-      "question_nl": "Hoeveel doelpunten maakte Australië bij de grootste zege ooit in een mannenvoetbalinterland?",
+      "question_en": "How many goals did Australia score in the biggest international win ever?",
+      "question_nl": "Hoeveel goals maakte Australië bij de grootste interlandzege ooit?",
       "answer": 31,
       "unit": "doelpunten",
       "category": "Sport",
@@ -1158,24 +1158,36 @@
           "reden_b": "Zo?n monsterscore vertel ik meteen verder."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
+        "aanpassing": "korter",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Vanuit een gewone voetbaluitslag kom je nooit zomaar op 31 goals."
         },
-        "aangepast_op": "2026-12-17",
+        "aangepast_op": "2026-12-18T10:44:20Z",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Sterk record.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Korter.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ik weet niet beetje lange zin wel leuk opzich",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "ik weet niet beetje lange zin wel leuk opzich",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
-        "nl": "Hoeveel goals maakte Australië bij de grootste zege ooit in een mannenvoetbalinterland?",
+        "nl": "Hoeveel doelpunten maakte Australië bij de grootste zege ooit in een mannenvoetbalinterland?",
         "en": "How many goals did Australia score in the biggest win in men's international football?",
-        "herschreven_op": "2026-12-17"
+        "herschreven_op": "2026-12-18T10:44:20Z"
       },
       "vorige_vraag_2": {
         "nl": "Hoeveel doelpunten maakte Australië in de grootste interlandzege ooit?",
@@ -1983,7 +1995,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "It ran from 1 to 19 July in six stages over 2,428 km (1,509 mi)",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina (drie keer). Voorstelbaar en de schaal is onzeker. De drie vragen over de Tour van 1903 komen van dezelfde pagina: niet samen plannen.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -2004,7 +2016,18 @@
           "oordeel": "goed",
           "tekst": "Goed te schatten.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer waren de zes etappes van de eerste Tour de France samen?",
@@ -2275,7 +2298,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Invented in 1891 by Canadian-American gym teacher James Naismith in Springfield, Massachusetts\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Invented in 1891 by Canadian-American gym teacher James Naismith in Springfield, Massachusetts",
         "bron_geopend": true,
         "plezier": 4,
@@ -2301,7 +2324,18 @@
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
         },
-        "twijfel": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel."
+        "twijfel": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "In what year did James Naismith invent basketball?",

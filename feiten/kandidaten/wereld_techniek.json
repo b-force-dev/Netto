@@ -381,9 +381,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Mooi beeld, past bij je Eiffeltorenfavorieten.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Ik vind hem goed: veel mensen zagen de fonkelende Eiffeltoren, in het echt of op foto. Je kunt schatten: een toren van 300 meter vol lampjes. Getal klopt (Wikipedia, site van de toren).",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ja im not sure",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "ja im not sure",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       }
     },
     {
@@ -510,7 +522,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "the palace has 2,143 windows, 1,252 chimneys, and 67 staircases",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina. Zelfde zin als de ramen en de trappen: niet samen plannen.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -530,7 +542,18 @@
           "oordeel": "goed",
           "tekst": "Past bij de ramen van Versailles.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {

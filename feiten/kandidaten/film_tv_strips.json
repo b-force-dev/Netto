@@ -735,7 +735,7 @@
       "explanation_en": "Tom Hanks became the first actor since Spencer Tracy to win two consecutive Academy Awards for Best Actor, after Philadelphia the year before.",
       "explanation_nl": "Tom Hanks was de eerste acteur sinds Spencer Tracy die twee jaar achter elkaar de Oscar voor beste acteur won, na Philadelphia het jaar ervoor.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "won six Academy Awards: Best Picture, Best Director, Best Actor for Hanks, Best Adapted Screenplay, Best Visual Effects, and Best Film Editing",
         "bron_geopend": true,
         "plezier": 4,
@@ -753,7 +753,18 @@
           "oordeel": "afkeuren",
           "tekst": "Te bekend of te klein getal, weinig te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

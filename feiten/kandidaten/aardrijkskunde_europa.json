@@ -52,7 +52,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Founded in the 5th century and spread over 118 small islands, Venice became a major maritime power in the 10th century.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "",
         "gekeurd_op": "2026-12-14",
         "speler": {
@@ -72,7 +72,18 @@
           "oordeel": "goed",
           "tekst": "Bekende stad, verrassend getal.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {

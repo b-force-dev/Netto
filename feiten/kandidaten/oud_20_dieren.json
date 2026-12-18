@@ -393,7 +393,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "150 to 190 cm",
         "bron_geopend": true,
         "plezier": 4,
@@ -419,7 +419,18 @@
           "oordeel": "afkeuren",
           "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "uitleg_of_foto": true,
       "explanation_nl": "De grootste emoes bereiken een hoogte van 190 cm. (en.wikipedia.org)",

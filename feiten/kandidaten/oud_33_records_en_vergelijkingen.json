@@ -224,10 +224,10 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "123 cm",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Een huiskat is een goed ijkpunt, maar de staart telt ook mee.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://www.guinnessworldrecords.com/world-records/108492-longest-domestic-cat-ever",
@@ -255,7 +255,18 @@
           "oordeel": "goed",
           "tekst": "Goed record om te schatten.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De kat Stewie mat 123 centimeter, langer dan een meter. (Guinness World Records)",
       "explanation_en": "Stewie the cat measured 123 cm, well over a metre. (Guinness World Records)",
@@ -995,7 +1006,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "9 hr 38 min 47 sec",
         "bron_geopend": true,
         "plezier": 4,
@@ -1018,7 +1029,18 @@
           "door": "Claude",
           "op": "2026-12-18",
           "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Josef Šálek hield het 9 uur, 38 minuten en 47 seconden vol, afgerond 579 minuten. (Guinness World Records)",
       "explanation_en": "Josef Šálek held the plank for 9 hours, 38 minutes and 47 seconds, or 579 minutes to the nearest minute. (Guinness World Records)"

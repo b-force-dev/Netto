@@ -696,7 +696,7 @@
     "explanation_en": "The highest authenticated rate of egg-laying is 371 eggs in 364 days; hens of some breeds lay over 300 eggs a year.",
     "explanation_nl": "Het hoogste bevestigde aantal is 371 eieren in 364 dagen; kippen van sommige rassen leggen ruim 300 eieren per jaar.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "goedgekeurd",
       "brongetal": "371 eggs in 364 days",
       "bron_geopend": true,
       "plezier": 5,
@@ -726,7 +726,18 @@
         "oordeel": "goed",
         "tekst": "Klopt (Guinness, 1979). Er staat nog geen bronzin bij.",
         "op": "2026-12-18T07:30:00Z"
-      }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 5
+      },
+      "eigenaar": {
+        "oordeel": "fantastisch",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "klaar"
+      },
+      "definitief": true
     },
     "vorige_vraag": {
       "nl": "Hoeveel eieren legde de recordkip in 364 dagen?",
@@ -821,8 +832,8 @@
   },
   {
     "id": "eld-024",
-    "question_en": "How far did a bar-tailed godwit fly non-stop from Alaska to Tasmania?",
-    "question_nl": "Hoe ver vloog een rosse grutto non-stop van Alaska naar Tasmanië?",
+    "question_en": "How far has a bird ever flown without landing once?",
+    "question_nl": "Hoe ver vloog een vogel ooit zonder één keer te landen?",
     "answer": 13560,
     "unit": "km",
     "category": "animals_pets",
@@ -852,15 +863,31 @@
       "claude_mening": {
         "eens": true,
         "oordeel": "goed",
-        "tekst": "Klopt (vogel B6, 2022). Er staat nog geen bronzin bij.",
-        "op": "2026-12-18T07:30:00Z"
-      }
+        "tekst": "Het kan echt: 11 dagen vliegen zonder landen, dat is juist de verrassing. Nu als record gevraagd, de grutto staat in de uitleg.",
+        "op": "2026-12-18T10:44:20Z",
+        "voor": {
+          "oordeel": "opmerking",
+          "opmerking": "beetje random maar kan wel leuk zijn maar non stop dat kan toch niet of",
+          "labels": []
+        }
+      },
+      "eigenaar": {
+        "oordeel": "opmerking",
+        "opmerking": "beetje random maar kan wel leuk zijn maar non stop dat kan toch niet of",
+        "op": "2026-12-18",
+        "stap": "fix"
+      },
+      "definitief": false,
+      "aangepast_op": "2026-12-18T10:44:20Z",
+      "aanpassing": "vraag naar het record; grutto in de uitleg"
     },
     "vorige_vraag": {
-      "en": "How far, in kilometres, did a satellite-tagged bar-tailed godwit fly non-stop from Alaska to Tasmania (record non-stop distance for a bird)?",
-      "nl": "Hoeveel kilometer vloog een gezenderde rosse grutto non-stop van Alaska naar Tasmanië (record voor een vogel zonder landing)?",
-      "herschreven_op": "2026-12-13"
-    }
+      "nl": "Hoe ver vloog een rosse grutto non-stop van Alaska naar Tasmanië?",
+      "en": "How far did a bar-tailed godwit fly non-stop from Alaska to Tasmania?",
+      "herschreven_op": "2026-12-18T10:44:20Z"
+    },
+    "explanation_nl": "Een rosse grutto vloog in 2022 in 11 dagen van Alaska naar Tasmanië, zonder één keer te landen.",
+    "explanation_en": "A bar-tailed godwit flew from Alaska to Tasmania in 11 days in 2022, without landing once."
   },
   {
     "id": "eld-025",

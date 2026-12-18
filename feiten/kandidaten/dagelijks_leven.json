@@ -1034,7 +1034,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"the persona's true love sends them a total of 364 items by the twelfth day\" (als elke herhaling meetelt).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the persona's true love sends them a total of 364 items by the twelfth day",
         "bron_geopend": true,
         "plezier": 5,
@@ -1060,7 +1060,18 @@
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
         },
-        "twijfel": "Dit is een rekensom (1+3+6+...), geen schatting. Wie gaat rekenen, weet het precies."
+        "twijfel": "Dit is een rekensom (1+3+6+...), geen schatting. Wie gaat rekenen, weet het precies.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_en": "Every day all earlier gifts are repeated: 1 + 3 + 6 + ... + 78 = 364.",
       "explanation_nl": "Elke dag komen alle eerdere cadeaus opnieuw: 1 + 3 + 6 + ... + 78 = 364.",

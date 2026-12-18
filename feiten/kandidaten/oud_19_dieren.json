@@ -206,7 +206,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "sleeping as much as 20 hours each day",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -229,7 +229,18 @@
           "op": "2026-12-17",
           "reden": "Je kunt uit een etmaal afleiden hoe weinig tijd een koala wakker is."
         },
-        "aangepast_op": "2026-12-18T07:34:00Z"
+        "aangepast_op": "2026-12-18T07:34:00Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Een koala slaapt 18 tot 22 uur per dag, meestal zo'n 20 uur. Zijn voedsel, eucalyptusbladeren, levert weinig energie op, dus hij spaart die door veel te slapen.",
       "explanation_en": "A koala sleeps 18 to 22 hours a day, usually around 20. Its food, eucalyptus leaves, provides little energy, so it saves energy by sleeping a lot.",
@@ -665,11 +676,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "goed toch of zin formuliering?3",
-          "op": "2026-12-17",
-          "stap": "fix"
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -833,10 +844,10 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "beat up to 80 times per second",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -853,10 +864,26 @@
         "plezier_voor_spelers": 4,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "oordeel": "twijfel",
+          "tekst": "Uitgezocht: 80 per seconde geven de meeste bronnen (Wikipedia, National Geographic). Maar Guinness noemt 90 als gewoon en tot 200 bij een baltsduik. 'Kan maken' is dus niet eenduidig. Als je hem houdt: liever 'Hoe vaak per seconde slaat een kleine kolibrie met zijn vleugels als hij stil in de lucht hangt?'",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: deze ivnd ik leuk, kan jij dit onderzoeken?",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: deze ivnd ik leuk, kan jij dit onderzoeken?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "explanation_nl": "Kolibries kunnen in de vlucht tot 80 vleugelslagen per seconde maken. (en.wikipedia.org)",
       "explanation_en": "Hummingbirds can beat their wings up to 80 times per second. (en.wikipedia.org)"

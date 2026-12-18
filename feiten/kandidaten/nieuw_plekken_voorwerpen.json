@@ -43,7 +43,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Index finger 8'0\" 2.44m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "244 cm staat letterlijk in de NPS-tabel (2.44m). Vraag kort en metrisch. Bekend beeld, wauw-getal.",
         "gekeurd_op": "2026-12-17",
         "aanpassing": "De eenheid staat al bij het antwoord.",
@@ -51,7 +51,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Je kunt de verhoudingen van je eigen hand gebruiken om te schatten."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter lang is de wijsvinger van het Vrijheidsbeeld?",
@@ -112,6 +123,28 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De beroemde zaal laat je het aantal spiegels voor je zien."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "bekend genoeg?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja: de Spiegelzaal is de bekendste zaal van Versailles (daar werd het Verdrag van Versailles getekend). Je ziet hem voor je en kunt schatten.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "bekend genoeg?",
+            "labels": []
+          }
         }
       }
     },
@@ -479,14 +512,25 @@
         "oordeel": "goedgekeurd",
         "brongetal": "reduced to 350 individual pieces and packed in 214 crates",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "214 staat letterlijk op statueofliberty.org. Bekend beeld met een mooi verhaal.",
         "gekeurd_op": "2026-12-17",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De reis van zo’n groot beeld in losse kisten roept meteen een beeld op."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {

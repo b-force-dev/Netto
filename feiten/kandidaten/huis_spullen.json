@@ -54,7 +54,7 @@
     "explanation_en": "Dyson's US spec sheet for the HD07 lists a motor speed of 110,000 rpm.",
     "explanation_nl": "Het Amerikaanse specificatieblad van Dyson noemt voor de HD07 een toerental van 110.000 per minuut.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "Speed: 110,000 rpm",
       "bron_geopend": true,
       "plezier": 5,
@@ -85,7 +85,18 @@
         "ingetrokken_door": "Claude",
         "ingetrokken_op": "2026-12-18"
       },
-      "twijfel": "Een getal uit een reclame van Dyson. Er staat geen bronzin bij en het verrast weinig."
+      "twijfel": "Een getal uit een reclame van Dyson. Er staat geen bronzin bij en het verrast weinig.",
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 5
+      },
+      "eigenaar": {
+        "oordeel": "afgekeurd",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "af"
+      },
+      "definitief": false
     },
     "vorige_vraag": {
       "nl": "Hoeveel toeren per minuut draait een Dyson Supersonic-haardroger?",
@@ -277,8 +288,8 @@
   },
   {
     "id": "hs-007",
-    "question_en": "What did the first Apple Macintosh cost at its 1984 US launch?",
-    "question_nl": "Wat kostte de eerste Apple Macintosh in de VS in 1984?",
+    "question_en": "What did Apple's first Mac cost in 1984?",
+    "question_nl": "Wat kostte de eerste Mac van Apple in 1984?",
     "answer": 2495,
     "unit": "US dollars",
     "category": "shops and products (price with year)",
@@ -308,14 +319,28 @@
       "claude_mening": {
         "eens": true,
         "oordeel": "goed",
-        "tekst": "Leuk voor de vergelijking met nu.",
-        "op": "2026-12-18T07:30:00Z"
-      }
+        "tekst": "'Mac' kent iedereen; zo is een stippellijn niet nodig.",
+        "op": "2026-12-18T10:44:20Z",
+        "voor": {
+          "oordeel": "opmerking",
+          "opmerking": "wat is apple macintosh stippellijn of?",
+          "labels": []
+        }
+      },
+      "eigenaar": {
+        "oordeel": "opmerking",
+        "opmerking": "wat is apple macintosh stippellijn of?",
+        "op": "2026-12-18",
+        "stap": "fix"
+      },
+      "definitief": false,
+      "aangepast_op": "2026-12-18T10:44:20Z",
+      "aanpassing": "'Apple Macintosh in de VS' wordt 'Mac van Apple'"
     },
     "vorige_vraag": {
-      "en": "What was the suggested US retail price of the first Apple Macintosh at its launch in January 1984, in US dollars?",
-      "nl": "Wat was de adviesprijs in de VS van de eerste Apple Macintosh bij de introductie in januari 1984, in Amerikaanse dollars?",
-      "herschreven_op": "2026-12-13"
+      "nl": "Wat kostte de eerste Apple Macintosh in de VS in 1984?",
+      "en": "What did the first Apple Macintosh cost at its 1984 US launch?",
+      "herschreven_op": "2026-12-18T10:44:20Z"
     }
   },
   {
@@ -731,11 +756,11 @@
       },
       "eigenaar": {
         "oordeel": "fantastisch",
-        "opmerking": "Niet hvl water? Zonder zoet",
-        "op": "2026-12-17",
-        "stap": "fix"
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "klaar"
       },
-      "definitief": false,
+      "definitief": true,
       "claude_mening": {
         "eens": true,
         "oordeel": "goed",

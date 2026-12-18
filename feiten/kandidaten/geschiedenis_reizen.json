@@ -540,8 +540,8 @@
     },
     {
       "id": "brooklyn-bridge-elephants",
-      "question_en": "How many elephants did circus owner P. T. Barnum parade over the Brooklyn Bridge in 1884?",
-      "question_nl": "Hoeveel olifanten liet circusbaas P.T. Barnum in 1884 over de Brooklyn Bridge lopen?",
+      "question_en": "How many circus elephants walked across the Brooklyn Bridge in 1884?",
+      "question_nl": "Hoeveel circusolifanten liepen in 1884 over de Brooklyn Bridge?",
       "answer": 21,
       "unit": "olifanten",
       "category": "Geschiedenis",
@@ -579,9 +579,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Een van de topvoorbeelden.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Barnum weg, kort gehouden. Het waarom (laten zien dat de brug stevig was) staat in de uitleg.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "idkk misschien meer context maar wel juist zin kort houden like pt barnum zegt niemand iets",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "idkk misschien meer context maar wel juist zin kort houden like pt barnum zegt niemand iets",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "aanpassing": "Barnum weg, korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel olifanten liet circusbaas P.T. Barnum in 1884 over de Brooklyn Bridge lopen?",
+        "en": "How many elephants did circus owner P. T. Barnum parade over the Brooklyn Bridge in 1884?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       }
     },
     {
@@ -613,6 +632,24 @@
           "door": "Claude",
           "op": "2026-12-18",
           "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "wat random",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eens, random: een weg die niemand kent.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wat random",
+            "labels": []
+          }
         }
       }
     },
@@ -651,7 +688,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Brasília was built in 41 months, and was officially inaugurated in 21 April 1960",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina (één keer). Een hele hoofdstad bouwen is voorstelbaar, en de bouwtijd is lastig te raden.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -672,7 +709,18 @@
           "oordeel": "goed",
           "tekst": "Verrassend snel, goed te schatten.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel maanden duurde het om de Braziliaanse hoofdstad Brasília te bouwen?",
@@ -904,8 +952,8 @@
     },
     {
       "id": "magellan-voyage-survivors",
-      "question_en": "How many men from Magellan's five ships of 1519 completed the voyage round the world?",
-      "question_nl": "Hoeveel mannen van Magellans vijf schepen uit 1519 voltooiden de reis om de wereld?",
+      "question_en": "How many of Magellan's 270 men completed the voyage round the world?",
+      "question_nl": "Hoeveel van de 270 mannen van Magellan maakten de reis om de wereld af?",
       "answer": 18,
       "unit": "mannen",
       "category": "Ontdekkingsreizen",
@@ -942,14 +990,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Sterk verhaal in één getal.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Met de 270 erbij heb je een aanknopingspunt; het kleine aantal is de verrassing.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "not sure",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "not sure",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "aanpassing": "270 als aanknopingspunt; vijf schepen en 1519 weg"
       },
       "vorige_vraag": {
-        "en": "Five ships left Spain with Magellan in 1519 to sail round the world. How many men completed the voyage?",
-        "nl": "Vijf schepen vertrokken in 1519 met Magellan uit Spanje om de wereld rond te varen. Hoeveel mannen voltooiden de reis?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel mannen van Magellans vijf schepen uit 1519 voltooiden de reis om de wereld?",
+        "en": "How many men from Magellan's five ships of 1519 completed the voyage round the world?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       }
     },
     {
@@ -1711,6 +1773,24 @@
           "door": "Claude",
           "op": "2026-12-18",
           "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "klopt dit?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja: Wikipedia en de brugbeheerder noemen allebei zes miljoen. Het is een rond getal, maar zo staat het overal.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "klopt dit?",
+            "labels": []
+          }
         }
       }
     },

@@ -138,8 +138,8 @@
     },
     {
       "id": "ruimte-sputnik-diameter",
-      "question_en": "What was the diameter of the Sputnik 1 satellite?",
-      "question_nl": "Wat was de diameter van de satelliet Spoetnik 1?",
+      "question_en": "How wide was Sputnik 1, the very first satellite?",
+      "question_nl": "Hoe breed was Spoetnik 1, de allereerste satelliet?",
       "answer": 58,
       "unit": "cm",
       "category": "Satellieten",
@@ -163,7 +163,7 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "'de allereerste satelliet' toegevoegd",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
@@ -172,15 +172,34 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Verrassend klein.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Eens: nu staat erin wat Spoetnik 1 is.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "nu zegt het niks wat is spoetnik 1",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "nu zegt het niks wat is spoetnik 1",
+          "op": "2026-12-18",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T10:44:20Z"
       },
       "vorige_vraag": {
-        "nl": "Wat was de diameter van de satelliet Sputnik 1, in centimeter?",
-        "en": "What was the diameter of the Sputnik 1 satellite, in centimetres?",
-        "herschreven_op": "2026-12-17"
-      }
+        "nl": "Wat was de diameter van de satelliet Spoetnik 1?",
+        "en": "What was the diameter of the Sputnik 1 satellite?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "ruimte-sputnik-banen",
@@ -781,7 +800,18 @@
           "oordeel": "afkeuren",
           "tekst": "Te bekend of te klein getal, weinig te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel minuten doet de Hubble-ruimtetelescoop over één baan om de Aarde?",

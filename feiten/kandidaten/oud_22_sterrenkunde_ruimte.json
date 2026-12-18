@@ -121,7 +121,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Rotatietijd 243 aardse dagen",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -139,12 +139,12 @@
         },
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "niet een volledige dag op venus of een dag op venus?",
-          "op": "2026-12-17",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -155,6 +155,10 @@
             "opmerking": "niet een volledige dag op venus of een dag op venus?",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "explanation_nl": "Eén draai duurt 243 aardse dagen, langer dan een Venusjaar. (nl.wikipedia.org)",

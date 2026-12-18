@@ -151,15 +151,33 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Past bij de Kaspische Zee en de Dode Zee, die je goed vond.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Stippellijn toegevoegd bij 'Baikalmeer': groot langgerekt meer in Siberië (zonder hint naar de diepte).",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep is het Baikalmeer op het diepste punt?",
         "en": "How many metres deep is Lake Baikal at its deepest point?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "norwegian_trench_max_depth",

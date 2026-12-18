@@ -993,8 +993,8 @@
     },
     {
       "id": "wind_gust",
-      "question_en": "How fast was the strongest wind gust ever recorded outside a tornado?",
-      "question_nl": "Hoe snel was de sterkste windstoot ooit gemeten buiten een tornado?",
+      "question_en": "What was the strongest wind gust ever recorded by an anemometer?",
+      "question_nl": "Wat was de hardste windstoot ooit op een windmeter?",
       "answer": 408,
       "unit": "kilometer per uur",
       "category": "weer",
@@ -1021,7 +1021,7 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 5,
-        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "aanpassing": "korter; 'buiten een tornado' wordt 'op een windmeter'",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
@@ -1030,14 +1030,32 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Klopt (Barrow Island, 1996). Er staat nog geen bronzin bij.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Korter. 'Op een windmeter' houdt tornado's (gemeten met radar) erbuiten.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T10:44:20Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel kilometer per uur was de sterkste windstoot ooit gemeten buiten een tornado?",
-        "en": "How many kilometers per hour was the strongest wind gust ever measured outside a tornado?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe snel was de sterkste windstoot ooit gemeten buiten een tornado?",
+        "en": "How fast was the strongest wind gust ever recorded outside a tornado?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       }
     },
     {
@@ -1159,11 +1177,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "is het duidelijken hoe het meten hier werkt?",
-          "op": "2026-12-17",
-          "stap": "fix"
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1402,7 +1420,7 @@
       "explanation_en": "A chinook wind raised the temperature from −4 °F to 45 °F: 49 °F, or 27 °C, in two minutes.",
       "explanation_nl": "Een warme valwind bracht de temperatuur van −20 naar 7 graden Celsius: 27 graden in twee minuten.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The 49 °F or 27 °C rise in two minutes",
         "bron_geopend": true,
         "plezier": 5,
@@ -1433,7 +1451,18 @@
           "reden": "Een temperatuurstijging van een heel seizoen in twee minuten verrast.",
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel graden steeg de temperatuur in twee minuten in Spearfish in 1943?",
@@ -2289,11 +2318,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-17",
-          "stap": "fix"
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

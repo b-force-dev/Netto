@@ -659,8 +659,8 @@
     },
     {
       "id": "n50-pullups-24h",
-      "question_en": "How many pull-ups did a Mexican athlete do in 24 hours for a world record?",
-      "question_nl": "Hoeveel pull-ups deed een Mexicaanse sporter in 24 uur voor een wereldrecord?",
+      "question_en": "What is the world record for pull-ups in 24 hours?",
+      "question_nl": "Wat is het wereldrecord pull-ups in 24 uur?",
       "answer": 12345,
       "unit": "pull-ups",
       "category": "Records",
@@ -670,8 +670,8 @@
       "checked_on": "2026-12-12",
       "news_date": "2026-12-11",
       "evidence_nl": "Guinness-nieuws (12 feb 2026): Zapata nam het record over van Lennert Schots 'this 31 January'. Guinness-jaaroverzicht (11 dec 2026): 'managed 12,345 pull ups in 24 hours'.",
-      "explanation_en": "Enrique Zapata managed 12,345 pull-ups in 24 hours.",
-      "explanation_nl": "Enrique Zapata deed 12.345 pull-ups in 24 uur.",
+      "explanation_en": "Mexican athlete Enrique Zapata did 12,345 in 24 hours in January 2026.",
+      "explanation_nl": "De Mexicaan Enrique Zapata deed er in januari 2026 12.345 in 24 uur.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "after finishing an insane amount of 12,345 pull ups in just one day.",
@@ -693,15 +693,10 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "De naam doet er niet toe, dus die is eruit; zo blijft het een record van 'een Mexicaanse sporter'.",
-          "op": "2026-12-17T14:10:09Z",
-          "voor": {
-            "oordeel": "goed",
-            "opmerking": "goeie vraag alelen ken ik enrique zapata niet",
-            "labels": []
-          }
+          "tekst": "Op jouw verzoek herschreven: de vraag gaat nu over het record, de naam staat in de uitleg.",
+          "op": "2026-12-18T10:45:17Z"
         },
-        "aangepast_op": "2026-12-17T14:06:34Z",
+        "aangepast_op": "2026-12-18T10:45:17Z",
         "aanpassing": "naam Enrique Zapata vervangen door 'een Mexicaanse sporter'",
         "speler": {
           "a": 5,
@@ -711,6 +706,11 @@
         }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel pull-ups deed een Mexicaanse sporter in 24 uur voor een wereldrecord?",
+        "en": "How many pull-ups did a Mexican athlete do in 24 hours for a world record?",
+        "herschreven_op": "2026-12-18T10:45:17Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel pull-ups deed Enrique Zapata uit Mexico in 24 uur voor een wereldrecord?",
         "en": "How many pull-ups did Enrique Zapata of Mexico do in 24 hours for a world record?",
         "herschreven_op": "2026-12-17T14:06:34Z"

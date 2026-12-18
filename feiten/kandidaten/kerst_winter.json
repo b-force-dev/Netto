@@ -214,7 +214,7 @@
       "explanation_en": "Olympia was built in Bethel, Maine, in 2008; 37.21 metres equals 3,721 centimetres.",
       "explanation_nl": "Olympia werd in 2008 gebouwd in Bethel (Maine); 37,21 meter is 3.721 centimeter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The snowwoman stood 122 feet 1 inch (37.21 m) in height, and was named Olympia in honor of Olympia Snowe, a U.S. Senator representing the state of Maine.",
         "bron_geopend": true,
         "plezier": 5,
@@ -242,7 +242,18 @@
           "reden": "De hoogte van een zelfgemaakte sneeuwpop geeft een verrassend contrast.",
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter hoog was de record-sneeuwvrouw Olympia in Bethel?",
@@ -326,7 +337,13 @@
           "op": "2026-12-17",
           "stap": "klaar"
         },
-        "definitief": true
+        "definitief": true,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Op jouw verzoek (18-12): weg. Willekeurig maakrecord zonder aanknopingspunt.",
+          "op": "2026-12-18T10:45:17Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel mensen deden mee aan het record-sneeuwballengevecht in Saskatoon?",
@@ -499,7 +516,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The tree is 650 metres (2,130 ft) high and 350 m wide at its base and consists of 3000 multi-coloured lights and 8.5 kilometres of electrical cable, placed all the way up the slopes of Monte Ingino, which towers above the city.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "650 meter staat exact in de bron. Verrassend: de 'boom' is een verlichte berghelling.",
         "gekeurd_op": "2026-12-16",
         "uitleg_of_foto": true,
@@ -524,7 +541,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekende plek: een lichtjesboom op een berg kan 50 of 1000 meter zijn, niets om op te schatten.",
           "op": "2026-12-18T10:29:21Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "wat is hier bijzonder aan want monte ingino bij gubbio zegt dus ech thelemaal niks",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is de reuzenkerstboom op de Monte Ingino bij Gubbio?",
@@ -820,9 +848,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Jaartal, maar heel verrassend: pas in 2021.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Dat je geen idee hebt is hier juist het leuke: iedereen denkt aan 1984, maar het werd pas in 2021 nummer 1.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "geen idee",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "geen idee",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       }
     },
     {

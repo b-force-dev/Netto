@@ -233,7 +233,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The most ice cream scoops balanced on a cone is 132",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Getal en hoorntje van 7,3 cm in de bron. Bekend ding, 132 is een echte wauw.",
         "gekeurd_op": "2026-12-17",
         "voorgedragen": null,
@@ -249,7 +249,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
           "op": "2026-12-18T10:29:21Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -394,7 +405,7 @@
       "explanation_en": "It was the third time Poland’s Jakub Bochenek had broken this record.",
       "explanation_nl": "De Pool Jakub Bochenek vestigde dit record al voor de derde keer.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The most people inside a soap bubble is 417",
         "bron_geopend": true,
         "plezier": 5,
@@ -406,9 +417,9 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "fantastisch",
+          "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-17",
+          "op": "2026-12-18",
           "stap": "herkeur"
         },
         "definitief": false,

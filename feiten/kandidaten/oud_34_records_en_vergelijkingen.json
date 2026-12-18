@@ -518,8 +518,8 @@
     },
     {
       "id": "oud-nr443",
-      "question_en": "How long was Zorba, an English Mastiff dog, from nose to tail?",
-      "question_nl": "Hoe lang was de hond Zorba, een Engelse mastiff, van neus tot staart?",
+      "question_en": "How long was the longest dog ever, from nose to tail?",
+      "question_nl": "Hoe lang was de langste hond ooit, van neus tot staart?",
       "answer": 250,
       "unit": "centimeter",
       "category": "Records en vergelijkingen",
@@ -539,10 +539,10 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "2.5 metres",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Een grote hond is bekend, maar van neus tot staart is hij verrassend lang.",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -558,20 +558,37 @@
           "reden_b": "Een hond van twee?nhalve meter vergeet ik niet."
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Het dier bij de rasnaam benoemd en de eenheid geschrapt.",
+        "aanpassing": "vraag naar het record in plaats van naar Zorba",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, de naam zei niks. Zorba is de langste hond ooit gemeten; nu vraagt de vraag naar het record.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: was dit bijzonder van wrm is dit een vraag?",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: was dit bijzonder van wrm is dit een vraag?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T10:44:20Z"
       },
-      "explanation_nl": "Zorba was 2,5 meter lang, oftewel 250 centimeter. (Wikipedia)",
-      "explanation_en": "Zorba measured 2.5 metres, or 250 centimetres. (Wikipedia)",
+      "explanation_nl": "Het was Zorba, een Engelse mastiff. Hij was 2,5 meter lang, oftewel 250 centimeter.",
+      "explanation_en": "It was Zorba, an English Mastiff. He measured 2.5 metres, or 250 centimetres.",
       "vorige_vraag": {
-        "nl": "Hoeveel centimeter lang was de Engelse mastiff Zorba van neus tot staart?",
-        "en": "How many centimetres long was Zorba the English Mastiff from nose to tail?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe lang was de hond Zorba, een Engelse mastiff, van neus tot staart?",
+        "en": "How long was Zorba, an English Mastiff dog, from nose to tail?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       }
     },
     {
@@ -645,7 +662,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "5300 metre(s)",
         "bron_geopend": true,
         "plezier": 5,
@@ -679,7 +696,18 @@
           "reden": "Een cake van meerdere kilometers is een beeld dat bijblijft.",
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "explanation_nl": "De bakkers in Kerala maakten een cake van 5.300 meter lang. (Guinness World Records)",
       "explanation_en": "Bakers in Kerala made a cake measuring 5,300 metres. (Guinness World Records)",
@@ -747,10 +775,10 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "668.6 kg",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Een puntzak is bekend, maar hoeveel friet kun je in één keer serveren?",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -779,7 +807,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
           "op": "2026-12-18T10:29:21Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "explanation_nl": "De portie friet in Boise woog 668,6 kilogram. (Guinness World Records)",
       "explanation_en": "The serving of fries in Boise weighed 668.6 kg. (Guinness World Records)"

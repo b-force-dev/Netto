@@ -59,7 +59,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "There were 308 goals scored in 104 matches, for an average of 2.96 goals per match.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Brongetal komt overeen met het antwoord; gebeurtenis of telling staat vast.",
         "gekeurd_op": "2026-12-13",
         "speler": {
@@ -74,7 +74,18 @@
           "oordeel": "afkeuren",
           "tekst": "Losse sportstatistiek.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -1124,7 +1135,7 @@
       "explanation_en": "He had set the record of 31 ascents a year earlier, in May 2025.",
       "explanation_nl": "Hij had een jaar eerder, in mei 2025, het record van 31 beklimmingen gezet.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Most recently, he scaled Everest for the 32nd time on 17 May 2026, breaking his own record set on 27 May 2025.",
         "bron_geopend": true,
         "plezier": 5,
@@ -1140,10 +1151,10 @@
         "aanpassing": "De bergbeklimmer en de berg duidelijker aangeduid.",
         "voorgedragen": null,
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Kan niet meeste ofzo dit is random man lijkt het geen houvast",
-          "op": "2026-12-17",
-          "stap": "fix"
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
         },
         "definitief": false,
         "claude_mening": {
@@ -1158,6 +1169,10 @@
           "reden": "Zelfs één beklimming is uitzonderlijk en hier gaat het om tientallen.",
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "vorige_vraag": {
@@ -1320,8 +1335,8 @@
     },
     {
       "id": "huajiang-height",
-      "question_en": "How high is the Huajiang Canyon Bridge deck above the gorge floor?",
-      "question_nl": "Hoe hoog is het brugdek van de Huajiang-kloofbrug boven de kloofbodem?",
+      "question_en": "How high above the gorge is the deck of the world's highest bridge?",
+      "question_nl": "Hoe hoog boven de kloof ligt het brugdek van de hoogste brug ter wereld?",
       "answer": 625,
       "unit": "m",
       "category": "Bouwwerken",
@@ -1329,8 +1344,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Huajiang_Grand_Canyon_Bridge",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"is the world's highest bridge, measuring 625 metres (2,051 ft) from the bridge deck to the bottom of the gorge.\"",
-      "explanation_en": "The bridge opened on 28 September 2025.",
-      "explanation_nl": "De brug ging open op 28 september 2025.",
+      "explanation_en": "It is the Huajiang Grand Canyon Bridge in China, which opened on 28 September 2025.",
+      "explanation_nl": "Het is de Huajiang-kloofbrug in China, die op 28 september 2025 openging.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "is the world's highest bridge, measuring 625 metres (2,051 ft) from the bridge deck to the bottom of the gorge.",
@@ -1351,15 +1366,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Houden met foto: het is sinds 2025 de hoogste brug ter wereld; met het beeld kun je goed schatten.",
-          "op": "2026-12-17T14:10:09Z",
-          "voor": {
-            "oordeel": "opmerking",
-            "opmerking": "ik ken hem niet maar met foto beetje",
-            "labels": [
-              "foto"
-            ]
-          }
+          "tekst": "Op jouw verzoek herschreven: de vraag gaat nu over het record, de naam staat in de uitleg.",
+          "op": "2026-12-18T10:45:17Z"
         },
         "speler": {
           "a": 4,
@@ -1370,19 +1378,25 @@
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 5
-        }
+        },
+        "aangepast_op": "2026-12-18T10:45:17Z"
       },
       "vorige_vraag": {
+        "nl": "Hoe hoog is het brugdek van de Huajiang-kloofbrug boven de kloofbodem?",
+        "en": "How high is the Huajiang Canyon Bridge deck above the gorge floor?",
+        "herschreven_op": "2026-12-18T10:45:17Z"
+      },
+      "vorige_vraag_2": {
         "en": "How many metres above the bottom of the gorge is the deck of the Huajiang Canyon Bridge in China, which opened in 2025?",
         "nl": "Hoeveel meter boven de bodem van de kloof ligt het brugdek van de Huajiang-kloofbrug in China, die in 2025 openging?",
         "herschreven_op": "2026-12-13"
       },
-      "vorige_vraag_2": {
+      "uitleg_of_foto": true,
+      "vorige_vraag_3": {
         "en": "How many metres above the gorge floor is the deck of the Huajiang Canyon Bridge in China?",
         "nl": "Hoeveel meter boven de bodem van de kloof ligt het brugdek van de Huajiang-kloofbrug in China?",
         "herschreven_op": "2026-12-13"
-      },
-      "uitleg_of_foto": true
+      }
     },
     {
       "id": "huajiang-span",
@@ -1723,8 +1737,8 @@
     },
     {
       "id": "cattelan-america",
-      "question_en": "How much did artist Maurizio Cattelan’s golden toilet ‘America’ sell for in 2025?",
-      "question_nl": "Voor hoeveel werd het gouden toilet ‘America’ van kunstenaar Maurizio Cattelan in 2025 verkocht?",
+      "question_en": "How many dollars did a golden toilet sell for at auction in 2025?",
+      "question_nl": "Voor hoeveel dollar werd een gouden wc in 2025 geveild?",
       "answer": 12100000,
       "unit": "dollar",
       "category": "Veilingen",
@@ -1732,8 +1746,8 @@
       "source_url": "https://www.sothebys.com/en/articles/the-new-york-sales-november-2025-breuer-results",
       "checked_on": "2026-12-12",
       "evidence_nl": "Sotheby's: \"America (2016), an 18-karat-gold, functioning toilet by Maurizio Cattelan, which sold for $12.1 million.\"",
-      "explanation_en": "The source gives the price as 12.1 million dollars, which is 12,100,000 dollars.",
-      "explanation_nl": "De bron noemt 12,1 miljoen dollar, dat is 12.100.000 dollar.",
+      "explanation_en": "It was 'America', a working toilet made of 18-carat gold by the Italian artist Maurizio Cattelan.",
+      "explanation_nl": "Het was 'America', een werkende wc van 18 karaat goud, gemaakt door de Italiaanse kunstenaar Maurizio Cattelan.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "America (2016), an 18-karat-gold, functioning toilet by Maurizio Cattelan, which sold for $12.1 million.",
@@ -1748,7 +1762,7 @@
           "reden_b": "Twaalf miljoen voor een wc vertel ik door."
         },
         "plezier_voor_spelers": 5,
-        "aanpassing": "De maker als kunstenaar aangeduid en de valuta weggelaten.",
+        "aanpassing": "korter; Cattelan en 'America' alleen in de uitleg",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
@@ -1757,14 +1771,27 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Leuk nieuwsfeit met een vast jaartal.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Korter, kunstenaar en naam weg. Met een foto van de gouden wc is hij het leukst.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "maar like misschien ja grappig met foto maar doe dan nog korter dnek ik toch",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "maar like misschien ja grappig met foto maar doe dan nog korter dnek ik toch",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T10:44:20Z"
       },
       "vorige_vraag": {
-        "nl": "Voor hoeveel dollar werd Cattelans gouden toilet 'America' in 2025 verkocht?",
-        "en": "How many dollars did Cattelan's golden toilet 'America' sell for in 2025?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Voor hoeveel werd het gouden toilet ‘America’ van kunstenaar Maurizio Cattelan in 2025 verkocht?",
+        "en": "How much did artist Maurizio Cattelan’s golden toilet ‘America’ sell for in 2025?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       },
       "vorige_vraag_2": {
         "en": "How many dollars did Cattelan's golden toilet 'America' fetch at Sotheby's in November 2025?",

@@ -413,10 +413,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Klein getal, maar je kunt het je voorstellen.",
-          "op": "2026-12-18T07:30:00Z"
-        }
-      }
+          "tekst": "Stippellijn toegevoegd bij 'Arc de Triomphe': grote triomfboog in Parijs, aan het eind van de Champs-Élysées.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "erasmusbrug-length",

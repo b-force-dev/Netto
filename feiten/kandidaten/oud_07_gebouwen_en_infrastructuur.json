@@ -620,8 +620,8 @@
     },
     {
       "id": "oud-nr246",
-      "question_en": "How many steps do you climb to the 86th floor of the Empire State Building?",
-      "question_nl": "Hoeveel traptreden beklim je naar de 86e verdieping van het Empire State Building?",
+      "question_en": "How many steps lead up to the observation deck of the Empire State Building?",
+      "question_nl": "Hoeveel treden telt de trap naar het uitzichtplatform van het Empire State Building?",
       "answer": 1576,
       "unit": "traptreden",
       "category": "Gebouwen en infrastructuur",
@@ -637,8 +637,8 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "De traploop naar de 86e verdieping telt 1.576 treden. (Wikipedia)",
-      "explanation_en": "The stair climb to the 86th floor covers 1,576 steps. (Wikipedia)",
+      "explanation_nl": "Het uitzichtplatform ligt op de 86e verdieping; daar eindigt ook de jaarlijkse traploop.",
+      "explanation_en": "The observation deck is on the 86th floor; it is also where the yearly stair race ends.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "1,576 steps",
@@ -662,9 +662,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Bekend gebouw, goed te schatten.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "De 86e is het uitzichtplatform (en de finish van de traploop). Nu staat dat erin.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wrm 86e verdieping?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "wrm 86e verdieping?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "aanpassing": "'86e verdieping' wordt 'uitzichtplatform'"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel traptreden beklim je naar de 86e verdieping van het Empire State Building?",
+        "en": "How many steps do you climb to the 86th floor of the Empire State Building?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       }
     },
     {
@@ -760,7 +779,7 @@
       "explanation_nl": "De bouw van de huidige Hagia Sophia duurde van 532 tot 537, zo'n vijf jaar. (Wikipedia)",
       "explanation_en": "The present Hagia Sophia was built from 532 to 537, a span of five years. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "five years after construction had begun",
         "bron_geopend": true,
         "plezier": 5,
@@ -789,13 +808,28 @@
           "oordeel": "goed",
           "tekst": "Verrassend snel voor zo'n gebouw.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel jaar duurde de bouw van de huidige Hagia Sophia in Istanbul?",
         "en": "How many years did it take to build the present Hagia Sophia in Istanbul?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr570",
