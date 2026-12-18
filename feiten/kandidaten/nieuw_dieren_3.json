@@ -16,7 +16,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The record for the longest whisker on a cat measured 19 cm (7.5 in) and belongs to Missi, a Maine coon who lives with her owner, Kaija Kyllönen.",
       "explanation_en": "The Finnish Maine Coon Missi’s full name was Fullmoon’s Miss American Pie.",
-      "explanation_nl": "De Finse Maine Coon Missi heette voluit Fullmoon’s Miss American Pie."
+      "explanation_nl": "De Finse Maine Coon Missi heette voluit Fullmoon’s Miss American Pie.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Missi, Maine coon, 19 cm (7.5 in)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt. Maar een snorhaar is een klein gokgetal zonder echt wauw; Guinness-curiositeit, geen vraag waar je naar kunt redeneren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "hond-staart-record",
@@ -30,7 +38,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The longest tail on a dog measures 76.8 cm (30.2 in), achieved by Keon who is owned by Ilse Loodts (both Belgium), in Westerlo, Belgium, on 18 August 2015.",
       "explanation_en": "Keon, an Irish wolfhound from Belgium, wagged a 76.8-centimetre tail.",
-      "explanation_nl": "De Ierse wolfshond Keon uit België kwispelde met een staart van 76,8 centimeter."
+      "explanation_nl": "De Ierse wolfshond Keon uit België kwispelde met een staart van 76,8 centimeter.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The longest tail on a dog measures 76.8 cm (30.2 in)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt (76,8). Geen verrassing: 77 cm voor een grote hond is wat je verwacht; er zijn al veel hondenrecords in de bank.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "nijlpaard-hoektand",
@@ -44,7 +60,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Their canine and incisor teeth grow continuously, with canines reaching 20 inches (51 centimeters) in length.",
       "explanation_en": "A hippo’s canines and incisors keep growing throughout its life.",
-      "explanation_nl": "De hoektanden en snijtanden van een nijlpaard blijven doorgroeien."
+      "explanation_nl": "De hoektanden en snijtanden van een nijlpaard blijven doorgroeien.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "canines reaching 20 inches (51 centimeters) in length",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron klopt, maar het is een bovengrens (\"reaching\") van een ronde 20 inch omgerekend, geen gemeten record; andere bronnen noemen 50 of 60 cm. Zelfde reden als eerder afgekeurde \"up to\"-vragen (luiaard).",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "goudvis-kermis",
@@ -58,11 +82,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "A goldfish named Tish, owned by Hilda and Gordon Hand, lived for 43 years after Hilda's seven-year-old son Peter won the fish at a fairground stall in 1956.",
       "explanation_en": "Peter was seven when he won Tish the goldfish at a fair in 1956.",
-      "explanation_nl": "Peter was zeven toen hij goudvis Tish in 1956 op de kermis won."
+      "explanation_nl": "Peter was zeven toen hij goudvis Tish in 1956 op de kermis won.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "lived for 43 years after Hilda's seven-year-old son Peter won the fish at a fairground stall in 1956",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geopend, 43 jaar staat er letterlijk. Bekend huisdier waarvan de levensduur flink wordt onderschat: wauw.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "biggen-worp-record",
-      "question_en": "What’s the record for the most piglets in one litter?",
+      "question_en": "How many piglets were in the largest litter ever?",
       "question_nl": "Hoeveel biggen telde de grootste worp ooit?",
       "answer": 37,
       "unit": "biggen",
@@ -72,7 +104,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "A world record litter of 37 piglets was born to Sow 570, a Meishan cross Large White-Duroc on 21 September 1993, at Mr and Mrs M. P. Ford's Eastfield House Farm in Melbourne, York, UK.",
       "explanation_en": "Of the piglets born on an English farm in 1993, 36 were born alive.",
-      "explanation_nl": "Van de biggen die in 1993 op een Engelse boerderij werden geboren, kwamen er 36 levend ter wereld."
+      "explanation_nl": "Van de biggen die in 1993 op een Engelse boerderij werden geboren, kwamen er 36 levend ter wereld.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "A world record litter of 37 piglets was born to Sow 570",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 37 klopt. Engelse zin was geen echte vraag naar een getal (\"What's the record ...\"): gelijkgetrokken met de Nederlandse zin. Past bij de goedgekeurde nest-vragen van hond en kat.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "What’s the record for the most piglets in one litter?",
+          "question_nl": "Hoeveel biggen telde de grootste worp ooit?"
+        }
+      }
     },
     {
       "id": "octopus-geboorte",
@@ -86,7 +130,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The tiny hatchling is just over a quarter-inch long and weighs 22 milligrams (less than one thousandth of an ounce).",
       "explanation_en": "The world’s largest octopus hatches from an egg the size of a grain of rice.",
-      "explanation_nl": "De grootste octopus ter wereld kruipt uit een eitje zo groot als een rijstkorrel."
+      "explanation_nl": "De grootste octopus ter wereld kruipt uit een eitje zo groot als een rijstkorrel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The tiny hatchling is just over a quarter-inch long and weighs 22 milligrams",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 22 milligram staat er letterlijk. De grootste octopus ter wereld begint als rijstkorrel: verrassend, al is milligram een kleine eenheid.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "grasparkiet-oudste",
@@ -100,7 +152,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Charlie born in April 1948 was looked after by, J Dinsey, of Stonebridge, London. UK, until 20 June 1977, when he died aged 29 years and 2 months.",
       "explanation_en": "Charlie the London budgie lived from April 1948 to June 1977.",
-      "explanation_nl": "De Londense grasparkiet Charlie leefde van april 1948 tot juni 1977."
+      "explanation_nl": "De Londense grasparkiet Charlie leefde van april 1948 tot juni 1977.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "until 20 June 1977, when he died aged 29 years and 2 months",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron klopt (29). Plezier twijfelt tussen 3 en afkeuren; er zijn al vijf \"oudste dier\"-vragen in de bank (kat, hond, paard, koe, nijlpaard) en de goudvis hier is sterker, dus afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "uil-muis-takje",
@@ -114,7 +174,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Did you know that an owl can hear a mouse stepping on a twig from 75 feet (23 meters) away?",
       "explanation_en": "The disc of feathers around an owl’s eyes channels sound towards its ears.",
-      "explanation_nl": "De veren rond de ogen van een uil leiden geluid naar zijn oren."
+      "explanation_nl": "De veren rond de ogen van een uil leiden geluid naar zijn oren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "an owl can hear a mouse stepping on a twig from 75 feet (23 meters) away",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geopend, 23 meter staat er letterlijk. Beeld met een muis op een takje; je kunt ernaar redeneren en 23 meter verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "konijn-lengterecord",
@@ -128,7 +196,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The longest rabbit is Darius, a Flemish giant rabbit owned by Annette Edwards (UK), who was found to be 4 ft 3 in (129 cm) long when measured for an article in the UK's Daily Mail newspaper on 6 April 2010.",
       "explanation_en": "Darius was a Flemish giant measured for a British newspaper.",
-      "explanation_nl": "Darius was een Vlaamse reus die voor een Britse krant werd opgemeten."
+      "explanation_nl": "Darius was een Vlaamse reus die voor een Britse krant werd opgemeten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "found to be 4 ft 3 in (129 cm) long when measured",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geopend, 129 cm klopt. Een konijn van meer dan een meter: sterk beeld, en je kunt redeneren vanuit een gewoon konijn.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "hond-hoogspringen",
@@ -142,7 +218,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The highest jump by a dog is 191.7 cm (75.5 in), and was achieved by Feather (USA) in Frederick, Maryland, USA, on 14 September 2017.",
       "explanation_en": "Feather, a two-year-old greyhound, cleared 191.7 centimetres in 2017.",
-      "explanation_nl": "De tweejarige windhond Feather sprong in 2017 over een hoogte van 191,7 centimeter."
+      "explanation_nl": "De tweejarige windhond Feather sprong in 2017 over een hoogte van 191,7 centimeter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The highest jump by a dog is 191.7 cm (75.5 in)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geopend, 191,7 afgerond naar 192. Bijna twee meter hoog voor een hond; je kunt ernaar redeneren (hoger dan jezelf?).",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "struisvogelei-draagkracht",
@@ -156,7 +240,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Although the shell is just 0.16 in (1.5 mm) thick, it can support an adult person weighing some 280 lb (127 kg).",
       "explanation_en": "The shell that can support all that weight is just 1.5 millimetres thick.",
-      "explanation_nl": "De schaal die dat gewicht kan dragen is maar 1,5 millimeter dik."
+      "explanation_nl": "De schaal die dat gewicht kan dragen is maar 1,5 millimeter dik.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "it can support an adult person weighing some 280 lb (127 kg)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron zegt \"some 280 lb\": een geschat rond getal in pond, omgerekend naar 127 kg. Geen meting en geen record; zelfde reden als afgekeurde \"up to\"-vragen.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "uil-kop-draaien",
@@ -170,7 +262,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "And even though it seems that owls can twist their head completely around, most owls turn their head no more than 270 degrees in either direction.",
       "explanation_en": "Most owls can turn their heads three quarters of a full circle in either direction.",
-      "explanation_nl": "De meeste uilen komen in beide richtingen tot driekwart van een volle draai."
+      "explanation_nl": "De meeste uilen komen in beide richtingen tot driekwart van een volle draai.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "most owls turn their head no more than 270 degrees in either direction",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt, maar \"most owls ... no more than\" is een geschatte bovengrens, het getal is rond en het is een schoolfeit dat je weet of niet weet.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "inktvis-vangstgewicht",
@@ -184,7 +284,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The heaviest colossal squid ever caught was an adult male colossal squid (Mesonychoteuthis hamiltoni) weighing approximately 495 kilograms (1,091 pounds) and measuring 4.2 metres (13 feet 9 inches) long.",
       "explanation_en": "Fishers caught the 4.2-metre squid in the Ross Sea off Antarctica.",
-      "explanation_nl": "Vissers haalden de 4,2 meter lange inktvis uit de Rosszee bij Antarctica."
+      "explanation_nl": "Vissers haalden de 4,2 meter lange inktvis uit de Rosszee bij Antarctica.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "weighing approximately 495 kilograms (1,091 pounds) and measuring 4.2 metres",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geopend, 495 staat in de bron. Een inktvis van een halve ton: wauw, en met de lengte van 4,2 meter in de uitleg redeneerbaar. De bron zegt \"approximately\", het hulpwoord staat niet in de vraag.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "miereneter-tongtempo",
@@ -198,7 +306,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "It then darts its tongue inside (up to 150 times per minute!), picking up the worker ants with that sticky saliva.",
       "explanation_en": "Ants stick to the giant anteater’s sticky 60-centimetre tongue.",
-      "explanation_nl": "Aan de kleverige tong van zestig centimeter blijven de mieren vastplakken."
+      "explanation_nl": "Aan de kleverige tong van zestig centimeter blijven de mieren vastplakken.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "(up to 150 times per minute!)",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron klopt, maar het is een bovengrens (\"up to\") in een dierentuintekst zonder meting, en rond. Eerdere \"up to\"-vragen (luiaard) zijn ook afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "zoogdier-duikduur",
@@ -212,7 +328,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The longest duration dive by a mammal was made by a Cuvier's beaked whale (Ziphius cavirostris), which spent 222 minutes (or 3 hours 42 minutes) submerged.",
       "explanation_en": "A Cuvier’s beaked whale stayed underwater for three hours and 42 minutes off the US coast.",
-      "explanation_nl": "Een spitssnuitdolfijn van Cuvier bleef voor de Amerikaanse kust drie uur en 42 minuten onder water."
+      "explanation_nl": "Een spitssnuitdolfijn van Cuvier bleef voor de Amerikaanse kust drie uur en 42 minuten onder water.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "which spent 222 minutes (or 3 hours 42 minutes) submerged",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 222 klopt. Maar dubbel met eld-023 (diepste duik van een zoogdier, ook een spitssnuitdolfijn van Cuvier) en dieren_2/blauwe-vinvis-duikduur: drie duikrecords van zoogdieren is te veel.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "sidderaal-spanning",
@@ -226,7 +350,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "However, an examination of the electric organ discharges (EODs) in this study highlighted a significant variance in output among the three species: E. electricus produced 480 volts, E. varii up to 572 volts and E. voltai 860 volts – meaning the latter takes the record for bioelectricity production in the animal kingdom.",
       "explanation_en": "The record fish from Brazil was just 1.22 metres long.",
-      "explanation_nl": "De recordvis uit Brazilië was maar 1,22 meter lang."
+      "explanation_nl": "De recordvis uit Brazilië was maar 1,22 meter lang.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "E. voltai 860 volts – meaning the latter takes the record for bioelectricity production in the animal kingdom",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geopend, 860 volt klopt. Spelers kennen het stopcontact (230 volt) als maatstaf en zitten er ver naast: wauw.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "schaap-hoornrecord",
@@ -240,7 +372,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The longest horn found on a species of sheep measured 191 cm (75 in) and belonged to a Marco Polo sheep (Ovis ammon polii), which are indignenous to only the Pamir Mountain bordering Tajikistan, Afghanistan, Pakistan and China.",
       "explanation_en": "The record horn belonged to a wild sheep from the Pamir Mountains.",
-      "explanation_nl": "De recordhoorn zat op de kop van een wild schaap uit het Pamirgebergte."
+      "explanation_nl": "De recordhoorn zat op de kop van een wild schaap uit het Pamirgebergte.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The longest horn found on a species of sheep measured 191 cm (75 in)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt. Maar het is een gekromd museumexemplaar van een Pamirschaap zonder jaar of naam; door de krul valt er niets zinnigs aan te schatten.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "ijsbeer-zwemafstand",
@@ -254,7 +394,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The longest recorded distance for a swimming session by a polar bear Ursus maritimus is 687 km, accomplished by an adult female during 232 continuous hours (9.67 days) of swimming, through chilling waters of only 2-6°C in the Beaufort Sea, north of Alaska and northern mainland Canada.",
       "explanation_en": "The female swam for 232 hours straight in water between 2 and 6 degrees Celsius.",
-      "explanation_nl": "Het vrouwtje zwom 232 uur achter elkaar in water van 2 tot 6 graden Celsius."
+      "explanation_nl": "Het vrouwtje zwom 232 uur achter elkaar in water van 2 tot 6 graden Celsius.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "is 687 km, accomplished by an adult female during 232 continuous hours (9.67 days) of swimming",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Bron geopend, 687 km klopt. Bekend dier, negen dagen non-stop zwemmen in koud water: legendarisch, en je kunt naar een schatting toe redeneren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "maanvis-gewicht",
@@ -268,7 +416,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The heaviest specimen on record is a deceased bump-head sunfish (Mola alexandrini) found off Faial Island in the Azores, Portugal, on 9 December 2021; it weighed 2,744 kilograms (6,049 pounds) and measured 3.25 metres (10 feet 8 inches) in total length and 3.6 meters (11 feet 9 inches) between the fin tips.",
       "explanation_en": "The sunfish found off the Azores measured 3.6 metres from fin tip to fin tip.",
-      "explanation_nl": "De maanvis die bij de Azoren werd gevonden was van vinpunt tot vinpunt 3,6 meter hoog."
+      "explanation_nl": "De maanvis die bij de Azoren werd gevonden was van vinpunt tot vinpunt 3,6 meter hoog.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "it weighed 2,744 kilograms (6,049 pounds)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geopend, 2.744 kg klopt. Een platte vis zwaarder dan een auto: verrassend; de maanvis is bekend genoeg als internetdier.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "gier-vliegtuig",
@@ -282,7 +438,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The highest altitude recorded for a bird is 11,300 m (37,000 ft) for a Rüppell's vulture (Gyps rueppellii), which collided with a commercial aircraft over Abidjan, Ivory Coast on 29 November 1973.",
       "explanation_en": "The collision over Ivory Coast knocked out one engine, but the plane landed safely.",
-      "explanation_nl": "Door de botsing boven Ivoorkust viel één motor uit, maar het vliegtuig landde veilig."
+      "explanation_nl": "Door de botsing boven Ivoorkust viel één motor uit, maar het vliegtuig landde veilig.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The highest altitude recorded for a bird is 11,300 m (37,000 ft) for a Rüppell's vulture",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Bron geopend, 11.300 meter klopt. Een vogel op de hoogte van een passagiersvliegtuig; sterk verhaal en je kunt redeneren vanuit vlieghoogte.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "panda-moeder-gewicht",
@@ -296,7 +460,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "At only 3 to 5 ounces (85 to 142 grams), a newborn panda is about 1,000 times smaller than its mother.",
       "explanation_en": "At birth the cub weighs just 85 to 142 grams.",
-      "explanation_nl": "Bij de geboorte weegt het jong maar 85 tot 142 gram."
+      "explanation_nl": "Bij de geboorte weegt het jong maar 85 tot 142 gram.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a newborn panda is about 1,000 times smaller than its mother",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron zegt \"about 1,000 times\": een ronde schatting uit een dierentuintekst, geen exact getal.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "egel-stekels",
@@ -310,12 +482,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "An adult hedgehog has between 5,000 and 7,000 spines on it’s body.",
       "explanation_en": "Hedgehog Street gives a range of 5,000 to 7,000 spines for an adult hedgehog.",
-      "explanation_nl": "Hedgehog Street noemt voor een volwassen egel een bereik van 5.000 tot 7.000 stekels."
+      "explanation_nl": "Hedgehog Street noemt voor een volwassen egel een bereik van 5.000 tot 7.000 stekels.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "An adult hedgehog has between 5,000 and 7,000 spines",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geeft een bereik van 5.000 tot 7.000; 7.000 is de bovengrens van een ronde schatting, geen exact getal.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "vis-diepterecord",
-      "question_en": "What’s the greatest depth at which a live fish has been seen at sea?",
-      "question_nl": "Op welke recorddiepte is een levende vis in zee gezien?",
+      "question_en": "How deep was the deepest fish ever seen alive?",
+      "question_nl": "Hoe diep zat de diepste vis die ooit levend is gezien?",
       "answer": 8336,
       "unit": "meter",
       "category": "Dieren",
@@ -324,7 +504,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The current record holder is a specimen of Pseudoliparis (species unknown) observed at a depth of 8,336 metres (27,349 feet) in the western Pacific’s Izu-Ogasawara Trench on 15 August 2022.",
       "explanation_en": "In 2022 researchers spotted a snailfish in a deep ocean trench off Japan.",
-      "explanation_nl": "In 2022 zagen onderzoekers een slakdolf in een diepzeetrog bij Japan."
+      "explanation_nl": "In 2022 zagen onderzoekers een slakdolf in een diepzeetrog bij Japan.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "observed at a depth of 8,336 metres (27,349 feet) in the western Pacific’s Izu-Ogasawara Trench",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 8.336 klopt. Zin gemaakt als echte \"Hoe diep\"-vraag zonder \"recorddiepte\". Je kunt redeneren vanaf de Mariana-geul (11 km); wauw dat er daar nog een vis leeft.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "What’s the greatest depth at which a live fish has been seen at sea?",
+          "question_nl": "Op welke recorddiepte is een levende vis in zee gezien?"
+        }
+      }
     },
     {
       "id": "zeepaardje-broedbuidel",
@@ -338,7 +530,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "After the eggs—up to 2,000!—are fertilized, the female deposits them into the male's brood pouch.",
       "explanation_en": "The female puts the eggs in the male’s pouch and he gives birth to the young.",
-      "explanation_nl": "Het vrouwtje stopt de eitjes in de buidel van het mannetje en hij brengt de jongen ter wereld."
+      "explanation_nl": "Het vrouwtje stopt de eitjes in de buidel van het mannetje en hij brengt de jongen ter wereld.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "After the eggs—up to 2,000!—are fertilized",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron zegt \"up to 2,000\": een ronde bovengrens, geen exacte meting.",
+        "gekeurd_op": "2026-12-18"
+      }
     }
   ]
 }
