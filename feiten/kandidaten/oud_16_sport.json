@@ -302,7 +302,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "21 day-long stages",
         "bron_geopend": true,
         "plezier": 4,
@@ -318,7 +318,11 @@
           "reden_a": "Ik trek rustdagen af.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Te bekend of te klein getal, weinig te schatten.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "explanation_nl": "Een moderne Tour heeft 21 etappes verspreid over 23 of 24 dagen. (en.wikipedia.org)",
       "explanation_en": "A modern Tour comprises 21 stages over 23 or 24 days. (en.wikipedia.org)"
@@ -555,7 +559,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "maximum 110 m (120 yds)",
         "bron_geopend": true,
         "plezier": 3,
@@ -573,7 +577,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "explanation_nl": "Voor internationale duels geldt maximaal 110 meter. De grens van 120 meter geldt voor andere wedstrijden. (theifab.com)",
       "explanation_en": "International pitches may be up to 110 metres long. The 120-metre limit applies to other matches. (theifab.com)",

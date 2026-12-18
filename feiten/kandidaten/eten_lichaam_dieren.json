@@ -11,7 +11,7 @@
     "checked_on": "2026-12-12",
     "source_note": "USDA FoodData Central (SR Legacy 171009, 'Salad dressing, mayonnaise, regular'): 680 kcal per 100 g.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "Energy 680 kcal per 100 g",
       "bron_geopend": true,
       "plezier": 3,
@@ -25,7 +25,11 @@
         "reden_b": ""
       },
       "plezier_voor_spelers": 4,
-      "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+      "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "Droge maat of specificatie, weinig plezier.",
+      "opgeruimd_op": "2026-12-18",
+      "opgeruimd_door": "Claude"
     },
     "vorige_vraag": {
       "nl": "Hoeveel kilocalorieën zitten er in 100 gram gewone mayonaise?",
@@ -580,7 +584,7 @@
     "checked_on": "2026-12-12",
     "source_note": "CBS, 'Dierlijke mest en mineralen 2023': milk production per cow rose 1.4% to 9,095 kg (calendar year 2023). Other sources (CRV) use other periods.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "9095 kilogram",
       "bron_geopend": true,
       "plezier": 3,
@@ -593,7 +597,11 @@
         "reden_b": ""
       },
       "plezier_voor_spelers": 4,
-      "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+      "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "Te Nederlands onderwerp voor een internationaal spel.",
+      "opgeruimd_op": "2026-12-18",
+      "opgeruimd_door": "Claude"
     },
     "vorige_vraag": {
       "nl": "Hoeveel kilo melk gaf een Nederlandse melkkoe gemiddeld in 2023?",

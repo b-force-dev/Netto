@@ -71,7 +71,7 @@
       "explanation_en": "The 18 hexagonal beryllium segments are gold-plated and together form a 6.5-metre mirror.",
       "explanation_nl": "De 18 achthoekige beryllium-segmenten zijn verguld met goud en vormen samen een spiegel van 6,5 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Webb has a 6.5-meter-diameter (21-foot) gold-coated beryllium primary mirror made up of 18 separate hexagonal mirrors.",
         "bron_geopend": true,
         "plezier": 4,
@@ -83,7 +83,11 @@
           "reden_a": "De gouden spiegel van Webb is herkenbaar en het aantal segmenten is leuk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       }
     },
     {
@@ -222,7 +226,7 @@
       "explanation_en": "Leonov left the capsule on 18 March 1965 during the Voskhod 2 mission, connected by a 4.8-metre tether.",
       "explanation_nl": "Leonov verliet op 18 maart 1965 tijdens de Voskhod 2-missie de capsule, verbonden met een 4,8 meter lange koord.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On 18 March 1965, he became the first person to conduct a spacewalk, exiting the capsule during the Voskhod 2 mission for 12 minutes and 9 seconds.",
         "bron_geopend": true,
         "plezier": 4,
@@ -235,7 +239,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Beroep toegevoegd en tijdseenheid weggelaten."
+        "aanpassing": "Beroep toegevoegd en tijdseenheid weggelaten.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Vreemde eenheid voor dit getal.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "Hoeveel seconden duurde Alexei Leonovs eerste ruimtewandeling?",
@@ -560,7 +568,7 @@
       "explanation_en": "Van die 24 astronauten liepen er twaalf daadwerkelijk op de Maan.",
       "explanation_nl": "Van die 24 astronauten liepen er twaalf daadwerkelijk op de Maan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Thirteen Saturn V vehicles were launched, from 1967 to 1973, all from Kennedy Space Center Launch Complex 39, nine of which launched 24 astronauts toward the Moon from Apollo 8 to Apollo 17.",
         "bron_geopend": true,
         "plezier": 4,
@@ -573,7 +581,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Ook in het Nederlands duidelijk gemaakt dat het om een raket gaat."
+        "aanpassing": "Ook in het Nederlands duidelijk gemaakt dat het om een raket gaat.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "Hoeveel astronauten vlogen er met een Saturn V naar de Maan?",
@@ -738,7 +750,7 @@
       "explanation_en": "Hubble circles Earth about 15.5 times per day at an altitude of roughly 540 kilometres.",
       "explanation_nl": "Hubble cirkelt ongeveer 15,5 keer per dag om de Aarde op een hoogte van ongeveer 540 kilometer.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Period  |  94.0 minutes.",
         "bron_geopend": true,
         "plezier": 4,
@@ -751,7 +763,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 2,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Te bekend of te klein getal, weinig te schatten.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "Hoeveel minuten doet de Hubble-ruimtetelescoop over één baan om de Aarde?",
@@ -773,7 +789,7 @@
       "explanation_en": "Sindsdien is het ISS onafgebroken bemand door wisselende expedities.",
       "explanation_nl": "Sindsdien is het ISS onafgebroken bemand door wisselende expedities.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Long-term occupancy began with the arrival of the Expedition 1 crew on 2 November 2000.",
         "bron_geopend": true,
         "plezier": 4,
@@ -786,7 +802,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Permanente bewoning eenvoudiger verwoord."
+        "aanpassing": "Permanente bewoning eenvoudiger verwoord.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "In welk jaar begon de permanente bewoning van het Internationaal Ruimtestation?",

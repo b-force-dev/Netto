@@ -47,7 +47,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"A standard Monopoly set contains 32 houses and 12 hotels\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A standard Monopoly set contains 32 houses and 12 hotels",
         "bron_geopend": true,
         "plezier": 4,
@@ -59,7 +59,11 @@
           "reden_a": "Net als het aantal Monopoly-huizen is dit een herkenbaar spelonderdeel om te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       }
     },
     {
@@ -96,7 +100,7 @@
       "explanation_en": "You need 13 Yahtzees: the 12 Yahtzee bonuses of 100 points each make up most of the score.",
       "explanation_nl": "Je hebt 13 Yahtzees nodig: de 12 Yahtzee-bonussen van 100 punten vormen het grootste deel van de score.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The highest possible score is 1,575 and involves throwing 13 Yahtzees, scoring 12 Yahtzee bonuses of 100 points each",
         "bron_geopend": true,
         "plezier": 4,
@@ -108,7 +112,11 @@
           "reden_a": "Ik herinner me het scoreblok.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Rekensom of spelregel, geen schatting.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       }
     },
     {
@@ -155,7 +163,7 @@
       "explanation_en": "That is 104 numbered tiles (1 to 13 in four colours, two copies of each) plus two jokers.",
       "explanation_nl": "Dat zijn 104 genummerde stenen (1 tot 13 in vier kleuren, elk twee keer) plus twee jokers.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "There are 106 tiles in the game, including 104 numbered tiles (valued 1 to 13 in four different colors, two copies of each) and two jokers",
         "bron_geopend": true,
         "plezier": 4,
@@ -167,7 +175,11 @@
           "reden_a": "Een bekend spel maakt het aantal stenen herkenbaar, maar nogal detailgericht.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       }
     },
     {
@@ -438,7 +450,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"divided into 42 territories, which are grouped into six continents\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "divided into 42 territories, which are grouped into six continents",
         "bron_geopend": true,
         "plezier": 4,
@@ -450,7 +462,11 @@
           "reden_a": "Risk is herkenbaar en het aantal gebieden is een aardige spelkennisvraag.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Te bekend of te klein getal, weinig te schatten.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       }
     },
     {
@@ -589,7 +605,7 @@
       "explanation_en": "He passed Lou Gehrig's earlier record of 2,130 games. The streak ran from May 1982 to September 1998.",
       "explanation_nl": "Hij verbeterde het oude record van Lou Gehrig (2.130 wedstrijden). De reeks liep van mei 1982 tot september 1998.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Ripken holds the record for consecutive games played (2,632)",
         "bron_geopend": true,
         "plezier": 4,
@@ -601,7 +617,11 @@
           "reden_a": "Zoveel wedstrijden zonder onderbreking maakt indruk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "en": "How many games in a row did baseball player Cal Ripken Jr. play for the Baltimore Orioles?",
@@ -848,7 +868,7 @@
       "explanation_en": "He scored them in just six matches; it is still the most goals by one player at a single World Cup.",
       "explanation_nl": "Hij maakte ze in slechts zes wedstrijden; het is nog steeds het meeste aantal doelpunten van één speler op één WK.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In the 1958 FIFA World Cup, he scored 13 goals in just six matches",
         "bron_geopend": true,
         "plezier": 4,
@@ -862,7 +882,11 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
-        "aangepast_op": "2026-12-17"
+        "aangepast_op": "2026-12-17",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Losse sportstatistiek.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "Hoeveel goals maakte voetballer Just Fontaine in zes wedstrijden op het WK van 1958?",
@@ -978,7 +1002,7 @@
       "explanation_en": "His 35th stage win broke the record he had shared with Eddy Merckx (34).",
       "explanation_nl": "Zijn 35e etappezege verbeterde het record dat hij deelde met Eddy Merckx (34).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "From 2008 until 2024, Cavendish won 35 Tour de France stages, putting him first on the all-time list",
         "bron_geopend": true,
         "plezier": 4,
@@ -990,7 +1014,11 @@
           "reden_a": "Een indrukwekkende wielerrecordhouder maakt het aantal zeges interessant.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Losse sportstatistiek.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "en": "How many Tour de France stages did Mark Cavendish win in his career?",
@@ -1397,7 +1425,7 @@
       "explanation_en": "The beam is 125 cm high and 500 cm long.",
       "explanation_nl": "De balk is 125 cm hoog en 500 cm lang.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Width: 10 centimetres (3.9 in)",
         "bron_geopend": true,
         "plezier": 3,
@@ -1410,7 +1438,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "Hoe breed is een turnbalk, in centimeter?",
@@ -1701,7 +1733,7 @@
       "explanation_en": "The source gives the 2010 record as 5,410 kilometres.",
       "explanation_nl": "De bron noemt het record van 2010 als 5410 kilometer.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The record is 2010's 5,410 km (3,360 mi)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1714,7 +1746,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Losse sportstatistiek.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer reed de winnende auto in 24 uur op Le Mans in 2010?",
@@ -1771,7 +1807,7 @@
       "explanation_en": "The capacity counts 95,000 seats and 5,000 standing places.",
       "explanation_nl": "De capaciteit telt 95.000 zitplaatsen en 5.000 staanplaatsen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "bringing the total capacity to 100,024; infobox: 100,024 (95,000 seats + 5,000 standing room)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1784,7 +1820,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Duidelijk gemaakt dat het om een stadion gaat."
+        "aanpassing": "Duidelijk gemaakt dat het om een stadion gaat.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Losse sportstatistiek.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "Hoeveel mensen passen er in het Melbourne Cricket Ground?",
@@ -2068,7 +2108,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): \"matches = 18, goals = 70\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Goals scored: 70 (3.89 per match) (infobox)",
         "bron_geopend": true,
         "plezier": 4,
@@ -2080,7 +2120,11 @@
           "reden_a": "Het aantal goals bij het eerste WK biedt een leuk vergelijkingspunt met moderne toernooien.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Losse sportstatistiek.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "en": "How many goals were scored at the 1930 World Cup in Uruguay?",

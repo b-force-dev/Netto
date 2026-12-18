@@ -872,7 +872,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: capaciteit 9.000.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Capacity: 9,000 (infobox)",
         "bron_geopend": true,
         "plezier": 3,
@@ -884,7 +884,11 @@
           "reden_a": "De basiliek is indrukwekkend, maar de capaciteit is lastig in te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       }
     },
     {
@@ -2142,7 +2146,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 40 mm.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "a sphere having a mass of 2.7 grams and a diameter of 40 millimetres",
         "bron_geopend": true,
         "plezier": 4,
@@ -2155,7 +2159,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "Wat is de diameter van een standaard tafeltennisbal, in millimeter?",
@@ -2175,7 +2183,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 7,26 kg, omgerekend 7.260 g.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the men's shot weighs 7.26 kilograms (16 lb)",
         "bron_geopend": true,
         "plezier": 3,
@@ -2188,7 +2196,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram weegt een kogel bij het kogelstoten voor mannen?",

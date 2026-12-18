@@ -196,7 +196,7 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "8.9 million visitors",
         "bron_geopend": true,
         "plezier": 3,
@@ -209,7 +209,11 @@
           "reden_a": "Het Louvre is bekend, maar het bezoekersaantal is droge jaarlijkse statistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het getal veroudert.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "explanation_nl": "Het Louvre meldde 8,9 miljoen bezoekers in 2023. (presse.louvre.fr)",
       "explanation_en": "The Louvre reported 8.9 million visitors in 2023. (presse.louvre.fr)"

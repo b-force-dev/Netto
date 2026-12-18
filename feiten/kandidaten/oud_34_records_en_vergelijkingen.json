@@ -530,7 +530,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "2.5 metres",
         "bron_geopend": true,
         "plezier": 5,
@@ -549,7 +549,11 @@
           "reden_b": "Een hond van twee?nhalve meter vergeet ik niet."
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Het dier bij de rasnaam benoemd en de eenheid geschrapt."
+        "aanpassing": "Het dier bij de rasnaam benoemd en de eenheid geschrapt.",
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "explanation_nl": "Zorba was 2,5 meter lang, oftewel 250 centimeter. (Wikipedia)",
       "explanation_en": "Zorba measured 2.5 metres, or 250 centimetres. (Wikipedia)",

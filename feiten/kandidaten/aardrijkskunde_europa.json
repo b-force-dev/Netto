@@ -139,7 +139,7 @@
       "explanation_en": "The Sognefjord is nicknamed the King of the Fjords and stretches far inland from the coast.",
       "explanation_nl": "De Sognefjord wordt de koning van de fjorden genoemd en reikt ver het land in vanaf de kust.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The fjord reaches a maximum depth of 1,308 metres (4,291 ft) below sea level",
         "bron_geopend": true,
         "plezier": 4,
@@ -152,7 +152,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Atlas- of schoolboekfeit zonder verrassing.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep is de Noorse Sognefjord op zijn diepste punt?",
@@ -827,7 +831,7 @@
       "explanation_en": "Finland's many lakes were left behind when the land-ice melted after the last ice age.",
       "explanation_nl": "De vele meren van Finland bleven achter toen het landijs na de laatste ijstijd smolt.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "and 187,888 lakes larger than five ares (500 square metres / 5,382 sq.ft.)",
         "bron_geopend": true,
         "plezier": 4,
@@ -839,7 +843,11 @@
           "reden_a": "Een opvallend landschapsfeit, al is zo'n enorm aantal meren lastig intuïtief te gokken.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       }
     },
     {

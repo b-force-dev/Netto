@@ -193,7 +193,7 @@
       "explanation_en": "The BIC Cristal has a clear hexagonal barrel.",
       "explanation_nl": "De BIC Cristal heeft een doorzichtige, zeshoekige houder.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "BIC: \"14.7 cm long\"",
         "bron_geopend": true,
         "plezier": 4,
@@ -206,7 +206,11 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
+        "opgeruimd_op": "2026-12-18",
+        "opgeruimd_door": "Claude"
       },
       "vorige_vraag": {
         "nl": "Hoeveel millimeter lang is een BIC Cristal-balpen?",
