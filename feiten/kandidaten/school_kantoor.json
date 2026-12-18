@@ -550,11 +550,20 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "voorgedragen": {
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel.",
+          "op": "2026-12-18T07:30:00Z"
+        },
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Het alledaagse potlood heeft een verrassend lange geschiedenis."
-        }
+          "reden": "Het alledaagse potlood heeft een verrassend lange geschiedenis.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "twijfel": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel."
       }
     },
     {

@@ -67,6 +67,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De eerste metro reed verrassend vroeg in de tijd van de stoomtrein."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Jaartal, maar verrassend vroeg.",
+          "op": "2026-12-18T07:30:00Z"
         }
       }
     },
@@ -492,6 +498,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Je ziet de wagons voorbijkomen en blijft veel langer tellen dan verwacht."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Sterk record.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "vorige_vraag": {
@@ -810,8 +822,8 @@
     },
     {
       "id": "longest-bicycle-cm",
-      "question_en": "How long was the world's longest bicycle in 2024?",
-      "question_nl": "Hoe lang was de langste fiets ter wereld in 2024?",
+      "question_en": "How long is the longest bicycle ever built?",
+      "question_nl": "Hoe lang is de langste fiets ooit gemaakt?",
       "answer": 5516,
       "unit": "cm",
       "category": "Fietsen",
@@ -835,17 +847,24 @@
           "reden_b": "Hoe neem je met zo?n fiets een bocht."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "'in 2024' weggehaald",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Je kunt een gewone fiets als maat nemen en komt tientallen fietsen verder."
-        }
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'In 2024' weggehaald, anders voelt de vraag snel oud.",
+          "op": "2026-12-18T07:30:00Z"
+        },
+        "aangepast_op": "2026-12-18T07:30:00Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel centimeter lang was de langste fiets ter wereld in 2024?",
-        "en": "How many centimetres long was the world's longest bicycle in 2024?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe lang was de langste fiets ter wereld in 2024?",
+        "en": "How long was the world's longest bicycle in 2024?",
+        "herschreven_op": "2026-12-18"
       }
     },
     {

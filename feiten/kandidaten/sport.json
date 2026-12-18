@@ -352,7 +352,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "proved that the so-called \"God's number\" for Rubik's Cube is 20. This means that all initial configurations can be solved in 20 moves or less",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina. Geldt als een halve draai als één zet telt; dat staat in de uitleg. De bank heeft al vragen over de kleuren en de vierkantjes van de kubus, niet over dit getal.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -367,7 +367,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Zelfs de moeilijkste kubus vraagt verrassend weinig zetten."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel zetten zijn altijd genoeg om elke Rubiks kubus op te lossen?",
@@ -1082,7 +1093,13 @@
           "op": "2026-12-17",
           "reden": "Vanuit een gewone voetbaluitslag kom je nooit zomaar op 31 goals."
         },
-        "aangepast_op": "2026-12-17"
+        "aangepast_op": "2026-12-17",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Sterk record.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel goals maakte Australië bij de grootste zege ooit in een mannenvoetbalinterland?",
@@ -1892,6 +1909,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Zes etappes geven houvast en de afstand per dag is verbluffend."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed te schatten.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "vorige_vraag": {
@@ -2170,11 +2193,20 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 2,
-        "voorgedragen": {
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel.",
+          "op": "2026-12-18T07:30:00Z"
+        },
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "De twee perzikmanden geven de uitvinding van basketbal een herkenbaar beeld."
-        }
+          "reden": "De twee perzikmanden geven de uitvinding van basketbal een herkenbaar beeld.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "twijfel": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel."
       },
       "vorige_vraag": {
         "en": "In what year did James Naismith invent basketball?",

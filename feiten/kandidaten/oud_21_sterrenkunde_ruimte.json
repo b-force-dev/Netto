@@ -283,7 +283,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "tot wel 2100 km/h",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -294,7 +294,18 @@
           "reden_b": "Wind sneller dan een straaljager spreekt tot de verbeelding."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Op Neptunus halen winden tot 2.100 km/u. (nl.wikipedia.org)",
       "explanation_en": "Winds on Neptune reach 2,100 km/h. (nl.wikipedia.org)",

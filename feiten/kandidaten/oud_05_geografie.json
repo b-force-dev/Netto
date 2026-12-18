@@ -785,7 +785,7 @@
       "explanation_nl": "Op het vasteland geldt één landelijke tijdzone, de tijd van Beijing. (Wikipedia)",
       "explanation_en": "Mainland China uses a single national time zone, Beijing Time. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "only one time zone",
         "bron_geopend": true,
         "plezier": 5,
@@ -807,7 +807,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De enorme breedte van China zet je op het verkeerde been."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

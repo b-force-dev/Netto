@@ -142,11 +142,20 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "voorgedragen": {
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "De bron zegt 'tot 45 cm': dat is een bovengrens, geen vast getal.",
+          "op": "2026-12-18T07:30:00Z"
+        },
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Je kunt de tong vergelijken met je onderarm en de lengte verrast."
-        }
+          "reden": "Je kunt de tong vergelijken met je onderarm en de lengte verrast.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "twijfel": "De bron zegt 'tot 45 cm': dat is een bovengrens, geen vast getal."
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter lang kan de tong van een giraf worden?",
@@ -406,7 +415,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Iedereen denkt eerst aan de twee grote ogen en mist de drie kleine."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {
@@ -575,8 +595,8 @@
     },
     {
       "id": "kat-grootste-nest",
-      "question_en": "How many kittens were in the largest recorded litter of domestic cats?",
-      "question_nl": "Hoeveel kittens kreeg een huiskat in het grootste nest ooit?",
+      "question_en": "How many kittens were in the largest cat litter ever recorded?",
+      "question_nl": "Hoeveel kittens zaten er in het grootste kattennest ooit?",
       "answer": 19,
       "unit": "kittens",
       "category": "dieren",
@@ -590,7 +610,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The largest litter of domestic cats was born on 7 August 1970 when a Burmese/Siamese cat belonging to V. Gane of Kingham, Oxfordshire, UK, gave birth to 19 kittens, four of which were stillborn.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Bekend huisdier en een verrassend groot nest; vraag is duidelijk over het aantal kittens.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -600,17 +620,40 @@
           "reden_b": "Negentien kittens in ??n nest is ongelooflijk."
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De omslachtige omschrijving van het nest vereenvoudigd.",
+        "aanpassing": "korter, 'huiskat' weg",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een gewoon nestje geeft houvast en negentien kittens verrast."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "Lan niet mog korter  van wrm huislat kan je niet anders formulerne",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter: 'kattennest' zegt genoeg, het record gaat over huiskatten.",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "Lan niet mog korter  van wrm huislat kan je niet anders formulerne",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T07:26:51Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel kittens werden geboren in het grootste geregistreerde nest huiskatten?",
-        "en": "How many kittens were born in the largest recorded domestic-cat litter?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoeveel kittens kreeg een huiskat in het grootste nest ooit?",
+        "en": "How many kittens were in the largest recorded litter of domestic cats?",
+        "herschreven_op": "2026-12-18T07:26:51Z"
       }
     },
     {

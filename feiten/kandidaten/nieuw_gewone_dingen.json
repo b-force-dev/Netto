@@ -76,7 +76,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Iedereen kent de hik en niemand verwacht dat die tientallen jaren kan duren."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel jaar duurde de langste hikaanval ooit?",
@@ -362,13 +373,35 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The most people inside a soap bubble is 417",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Getal exact in de Guinness-bron. Zeepbel is herkenbaar, 417 mensen verrast.",
         "gekeurd_op": "2026-12-17",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een zeepbel met ruimte voor honderden mensen zet je schatting op zijn kop."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
         }
       }
     },

@@ -233,6 +233,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De hoogte van een zelfgemaakte sneeuwpop geeft een verrassend contrast."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Grappig record.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "vorige_vraag": {
@@ -291,7 +297,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "In total 7,681 participants was the official Guinness record and was achieved by the City of Saskatoon thanks to Yukigassen Team Canada.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat letterlijk in de bron; een deelnemersaantal van een vrij onbekend record, dus plezier 3.",
         "gekeurd_op": "2026-12-16",
         "speler": {
@@ -306,7 +312,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een sneeuwballengevecht met duizenden deelnemers spreekt meteen tot de verbeelding."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel mensen deden mee aan het record-sneeuwballengevecht in Saskatoon?",
@@ -550,6 +567,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een kerstbal zo groot als een kamer is direct voor te stellen."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed voor rond de kerst.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "vorige_vraag": {
@@ -755,6 +778,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De lange tijd tussen de release en de eerste koppositie verrast."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Jaartal, maar heel verrassend: pas in 2021.",
+          "op": "2026-12-18T07:30:00Z"
         }
       }
     },

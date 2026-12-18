@@ -1002,6 +1002,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een storm op het weerbericht geeft houvast voor de extreme snelheid."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt (Barrow Island, 1996). Er staat nog geen bronzin bij.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "vorige_vraag": {
@@ -1039,7 +1045,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een hagelsteen die meer dan een pak suiker weegt blijft hangen."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram woog de zwaarste hagelsteen ooit gemeten?",
@@ -1086,13 +1103,13 @@
       "why_uncertain": "Record op Réunion; elders kan het lokaal harder regenen.",
       "source_url": "https://en.wikipedia.org/wiki/List_of_weather_records",
       "checked_on": "2026-12-12",
-      "explanation_en": "The record is 1,825 mm at Cilaos on Réunion, 7–8 January 1966, during Cyclone Denise.",
-      "explanation_nl": "Het record is 1.825 millimeter in Cilaos op Réunion, op 7 en 8 januari 1966 tijdens cycloon Denise.",
+      "explanation_en": "The record is 1,825 mm at Cilaos on Réunion, 7–8 January 1966, during Cyclone Denise. If none had drained away, the water would have stood 1.8 metres deep.",
+      "explanation_nl": "Het record is 1.825 millimeter in Cilaos op Réunion, op 7 en 8 januari 1966 tijdens cycloon Denise. Als het water niet wegliep, stond het dus 1,8 meter hoog.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "1,825 mm",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina. 'De natste plek ooit' was onduidelijk; vraag scherper gemaakt.",
         "gekeurd_op": "2026-12-12",
         "oud": {
@@ -1111,6 +1128,28 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De hoeveelheid regen in één dag is bijna de lengte van een volwassene."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "is het duidelijken hoe het meten hier werkt?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De vraag is duidelijk; de uitleg zegt nu wat 1825 mm betekent: het water zou 1,8 meter hoog staan.",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "is het duidelijken hoe het meten hier werkt?",
+            "labels": []
+          }
         }
       },
       "vorige_vraag": {
@@ -1361,6 +1400,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een temperatuurstijging van een heel seizoen in twee minuten verrast."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Heel verrassend. Klopt: van -20 naar 7 graden.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "vorige_vraag": {
@@ -2179,10 +2224,10 @@
       "explanation_en": "The coast redwood in California was measured at 116.22 metres in 2026; in 2006 it was 115.55 metres.",
       "explanation_nl": "De kustsequoia in Californië is in 2026 gemeten op 116,22 meter; in 2006 was dat 115,55 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "116.22 metres (2026)",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina; 116,22 wordt 116. Eenheid ontbrak in de vraag en is toegevoegd.",
         "gekeurd_op": "2026-12-12",
         "oud": {
@@ -2195,7 +2240,29 @@
           "reden_a": "Een boom hoger dan veel flats vind ik spectaculair.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Bekend record en de bron noemt 116,22 m; alleen decimalen weg. Hij groeit heel langzaam, dus 116 blijft jaren kloppen.",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {

@@ -557,7 +557,7 @@
       "explanation_en": "It remained the tallest structure in the world for roughly four millennia.",
       "explanation_nl": "De piramide bleef bijna vierduizend jaar het hoogste bouwwerk ter wereld.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Great Pyramid, the tomb of King Khufu (c.2589–2566 BC), with its original height of 146.5 meters, was the tallest structure in the world for 3,800 years.",
         "bron_geopend": true,
         "plezier": 5,
@@ -575,7 +575,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De piramide hield het hoogterecord duizenden jaren vast."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel jaar was de Grote Piramide het hoogste bouwwerk ter wereld?",

@@ -73,10 +73,10 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "46001",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Een tempo per minuut is voorstelbaar, maar hoe lang houd je dat vol?",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -98,7 +98,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Je kunt vanuit een minuut opdrukken naar een heel etmaal redeneren."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Charles Servizio deed in 1993 in één etmaal 46.001 push-ups. (Guinness World Records)",
       "explanation_en": "Charles Servizio completed 46,001 push-ups in 24 hours in 1993. (Guinness World Records)",
@@ -128,10 +139,10 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "100 carriages",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Een gewone intercity geeft houvast, maar deze trein vergde meerdere machinisten.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://www.rhb.ch/en/projects-and-dossiers/world-record/",
@@ -152,7 +163,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een gewone trein geeft houvast en honderd rijtuigen is uitzonderlijk."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De Zwitserse recordtrein bestond uit 100 rijtuigen met zeven machinisten. (rhb.ch)",
       "explanation_en": "The Swiss record train had 100 carriages and seven drivers. (rhb.ch)"
@@ -474,6 +496,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Met een eigen bouwset als vergelijking verrast het aantal steentjes."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt (2013, Times Square). De bronzin is nog geen citaat.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "explanation_nl": "Voor de levensgrote X-wing waren 5.335.200 LEGO-steentjes nodig. (Guinness World Records)",
@@ -627,6 +655,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een cake van meerdere kilometers is een beeld dat bijblijft."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Leuk record.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "explanation_nl": "De bakkers in Kerala maakten een cake van 5.300 meter lang. (Guinness World Records)",

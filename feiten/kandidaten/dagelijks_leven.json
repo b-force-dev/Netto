@@ -1035,11 +1035,20 @@
           "reden_b": "Bijna een cadeau per dag voor een heel jaar is een heerlijke uitkomst."
         },
         "plezier_voor_spelers": 5,
-        "voorgedragen": {
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Dit is een rekensom (1+3+6+...), geen schatting. Wie gaat rekenen, weet het precies.",
+          "op": "2026-12-18T07:30:00Z"
+        },
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Wie de coupletten meezingt kan de stapel cadeaus in gedachten zien groeien."
-        }
+          "reden": "Wie de coupletten meezingt kan de stapel cadeaus in gedachten zien groeien.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "twijfel": "Dit is een rekensom (1+3+6+...), geen schatting. Wie gaat rekenen, weet het precies."
       },
       "explanation_en": "Every day all earlier gifts are repeated: 1 + 3 + 6 + ... + 78 = 364.",
       "explanation_nl": "Elke dag komen alle eerdere cadeaus opnieuw: 1 + 3 + 6 + ... + 78 = 364.",
@@ -1239,7 +1248,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Harvey Mudd College (Math Fun Facts): bij 23 mensen is de kans 50,73% (volgens zoekresultaat); Wikipedia (Birthday problem) noemt hetzelfde.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Surprisingly, the answer is only 23 people to have at least a 50 percent chance of a match.",
         "bron_geopend": true,
         "plezier": 5,
@@ -1257,7 +1266,18 @@
           "op": "2026-12-17",
           "reden": "De kans loopt veel sneller op dan je in een kleine groep verwacht."
         },
-        "aanpassing": "De groepsgrootte en de kansgrens expliciet gemaakt."
+        "aanpassing": "De groepsgrootte en de kansgrens expliciet gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_en": "This assumes 365 equally likely birthdays and ignores leap years. With 23 people the chance is 50.7%.",
       "explanation_nl": "Dit gaat uit van 365 even waarschijnlijke verjaardagen zonder schrikkeldag. Bij 23 mensen is de kans 50,7%.",

@@ -26,7 +26,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "517 cm",
         "bron_geopend": true,
         "plezier": 5,
@@ -50,7 +50,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een bekend mensbeeld blijkt meer dan drie keer zo groot als een mens."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De David in Florence meet 517 centimeter, ruim vijf meter. (Wikipedia)",
       "explanation_en": "The David in Florence stands 517 centimetres tall, just over five metres. (Wikipedia)",

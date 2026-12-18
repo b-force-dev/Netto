@@ -283,7 +283,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'They returned to Venice in 1295, after 24 years, with many riches and treasures.'",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "They returned to Venice in 1295, after 24 years, with many riches and treasures; inleiding: returning home after 24 years",
         "bron_geopend": true,
         "plezier": 5,
@@ -299,7 +299,18 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel jaar was Marco Polo weg uit Venetië op zijn reis door Azië?",
@@ -558,6 +569,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een parade van olifanten op een bekende brug is een beeld dat bijblijft."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Een van de topvoorbeelden.",
+          "op": "2026-12-18T07:30:00Z"
         }
       }
     },
@@ -638,7 +655,13 @@
           "op": "2026-12-17",
           "reden": "Een complete hoofdstad bouwen in nog geen vier jaar is moeilijk voor te stellen."
         },
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Verrassend snel, goed te schatten.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel maanden duurde het om de Braziliaanse hoofdstad Brasília te bouwen?",
@@ -904,6 +927,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Van vijf schepen keren verrassend weinig mensen na de wereldreis terug."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Sterk verhaal in één getal.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "vorige_vraag": {

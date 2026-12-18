@@ -486,7 +486,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "632 years of construction",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -502,7 +502,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De bouw van één kerk duurde langer dan veel mensen zich kunnen voorstellen."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel jaar duurde de bouw van de Dom van Keulen?",
@@ -641,6 +652,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Met het aantal treden per verdieping kom je verrassend dicht bij het totaal."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Bekend gebouw, goed te schatten.",
+          "op": "2026-12-18T07:30:00Z"
         }
       }
     },
@@ -760,6 +777,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De omvang van de kerk maakt de korte bouwtijd verrassend."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Verrassend snel voor zo'n gebouw.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "vorige_vraag": {

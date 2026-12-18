@@ -86,7 +86,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Border length around West Berlin: 155 km",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "De omweg rond heel West-Berlijn maakt de lengte verrassend.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Berlin_Wall",
@@ -102,7 +102,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De lengte verrast wie alleen aan de muur dwars door de stad denkt."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De volledige grens rond West-Berlijn was 155 km lang. (en.wikipedia.org)",
       "explanation_en": "The border around West Berlin ran for 155 km. (en.wikipedia.org)",
@@ -151,7 +162,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De naam lokt een voor de hand liggende schatting uit die er flink naast zit."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De oorlog besloeg 116 jaar, inclusief perioden van vrede. (nl.wikipedia.org)",
       "explanation_en": "The war spanned 116 years, including periods of peace. (nl.wikipedia.org)",

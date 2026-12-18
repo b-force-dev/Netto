@@ -72,11 +72,20 @@
       },
       "plezier_voor_spelers": 3,
       "aanpassing": "In beide talen naar de motor gevraagd en de eenheid weggelaten.",
-      "voorgedragen": {
+      "claude_mening": {
+        "eens": false,
+        "oordeel": "twijfel",
+        "tekst": "Een getal uit een reclame van Dyson. Er staat geen bronzin bij en het verrast weinig.",
+        "op": "2026-12-18T07:30:00Z"
+      },
+      "voorgedragen_ingetrokken": {
         "door": "GPT-6.3 Astra",
         "op": "2026-12-17",
-        "reden": "De snelheid van een gewone föhnmotor gaat de verwachting ver te boven."
-      }
+        "reden": "De snelheid van een gewone föhnmotor gaat de verwachting ver te boven.",
+        "ingetrokken_door": "Claude",
+        "ingetrokken_op": "2026-12-18"
+      },
+      "twijfel": "Een getal uit een reclame van Dyson. Er staat geen bronzin bij en het verrast weinig."
     },
     "vorige_vraag": {
       "nl": "Hoeveel toeren per minuut draait een Dyson Supersonic-haardroger?",
@@ -295,6 +304,12 @@
         "door": "GPT-6.3 Astra",
         "op": "2026-12-17",
         "reden": "Een moderne computerprijs geeft houvast en het oude prijskaartje verrast."
+      },
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Leuk voor de vergelijking met nu.",
+        "op": "2026-12-18T07:30:00Z"
       }
     },
     "vorige_vraag": {
@@ -669,8 +684,8 @@
   },
   {
     "id": "hs-018",
-    "question_en": "How much fresh water does it take to make one cotton T-shirt?",
-    "question_nl": "Hoeveel zoet water is er nodig om één katoenen T-shirt te maken?",
+    "question_en": "How much water does it take to make one cotton T-shirt?",
+    "question_nl": "Hoeveel water is er nodig om één katoenen T-shirt te maken?",
     "answer": 2700,
     "unit": "litres",
     "category": "clothes",
@@ -681,7 +696,7 @@
     "explanation_en": "The European Commission puts it at an estimated 2,700 litres; other studies use different methods.",
     "explanation_nl": "De Europese Commissie schat het op 2.700 liter; andere onderzoeken rekenen anders.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "goedgekeurd",
       "brongetal": "an estimated 2,700 litres",
       "bron_geopend": true,
       "plezier": 5,
@@ -698,17 +713,40 @@
         "reden_b": "Duizenden liters voor één shirt blijven hangen."
       },
       "plezier_voor_spelers": 5,
-      "aanpassing": "De eenheid staat al bij het antwoord.",
+      "aanpassing": "'zoet' weggehaald",
       "voorgedragen": {
         "door": "GPT-6.3 Astra",
         "op": "2026-12-17",
         "reden": "De hoeveelheid water achter één alledaags kledingstuk is verbluffend."
-      }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 5
+      },
+      "eigenaar": {
+        "oordeel": "fantastisch",
+        "opmerking": "Niet hvl water? Zonder zoet",
+        "op": "2026-12-17",
+        "stap": "fix"
+      },
+      "definitief": false,
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Eens: 'zoet' weg, het blijft duidelijk.",
+        "op": "2026-12-18T07:26:51Z",
+        "voor": {
+          "oordeel": "fantastisch",
+          "opmerking": "Niet hvl water? Zonder zoet",
+          "labels": []
+        }
+      },
+      "aangepast_op": "2026-12-18T07:26:51Z"
     },
     "vorige_vraag": {
-      "nl": "Hoeveel liter zoet water is er nodig om één katoenen T-shirt te maken?",
-      "en": "How many litres of fresh water does it take to make one cotton T-shirt?",
-      "herschreven_op": "2026-12-17"
+      "nl": "Hoeveel zoet water is er nodig om één katoenen T-shirt te maken?",
+      "en": "How much fresh water does it take to make one cotton T-shirt?",
+      "herschreven_op": "2026-12-18T07:26:51Z"
     }
   },
   {
@@ -817,11 +855,20 @@
         "reden_b": ""
       },
       "plezier_voor_spelers": 4,
-      "voorgedragen": {
+      "claude_mening": {
+        "eens": false,
+        "oordeel": "twijfel",
+        "tekst": "Een droog cijfer uit 2024 dat elk jaar verandert, en er staat geen bronzin bij.",
+        "op": "2026-12-18T07:30:00Z"
+      },
+      "voorgedragen_ingetrokken": {
         "door": "GPT-6.3 Astra",
         "op": "2026-12-17",
-        "reden": "Je kunt vanuit één gangpad naar een hele supermarkt redeneren."
-      }
+        "reden": "Je kunt vanuit één gangpad naar een hele supermarkt redeneren.",
+        "ingetrokken_door": "Claude",
+        "ingetrokken_op": "2026-12-18"
+      },
+      "twijfel": "Een droog cijfer uit 2024 dat elk jaar verandert, en er staat geen bronzin bij."
     }
   },
   {

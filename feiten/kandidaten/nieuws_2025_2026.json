@@ -1124,6 +1124,24 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Zelfs één beklimming is uitzonderlijk en hier gaat het om tientallen."
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Kan niet meeste ofzo dit is random man lijkt het geen houvast",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eens: onbekende man, geen houvast om te schatten, en het getal loopt elk jaar op.",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Kan niet meeste ofzo dit is random man lijkt het geen houvast",
+            "labels": []
+          }
         }
       },
       "vorige_vraag": {
@@ -1716,6 +1734,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De waarde van het goud biedt een aanknopingspunt voor deze opvallende veilingprijs."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Leuk nieuwsfeit met een vast jaartal.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "vorige_vraag": {

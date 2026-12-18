@@ -190,11 +190,20 @@
           "reden_b": "Dat is meer dan een eitje per minuut."
         },
         "plezier_voor_spelers": 5,
-        "voorgedragen": {
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "De bron zegt 'tot tweeduizend', maar het antwoord is 1500. Dat klopt niet met elkaar.",
+          "op": "2026-12-18T07:30:00Z"
+        },
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Je kunt terugrekenen hoeveel tijd de koningin voor één eitje heeft."
-        }
+          "reden": "Je kunt terugrekenen hoeveel tijd de koningin voor één eitje heeft.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "twijfel": "De bron zegt 'tot tweeduizend', maar het antwoord is 1500. Dat klopt niet met elkaar."
       },
       "explanation_nl": "Tijdens de groei van het volk in het voorjaar kan een goede koningin zo’n 1.500 eitjes per dag leggen. (en.wikipedia.org)",
       "explanation_en": "During spring colony growth, a healthy queen can lay about 1,500 eggs per day. (en.wikipedia.org)"

@@ -137,7 +137,25 @@
           "op": "2026-12-17",
           "reden": "Een enkele draai duurt op Venus verrassend veel langer dan op aarde."
         },
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "niet een volledige dag op venus of een dag op venus?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De zin klopt zo. Eén draai om de as duurt 243 dagen. Een 'dag op Venus' (van zonsopgang tot zonsopgang) is iets anders: 117 dagen. Daarom liever niet 'een dag op Venus'.",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "niet een volledige dag op venus of een dag op venus?",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "Eén draai duurt 243 aardse dagen, langer dan een Venusjaar. (nl.wikipedia.org)",
       "explanation_en": "One rotation takes 243 Earth days, longer than a Venusian year. (nl.wikipedia.org)",

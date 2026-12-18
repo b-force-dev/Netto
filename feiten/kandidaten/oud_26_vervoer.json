@@ -1148,7 +1148,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "1903 Wright Flyer",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -1158,7 +1158,29 @@
           "reden_a": "Een bekend geschiedenisfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Dubbel: de definitieve Wright Flyer-vraag noemt 1903 al in de zin. Liever afkeuren.",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "De Wright Flyer vloog in 1903. (airandspace.si.edu)",
       "explanation_en": "The Wright Flyer flew in 1903. (airandspace.si.edu)"

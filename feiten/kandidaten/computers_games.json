@@ -348,6 +348,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De stapel diskettes maakt de omvang van een vertrouwd programma tastbaar."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Leuk nostalgisch weetje.",
+          "op": "2026-12-18T07:30:00Z"
         }
       },
       "vorige_vraag": {
@@ -639,7 +645,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Nintendo blijkt al een eeuw voor de Game Boy te zijn opgericht."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {

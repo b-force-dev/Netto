@@ -631,7 +631,18 @@
         "door": "GPT-6.3 Astra",
         "op": "2026-12-17",
         "reden": "Een mensenleeftijd voor een paard maakt dit record meteen invoelbaar."
-      }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 5
+      },
+      "eigenaar": {
+        "oordeel": "fantastisch",
+        "opmerking": "",
+        "op": "2026-12-17",
+        "stap": "klaar"
+      },
+      "definitief": true
     },
     "vorige_vraag": {
       "nl": "Hoe oud werd Old Billy, het oudst geworden paard ooit, in jaren?",
@@ -697,6 +708,12 @@
         "door": "GPT-6.3 Astra",
         "op": "2026-12-17",
         "reden": "Je rekent op één ei per dag en de kip gaat daar nog overheen."
+      },
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Klopt (Guinness, 1979). Er staat nog geen bronzin bij.",
+        "op": "2026-12-18T07:30:00Z"
       }
     }
   },
@@ -814,6 +831,12 @@
         "door": "GPT-6.3 Astra",
         "op": "2026-12-17",
         "reden": "De route over de oceaan maakt de afstand van één vlucht voorstelbaar."
+      },
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Klopt (vogel B6, 2022). Er staat nog geen bronzin bij.",
+        "op": "2026-12-18T07:30:00Z"
       }
     },
     "vorige_vraag": {
@@ -837,7 +860,7 @@
       "oordeel": "goedgekeurd",
       "brongetal": "564 m",
       "bron_geopend": true,
-      "plezier": 5,
+      "plezier": 4,
       "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
       "gekeurd_op": "2026-12-12",
       "speler": {
@@ -848,15 +871,12 @@
       },
       "plezier_voor_spelers": 4,
       "eigenaar": {
-        "oordeel": "opmerking",
-        "opmerking": "in meters kna hier misschien wel uit of niet",
+        "oordeel": "goed",
+        "opmerking": "",
         "op": "2026-12-17",
-        "stap": "fix",
-        "labels": [
-          "eenheid_weg"
-        ]
+        "stap": "klaar"
       },
-      "definitief": false,
+      "definitief": true,
       "claude_mening": {
         "eens": true,
         "oordeel": "goed",
@@ -871,7 +891,11 @@
         }
       },
       "aangepast_op": "2026-12-17T15:22:15Z",
-      "aanpassing": "'in meters' weggehaald"
+      "aanpassing": "'in meters' weggehaald",
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 5
+      }
     },
     "vorige_vraag": {
       "nl": "Hoe diep in meters dook een keizerspinguïn bij de diepste gemeten duik?",

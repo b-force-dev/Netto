@@ -270,8 +270,8 @@
     },
     {
       "id": "bastille-prisoners-storming",
-      "question_en": "How many prisoners were inside the Bastille when Parisians stormed it in 1789?",
-      "question_nl": "Hoeveel gevangenen zaten er in de Bastille toen de Parijzenaars die in 1789 bestormden?",
+      "question_en": "How many prisoners were in the Bastille when it was stormed in 1789?",
+      "question_nl": "Hoeveel gevangenen zaten er in de Bastille tijdens de bestorming in 1789?",
       "answer": 7,
       "unit": "gevangenen",
       "category": "Geschiedenis",
@@ -293,7 +293,32 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De beroemde bestorming doet een veel vollere gevangenis vermoeden."
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "Misschien tijdens de bestorming in de Franse revolutie of niet?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, 'tijdens de bestorming' leest beter. 1789 zegt genoeg; 'Franse Revolutie' maakt de zin alleen langer.",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "Misschien tijdens de bestorming in de Franse revolutie of niet?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T07:26:51Z",
+        "aanpassing": "'tijdens de bestorming' en korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel gevangenen zaten er in de Bastille toen de Parijzenaars die in 1789 bestormden?",
+        "en": "How many prisoners were inside the Bastille when Parisians stormed it in 1789?",
+        "herschreven_op": "2026-12-18T07:26:51Z"
       }
     },
     {

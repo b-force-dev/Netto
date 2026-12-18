@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "badminton-smash-speed",
-      "question_en": "How fast did the shuttle travel in km/h on the fastest shot recorded in men’s badminton?",
-      "question_nl": "Hoe snel vloog de shuttle bij de hardste slag ooit gemeten in het mannenbadminton, in km/u?",
+      "question_en": "How fast was the fastest badminton smash ever recorded?",
+      "question_nl": "Hoe snel ging de hardste badmintonslag ooit gemeten?",
       "answer": 565,
       "unit": "km/u",
       "category": "Sport",
@@ -18,7 +18,7 @@
       "explanation_en": "A camera capable of taking 40,000 pictures a second caught the shuttle just as it left the racket.",
       "explanation_nl": "Een camera die 40.000 beelden per seconde kan maken, legde de shuttle vast net toen die het racket verliet.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "565 km/h",
         "bron_geopend": true,
         "plezier": 5,
@@ -27,7 +27,41 @@
         "oud": {
           "question_en": "What speed in km/h did the shuttle reach in the fastest badminton smash on record?",
           "question_nl": "Hoe snel vloog de shuttle bij de hardste badmintonsmash ooit, in km/u?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "doe korter, en mannen kan mannen niet weg uit met alle respect denk ik niet dat een vrouw harder heeft geslagen",
+          "op": "2026-12-17",
+          "stap": "fix",
+          "labels": [
+            "te_lang"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter gemaakt en 'mannen' weg: het vrouwenrecord (438 km/u) is lager, dus 565 is de hardste slag ooit.",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "doe korter, en mannen kan mannen niet weg uit met alle respect denk ik niet dat een vrouw harder heeft geslagen",
+            "labels": [
+              "te_lang"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-18T07:26:51Z",
+        "aanpassing": "korter, 'mannenbadminton' en 'in km/u' weg"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe snel vloog de shuttle bij de hardste slag ooit gemeten in het mannenbadminton, in km/u?",
+        "en": "How fast did the shuttle travel in km/h on the fastest shot recorded in men’s badminton?",
+        "herschreven_op": "2026-12-18T07:26:51Z"
       }
     },
     {

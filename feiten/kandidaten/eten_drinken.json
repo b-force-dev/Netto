@@ -20,7 +20,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Oreos were introduced in 1912 by Nabisco, and the brand has been owned by Mondelez International since its acquisition of Nabisco in 2012.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Jaartal staat exact in de bron; het jaar verrast omdat het koekje modern lijkt.",
         "gekeurd_op": "2026-12-13",
         "speler": {
@@ -34,7 +34,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Het vertrouwde koekje blijkt al meer dan een eeuw oud."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {
@@ -158,6 +169,12 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een alledaags gemak blijkt verrassend recent."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Jaartal, maar wel verrassend laat. Wel hetzelfde antwoord als Mickey Mouse en penicilline (1928).",
+          "op": "2026-12-18T07:30:00Z"
         }
       }
     },
