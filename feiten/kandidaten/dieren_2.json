@@ -758,8 +758,8 @@
     },
     {
       "id": "hond-grootste-nest",
-      "question_en": "How many puppies were in the largest recorded dog litter?",
-      "question_nl": "Hoeveel puppy's zaten er in het grootste geregistreerde hondennest?",
+      "question_en": "How many puppies were in the largest litter ever?",
+      "question_nl": "Hoeveel puppy's zaten er in het grootste nest ooit?",
       "answer": 24,
       "unit": "puppy's",
       "category": "dieren",
@@ -767,8 +767,8 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/largest-litter-dog",
       "checked_on": "2026-12-14",
       "evidence_nl": "Guinness World Records: \"The largest litter of puppies is 24, all of whom were born on 29 November 2004 to Tia, a Neapolitan mastiff, owned by Damian Ward (UK) and Anne Kellegher (Ireland) of Manea, Cambridgeshire, UK.\"",
-      "explanation_en": "All 24 puppies were born to Tia, a Neapolitan mastiff, in 2004.",
-      "explanation_nl": "Alle 24 puppy's werden in 2004 geboren bij Tia, een Napolitaanse mastiff.",
+      "explanation_en": "The largest recorded dog litter: all 24 puppies were born to Tia, a Neapolitan mastiff, in 2004.",
+      "explanation_nl": "Het grootste geregistreerde hondennest: alle 24 puppy's werden in 2004 geboren bij Tia, een Napolitaanse mastiff.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The largest litter of puppies is 24, all of whom were born on 29 November 2004 to Tia, a Neapolitan mastiff, owned by Damian Ward (UK) and Anne Kellegher (Ireland) of Manea, Cambridgeshire, UK.",
@@ -832,7 +832,14 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "aanpassing": "korter, op verzoek van de eigenaar (blijft definitief)"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel puppy's zaten er in het grootste geregistreerde hondennest?",
+        "en": "How many puppies were in the largest recorded dog litter?",
+        "herschreven_op": "2026-12-18T20:27:31Z",
+        "op_verzoek_eigenaar": true
       }
     },
     {
