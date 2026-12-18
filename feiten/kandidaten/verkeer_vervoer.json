@@ -878,18 +878,21 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "'in 2024' weggehaald",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:29:21Z"
+        },
+        "aangepast_op": "2026-12-18T07:30:00Z",
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Je kunt een gewone fiets als maat nemen en komt tientallen fietsen verder."
-        },
-        "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "'In 2024' weggehaald, anders voelt de vraag snel oud.",
-          "op": "2026-12-18T07:30:00Z"
-        },
-        "aangepast_op": "2026-12-18T07:30:00Z"
+          "reden": "Je kunt een gewone fiets als maat nemen en komt tientallen fietsen verder.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang was de langste fiets ter wereld in 2024?",

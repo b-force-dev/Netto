@@ -229,16 +229,19 @@
         },
         "plezier_voor_spelers": 5,
         "aanpassing": "Naam en plaats uit de recordvraag gehaald.",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:29:21Z"
+        },
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "De hoogte van een zelfgemaakte sneeuwpop geeft een verrassend contrast."
-        },
-        "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Grappig record.",
-          "op": "2026-12-18T07:30:00Z"
+          "reden": "De hoogte van een zelfgemaakte sneeuwpop geeft een verrassend contrast.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
         }
       },
       "vorige_vraag": {
@@ -508,10 +511,19 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "In beide talen duidelijk gemaakt dat lichtjes de boom vormen.",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "Claude",
           "op": "2026-12-18",
-          "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
+          "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekende plek: een lichtjesboom op een berg kan 50 of 1000 meter zijn, niets om op te schatten.",
+          "op": "2026-12-18T10:29:21Z"
         }
       },
       "vorige_vraag": {
@@ -580,16 +592,19 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig record: de bal is zo groot als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:27:47Z"
+        },
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Een kerstbal zo groot als een kamer is direct voor te stellen."
-        },
-        "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Goed voor rond de kerst.",
-          "op": "2026-12-18T07:30:00Z"
+          "reden": "Een kerstbal zo groot als een kamer is direct voor te stellen.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
         }
       },
       "vorige_vraag": {

@@ -144,10 +144,19 @@
         "plezier": 4,
         "opmerking": "Getal exact in de bron. Iedereen kent een T-shirt; 260 is onvoorstelbaar.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Je ziet de lagen voor je en vraagt je af hoe iemand nog kon bewegen."
+          "reden": "Je ziet de lagen voor je en vraagt je af hoe iemand nog kon bewegen.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Record van een onbekend iemand: geen aanknopingspunt, het getal hangt af van hoe ver één persoon wilde gaan.",
+          "op": "2026-12-18T10:28:03Z"
         }
       }
     },
@@ -221,10 +230,19 @@
         "plezier": 4,
         "opmerking": "Getal en hoorntje van 7,3 cm in de bron. Bekend ding, 132 is een echte wauw.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Eén hoorntje biedt een herkenbare schaal voor een onvoorstelbare stapel ijs."
+          "reden": "Eén hoorntje biedt een herkenbare schaal voor een onvoorstelbare stapel ijs.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:29:21Z"
         }
       }
     },
@@ -376,11 +394,7 @@
         "plezier": 5,
         "opmerking": "Getal exact in de Guinness-bron. Zeepbel is herkenbaar, 417 mensen verrast.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
-          "door": "GPT-6.3 Astra",
-          "op": "2026-12-17",
-          "reden": "Een zeepbel met ruimte voor honderden mensen zet je schatting op zijn kop."
-        },
+        "voorgedragen": null,
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
@@ -393,15 +407,17 @@
         },
         "definitief": false,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-18T07:26:51Z",
-          "voor": {
-            "oordeel": "fantastisch",
-            "opmerking": "",
-            "labels": []
-          }
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:29:21Z"
+        },
+        "voorgedragen_ingetrokken": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een zeepbel met ruimte voor honderden mensen zet je schatting op zijn kop.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
         }
       }
     },

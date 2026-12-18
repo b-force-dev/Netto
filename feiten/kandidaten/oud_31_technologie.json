@@ -519,8 +519,8 @@
     },
     {
       "id": "oud-nr91",
-      "question_en": "In what year did Kodak engineer Steven Sasson build his first self-contained digital camera?",
-      "question_nl": "In welk jaar bouwde Kodak-ingenieur Steven Sasson zijn eerste zelfstandige digitale camera?",
+      "question_en": "In what year was the first digital camera built?",
+      "question_nl": "In welk jaar werd de eerste digitale camera gebouwd?",
       "answer": 1975,
       "unit": "jaar",
       "category": "Technologie",
@@ -570,7 +570,12 @@
         }
       },
       "explanation_nl": "Steven Sasson bouwde de zelfstandige digitale camera in 1975 bij Kodak. (en.wikipedia.org)",
-      "explanation_en": "Steven Sasson built the self-contained digital camera at Kodak in 1975. (en.wikipedia.org)"
+      "explanation_en": "Steven Sasson built the self-contained digital camera at Kodak in 1975. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "In welk jaar bouwde Kodak-ingenieur Steven Sasson zijn eerste zelfstandige digitale camera?",
+        "en": "In what year did Kodak engineer Steven Sasson build his first self-contained digital camera?",
+        "herschreven_op": "2026-12-18T10:27:47Z"
+      }
     },
     {
       "id": "oud-nr1476",

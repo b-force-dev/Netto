@@ -44,10 +44,19 @@
           "reden_b": "Een hamburger van ruim een ton zie ik zo voor me."
         },
         "plezier_voor_spelers": 4,
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "Claude",
           "op": "2026-12-18",
-          "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
+          "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:29:21Z"
         }
       },
       "explanation_nl": "De Duitse hamburger woog 1.164,2 kilogram, meer dan een ton. (Guinness World Records)",
@@ -383,10 +392,19 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "Claude",
           "op": "2026-12-18",
-          "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
+          "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig record: de kaas is zo zwaar als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:27:47Z"
         }
       },
       "explanation_nl": "De cheddar uit Granby woog 26,09 ton, dus 26.090 kilogram. (Guinness World Records)",

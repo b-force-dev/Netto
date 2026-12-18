@@ -56,8 +56,8 @@
     },
     {
       "id": "kanakuri-marathon-years",
-      "question_en": "How many full years did Japanese runner Shiso Kanakuri take to finish his Olympic marathon?",
-      "question_nl": "Hoeveel volle jaren deed de Japanse loper Shiso Kanakuri over zijn olympische marathon?",
+      "question_en": "How many years did the slowest Olympic marathon ever take?",
+      "question_nl": "Hoeveel jaar duurde de langzaamste olympische marathon ooit?",
       "answer": 54,
       "unit": "jaar",
       "category": "Sport",
@@ -79,6 +79,11 @@
           "op": "2026-12-17",
           "reden": "Een marathon die meer dan een halve eeuw duurt is een verhaal op zich."
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel volle jaren deed de Japanse loper Shiso Kanakuri over zijn olympische marathon?",
+        "en": "How many full years did Japanese runner Shiso Kanakuri take to finish his Olympic marathon?",
+        "herschreven_op": "2026-12-18T10:29:21Z"
       }
     },
     {
@@ -178,10 +183,19 @@
         "plezier": 4,
         "opmerking": "Getal en hometrainer gezien. Absurd beeld, je kunt er toch naar schatten. Naam heeft soortwoord (grootmeester).",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Zelfs één partij zonder bord is al lastig voor te stellen."
+          "reden": "Zelfs één partij zonder bord is al lastig voor te stellen.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekende persoon en een omslachtige vraag: geen aanknopingspunt.",
+          "op": "2026-12-18T10:29:21Z"
         }
       }
     },
@@ -227,12 +241,21 @@
         "plezier": 4,
         "opmerking": "Getal 438 staat meermaals in de tekst (in de URL staat 436, dat is de oude kop; de tekst zelf zegt 438). Groot verhaal, verrassend lang.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Met een oceaan als afstand is het verleidelijk de tijd op zee te onderschatten."
+          "reden": "Met een oceaan als afstand is het verleidelijk de tijd op zee te onderschatten.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
         },
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekende persoon: de speler heeft geen aanknopingspunt.",
+          "op": "2026-12-18T10:29:21Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel dagen dreef visser Salvador Alvarenga in een bootje van Mexico naar de Marshalleilanden?",
