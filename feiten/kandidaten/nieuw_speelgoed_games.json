@@ -1,7 +1,7 @@
 {
   "theme": "speelgoed en games",
   "checked_on": "2026-12-18",
-  "source_note": "Gemaakt door Sonnet 5.5 op 18-12-2026; nog niet gekeurd.",
+  "source_note": "Gemaakt door Sonnet 5.5 op 18-12-2026 (20 vragen); gekeurd op 18-12-2026 door Sonnet 5.5: 7 goed, 2 na aanpassing, 11 afgekeurd.",
   "puzzles": [],
   "questions": [
     {
@@ -16,7 +16,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "According to a survey by Japan's Fire and Disaster Management Agency, 685 viewers—310 male and 375 female—were taken to hospitals by ambulances",
       "explanation_en": "The episode aired once in Japan, on 16 December 1997; flashing red and blue lights caused seizures in children across the country, and it was never broadcast again.",
-      "explanation_nl": "De aflevering werd maar één keer uitgezonden in Japan, op 16 december 1997; flitsende rode en blauwe lichten veroorzaakten aanvallen bij kinderen in het hele land. Ze is nooit meer uitgezonden."
+      "explanation_nl": "De aflevering werd maar één keer uitgezonden in Japan, op 16 december 1997; flitsende rode en blauwe lichten veroorzaakten aanvallen bij kinderen in het hele land. Ze is nooit meer uitgezonden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "According to a survey by Japan's Fire and Disaster Management Agency, 685 viewers—310 male and 375 female—were taken to hospitals by ambulances",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (Wikipedia, brandweerbureau) noemt 685 kijkers naar het ziekenhuis. Pokémon kent iedereen, en je kunt redeneren (tientallen? honderden?) maar zit er toch naast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "teen-talk-barbie-zinnen",
@@ -30,21 +38,42 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The dolls contained voice boxes pre-programmed with a random selection of four phrases from a pool of 270 possibilities",
       "explanation_en": "Mattel’s 1992 doll said four random phrases when you pressed a button. One of them, “Math class is tough”, caused a storm of protest.",
-      "explanation_nl": "De pop van Mattel uit 1992 zei vier willekeurige zinnen als je op een knop drukte. Eén daarvan, “Math class is tough”, zorgde voor een storm van protest."
+      "explanation_nl": "De pop van Mattel uit 1992 zei vier willekeurige zinnen als je op een knop drukte. Eén daarvan, “Math class is tough”, zorgde voor een storm van protest.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a random selection of four phrases from a pool of 270 possibilities",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (270), maar de vraag is lastig te lezen en het aantal mogelijke zinnen is een pure gok zonder wauw.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "tetris-level-157",
       "question_en": "At which level did Tetris crash when a 13-year-old finally beat it?",
       "question_nl": "Op welk level crashte Tetris toen een 13-jarige het spel voor het eerst uitspeelde?",
       "answer": 157,
-      "unit": "level",
+      "unit": "levels",
       "category": "games",
       "why_uncertain": "Hoe ver kun je komen in een spel dat steeds sneller wordt? Tot dan toe was geen mens bij het einde.",
       "source_url": "https://en.wikipedia.org/wiki/Willis_Gibson",
       "checked_on": "2026-12-18",
       "evidence_nl": "He is best known for becoming the first person to \"beat the game\" of Tetris on December 21, 2023, after he triggered a game crash on the previously unreached level 157.",
       "explanation_en": "Willis Gibson, known online as Blue Scuti, played the NES version until the game’s code could no longer cope. Before that, the crash had only been reached with AI and tool assistance.",
-      "explanation_nl": "Willis Gibson, online bekend als Blue Scuti, speelde de NES-versie tot de code het niet meer aankon. Daarvoor was de crash alleen met AI en hulpmiddelen bereikt."
+      "explanation_nl": "Willis Gibson, online bekend als Blue Scuti, speelde de NES-versie tot de code het niet meer aankon. Daarvoor was de crash alleen met AI en hulpmiddelen bereikt.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "he triggered a game crash on the previously unreached level 157",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron noemt level 157. Bekend verhaal, je kunt redeneren (99? 200?) en 157 verrast. Eenheid in het meervoud gezet.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "At which level did Tetris crash when a 13-year-old finally beat it?",
+          "question_nl": "Op welk level crashte Tetris toen een 13-jarige het spel voor het eerst uitspeelde?",
+          "unit": "level"
+        }
+      }
     },
     {
       "id": "magie-monopoly-patent",
@@ -58,7 +87,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Magie held her 1923 patent until 1935, when she sold it to Parker Brothers for $500",
       "explanation_en": "Elizabeth Magie’s Landlord’s Game was the forerunner of Monopoly. Parker Brothers bought her patent in 1935, around the time it started distributing Monopoly, which it had bought from Charles Darrow.",
-      "explanation_nl": "Het Landlord’s Game van Elizabeth Magie was de voorloper van Monopoly. Parker Brothers kocht haar patent in 1935, toen het bedrijf Monopoly net verspreidde, dat het van Charles Darrow had gekocht."
+      "explanation_nl": "Het Landlord’s Game van Elizabeth Magie was de voorloper van Monopoly. Parker Brothers kocht haar patent in 1935, toen het bedrijf Monopoly net verspreidde, dat het van Charles Darrow had gekocht.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Magie held her 1923 patent until 1935, when she sold it to Parker Brothers for $500",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt ($500), maar rond getal (500 is verdacht) en de bedenkster is onbekend.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "hoelahoep-miljoen",
@@ -72,7 +109,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "a fad began in July 1958: twenty-five million plastic hoops were sold in less than four months, and sales reached more than 100 million units in two years",
       "explanation_en": "The hoops sold for $1.98 each. The craze started in July 1958 and passed 100 million hoops within two years.",
-      "explanation_nl": "De hoepels kostten $1,98 per stuk. De rage begon in juli 1958 en kwam binnen twee jaar boven de 100 miljoen hoepels."
+      "explanation_nl": "De hoepels kostten $1,98 per stuk. De rage begon in juli 1958 en kwam binnen twee jaar boven de 100 miljoen hoepels.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "twenty-five million plastic hoops were sold in less than four months",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron noemt 25 miljoen hoepels in minder dan vier maanden. Bekend ding, mooie rage, je kunt redeneren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "furby-1999",
@@ -86,7 +131,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "More than 40 million Furbies were sold during the three years of its original production, with 1.8 million sold in 1998 and 14 million in 1999.",
       "explanation_en": "The talking toy launched for the 1998 holiday season and at first spoke only “Furbish”. In 1998 1.8 million were sold, so 1999 was almost eight times bigger.",
-      "explanation_nl": "Het pratende speelgoed kwam uit voor de feestdagen van 1998 en sprak eerst alleen “Furbish”. In 1998 werden er 1,8 miljoen verkocht, dus 1999 was bijna acht keer zo groot."
+      "explanation_nl": "Het pratende speelgoed kwam uit voor de feestdagen van 1998 en sprak eerst alleen “Furbish”. In 1998 werden er 1,8 miljoen verkocht, dus 1999 was bijna acht keer zo groot.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "with 1.8 million sold in 1998 and 14 million in 1999",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (14 miljoen), maar een gewoon verkoopcijfer zonder verrassing en de zin 'het tweede jaar' is omslachtig.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "virtual-boy-spellen",
@@ -100,7 +153,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "led Nintendo to discontinue production and game development in 1996, following the release of only 22 games",
       "explanation_en": "The red-and-black 3D console is Nintendo’s lowest-selling standalone console, with just 770,000 units sold.",
-      "explanation_nl": "De rood-zwarte 3D-console is Nintendo’s minst verkochte losse console, met slechts 770.000 exemplaren."
+      "explanation_nl": "De rood-zwarte 3D-console is Nintendo’s minst verkochte losse console, met slechts 770.000 exemplaren.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "following the release of only 22 games",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (22), maar de Virtual Boy is onbekend bij een gewone speler: klein gokgetal zonder wauw.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "pacman-maanden",
@@ -114,7 +175,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The game that later became Pac-Man began development in early 1979 and took one year and five months to complete, the longest for any video game to that date.",
       "explanation_en": "Toru Iwatani started in early 1979. At the time it was the longest development of any video game.",
-      "explanation_nl": "Toru Iwatani begon in het begin van 1979. Het was toen de langste ontwikkeling van alle videogames."
+      "explanation_nl": "Toru Iwatani begon in het begin van 1979. Het was toen de langste ontwikkeling van alle videogames.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "began development in early 1979 and took one year and five months to complete",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron: een jaar en vijf maanden, dus 17 maanden. Pac-Man kent iedereen en je kunt redeneren; verrassing is bescheiden.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "fortnite-wereldbeker",
@@ -128,7 +197,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "A total US$30 million prize pool was available across the various competitions.",
       "explanation_en": "The 2019 tournament took place in Arthur Ashe Stadium in New York. In the solo final, 16-year-old Kyle “Bugha” Giersdorf took home US$3 million.",
-      "explanation_nl": "Het toernooi van 2019 vond plaats in het Arthur Ashe Stadium in New York. De 16-jarige Kyle “Bugha” Giersdorf won de solofinale en nam $3 miljoen mee naar huis."
+      "explanation_nl": "Het toernooi van 2019 vond plaats in het Arthur Ashe Stadium in New York. De 16-jarige Kyle “Bugha” Giersdorf won de solofinale en nam $3 miljoen mee naar huis.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "A total US$30 million prize pool was available across the various competitions.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron noemt een prijzenpot van 30 miljoen dollar. Officieel bedrag, bekend spel, groter dan je denkt voor een game-toernooi.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "wordle-eerste-spelers",
@@ -142,7 +219,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "the game's player base rose greatly: from 90 players on November 1, 2021, to over 300,000 by January 2, 2022",
       "explanation_en": "Its maker Wardle first shared the word game only with his partner and relatives. After he added the emoji result grid, it went viral on Twitter in late December 2021.",
-      "explanation_nl": "Maker Wardle deelde het woordspel eerst alleen met zijn partner en familie. Nadat hij het deelbare emoji-raster had toegevoegd, werd het eind december 2021 een hit op Twitter."
+      "explanation_nl": "Maker Wardle deelde het woordspel eerst alleen met zijn partner en familie. Nadat hij het deelbare emoji-raster had toegevoegd, werd het eind december 2021 een hit op Twitter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "from 90 players on November 1, 2021, to over 300,000 by January 2, 2022",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron: 90 spelers op 1 november 2021. Wordle kent iedereen; dat een rage zo klein begon is een echte wauw.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "mew-eerste-uitdeling",
@@ -156,11 +241,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "During initial distributions for Mew, the pool of those who would potentially receive one was relatively small—numbering only twenty in the first and one hundred in the second—due to the fact that each Mew had to be individually generated on Morimoto's PC and then manually traded to winning cartridges.",
       "explanation_en": "Programmer Shigeki Morimoto secretly added Mew at the very end of development of Pokémon Red and Blue. Each Mew had to be generated on his own PC and traded by hand.",
-      "explanation_nl": "Programmeur Shigeki Morimoto voegde Mew helemaal aan het eind van de ontwikkeling van Pokémon Red en Blue stiekem toe. Elke Mew moest op zijn eigen pc worden gemaakt en met de hand worden geruild."
+      "explanation_nl": "Programmeur Shigeki Morimoto voegde Mew helemaal aan het eind van de ontwikkeling van Pokémon Red en Blue stiekem toe. Elke Mew moest op zijn eigen pc worden gemaakt en met de hand worden geruild.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the pool of those who would potentially receive one was relatively small—numbering only twenty in the first and one hundred in the second",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron noemt 20 als grootte van de groep die een Mew kon winnen, niet duidelijk als aantal ontvangers. Daarbij te nichegericht en een klein gokgetal.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "pet-rock-winst",
-      "question_en": "How many cents of profit did the inventor of the Pet Rock make on each one?",
+      "question_en": "How many cents of profit did the inventor of the Pet Rock, a rock sold as a pet, make on each one?",
       "question_nl": "Hoeveel cent winst maakte de bedenker van de Pet Rock, een steen als huisdier, op elke steen?",
       "answer": 95,
       "unit": "cent",
@@ -170,7 +263,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Dahl sold nearly 1.5 million Pet Rocks for just under $4 each during the initial release, turning 95 cents profit on each unit, and became a millionaire.",
       "explanation_en": "Gary Dahl sold nearly 1.5 million of them for just under $4 each and became a millionaire.",
-      "explanation_nl": "Gary Dahl verkocht er bijna 1,5 miljoen voor net geen $4 per stuk en werd miljonair."
+      "explanation_nl": "Gary Dahl verkocht er bijna 1,5 miljoen voor net geen $4 per stuk en werd miljonair.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "turning 95 cents profit on each unit",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron: 95 cent winst per steen. Grappig verhaal. Engelse zin kreeg de uitleg 'a rock sold as a pet', zodat NL en EN gelijk zijn.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How many cents of profit did the inventor of the Pet Rock make on each one?",
+          "question_nl": "Hoeveel cent winst maakte de bedenker van de Pet Rock, een steen als huisdier, op elke steen?"
+        }
+      }
     },
     {
       "id": "condor-playstation-3",
@@ -184,7 +289,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "In 2010, the Air Force Research Laboratory built the Condor Cluster using 1,760 PS3 consoles, achieving 500 trillion floating-point operations per second.",
       "explanation_en": "The Condor Cluster was the 33rd most powerful supercomputer in the world at the time and was used to analyse high-resolution satellite images.",
-      "explanation_nl": "De Condor Cluster was destijds de 33e krachtigste supercomputer ter wereld en werd gebruikt om satellietbeelden met hoge resolutie te analyseren."
+      "explanation_nl": "De Condor Cluster was destijds de 33e krachtigste supercomputer ter wereld en werd gebruikt om satellietbeelden met hoge resolutie te analyseren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the Air Force Research Laboratory built the Condor Cluster using 1,760 PS3 consoles",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (Wikipedia) noemt 1.760 PS3's in de Condor Cluster. Bekende console, onverwacht gebruik; je kunt redeneren (honderden? duizenden?).",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "radar-scope-donkey-kong",
@@ -198,7 +311,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Its poor reception in America filled a warehouse with 2,000 unsold Radar Scope machines",
       "explanation_en": "Nintendo of America had ordered 3,000 machines of its flop Radar Scope. Shigeru Miyamoto’s new game turned the 2,000 unsold ones into the hit Donkey Kong, Mario’s first appearance in a video game.",
-      "explanation_nl": "Nintendo of America had 3.000 machines van de flop Radar Scope besteld. Het nieuwe spel van Shigeru Miyamoto veranderde de 2.000 onverkochte in de hit Donkey Kong, waarin Mario voor het eerst in een videogame opdook."
+      "explanation_nl": "Nintendo of America had 3.000 machines van de flop Radar Scope besteld. Het nieuwe spel van Shigeru Miyamoto veranderde de 2.000 onverkochte in de hit Donkey Kong, waarin Mario voor het eerst in een videogame opdook.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Its poor reception in America filled a warehouse with 2,000 unsold Radar Scope machines",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat in de bron (2.000), maar het is rond (2000 is verdacht) en Radar Scope is onbekend.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "rubik-eerste-wk",
@@ -212,7 +333,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Minh Thai from the United States of America was the winner with a best time of 22.95 after three attempts for each contestant.",
       "explanation_en": "The championship was held in Budapest on 5 June 1982. The winner was 16-year-old Minh Thai from Los Angeles; nineteen competitors took part.",
-      "explanation_nl": "Het kampioenschap werd op 5 juni 1982 in Boedapest gehouden. De winnaar was de 16-jarige Minh Thai uit Los Angeles; negentien deelnemers deden mee."
+      "explanation_nl": "Het kampioenschap werd op 5 juni 1982 in Boedapest gehouden. De winnaar was de 16-jarige Minh Thai uit Los Angeles; negentien deelnemers deden mee.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Minh Thai from the United States of America was the winner with a best time of 22.95 after three attempts for each contestant.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron: 22,95 seconde. Honderdsten van een seconde is een eenheid die niemand verwacht, en de bron is verwarrend (1981 en 1982).",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "minecraft-mojang-prijs",
@@ -226,7 +355,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "On 15 September 2014, Microsoft, the developer behind the Microsoft Windows operating system and Xbox video game console, announced a $2.5 billion acquisition of Mojang, which included the Minecraft intellectual property.",
       "explanation_en": "Microsoft announced the deal on 15 September 2014. It included the Minecraft intellectual property.",
-      "explanation_nl": "Microsoft maakte de deal op 15 september 2014 bekend. De rechten op Minecraft zaten erbij."
+      "explanation_nl": "Microsoft maakte de deal op 15 september 2014 bekend. De rechten op Minecraft zaten erbij.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Mojang and the Minecraft intellectual property were purchased by Microsoft for US$2.5 billion",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (2,5 miljard), maar als 2500 miljoen is de eenheid vreemd en het getal rond.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "mr-potato-head-tv",
@@ -240,7 +377,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "On April 30, 1952, Mr. Potato Head became the first toy advertised on television.",
       "explanation_en": "The first Mr. Potato Head was sold as plastic parts to push into a real potato. Only in 1964 did Hasbro put a plastic body in the box.",
-      "explanation_nl": "De eerste Mr. Potato Head werd verkocht als plastic onderdelen om in een echte aardappel te prikken. Pas in 1964 deed Hasbro een plastic lichaam in de doos."
+      "explanation_nl": "De eerste Mr. Potato Head werd verkocht als plastic onderdelen om in een echte aardappel te prikken. Pas in 1964 deed Hasbro een plastic lichaam in de doos.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "On April 30, 1952, Mr. Potato Head became the first toy advertised on television.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (1952), maar het jaartal verrast niet genoeg; er zijn al veel 'in welk jaar'-vragen.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "tennis-for-two-jaar",
@@ -254,7 +399,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Tennis for Two (also known as Computer Tennis) is a 1958 sports video game designed by the American physicist William Higinbotham at the Brookhaven National Laboratory.",
       "explanation_en": "William Higinbotham designed the game within a few hours; with technician Robert Dvorak he built it in three weeks for a visitors’ exhibition, where people queued to play.",
-      "explanation_nl": "William Higinbotham ontwierp het spel in een paar uur; samen met technicus Robert Dvorak bouwde hij het in drie weken voor een open dag, waar mensen in de rij stonden om te spelen."
+      "explanation_nl": "William Higinbotham ontwierp het spel in een paar uur; samen met technicus Robert Dvorak bouwde hij het in drie weken voor een open dag, waar mensen in de rij stonden om te spelen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Tennis for Two (also known as Computer Tennis) is a 1958 sports video game designed by the American physicist William Higinbotham",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron: Tennis for Two uit 1958. Het jaartal verrast echt (veel eerder dan Pong) en je kunt redeneren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "bild-lilli-barbie",
@@ -268,7 +421,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "In 1964, Mattel bought Greiner & Hausser's copyright and patent rights for the Bild-Lilli doll for $21,600",
       "explanation_en": "Barbie was based on the German Bild Lilli doll, which Ruth Handler had bought in Europe. Mattel and the German company had already settled a lawsuit out of court in 1963.",
-      "explanation_nl": "Barbie was gebaseerd op de Duitse pop Bild Lilli, die Ruth Handler in Europa had gekocht. Mattel en het Duitse bedrijf hadden in 1963 al een rechtszaak buiten de rechter om geschikt."
+      "explanation_nl": "Barbie was gebaseerd op de Duitse pop Bild Lilli, die Ruth Handler in Europa had gekocht. Mattel en het Duitse bedrijf hadden in 1963 al een rechtszaak buiten de rechter om geschikt.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "In 1964, Mattel bought Greiner & Hausser's copyright and patent rights for the Bild-Lilli doll for $21,600",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt ($21.600), maar boven 20.000 en een gok zonder houvast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "twitch-plays-pokemon",
@@ -282,7 +443,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "It holds the Guinness World Record for having \"the most users to input a command to play a live streamed videogame\" with 1,165,140 participants.",
       "explanation_en": "The experiment started on 12 February 2014 with Pokémon Red and the game was completed on 1 March 2014, after more than 16 continuous days.",
-      "explanation_nl": "Het experiment begon op 12 februari 2014 met Pokémon Red en het spel was op 1 maart 2014 uitgespeeld, na meer dan 16 dagen non-stop."
+      "explanation_nl": "Het experiment begon op 12 februari 2014 met Pokémon Red en het spel was op 1 maart 2014 uitgespeeld, na meer dan 16 dagen non-stop.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the most users to input a command to play a live streamed videogame\" with 1,165,140",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (1.165.140), maar boven 20.000 en niemand kan dat schatten.",
+        "gekeurd_op": "2026-12-18"
+      }
     }
   ]
 }
