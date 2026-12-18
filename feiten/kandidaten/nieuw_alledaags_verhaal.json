@@ -1,0 +1,558 @@
+{
+  "theme": "alledaags verhaal",
+  "checked_on": "2026-12-18",
+  "source_note": "Gemaakt door Codex op 18-12-2026; nog niet gekeurd. Gekeurd op 18-12-2026.",
+  "puzzles": [],
+  "questions": [
+    {
+      "id": "cola-recept-terug",
+      "question_en": "How many days after launching New Coke did Coca-Cola bring back its old recipe?",
+      "question_nl": "Hoeveel dagen na de komst van New Coke bracht Coca-Cola het oude recept terug?",
+      "answer": 79,
+      "unit": "dagen",
+      "category": "merken",
+      "why_uncertain": "Een nieuw recept bedenken duurt lang, maar hoe snel zwicht je voor boze klanten?",
+      "source_url": "https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The return of original formula Coca‑Cola on July 11, 1985, put the cap on 79 days",
+      "explanation_en": "After protests over New Coke, the familiar taste returned in 1985 as Coca-Cola Classic.",
+      "explanation_nl": "Na protesten tegen New Coke keerde de vertrouwde smaak in 1985 terug als Coca-Cola Classic.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The return of original formula Coca‑Cola on July 11, 1985, put the cap on 79 days",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend merk, korte tijd tussen mislukking en terugkeer; je kunt naar weken of maanden redeneren. Zin duidelijker gemaakt: na wat? Na de komst van New Coke.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "After how many days did Coca-Cola bring back its old recipe?",
+          "question_nl": "Na hoeveel dagen bracht Coca-Cola het oude recept terug?"
+        }
+      }
+    },
+    {
+      "id": "vis-verslaat-ananas",
+      "question_en": "How many fish burgers did McDonald’s sell in the showdown with pineapple?",
+      "question_nl": "Hoeveel visburgers verkocht McDonald’s in de strijd tegen ananas?",
+      "answer": 350,
+      "unit": "visburgers",
+      "category": "merken",
+      "why_uncertain": "Hoe groot kon het verschil in één vrijdag zijn?",
+      "source_url": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/filet_o_fish_journey.html",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The final score? Hula Burger: 6, Filet-O-Fish: 350.",
+      "explanation_en": "The Filet-O-Fish won a permanent spot on the menu over the Hula Burger, a grilled pineapple and cheese sandwich that got just six orders.",
+      "explanation_nl": "De Filet-O-Fish mocht op het menu blijven omdat maar zes klanten de Hula Burger met gegrilde ananas en kaas kozen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The final score? Hula Burger: 6, Filet-O-Fish: 350.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron geopend via archiefkopie, 350 klopt. Maar een gokgetal zonder aanknopingspunt (hoeveel visburgers op één vrijdag?); het wauw zit in de 6, niet in de 350.",
+        "gekeurd_op": "2026-12-18",
+        "bron_gezien_via": "web.archive.org-kopie van source_url (live pagina gaf 403)"
+      }
+    },
+    {
+      "id": "lego-octopussen-zee",
+      "question_en": "How many LEGO octopuses went overboard off Cornwall?",
+      "question_nl": "Hoeveel LEGO-octopussen sloegen bij Cornwall overboord?",
+      "answer": 4200,
+      "unit": "octopussen",
+      "category": "speelgoed",
+      "why_uncertain": "Een container zit zo vol, maar er zaten ook draken en duikflessen in.",
+      "source_url": "https://archaeology.co.uk/articles/features/archaeology-adrift-a-curious-tale-of-lego-lost-at-sea.htm",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Even harder to find are examples of the 4,200 black Lego octopuses that had also been on board – they are almost impossible to spot when caught up in seaweed.",
+      "explanation_en": "A cargo ship lost a container of LEGO in 1997 and the black octopuses are almost invisible in seaweed.",
+      "explanation_nl": "In 1997 verloor een vrachtschip een container LEGO en juist de zwarte octopussen zijn in het zeewier haast onzichtbaar.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Even harder to find are examples of the 4,200 black Lego octopuses that had also been on board",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal staat in de bron, maar rond (4.200) en je kunt er niet naar redeneren: geen aanknopingspunt voor hoeveel octopussen er in een container zaten.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "kfc-twitter-kruiden",
+      "question_en": "How many accounts did KFC follow in its secret Twitter joke?",
+      "question_nl": "Hoeveel accounts volgde KFC bij zijn geheime Twittergrap?",
+      "answer": 11,
+      "unit": "accounts",
+      "category": "merken",
+      "why_uncertain": "Wie het recept kent, kan de grap ontrafelen.",
+      "source_url": "https://abcnews.com/news/story/kfc-11-herbs-spices-twitter-social-media-eating-50612664",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The Colonel follows exactly 11 users on Twitter, and today one savvy social media user found out the hilarious and punny reason.",
+      "explanation_en": "In 2017 fans noticed that KFC followed only the five Spice Girls and six men named Herb, a nod to its secret blend of herbs and spices.",
+      "explanation_nl": "In 2017 bleek KFC alleen de vijf Spice Girls en zes mannen met de naam Herb te volgen, een knipoog naar de geheime kruidenmix.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The Colonel follows exactly 11 users on Twitter",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Nieuwsweetje: het getal ken je alleen als je het bericht las en je kunt er niet naar redeneren. Daarbij is Twitter inmiddels X.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "maggie-kassa",
+      "question_en": "How much did baby Maggie cost at the checkout in the original Simpsons intro?",
+      "question_nl": "Wat kostte baby Maggie aan de kassa in de oude Simpsons-intro?",
+      "answer": 848,
+      "unit": "Amerikaanse dollar",
+      "category": "televisie",
+      "why_uncertain": "Het bedrag had iets te maken met het gezinsbudget.",
+      "source_url": "https://www.mentalfloss.com/entertainment/simpsons/12-simpsons-easter-eggs-you-might-have-missed",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "In the original opening credits, when Maggie is swiped on the register, the till reads $847.63.",
+      "explanation_en": "The register showed $847.63, the monthly cost of raising a baby in the US according to a survey at the time.",
+      "explanation_nl": "De kassa gaf $847,63 aan, destijds volgens een enquête de maandelijkse kosten van een baby in de VS.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "In the original opening credits, when Maggie is swiped on the register, the till reads $847.63.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt (847,63), maar het bedrag is willekeurig en niemand kan ernaar redeneren; de link met een enquête is een weetje, geen schatting.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "kodak-foto-cassette",
+      "question_en": "How long did the first digital camera take to save one photo?",
+      "question_nl": "Hoe lang duurde één foto opslaan met de eerste digitale camera?",
+      "answer": 23,
+      "unit": "seconden",
+      "category": "uitvindingen",
+      "why_uncertain": "De foto was piepklein, maar de opslag werkte met bewegende onderdelen.",
+      "source_url": "https://spectrum.ieee.org/first-digital-camera-history",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "“It only took 50 milliseconds to capture the image, but it took 23 seconds to record it to the tape,” Sasson said in the 2015 Times article.",
+      "explanation_en": "Kodak’s 1975 prototype saved a 100-by-100-pixel black-and-white photo on a cassette tape.",
+      "explanation_nl": "Kodaks prototype uit 1975 schreef een zwart-witfoto van 100 bij 100 pixels op een cassettebandje.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "“It only took 50 milliseconds to capture the image, but it took 23 seconds to record it to the tape,” Sasson said in the 2015 Times article.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend ding, je kunt redeneren (seconden of minuten?) en 23 seconden is verrassend traag. Zelfde onderwerp als oud_31/oud-nr91 (jaartal 1975), maar een ander feit en daar maar één.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "spam-eerste-ontvangers",
+      "question_en": "How many email addresses did the first spam email go to?",
+      "question_nl": "Naar hoeveel mailadressen ging de eerste spammail?",
+      "answer": 397,
+      "unit": "mailadressen",
+      "category": "internet",
+      "why_uncertain": "Zelfs vóór het internet kon één verkoper al een hele zaal uitnodigen.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/oldest-electronic-spam",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "It was sent to 397 email accounts on the ARPAnet (Advanced Research Projects Agency Network) of the US Defense Dept., inviting them to a product demonstration of the DECSYSTEM-2020, 2020T, 2060 and 2060T computers.",
+      "explanation_en": "In 1978 a computer salesman sent an unsolicited invitation to a demonstration over ARPANET.",
+      "explanation_nl": "In 1978 stuurde een computerverkoper via ARPANET een ongevraagde uitnodiging voor een demonstratie.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It was sent to 397 email accounts on the ARPAnet",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Iedereen kent spam; verrassend klein aantal (je denkt aan duizenden). Guinness noemt het getal exact.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "webcam-koffiepot",
+      "question_en": "How much did the Cambridge webcam coffee pot fetch on eBay?",
+      "question_nl": "Wat bracht de koffiepot van de Cambridge-webcam op bij eBay?",
+      "answer": 3350,
+      "unit": "Britse pond",
+      "category": "internet",
+      "why_uncertain": "Wat is een kapot apparaat waard als het een internetberoemdheid is?",
+      "source_url": "https://www.theguardian.com/technology/2001/aug/14/news.uknews",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The subject of one of the world's first webcams - a coffee pot in a Cambridge University computer lab - has sold on eBay for £3,350.",
+      "explanation_en": "Cambridge programmers used the camera to check for coffee without taking the stairs.",
+      "explanation_nl": "De programmeurs van Cambridge konden via de camera zien of er nog koffie was zonder de trap te nemen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The subject of one of the world's first webcams - a coffee pot in a Cambridge University computer lab - has sold on eBay for £3,350.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt, maar onbekend voorwerp (de meeste spelers kennen de Trojan Room-koffiepot niet) en een veilingbedrag is een gok; bovendien Britse pond uit 2001.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "ikea-catalogus-zweedse",
+      "question_en": "How many pages did the 1951 IKEA catalogue have?",
+      "question_nl": "Hoeveel pagina’s telde de IKEA-catalogus van 1951?",
+      "answer": 68,
+      "unit": "pagina’s",
+      "category": "merken",
+      "why_uncertain": "Hoeveel meubels kon IKEA toen al laten zien?",
+      "source_url": "https://www.ikea.com/global/en/newsroom/retail/after-70-successful-years-ikea-is-turning-the-page-201207/",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The 68-page catalogue was in Swedish and the 285,000 copies were printed and distributed in the southern part of Sweden.",
+      "explanation_en": "IKEA founder Ingvar Kamprad put the Swedish catalogue together himself and put a brown wing chair on the cover.",
+      "explanation_nl": "IKEA-oprichter Ingvar Kamprad stelde de Zweedse catalogus zelf samen en zette een bruine oorfauteuil op de voorkant.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The 68-page catalogue was in Swedish and the 285,000 copies were printed",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron klopt (68 pagina's), maar het aantal pagina's van een uitgave is een gok zonder wauw; eerdere paginavragen (Gutenbergbijbel) zijn ook afgekeurd. Twijfel tussen 3 en afkeuren: afkeuren.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "motorola-baksteen-gewicht",
+      "question_en": "How heavy was the first mobile phone you could buy?",
+      "question_nl": "Hoe zwaar was de eerste mobiele telefoon die je kon kopen?",
+      "answer": 785,
+      "unit": "gram",
+      "category": "uitvindingen",
+      "why_uncertain": "Hij moest in één hand passen, maar kon je er ook lang mee bellen?",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/118343-first-commercially-available-mobile-phone",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Made by Motorola, the 8000X weighed in at a hefty 785 g (28 oz) and measured 300 x 44 x 89 mm (13 x 1.75 x 3.5 in)",
+      "explanation_en": "The 1983 Motorola DynaTAC was thirty centimetres long and earned the nickname “the Brick”.",
+      "explanation_nl": "De Motorola DynaTAC uit 1983 was dertig centimeter lang en kreeg de bijnaam ‘de baksteen’.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Made by Motorola, the 8000X weighed in at a hefty 785 g (28 oz)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Iedereen weet hoe zwaar een telefoon nu is, dus je kunt redeneren en zit er toch ver naast. Guinness geeft 785 g exact. Geen dubbel: oud-nr1473 vraagt alleen het jaartal en is afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "ring-om-wortel",
+      "question_en": "How long was the ring missing before it turned up on a carrot in Canada?",
+      "question_nl": "Hoe lang was de ring zoek die in Canada om een wortel zat?",
+      "answer": 13,
+      "unit": "jaar",
+      "category": "alledaags",
+      "why_uncertain": "Een wortel groeit snel, maar hoe lang lag die ring al in de grond?",
+      "source_url": "https://www.theguardian.com/world/2017/aug/16/canadian-woman-engagement-ring-carrot",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "That is, until the diamond ring showed up this week – 13 years after she lost it –wrapped tightly around a misshapen carrot that had been freshly plucked from the garden.",
+      "explanation_en": "Mary Grams lost the ring in her garden in 2004; in 2017 her daughter-in-law dug it up wrapped around a carrot.",
+      "explanation_nl": "Mary Grams verloor de ring in 2004 in haar tuin; in 2017 groef haar schoondochter hem op, om een wortel gewikkeld.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "until the diamond ring showed up this week – 13 years after she lost it –wrapped tightly around a misshapen carrot",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Beroemd verhaal met een eerlijk te schatten getal (jaren). Uitleg gecorrigeerd: de oude uitleg zei ten onrechte dat ze de ring in het geheim had vervangen; volgens de Guardian verloor ze hem in 2004 in de tuin.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "bijbel-niet-boete",
+      "question_en": "How much were the Bible printers fined for leaving out “not”?",
+      "question_nl": "Welke boete kregen de Bijbeldrukkers die ‘niet’ vergaten?",
+      "answer": 300,
+      "unit": "Britse pond",
+      "category": "boeken",
+      "why_uncertain": "Wat kost één weggevallen woord als het een gebod omkeert?",
+      "source_url": "https://www.theguardian.com/books/2015/oct/21/rare-sinners-bible-on-sale-bonhams-auction",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "They were also fined £300, and their printing licence removed, with the entire print run of the offending text called in, and the majority destroyed.",
+      "explanation_en": "The misprint in a 1631 English Bible instructed readers to commit adultery.",
+      "explanation_nl": "Door de drukfout droeg een Engelse Bijbel uit 1631 de lezer op om overspel te plegen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "They were also fined £300, and their printing licence removed",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt, maar een boete van 300 pond uit 1631 is rond en niet te schatten; het wauw zit in het verhaal, niet in het getal.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "kever-vol-mensen",
+      "question_en": "How many people fit in one classic VW Beetle for the world record?",
+      "question_nl": "Hoeveel mensen pasten bij het wereldrecord in één klassieke VW Kever?",
+      "answer": 20,
+      "unit": "mensen",
+      "category": "auto’s",
+      "why_uncertain": "Denk aan de bolle daklijn en de krappe achterbank.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/most-people-crammed-into-an-old-vw-beetle",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The most people crammed into an old style Volkswagen Beetle is 20 and was achieved by the Asbury University Emancipation Project (USA) at the Lexington Rescue Mission in Lexington, Kentucky, USA, on 9 December 2010.",
+      "explanation_en": "For the 2010 record in Kentucky the participants squeezed into a 1964 Beetle.",
+      "explanation_nl": "Voor het record in Kentucky in 2010 propten de deelnemers zich in een Kever uit 1964.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most people crammed into an old style Volkswagen Beetle is 20",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt, maar het is een stuntrecord met een rond gokgetal; de vergelijkbare klassieke-Mini-vraag (nieuw_plekken_voorwerpen/classic-mini-crowd) is door de eigenaar afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "hoover-gratis-vliegen",
+      "question_en": "How much did you have to spend at Hoover to get two free flights?",
+      "question_nl": "Hoeveel moest je bij Hoover uitgeven voor twee gratis vluchten?",
+      "answer": 100,
+      "unit": "Britse pond",
+      "category": "merken",
+      "why_uncertain": "Kon je met de prijs van een stofzuiger echt twee stoelen in een vliegtuig betalen?",
+      "source_url": "https://www.theguardian.com/business/2000/jun/18/theobserver.observerbusiness8",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "By the Nineties it was looking for marketing ploys, and came up with the infamous 1992 advertising gimmick which offered consumers two free air tickets for every £100 spent on Hoover products.",
+      "explanation_en": "In 1992 Hoover promised UK customers two flights with a purchase of household appliances and faced complaints for years.",
+      "explanation_nl": "Hoover beloofde Britse klanten in 1992 twee vliegtickets bij aankoop van huishoudelijke apparaten en kreeg er jarenlang klachten over.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "offered consumers two free air tickets for every £100 spent on Hoover products",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt, maar 100 pond is een rond gokgetal en een Britse marketingblunder uit 1992 kent een internationale speler niet.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "brandweerlamp-livermore",
+      "question_en": "In what year was the world’s longest-burning light bulb installed?",
+      "question_nl": "In welk jaar werd de langst brandende gloeilamp ter wereld geplaatst?",
+      "answer": 1901,
+      "unit": "jaar",
+      "category": "uitvindingen",
+      "why_uncertain": "Gloeilampen gaan meestal maar een paar jaar mee.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/longest-burning-light-bulb",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The Livermore Centennial Light Bulb, at Firestation #6, Livermore, California, USA, has been burning since it was installed in 1901.",
+      "explanation_en": "The hand-blown bulb at Livermore’s fire station lit up the fire engines at night.",
+      "explanation_nl": "De mondgeblazen lamp in de brandweerkazerne van Livermore diende ’s nachts als verlichting voor de brandweerwagens.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The Livermore Centennial Light Bulb, at Firestation #6, Livermore, California, USA, has been burning since it was installed in 1901.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend ding met een wauw: een lamp die sinds 1901 brandt. Zin aangepast naar \"geplaatst\", zoals de bron zegt, in plaats van \"aangezet\".",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "In what year was the world’s longest-burning light bulb switched on?",
+          "question_nl": "In welk jaar ging de langst brandende gloeilamp ter wereld aan?"
+        }
+      }
+    },
+    {
+      "id": "post-it-proef-boise",
+      "question_en": "What percentage of testers in Boise said they would buy Post-it Notes?",
+      "question_nl": "Welk percentage van de testers in Boise wilde Post-its kopen?",
+      "answer": 90,
+      "unit": "procent",
+      "category": "merken",
+      "why_uncertain": "Een briefje met zwakke lijm klinkt pas handig als je het gebruikt.",
+      "source_url": "https://www.post-it.com/3M/en_US/post-it/contact-us/about-us/",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Ninety percent of those who tried the product said they’d buy it.",
+      "explanation_en": "After a shaky start under the name Press ’n Peel, 3M handed out free sticky notes in Boise, Idaho.",
+      "explanation_nl": "Na een moeizame start onder de naam Press ’n Peel deelde 3M in de Amerikaanse stad Boise gratis plakbriefjes uit.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Ninety percent of those who tried the product said they’d buy it.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron geopend via archiefkopie, klopt. Maar een rond percentage zonder aanknopingspunt; een gokgetal.",
+        "gekeurd_op": "2026-12-18",
+        "bron_gezien_via": "web.archive.org-kopie van source_url (live pagina gaf 403)"
+      }
+    },
+    {
+      "id": "potloden-baard",
+      "question_en": "How many pencils fit in one beard for the world record?",
+      "question_nl": "Hoeveel potloden pasten bij het wereldrecord in één baard?",
+      "answer": 456,
+      "unit": "potloden",
+      "category": "alledaags",
+      "why_uncertain": "Hoeveel gewicht kunnen al die haren samen dragen?",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/617234-most-pencils-in-the-beard",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The most pencils in the beard is 456, and was achieved by Joel Strasser (USA) on the set of Live! with Kelly and Ryan in New York, New York, USA, on 21 September 2021.",
+      "explanation_en": "America’s Joel Strasser spent over an hour putting them in and shook them out in less than ten seconds.",
+      "explanation_nl": "De Amerikaan Joel Strasser was ruim een uur bezig om ze erin te steken en schudde ze er in minder dan tien seconden uit.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most pencils in the beard is 456",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Stuntrecord zonder gewone maat: zo groot als de baardman wilde, er valt niets aan te schatten.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "titanic-kaakje",
+      "question_en": "How much did a cracker from a Titanic lifeboat fetch at auction?",
+      "question_nl": "Wat bracht een cracker uit een reddingsboot van de Titanic op?",
+      "answer": 15000,
+      "unit": "Britse pond",
+      "category": "alledaags",
+      "why_uncertain": "Een alledaags stukje noodrantsoen werd een zeldzaam souvenir.",
+      "source_url": "https://www.independent.co.uk/arts-entertainment/art/news/photo-of-iceberg-that-is-believed-to-have-sunk-titanic-sold-at-auction-for-ps21-000-alongside-world-s-most-valuable-biscuit-a6708241.html",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The Spillers and Bakers Pilot cracker sold for £15,000",
+      "explanation_en": "At the same auction in 2015 a photo of what may have been the iceberg fetched £21,000.",
+      "explanation_nl": "Op dezelfde veiling in 2015 bracht een foto van de vermoedelijke ijsberg 21.000 pond op.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The Spillers and Bakers Pilot cracker sold for £15,000",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt, maar een veilingbedrag is een gok, rond ogend (15.000) en in Britse pond.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "bibliotheek-boete-dichtbundel",
+      "question_en": "What was the largest fine ever paid for an overdue library book?",
+      "question_nl": "Wat was de hoogste boete ooit betaald voor een te laat teruggebracht bibliotheekboek?",
+      "answer": 345,
+      "unit": "Amerikaanse dollar",
+      "category": "boeken",
+      "why_uncertain": "Een paar cent per dag lijkt weinig totdat er tientallen jaren voorbij zijn.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/largest-library-book-fine-paid",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The world’s largest fine for an overdue library book is $345.14 (£203.29), the amount owed at two cents a day for the poetry book Days and Deeds checked out of Kewanee Public Library, Illinois, USA in April 1955 by Emily Canellos-Simms.",
+      "explanation_en": "A woman found a poetry book 47 years overdue and paid $345.14 in fines at two cents per day.",
+      "explanation_nl": "Een vrouw vond een dichtbundel die 47 jaar te laat was en betaalde 345,14 dollar boete, twee cent per dag.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The world’s largest fine for an overdue library book is $345.14 (£203.29)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Iedereen kent boetes voor te late boeken; je kunt redeneren en 345 dollar is verrassend laag voor 47 jaar te laat. Bron: 345,14, naar beneden afgerond (alleen decimalen). Nederlandse zin gladgestreken (\"bibliotheekboek\").",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "What was the largest fine ever paid for an overdue library book?",
+          "question_nl": "Wat was de hoogste boete ooit betaald voor een te laat biebboek?"
+        }
+      }
+    },
+    {
+      "id": "lift-acht-bewakers",
+      "question_en": "How long was a man trapped in a New York elevator while security cameras filmed him?",
+      "question_nl": "Hoe lang zat een man vast in een New Yorkse lift terwijl bewakingscamera’s meefilmden?",
+      "answer": 41,
+      "unit": "uur",
+      "category": "alledaags",
+      "why_uncertain": "Hoeveel diensten kunnen voorbijgaan zonder dat iemand het beeldscherm bekijkt?",
+      "source_url": "https://www.newyorker.com/magazine/2008/04/21/up-and-then-down",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "He had been trapped for forty-one hours.",
+      "explanation_en": "Eight guards came and went as the camera filmed the New Yorker from Friday evening until Sunday afternoon.",
+      "explanation_nl": "Acht bewakers kwamen en gingen terwijl de camera de New Yorker van vrijdagavond tot zondagmiddag filmde.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "He had been trapped for forty-one hours.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Sterk verhaal dat iedereen voor zich ziet (vast in een lift, camera's kijken mee); 41 uur is verrassend lang. Zin aangepast: \"voor de camera\" was onduidelijk.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How long was a man trapped on camera in a New York lift?",
+          "question_nl": "Hoe lang zat een man voor de camera vast in een New Yorkse lift?"
+        }
+      }
+    },
+    {
+      "id": "creditcards-geldig",
+      "question_en": "How many valid credit cards did the world record holder have at once?",
+      "question_nl": "Hoeveel geldige creditcards had de wereldrecordhouder tegelijk?",
+      "answer": 1638,
+      "unit": "creditcards",
+      "category": "alledaags",
+      "why_uncertain": "Bij elke kaart hoort een vervaldatum en toch moesten ze allemaal tegelijk geldig zijn.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/68577-largest-collection-of-valid-credit-cards",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The largest collection of valid credit cards is 1638 and was achieved by Manish Dhameja (India) in Hyderabad, Telangana, India, on 30 April 2021.",
+      "explanation_en": "The Indian collector had his cards verified in 2021 and listed free travel among the perks.",
+      "explanation_nl": "De Indiase verzamelaar liet zijn kaarten in 2021 controleren en noemde gratis reizen een van de voordelen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The largest collection of valid credit cards is 1638",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Verzamelrecord van een onbekende persoon: er is geen grens aan een verzameling, dus niets om naar te redeneren.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "apple-een-printplaat",
+      "question_en": "How much did the very first Apple computer cost?",
+      "question_nl": "Wat kostte de allereerste Apple-computer?",
+      "answer": 667,
+      "unit": "Amerikaanse dollar",
+      "category": "merken",
+      "why_uncertain": "De koper moest er zelf nog een werkende computer van maken.",
+      "source_url": "https://www.computerhistory.org/revolution/story/312",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "For $666.66, buyers received a simple single-board computer with 4K of RAM.",
+      "explanation_en": "In 1976 the price was $666.66: a bare circuit board that still needed a power supply, keyboard and screen.",
+      "explanation_nl": "In 1976 kostte hij 666,66 dollar: een kale printplaat waar je nog voeding, toetsenbord en scherm bij moest zoeken.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "For $666.66, buyers received a simple single-board computer with 4K of RAM.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bekend merk met een verrassend laag prijsje; je kunt redeneren. Bron: 666,66 dollar, afgerond naar 667 (alleen decimalen). \"Zonder toetsenbord\" weggehaald: bijzaak die in de uitleg staat.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How much did the very first Apple computer cost without a keyboard?",
+          "question_nl": "Wat kostte de allereerste Apple-computer zonder toetsenbord?"
+        }
+      }
+    },
+    {
+      "id": "niet-storen-bordjes",
+      "question_en": "How many “Do Not Disturb” signs were in the largest collection?",
+      "question_nl": "Hoeveel ‘Niet storen’-bordjes telde de grootste verzameling?",
+      "answer": 11570,
+      "unit": "bordjes",
+      "category": "alledaags",
+      "why_uncertain": "Hoeveel verschillende versies van twee woorden kun je op reis vinden?",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/largest-collection-of-do-not-disturb-signs",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "The largest collection of 'Do Not Disturb' signs belongs to Rainer Weichert (Germany) and consists of 11,570 signs as verified in Moers, North Rhine-Westphalia, Germany, on 7 March 2014.",
+      "explanation_en": "The German collector got his signs from hotels, cruise ships and planes from 188 countries.",
+      "explanation_nl": "De Duitse verzamelaar haalde zijn bordjes uit hotels, cruiseschepen en vliegtuigen uit 188 landen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "consists of 11,570 signs as verified in Moers",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Verzamelrecord van een onbekende verzamelaar: onbegrensd, een puur gokgetal.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "guinness-eerste-paginas",
+      "question_en": "How many pages did the first Guinness Book of Records have?",
+      "question_nl": "Hoeveel pagina’s telde het eerste Guinness-recordboek?",
+      "answer": 198,
+      "unit": "pagina’s",
+      "category": "boeken",
+      "why_uncertain": "Hoe dik zou zo’n boek zijn als je nog maar net begonnen bent met records verzamelen?",
+      "source_url": "https://www.guinnessworldrecords.com/news/2022/9/why-was-the-guinness-world-records-book-first-published-714607",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Counting 198 pages, the book soon populated bookstores all over the country with its deep green cover, golden lettering and the Guinness harp logo.",
+      "explanation_en": "The idea for the book came from an argument over Europe’s fastest game bird.",
+      "explanation_nl": "Het idee voor het boek ontstond tijdens een discussie over de snelste jachtvogel van Europa.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Counting 198 pages, the book soon populated bookstores",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt, maar het aantal pagina's van een boek is een gok zonder wauw (vergelijkbaar met afgekeurde aantal-hoofdstukken/pagina's-vragen).",
+        "gekeurd_op": "2026-12-18"
+      }
+    }
+  ]
+}
