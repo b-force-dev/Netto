@@ -16,7 +16,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The repository contains sixteen porcelain enamel panels.",
       "explanation_en": "The panels tell the story of the four presidents and sit in a wooden box inside a titanium vault.",
-      "explanation_nl": "De panelen vertellen het verhaal van de vier presidenten en liggen in een houten kist in een titanium kluis."
+      "explanation_nl": "De panelen vertellen het verhaal van de vier presidenten en liggen in een houten kist in een titanium kluis.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The repository contains sixteen porcelain enamel panels.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt (NPS, 16), maar het is een klein gokgetal zonder houvast om naar te redeneren. Weinig wauw. Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "lotustempel-bloemblaadjes",
@@ -30,7 +38,16 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Composed of 27 free-standing marble petals arranged into clusters of three",
       "explanation_en": "The concrete petals are clad in marble and arranged in three rings of nine.",
-      "explanation_nl": "De betonnen blaadjes zijn bekleed met marmer en staan in drie kransen van negen."
+      "explanation_nl": "De betonnen blaadjes zijn bekleed met marmer en staan in drie kransen van negen.",
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Composed of 27 free-standing marble petals arranged into clusters of three",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 27 staat er letterlijk. Bekend gebouw; de blaadjes zie je op een foto en kun je schatten. Foto helpt. Plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "space-needle-bouten",
@@ -44,7 +61,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "It is bolted to the foundation with 72 30-foot-long bolts.",
       "explanation_en": "Each bolt securing the Seattle tower to its foundation is over nine metres long.",
-      "explanation_nl": "Elke bout die de toren in Seattle aan zijn fundering vastzet, is ruim negen meter lang."
+      "explanation_nl": "Elke bout die de toren in Seattle aan zijn fundering vastzet, is ruim negen meter lang.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "It is bolted to the foundation with 72 30-foot-long bolts.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron klopt (72), maar de Space Needle heeft al twee vragen in de bank (hoogte 184 in puzzels/legendary r2-130, uitkijkdek 158 in wereld_techniek). Te veel over hetzelfde bouwwerk.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "lincoln-zuilen-staten",
@@ -58,7 +83,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The 36 columns represent the states of the Union at the time of Lincoln's death; the 48 stone festoons above the columns represent the 48 states in 1922.",
       "explanation_en": "Each outer column represents a US state from the year Lincoln died.",
-      "explanation_nl": "Elke buitenzuil staat voor een Amerikaanse staat uit het jaar dat Lincoln stierf."
+      "explanation_nl": "Elke buitenzuil staat voor een Amerikaanse staat uit het jaar dat Lincoln stierf.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The 36 columns represent the states of the Union at the time of Lincoln's death; the 48 stone festoons above the columns represent the 48 states in 1922.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 36 staat er letterlijk. Bekend gedenkteken; je kunt redeneren (50? 48?) en het verrast dat het er 36 zijn (de staten van 1865). Plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "casa-mila-schoorstenen",
@@ -72,7 +105,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "There are 29 chimneys located on the roof.",
       "explanation_en": "One group of chimneys is covered in fragments of dark green bottles.",
-      "explanation_nl": "Eén groep schoorstenen is bekleed met scherven van donkergroene flessen."
+      "explanation_nl": "Eén groep schoorstenen is bekleed met scherven van donkergroene flessen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "There are 29 chimneys located on the roof.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Officiële site van La Pedrera geopend, 29 staat er letterlijk. Gaudí-gebouw met opvallende schoorstenen. Niet eerder in de bank. Plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "abu-dhabi-tapijt",
@@ -86,7 +127,16 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The final carpet, which fills the entire Main Prayer Hall, is 5,400 square meters, weighs 35 tons, of which about 70% is made of New Zealand wool and 30% of cotton.",
       "explanation_en": "A single hand-knotted carpet of wool and cotton covers the entire floor of the main prayer hall.",
-      "explanation_nl": "Eén handgeknoopt tapijt van wol en katoen bedekt de hele vloer van de grote gebedszaal."
+      "explanation_nl": "Eén handgeknoopt tapijt van wol en katoen bedekt de hele vloer van de grote gebedszaal.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The weight of this carpet is 35 ton and is predominantly made from wool (originating from New Zealand and Iran).",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Officiële site (szgmc.gov.ae) niet te openen; getal gezien op Wikipedia (Sheikh Zayed Grand Mosque): 35 ton. Het grootste handgeknoopte tapijt ter wereld: het gewicht verrast en is te redeneren. Het oppervlak verschilt per bron (5.400 of 5.627 m²), het gewicht niet. Plezier 4.",
+        "gekeurd_op": "2026-12-18",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Sheikh_Zayed_Grand_Mosque"
+      }
     },
     {
       "id": "pantheon-bol",
@@ -100,7 +150,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The height to the oculus and the diameter of the interior circle are the same, 43.3 metres (142 ft), so the whole interior would fit exactly within a cube (or, a 43.3-m sphere could fit within the interior).",
       "explanation_en": "The opening at the top is as high as the hall is wide, so a 43.3-metre sphere fits perfectly inside.",
-      "explanation_nl": "De opening bovenin zit precies even hoog als de zaal breed is, zodat een bol van 43,3 meter er precies in past."
+      "explanation_nl": "De opening bovenin zit precies even hoog als de zaal breed is, zodat een bol van 43,3 meter er precies in past.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The height to the oculus and the diameter of the interior circle are the same, 43.3 metres (142 ft), so the whole interior would fit exactly within a cube (or, a 43.3-m sphere could fit within the interior).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron klopt (43,3), maar dubbel: dezelfde maat staat al in puzzels/legendary/selectie_ronde2.json (r2-131, breedte van de koepel van het Pantheon, 43).",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "capital-gate-helling",
@@ -114,7 +172,16 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The farthest manmade leaning building is ‘Capital Gate´ which has an inclination of 18 degrees and is 160 m (524.93 ft) high.",
       "explanation_en": "The architects designed this 160-metre tower in Abu Dhabi to lean from the outset.",
-      "explanation_nl": "De architecten van deze 160 meter hoge toren in Abu Dhabi tekenden de helling al in het ontwerp."
+      "explanation_nl": "De architecten van deze 160 meter hoge toren in Abu Dhabi tekenden de helling al in het ontwerp.",
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The farthest manmade leaning building is ‘Capital Gate´ which has an inclination of 18 degrees and is 160 m (524.93 ft) high.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Guinness-pagina geopend, 18 graden staat er letterlijk. Toren is niet wereldberoemd, maar \"gebouwd om te leunen\" geeft houvast: Pisa leunt zo'n 4 graden, dus 18 verrast. Foto helpt. Plezier 4.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "hawa-mahal-raampjes",
@@ -128,12 +195,21 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Its five-floor exterior is akin to a honeycomb with its 953 small windows called Jharokhas decorated with intricate latticework.",
       "explanation_en": "The little latticed windows form a honeycomb across the palace façade in Jaipur.",
-      "explanation_nl": "De raampjes met fijn traliewerk vormen samen een honingraat in de gevel van het paleis in Jaipur."
+      "explanation_nl": "De raampjes met fijn traliewerk vormen samen een honingraat in de gevel van het paleis in Jaipur.",
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Its five-floor exterior is akin to a honeycomb with its 953 small windows called Jharokhas decorated with intricate latticework.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 953 staat er letterlijk. Herkenbare gevel met honingraat; je kunt redeneren naar honderden. Foto helpt. Plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "istanbul-waterpaleis",
       "question_en": "How many columns support the roof of Istanbul’s Basilica Cistern?",
-      "question_nl": "Hoeveel zuilen dragen het dak van het Waterpaleis in Istanbul?",
+      "question_nl": "Hoeveel zuilen dragen het dak van de Basilica Cistern in Istanbul?",
       "answer": 336,
       "unit": "zuilen",
       "category": "Bouwwerken",
@@ -142,7 +218,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The ceiling is supported by a forest of 336 marble columns, each 9 metres (30 ft) high, arranged in 12 rows of 28 columns each spaced 5 metres (16 ft) apart.",
       "explanation_en": "The underground cistern holds twelve rows of 28 marble columns each.",
-      "explanation_nl": "In het ondergrondse Waterpaleis staan twaalf rijen van elk 28 marmeren zuilen."
+      "explanation_nl": "In het ondergrondse Waterpaleis staan twaalf rijen van elk 28 marmeren zuilen.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The ceiling is supported by a forest of 336 marble columns, each 9 metres (30 ft) high, arranged in 12 rows of 28 columns each spaced 5 metres (16 ft) apart.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geopend, 336 staat er letterlijk (12 rijen van 28 klopt). NL zei \"Waterpaleis\", een naam die Nederlandse spelers niet kennen en niet past bij \"Basilica Cistern\": nu in beide talen Basilica Cistern. Sfeervol ondergronds bouwwerk, goed te schatten. Plezier 4.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How many columns support the roof of Istanbul’s Basilica Cistern?",
+          "question_nl": "Hoeveel zuilen dragen het dak van het Waterpaleis in Istanbul?"
+        }
+      }
     },
     {
       "id": "arc-officieren",
@@ -156,7 +244,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The names of 660 military leaders who served during the French First Republic and the First French Empire are engraved on the inner façades of the small arches.",
       "explanation_en": "The name of each officer killed in battle is underlined.",
-      "explanation_nl": "Onder de naam van elke officier die sneuvelde staat een streep."
+      "explanation_nl": "Onder de naam van elke officier die sneuvelde staat een streep.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The inside walls of the monument list the names of 660 officers, among which are 558 French generals of the First French Empire",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 660 officieren staat er letterlijk (twee keer op de pagina). Beroemd monument; schatten tussen honderd en duizend kan. In de bank staat alleen het aantal lanen. Plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "boekarest-kroonluchters",
@@ -170,7 +266,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Among the materials are 3,500 tonnes of crystal – 480 chandeliers, 1,409 ceiling lights and mirrors were manufactured",
       "explanation_en": "The crystal used for the palace also went into ceiling lights and mirrors.",
-      "explanation_nl": "Van het kristal voor het paleis werden naast kroonluchters ook plafondlampen en spiegels gemaakt."
+      "explanation_nl": "Van het kristal voor het paleis werden naast kroonluchters ook plafondlampen en spiegels gemaakt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Manufacturing the 480 chandeliers took two years.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geopend, 480 kroonluchters staat er letterlijk, ook in de lijst met materialen. Het zwaarste gebouw ter wereld: veel kroonluchters is te redeneren, 480 verrast. Plezier 4.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "grand-central-lampen",
@@ -184,7 +288,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The room is lit by Beaux-Arts chandeliers, each with 132 bulbs on four tiers.",
       "explanation_en": "In New York’s Vanderbilt Hall, the bulbs in each chandelier are arranged in four tiers.",
-      "explanation_nl": "In Vanderbilt Hall in New York hangen de lampen van elke kroonluchter in vier lagen."
+      "explanation_nl": "In Vanderbilt Hall in New York hangen de lampen van elke kroonluchter in vier lagen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The room is lit by Beaux-Arts chandeliers, each with 132 bulbs on four tiers.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Bron klopt (132), maar het is één detail van een kroonluchter in een zaal die een gewone speler niet kent; \"oude wachtzaal\" is vaag. Gokgetal, geen wauw. Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "gateway-arch-stukken",
@@ -198,7 +310,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The arch was assembled of 142 12-foot-long (3.7 m) prefabricated stainless steel sections.",
       "explanation_en": "Heat from the sun narrowed the gap at the top of the St. Louis arch on the day the last piece went in.",
-      "explanation_nl": "Door de zon kromp de opening boven in de boog in St. Louis op de dag dat het laatste stuk erin moest."
+      "explanation_nl": "Door de zon kromp de opening boven in de boog in St. Louis op de dag dat het laatste stuk erin moest.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The arch was assembled of 142 12-foot-long (3.7 m) prefabricated stainless steel sections.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron klopt (142), maar de Gateway Arch heeft al twee vragen in de bank (hoogte 192 en 1076 treden, puzzels/legendary/selectie_ronde2.json r2-107 en r2-108). Te veel over hetzelfde bouwwerk.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "chrysler-lichtkroon",
@@ -212,7 +332,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The lighting system, consisting of 580 fluorescent tubes installed within the triangular windows of the top stories, was first illuminated in September 1981.",
       "explanation_en": "The tubes inside the triangular windows were switched on for the first time in September 1981.",
-      "explanation_nl": "In september 1981 gingen de lichtbuizen achter de driehoekige ramen voor het eerst aan."
+      "explanation_nl": "In september 1981 gingen de lichtbuizen achter de driehoekige ramen voor het eerst aan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The lighting system, consisting of 580 fluorescent tubes installed within the triangular windows of the top stories, was first illuminated in September 1981.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 580 tl-buizen staat er letterlijk. Beroemde kroon, getal is te schatten. In de bank staat alleen de hoogte (319); dit is iets anders. Plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "rome-spaanse-trappen",
@@ -226,12 +354,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The monumental stairway of 135 steps is linked with the Trinità dei Monti church, under the patronage of the Bourbon kings of France, at the top of the steps and the Spanish Embassy to the Holy See in the Palazzo Monaldeschi at the bottom of the steps.",
       "explanation_en": "A French church awaits at the top, while the square below takes its name from the Spanish embassy.",
-      "explanation_nl": "Boven wacht een Franse kerk en beneden ligt het plein dat naar de Spaanse ambassade is genoemd."
+      "explanation_nl": "Boven wacht een Franse kerk en beneden ligt het plein dat naar de Spaanse ambassade is genoemd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The monumental stairway of 135 steps is linked with the Trinità dei Monti church",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 135 treden staat er letterlijk. Beroemde trap, je kunt zelf redeneren. Nog niet in de bank. Plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "londen-brandmonument",
       "question_en": "How many steps spiral up London’s Monument to the Great Fire?",
-      "question_nl": "Hoeveel treden telt de wenteltrap in het Londense brandmonument?",
+      "question_nl": "Hoeveel treden telt de wenteltrap van het Monument voor de Grote Brand van Londen?",
       "answer": 311,
       "unit": "treden",
       "category": "Bouwwerken",
@@ -240,7 +376,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The viewing platform near the top of the Monument is reached by a narrow winding staircase of 311 steps.",
       "explanation_en": "The narrow spiral staircase leads to what was once London’s highest viewpoint.",
-      "explanation_nl": "De smalle wenteltrap leidt naar een uitkijkplatform dat ooit het hoogste uitkijkpunt van Londen was."
+      "explanation_nl": "De smalle wenteltrap leidt naar een uitkijkplatform dat ooit het hoogste uitkijkpunt van Londen was.",
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The viewing platform near the top of the Monument is reached by a narrow winding staircase of 311 steps.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 311 treden staat er letterlijk. NL \"brandmonument\" is geen bekende naam: nu \"Monument voor de Grote Brand van Londen\", gelijk aan de Engelse zin. Foto helpt. Plezier 3.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How many steps spiral up London’s Monument to the Great Fire?",
+          "question_nl": "Hoeveel treden telt de wenteltrap in het Londense brandmonument?"
+        }
+      }
     },
     {
       "id": "burj-al-arab-palen",
@@ -254,7 +403,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "To secure a foundation, the builders drove 230 40-metre-long (130 ft) concrete piles into the sand by drilling method.",
       "explanation_en": "Builders drilled forty-metre piles into the sand to support the Burj Al Arab.",
-      "explanation_nl": "Voor de Burj Al Arab boorden de bouwers veertig meter lange palen in het zand."
+      "explanation_nl": "Voor de Burj Al Arab boorden de bouwers veertig meter lange palen in het zand.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "To secure a foundation, the builders drove 230 40-metre-long (130 ft) concrete piles into the sand by drilling method.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 230 palen van 40 meter staat er letterlijk. Beroemd zeilhotel op een kunstmatig eiland; de palen eronder zijn te redeneren. In de bank staat alleen de hoogte (321). Plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "wembley-toiletten",
@@ -268,7 +425,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "2,618 toilets",
       "explanation_en": "The designers had to plan for 90,000 spectators sharing a single half-time break.",
-      "explanation_nl": "De ontwerpers moesten rekening houden met 90.000 toeschouwers die tegelijk pauze hebben."
+      "explanation_nl": "De ontwerpers moesten rekening houden met 90.000 toeschouwers die tegelijk pauze hebben.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Wembley in Numbers 2,618 toilets 47 retail units 164 turnstiles",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Officiële Wembley-pagina geopend, 2,618 toilets staat er letterlijk. Bekend stadion; veel toiletten voor 90.000 mensen is een leuk verhaal en goed te schatten. Capaciteit (90) is een andere vraag. Plezier 4.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "allianz-luchtkussens",
@@ -282,7 +447,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Façade and roof: 66,500 m² in total, comprising 2,784 inflated panels",
       "explanation_en": "The inflated panels give Bayern Munich’s stadium its rounded exterior.",
-      "explanation_nl": "De opgeblazen panelen geven het stadion van Bayern München zijn bolle buitenkant."
+      "explanation_nl": "De opgeblazen panelen geven het stadion van Bayern München zijn bolle buitenkant.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Niet te openen (geen verbinding). De bronomschrijving noemt 2,784 inflated panels (gevel en dak); Wikipedia (Allianz Arena) noemt 2,760 ETFE-foil air panels voor de gevel.",
+        "bron_geopend": false,
+        "plezier": 2,
+        "opmerking": "Officiële pagina niet te openen en Wikipedia noemt een ander getal (2.760). Zonder bevestigd brongetal afkeuren. Ook een vakwoord-onderwerp (luchtkussens/ETFE) met weinig om naar te redeneren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "sainte-chapelle-taferelen",
@@ -296,7 +469,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "1113 scenes are presented in the stained glass windows of the Sainte-Chapelle.",
       "explanation_en": "Like a medieval comic book, the story in glass begins with Genesis and ends with the Apocalypse.",
-      "explanation_nl": "Als in een middeleeuws stripboek begint het verhaal in het glas met Genesis en eindigt het met de Apocalyps."
+      "explanation_nl": "Als in een middeleeuws stripboek begint het verhaal in het glas met Genesis en eindigt het met de Apocalyps.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "1113 scenes are presented in the stained glass windows of the Sainte-Chapelle.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Officiële site geopend, 1113 staat er letterlijk. Beroemde glas-in-loodkapel in Parijs; \"stripverhaal van de middeleeuwen\" is leuk, schatten kan. Plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "louvre-abu-dhabi-sterren",
@@ -310,7 +491,16 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Inspired by the cupola, a distinctive feature in Arabic architecture, Nouvel’s dome is a complex, geometric structure of 7,850 stars.",
       "explanation_en": "Sunlight filters through eight layers of stars to dapple the ground as it would under palm trees.",
-      "explanation_nl": "Door acht lagen sterren valt het zonlicht in kleine vlekjes op de grond, net als onder palmbomen."
+      "explanation_nl": "Door acht lagen sterren valt het zonlicht in kleine vlekjes op de grond, net als onder palmbomen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Their structural engineers realised the \"floating dome\" from 7,850 aluminium stars of varying sizes, which tessellate over eight layers",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Officiële site gaf 403; getal gezien op Wikipedia (Louvre Abu Dhabi): 7,850 aluminium sterren. Bekende naam, opvallende koepel. Weinig om naar te redeneren; twijfelgeval, plezier 3.",
+        "gekeurd_op": "2026-12-18",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Louvre_Abu_Dhabi"
+      }
     },
     {
       "id": "tsaarklok-brokstuk",
@@ -324,7 +514,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The broken piece weighs 11,500 kilograms (25,400 lb). Kremlin Museums (https://kreml.ru/en/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/pamiatniki-liteinogo-iskusstva/car-kolokol): “Temperature difference caused its crack, and a huge piece of 11.5 ton broke off.”",
       "explanation_en": "During a fire in 1737, cold water hit the hot bell and a piece broke off.",
-      "explanation_nl": "Tijdens een brand in 1737 kwam koud bluswater op de hete klok en brak er een stuk uit."
+      "explanation_nl": "Tijdens een brand in 1737 kwam koud bluswater op de hete klok en brak er een stuk uit.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The broken piece weighs 11,500 kilograms (25,400 lb).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron klopt (11.500 kg), maar de Tsaarklok heeft al twee vragen in de bank (gewicht 201924, in cultuur.json en muziek_instrumenten.json). Te veel over hetzelfde ding.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "borobudur-reliefs",
@@ -338,7 +536,16 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "It is decorated with 2,672 relief panels and originally 504 Buddha statues.",
       "explanation_en": "A series of 160 panels lies hidden behind an extra wall at the foot of the temple.",
-      "explanation_nl": "Een reeks van 160 panelen zit verborgen achter een extra muur aan de voet van de tempel."
+      "explanation_nl": "Een reeks van 160 panelen zit verborgen achter een extra muur aan de voet van de tempel.",
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It is decorated with 2,672 relief panels and originally 504 Buddha statues.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend, 2,672 reliëfpanelen staat er letterlijk. Wereldberoemde tempel; foto helpt. Groot getal, maar je kunt redeneren naar duizenden. Plezier 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     }
   ]
 }
