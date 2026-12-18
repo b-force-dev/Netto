@@ -1420,16 +1420,19 @@
         },
         "plezier_voor_spelers": 5,
         "aanpassing": "Spearfish als Amerikaanse stad aangeduid en de eenheid weggelaten.",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekende stad en een weerfeitje waar spelers niets mee hebben.",
+          "op": "2026-12-18T10:35:34Z"
+        },
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Een temperatuurstijging van een heel seizoen in twee minuten verrast."
-        },
-        "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Heel verrassend. Klopt: van -20 naar 7 graden.",
-          "op": "2026-12-18T07:30:00Z"
+          "reden": "Een temperatuurstijging van een heel seizoen in twee minuten verrast.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
         }
       },
       "vorige_vraag": {

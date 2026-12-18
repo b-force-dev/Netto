@@ -106,10 +106,19 @@
         "plezier": 4,
         "opmerking": "Getal gezien. Je verwacht een jonge waaghals; 63 verrast.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "De leeftijd van de lerares maakt de tocht in een ton nog verrassender."
+          "reden": "De leeftijd van de lerares maakt de tocht in een ton nog verrassender.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Obscuur stuntje van een onbekend iemand: boeit spelers niet.",
+          "op": "2026-12-18T10:35:34Z"
         }
       }
     },
@@ -364,10 +373,19 @@
         "plezier": 4,
         "opmerking": "Getal gezien; 'volle dagen' klopt (64 dagen en 22 uur). Rijdende tankwagen genoemd (speeding fuel truck). Verrassend lang.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Tanken uit een rijdende truck maakt een vlucht van maanden ineens voorstelbaar."
+          "reden": "Tanken uit een rijdende truck maakt een vlucht van maanden ineens voorstelbaar.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Omslachtig verhaal over onbekende piloten: boeit spelers niet.",
+          "op": "2026-12-18T10:35:34Z"
         }
       }
     },
