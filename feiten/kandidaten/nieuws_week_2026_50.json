@@ -233,8 +233,8 @@
     },
     {
       "id": "n50-library-book-43",
-      "question_en": "How long overdue was a library book returned in Burlington, USA, in 2026?",
-      "question_nl": "Hoe lang was een bibliotheekboek te laat toen het in 2026 terugkwam in Burlington (VS)?",
+      "question_en": "After how many years was a borrowed library book returned in Burlington (US) in 2026?",
+      "question_nl": "Na hoeveel jaar kwam een geleend bibliotheekboek in 2026 terug in Burlington (VS)?",
       "answer": 43,
       "unit": "jaar",
       "category": "Offbeat",
@@ -260,14 +260,25 @@
           "reden_b": "Ik vraag me direct af waar dat boek al die tijd lag."
         },
         "plezier_voor_spelers": 5,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "'te laat' vervangen door 'na hoeveel jaar': de bron noemt 43 jaar sinds het lenen, niet sinds de inleverdatum",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
+        },
+        "aangepast_op": "2026-12-18T08:33:58Z"
       },
       "vorige_vraag": {
+        "nl": "Hoe lang was een bibliotheekboek te laat toen het in 2026 terugkwam in Burlington (VS)?",
+        "en": "How long overdue was a library book returned in Burlington, USA, in 2026?",
+        "herschreven_op": "2026-12-18"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel jaar te laat kwam een bibliotheekboek in 2026 terug in Burlington (VS)?",
         "en": "How many years overdue was a library book returned in Burlington, USA, in 2026?",
         "herschreven_op": "2026-12-17"
       },
-      "vorige_vraag_2": {
+      "vorige_vraag_3": {
         "en": "How many years overdue was the library book returned in Burlington, Massachusetts, in 2026?",
         "nl": "Hoeveel jaar te laat werd in 2026 een bibliotheekboek teruggebracht in Burlington, Massachusetts?",
         "herschreven_op": "2026-12-13"
@@ -772,7 +783,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De rol van de eter en het gevraagde gewicht verduidelijkt."
+        "aanpassing": "De rol van de eter en het gevraagde gewicht verduidelijkt.",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram aardbeien at Leah Shutkever in één minuut?",
