@@ -29,7 +29,8 @@ import argparse
 import json
 import sys
 from pathlib import Path
-import controleer_puzzels_definitief as puzzels
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # werkt ook met python -I
+import controleer_puzzels_definitief as puzzels  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "feiten" / "kandidaten"

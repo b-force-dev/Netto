@@ -11,6 +11,11 @@ Er mag hoogstens één jaartal (1000–2100) en één begrip of foto in zitten.
 Verouderende vragen vallen af. Minstens één vraag heeft goed of fantastisch van de
 eigenaar of gemiddeld minstens 3,5 van spelers. Je kunt elke regel uitzetten.
 
+Dezelfde drie vragen staan op één kaart. A + B = C, C − A = B en C − B = A zijn
+vormen van dezelfde puzzel; onder "Andere vorm" kies je er een. Zonder keuze toont de
+maker de bewerking die het minst in je definitieve puzzels zit. De drie vragen komen
+ook uit drie verschillende onderwerpen van de Vragenbank (behalve Gemengd).
+
 De score telt plezier, eigenaar (3, 4 of 5) en spelersgemiddelde per vraag op.
 Een ontbrekende score telt als nul. Drie categorieën en een bruikbaar rekenverband
 (de eerste twee regels) leveren elk vijf extra punten op.

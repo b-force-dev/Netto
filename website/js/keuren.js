@@ -1172,7 +1172,7 @@
     }
   }
 
-  const stop = new Set('about after again against although among around because before being between could does during every first from have having many much number other over since some than that their there these they this those through total under until were what when where which while whose will with within without would world whole ever most more only each into also then them been official officially originally exactly approximately theres often'.split(' '));
+  const stop = new Set('about after again against although among around because before being between could does during every first from have having many much number other over since some than that their there these they this those through total under until were what when where which while whose will with within without would world whole ever most more only each into also then them been official officially originally exactly approximately theres often weigh weighs metres meters recorded record records grams heaviest kilometres deepest oldest tallest second seconds largest biggest smallest fastest longest highest people great above below centimetres millimetres kilograms measured built standard reach heavy hours minutes years known point level published height length weight long tall single place holds'.split(' '));
   function describe(q) {
     const owner = state.mine.get(q.key)?.oordeel || q.keuring?.eigenaar?.oordeel;
     const gem = Number(q.keuring?.spelers?.gem) || 0;
@@ -1207,9 +1207,10 @@
           if (c === a || c === b) continue;
           const qs = [a,b,c], meta = qs.map(q => info.get(q));
           const nums = qs.map(q => q.answer), max = Math.max(...nums);
-          const simple = max < 20 || (op === '×' && nums.slice(0,2).includes(1)) || (op === '÷' && b.answer === 1);
+          const simple = max < 20 || (['×','÷'].includes(op) && nums.includes(1));
           const balanced = !['+','−'].includes(op) || Math.min(...nums)*10 >= max;
-          const varied = new Set(qs.map(category)).size === 3;
+          const themes = qs.map(q => q.theme).filter(t => t !== 'Gemengd');
+          const varied = new Set(qs.map(category)).size === 3 && new Set(themes).size === themes.length;
           const distinct = !meta.some((m,i) => meta.slice(i+1).some(n => m.keywords.some(w => n.keywords.includes(w))));
           const checks = [!simple, balanced, varied, distinct, meta.filter(m => m.year).length <= 1,
             meta.filter(m => m.term).length <= 1, !qs.some(q => q.veroudert), meta.some(m => m.top)];
@@ -1220,7 +1221,23 @@
         }
       }
     }
-    return result.sort((a,b) => b.score-a.score);
+    // A + B = C, C − A = B en C − B = A zijn dezelfde drie vragen: één kaart met vormen.
+    const groups = new Map();
+    for (const p of result) {
+      const id = p.qs.map(q => q.key).sort().join('|') + (['+','−'].includes(p.op) ? '+' : '×');
+      if (!groups.has(id)) groups.set(id, { ...p, id, variants: [] });
+      groups.get(id).variants.push(p);
+    }
+    return [...groups.values()].sort((a,b) => b.score-a.score);
+  }
+  const OP_ORDER = ['×','÷','+','−'];
+  const picked = new Map();
+  // Welke vorm toon je? Eigen keuze, anders de bewerking die het minst in je definitieve puzzels zit.
+  function variantOf(g, op) {
+    if (op) return g.variants.find(v => v.op === op);
+    if (picked.has(g.id)) return g.variants.find(v => v.key === picked.get(g.id)) || g.variants[0];
+    const count = o => saved.filter(p => !p.reason && p.op === o).length;
+    return [...g.variants].sort((a,b) => count(a.op)-count(b.op) || OP_ORDER.indexOf(a.op)-OP_ORDER.indexOf(b.op) || a.key.localeCompare(b.key))[0];
   }
 
   function bindMaker() {
@@ -1248,7 +1265,7 @@
       const btn = el('button','p-question');
       const label = el('span');
       setQuestionText(label,question(q));
-      btn.append(label,el('b','row-ans',fmtAns(q)),el('small','muted',category(q)+(used.has(q.key) ? ' · gebruikt' : '')));
+      btn.append(label,el('b','row-ans',`${fmtAns(q)} ${isYear(q) && q.answer >= 1000 ? '' : q.unit || ''}`.trim()),el('small','muted',category(q)+(used.has(q.key) ? ' · gebruikt' : '')));
       btn.onclick = () => {
         focused = q.key;
         $('pMode').value = 'new';
@@ -1259,6 +1276,17 @@
         $('pControls').scrollIntoView();
       };
       box.append(btn);
+    }
+    const others = (p.group?.variants || []).filter(v => v.key !== p.key);
+    if (others.length) {
+      const forms = el('div','pz-forms');
+      forms.append(el('span','muted','Andere vorm:'));
+      for (const v of others) {
+        const b = el('button','',calculation(v.qs,v.op));
+        b.onclick = () => { picked.set(p.group.id, v.key); if ($('pOp').value) $('pOp').value = ''; renderPuzzles(); };
+        forms.append(b);
+      }
+      box.append(forms);
     }
     box.append(el('p','muted',p.reason || p.explanation || ''));
     const occupied = p.checks && p.qs.some(q => used.has(q.key));
@@ -1299,15 +1327,15 @@
     $('pFocus').textContent = '× ' + (question(state.all.find(q => q.key === focused) || {}) || focused);
     const source = fresh ? candidates : saved.filter(p => Boolean(p.reason) === (mode === 'bad'));
     const list = source.filter(p => {
-      if (op && p.op !== op) return false;
-      if (fresh && (state.mine.has(p.key) || enabled.some((on,i) => on && !p.checks[i])
+      if (op && !(p.variants || [p]).some(v => v.op === op)) return false;
+      if (fresh && ((p.variants || [p]).some(v => state.mine.has(v.key)) || enabled.some((on,i) => on && !p.checks[i])
           || (!$('pUsed').checked && p.qs.some(q => used.has(q.key))))) return false;
       if (focused && !p.qs.some(q => q?.key === focused)) return false;
       if (cat && !p.qs.some(q => q && category(q) === cat)) return false;
       return !w.length || hit((p.meta || p.qs.filter(Boolean).map(describe)).map(m => m.text).join(' '),w);
     });
     $('pCount').textContent = fmt(list.length)+' puzzels';
-    $('puzzles').replaceChildren(...list.slice(0,limit).map(puzzleCard));
+    $('puzzles').replaceChildren(...list.slice(0,limit).map(g => puzzleCard(fresh ? { ...variantOf(g, op), group: g } : g)));
     $('pMore').hidden = list.length <= limit;
     if (!list.length) $('puzzles').append(el('div','empty','Geen puzzels bij deze keuze.'));
   }

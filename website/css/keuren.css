@@ -477,3 +477,6 @@ kbd {
 .p-question:hover span { text-decoration:underline; }
 #pFocus, #pMore { background:var(--card); padding:9px 14px; border:1px solid var(--line); border-radius:12px; }
 #pMore { margin-top:16px; }
+.pz-forms { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; margin-top:8px; }
+.pz-forms button { background:none; border:1px solid var(--line); border-radius:8px; padding:3px 8px; font-size:13px; }
+.pz-forms button:hover { background:var(--accent-soft); }
