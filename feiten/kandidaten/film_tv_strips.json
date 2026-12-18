@@ -554,11 +554,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: wacht, maar nu lijkt het alsof de strip donald duck uitkwam, wat ooke en leuke vraag is?!",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T12:34:02Z",
         "aanpassing": "Duidelijk gemaakt dat het om de tekenfilm gaat, niet de strip.",
         "model_oordeel": {
@@ -1028,7 +1028,7 @@
       "explanation_en": "Scholars believe as many as seven to ten pairs were made, but MGM production records were destroyed, so the exact number made is unknown.",
       "explanation_nl": "Onderzoekers denken dat er zeven tot tien paren zijn gemaakt, maar de productieregistratie van MGM is vernietigd, dus het exacte aantal is onbekend.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "This pair of ruby slippers is one of four film-worn pairs known to have survived after production wrapped",
         "bron_geopend": true,
         "plezier": 4,
@@ -1047,7 +1047,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel paren ruby slippers uit The Wizard of Oz bleven bewaard?",

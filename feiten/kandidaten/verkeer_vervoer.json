@@ -273,7 +273,7 @@
       "explanation_en": "The decks ran from the Boat Deck at the top to the Tank Top at the bottom.",
       "explanation_nl": "De dekken liepen van het dek bovenaan tot de Tank Top onderaan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Number of decks 10",
         "bron_geopend": true,
         "plezier": 4,
@@ -291,7 +291,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -574,7 +585,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Boeing completed 1,574 747s: 251 in the 747-100 group including the SP, 393 747-200s, 81 747-300s, 694 747-400s and 155 747-8s.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Het exacte getal staat op de pagina (bijgewerkt 4 september 2026). De Jumbo Jet is iconisch; het totale aantal is verrassend.",
         "gekeurd_op": "2026-12-13",
         "speler": {
@@ -583,7 +594,18 @@
           "reden_a": "De 747 is iconisch, maar het totale productiecijfer is droge industriegeschiedenis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -681,7 +703,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Only 20 were ever produced, and just 14 of those flew with airlines",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Het exacte getal staat in de tekst. Iedereen kent de Concorde, bijna niemand weet dat er maar 20 zijn gebouwd; dat verrast.",
         "gekeurd_op": "2026-12-13",
         "speler": {
@@ -690,7 +712,18 @@
           "reden_a": "Slechts twintig Concordes gebouwd geeft het iconische vliegtuig extra bijzonderheid.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {

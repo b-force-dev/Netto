@@ -246,7 +246,7 @@
       "explanation_en": "Artists traced the filmed action frame by frame to make the comic strip come alive.",
       "explanation_nl": "Tekenaars trokken de opnames beeldje voor beeldje over om de strip tot leven te wekken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Approximately 3,000 frames were rotoscoped, which took 16 weeks to complete.",
         "bron_geopend": true,
         "plezier": 4,
@@ -257,7 +257,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -528,7 +539,7 @@
       "explanation_en": "The story runs to 1,629 words, but only 54 of them appear just once.",
       "explanation_nl": "Het verhaal telt 1.629 woorden, maar slechts 54 daarvan komen één keer voor.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "uses a vocabulary of only 236 distinct words",
         "bron_geopend": true,
         "plezier": 4,
@@ -539,7 +550,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

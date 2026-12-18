@@ -329,10 +329,10 @@
         "oude_waarschuwing": "geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "156,115 soldiers",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "De bron noemt 156.115 in plaats van de oude afronding. De schaal van één dag verrast.",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -346,7 +346,29 @@
           "reden_a": "Ik denk aan de landingsstranden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "wrm maar 3 seconden dit is peak vraag",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, top vraag. Die 3 kwam van de snelle spelerstest (twee testspelers gaven 3 van de 5); jouw 'fantastisch' telt.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "wrm maar 3 seconden dit is peak vraag",
+            "labels": []
+          }
+        }
       },
       "explanation_nl": "De geallieerde troepensterkte op D-Day was 156.115 soldaten, exclusief marinepersoneel. (en.wikipedia.org)",
       "explanation_en": "Allied strength on D-Day was 156,115 soldiers, excluding naval personnel. (en.wikipedia.org)"

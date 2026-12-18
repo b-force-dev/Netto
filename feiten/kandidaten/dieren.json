@@ -325,8 +325,8 @@
     },
     {
       "id": "dier-007",
-      "question_en": "What is the fastest reliably recorded speed of a running cheetah?",
-      "question_nl": "Hoe hard liep een cheeta bij de snelste betrouwbare meting?",
+      "question_en": "How fast can a cheetah run?",
+      "question_nl": "Hoe hard kan een cheeta rennen?",
       "answer": 104,
       "unit": "km/h",
       "category": "speed",
@@ -334,8 +334,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Cheetah",
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Cheetah): \"The highest reliably reported running speed is 104 km/h (65 mph).\"",
-      "explanation_en": "An often-quoted 114 km/h turned out to come from a faulty measurement method.",
-      "explanation_nl": "Een vaak genoemde 114 km/u bleek afkomstig uit een foutieve meetmethode.",
+      "explanation_en": "This is the fastest reliable measurement. The often-quoted 114 km/h turned out to come from a faulty method.",
+      "explanation_nl": "Dit is de snelste betrouwbare meting. De vaak genoemde 114 km/u bleek van een foute meetmethode te komen.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The highest reliably reported running speed is 104 km/h (65 mph).",
@@ -350,12 +350,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De betrouwbaar gemeten topsnelheid korter gevraagd."
+        "aanpassing": "Zin simpeler; de meting staat in de uitleg.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "kan snelst betrouwbare meting ja doei",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Snelste betrouwbare meting' is weg; dat staat nu in de uitleg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "kan snelst betrouwbare meting ja doei",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T18:16:40Z"
       },
       "vorige_vraag": {
-        "nl": "Wat is de hoogste betrouwbaar gemeten loopsnelheid van een cheeta, in km/u?",
-        "en": "What is the highest reliably reported running speed of a cheetah, in km/h?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe hard liep een cheeta bij de snelste betrouwbare meting?",
+        "en": "What is the fastest reliably recorded speed of a running cheetah?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {

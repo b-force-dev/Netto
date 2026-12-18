@@ -18,7 +18,7 @@
       "explanation_en": "Charlie Chaplin did it in City Lights: the scene where he buys a flower from a blind girl. In the end he used the sound of a car door slamming so she would think he was rich.",
       "explanation_nl": "Charlie Chaplin deed het in City Lights: de scène waarin hij een bloem koopt van een blind meisje. Uiteindelijk liet hij een autodeur dichtslaan, zodat zij dacht dat hij rijk was.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "sells the little tramp a flower in the mistaken belief he is a wealthy tycoon, took 342 takes.",
         "bron_geopend": true,
         "plezier": 5,
@@ -36,14 +36,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "wat is dit?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "aangepast_op": "2026-12-18T12:41:22Z",
-        "aanpassing": "'Takes' vervangen door gewone woorden: hoe vaak een scène opnieuw is opgenomen."
+        "aanpassing": "'Takes' vervangen door gewone woorden: hoe vaak een scène opnieuw is opgenomen.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Wat is het wereldrecord voor het aantal takes van één filmscène?",
@@ -169,7 +173,7 @@
       "explanation_en": "For some of the jumps, Cruise even wore a camera rig to film his face in close-up.",
       "explanation_nl": "Bij sommige sprongen droeg Cruise zelfs een camera om zijn gezicht van dichtbij te filmen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The star leapt out of a helicopter 16 times while strapped to a parachute pre-soaked in fuel and lit ablaze",
         "bron_geopend": true,
         "plezier": 4,
@@ -180,7 +184,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -318,7 +333,7 @@
       "explanation_en": "Madonna’s wardrobe included 39 hats and 45 pairs of shoes.",
       "explanation_nl": "Madonna droeg voor de film onder meer 39 hoeden en 45 paar schoenen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Madonna (USA) (b.16 August 1958) changed costume 85 times in Evita (USA 1996) as well as donning 39 hats, 45 pairs of shoes",
         "bron_geopend": true,
         "plezier": 4,
@@ -329,7 +344,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -368,7 +394,7 @@
       "explanation_en": "Guinness lists 25 versions sung by 22 women, counting Dutch and Flemish separately.",
       "explanation_nl": "Guinness noemt 25 versies van 22 zangeressen en telt Nederlands en Vlaams apart.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "A 25-language version of \"Let It Go\", the award-winning song from Disney's Frozen",
         "bron_geopend": true,
         "plezier": 3,
@@ -384,7 +410,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -401,7 +438,7 @@
       "explanation_en": "Guinness reports that 532 cars were destroyed. Director Michael Bay said the cars had already been damaged in a flood and came from the film’s insurer.",
       "explanation_nl": "Guinness meldt dat er 532 auto’s werden vernield. Volgens regisseur Michael Bay kwamen de auto’s van de filmverzekeraar en hadden ze al waterschade.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "532 cars were reportedly destroyed in the making of Transformers: Dark of the Moon (2011), easily surpassing the record of 150",
         "bron_geopend": true,
         "plezier": 4,
@@ -412,7 +449,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

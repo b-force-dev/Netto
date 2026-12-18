@@ -249,20 +249,20 @@
     },
     {
       "id": "ship-titanic-height-bridge-32m",
-      "question_en": "How tall was the Titanic from keel to bridge?",
-      "question_nl": "Hoe hoog was de Titanic van de kiel tot de brug?",
-      "answer": 32,
+      "question_en": "How tall was the Titanic, up to the top of its funnels?",
+      "question_nl": "Hoe hoog was de Titanic, tot de top van de schoorstenen?",
+      "answer": 53,
       "unit": "meter",
       "category": "Schepen",
       "why_uncertain": "De afmetingen van de Titanic zijn indrukwekkend, maar de hoogte van kiel tot brug is onbekend.",
-      "source_url": "https://en.wikipedia.org/wiki/Titanic",
-      "checked_on": "2026-12-15",
-      "evidence_nl": "Wikipedia (Titanic): \"the ship's total height, measured from the base of the keel to the top of the bridge, was 104 feet (32 m)\"",
-      "explanation_en": "That height is about the same as a ten-storey building.",
-      "explanation_nl": "Die hoogte is ongeveer gelijk aan een gebouw van tien verdiepingen.",
+      "source_url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/history-of-rms-titanic",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "WHOI: 175 feet from the keel to the top of the four stacks (53,3 m); Wikipedia noemt ook 53,3 m.",
+      "explanation_en": "From the bottom of the hull to the top of the four funnels it was 53 metres. Almost 11 metres of that was below the waterline.",
+      "explanation_nl": "Van de onderkant van het schip tot de top van de vier schoorstenen was het 53 meter. Bijna 11 meter daarvan lag onder water.",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "The ship's total height, measured from the base of the keel to the top of the bridge, was 104 ft (32 m).",
+        "brongetal": "175 feet tall from the keel to the top of the four stacks",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Exact 32 m in de bron. Verrassend getal bij een wereldberoemd schip. Let op: eenheid staat achteraan ('in meter'); eigenaar wil liever 'Hoeveel meter ...'.",
@@ -274,18 +274,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "Tot de schoorstenen in plaats van tot de brug; antwoord 53 m (was 32 m).",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Nu tot de top van de schoorstenen: 53 meter. Dat is de hoogte die je op foto's ziet. Antwoord en bron zijn aangepast.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wrm van de kiel tot burg kan je niet in totaal ofzo?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: wrm van de kiel tot burg kan je niet in totaal ofzo?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:16:40Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter hoog was de Titanic, van kiel tot brug?",
-        "en": "How many metres tall was the Titanic, from keel to bridge?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe hoog was de Titanic van de kiel tot de brug?",
+        "en": "How tall was the Titanic from keel to bridge?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {
@@ -346,7 +359,7 @@
       "explanation_en": "The Carpathia reached the lifeboats in the early morning after the sinking.",
       "explanation_nl": "De Carpathia bereikte de reddingsboten in de vroege ochtend na het zinken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Carpathia arrived about an hour and a half after the sinking and rescued all of the 710 survivors by 09:15 on 15 April.",
         "bron_geopend": true,
         "plezier": 4,
@@ -365,7 +378,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel overlevenden van de Titanic-ramp werden gered door de RMS Carpathia?",

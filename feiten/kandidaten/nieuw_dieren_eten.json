@@ -84,20 +84,20 @@
     },
     {
       "id": "longest-dog-tongue",
-      "question_en": "How long is the longest tongue on a living dog, in centimetres?",
-      "question_nl": "Hoeveel centimeter lang is de langste tong van een levende hond?",
-      "answer": 20,
+      "question_en": "How long was the longest tongue ever on a dog?",
+      "question_nl": "Hoe lang was de langste hondentong ooit?",
+      "answer": 43,
       "unit": "cm",
       "category": "Dieren",
       "why_uncertain": "Een hondentong lijkt heel lang als hij buiten hangt, maar het record is extreem.",
-      "source_url": "https://www.guinnessworldrecords.com/world-records/longest-tongue-current-dog",
-      "checked_on": "2026-12-17",
-      "evidence_nl": "The longest tongue on a living dog is 19.89 cm (7.83 in) and was achieved by Ozzy Pick (USA) in Oklahoma City, Oklahoma, USA, on 12 September 2025.",
-      "explanation_en": "Ozzy Pick, a four-year-old Bullmastiff, had a tongue of 19.89 cm.",
-      "explanation_nl": "Ozzy Pick, een vierjarige Bullmastiff, had een tong van 19,89 cm.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/longest-tongue-ever-dog",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Guinness World Records: de langste tong ooit bij een hond was 43 cm (17 in), van bokser Brandy.",
+      "explanation_en": "Brandy, a boxer from Michigan, had a 43 cm tongue. The longest tongue on a dog alive today is only about half as long.",
+      "explanation_nl": "De tong van bokser Brandy uit Michigan was 43 centimeter. De langste tong van een hond die nu leeft is maar ongeveer half zo lang.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
-        "brongetal": "19.89 cm",
+        "brongetal": "43 cm (17 in)",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Beide talen vragen nu naar het record voor een levende hond. De gemeten 19,89 cm wordt 20 cm.",
@@ -107,11 +107,30 @@
           "question_nl": "Hoe lang was de tong van de hond met het wereldrecord, in centimeters?"
         },
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed punt: 'levende hond' veroudert ook. Nu is het het record ooit: 43 cm (bokser Brandy). Antwoord en bron zijn aangepast.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wrm van een leende hond niet gwn hond",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: wrm van een leende hond niet gwn hond",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "aanpassing": "Record ooit in plaats van levende hond; antwoord 43 cm (was 20 cm)."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter lang is de langste tong van een levende hond?",
+        "en": "How long is the longest tongue on a living dog, in centimetres?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {
@@ -178,7 +197,7 @@
       "explanation_en": "The zoo offers each panda around 45 kg of bamboo a day, but the bears eat only the parts they like.",
       "explanation_nl": "De dierentuin biedt elke panda zo’n 45 kg bamboe per dag aan, maar de dieren eten alleen de delen die ze lekker vinden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "around 95 pounds (45 kilograms)",
         "bron_geopend": true,
         "plezier": 4,
@@ -189,7 +208,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

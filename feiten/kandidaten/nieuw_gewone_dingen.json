@@ -321,7 +321,7 @@
       "explanation_en": "Chad Fell’s hands-free bubble measured 20 inches, which is 50.8 cm.",
       "explanation_nl": "De bel van Chad Fell, geblazen zonder handen, mat 20 inch, oftewel 50,8 cm.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "20 inches (51 cm)",
         "bron_geopend": true,
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Bubble_gum",
@@ -338,7 +338,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter was de doorsnee van de grootste kauwgombel die iemand zonder handen blies?",
@@ -580,10 +591,21 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The heaviest watermelon weighs 159 kg",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Getal exact in de Guinness-bron (Hamilton, Ohio klopt). Bekend ding, groot getal.",
         "gekeurd_op": "2026-12-17",
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilo woog de zwaarste watermeloen ooit gemeten?",
@@ -593,8 +615,8 @@
     },
     {
       "id": "kangoeroe-sprong",
-      "question_en": "How far can a red kangaroo jump in one leap when escaping danger?",
-      "question_nl": "Hoe ver kan een rode reuzenkangoeroe in één sprong komen als hij vlucht?",
+      "question_en": "How far can a red kangaroo go in a single leap?",
+      "question_nl": "Hoe ver kan een rode reuzenkangoeroe in één sprong komen?",
       "answer": 12,
       "unit": "meter",
       "category": "dieren",
@@ -611,12 +633,31 @@
         "plezier": 4,
         "opmerking": "San Diego Zoo noemt 12 meter, ook de 3 m hoogte klopt. Je kunt redeneren en 12 m verrast.",
         "gekeurd_op": "2026-12-17",
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "'Als hij vlucht' weggehaald.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "moet als hij vlucht erbij?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Als hij vlucht' is weg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "moet als hij vlucht erbij?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T18:16:40Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter ver kan een rode reuzenkangoeroe in één sprong komen als hij vlucht?",
-        "en": "How many metres can a red kangaroo cover in one leap when escaping danger?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe ver kan een rode reuzenkangoeroe in één sprong komen als hij vlucht?",
+        "en": "How far can a red kangaroo jump in one leap when escaping danger?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {

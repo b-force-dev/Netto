@@ -17,7 +17,7 @@
       "explanation_en": "The only surviving original octobass by Jean-Baptiste Vuillaume is 3.48 metres long; a full-size double bass is much shorter.",
       "explanation_nl": "De enige overgebleven originele octobas van Jean-Baptiste Vuillaume is 3,48 meter lang; een gewone contrabas is veel korter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "measures 3.48 metres (11 ft 5 in) in length",
         "bron_geopend": true,
         "plezier": 5,
@@ -46,12 +46,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "i ken niet",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "en": "How long is the octobass, the giant double bass in the Musée de la Musique in Paris, in centimetres?",
@@ -78,7 +82,7 @@
       "explanation_en": "After the rebuild of 2002 to 2004 the organ, known as the Voice of Jupiter, has 9,997 pipes in 147 stops.",
       "explanation_nl": "Na de herbouw van 2002 tot 2004 heeft het orgel, bekend als de Voice of Jupiter, 9.997 pijpen in 147 registers.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the second-largest pipe organ in the British Isles with 9,997 pipes in 147 stops",
         "bron_geopend": true,
         "plezier": 3,
@@ -96,7 +100,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -469,7 +484,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "weighing 201,924 kilograms (445,166 lb)",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina, in kilogram; geen omrekening nodig. Voorstelbaar en moeilijk te schatten.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -492,13 +507,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "ken ik niet",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T12:34:02Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T12:34:02Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe zwaar is de Tsarklok in Moskou?",
@@ -2340,7 +2359,7 @@
       "explanation_en": "Fabergé delivered 50 Imperial Easter eggs: 10 to Alexander III and 40 to Nicholas II. Two more were designed but never delivered because of the revolution of 1917.",
       "explanation_nl": "Fabergé leverde 50 keizerlijke paaseieren: 10 aan Alexander III en 40 aan Nicolaas II. Twee eieren zijn door de revolutie van 1917 nooit afgeleverd.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "the 50 Imperial Easter eggs; Of the 50 delivered imperial eggs, 44 have survived; elders: Two more Fabergé Easter Imperial eggs (bringing the total to 52) were designed but were not delivered",
         "bron_geopend": true,
         "plezier": 3,
@@ -2364,7 +2383,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

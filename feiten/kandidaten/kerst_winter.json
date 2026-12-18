@@ -365,7 +365,7 @@
       "explanation_en": "Students in Houghton, Michigan, rolled it in 2013; 10.04 metres equals 1,004 centimetres, with a diameter of 3.20 metres.",
       "explanation_nl": "Studenten in Houghton (Michigan) rolden hem in 2013; 10,04 meter is 1.004 centimeter, met een diameter van 3,20 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The largest snowball measures 10.04 m (32.94 ft) in circumference and was rolled by students from ASME Michigan Technological University (USA), in Houghton, Michigan, USA, on 29 March 2013.",
         "bron_geopend": true,
         "plezier": 4,
@@ -385,7 +385,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig maakrecord: zo groot als de makers wilden.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Wat was de omtrek in centimeter van de grootste sneeuwbal ooit gemaakt?",

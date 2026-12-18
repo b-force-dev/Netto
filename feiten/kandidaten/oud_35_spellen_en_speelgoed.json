@@ -316,11 +316,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "well euk alleen die gemaakt in 2020 not sure?",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -579,8 +579,8 @@
     },
     {
       "id": "oud-nr489",
-      "question_en": "How many streets, stations and utilities can you buy on a classic Monopoly board?",
-      "question_nl": "Hoeveel straten, stations en nutsbedrijven kun je kopen op een klassiek Monopoly-bord?",
+      "question_en": "How many properties can you buy in Monopoly?",
+      "question_nl": "Hoeveel eigendommen kun je kopen bij Monopoly?",
       "answer": 28,
       "unit": "eigendommen",
       "category": "Spellen en speelgoed",
@@ -615,14 +615,33 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter gemaakt. Het antwoord blijft 28; de 40 vakjes staan in de uitleg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: eignelijk wel leuk maar misschien dan iet skorter of aantal velden op monopoly gwn ofzo?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: eignelijk wel leuk maar misschien dan iet skorter of aantal velden op monopoly gwn ofzo?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "aanpassing": "Zin korter: straten, stations en nutsbedrijven staan nu in de uitleg."
       },
-      "explanation_nl": "Het spel bevat 28 eigendomskaarten, ook voor de stations en nutsbedrijven. (instructions.hasbro.com)",
-      "explanation_en": "The game contains 28 Title Deed cards, including the stations and utilities. (instructions.hasbro.com)"
+      "explanation_nl": "Het bord heeft 40 vakjes. 28 daarvan kun je kopen: 22 straten, 4 stations en 2 nutsbedrijven.",
+      "explanation_en": "The board has 40 spaces. You can buy 28 of them: 22 streets, 4 stations and 2 utilities.",
+      "vorige_vraag": {
+        "nl": "Hoeveel straten, stations en nutsbedrijven kun je kopen op een klassiek Monopoly-bord?",
+        "en": "How many streets, stations and utilities can you buy on a classic Monopoly board?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
+      }
     },
     {
       "id": "oud-nr1339",

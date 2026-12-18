@@ -291,8 +291,8 @@
     },
     {
       "id": "oud-nr435",
-      "question_en": "How many centimetres tall was the tallest dog ever at the shoulder?",
-      "question_nl": "Hoeveel centimeter hoog was de hoogste hond ooit bij de schoft?",
+      "question_en": "How tall was the tallest dog ever?",
+      "question_nl": "Hoe hoog was de hoogste hond ooit?",
       "answer": 112,
       "unit": "centimeter",
       "category": "Records en vergelijkingen",
@@ -329,10 +329,35 @@
           "reden_a": "Een hond van ruim een meter bij de schouder is een goed voorstelbaar record.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "doe ook hier bij de schotweg",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Bij de schoft' is weg; dat staat nu in de uitleg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "doe ook hier bij de schotweg",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "aanpassing": "'Bij de schoft' weggehaald."
       },
-      "explanation_nl": "De Duitse dog Zeus mat 1,118 meter bij de schoft. (Guinness World Records)",
-      "explanation_en": "Zeus the Great Dane stood 1.118 metres at the shoulder. (Guinness World Records)"
+      "explanation_nl": "De Duitse dog Zeus was 1,118 meter, gemeten bij de schoft (de hoogste plek van de rug). Op zijn achterpoten was hij meer dan 2 meter.",
+      "explanation_en": "Zeus the Great Dane stood 1.118 metres at the shoulder. On his hind legs he was over 2 metres tall.",
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter hoog was de hoogste hond ooit bij de schoft?",
+        "en": "How many centimetres tall was the tallest dog ever at the shoulder?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
+      }
     },
     {
       "id": "oud-nr453",
@@ -615,8 +640,8 @@
     },
     {
       "id": "oud-nr437",
-      "question_en": "How tall was the tallest horse ever at the shoulder?",
-      "question_nl": "Wat was de schofthoogte van het hoogste paard ooit?",
+      "question_en": "How tall was the tallest horse ever?",
+      "question_nl": "Hoe hoog was het hoogste paard ooit?",
       "answer": 219,
       "unit": "centimeter",
       "category": "Records en vergelijkingen",
@@ -654,14 +679,33 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "'Schofthoogte' weggehaald.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "duplicate? deze vraag hadden we toch al en domme schoft lol",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Geen echte dubbele: de andere vraag gaat over hoe zwaar hetzelfde paard (Sampson) was. 'Schoft' is weg; een paard meet je altijd daar, dat staat in de uitleg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "duplicate? deze vraag hadden we toch al en domme schoft lol",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T18:16:40Z"
       },
-      "explanation_nl": "Het paard Sampson mat 219 centimeter bij de schoft. (Guinness World Records)",
-      "explanation_en": "Sampson stood 219 cm at the withers. (Guinness World Records)",
+      "explanation_nl": "Het paard Sampson was 219 centimeter, gemeten bij de schoft: de hoogste plek van de rug, net achter de nek.",
+      "explanation_en": "Sampson the horse stood 219 cm, measured at the withers: the top of the back, just behind the neck.",
       "vorige_vraag": {
-        "nl": "Hoeveel centimeter hoog was het hoogste paard ooit bij de schoft?",
-        "en": "How many centimetres tall was the tallest horse ever at the withers?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Wat was de schofthoogte van het hoogste paard ooit?",
+        "en": "How tall was the tallest horse ever at the shoulder?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {
@@ -899,7 +943,7 @@
         "oude_waarschuwing": "was 135. Szabolcs Csepe speelde in oktober 2024 144 uur Dance Dance Revolution. Dit record verschuift regelmatig, vandaar het peiljaar in de vraag."
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "144 hours",
         "bron_geopend": true,
         "plezier": 4,
@@ -924,7 +968,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "De videogamemarathon van Szabolcs Csépe duurde 144 uur, zes dagen. (Guinness World Records)",
       "explanation_en": "Szabolcs Csépe’s video game marathon lasted 144 hours, or six days. (Guinness World Records)",
@@ -1065,7 +1120,7 @@
         "oude_waarschuwing": "was 255. Zeng Jinlian, de langste vrouw ooit, was 246,3 centimeter."
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "246.3 cm",
         "bron_geopend": true,
         "plezier": 4,
@@ -1083,7 +1138,18 @@
           "reden_a": "Ik vergelijk met mijn deurpost.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "explanation_nl": "Zeng Jinlian was bij haar overlijden 246,3 centimeter lang. (Guinness World Records)",
       "explanation_en": "Zeng Jinlian measured 246.3 cm at the time of her death. (Guinness World Records)"

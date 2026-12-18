@@ -1187,8 +1187,8 @@
     },
     {
       "id": "oud-nr352",
-      "question_en": "How tall is the Statue of Liberty including its pedestal?",
-      "question_nl": "Hoe hoog is het Vrijheidsbeeld inclusief voetstuk?",
+      "question_en": "How tall is the Statue of Liberty from the ground to the torch?",
+      "question_nl": "Hoe hoog is het Vrijheidsbeeld, van de grond tot de fakkel?",
       "answer": 93,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -1223,12 +1223,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "'Inclusief voetstuk' vervangen door 'van de grond tot de fakkel'.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "moet die voetstuk er echt bij?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Voetstuk' is weg; nu staat er 'van de grond tot de fakkel', wat hetzelfde is (93 meter).",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "moet die voetstuk er echt bij?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T18:16:40Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter hoog is het Vrijheidsbeeld inclusief voetstuk?",
-        "en": "How many meters high is the Statue of Liberty including pedestal?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe hoog is het Vrijheidsbeeld inclusief voetstuk?",
+        "en": "How tall is the Statue of Liberty including its pedestal?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {

@@ -97,7 +97,7 @@
       "explanation_en": "That is 126 mph; the record for steam locomotives still stands.",
       "explanation_nl": "Dat is 126 mijl per uur; het record voor stoomlocomotieven staat nog steeds.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "broke the world speed record for steam locomotives at 126 mph (203 km/h)",
         "bron_geopend": true,
         "plezier": 5,
@@ -115,7 +115,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How fast did the steam locomotive Mallard go in its world-record run of 1938, in miles per hour?",
@@ -260,7 +271,7 @@
       "explanation_en": "Shackleton sailed with a crew of 27 men, which makes 28 in all. A ship's cat and 69 sledge dogs came along too.",
       "explanation_nl": "Shackleton voer met een bemanning van 27 man; samen zijn dat er 28. Er gingen ook een scheepskat en 69 sledehonden mee.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The crew of Endurance on her final voyage was made up of the 28 men, including Sir Ernest Shackleton; inleiding: Sir Ernest Shackleton and a crew of 27 men",
         "bron_geopend": true,
         "plezier": 4,
@@ -282,7 +293,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many men were on board Ernest Shackleton's ship Endurance on its final voyage?",
@@ -344,8 +366,8 @@
     },
     {
       "id": "amundsen-dogs",
-      "question_en": "How many sled dogs did Amundsen set out with for the South Pole in 1911?",
-      "question_nl": "Met hoeveel sledehonden vertrok Amundsen in 1911 naar de Zuidpool?",
+      "question_en": "How many sled dogs did the first people to reach the South Pole set out with?",
+      "question_nl": "Met hoeveel sledehonden vertrokken de eerste mensen die de Zuidpool bereikten?",
       "answer": 52,
       "unit": "honden",
       "category": "Ontdekkingsreizen",
@@ -353,10 +375,10 @@
       "source_url": "https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'On 19 October 1911 the five men, with four sledges and fifty-two dogs, began their journey.'",
-      "explanation_en": "Only 11 of the 52 dogs were still alive when the party got back to its base at Framheim.",
-      "explanation_nl": "Slechts 11 van de 52 honden leefden nog toen de groep terugkwam bij zijn basis Framheim.",
+      "explanation_en": "Roald Amundsen set out in 1911 with four men and 52 dogs and was first to the South Pole. Only 11 dogs came back: the rest were used as food along the way.",
+      "explanation_nl": "Roald Amundsen vertrok in 1911 met vier man en 52 honden, en was als eerste op de Zuidpool. Maar 11 honden kwamen terug: de rest diende onderweg als voedsel.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "On 19 October 1911 the five men, with four sledges and fifty-two dogs, began their journey; verderop: Of the 52 dogs that had started in October, 11 had survived",
         "bron_geopend": true,
         "plezier": 4,
@@ -373,18 +395,35 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Het vertrek als telmoment verduidelijkt.",
+        "aanpassing": "Vraag krijgt een haak: de eerste tocht naar de Zuidpool.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het verhaal is wel goed: dit was de race naar de Zuidpool, en Amundsen won. Maar de vraag zei dat niet. Nu staat er 'de eerste mensen die de Zuidpool bereikten', en in de uitleg dat maar 11 honden terugkwamen.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: is dit een leuk verhaal?? het zegt me nu erg weinig?",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: is dit een leuk verhaal?? het zegt me nu erg weinig?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:16:40Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel sledehonden nam Amundsen mee naar de Zuidpool in 1911?",
-        "en": "How many sled dogs did Amundsen take to the South Pole in 1911?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Met hoeveel sledehonden vertrok Amundsen in 1911 naar de Zuidpool?",
+        "en": "How many sled dogs did Amundsen set out with for the South Pole in 1911?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       },
       "vorige_vraag_2": {
         "en": "How many sled dogs did Roald Amundsen and his four companions take when they set out for the South Pole in 1911?",
@@ -526,17 +565,30 @@
         },
         "plezier_voor_spelers": 2,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn toegevoegd, dan is hij duidelijk.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: opzich leuk is trans-siberichte spporlijn duidleijk?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: opzich leuk is trans-siberichte spporlijn duidleijk?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "Across how many time zones does the Trans-Siberian Railway run between Moscow and Vladivostok?",
         "nl": "Door hoeveel tijdzones rijdt de Trans-Siberische spoorlijn tussen Moskou en Vladivostok?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "moscow-metro-1935-stations",
@@ -973,7 +1025,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'HMS Victory is a 104-gun first-rate wooden sailing ship of the line'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "HMS Victory is a 104-gun first-rate wooden sailing ship of the line; verderop, over Trafalgar: 104 guns in total",
         "bron_geopend": true,
         "plezier": 4,
@@ -991,7 +1043,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1384,11 +1447,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "dat is peak maar misschien stippelijn en dan zonder 1948-149 en dan die in begrip van berlijnse luchtbrug snpa je???",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1498,7 +1561,7 @@
       "explanation_en": "There were 36 passengers and 61 crew members on board.",
       "explanation_nl": "Er waren 36 passagiers en 61 bemanningsleden aan boord.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The accident caused 35 fatalities (13 passengers and 22 crewmen) among the 97 people on board (36 passengers and 61 crewmen)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1517,7 +1580,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel mensen waren aan boord van de Hindenburg bij de brand?",
@@ -1564,7 +1638,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The railway was hailed a success, carrying 38,000 passengers on the opening day'; geopend op 10 januari 1863.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The railway was hailed a success, carrying 38,000 passengers on the opening day",
         "bron_geopend": true,
         "plezier": 5,
@@ -1589,12 +1663,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "ja idk eetje random",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "en": "How many passengers did London's first underground railway carry on its opening day in 1863?",
@@ -1923,7 +2001,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'On that first day, a total of 1,800 vehicles and 150,300 people crossed the span.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On that first day, a total of 1,800 vehicles and 150,300 people crossed the span",
         "bron_geopend": true,
         "plezier": 4,
@@ -1942,7 +2020,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel mensen liepen er op de openingsdag in 1883 over de Brooklyn Bridge?",
@@ -2393,7 +2482,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'by the end of the exhibition there had been 1,896,987 visitors.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "by the end of the exhibition there had been 1,896,987 visitors",
         "bron_geopend": true,
         "plezier": 4,
@@ -2411,7 +2500,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     }
   ],

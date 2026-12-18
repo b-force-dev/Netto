@@ -71,7 +71,7 @@
       "explanation_en": "The 18 hexagonal beryllium segments are gold-plated and together form a 6.5-metre mirror.",
       "explanation_nl": "De 18 achthoekige beryllium-segmenten zijn verguld met goud en vormen samen een spiegel van 6,5 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Webb has a 6.5-meter-diameter (21-foot) gold-coated beryllium primary mirror made up of 18 separate hexagonal mirrors.",
         "bron_geopend": true,
         "plezier": 4,
@@ -89,7 +89,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

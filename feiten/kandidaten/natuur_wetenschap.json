@@ -370,8 +370,8 @@
     },
     {
       "id": "deadsea_salinity",
-      "question_en": "How much salt was in a kilogram of Dead Sea water in 2011?",
-      "question_nl": "Hoeveel zout zat er in 2011 in een kilogram water uit de Dode Zee?",
+      "question_en": "How many grams of salt are in a kilogram of Dead Sea water?",
+      "question_nl": "Hoeveel gram zout zit er in een kilo water uit de Dode Zee?",
       "answer": 342,
       "unit": "gram",
       "category": "water",
@@ -392,19 +392,35 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Het meetjaar toegevoegd omdat het zoutgehalte verandert.",
+        "aanpassing": "Jaartal uit de vraag; staat in de uitleg.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het jaartal stond erin omdat het zoutgehalte langzaam verandert. Het staat nu in de uitleg en de vraag is gemarkeerd als verouderend.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wow dis wel cool maar wrm in 2011",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: wow dis wel cool maar wrm in 2011",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:16:40Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel gram zout zit er in een kilogram water van de Dode Zee?",
-        "en": "How many grams of salt are in a kilogram of Dead Sea water?",
-        "herschreven_op": "2026-12-17"
-      }
+        "nl": "Hoeveel zout zat er in 2011 in een kilogram water uit de Dode Zee?",
+        "en": "How much salt was in a kilogram of Dead Sea water in 2011?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
+      },
+      "explanation_nl": "Dit is gemeten in 2011. Zeewater heeft maar zo'n 35 gram zout per kilo, daarom blijf je in de Dode Zee vanzelf drijven.",
+      "explanation_en": "This was measured in 2011. Ordinary seawater has only about 35 grams of salt per kilo, which is why you float in the Dead Sea.",
+      "veroudert": true
     },
     {
       "id": "antarctic_thickness",
@@ -748,10 +764,10 @@
       "explanation_en": "The Alps stretch approximately 1,200 km from Monaco to Slovenia.",
       "explanation_nl": "De Alpen strekken zich ongeveer 1.200 kilometer uit, van Monaco tot Slovenië.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "approximately 1,200 km",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina. Eenheid ontbrak in de vraag en is toegevoegd.",
         "gekeurd_op": "2026-12-12",
         "oud": {
@@ -778,12 +794,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "opzich leuk toch?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer lang is het Alpengebergte?",

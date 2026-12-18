@@ -472,8 +472,8 @@
   },
   {
     "id": "hs-011",
-    "question_en": "What did the first iPhone (4 GB) cost at launch in 2007?",
-    "question_nl": "Wat kostte de eerste iPhone (4 GB) bij de lancering in 2007?",
+    "question_en": "How much did the cheapest version of the first iPhone cost?",
+    "question_nl": "Wat kostte de goedkoopste versie van de eerste iPhone?",
     "answer": 499,
     "unit": "US dollars",
     "category": "everyday technology (price with year)",
@@ -494,13 +494,39 @@
         "reden_a": "De oorspronkelijke iPhone is nostalgisch en de introductieprijs een leuk vergelijkingspunt.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "goed",
+        "opmerking": "moet 4gb erbij>",
+        "op": "2026-12-18",
+        "stap": "fix"
+      },
+      "definitief": false,
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Er waren twee versies (499 en 599 dollar), dus zonder iets erbij is de vraag niet eerlijk. '4 GB' is vervangen door 'de goedkoopste versie'.",
+        "op": "2026-12-18T18:16:40Z",
+        "voor": {
+          "oordeel": "goed",
+          "opmerking": "moet 4gb erbij>",
+          "labels": []
+        }
+      },
+      "aangepast_op": "2026-12-18T18:16:40Z",
+      "aanpassing": "'4 GB' en jaartal vervangen door 'de goedkoopste versie'; details in de uitleg."
     },
     "vorige_vraag": {
-      "en": "What was the US price of the first iPhone (4 GB model) as announced by Apple in January 2007, in US dollars?",
-      "nl": "Wat was de prijs in de VS van de eerste iPhone (model van 4 GB) zoals Apple die in januari 2007 aankondigde, in Amerikaanse dollars?",
-      "herschreven_op": "2026-12-13"
-    }
+      "nl": "Wat kostte de eerste iPhone (4 GB) bij de lancering in 2007?",
+      "en": "What did the first iPhone (4 GB) cost at launch in 2007?",
+      "herschreven_op": "2026-12-18T18:16:40Z"
+    },
+    "explanation_nl": "In 2007 kostte de iPhone met 4 GB 499 dollar en die met 8 GB 599 dollar.",
+    "explanation_en": "In 2007 the 4 GB iPhone cost $499 and the 8 GB model $599."
   },
   {
     "id": "hs-012",

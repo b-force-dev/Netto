@@ -72,8 +72,8 @@
     },
     {
       "id": "big-ben-hour-hand-weight",
-      "question_en": "How much does one hour hand on Big Ben’s tower weigh including its counterweights?",
-      "question_nl": "Hoe zwaar is één uurwijzer van de Big Ben-toren inclusief tegengewichten?",
+      "question_en": "How much does an hour hand of the clock on the Elizabeth Tower weigh?",
+      "question_nl": "Hoe zwaar is een uurwijzer van de klok op de Elizabeth Tower?",
       "answer": 300,
       "unit": "kilogram",
       "category": "bouwwerken",
@@ -81,8 +81,8 @@
       "source_url": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/great-clock-facts/",
       "checked_on": "2026-12-17",
       "evidence_nl": "“Weight: 300kg including counterweights”",
-      "explanation_en": "The UK Parliament includes the counterweights in the 300 kg. The longer minute hand weighs just 100 kg with its counterweights.",
-      "explanation_nl": "Het Britse parlement telt de contragewichten mee in die 300 kilo. De langere minutenwijzer weegt met contragewichten maar 100 kilo.",
+      "explanation_en": "That includes the counterweights. The longer minute hand weighs just 100 kg with its counterweights.",
+      "explanation_nl": "Dat is met tegengewichten. De langere minutenwijzer weegt met tegengewichten maar 100 kilo.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Weight: 300kg including counterweights",
@@ -91,18 +91,31 @@
         "plezier": 3,
         "opmerking": "Getal is 300 kg voor één wijzer incl. contragewichten (uitleg noemt dit). Bron zelf niet geopend; bevestigd via Parliament-pagina's in zoekresultaten. Plezier 3: wijzers lijken licht.",
         "gekeurd_op": "2026-12-17",
-        "aanpassing": "Verduidelijkt dat de tegengewichten meetellen.",
+        "aanpassing": "'Big Ben-toren inclusief tegengewichten' vervangen door 'de klok op de Elizabeth Tower'.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin simpeler en nu 'Elizabeth Tower', net als de andere vragen (met stippellijn). De tegengewichten staan in de uitleg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "dit zegt nu rare zin terwijl het wel leuk is maar die inclusief tegengewichten is en elizabetht tower noemde je bij andere vraag?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "dit zegt nu rare zin terwijl het wel leuk is maar die inclusief tegengewichten is en elizabetht tower noemde je bij andere vraag?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:16:40Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel kilo weegt één uurwijzer op de toren van Big Ben?",
-        "en": "How many kilograms does one hour hand on Big Ben’s tower weigh?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe zwaar is één uurwijzer van de Big Ben-toren inclusief tegengewichten?",
+        "en": "How much does one hour hand on Big Ben’s tower weigh including its counterweights?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {
@@ -335,7 +348,7 @@
       "explanation_en": "The mechanical dragon lives under Sleeping Beauty Castle. At 24 metres long, it weighs more than two tonnes.",
       "explanation_nl": "De mechanische draak woont onder het kasteel van Doornroosje. Hij is 24 meter lang en weegt meer dan twee ton.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is 24 meters (79 feet) long and it weighs more than 2 tons.",
         "bron_geopend": true,
         "plezier": 4,
@@ -347,7 +360,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter lang is de draak onder het kasteel van Disneyland Paris?",
@@ -425,7 +449,7 @@
       "explanation_en": "LEGO’s 149 cm tower comes in at just one piece over ten thousand. The model even has lifts and a French flag at the top.",
       "explanation_nl": "De toren van 149 cm telt precies één onderdeel meer dan tienduizend. Het model heeft zelfs liften en een Franse vlag in de top.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the 10,001 piece set",
         "bron_geopend": true,
         "plezier": 4,
@@ -436,7 +460,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

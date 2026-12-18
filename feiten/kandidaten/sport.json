@@ -47,7 +47,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"A standard Monopoly set contains 32 houses and 12 hotels\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A standard Monopoly set contains 32 houses and 12 hotels",
         "bron_geopend": true,
         "plezier": 4,
@@ -65,7 +65,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -2243,7 +2254,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"contested on grass courts by 22 players who each paid one guinea to participate\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "contested on grass courts by 22 players who each paid one guinea to participate",
         "bron_geopend": true,
         "plezier": 4,
@@ -2261,7 +2272,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

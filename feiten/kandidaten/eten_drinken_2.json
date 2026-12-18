@@ -157,7 +157,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The longest specimen of cucumber (Cucumis sativus) measures 113.4 cm (3 ft 8.64 in) and was grown by Sebastian Suski (Poland/UK) in Southampton, Hampshire, UK, as confirmed by the UK National Vegetable Society on 20 August 2022.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Komkommer is alledaags; een exemplaar langer dan een meter is verrassend.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -167,7 +167,18 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel millimeter lang is de langste komkommer ooit gemeten?",
@@ -354,7 +365,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "On 15 September, he presented the world’s heaviest onion – an eye-watering 8.97-kg (19-lb 12.4-oz) monster – at the Harrogate Autumn Flower Show in North Yorkshire.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Een gewone ui met een gewicht van bijna negen kilo is een verrassend record.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -366,12 +377,12 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "goed?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -382,6 +393,10 @@
             "opmerking": "goed?",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "vorige_vraag": {

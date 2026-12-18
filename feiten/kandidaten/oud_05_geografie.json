@@ -872,10 +872,10 @@
       "explanation_nl": "NOAA schat de gemiddelde diepte op 3.682 meter. (oceanservice.noaa.gov)",
       "explanation_en": "NOAA estimates the average depth at 3,682 metres. (oceanservice.noaa.gov)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "average ocean depth is 3,682 meters",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Waarde van de opgegeven bron gevolgd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -891,7 +891,18 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep zijn de oceanen gemiddeld?",
@@ -1325,7 +1336,7 @@
       "explanation_nl": "Het jaargemiddelde bedraagt 2.400 m³ per seconde. (Wikipedia)",
       "explanation_en": "The annual average flow is 2,400 m³ per second. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "average annual flow rate is 2,400 m 3 /s",
         "bron_geopend": true,
         "plezier": 4,
@@ -1344,13 +1355,41 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 5,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "is begrip duidelijk denk je",
+          "op": "2026-12-18",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De Niagarawatervallen had nog geen stippellijn. Die staat er nu.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "is begrip duidelijk denk je",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kubieke meter water stroomt er gemiddeld per seconde over de Niagarawatervallen?",
         "en": "How many cubic metres of water flow over Niagara Falls per second on average?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr899",

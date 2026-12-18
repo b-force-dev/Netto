@@ -453,7 +453,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "51–30 BC (21 years)",
         "bron_geopend": true,
         "plezier": 4,
@@ -476,7 +476,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Cleopatra VII regeerde van 51 tot 30 v.Chr., een periode van 21 jaar. (en.wikipedia.org)",
       "explanation_en": "Cleopatra VII reigned for 21 years, from 51 to 30 BC. (en.wikipedia.org)",

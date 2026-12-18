@@ -54,7 +54,7 @@
       "explanation_en": "The board has 15 by 15 squares, so the total is 225.",
       "explanation_nl": "Het bord heeft 15 bij 15 squares, dus het totaal is 225.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Scrabble is played on a 15x15 board, containing 225 squares.",
         "bron_geopend": true,
         "plezier": 4,
@@ -72,7 +72,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many squares are on a standard Scrabble board?",
@@ -380,7 +391,7 @@
       "explanation_en": "The Jenga tower starts with 18 layers of three blocks each.",
       "explanation_nl": "De Jenga-toren begint met 18 lagen van drie blokken elk.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "To begin the game, the blocks are stacked into a solid rectangular tower of 18 layers, with three blocks per layer.",
         "bron_geopend": true,
         "plezier": 4,
@@ -398,7 +409,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many layers does the Jenga tower have at the start?",
@@ -553,7 +575,7 @@
       "explanation_en": "A standard Rubik's Cube consists of 26 unique miniature cubes, called cubies.",
       "explanation_nl": "Een standaard Rubik's Cube bestaat uit 26 unieke miniaturen, ook wel cubies genoemd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The puzzle consists of 26 unique miniature cubes, also known as \"cubies\" or \"cubelets\".",
         "bron_geopend": true,
         "plezier": 4,
@@ -571,7 +593,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many pieces are on a standard Rubik's Cube?",

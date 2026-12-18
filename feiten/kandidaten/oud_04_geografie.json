@@ -477,10 +477,10 @@
       "explanation_nl": "Uluru steekt 348 meter boven de vlakte uit en ligt op 863 meter boven zee. (Wikipedia)",
       "explanation_en": "Uluru rises 348 metres above the plain to 863 metres above sea level. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "348 m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Referentiepunt verduidelijkt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -495,7 +495,18 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Uluru ook in het Engels als rots aangeduid."
+        "aanpassing": "Uluru ook in het Engels als rots aangeduid.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter steekt de Australische rots Uluru boven de vlakte uit?",

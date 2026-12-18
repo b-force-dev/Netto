@@ -584,8 +584,8 @@
     },
     {
       "id": "oud-nr792",
-      "question_en": "How many metres tall is the Great Pyramid of Giza today?",
-      "question_nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh nu?",
+      "question_en": "How many metres tall is the Great Pyramid of Giza?",
+      "question_nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh?",
       "answer": 139,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -606,8 +606,8 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "De huidige hoogte is 138,5 meter. (Wikipedia)",
-      "explanation_en": "The present height is 138.5 metres. (Wikipedia)",
+      "explanation_nl": "Hij is nu 138,5 meter. Toen hij net af was, was hij 146,6 meter, maar de top is in de loop van de eeuwen verdwenen.",
+      "explanation_en": "Today it is 138.5 metres. When it was finished it stood 146.6 metres, but the top has worn away over the centuries.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Current: 138.5 m",
@@ -621,9 +621,9 @@
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "",
-          "op": "2026-12-17",
-          "stap": "todo",
+          "opmerking": "wrm staat er 'nu'?",
+          "op": "2026-12-18",
+          "stap": "fix",
           "labels": [
             "foto"
           ]
@@ -634,9 +634,29 @@
           "b": 4,
           "reden_a": "Ik ken de vorm goed.",
           "reden_b": ""
-        }
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Nu' stond erin omdat de top eraf is: eerst was hij 146,6 meter. Dat staat nu in de uitleg en 'nu' is weg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wrm staat er 'nu'?",
+            "labels": [
+              "foto"
+            ]
+          }
+        },
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "aanpassing": "'Nu' weggehaald; de oude hoogte staat in de uitleg."
       },
-      "uitleg_of_foto": true
+      "uitleg_of_foto": true,
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh nu?",
+        "en": "How many metres tall is the Great Pyramid of Giza today?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
+      }
     },
     {
       "id": "oud-nr250",
@@ -852,7 +872,18 @@
           "reden_a": "Ik denk aan de ochtenddrukte.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -1286,7 +1317,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "1,665 steps from the ground to the top",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://www.toureiffel.paris/en/news/visit/take-stairs-and-discover-eiffel-tower-new-way",
@@ -1297,7 +1328,18 @@
           "reden_a": "Ik reken in trappen per verdieping.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     }
   ]

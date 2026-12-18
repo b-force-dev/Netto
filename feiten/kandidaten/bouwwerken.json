@@ -647,9 +647,21 @@
         "claude_mening": {
           "eens": false,
           "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "tekst": "Eens met je twijfel: weinig mensen kennen Chambord en een aantal haarden zegt weinig. Ik zou hem weglaten.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       }
     },
     {

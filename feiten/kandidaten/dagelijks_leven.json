@@ -133,7 +133,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Royal Mint: \"the familiar round £1 coin was replaced with an all new, 12-sided £1 coin in 2017\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the familiar round £1 coin was replaced with an all new, 12-sided £1 coin in 2017",
         "bron_geopend": true,
         "plezier": 4,
@@ -151,7 +151,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -306,7 +317,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "140 × 77 mm",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De tabel geeft 140 mm als lengte. Je kunt een biljet voorstellen, maar kent de maat meestal niet.",
         "gekeurd_op": "2026-12-13",
         "speler": {
@@ -322,7 +333,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_en": "The note is 140 mm long and 77 mm wide.",
       "explanation_nl": "Het biljet is 140 mm lang en 77 mm breed.",

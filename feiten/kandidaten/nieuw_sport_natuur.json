@@ -402,7 +402,7 @@
           "oordeel": "opmerking",
           "opmerking": "misschien luek maar wgaat dit over?",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "herkeur"
         },
         "definitief": false,
         "aangepast_op": "2026-12-18T12:34:02Z",
@@ -638,7 +638,7 @@
       "explanation_en": "NASA used an electron beam to write the names on three chips the size of fingernails.",
       "explanation_nl": "NASA schreef de namen met een elektronenbundel op drie chips ter grootte van een vingernagel.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "10,932,295 people",
         "bron_geopend": true,
         "plezier": 4,
@@ -649,7 +649,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -666,7 +677,7 @@
       "explanation_en": "The first cookie came out underbaked after 25 minutes, even though the same dough takes just 16 to 18 minutes on Earth.",
       "explanation_nl": "Het eerste koekje was na 25 minuten nog niet gaar, terwijl hetzelfde deeg op aarde maar 16 tot 18 minuten nodig heeft.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "130 minutes",
         "bron_geopend": true,
         "plezier": 5,
@@ -677,7 +688,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -694,7 +716,7 @@
       "explanation_en": "Water cools the astronaut in the inner layers while the outer ones protect against tiny space rocks.",
       "explanation_nl": "Water in de binnenste lagen koelt de astronaut, terwijl de buitenste lagen beschermen tegen piepkleine ruimtestenen.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The flexible parts of the suit are made from as many as 16 layers of material.",
         "bron_geopend": true,
         "plezier": 3,
@@ -711,7 +733,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     }
   ]

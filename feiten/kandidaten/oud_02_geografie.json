@@ -1407,10 +1407,10 @@
       "explanation_nl": "De watervallen vormen een watergordijn van 1.708 meter breed. (Wikipedia)",
       "explanation_en": "The falls form a curtain of water 1,708 metres wide. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "1708 meter breed",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Engelse afrondingsinstructie verwijderd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -1425,7 +1425,18 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter breed zijn de Victoriawatervallen?",

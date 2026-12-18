@@ -314,10 +314,10 @@
       "explanation_nl": "Van het traject ligt 37,9 km onder zee. (Wikipedia)",
       "explanation_en": "The undersea section measures 37.9 km. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "37.9 km (23.5 mi) under the sea",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -331,8 +331,36 @@
           "reden_a": "Ik schat de tijd onder water.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
-      }
+        "plezier_voor_spelers": 3,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "misschien gwn effe duidelijk maken van engelsand tot frankrijk fozo",
+          "op": "2026-12-18",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Gedaan: stippellijn bij 'Kanaaltunnel' met 'van Engeland naar Frankrijk'.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "misschien gwn effe duidelijk maken van engelsand tot frankrijk fozo",
+            "labels": [
+              "stippellijn"
+            ]
+          }
+        }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr819",
@@ -676,7 +704,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "163 verdiepingen",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -686,13 +714,24 @@
           "reden_a": "Ik reken met verdiepingshoogte.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
       "id": "oud-nr787",
-      "question_en": "How tall is Christ the Redeemer in Rio de Janeiro without its pedestal?",
-      "question_nl": "Hoe hoog is het Christusbeeld in Rio de Janeiro zonder sokkel?",
+      "question_en": "How tall is Christ the Redeemer in Rio de Janeiro?",
+      "question_nl": "Hoe hoog is het Christusbeeld in Rio de Janeiro?",
       "answer": 30,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -709,8 +748,8 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "Het beeld zelf is 30 meter hoog en de sokkel acht meter. (Wikipedia)",
-      "explanation_en": "The statue is 30 metres tall and its pedestal eight metres. (Wikipedia)",
+      "explanation_nl": "Het beeld zelf is 30 meter hoog. Het staat op een sokkel van 8 meter, boven op een berg van 700 meter.",
+      "explanation_en": "The statue itself is 30 metres tall. It stands on an 8-metre pedestal on top of a 700-metre mountain.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "30 metres (98 ft) high",
@@ -730,18 +769,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "aanpassing": "'Zonder sokkel' weggehaald.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Zonder sokkel' is weg. Het beeld zelf is 30 meter; de sokkel van 8 meter staat in de uitleg.",
+          "op": "2026-12-18T18:16:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: dit is opzich prima alelen vink jammer zonder sokkel of ja eweet je maakt zin beetje goedkoop",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: dit is opzich prima alelen vink jammer zonder sokkel of ja eweet je maakt zin beetje goedkoop",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:16:40Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter hoog is het Christusbeeld in Rio de Janeiro zonder sokkel?",
-        "en": "How many metres tall is Christ the Redeemer in Rio de Janeiro without its pedestal?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe hoog is het Christusbeeld in Rio de Janeiro zonder sokkel?",
+        "en": "How tall is Christ the Redeemer in Rio de Janeiro without its pedestal?",
+        "herschreven_op": "2026-12-18T18:16:40Z"
       }
     },
     {
