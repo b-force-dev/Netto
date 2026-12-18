@@ -176,6 +176,7 @@
     try {
       const v = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/puzzels/claude_voorstel.json`).then(r => r.ok ? r.json() : null);
       claudePick = new Map((v?.puzzels || []).map(x => [x.sleutel, x.waarom || '']));
+      claudeSwap = new Map((v?.puzzels || []).filter(x => x.vervangt).map(x => [x.sleutel, x.vervangt]));
     } catch { claudePick = new Map(); }
     loadedSha = sha;
     return parts.flat();
@@ -1255,7 +1256,7 @@
     'Drie verschillende onderwerpen', 'Geen gedeeld kernwoord', 'Hoogstens één jaartal', 'Hoogstens één begrip of foto',
     'Geen verouderende vragen', 'Minstens één topvraag (goed, fantastisch of hoge spelersscore)'];
   const pz = { mode: 'new', view: 'puzzels', op: '', chosen: false };
-  let claudePick = new Map();
+  let claudePick = new Map(), claudeSwap = new Map();
   const swapped = new Map();
 
   function bindMaker() {
@@ -1306,6 +1307,7 @@
     box.append(head);
     if (p.reason) box.append(el('p','pz-reason',p.reason));
     if (p.claude) box.append(el('p','pz-claude','🤖 ' + p.claude));
+    if (p.replaces) box.append(el('p','pz-swapnote',`🔁 Vervangt je definitieve puzzel ${calculation(p.replaces.qs,p.replaces.op)}. Die gaat dan naar 👎 Afgekeurd.`));
     for (const q of p.qs.filter(Boolean)) {
       const row = el('div','p-row');
       const btn = el('button','p-question' + (q.key === focused ? ' on' : ''));
@@ -1315,7 +1317,7 @@
       setQuestionText(label,question(q));
       const ans = el('span','p-ans');
       ans.append(el('b','',fmtAns(q)), el('small','',isYear(q) && q.answer >= 1000 ? '' : q.unit || ''));
-      btn.append(label, ans, el('small','p-cat',`${themeIcon(category(q))} ${category(q)}` + (used.has(q.key) && p.checks ? ' · al gebruikt' : '')));
+      btn.append(label, ans, el('small','p-cat',`${themeIcon(category(q))} ${category(q)}` + (used.has(q.key) && p.checks && !p.replaces?.qs.some(x => x.key === q.key) ? ' · al gebruikt' : '')));
       btn.onclick = () => pickQuestion(q.key);
       row.append(btn);
       // Andere vragen met hetzelfde antwoord: wisselen zonder dat de som verandert.
@@ -1342,7 +1344,8 @@
       }
       box.append(forms);
     }
-    const occupied = (p.checks || p.rejected) && p.qs.some(q => q && used.has(q.key));
+    const mineOld = q => p.replaces?.qs.some(x => x.key === q.key);
+    const occupied = (p.checks || p.rejected) && p.qs.some(q => q && used.has(q.key) && !mineOld(q));
     if (occupied) box.append(el('p','pz-reason','Een vraag zit al in een definitieve puzzel.'));
     const actions = el('div','pz-actions');
     const usable = p.qs.every(q => q && status(q) === 'klaar');
@@ -1353,7 +1356,8 @@
       btn.type = 'button';
       btn.disabled = yes && (occupied || !usable);
       btn.onclick = () => {
-        if (yes && p.qs.some(q => !q || used.has(q.key))) return;
+        if (yes && p.qs.some(q => !q || (used.has(q.key) && !mineOld(q)))) return;
+        if (yes && p.replaces) persist(p.replaces.key, {oordeel:'afgekeurd',opmerking:'',op:new Date().toISOString(),labels:[]});
         if (verdict === 'wissen') { persist(p.key, null); toast('Terug bij de voorstellen: ' + calculation(p.qs,p.op)); rebuild(); return; }
         persist(p.key,{oordeel:verdict,opmerking:yes ? DONE : '',op:new Date().toISOString(),labels:[]});
         if (yes) toast('Puzzel definitief: ' + calculation(p.qs,p.op));
@@ -1393,11 +1397,14 @@
     for (const g of candidates) for (const v of g.variants) variantAt.set(v.key, g);
     const claude = [...claudePick.keys()].flatMap(key => {
       const g = variantAt.get(key);
-      if (!g || g.variants.some(v => state.mine.has(v.key)) || g.qs.some(q => used.has(q.key))) return [];
+      const old = valid.find(x => x.key === claudeSwap.get(key));
+      if (claudeSwap.has(key) && !old) return [];
+      const free = q => !used.has(q.key) || old?.qs.some(x => x.key === q.key);
+      if (!g || g.variants.some(v => state.mine.has(v.key)) || !g.qs.every(free)) return [];
       if ((op && !g.variants.some(v => v.op === op)) || (cat && !g.qs.some(q => category(q) === cat))) return [];
       if (focused && !g.qs.some(q => q.key === focused)) return [];
       if (w.length && !hit(g.meta.map(m => m.text).join(' '), w)) return [];
-      return [{ ...g.variants.find(v => v.key === key), group: g, num: g.num, claude: claudePick.get(key) }];
+      return [{ ...g.variants.find(v => v.key === key), group: g, num: g.num, claude: claudePick.get(key), replaces: old }];
     });
     const lists = { new: fresh, claude, done: valid, bad: saved.filter(p => p.reason), nee: rejectedPuzzles };
     if (!pz.chosen && claude.length && pz.mode === 'new') pz.mode = 'claude';

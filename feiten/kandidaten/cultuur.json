@@ -8,7 +8,7 @@
       "question_en": "How long is the Paris octobass, a giant double bass?",
       "question_nl": "Hoe lang is de Parijse octobas, een reuzencontrabas?",
       "answer": 348,
-      "unit": "cm",
+      "unit": "centimeter",
       "category": "Muziek",
       "why_uncertain": "Het is een contrabas die zo groot is dat je hem met hendels en pedalen bespeelt; weinig mensen kunnen zich de afmeting voorstellen.",
       "source_url": "https://en.wikipedia.org/wiki/Octobass",
@@ -446,7 +446,7 @@
       "explanation_en": "The number is an estimate by researchers; 960 of the instruments were violins.",
       "explanation_nl": "Het aantal is een schatting van onderzoekers; 960 van de instrumenten waren violen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is estimated that Stradivari produced 1,116 instruments, of which 960 were violins; The Hills Violin Shop estimates that Stradivari produced 1,116 instruments",
         "bron_geopend": true,
         "plezier": 4,
@@ -472,10 +472,10 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: wie is dat",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "spelers": {
@@ -505,6 +505,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
@@ -524,7 +528,7 @@
       "question_en": "How much does the largest bell in the world weigh?",
       "question_nl": "Hoe zwaar is de grootste klok ter wereld?",
       "answer": 201924,
-      "unit": "kg",
+      "unit": "kilogram",
       "category": "Muziek",
       "why_uncertain": "De grootste klok ter wereld is zwaarder dan je je kunt voorstellen en heeft nog nooit geklonken.",
       "source_url": "https://en.wikipedia.org/wiki/Tsar_Bell",
@@ -1830,7 +1834,7 @@
       "question_en": "How long is the Codex Gigas manuscript in cm?",
       "question_nl": "Hoe lang is het manuscript Codex Gigas in cm?",
       "answer": 92,
-      "unit": "cm",
+      "unit": "centimeter",
       "category": "Boeken",
       "why_uncertain": "Het grootste middeleeuwse handschrift is groter dan een gewoon boek; hoe groot is lastig te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Codex_Gigas",
@@ -1925,7 +1929,7 @@
       "question_en": "How tall is the Klencke Atlas?",
       "question_nl": "Hoe hoog is de Klencke-atlas?",
       "answer": 175,
-      "unit": "cm",
+      "unit": "centimeter",
       "category": "Boeken",
       "why_uncertain": "Een atlas die bijna even hoog is als een volwassene; je kunt je er weinig bij voorstellen.",
       "source_url": "https://en.wikipedia.org/wiki/Klencke_Atlas",
@@ -2047,7 +2051,7 @@
       "question_en": "How long is the Long Room of the Old Library at Trinity College Dublin, in metres?",
       "question_nl": "Hoe lang is de Long Room van de Old Library van Trinity College Dublin, in meter?",
       "answer": 65,
-      "unit": "m",
+      "unit": "meter",
       "category": "Boeken",
       "why_uncertain": "Je kent de foto's van de eindeloze zaal, maar niemand weet hoe lang hij echt is.",
       "source_url": "https://en.wikipedia.org/wiki/Library_of_Trinity_College_Dublin",
@@ -2077,7 +2081,7 @@
       "question_en": "How long is Admont Abbey's library hall, in metres?",
       "question_nl": "Hoe lang is de zaal van Admonts abdijbibliotheek in meter?",
       "answer": 70,
-      "unit": "m",
+      "unit": "meter",
       "category": "Boeken",
       "why_uncertain": "Een barokke zaal die bekendstaat als de grootste kloosterbibliotheek ter wereld; je weet niet hoe groot.",
       "source_url": "https://en.wikipedia.org/wiki/Admont_Abbey",
@@ -2367,7 +2371,7 @@
       "question_en": "How wide is Leonardo da Vinci's The Last Supper?",
       "question_nl": "Hoe breed is Het Laatste Avondmaal van Leonardo da Vinci?",
       "answer": 880,
-      "unit": "cm",
+      "unit": "centimeter",
       "category": "Kunst",
       "why_uncertain": "Je kent de afbeelding, maar niemand weet hoe groot het werk werkelijk is.",
       "source_url": "https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)",
@@ -2402,12 +2406,12 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: goeie?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "spelers": {
           "gem": 3.2,
           "kent": 3.8,
@@ -2435,6 +2439,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
@@ -2459,7 +2467,7 @@
       "question_en": "How wide is Raphael's fresco The School of Athens in the Vatican, in centimetres?",
       "question_nl": "Hoe breed is de fresco De School van Athene van Rafaël in het Vaticaan, in centimeter?",
       "answer": 770,
-      "unit": "cm",
+      "unit": "centimeter",
       "category": "Kunst",
       "why_uncertain": "Je kent het beroemde werk, maar de afmeting is nauwelijks te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/The_School_of_Athens",
@@ -2491,7 +2499,7 @@
       "question_en": "How wide is Velázquez's Las Meninas painting, in cm?",
       "question_nl": "Hoe breed is Velázquez' schilderij Las Meninas in cm?",
       "answer": 276,
-      "unit": "cm",
+      "unit": "centimeter",
       "category": "Kunst",
       "why_uncertain": "Je kent het van afbeeldingen, maar het is een stuk groter dan de meeste mensen denken.",
       "source_url": "https://en.wikipedia.org/wiki/Las_Meninas",
@@ -2583,7 +2591,7 @@
       "question_en": "How much does the Rosetta Stone weigh?",
       "question_nl": "Hoe zwaar is de Steen van Rosetta?",
       "answer": 760,
-      "unit": "kg",
+      "unit": "kilogram",
       "category": "Kunst",
       "why_uncertain": "Je kent de steen van foto's, maar het gewicht is moeilijk in te schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Rosetta_Stone",
@@ -2592,7 +2600,7 @@
       "explanation_en": "The weight is not an exact measurement: the source gives approximately 760 kilograms. The stone is 112.3 cm high, 75.7 cm wide and 28.4 cm thick.",
       "explanation_nl": "Het gewicht is niet precies gemeten: de bron noemt ongeveer 760 kilogram. De steen is 112,3 cm hoog, 75,7 cm breed en 28,4 cm dik.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "It weighs approximately 760 kilograms (1,680 lb)",
         "bron_geopend": true,
         "plezier": 4,
@@ -2622,10 +2630,10 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "ik ken steen van rosetta neit",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "spelers": {
@@ -2655,6 +2663,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
         }
       },
       "vorige_vraag": {

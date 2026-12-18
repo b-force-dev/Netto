@@ -108,7 +108,7 @@
       "explanation_nl": "De Taj Mahal bereikt een hoogte van 73 meter. (Wikipedia)",
       "explanation_en": "The Taj Mahal reaches a height of 73 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Height 73 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -139,10 +139,10 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: ken ik niet?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "spelers": {
@@ -172,6 +172,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
         }
       },
       "vorige_vraag": {

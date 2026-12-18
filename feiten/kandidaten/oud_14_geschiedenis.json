@@ -946,7 +946,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "102 men, women and children",
         "bron_geopend": true,
         "plezier": 4,
@@ -975,10 +975,10 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: was dit het eerste liek commerciele schip of?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "spelers": {
@@ -1008,6 +1008,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
         }
       },
       "explanation_nl": "De Mayflower vervoerde 102 passagiers, inclusief kinderen. (plimoth.org)",

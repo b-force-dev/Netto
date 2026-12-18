@@ -554,7 +554,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "up to 320 km/h",
         "bron_geopend": true,
         "plezier": 3,
@@ -566,12 +566,12 @@
         },
         "plezier_herkeurd": "2026-12-17",
         "eigenaar": {
-          "oordeel": "oke",
+          "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-17",
-          "stap": "klaar"
+          "op": "2026-12-18",
+          "stap": "af"
         },
-        "definitief": true,
+        "definitief": false,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

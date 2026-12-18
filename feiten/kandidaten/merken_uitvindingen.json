@@ -40,7 +40,7 @@
       "question_en": "How tall is a Playmobil figure?",
       "question_nl": "Hoe groot is een Playmobil-poppetje?",
       "answer": 75,
-      "unit": "mm",
+      "unit": "millimeter",
       "category": "speelgoed",
       "why_uncertain": "Het poppetje voelt klein aan, maar de exacte hoogte in millimeters is niemand bijgebleven.",
       "source_url": "https://en.wikipedia.org/wiki/Playmobil",
@@ -185,12 +185,12 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: misschien stippellijn en grootste uitivnder ofzo isd at zo?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "spelers": {
           "gem": 3,
           "kent": 3.4,
@@ -218,6 +218,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "uitleg_of_foto": true

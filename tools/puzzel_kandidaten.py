@@ -143,11 +143,20 @@ def main() -> int:
     groepen = puzzels(vrij)
     if args.controleer:
         data = json.loads(VOORSTEL.read_text(encoding="utf-8")) if VOORSTEL.exists() else {"puzzels": []}
-        sleutels = {v["sleutel"]: g for g in groepen for v in g["vormen"]}
+        # Een voorstel met "vervangt" mag de vragen van die ene definitieve puzzel hergebruiken.
+        rows = json.loads(DEFINITIEF.read_text(encoding="utf-8")) if DEFINITIEF.exists() else []
+        definitief = {r["sleutel"]: set(r["vragen"]) for r in rows if r.get("status") == "definitief"}
+        sleutels = {v["sleutel"]: g for g in puzzels(vragen) for v in g["vormen"]}
         gebruikt, fouten = set(), 0
         for p in data.get("puzzels", []):
             g = sleutels.get(p.get("sleutel"))
-            reden = ("past niet (vraag niet definitief/bezet of som klopt niet)" if not g
+            oud = p.get("vervangt")
+            bezet_nu = set().union(*[v for k, v in definitief.items() if k != oud]) if definitief else set()
+            if g and g["qs"] and {q["key"] for q in g["qs"]} & bezet_nu:
+                g = None
+            if oud and oud not in definitief:
+                g = None
+            reden = ("past niet (vraag niet definitief/bezet, som klopt niet of te vervangen puzzel bestaat niet)" if not g
                      else "breekt regel: " + ", ".join(r for r in REGELS if not g["check"][r]) if not all(g["check"].values())
                      else "vraag dubbel in voorstel" if gebruikt & {q["key"] for q in g["qs"]} else "")
             if g:

@@ -9,7 +9,7 @@
       "question_en": "How fast was the fastest badminton smash ever recorded?",
       "question_nl": "Hoe snel ging de hardste badmintonslag ooit gemeten?",
       "answer": 565,
-      "unit": "km/u",
+      "unit": "kilometer per uur",
       "category": "Sport",
       "why_uncertain": "Een shuttle remt snel af, maar vlak na de klap kan hij razendsnel gaan.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/92507-fastest-badminton-hit-male",
@@ -382,7 +382,7 @@
       "question_en": "What is the speed record on a bicycle, riding in the slipstream of a car?",
       "question_nl": "Wat is het snelheidsrecord op een fiets, achter een auto uit de wind?",
       "answer": 296,
-      "unit": "km/u",
+      "unit": "kilometer per uur",
       "category": "Sport",
       "why_uncertain": "Zonder de volle tegenwind kan een fietser veel harder dan in een gewone sprint.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/541331-fastest-bicycle-speed-in-slipstream-overall",
@@ -1002,12 +1002,12 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: stippellijn ofn iet?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "spelers": {
           "gem": 3.4,
           "kent": 2.8,
@@ -1035,6 +1035,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {

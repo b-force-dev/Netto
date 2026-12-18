@@ -368,7 +368,7 @@
       "explanation_en": "Machu Picchu lies more than 1,000 metres lower than the city of Cusco.",
       "explanation_nl": "Machu Picchu ligt meer dan 1.000 meter lager dan de stad Cusco.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "on a mountain ridge at 2,430 meters (7,970 ft)",
         "bron_geopend": true,
         "plezier": 4,
@@ -394,10 +394,10 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: kken ik niet",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "spelers": {
@@ -427,6 +427,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {

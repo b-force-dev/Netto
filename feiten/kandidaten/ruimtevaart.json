@@ -40,7 +40,7 @@
       "question_en": "At what altitude above the equator is a geostationary orbit, in kilometres?",
       "question_nl": "Op welke hoogte boven de evenaar ligt een geostationaire baan, in kilometer?",
       "answer": 35786,
-      "unit": "km",
+      "unit": "kilometer",
       "category": "Satellieten",
       "why_uncertain": "Geostationaire satellites staan vast boven één punt, maar de hoogte van die baan is niet algemeen bekend.",
       "source_url": "https://en.wikipedia.org/wiki/Geostationary_orbit",
@@ -130,7 +130,7 @@
       "question_en": "What was the maximum altitude of Yuri Gagarin's Vostok 1 orbit, in kilometres?",
       "question_nl": "Wat was de maximale hoogte van Yuri Gagarins Vostok 1-baan, in kilometer?",
       "answer": 327,
-      "unit": "km",
+      "unit": "kilometer",
       "category": "Mensen in de ruimte",
       "why_uncertain": "De baanhoogte van de eerste bemande vlucht is een technisch detail dat weinig mensen kennen.",
       "source_url": "https://en.wikipedia.org/wiki/Vostok_1",
@@ -152,7 +152,7 @@
       "question_en": "How wide was Sputnik 1, the very first satellite?",
       "question_nl": "Hoe breed was Spoetnik 1, de allereerste satelliet?",
       "answer": 58,
-      "unit": "cm",
+      "unit": "centimeter",
       "category": "Satellieten",
       "why_uncertain": "Sputnik 1 was de eerste satelliet ooit, maar hoe groot hij precies was, weet bijna niemand.",
       "source_url": "https://en.wikipedia.org/wiki/Sputnik_1",
@@ -330,7 +330,7 @@
       "question_en": "How tall was the rocket that took people to the Moon?",
       "question_nl": "Hoe hoog was de raket die mensen naar de maan bracht?",
       "answer": 111,
-      "unit": "m",
+      "unit": "meter",
       "category": "Raketten",
       "why_uncertain": "De Saturn V is de grootste raket die ooit mensen naar de Maan bracht, maar de exacte hoogte is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Saturn_V",
@@ -365,12 +365,12 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: weet ik eige niet anders formulerne",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:18:56Z",
         "spelers": {
           "gem": 3.4,
@@ -399,6 +399,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
@@ -481,7 +485,7 @@
       "question_en": "How much does the International Space Station weigh, in kilograms?",
       "question_nl": "Hoeveel kilogram weegt het Internationaal Ruimtestation?",
       "answer": 419725,
-      "unit": "kg",
+      "unit": "kilogram",
       "category": "Ruimtestations",
       "why_uncertain": "Het ISS is eenvoudig te zien, maar het totale gewicht is een onvoorstelbare schaal.",
       "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
@@ -535,7 +539,7 @@
       "question_en": "How much did the Vostok 1 capsule weigh at launch, in kilograms?",
       "question_nl": "Hoeveel kilogram woog de Vostok 1 capsule bij lancering?",
       "answer": 4725,
-      "unit": "kg",
+      "unit": "kilogram",
       "category": "Mensen in de ruimte",
       "why_uncertain": "Gagarinsvlucht is beroemd, maar het gewicht van de capsule is een technisch detail.",
       "source_url": "https://en.wikipedia.org/wiki/Vostok_1",
@@ -589,7 +593,7 @@
       "question_en": "How much does the James Webb telescope weigh at launch, in kilograms?",
       "question_nl": "Hoeveel kilogram weegt de James Webb-ruimtetelescoop bij lancering?",
       "answer": 6500,
-      "unit": "kg",
+      "unit": "kilogram",
       "category": "Telescopen",
       "why_uncertain": "De Webb-telescoop is beroemd om haar beelden, maar het lanceergewicht is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
@@ -621,7 +625,7 @@
       "question_en": "How much does the Hubble Space Telescope weigh, in kilograms?",
       "question_nl": "Hoeveel kilogram weegt de Hubble-ruimtetelescoop?",
       "answer": 11110,
-      "unit": "kg",
+      "unit": "kilogram",
       "category": "Telescopen",
       "why_uncertain": "De Hubble-telescoop is beroemd om haar beelden, maar haar gewicht is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
@@ -805,12 +809,12 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "doe maar aardse dagen",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T19:18:56Z",
         "aanpassing": "'Van onze dagen' wordt 'aardse dagen'.",
         "spelers": {
@@ -840,6 +844,10 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
