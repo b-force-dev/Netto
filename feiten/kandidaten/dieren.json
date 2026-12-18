@@ -251,8 +251,13 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "De bron zegt 'around', maar het getal 315 staat er letterlijk.",
-          "op": "2026-12-18T07:30:00Z"
+          "tekst": "Klopt (Wikipedia: ongeveer 315 gram). Leuk omdat een volwassen keizerspinguïn 20 tot 45 kilo weegt: het kuiken is piepklein.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         },
         "model_oordeel": {
           "oordeel": "goedgekeurd",
@@ -260,11 +265,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "",
+          "opmerking": "🤔 twijfel",
           "op": "2026-12-18",
-          "stap": "klaar"
+          "stap": "fix"
         },
-        "definitief": true
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe zwaar weegt een keizerspinguïnkuiken net na het uitkomen, in gram?",

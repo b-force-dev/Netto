@@ -620,22 +620,26 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Ja, dat zijn alle mensen die ooit naar de maan vlogen. Nu staat dat zo in de vraag.",
-          "op": "2026-12-18T11:07:04Z",
+          "tekst": "Ik vind hem goed: je kunt redeneren (een handvol Apollo-vluchten met drie man), en het kleine aantal verrast. Getal klopt: 24, van Apollo 8 tot 17.",
+          "op": "2026-12-18T11:23:54Z",
           "voor": {
-            "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel: is dit like meest aantal ooit want azegt niet veel",
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
             "labels": []
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: is dit like meest aantal ooit want azegt niet veel",
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
           "op": "2026-12-18",
           "stap": "fix"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T11:07:04Z"
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel astronauten vlogen met een Saturn V-raket naar de maan?",
@@ -858,7 +862,7 @@
       "explanation_en": "Sindsdien is het ISS onafgebroken bemand door wisselende expedities.",
       "explanation_nl": "Sindsdien is het ISS onafgebroken bemand door wisselende expedities.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Long-term occupancy began with the arrival of the Expedition 1 crew on 2 November 2000.",
         "bron_geopend": true,
         "plezier": 4,
@@ -877,7 +881,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "In welk jaar begon de permanente bewoning van het Internationaal Ruimtestation?",

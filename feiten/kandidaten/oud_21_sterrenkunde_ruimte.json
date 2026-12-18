@@ -54,7 +54,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "soft landing on Mars, on December 2, 1971",
         "bron_geopend": true,
         "plezier": 4,
@@ -78,7 +78,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Mars 3 maakte op 2 december 1971 de eerste zachte landing. (en.wikipedia.org)",
       "explanation_en": "Mars 3 made the first soft landing on 2 December 1971. (en.wikipedia.org)"

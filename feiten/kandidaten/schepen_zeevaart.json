@@ -27,8 +27,8 @@
     },
     {
       "id": "canal-suez-opened-1869",
-      "question_en": "In what year did the Suez Canal open to shipping?",
-      "question_nl": "In welk jaar werd het Suezkanaal voor de scheepvaart geopend?",
+      "question_en": "In what year did the Suez Canal open?",
+      "question_nl": "In welk jaar werd het Suezkanaal geopend?",
       "answer": 1869,
       "unit": "jaar",
       "category": "Kanalen",
@@ -53,11 +53,34 @@
         },
         "plezier_voor_spelers": 4,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, 'voor de scheepvaart' weg.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: ik zou gwn doen voor de scheepvaart weg opzich wel leuk",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: ik zou gwn doen voor de scheepvaart weg opzich wel leuk",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:23:54Z",
+        "aanpassing": "'voor de scheepvaart' weg"
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar werd het Suezkanaal voor de scheepvaart geopend?",
+        "en": "In what year did the Suez Canal open to shipping?",
+        "herschreven_op": "2026-12-18T11:23:54Z"
       }
     },
     {
@@ -389,11 +412,23 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, leuk: korter dan veel mensen denken.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Leuk tcoh!",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Leuk tcoh!",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer lang is het Panamakanaal?",

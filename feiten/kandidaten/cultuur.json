@@ -1992,7 +1992,7 @@
       "explanation_en": "The series has 24 albums; the last one, Tintin and Alph-Art, was left unfinished and published in 1986, after Hergé's death.",
       "explanation_nl": "De reeks telt 24 albums; het laatste, Kuifje en de Alfa-kunst, bleef onvoltooid en verscheen in 1986, na de dood van Hergé.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "a series of 24 comic albums; the twenty-four canonical Tintin comic albums; elders: the twenty-three completed Tintin albums",
         "bron_geopend": true,
         "plezier": 4,
@@ -2010,7 +2010,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

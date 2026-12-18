@@ -370,7 +370,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"This page is in the ID-3 size of 125 × 88 mm\" (het paspoortformaat volgens de ICAO-norm).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "This page is in the ID-3 size of 125 × 88 mm",
         "bron_geopend": true,
         "plezier": 3,
@@ -389,7 +389,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_en": "The booklet is 125 mm by 88 mm.",
       "explanation_nl": "Het boekje is 125 bij 88 mm.",

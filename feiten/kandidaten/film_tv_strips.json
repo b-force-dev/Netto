@@ -17,7 +17,7 @@
       "explanation_en": "NBC cancelled the show after three seasons, but reruns turned it into a cult classic and the start of a huge franchise.",
       "explanation_nl": "NBC zette de serie na drie seizoenen stop, maar herhalingen maakten er een cultserie van en het begin van een enorme franchise.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the network canceled it after three seasons and 79 episodes",
         "bron_geopend": true,
         "plezier": 3,
@@ -35,7 +35,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -214,7 +225,7 @@
       "explanation_en": "A first edition had been planned for 1939, but it was cancelled when the Second World War broke out.",
       "explanation_nl": "Eerst was een editie voor 1939 gepland, maar die ging niet door toen de Tweede Wereldoorlog uitbrak.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It was not until 1946, with post-war France in a benighted state, that the International Film Festival, initially launched nine years earlier by Philippe Erlanger, finally took place for the first time, beginning on 20 September",
         "bron_geopend": true,
         "plezier": 4,
@@ -232,7 +243,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -344,7 +366,7 @@
       "explanation_en": "The 1993 Spielberg film tells how Oskar Schindler saved mostly Polish-Jewish refugees from the Holocaust by employing them in his factories.",
       "explanation_nl": "De Spielberg-film uit 1993 vertelt hoe Oskar Schindler vooral Poolse Joodse vluchtelingen redde door hen in zijn fabrieken te werk te stellen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Running time 195 minutes",
         "bron_geopend": true,
         "plezier": 3,
@@ -363,7 +385,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel minuten duurt de film Schindler's List?",
@@ -477,8 +510,8 @@
     },
     {
       "id": "donald-duck-debut-year",
-      "question_en": "In what year did Donald Duck debut in The Wise Little Hen?",
-      "question_nl": "In welk jaar debuteerde Donald Duck in The Wise Little Hen?",
+      "question_en": "In what year did Donald Duck first appear?",
+      "question_nl": "In welk jaar verscheen Donald Duck voor het eerst?",
       "answer": 1934,
       "unit": "jaar",
       "category": "Animatie",
@@ -486,8 +519,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Donald_Duck",
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: 'Donald Duck's first film appearance was in the 1934 cartoon The Wise Little Hen'.",
-      "explanation_en": "The Wise Little Hen was part of Disney's Silly Symphonies series, and Donald danced to The Sailor's Hornpipe in his debut.",
-      "explanation_nl": "The Wise Little Hen hoorde bij Disneys Silly Symphonies-reeks, en Donald danste daarin op The Sailor's Hornpipe bij zijn debuut.",
+      "explanation_en": "His first role was in the cartoon The Wise Little Hen, where he danced to The Sailor's Hornpipe.",
+      "explanation_nl": "Zijn eerste rol was in de tekenfilm The Wise Little Hen, waarin hij danste op The Sailor's Hornpipe.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Donald Duck's first film appearance was in the 1934 cartoon The Wise Little Hen",
@@ -503,11 +536,30 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, simpeler. De tekenfilm staat in de uitleg.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: opzich leuke vraag misschien wanner kwam donald duck ofzo im not sure.",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: opzich leuke vraag misschien wanner kwam donald duck ofzo im not sure.",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:23:54Z",
+        "aanpassing": "naam van de tekenfilm uit de vraag"
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar debuteerde Donald Duck in The Wise Little Hen?",
+        "en": "In what year did Donald Duck debut in The Wise Little Hen?",
+        "herschreven_op": "2026-12-18T11:23:54Z"
       }
     },
     {
@@ -602,7 +654,7 @@
       "explanation_en": "That first story, Tintin in the Land of the Soviets, first appeared in the weekly supplement Le Petit Vingtième from January 1929.",
       "explanation_nl": "Dat eerste verhaal, Kuifje in het land van de Sovjets, verscheen eerst vanaf januari 1929 in het weekblad Le Petit Vingtième.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "was serialised weekly from January 1929 to May 1930 before being published in a collected volume by ?ditions du Petit Vingti?me in 1930",
         "bron_geopend": true,
         "plezier": 4,
@@ -620,7 +672,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

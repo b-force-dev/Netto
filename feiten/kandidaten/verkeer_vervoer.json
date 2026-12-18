@@ -632,7 +632,7 @@
       "explanation_en": "The first production Model T was built on 12 August 1908.",
       "explanation_nl": "De eerste productie-Model T werd gebouwd op 12 augustus 1908.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "When Ford Motor Company introduced its new Model T automobile in 1908, the car was the culmination of Henry Ford's quest to develop an inexpensive, efficient, and reliable vehicle.",
         "bron_geopend": true,
         "plezier": 4,
@@ -650,7 +650,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -696,7 +707,7 @@
       "explanation_en": "The Trans-Canada Highway passes through all ten Canadian provinces.",
       "explanation_nl": "De Trans-Canada Highway loopt door alle tien Canadese provincies.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The road extends west-east between the Pacific and Atlantic coasts across the breadth of the country for 4,860 miles (7,821 km), between Victoria (Vancouver Island, British Columbia) and St. John's (Newfoundland, Newfoundland and Labrador).",
         "bron_geopend": true,
         "plezier": 4,
@@ -715,7 +726,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe lang is de Trans-Canada Highway van kust tot kust, in kilometer?",
@@ -737,7 +759,7 @@
       "explanation_en": "The first journey ran from Paris to Vienna.",
       "explanation_nl": "De eerste reis liep van Parijs naar Wenen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "infobox: first = 4 June 1883; tekst: created in 1883",
         "bron_geopend": true,
         "plezier": 4,
@@ -756,7 +778,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "In welk jaar reed de Orient Express zijn eerste dienst?",

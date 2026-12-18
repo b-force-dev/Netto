@@ -197,7 +197,7 @@
       "explanation_en": "Sax was a Belgian instrument maker who also worked in Paris.",
       "explanation_nl": "Sax was een Belgische instrumentmaker die ook in Parijs werkte.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The saxophone was invented by the Belgian instrument maker Adolphe Sax in the early 1840s and was patented on 28 June 1846.",
         "bron_geopend": true,
         "plezier": 3,
@@ -215,7 +215,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

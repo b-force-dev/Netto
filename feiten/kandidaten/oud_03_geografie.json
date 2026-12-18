@@ -382,7 +382,7 @@
       "explanation_nl": "Dat was in 2025. De Dode Zee zakt ruim een meter per jaar, omdat er steeds minder water in stroomt.",
       "explanation_en": "That was in 2025. The Dead Sea drops more than a metre a year because less and less water flows into it.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "440",
         "bron_geopend": true,
         "plezier": 4,
@@ -414,13 +414,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "ja een smaar dat makat hem nog wel leuk en ja jaartal weg of niet",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T11:07:04Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe ver onder zeeniveau lag de waterspiegel van de Dode Zee in 2019?",

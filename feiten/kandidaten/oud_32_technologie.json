@@ -307,13 +307,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "kan je dit updaten, opizch wel leuke vraag? of like gem per dag of per seconde gwn zonde rjaartal ja veradnert maar idk kijk maar",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T11:07:04Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "explanation_nl": "Google zei in 2025 dat het meer dan 5 biljoen zoekopdrachten per jaar krijgt. Dat is zo’n 14 miljard per dag.",
       "explanation_en": "In 2025 Google said it gets more than 5 trillion searches a year. That is about 14 billion a day.",

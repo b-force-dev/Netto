@@ -57,7 +57,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "55 to 90 kg",
         "bron_geopend": true,
         "plezier": 4,
@@ -88,13 +88,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "kan je anders formuleren? opzich wel leuke vraag maar ja klopt het dan wel en bovengrens is ook zo gek",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T11:07:04Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "explanation_nl": "Voor mannetjes ligt het gebruikelijke bereik tussen 55 en 90 kg. (en.wikipedia.org)",
       "explanation_en": "Males typically weigh 55 to 90 kg. (en.wikipedia.org)",
@@ -700,7 +704,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "weighs from 9.3 to 18 kg",
         "bron_geopend": true,
         "plezier": 4,
@@ -733,13 +737,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "wel leuke vrag hoe doen we hem want bovengrens is ook ziets",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T11:07:04Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "uitleg_of_foto": true,
       "explanation_nl": "Het normale bereik is 9,3 tot 18 kg. Vóór de rui kan het gewicht hoger zijn. (en.wikipedia.org)",

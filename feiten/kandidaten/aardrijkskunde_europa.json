@@ -166,10 +166,22 @@
         "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
         "claude_mening": {
           "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
-        }
+          "oordeel": "afkeuren",
+          "tekst": "Niet echt bijzonder: het is de diepste fjord van Noorwegen, maar niet van de wereld. Zegt de meeste spelers weinig.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: is het iets bijzonders?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: is het iets bijzonders?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep is de Noorse Sognefjord op zijn diepste punt?",

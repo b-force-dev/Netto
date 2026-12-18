@@ -748,11 +748,23 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, leuk: iedereen kent de Alpen, en 1200 km is goed te schatten met een kaart van Europa in je hoofd.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: opzich leuk toch?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: opzich leuk toch?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer lang is het Alpengebergte?",
@@ -917,7 +929,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Lake_Geneva",
       "checked_on": "2026-12-12",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "580.03 km2",
         "bron_geopend": true,
         "plezier": 3,
@@ -935,7 +947,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1015,7 +1038,7 @@
       "explanation_en": "An anemometer on Barrow Island, Western Australia, recorded a 3-second gust of 408 km/h during Cyclone Olivia on 10 April 1996.",
       "explanation_nl": "Een windmeter op Barrow Island (West-Australië) mat op 10 april 1996 een windstoot van 408 kilometer per uur tijdens cycloon Olivia.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "408 km/h (3-second gust), fastest non-tornadic winds",
         "bron_geopend": true,
         "plezier": 5,
@@ -1050,13 +1073,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "nu is het ook random hoe kunenn we dit fixen of kand at niet",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T10:44:20Z"
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe snel was de sterkste windstoot ooit gemeten buiten een tornado?",
@@ -2115,11 +2142,23 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, grappig: anderhalve kilo, zwaarder dan de meeste mensen denken.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: das wel garppig toch?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: das wel garppig toch?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram weegt een menselijke lever gemiddeld?",

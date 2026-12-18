@@ -62,8 +62,8 @@
     },
     {
       "id": "lic-002",
-      "question_en": "What is the average length of the human tongue from throat to tip?",
-      "question_nl": "Hoe lang is de menselijke tong gemiddeld van de keel tot de punt?",
+      "question_en": "How long is a human tongue?",
+      "question_nl": "Hoe lang is een menselijke tong?",
       "answer": 10,
       "unit": "centimeter",
       "category": "spieren",
@@ -71,8 +71,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Tongue",
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia (Tongue): \"The average length of the human tongue from the oropharynx to the tip is 10 cm.\"",
-      "explanation_en": "The measurement starts at the oropharynx, further back than most people imagine.",
-      "explanation_nl": "De meting begint in de keelmond, verder achterin dan de meeste mensen denken.",
+      "explanation_en": "That is measured from the back of your throat to the tip, so you can't see much of it.",
+      "explanation_nl": "Dat is gemeten van achter in je keel tot de punt. Een groot deel zie je dus niet.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The average length of the human tongue from the oropharynx to the tip is 10 cm.",
@@ -87,18 +87,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Gemiddelde verduidelijkt en eenheid weggehaald.",
+        "aanpassing": "'van de keel tot de punt' naar de uitleg",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter. 'Van de keel tot de punt' betekende: ook het stuk dat je niet ziet, achter in je keel. Dat staat nu in de uitleg.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: is leuk akn nog korter gwn zonder keel tot de punt ik bedoel wat is dep utn ofn iet?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: is leuk akn nog korter gwn zonder keel tot de punt ik bedoel wat is dep utn ofn iet?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:23:54Z"
       },
       "vorige_vraag": {
-        "nl": "Hoe lang is de menselijke tong van de keel tot de punt, in centimeters?",
-        "en": "How long is the human tongue from the throat to the tip, in centimetres?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe lang is de menselijke tong gemiddeld van de keel tot de punt?",
+        "en": "What is the average length of the human tongue from throat to tip?",
+        "herschreven_op": "2026-12-18T11:23:54Z"
       }
     },
     {
@@ -276,11 +289,23 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "Gemiddelde verduidelijkt en eenheid weggehaald.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, grappig: ongeveer een ons.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: grappig toch,?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: grappig toch,?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel weegt de tong van een volwassen man, in grammen?",
@@ -370,11 +395,23 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Er is ook een vraag over het volwassen gebit (32). Die kennen veel mensen al; de 20 melktanden weet bijna niemand. Daarom vind ik deze leuker.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: is er wel eentje met hoeveel tanden in totala ofzo gwn volwassen ?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: is er wel eentje met hoeveel tanden in totala ofzo gwn volwassen ?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       }
     },
     {

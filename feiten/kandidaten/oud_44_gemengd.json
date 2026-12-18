@@ -348,7 +348,7 @@
         "oude_waarschuwing": "was 42000: Hoeveel restaurants heeft McDonald’s wereldwijd ongeveer?"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "45356",
         "bron_geopend": true,
         "plezier": 4,
@@ -379,14 +379,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "kan je updaten? wel leuk getal",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T11:07:04Z",
-        "aanpassing": "bijgewerkt naar eind 2025, jaartal uit de vraag"
+        "aanpassing": "bijgewerkt naar eind 2025, jaartal uit de vraag",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "explanation_nl": "Zoveel waren het er eind 2025. Bijna 14.000 daarvan staan in de Verenigde Staten.",
       "explanation_en": "That was the number at the end of 2025. Almost 14,000 of them are in the United States.",

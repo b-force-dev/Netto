@@ -474,8 +474,8 @@
     },
     {
       "id": "emirates-a380-paint-weight",
-      "question_en": "How many kilos of paint went on an Airbus A380 when Emirates repainted it?",
-      "question_nl": "Hoeveel kilo verf ging er op een Airbus A380 toen Emirates hem opnieuw schilderde?",
+      "question_en": "How many kilos of paint are on an Emirates Airbus A380?",
+      "question_nl": "Hoeveel kilo verf zit er op een Airbus A380 van Emirates?",
       "answer": 1100,
       "unit": "kilogram",
       "category": "luchtvaart",
@@ -492,15 +492,15 @@
         "plezier": 3,
         "opmerking": "1.100 kg staat letterlijk in de Emirates-bron (vierde A380). Plezier 3: beeld klopt, vraag wat specifiek.",
         "gekeurd_op": "2026-12-17",
-        "aanpassing": "'vierde' weg",
+        "aanpassing": "korter",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "'Vierde' weg. Het getal (1100 kilo, zeven lagen verf) komt van Emirates zelf.",
-          "op": "2026-12-18T11:07:04Z",
+          "tekst": "Korter.",
+          "op": "2026-12-18T11:23:54Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel: eigenlijk wel leuke vraag maar wrm vierde en ja not sre ja",
+            "opmerking": "zo is die nu wel heel ja lang yk",
             "labels": [
               "foto"
             ]
@@ -508,7 +508,7 @@
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: eigenlijk wel leuke vraag maar wrm vierde en ja not sre ja",
+          "opmerking": "zo is die nu wel heel ja lang yk",
           "op": "2026-12-18",
           "stap": "fix",
           "labels": [
@@ -516,12 +516,12 @@
           ]
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T11:07:04Z"
+        "aangepast_op": "2026-12-18T11:23:54Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel verf gebruikte Emirates om zijn vierde Airbus A380 opnieuw te schilderen?",
-        "en": "How much paint did Emirates use to repaint its fourth Airbus A380?",
-        "herschreven_op": "2026-12-18T11:07:04Z"
+        "nl": "Hoeveel kilo verf ging er op een Airbus A380 toen Emirates hem opnieuw schilderde?",
+        "en": "How many kilos of paint went on an Airbus A380 when Emirates repainted it?",
+        "herschreven_op": "2026-12-18T11:23:54Z"
       },
       "uitleg_of_foto": true
     },

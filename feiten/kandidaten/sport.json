@@ -460,13 +460,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "opzich eigenlikj wel grappig maak zin korter en probeer updaten en weg te halen jaar en geef dan verouder d label ofzo",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T11:07:04Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel dominostenen vielen er bij het wereldrecord op Domino Day 2009 in Leeuwarden?",
@@ -487,7 +491,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"divided into 42 territories, which are grouped into six continents\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "divided into 42 territories, which are grouped into six continents",
         "bron_geopend": true,
         "plezier": 4,
@@ -505,7 +509,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -954,7 +969,7 @@
       "explanation_en": "He scored them in just six matches; it is still the most goals by one player at a single World Cup.",
       "explanation_nl": "Hij maakte ze in slechts zes wedstrijden; het is nog steeds het meeste aantal doelpunten van één speler op één WK.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In the 1958 FIFA World Cup, he scored 13 goals in just six matches",
         "bron_geopend": true,
         "plezier": 4,
@@ -974,7 +989,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel goals maakte voetballer Just Fontaine in zes wedstrijden op het WK van 1958?",
@@ -1191,8 +1217,8 @@
     },
     {
       "id": "australia-31",
-      "question_en": "How many goals did Australia score in the biggest win ever in a match between countries?",
-      "question_nl": "Hoeveel goals maakte Australië bij de grootste zege ooit in een wedstrijd tussen landen?",
+      "question_en": "How many goals did Australia score in the biggest international win ever?",
+      "question_nl": "Hoeveel goals maakte Australië bij de grootste interlandzege ooit?",
       "answer": 31,
       "unit": "doelpunten",
       "category": "Sport",
@@ -1216,36 +1242,36 @@
           "reden_b": "Zo?n monsterscore vertel ik meteen verder."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "'interland' uitgelegd",
+        "aanpassing": "terug naar 'interlandzege'",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Vanuit een gewone voetbaluitslag kom je nooit zomaar op 31 goals."
         },
-        "aangepast_op": "2026-12-18T11:07:04Z",
+        "aangepast_op": "2026-12-18T11:23:54Z",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "'Interland' vervangen door 'wedstrijd tussen landen'.",
-          "op": "2026-12-18T11:07:04Z",
+          "tekst": "Terug naar 'interlandzege', kort.",
+          "op": "2026-12-18T11:23:54Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "leuk maar is duidelijke wat interland is",
+            "opmerking": "🤔 twijfel: na doe msischienw el itnerland zege sorry",
             "labels": []
           }
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "leuk maar is duidelijke wat interland is",
+          "opmerking": "🤔 twijfel: na doe msischienw el itnerland zege sorry",
           "op": "2026-12-18",
           "stap": "fix"
         },
         "definitief": false
       },
       "vorige_vraag": {
-        "nl": "Hoeveel goals maakte Australië bij de grootste interlandzege ooit?",
-        "en": "How many goals did Australia score in the biggest international win ever?",
-        "herschreven_op": "2026-12-18T11:07:04Z"
+        "nl": "Hoeveel goals maakte Australië bij de grootste zege ooit in een wedstrijd tussen landen?",
+        "en": "How many goals did Australia score in the biggest win ever in a match between countries?",
+        "herschreven_op": "2026-12-18T11:23:54Z"
       },
       "vorige_vraag_2": {
         "nl": "Hoeveel doelpunten maakte Australië in de grootste interlandzege ooit?",
@@ -1935,7 +1961,7 @@
       "explanation_en": "The capacity counts 95,000 seats and 5,000 standing places.",
       "explanation_nl": "De capaciteit telt 95.000 zitplaatsen en 5.000 staanplaatsen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "bringing the total capacity to 100,024; infobox: 100,024 (95,000 seats + 5,000 standing room)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1954,7 +1980,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel mensen passen er in het Melbourne Cricket Ground?",
@@ -2249,7 +2286,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): \"matches = 18, goals = 70\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Goals scored: 70 (3.89 per match) (infobox)",
         "bron_geopend": true,
         "plezier": 4,
@@ -2267,7 +2304,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many goals were scored at the 1930 World Cup in Uruguay?",
