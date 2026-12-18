@@ -507,7 +507,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 5,
-        "aanpassing": "Artemis II als maanmissie aangeduid en de dubbele afstandsaanduiding geschrapt."
+        "aanpassing": "Artemis II als maanmissie aangeduid en de dubbele afstandsaanduiding geschrapt.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe ver van de aarde was Artemis II op zijn verste punt in april 2026, in kilometer?",
@@ -608,8 +614,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Losse sportstatistiek). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
         }
       },
       "vorige_vraag": {
@@ -632,7 +638,7 @@
       "explanation_en": "It was a Guinness World Record for the largest number of finishers in a marathon.",
       "explanation_nl": "Het was een Guinness-wereldrecord voor de meeste finishers bij een marathon.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the 2025 TCS London Marathon has broken the record title for the Largest number of finishers in a marathon with a total of 56,640, beating 55,646 set by the TCS New York City marathon in November 2024.",
         "bron_geopend": true,
         "plezier": 3,
@@ -650,7 +656,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1355,14 +1372,14 @@
         "gekeurd_op": "2026-12-13",
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: nu staat er boven de koof terwijl niet duidelijk wat de kloof is yk",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix",
+          "stap": "klaar",
           "labels": [
             "foto"
           ]
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

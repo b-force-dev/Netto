@@ -87,8 +87,8 @@
     },
     {
       "id": "ocean_salinity",
-      "question_en": "How much salt is in a kilogram of seawater on average?",
-      "question_nl": "Hoeveel zout zit er gemiddeld in een kilogram zeewater?",
+      "question_en": "How much salt is in a kilogram of seawater?",
+      "question_nl": "Hoeveel zout zit er in een kilo zeewater?",
       "answer": 35,
       "unit": "gram",
       "category": "water",
@@ -109,13 +109,26 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel zout zit er gemiddeld in een kilogram zeewater?",
+        "en": "How much salt is in a kilogram of seawater on average?",
+        "herschreven_op": "2026-12-18T11:28:55Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel gram zout zit gemiddeld in een kilogram zeewater?",
         "en": "How many grams of salt are in a kilogram of seawater on average?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "explanation_nl": "Dat is het gemiddelde van alle oceanen. In de Oostzee zit veel minder zout, in de Rode Zee meer.",
+      "explanation_en": "That is the average across all oceans. The Baltic Sea is much less salty, the Red Sea saltier."
     },
     {
       "id": "ocean_volume",
@@ -379,7 +392,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Het meetjaar toegevoegd omdat het zoutgehalte verandert."
+        "aanpassing": "Het meetjaar toegevoegd omdat het zoutgehalte verandert.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram zout zit er in een kilogram water van de Dode Zee?",
@@ -748,11 +767,23 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, leuk: iedereen kent de Alpen en kan het schatten met een kaart van Europa in zijn hoofd.",
+          "op": "2026-12-18T12:34:02Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "opzich leuk toch?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "opzich leuk toch?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer lang is het Alpengebergte?",
@@ -917,7 +948,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Lake_Geneva",
       "checked_on": "2026-12-12",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "580.03 km2",
         "bron_geopend": true,
         "plezier": 3,
@@ -935,7 +966,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1015,7 +1057,7 @@
       "explanation_en": "An anemometer on Barrow Island, Western Australia, recorded a 3-second gust of 408 km/h during Cyclone Olivia on 10 April 1996.",
       "explanation_nl": "Een windmeter op Barrow Island (West-Australië) mat op 10 april 1996 een windstoot van 408 kilometer per uur tijdens cycloon Olivia.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "408 km/h (3-second gust), fastest non-tornadic winds",
         "bron_geopend": true,
         "plezier": 5,
@@ -1050,13 +1092,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "nu is het ook random hoe kunenn we dit fixen of kand at niet",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T10:44:20Z"
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe snel was de sterkste windstoot ooit gemeten buiten een tornado?",
@@ -2091,8 +2137,8 @@
     },
     {
       "id": "liver_weight",
-      "question_en": "How much does a human liver weigh on average?",
-      "question_nl": "Hoe zwaar is een menselijke lever gemiddeld?",
+      "question_en": "How much does a human liver weigh?",
+      "question_nl": "Hoe zwaar is een menselijke lever?",
       "answer": 1500,
       "unit": "gram",
       "category": "lichaam",
@@ -2115,17 +2161,40 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, grappig: anderhalve kilo, zwaarder dan de meeste mensen denken.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: das wel garppig toch?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
+        "nl": "Hoe zwaar is een menselijke lever gemiddeld?",
+        "en": "How much does a human liver weigh on average?",
+        "herschreven_op": "2026-12-18T11:28:55Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel gram weegt een menselijke lever gemiddeld?",
         "en": "How many grams does a human liver weigh on average?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "explanation_nl": "Gemiddeld anderhalve kilo. Het is het zwaarste orgaan binnen in je lichaam.",
+      "explanation_en": "About one and a half kilos on average. It is the heaviest organ inside your body."
     },
     {
       "id": "heart_weight",
@@ -2480,8 +2549,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Onbekend onderwerp, geen houvast om te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
         }
       },
       "vorige_vraag": {
@@ -2514,7 +2583,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 5,
-        "aanpassing": "De naam van de boring verduidelijkt en de eenheid weggelaten."
+        "aanpassing": "De naam van de boring verduidelijkt en de eenheid weggelaten.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep is de Kola-superdiepboring?",
@@ -2732,7 +2807,13 @@
           "reden_b": "Het gewicht van een kubieke meter lucht voelt als een natuurkundig toetsfeit zonder intu�tieve schaal."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De temperatuur uit de bron toegevoegd voor een eenduidig gewicht."
+        "aanpassing": "De temperatuur uit de bron toegevoegd voor een eenduidig gewicht.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram weegt een kubieke meter lucht op zeeniveau?",

@@ -399,7 +399,13 @@
           "reden_a": "Meer dan een miljoen daktegels is een droog en lastig te schatten bouwdetail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -1013,8 +1019,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
-          "op": "2026-12-18T10:48:28Z"
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
         }
       },
       "vorige_vraag": {

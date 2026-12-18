@@ -476,7 +476,13 @@
         "reden_b": ""
       },
       "plezier_voor_spelers": 5,
-      "aanpassing": "De schaal van Scoville natuurlijker benoemd."
+      "aanpassing": "De schaal van Scoville natuurlijker benoemd.",
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "leuk en met aanknopingspunt.",
+        "op": "2026-12-18T12:31:02Z"
+      }
     },
     "vorige_vraag": {
       "nl": "Hoeveel Scoville-eenheden haalt Pepper X, de heetste peper ter wereld, gemiddeld?",
@@ -582,7 +588,13 @@
         "reden_a": "Miljoenen rode bloedcellen per seconde is te abstract en biologisch technisch.",
         "reden_b": "Miljoenen nieuwe cellen per seconde vind ik spectaculair."
       },
-      "plezier_voor_spelers": 5
+      "plezier_voor_spelers": 5,
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "leuk en met aanknopingspunt.",
+        "op": "2026-12-18T12:31:02Z"
+      }
     }
   },
   {
@@ -630,14 +642,14 @@
       },
       "eigenaar": {
         "oordeel": "goed",
-        "opmerking": "opzich grapig  maar ja idk kan je niet updaten",
+        "opmerking": "",
         "op": "2026-12-18",
-        "stap": "fix",
+        "stap": "klaar",
         "labels": [
           "alleen_nl"
         ]
       },
-      "definitief": false,
+      "definitief": true,
       "aangepast_op": "2026-12-18T11:07:04Z"
     },
     "vorige_vraag": {
@@ -860,7 +872,13 @@
         "reden_a": "Bijna drie kilometer diep duiken is verbazingwekkend voor een walvis.",
         "reden_b": "Bijna drie kilometer omlaag op ??n adem is spectaculair."
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "leuk en met aanknopingspunt.",
+        "op": "2026-12-18T12:31:02Z"
+      }
     },
     "vorige_vraag": {
       "en": "How deep, in metres, did the deepest recorded dive of a Cuvier's beaked whale go (the record among mammals)?",

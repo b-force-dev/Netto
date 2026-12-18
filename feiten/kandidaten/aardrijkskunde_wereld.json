@@ -850,7 +850,7 @@
       "explanation_en": "The dam was completed in 2006 and holds back a very long reservoir.",
       "explanation_nl": "De dam werd in 2006 voltooid en houdt een heel lang stuwmeer tegen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The dam's body, 185 meters high and 2,309 meters wide, was completed in 2006.",
         "bron_geopend": true,
         "plezier": 4,
@@ -869,7 +869,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter lang is de Drieklovendam in China?",

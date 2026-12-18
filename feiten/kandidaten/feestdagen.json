@@ -293,7 +293,7 @@
       "explanation_en": "The first ball was made of wood and iron, 1.5 metres wide and lit by a hundred light bulbs.",
       "explanation_nl": "De eerste bal was van hout en ijzer, 1,5 meter breed en verlicht door honderd gloeilampen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "First held on December 31, 1907, to welcome 1908, the ball drop has been held annually since.",
         "bron_geopend": true,
         "plezier": 4,
@@ -312,7 +312,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "In welk jaar vond de eerste ball drop op Times Square plaats?",

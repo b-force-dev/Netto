@@ -153,7 +153,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram woog de allereerste iPhone?",
@@ -772,7 +778,7 @@
       "explanation_en": "It was made by Taito in Japan.",
       "explanation_nl": "Het is gemaakt door Taito in Japan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "1978 video game",
         "bron_geopend": true,
         "plezier": 4,
@@ -790,7 +796,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     }
   ],

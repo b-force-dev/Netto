@@ -150,7 +150,7 @@
       "explanation_en": "The Sognefjord is nicknamed the King of the Fjords and stretches far inland from the coast.",
       "explanation_nl": "De Sognefjord wordt de koning van de fjorden genoemd en reikt ver het land in vanaf de kust.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The fjord reaches a maximum depth of 1,308 metres (4,291 ft) below sea level",
         "bron_geopend": true,
         "plezier": 4,
@@ -166,9 +166,25 @@
         "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
         "claude_mening": {
           "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
+          "oordeel": "afkeuren",
+          "tekst": "Niet echt bijzonder: het is de diepste fjord van Noorwegen, maar niet van de wereld. Zegt de meeste spelers weinig.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: is het iets bijzonders?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
@@ -860,8 +876,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Onbekend onderwerp, geen houvast om te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
         }
       }
     },

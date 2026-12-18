@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "dier-001",
-      "question_en": "How many kilograms does an adult male giraffe weigh on average?",
-      "question_nl": "Hoeveel kilo weegt een volwassen mannetjesgiraffe gemiddeld?",
+      "question_en": "How many kilograms does an adult male giraffe weigh?",
+      "question_nl": "Hoeveel kilo weegt een volwassen mannetjesgiraffe?",
       "answer": 1192,
       "unit": "kg",
       "category": "body_structure",
@@ -14,8 +14,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Giraffe",
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Giraffe): \"The average weight is 1,192 kg (2,628 lb) for an adult male and 828 kg (1,825 lb) for an adult female.\"",
-      "explanation_en": "A female giraffe averages 828 kg, so the sex of the animal makes a big difference here.",
-      "explanation_nl": "Een vrouwelijke giraffe weegt gemiddeld 828 kg, dus het geslacht maakt hier een groot verschil.",
+      "explanation_en": "That is the average. A female weighs 828 kg on average, so sex makes a big difference.",
+      "explanation_nl": "Dat is het gemiddelde. Een vrouwtje weegt gemiddeld 828 kg, dus het geslacht maakt veel uit.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The average weight is 1192 kg for an adult male and 828 kg for an adult female.",
@@ -30,24 +30,17 @@
         "eigenaar": {
           "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-16",
+          "op": "2026-12-18",
           "stap": "klaar"
         },
         "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eenheid uit het eind van de zin gehaald.",
-          "op": "2026-12-16T16:50:17Z",
-          "voor": {
-            "oordeel": "fantastisch",
-            "opmerking": "",
-            "labels": [
-              "eenheid_weg"
-            ]
-          }
+          "tekst": "Op jouw verzoek 'gemiddeld' uit de vraag; dat het een gemiddelde is staat nu in de uitleg. Antwoord blijft hetzelfde.",
+          "op": "2026-12-18T11:28:55Z"
         },
-        "aangepast_op": "2026-12-16T16:50:17Z",
+        "aangepast_op": "2026-12-18T11:28:55Z",
         "aanpassing": "eenheid vooraan",
         "speler": {
           "a": 4,
@@ -57,6 +50,11 @@
         }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel kilo weegt een volwassen mannetjesgiraffe gemiddeld?",
+        "en": "How many kilograms does an adult male giraffe weigh on average?",
+        "herschreven_op": "2026-12-18T11:28:55Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Wat is het gemiddelde gewicht van een volwassen mannelijke giraffe, in kilo's?",
         "en": "What is the average weight of an adult male giraffe, in kilograms?",
         "herschreven_op": "2026-12-16T16:50:17Z"
@@ -64,8 +62,8 @@
     },
     {
       "id": "dier-002",
-      "question_en": "How many days is a dog pregnant on average?",
-      "question_nl": "Hoeveel dagen is een hond gemiddeld drachtig?",
+      "question_en": "How many days is a dog pregnant?",
+      "question_nl": "Hoeveel dagen is een hond drachtig?",
       "answer": 63,
       "unit": "days",
       "category": "gestation",
@@ -73,8 +71,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Dog",
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia (Dog): \"Dogs bear their litters roughly 58 to 68 days after fertilization, with an average of 63 days, although the length of gestation can vary.\"",
-      "explanation_en": "Sixty-three days is roughly nine weeks, which is why the old rule of thumb is 'nine weeks'.",
-      "explanation_nl": "Drieenzestig dagen zijn ongeveer negen weken; vandaar de oude vuistregel van negen weken.",
+      "explanation_en": "On average 63 days, about nine weeks; hence the old rule of thumb of nine weeks.",
+      "explanation_nl": "Gemiddeld 63 dagen, ongeveer negen weken; vandaar de oude vuistregel van negen weken.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Dogs bear their litters roughly 58 to 68 days after fertilization, with an average of 63 days, although the length of gestation can vary.",
@@ -89,24 +87,17 @@
         "eigenaar": {
           "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-16",
+          "op": "2026-12-18",
           "stap": "klaar"
         },
         "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Zin korter gemaakt.",
-          "op": "2026-12-16T20:24:41Z",
-          "voor": {
-            "oordeel": "fantastisch",
-            "opmerking": "",
-            "labels": [
-              "te_lang"
-            ]
-          }
+          "tekst": "Op jouw verzoek 'gemiddeld' uit de vraag; dat het een gemiddelde is staat nu in de uitleg. Antwoord blijft hetzelfde.",
+          "op": "2026-12-18T11:28:55Z"
         },
-        "aangepast_op": "2026-12-16T20:24:41Z",
+        "aangepast_op": "2026-12-18T11:28:55Z",
         "aanpassing": "zin korter gemaakt",
         "speler": {
           "a": 3,
@@ -116,6 +107,11 @@
         }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel dagen is een hond gemiddeld drachtig?",
+        "en": "How many days is a dog pregnant on average?",
+        "herschreven_op": "2026-12-18T11:28:55Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Wat is de gemiddelde draagtijd van een hond, in dagen?",
         "en": "What is the average gestation period of a dog, in days?",
         "herschreven_op": "2026-12-16T20:24:41Z"
@@ -251,8 +247,13 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "De bron zegt 'around', maar het getal 315 staat er letterlijk.",
-          "op": "2026-12-18T07:30:00Z"
+          "tekst": "Klopt (Wikipedia: ongeveer 315 gram). Leuk omdat een volwassen keizerspinguïn 20 tot 45 kilo weegt: het kuiken is piepklein.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         },
         "model_oordeel": {
           "oordeel": "goedgekeurd",

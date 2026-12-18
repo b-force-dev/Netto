@@ -62,8 +62,8 @@
     },
     {
       "id": "lic-002",
-      "question_en": "What is the average length of the human tongue from throat to tip?",
-      "question_nl": "Hoe lang is de menselijke tong gemiddeld van de keel tot de punt?",
+      "question_en": "How long is a human tongue?",
+      "question_nl": "Hoe lang is een menselijke tong?",
       "answer": 10,
       "unit": "centimeter",
       "category": "spieren",
@@ -71,13 +71,13 @@
       "source_url": "https://en.wikipedia.org/wiki/Tongue",
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia (Tongue): \"The average length of the human tongue from the oropharynx to the tip is 10 cm.\"",
-      "explanation_en": "The measurement starts at the oropharynx, further back than most people imagine.",
-      "explanation_nl": "De meting begint in de keelmond, verder achterin dan de meeste mensen denken.",
+      "explanation_en": "That is measured from the back of your throat to the tip, so you can't see much of it.",
+      "explanation_nl": "Dat is gemeten van achter in je keel tot de punt. Een groot deel zie je dus niet.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The average length of the human tongue from the oropharynx to the tip is 10 cm.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Het afgeronde antwoord staat exact als gemiddelde in de bron.",
         "gekeurd_op": "2026-12-14",
         "speler": {
@@ -87,18 +87,35 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Gemiddelde verduidelijkt en eenheid weggehaald.",
+        "aanpassing": "'van de keel tot de punt' naar de uitleg",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter. 'Van de keel tot de punt' betekende: ook het stuk dat je niet ziet, achter in je keel. Dat staat nu in de uitleg.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: is leuk akn nog korter gwn zonder keel tot de punt ik bedoel wat is dep utn ofn iet?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T11:23:54Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       },
       "vorige_vraag": {
-        "nl": "Hoe lang is de menselijke tong van de keel tot de punt, in centimeters?",
-        "en": "How long is the human tongue from the throat to the tip, in centimetres?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe lang is de menselijke tong gemiddeld van de keel tot de punt?",
+        "en": "What is the average length of the human tongue from throat to tip?",
+        "herschreven_op": "2026-12-18T11:23:54Z"
       }
     },
     {
@@ -249,8 +266,8 @@
     },
     {
       "id": "lic-007",
-      "question_en": "How much does an adult man's tongue weigh on average?",
-      "question_nl": "Wat weegt de tong van een volwassen man gemiddeld?",
+      "question_en": "How much does an adult man's tongue weigh?",
+      "question_nl": "Wat weegt de tong van een volwassen man?",
       "answer": 99,
       "unit": "gram",
       "category": "spieren",
@@ -258,13 +275,13 @@
       "source_url": "https://en.wikipedia.org/wiki/Tongue",
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia (Tongue): \"The average weight of the human tongue from adult males is 99g and for adult females 79g.\"",
-      "explanation_en": "The tongue of an adult woman weighs about 79 grams on average.",
-      "explanation_nl": "De tong van een volwassen vrouw weegt gemiddeld ongeveer 79 gram.",
+      "explanation_en": "That is the average. An adult woman's tongue weighs 79 grams on average.",
+      "explanation_nl": "Dat is het gemiddelde. De tong van een volwassen vrouw weegt gemiddeld 79 gram.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The average weight of the human tongue from adult males is 99g and for adult females 79g.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De bronzin is grammaticaal onhandig, maar noemt 99 gram exact.",
         "gekeurd_op": "2026-12-14",
         "speler": {
@@ -276,13 +293,34 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "Gemiddelde verduidelijkt en eenheid weggehaald.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, grappig: ongeveer een ons.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: grappig toch,?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       },
       "vorige_vraag": {
+        "nl": "Wat weegt de tong van een volwassen man gemiddeld?",
+        "en": "How much does an adult man's tongue weigh on average?",
+        "herschreven_op": "2026-12-18T11:28:55Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel weegt de tong van een volwassen man, in grammen?",
         "en": "How much does the tongue of an adult man weigh, in grams?",
         "herschreven_op": "2026-12-17"
@@ -356,7 +394,7 @@
       "explanation_en": "Ten of them are in the upper jaw and ten in the lower jaw.",
       "explanation_nl": "Tien daarvan staan in de bovenkaak en tien in de onderkaak.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The first set, deciduous teeth, also called \"primary teeth\", \"baby teeth\", or \"milk teeth\", normally eventually contains 20 teeth.",
         "bron_geopend": true,
         "plezier": 4,
@@ -370,10 +408,26 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Er is ook een vraag over het volwassen gebit (32). Die kennen veel mensen al; de 20 melktanden weet bijna niemand. Daarom vind ik deze leuker.",
+          "op": "2026-12-18T11:23:54Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: is er wel eentje met hoeveel tanden in totala ofzo gwn volwassen ?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },

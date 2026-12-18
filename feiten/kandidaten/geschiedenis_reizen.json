@@ -29,7 +29,13 @@
           "reden_a": "De eerste bemande ballonvlucht is een spannend begin met een behapbare duur.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many minutes did the first free flight of a hot-air balloon with people on board last in 1783?",
@@ -103,7 +109,13 @@
           "reden_a": "Een stoomtrein boven de tweehonderd verrast me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How fast did the steam locomotive Mallard go in its world-record run of 1938, in miles per hour?",
@@ -175,7 +187,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Beroep toegevoegd en de dubbele tijdseenheid weggehaald."
+        "aanpassing": "Beroep toegevoegd en de dubbele tijdseenheid weggehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel dagen deed Nellie Bly over haar reis om de wereld?",
@@ -258,7 +276,13 @@
           "reden_a": "Shackleton's beroemde expeditie maakt de bemanningsgrootte een aansprekend weetje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many men were on board Ernest Shackleton's ship Endurance on its final voyage?",
@@ -349,7 +373,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Het vertrek als telmoment verduidelijkt."
+        "aanpassing": "Het vertrek als telmoment verduidelijkt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel sledehonden nam Amundsen mee naar de Zuidpool in 1911?",
@@ -496,10 +526,10 @@
         },
         "plezier_voor_spelers": 2,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
-          "op": "2026-12-18T10:48:28Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
         }
       },
       "vorige_vraag": {
@@ -955,7 +985,13 @@
           "reden_a": "Nelsons oorlogsschip met meer dan honderd kanonnen is een sterk historisch beeld.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -1316,8 +1352,8 @@
     },
     {
       "id": "berlin-airlift-flights",
-      "question_en": "How many flights were made during the Berlin Airlift of 1948–49?",
-      "question_nl": "Hoeveel vluchten waren er tijdens de Berlijnse luchtbrug van 1948–1949?",
+      "question_en": "How many flights were made during the Berlin Airlift?",
+      "question_nl": "Hoeveel vluchten waren er tijdens de Berlijnse luchtbrug?",
       "answer": 278228,
       "unit": "vluchten",
       "category": "Luchtvaart",
@@ -1325,8 +1361,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Berlin_Airlift",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'totalling 2,334,374 tons, nearly two-thirds of which was coal, on 278,228 flights to Berlin.'",
-      "explanation_en": "The page gives two slightly different totals of tons carried, but the number of flights (278,228) is the same in both places.",
-      "explanation_nl": "De pagina noemt twee licht verschillende totalen voor het vervoerde gewicht, maar het aantal vluchten (278.228) is op beide plekken gelijk.",
+      "explanation_en": "At its busiest a plane landed in Berlin every few minutes. Almost two-thirds of the cargo was coal.",
+      "explanation_nl": "Op het drukst landde er om de paar minuten een vliegtuig in Berlijn. Bijna twee derde van de lading was steenkool.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "totalling 2,334,374 tons, nearly two-thirds of which was coal, on 278,228 flights to Berlin; verderop: totalling 2,326,406 tons ... on 278,228 flights to Berlin",
@@ -1341,12 +1377,35 @@
           "reden_b": "Zoveel vluchten voor één stad vind ik verbluffend."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De luchtbrug is niet langer zelf degene die vliegt."
+        "aanpassing": "Jaartallen uit de vraag; stippellijn bij 'Berlijnse luchtbrug'.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "dat is peak maar misschien stippelijn en dan zonder 1948-149 en dan die in begrip van berlijnse luchtbrug snpa je???",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Gedaan: jaartallen uit de vraag en een stippellijn onder 'Berlijnse luchtbrug' met uitleg. De uitleg na afloop is ook leuker gemaakt.",
+          "op": "2026-12-18T12:34:02Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "dat is peak maar misschien stippelijn en dan zonder 1948-149 en dan die in begrip van berlijnse luchtbrug snpa je???",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T12:34:02Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel vluchten maakte de Berlijnse luchtbrug van 1948–49?",
-        "en": "How many flights did the 1948–49 Berlin Airlift make?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoeveel vluchten waren er tijdens de Berlijnse luchtbrug van 1948–1949?",
+        "en": "How many flights were made during the Berlin Airlift of 1948–49?",
+        "herschreven_op": "2026-12-18T12:34:02Z"
       },
       "vorige_vraag_2": {
         "en": "How many flights did it take to supply West Berlin by air during the 1948–49 blockade?",
@@ -1357,7 +1416,8 @@
         "en": "How many flights did the American and British air forces make to supply West Berlin during the airlift of 1948 and 1949?",
         "nl": "Hoeveel vluchten maakten de Amerikaanse en Britse luchtmacht om West-Berlijn te bevoorraden tijdens de luchtbrug van 1948 en 1949?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "airboat-line-passengers",
@@ -1451,7 +1511,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Hindenburg als luchtschip benoemd."
+        "aanpassing": "Hindenburg als luchtschip benoemd.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel mensen waren aan boord van de Hindenburg bij de brand?",
@@ -1510,7 +1576,25 @@
           "reden_a": "Meteen al zoveel reizigers had ik nooit verwacht.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Eens dat het een beetje willekeurig is: de eerste metro ter wereld is wel leuk, maar het aantal reizigers op dag één zegt weinig. Jij beslist.",
+          "op": "2026-12-18T12:34:02Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ja idk eetje random",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "ja idk eetje random",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many passengers did London's first underground railway carry on its opening day in 1863?",
@@ -1544,7 +1628,13 @@
           "reden_a": "Een extreem rechte spoorlijn is een leuk beeld, maar lastig te schatten.",
           "reden_b": "Honderden kilometers zonder bocht vind ik spectaculair."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How long is the longest straight stretch of railway track in the world, across Australia's Nullarbor Plain, in kilometres?",
@@ -1846,7 +1936,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De Nederlandse zin beperkt de telling niet meer tot voetgangers."
+        "aanpassing": "De Nederlandse zin beperkt de telling niet meer tot voetgangers.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel mensen liepen er op de openingsdag in 1883 over de Brooklyn Bridge?",
@@ -1878,7 +1974,13 @@
           "reden_a": "De verplaatsing van Abu Simbel is boeiend, maar blokken tellen is een detail.",
           "reden_b": "Een hele tempel als legpuzzel vind ik geweldig."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "Into how many blocks were the Abu Simbel temples cut to move them to higher ground in the 1960s?",
@@ -2305,10 +2407,10 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Onbekend onderwerp, geen houvast om te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
         }
       }
     }

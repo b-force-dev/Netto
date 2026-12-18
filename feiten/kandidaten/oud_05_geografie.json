@@ -166,10 +166,10 @@
       "explanation_nl": "Zo hoog was hij bij de meting in 2025. De top is van ijs en sneeuw, dus de hoogte verschilt elk jaar een paar meter.",
       "explanation_en": "That was its height when measured in 2025. The summit is ice and snow, so the height changes by a few metres each year.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "In 2025 the elevation increased to 4807.3 m",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Meetjaar toegevoegd en op hele meters afgerond.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -199,12 +199,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: nee opzich wel eluke vraag en veroudert nie theel veel dus kan 2025 nietw eg",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog was de Mont Blanc in de Alpen in 2025?",

@@ -17,7 +17,7 @@
       "explanation_en": "NBC cancelled the show after three seasons, but reruns turned it into a cult classic and the start of a huge franchise.",
       "explanation_nl": "NBC zette de serie na drie seizoenen stop, maar herhalingen maakten er een cultserie van en het begin van een enorme franchise.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the network canceled it after three seasons and 79 episodes",
         "bron_geopend": true,
         "plezier": 3,
@@ -35,7 +35,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -94,7 +105,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De film als herkenningspunt gebruikt."
+        "aanpassing": "De film als herkenningspunt gebruikt.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel stenen treden zijn de Rocky Steps in Philadelphia?",
@@ -214,7 +231,7 @@
       "explanation_en": "A first edition had been planned for 1939, but it was cancelled when the Second World War broke out.",
       "explanation_nl": "Eerst was een editie voor 1939 gepland, maar die ging niet door toen de Tweede Wereldoorlog uitbrak.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It was not until 1946, with post-war France in a benighted state, that the International Film Festival, initially launched nine years earlier by Philippe Erlanger, finally took place for the first time, beginning on 20 September",
         "bron_geopend": true,
         "plezier": 4,
@@ -232,7 +249,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -344,7 +372,7 @@
       "explanation_en": "The 1993 Spielberg film tells how Oskar Schindler saved mostly Polish-Jewish refugees from the Holocaust by employing them in his factories.",
       "explanation_nl": "De Spielberg-film uit 1993 vertelt hoe Oskar Schindler vooral Poolse Joodse vluchtelingen redde door hen in zijn fabrieken te werk te stellen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Running time 195 minutes",
         "bron_geopend": true,
         "plezier": 3,
@@ -363,7 +391,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel minuten duurt de film Schindler's List?",
@@ -477,8 +516,8 @@
     },
     {
       "id": "donald-duck-debut-year",
-      "question_en": "In what year did Donald Duck debut in The Wise Little Hen?",
-      "question_nl": "In welk jaar debuteerde Donald Duck in The Wise Little Hen?",
+      "question_en": "In what year did Donald Duck first appear in a cartoon?",
+      "question_nl": "In welk jaar was Donald Duck voor het eerst te zien in een tekenfilm?",
       "answer": 1934,
       "unit": "jaar",
       "category": "Animatie",
@@ -486,8 +525,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Donald_Duck",
       "checked_on": "2026-12-14",
       "evidence_nl": "Wikipedia: 'Donald Duck's first film appearance was in the 1934 cartoon The Wise Little Hen'.",
-      "explanation_en": "The Wise Little Hen was part of Disney's Silly Symphonies series, and Donald danced to The Sailor's Hornpipe in his debut.",
-      "explanation_nl": "The Wise Little Hen hoorde bij Disneys Silly Symphonies-reeks, en Donald danste daarin op The Sailor's Hornpipe bij zijn debuut.",
+      "explanation_en": "His first role was in the cartoon The Wise Little Hen, where he danced to The Sailor's Hornpipe.",
+      "explanation_nl": "Zijn eerste rol was in de tekenfilm The Wise Little Hen, waarin hij danste op The Sailor's Hornpipe.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Donald Duck's first film appearance was in the 1934 cartoon The Wise Little Hen",
@@ -503,10 +542,98 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
-          "op": "2026-12-18T11:08:03Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed punt: 'verscheen' kan ook over het stripblad gaan. Nu staat er duidelijk 'in een tekenfilm'. Een vraag over het eerste Donald Duck-blad kan later apart.",
+          "op": "2026-12-18T12:34:02Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: wacht, maar nu lijkt het alsof de strip donald duck uitkwam, wat ooke en leuke vraag is?!",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: wacht, maar nu lijkt het alsof de strip donald duck uitkwam, wat ooke en leuke vraag is?!",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T12:34:02Z",
+        "aanpassing": "Duidelijk gemaakt dat het om de tekenfilm gaat, niet de strip.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar verscheen Donald Duck voor het eerst?",
+        "en": "In what year did Donald Duck first appear?",
+        "herschreven_op": "2026-12-18T12:34:02Z"
+      }
+    },
+    {
+      "id": "donald-duck-weekblad-first-year",
+      "question_en": "In what year did the first issue of the Dutch Donald Duck weekly magazine come out?",
+      "question_nl": "In welk jaar verscheen het eerste nummer van het weekblad Donald Duck?",
+      "answer": 1952,
+      "unit": "jaar",
+      "category": "Strips",
+      "why_uncertain": "Bijna iedereen heeft hem gelezen, maar hoe lang bestaat het blad al?",
+      "source_url": "https://en.wikipedia.org/wiki/Donald_Duck_Weekblad",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: 'first published on October 25, 1952'.",
+      "explanation_nl": "Het eerste nummer kwam uit op 25 oktober 1952. Alle abonnees van Margriet kregen het gratis: 2,5 miljoen stuks. Daarom staan er madeliefjes in het logo.",
+      "explanation_en": "The first issue came out on 25 October 1952. Every subscriber of the women's magazine Margriet got it free: 2.5 million copies. That is why the logo has daisies in it.",
+      "alleen_nl": true,
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "first published on October 25, 1952",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Nieuw op verzoek van de eigenaar (naast de tekenfilmvraag).",
+        "gekeurd_op": "2026-12-18",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Bijna elke Nederlander kent het blad, en het jaartal verrast.",
+          "op": "2026-12-18T12:36:01Z"
+        }
+      }
+    },
+    {
+      "id": "donald-duck-daily-strip-year",
+      "question_en": "In what year did Donald Duck get his own daily newspaper comic strip?",
+      "question_nl": "In welk jaar kreeg Donald Duck een eigen strip in de krant?",
+      "answer": 1938,
+      "unit": "jaar",
+      "category": "Strips",
+      "why_uncertain": "Je kent Donald uit tekenfilms en strips, maar welke kwam eerst?",
+      "source_url": "https://en.wikipedia.org/wiki/Donald_Duck_(comic_strip)",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: de dagelijkse krantenstrip begon op 7 februari 1938.",
+      "explanation_nl": "De dagelijkse krantenstrip begon in februari 1938, getekend door Al Taliaferro. Hij liep tot 1995.",
+      "explanation_en": "The daily newspaper strip started in February 1938, drawn by Al Taliaferro. It ran until 1995.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Donald Duck daily strip, launched February 7, 1938",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Nieuw op verzoek van de eigenaar (naast de tekenfilmvraag).",
+        "gekeurd_op": "2026-12-18",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De wereldwijde variant van de stripvraag; past naast de tekenfilmvraag (1934).",
+          "op": "2026-12-18T12:36:01Z"
         }
       }
     },
@@ -602,7 +729,7 @@
       "explanation_en": "That first story, Tintin in the Land of the Soviets, first appeared in the weekly supplement Le Petit Vingtième from January 1929.",
       "explanation_nl": "Dat eerste verhaal, Kuifje in het land van de Sovjets, verscheen eerst vanaf januari 1929 in het weekblad Le Petit Vingtième.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "was serialised weekly from January 1929 to May 1930 before being published in a collected volume by ?ditions du Petit Vingti?me in 1930",
         "bron_geopend": true,
         "plezier": 4,
@@ -620,7 +747,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -903,7 +1041,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "In beide talen duidelijk gemaakt dat de schoenen in de film gedragen zijn."
+        "aanpassing": "In beide talen duidelijk gemaakt dat de schoenen in de film gedragen zijn.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel paren ruby slippers uit The Wizard of Oz bleven bewaard?",

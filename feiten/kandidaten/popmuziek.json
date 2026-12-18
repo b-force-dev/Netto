@@ -17,7 +17,7 @@
       "explanation_en": "ABBA released many compilations, but their studio album count is nine.",
       "explanation_nl": "ABBA bracht veel verzamelalbums uit, maar het aantal studioalbums is negen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Swedish pop group ABBA has released nine studio albums, two live albums, thirteen compilation albums, four box sets, sixteen video albums, 53 singles, and 41 music videos.",
         "bron_geopend": true,
         "plezier": 4,
@@ -35,7 +35,18 @@
           "oordeel": "twijfel",
           "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
           "op": "2026-12-18T11:08:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

@@ -132,7 +132,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Soundings taken from the lake's Central Basin revealed it to be 1,642 metres (5,387 feet) deep.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Guinness vermeldt exact 1.642 meter als diepte van het Baikalmeer.",
         "gekeurd_op": "2026-12-14",
         "speler": {
@@ -160,13 +160,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: is dit liek het diepste ofzo want dit zegt eigenlijk ngo niet veel",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T11:07:04Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe diep is het Baikalmeer op zijn diepste punt?",

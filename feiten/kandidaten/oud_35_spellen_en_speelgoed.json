@@ -284,8 +284,8 @@
     },
     {
       "id": "oud-nr74",
-      "question_en": "How many LEGO bricks were made per second in 2020?",
-      "question_nl": "Hoeveel LEGO-steentjes werden er per seconde gemaakt in 2020?",
+      "question_en": "How many LEGO bricks does LEGO make per second?",
+      "question_nl": "Hoeveel LEGO-steentjes maakt LEGO per seconde?",
       "answer": 1300,
       "unit": "steentjes per seconde",
       "category": "Spellen en speelgoed",
@@ -316,19 +316,19 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "",
-          "op": "2026-12-17",
-          "stap": "klaar"
+          "opmerking": "well euk alleen die gemaakt in 2020 not sure?",
+          "op": "2026-12-18",
+          "stap": "fix"
         },
-        "definitief": true,
+        "definitief": false,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Houden: LEGO kent iedereen, en per seconde is een verrassend beeld. Je kunt redeneren, maar 1300 blijft verrassend.",
-          "op": "2026-12-17T14:10:09Z",
+          "tekst": "Leuke vraag. '2020' haalt de vraag uit de tijd, dus het jaar staat nu in de uitleg en de vraag is gemarkeerd als verouderend.",
+          "op": "2026-12-18T12:34:02Z",
           "voor": {
             "oordeel": "goed",
-            "opmerking": "🤔 twijfel: ja beetje idk",
+            "opmerking": "well euk alleen die gemaakt in 2020 not sure?",
             "labels": []
           }
         },
@@ -337,10 +337,18 @@
           "b": 4,
           "reden_a": "Elke seconde een flinke bouwdoos vol verbaast me.",
           "reden_b": ""
-        }
+        },
+        "aangepast_op": "2026-12-18T12:34:02Z",
+        "aanpassing": "Jaartal uit de vraag gehaald; het staat in de uitleg."
       },
-      "explanation_nl": "Een LEGO-medewerker noemde in 2020 een productie van 1.300 steentjes per seconde. (derstandard.at)",
-      "explanation_en": "In 2020 a LEGO employee reported a production rate of 1,300 bricks per second. (derstandard.at)"
+      "explanation_nl": "Dit getal noemde een LEGO-medewerker in 2020 (derstandard.at). Dat zijn ruim 100 miljoen steentjes per dag.",
+      "explanation_en": "A LEGO employee gave this figure in 2020 (derstandard.at). That is over 100 million bricks a day.",
+      "vorige_vraag": {
+        "nl": "Hoeveel LEGO-steentjes werden er per seconde gemaakt in 2020?",
+        "en": "How many LEGO bricks were made per second in 2020?",
+        "herschreven_op": "2026-12-18T12:34:02Z"
+      },
+      "veroudert": true
     },
     {
       "id": "oud-nr484",
@@ -605,7 +613,13 @@
           "reden_a": "Monopoly is bekend, maar vakjes tellen is een spelborddetail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "explanation_nl": "Het spel bevat 28 eigendomskaarten, ook voor de stations en nutsbedrijven. (instructions.hasbro.com)",
       "explanation_en": "The game contains 28 Title Deed cards, including the stations and utilities. (instructions.hasbro.com)"
