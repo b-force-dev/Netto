@@ -18,12 +18,29 @@
       "explanation_en": "Finley the golden retriever was already carrying four balls at a time when he was two.",
       "explanation_nl": "Golden retriever Finley liep op zijn tweede al met vier ballen tegelijk in zijn bek.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "6 tennis balls at one time",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Getal staat in de Guinness-bron. Klein antwoord, maar je kunt redeneren (bek van een hond) en het beeld is leuk.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Stuntrecord van een onbekend iemand: geen aanknopingspunt, boeit spelers niet.",
+          "op": "2026-12-18T10:37:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -138,17 +155,37 @@
       "explanation_en": "Ted Hastings started with size M and went all the way up to 20X.",
       "explanation_nl": "Ted Hastings droeg shirts van maat M tot en met maat 20X.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The most t-shirts worn at once is 260",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal exact in de bron. Iedereen kent een T-shirt; 260 is onvoorstelbaar.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Je ziet de lagen voor je en vraagt je af hoe iemand nog kon bewegen."
-        }
+          "reden": "Je ziet de lagen voor je en vraagt je af hoe iemand nog kon bewegen.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Record van een onbekend iemand: geen aanknopingspunt, het getal hangt af van hoe ver één persoon wilde gaan.",
+          "op": "2026-12-18T10:28:03Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -218,14 +255,34 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The most ice cream scoops balanced on a cone is 132",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Getal en hoorntje van 7,3 cm in de bron. Bekend ding, 132 is een echte wauw.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Eén hoorntje biedt een herkenbare schaal voor een onvoorstelbare stapel ijs."
-        }
+          "reden": "Eén hoorntje biedt een herkenbare schaal voor een onvoorstelbare stapel ijs.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:29:21Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {
@@ -370,38 +427,36 @@
       "explanation_en": "It was the third time Poland’s Jakub Bochenek had broken this record.",
       "explanation_nl": "De Pool Jakub Bochenek vestigde dit record al voor de derde keer.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The most people inside a soap bubble is 417",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal exact in de Guinness-bron. Zeepbel is herkenbaar, 417 mensen verrast.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
-          "door": "GPT-6.3 Astra",
-          "op": "2026-12-17",
-          "reden": "Een zeepbel met ruimte voor honderden mensen zet je schatting op zijn kop."
-        },
+        "voorgedragen": null,
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "fantastisch",
+          "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-17",
-          "stap": "herkeur"
+          "op": "2026-12-18",
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-18T07:26:51Z",
-          "voor": {
-            "oordeel": "fantastisch",
-            "opmerking": "",
-            "labels": []
-          }
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:29:21Z"
+        },
+        "voorgedragen_ingetrokken": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een zeepbel met ruimte voor honderden mensen zet je schatting op zijn kop.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
         }
       }
     },

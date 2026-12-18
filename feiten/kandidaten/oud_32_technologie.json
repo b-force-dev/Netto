@@ -41,11 +41,22 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "IBM kondigde de schijf in 1956 aan bij de RAMAC-computer. (en.wikipedia.org)",
       "explanation_en": "IBM announced the drive in 1956 with its RAMAC computer. (en.wikipedia.org)"
@@ -249,15 +260,15 @@
     },
     {
       "id": "oud-nr546",
-      "question_en": "How many searches did Google process per second in 2024?",
-      "question_nl": "Hoeveel zoekopdrachten verwerkte Google in 2024 per seconde?",
-      "answer": 99,
-      "unit": "duizend zoekopdrachten",
+      "question_en": "How many searches does Google get per second?",
+      "question_nl": "Hoeveel zoekopdrachten krijgt Google per seconde?",
+      "answer": 158548,
+      "unit": "zoekopdrachten",
       "category": "Technologie",
       "why_uncertain": "Het zoekvolume schommelt voortdurend.",
-      "source_url": "https://www.mediafederation.org.au/images/Educational-Guidelines/mfaguide/MFA_2024_TheMFAGuide_V1_200524.pdf",
-      "checked_on": "2026-12-16",
-      "evidence_nl": "De raming is 99.000 zoekopdrachten per seconde.",
+      "source_url": "https://searchengineland.com/google-5-trillion-searches-per-year-452928",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Google (maart 2025): meer dan 5 biljoen zoekopdrachten per jaar; Search Engine Land rekent dat om naar 158.548 per seconde.",
       "herkomst": {
         "catalog_id": "text-9b88b2973f7b7130",
         "plekken": [
@@ -270,7 +281,7 @@
       },
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "approximately 99,000 search queries every second",
+        "brongetal": "158548",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
@@ -283,21 +294,35 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De schaal van duizend staat al bij het antwoord.",
+        "aanpassing": "bijgewerkt naar 2025, jaartal uit de vraag",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Het getal veroudert.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Bijgewerkt: Google zei in 2025 dat het meer dan 5 biljoen zoekopdrachten per jaar krijgt, dat is 158.548 per seconde. Jaartal uit de vraag, het jaar staat in de uitleg. Gemarkeerd als 'veroudert'.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "kan je dit updaten, opizch wel leuke vraag? of like gem per dag of per seconde gwn zonde rjaartal ja veradnert maar idk kijk maar",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "kan je dit updaten, opizch wel leuke vraag? of like gem per dag of per seconde gwn zonde rjaartal ja veradnert maar idk kijk maar",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
-      "explanation_nl": "De raming is 99.000 zoekopdrachten per seconde. (mediafederation.org.au)",
-      "explanation_en": "The estimate is 99,000 searches per second. (mediafederation.org.au)",
+      "explanation_nl": "Google zei in 2025 dat het meer dan 5 biljoen zoekopdrachten per jaar krijgt. Dat is zo’n 14 miljard per dag.",
+      "explanation_en": "In 2025 Google said it gets more than 5 trillion searches a year. That is about 14 billion a day.",
       "vorige_vraag": {
-        "nl": "Hoeveel duizend zoekopdrachten per seconde verwerkte Google in 2024?",
-        "en": "How many thousand searches per second did Google process in 2024?",
-        "herschreven_op": "2026-12-17"
-      }
+        "nl": "Hoeveel zoekopdrachten verwerkte Google in 2024 per seconde?",
+        "en": "How many searches did Google process per second in 2024?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
+      },
+      "veroudert": true
     },
     {
       "id": "oud-nr630",
@@ -528,11 +553,22 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De cd verscheen in oktober 1982 in Japan en in 1983 in Europa. (en.wikipedia.org)",
       "explanation_en": "The CD debuted in Japan in October 1982 and in Europe in 1983. (en.wikipedia.org)"

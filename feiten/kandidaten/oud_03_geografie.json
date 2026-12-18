@@ -360,15 +360,15 @@
     },
     {
       "id": "oud-nr944",
-      "question_en": "How far below sea level was the surface of the Dead Sea in 2019?",
-      "question_nl": "Hoe ver onder zeeniveau lag de waterspiegel van de Dode Zee in 2019?",
-      "answer": 431,
+      "question_en": "How far below sea level is the Dead Sea?",
+      "question_nl": "Hoe ver onder zeeniveau ligt de Dode Zee?",
+      "answer": 440,
       "unit": "meter",
       "category": "Geografie",
       "why_uncertain": "Verdamping verlaagt de waterspiegel door de jaren heen.",
-      "source_url": "https://nl.wikipedia.org/wiki/Dode_Zee",
-      "checked_on": "2026-12-16",
-      "evidence_nl": "In 2019 lag de waterspiegel van de Dode Zee 430,5 meter onder zeeniveau, waarmee het de laagst gelegen plek op het aardoppervlak is.",
+      "source_url": "https://en.wikipedia.org/wiki/Dead_Sea",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: in 2025 lag het wateroppervlak 439,78 meter onder zeeniveau.",
       "herkomst": {
         "catalog_id": "text-6b92205da2c8f2de",
         "plekken": [
@@ -379,11 +379,11 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "In 2019 lag het wateroppervlak 430,5 meter onder zeeniveau. (Wikipedia)",
-      "explanation_en": "In 2019 the water surface was 430.5 metres below sea level. (Wikipedia)",
+      "explanation_nl": "Dat was in 2025. De Dode Zee zakt ruim een meter per jaar, omdat er steeds minder water in stroomt.",
+      "explanation_en": "That was in 2025. The Dead Sea drops more than a metre a year because less and less water flows into it.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
-        "brongetal": "430,5 meter onder zeeniveau",
+        "brongetal": "440",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Meetjaar toegevoegd en op hele meters afgerond.",
@@ -401,19 +401,33 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "aanpassing": "bijgewerkt naar 2025, jaartal uit de vraag",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Het getal veroudert.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Bijgewerkt: in 2025 lag de Dode Zee op 440 meter onder zeeniveau (zakt ruim een meter per jaar). Jaartal uit de vraag, gemarkeerd als 'veroudert'.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ja een smaar dat makat hem nog wel leuk en ja jaartal weg of niet",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "ja een smaar dat makat hem nog wel leuk en ja jaartal weg of niet",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter onder zeeniveau lag de waterspiegel van de Dode Zee in 2019?",
-        "en": "How many metres below sea level was the surface of the Dead Sea in 2019?",
-        "herschreven_op": "2026-12-17"
-      }
+        "nl": "Hoe ver onder zeeniveau lag de waterspiegel van de Dode Zee in 2019?",
+        "en": "How far below sea level was the surface of the Dead Sea in 2019?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
+      },
+      "veroudert": true
     },
     {
       "id": "oud-nr37",

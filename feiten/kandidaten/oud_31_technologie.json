@@ -39,9 +39,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "explanation_nl": "De eerste Game Boy verscheen in 1989 in Japan. (nl.wikipedia.org)",
@@ -259,9 +259,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Droge maat of specificatie, weinig plezier.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "explanation_nl": "Een volledig Amerikaans toetsenbord heeft doorgaans 104 toetsen, elders vaak 105. (en.wikipedia.org)",
@@ -519,8 +519,8 @@
     },
     {
       "id": "oud-nr91",
-      "question_en": "In what year did Kodak engineer Steven Sasson build his first self-contained digital camera?",
-      "question_nl": "In welk jaar bouwde Kodak-ingenieur Steven Sasson zijn eerste zelfstandige digitale camera?",
+      "question_en": "In what year was the first digital camera built?",
+      "question_nl": "In welk jaar werd de eerste digitale camera gebouwd?",
       "answer": 1975,
       "unit": "jaar",
       "category": "Technologie",
@@ -538,10 +538,10 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "digital camera at Kodak in 1975",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -567,10 +567,26 @@
           "oordeel": "goed",
           "tekst": "Jaartal, maar verrassend vroeg.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Steven Sasson bouwde de zelfstandige digitale camera in 1975 bij Kodak. (en.wikipedia.org)",
-      "explanation_en": "Steven Sasson built the self-contained digital camera at Kodak in 1975. (en.wikipedia.org)"
+      "explanation_en": "Steven Sasson built the self-contained digital camera at Kodak in 1975. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "In welk jaar bouwde Kodak-ingenieur Steven Sasson zijn eerste zelfstandige digitale camera?",
+        "en": "In what year did Kodak engineer Steven Sasson build his first self-contained digital camera?",
+        "herschreven_op": "2026-12-18T10:27:47Z"
+      }
     },
     {
       "id": "oud-nr1476",
@@ -672,10 +688,10 @@
         },
         "plezier_voor_spelers": 4,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
+          "op": "2026-12-18T10:48:28Z"
         }
       },
       "explanation_nl": "Op 26 juni 1974 werd een pakje kauwgom gescand. (en.wikipedia.org)",
@@ -723,9 +739,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "explanation_nl": "Neil Papworth verstuurde de eerste sms op 3 december 1992. (en.wikipedia.org)",
@@ -874,7 +890,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "First released March 6, 1983",
         "bron_geopend": true,
         "plezier": 4,
@@ -893,11 +909,22 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "De Motorola DynaTAC verscheen in 1983. (en.wikipedia.org)",
       "explanation_en": "The Motorola DynaTAC debuted in 1983. (en.wikipedia.org)"

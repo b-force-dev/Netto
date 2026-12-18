@@ -155,7 +155,18 @@
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
         },
-        "twijfel": "De bron zegt 'tot 45 cm': dat is een bovengrens, geen vast getal."
+        "twijfel": "De bron zegt 'tot 45 cm': dat is een bovengrens, geen vast getal.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter lang kan de tong van een giraf worden?",
@@ -165,8 +176,8 @@
     },
     {
       "id": "giraf-voedsel",
-      "question_en": "How much food can an adult male giraffe eat in a day?",
-      "question_nl": "Hoeveel kan een volwassen mannetjesgiraf per dag eten?",
+      "question_en": "How many kilos of food can a male giraffe eat in one day?",
+      "question_nl": "Hoeveel kilo eten kan een giraffenmannetje op één dag op?",
       "answer": 34,
       "unit": "kg per dag",
       "category": "dieren",
@@ -190,18 +201,35 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "aanpassing": "zin natuurlijker",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Op kunnen' past bij een maximum; zo klopt de vraag met de bron (tot 34 kg).",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "ik weet niet wel leuk maar ja zo is vraag eignlikj niet dus",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "ik weet niet wel leuk maar ja zo is vraag eignlikj niet dus",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel kilo voedsel kan een volwassen mannetjesgiraf per dag eten?",
-        "en": "How many kilograms of food can an adult male giraffe eat daily?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoeveel kan een volwassen mannetjesgiraf per dag eten?",
+        "en": "How much food can an adult male giraffe eat in a day?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
       }
     },
     {
@@ -241,8 +269,8 @@
     },
     {
       "id": "giraf-slaap",
-      "question_en": "How long does a giraffe usually sleep at a time while standing?",
-      "question_nl": "Hoe lang slaapt een giraf meestal achter elkaar als hij staat?",
+      "question_en": "How long does a standing giraffe sleep at a time?",
+      "question_nl": "Hoe lang slaapt een staande giraf achter elkaar?",
       "answer": 10,
       "unit": "minuten",
       "category": "dieren",
@@ -266,12 +294,40 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De slaaphouding en de duur per keer natuurlijker verwoord."
+        "aanpassing": "'meestal' weg",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, 'meestal' weg.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "meestal? like ja idk",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel minuten slaapt een giraf meestal staand achter elkaar?",
-        "en": "How many minutes does a giraffe usually sleep standing at a time?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe lang slaapt een giraf meestal achter elkaar als hij staat?",
+        "en": "How long does a giraffe usually sleep at a time while standing?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       }
     },
     {
@@ -546,8 +602,8 @@
     },
     {
       "id": "kat-creme-puff-leeftijd",
-      "question_en": "How old was Creme Puff, the oldest cat ever, in years?",
-      "question_nl": "Hoeveel jaar oud werd Creme Puff, de oudste kat ooit?",
+      "question_en": "How old was the oldest cat ever?",
+      "question_nl": "Hoe oud werd de oudste kat ooit?",
       "answer": 38,
       "unit": "jaar",
       "category": "dieren",
@@ -578,25 +634,28 @@
         "eigenaar": {
           "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-17",
+          "op": "2026-12-18",
           "stap": "klaar"
         },
         "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Ja, 'volle' kan weg: eenheid is nu 'jaar'. Ze werd 38 jaar en 3 dagen, dus 38 klopt.",
-          "op": "2026-12-17T15:16:30Z",
+          "tekst": "Eens: naam weg, de vraag gaat nu over het record. Creme Puff staat in de uitleg.",
+          "op": "2026-12-18T10:44:20Z",
           "voor": {
             "oordeel": "fantastisch",
-            "opmerking": "kan volle niet weg uit eenheid of ja idk",
+            "opmerking": "🤔 twijfel: Je kan creme puff weghalen toch en de oudste kat ooit done toch",
             "labels": []
           }
-        }
+        },
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "aanpassing": "naam Creme Puff uit de vraag"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel volle jaren oud was Creme Puff toen ze stierf?",
-        "herschreven_op": "2026-12-15"
+        "nl": "Hoeveel jaar oud werd Creme Puff, de oudste kat ooit?",
+        "en": "How old was Creme Puff, the oldest cat ever, in years?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       }
     },
     {
@@ -638,11 +697,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "Lan niet mog korter  van wrm huislat kan je niet anders formulerne",
-          "op": "2026-12-17",
-          "stap": "fix"
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

@@ -312,10 +312,10 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
+          "op": "2026-12-18T10:48:28Z"
         }
       },
       "explanation_en": "The note is 140 mm long and 77 mm wide.",
@@ -386,9 +386,9 @@
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Droge maat of specificatie, weinig plezier.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "explanation_en": "The booklet is 125 mm by 88 mm.",
@@ -1034,7 +1034,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"the persona's true love sends them a total of 364 items by the twelfth day\" (als elke herhaling meetelt).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the persona's true love sends them a total of 364 items by the twelfth day",
         "bron_geopend": true,
         "plezier": 5,
@@ -1060,7 +1060,18 @@
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
         },
-        "twijfel": "Dit is een rekensom (1+3+6+...), geen schatting. Wie gaat rekenen, weet het precies."
+        "twijfel": "Dit is een rekensom (1+3+6+...), geen schatting. Wie gaat rekenen, weet het precies.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_en": "Every day all earlier gifts are repeated: 1 + 3 + 6 + ... + 78 = 364.",
       "explanation_nl": "Elke dag komen alle eerdere cadeaus opnieuw: 1 + 3 + 6 + ... + 78 = 364.",

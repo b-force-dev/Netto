@@ -182,10 +182,10 @@
         "plezier_voor_spelers": 2,
         "aanpassing": "De samenstelling standaardpiano aaneengeschreven.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
+          "op": "2026-12-18T10:48:28Z"
         }
       },
       "vorige_vraag": {
@@ -255,9 +255,9 @@
         "plezier_voor_spelers": 2,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Te bekend of te klein getal, weinig te schatten.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -339,7 +339,7 @@
       "explanation_en": "The hobble-skirt bottle was introduced in 1915 and is still the model for the classic Coke bottle.",
       "explanation_nl": "Het 'hobble-skirt'-flesje kwam in 1915 op de markt en geldt nog steeds als het klassieke colaflesje.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The original bottles were Hutchinson bottles, very different from the much later hobble-skirt design of 1915 now so familiar.",
         "bron_geopend": true,
         "plezier": 4,
@@ -354,11 +354,22 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De typefout hersteld en de flesvorm herkenbaar beschreven.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "In welk jaar verscheen het contoufflesje van Coca-Cola?",
@@ -445,7 +456,7 @@
       "explanation_en": "Barbie debuted on 9 March 1959.",
       "explanation_nl": "Barbie verscheen op 9 maart 1959.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Barbie is a fashion doll franchise created by American businesswoman Ruth Handler, manufactured by American toy and entertainment company Mattel and introduced on March 9, 1959.",
         "bron_geopend": true,
         "plezier": 4,
@@ -459,11 +470,22 @@
         },
         "plezier_voor_spelers": 4,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -480,7 +502,7 @@
       "explanation_en": "A 1902 cartoon about Theodore Roosevelt gave the toy its name.",
       "explanation_nl": "Een cartoon uit 1902 over Theodore Roosevelt gaf het speelgoed zijn naam.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A 1902 political cartoon in The Washington Post spawned the teddy bear name.",
         "bron_geopend": true,
         "plezier": 4,
@@ -498,7 +520,18 @@
           "oordeel": "afkeuren",
           "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -647,10 +680,10 @@
         },
         "plezier_voor_spelers": 2,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Te bekend of te klein getal, weinig te schatten.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Te bekend of te klein getal, weinig te schatten). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       }
     },
@@ -683,9 +716,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Droge maat of specificatie, weinig plezier.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -767,7 +800,7 @@
       "explanation_en": "The camera was mailed back for processing and returned with prints, negatives and a new roll.",
       "explanation_nl": "De camera werd per post opgestuurd, ontwikkeld en kwam terug met foto's, negatieven en een nieuwe rol.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The $25 camera came pre-loaded with a film roll of 100 exposures, and could be mailed to Eastman's headquarters in Rochester with $10 for processing.",
         "bron_geopend": true,
         "plezier": 4,
@@ -786,10 +819,26 @@
           "reden": "Een oud fotorolletje biedt houvast en honderd opnamen is onverwacht veel."
         },
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Leuk weetje, goed te schatten.",
-          "op": "2026-12-18T07:30:00Z"
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eens: wie nooit een fotorolletje had, heeft geen idee. Geen aanknopingspunt.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ik heb geen idee",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },

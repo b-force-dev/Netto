@@ -73,10 +73,10 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       },
       "explanation_nl": "Grote mannetjes halen 6 meter en komen zelden boven 6,3 meter. (en.wikipedia.org)",
@@ -206,7 +206,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "sleeping as much as 20 hours each day",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -229,7 +229,18 @@
           "op": "2026-12-17",
           "reden": "Je kunt uit een etmaal afleiden hoe weinig tijd een koala wakker is."
         },
-        "aangepast_op": "2026-12-18T07:34:00Z"
+        "aangepast_op": "2026-12-18T07:34:00Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Een koala slaapt 18 tot 22 uur per dag, meestal zo'n 20 uur. Zijn voedsel, eucalyptusbladeren, levert weinig energie op, dus hij spaart die door veel te slapen.",
       "explanation_en": "A koala sleeps 18 to 22 hours a day, usually around 20. Its food, eucalyptus leaves, provides little energy, so it saves energy by sleeping a lot.",
@@ -538,10 +549,10 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Droge maat of specificatie, weinig plezier.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Droge maat of specificatie, weinig plezier). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       },
       "explanation_nl": "SeaWorld noemt voor een volwassen mannetje zo’n 220 kg. (seaworld.org)",
@@ -665,11 +676,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "goed toch of zin formuliering?3",
-          "op": "2026-12-17",
-          "stap": "fix"
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -736,10 +747,10 @@
         "plezier_voor_spelers": 5,
         "aanpassing": "De omslachtige bovengrens vervangen door een directe vraag.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       },
       "explanation_nl": "De bron geeft 150 tot 170 ton als bereik voor zware exemplaren. (nl.wikipedia.org)",
@@ -816,14 +827,14 @@
     },
     {
       "id": "oud-nr167",
-      "question_en": "How many times per second can a hummingbird beat its wings in flight?",
-      "question_nl": "Hoeveel vleugelslagen per seconde kan een kolibrie in de vlucht maken?",
+      "question_en": "How many times per second does a small hummingbird beat its wings?",
+      "question_nl": "Hoe vaak per seconde slaat een kleine kolibrie met zijn vleugels?",
       "answer": 80,
       "unit": "vleugelslagen per seconde",
       "category": "Dieren",
       "why_uncertain": "De vleugels bewegen te snel om te tellen.",
       "source_url": "https://en.wikipedia.org/wiki/Hummingbird",
-      "checked_on": "2026-12-16",
+      "checked_on": "2026-12-18",
       "evidence_nl": "Kolibries kunnen in de vlucht tot 80 vleugelslagen per seconde maken.",
       "herkomst": {
         "catalog_id": "text-881805258461d192",
@@ -833,10 +844,10 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "beat up to 80 times per second",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -852,14 +863,37 @@
         },
         "plezier_voor_spelers": 4,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter en eenduidig: kleine kolibries halen 80 slagen per seconde, de grootste soort maar 12.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: wel leuke vraag hoe zullen wehem doen awnt zo wordt zin ook wel lang",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: wel leuke vraag hoe zullen wehem doen awnt zo wordt zin ook wel lang",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "aanpassing": "korter; 'kleine' maakt het getal eenduidig"
       },
-      "explanation_nl": "Kolibries kunnen in de vlucht tot 80 vleugelslagen per seconde maken. (en.wikipedia.org)",
-      "explanation_en": "Hummingbirds can beat their wings up to 80 times per second. (en.wikipedia.org)"
+      "explanation_nl": "Kleine soorten halen 80 slagen per seconde. De grootste kolibrie, de reuzenkolibrie, maar 12.",
+      "explanation_en": "Small species reach 80 beats per second. The largest, the giant hummingbird, only 12.",
+      "vorige_vraag": {
+        "nl": "Hoeveel vleugelslagen per seconde kan een kolibrie in de vlucht maken?",
+        "en": "How many times per second can a hummingbird beat its wings in flight?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
+      }
     },
     {
       "id": "oud-nr648",
@@ -966,10 +1000,10 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       },
       "explanation_nl": "Een volwassen savanneolifant kan per dag 150 kg planten eten. (en.wikipedia.org)",

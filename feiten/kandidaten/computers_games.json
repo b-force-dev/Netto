@@ -330,7 +330,7 @@
       "explanation_en": "The upgraded OSR2.1 version needed 26.",
       "explanation_nl": "De latere versie OSR2.1 had er 26 nodig.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The retail floppy disk version of Windows 95 came on 13 DMF-formatted floppy disks",
         "bron_geopend": true,
         "plezier": 4,
@@ -354,7 +354,18 @@
           "oordeel": "goed",
           "tekst": "Leuk nostalgisch weetje.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel floppy's telde de floppy-versie van Windows 95?",
@@ -520,7 +531,13 @@
           "reden_a": "De oorspronkelijke Pokédex is nostalgisch en veel spelers hebben een grove schatting.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): elke fan kent 151, dus er valt niets te schatten). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        }
       }
     },
     {
@@ -770,9 +787,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     }

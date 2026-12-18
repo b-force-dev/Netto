@@ -43,7 +43,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Index finger 8'0\" 2.44m",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "244 cm staat letterlijk in de NPS-tabel (2.44m). Vraag kort en metrisch. Bekend beeld, wauw-getal.",
         "gekeurd_op": "2026-12-17",
         "aanpassing": "De eenheid staat al bij het antwoord.",
@@ -51,7 +51,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Je kunt de verhoudingen van je eigen hand gebruiken om te schatten."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter lang is de wijsvinger van het Vrijheidsbeeld?",
@@ -112,6 +123,28 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De beroemde zaal laat je het aantal spiegels voor je zien."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja: de Spiegelzaal is de bekendste zaal van Versailles (daar werd het Verdrag van Versailles getekend). Je ziet hem voor je en kunt schatten.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "bekend genoeg?",
+            "labels": []
+          }
         }
       }
     },
@@ -199,7 +232,7 @@
       "explanation_en": "All 27 were women, including a mother and daughter and a pair of twins. They set the record in Brighton in 2014.",
       "explanation_nl": "Alle 27 waren vrouwen, onder wie een moeder en dochter en een tweeling. Ze vestigden het record in 2014 in Brighton.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The most people crammed in a Mini (Classic model) is 27",
         "bron_geopend": true,
         "plezier": 4,
@@ -213,7 +246,18 @@
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Je kunt je eigen auto voor je zien en toch ver naast het record zitten."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -430,8 +474,8 @@
     },
     {
       "id": "emirates-a380-paint-weight",
-      "question_en": "How much paint did Emirates use to repaint its fourth Airbus A380?",
-      "question_nl": "Hoeveel verf gebruikte Emirates om zijn vierde Airbus A380 opnieuw te schilderen?",
+      "question_en": "How many kilos of paint went on an Airbus A380 when Emirates repainted it?",
+      "question_nl": "Hoeveel kilo verf ging er op een Airbus A380 toen Emirates hem opnieuw schilderde?",
       "answer": 1100,
       "unit": "kilogram",
       "category": "luchtvaart",
@@ -448,13 +492,38 @@
         "plezier": 3,
         "opmerking": "1.100 kg staat letterlijk in de Emirates-bron (vierde A380). Plezier 3: beeld klopt, vraag wat specifiek.",
         "gekeurd_op": "2026-12-17",
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "'vierde' weg",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Vierde' weg. Het getal (1100 kilo, zeven lagen verf) komt van Emirates zelf.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: eigenlijk wel leuke vraag maar wrm vierde en ja not sre ja",
+            "labels": [
+              "foto"
+            ]
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: eigenlijk wel leuke vraag maar wrm vierde en ja not sre ja",
+          "op": "2026-12-18",
+          "stap": "fix",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel kilo verf gebruikte Emirates om zijn vierde Airbus A380 opnieuw te schilderen?",
-        "en": "How many kilograms of paint did Emirates use to repaint its fourth Airbus A380?",
-        "herschreven_op": "2026-12-17"
-      }
+        "nl": "Hoeveel verf gebruikte Emirates om zijn vierde Airbus A380 opnieuw te schilderen?",
+        "en": "How much paint did Emirates use to repaint its fourth Airbus A380?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "statue-liberty-shipping-crates",
@@ -473,14 +542,25 @@
         "oordeel": "goedgekeurd",
         "brongetal": "reduced to 350 individual pieces and packed in 214 crates",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "214 staat letterlijk op statueofliberty.org. Bekend beeld met een mooi verhaal.",
         "gekeurd_op": "2026-12-17",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "De reis van zo’n groot beeld in losse kisten roept meteen een beeld op."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {

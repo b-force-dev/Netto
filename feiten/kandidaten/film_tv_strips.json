@@ -32,9 +32,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Te bekend of te klein getal, weinig te schatten.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -229,9 +229,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -360,9 +360,9 @@
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Droge maat of specificatie, weinig plezier.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {
@@ -385,7 +385,7 @@
       "explanation_en": "No Time to Die was the twenty-fifth Eon film and Daniel Craig's fifth and final Bond film.",
       "explanation_nl": "No Time to Die was de vijfentwintigste Eon-film en Daniel Craigs vijfde en laatste Bond-film.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Eon series currently has twenty-five films, with the most recent, No Time to Die, released in September 2021",
         "bron_geopend": true,
         "plezier": 4,
@@ -404,7 +404,18 @@
           "oordeel": "afkeuren",
           "tekst": "Het getal veroudert.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel Eon-James Bond-films waren er in 2021 verschenen?",
@@ -426,7 +437,7 @@
       "explanation_en": "Elemental, released in June 2023, was Pixar's twenty-seventh feature film; the next one followed in 2024.",
       "explanation_nl": "Elemental, uitgebracht in juni 2023, was de zevenentwintigste Pixar-speelfilm; de volgende kwam in 2024.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "27 Elemental June 16, 2023",
         "bron_geopend": true,
         "plezier": 4,
@@ -445,7 +456,18 @@
           "oordeel": "afkeuren",
           "tekst": "Het getal veroudert.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel Pixar-speelfilms waren er eind 2023 verschenen?",
@@ -482,9 +504,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -502,7 +524,7 @@
       "explanation_en": "Soon after filming began, 39 temporary Hobbit Holes were built; after the first trilogy the set was largely dismantled and later rebuilt permanently.",
       "explanation_nl": "Kort voor de opnamen werden 39 tijdelijke hobbitgaten gebouwd; na de eerste trilogie werd de set grotendeels afgebroken en later permanent herbouwd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Hobbiton Movie Set that visitors experience today features 44 fully reconstructed Hobbit Holes",
         "bron_geopend": true,
         "plezier": 4,
@@ -514,7 +536,23 @@
           "reden_a": "Ik wandel in gedachten door de filmset.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -579,9 +617,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -663,7 +701,7 @@
       "explanation_en": "The first episode, An Unearthly Child, was overshadowed by news of the assassination of US President John F. Kennedy and was repeated a week later.",
       "explanation_nl": "De eerste aflevering, An Unearthly Child, werd overschaduwd door het nieuws over de moord op de Amerikaanse president John F. Kennedy en een week later herhaald.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Doctor Who is a British science fiction television series first broadcast by the BBC in 1963",
         "bron_geopend": true,
         "plezier": 4,
@@ -677,11 +715,22 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -730,7 +779,7 @@
       "explanation_en": "Tom Hanks became the first actor since Spencer Tracy to win two consecutive Academy Awards for Best Actor, after Philadelphia the year before.",
       "explanation_nl": "Tom Hanks was de eerste acteur sinds Spencer Tracy die twee jaar achter elkaar de Oscar voor beste acteur won, na Philadelphia het jaar ervoor.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "won six Academy Awards: Best Picture, Best Director, Best Actor for Hanks, Best Adapted Screenplay, Best Visual Effects, and Best Film Editing",
         "bron_geopend": true,
         "plezier": 4,
@@ -748,7 +797,18 @@
           "oordeel": "afkeuren",
           "tekst": "Te bekend of te klein getal, weinig te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

@@ -17,7 +17,7 @@
       "explanation_en": "Each pedal has three positions, letting a harpist raise a whole pitch class by a semitone or a tone.",
       "explanation_nl": "Een pedaal heeft drie standen, waarmee een harpist alle snaren van één noot een halve of hele toon kan verhogen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The seven pedals each affect the tuning of all strings of one pitch-class.",
         "bron_geopend": true,
         "plezier": 4,
@@ -36,7 +36,18 @@
           "oordeel": "afkeuren",
           "tekst": "Droge maat of specificatie, weinig plezier.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel pedalen heeft een concert harp?",
@@ -201,9 +212,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -523,7 +534,7 @@
       "explanation_en": "Every hour, twelve apostles appear in the two windows above the clock.",
       "explanation_nl": "Elk uur verschijnen twaalf apostelen in de twee vensters boven de klok.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It was built in 1410 by Mikuláš of Kadaň, and perfected at the end of the 15th century by master Hanuš of Růže.",
         "bron_geopend": true,
         "plezier": 4,
@@ -537,11 +548,22 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -797,7 +819,7 @@
       "explanation_en": "The musicians performed Tchaikovsky's Slavic March.",
       "explanation_nl": "De musici speelden Tsjaikovski's Slavische Mars.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The largest orchestra consists of 8,573 musicians and was achieved by El Sistema Nacional de Orquestas y Coros Juveniles e Infantiles de Venezuela (Venezuela), in Caracas, Venezuela, on 13 November 2021.",
         "bron_geopend": true,
         "plezier": 5,
@@ -810,7 +832,24 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Het historische record in natuurlijker taal omschreven."
+        "aanpassing": "Het historische record in natuurlijker taal omschreven.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig maakrecord: zo groot als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:37:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel musici zaten in het Guinness-recordorkest in Caracas in 2021?",

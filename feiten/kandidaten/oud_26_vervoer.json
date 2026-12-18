@@ -858,10 +858,10 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Te Nederlands onderwerp voor een internationaal spel.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Te Nederlands onderwerp voor een internationaal spel). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       },
       "explanation_nl": "Het netwerk beslaat zo’n 35.000 km aan fietspaden. (en.wikipedia.org)",
@@ -1151,7 +1151,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "1903 Wright Flyer",
         "bron_geopend": true,
         "plezier": 5,
@@ -1170,10 +1170,10 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "fantastisch",
+          "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-17",
-          "stap": "herkeur"
+          "op": "2026-12-18",
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {

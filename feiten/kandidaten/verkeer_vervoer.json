@@ -53,7 +53,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "On January 10, 1863, the line was opened using steam…; elders op de pagina: London's first 'underground'.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "De pagina bevestigt 1863. De directe Britannica-pagina geeft 403; daarom via het webarchief geopend. De aangeleverde evidence-zin staat niet letterlijk op de pagina, maar de opening in 1863 staat er wel.",
         "gekeurd_op": "2026-12-13",
         "speler": {
@@ -73,7 +73,18 @@
           "oordeel": "goed",
           "tekst": "Jaartal, maar verrassend vroeg.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {
@@ -276,10 +287,10 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
+          "op": "2026-12-18T10:48:28Z"
         }
       }
     },
@@ -385,7 +396,7 @@
       "explanation_en": "The octagonal shape was chosen so drivers can recognise a stop sign by silhouette alone.",
       "explanation_nl": "De achthoekige vorm is gekozen zodat bestuurders een stopbord aan de contour herkennen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The unique eight-sided shape of the sign allows drivers facing the back of the sign to identify that oncoming drivers have a stop sign and prevent confusion with other traffic signs.",
         "bron_geopend": true,
         "plezier": 4,
@@ -403,7 +414,18 @@
           "oordeel": "afkeuren",
           "tekst": "Te bekend of te klein getal, weinig te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -492,7 +514,7 @@
       "explanation_en": "The BHP Iron Ore train was 7.353 km long and ran in Western Australia on 21 June 2001.",
       "explanation_nl": "De BHP Iron Ore-trein was 7,353 km lang en reed op 21 juni 2001 in West-Australië.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The longest train ever was 7.353 km (4.57 miles or 24,123 ft 11.61 in) long, and consisted of 682 ore cars pushed by 8 powerful diesel-electric locomotives.",
         "bron_geopend": true,
         "plezier": 4,
@@ -516,7 +538,18 @@
           "oordeel": "goed",
           "tekst": "Sterk record.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Uit hoeveel ertswagons bestond de langste goederentrein ooit (BHP, 2001)?",
@@ -614,9 +647,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -679,9 +712,9 @@
         "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {
@@ -720,9 +753,9 @@
         "aanpassing": "De Orient Express als trein aangeduid.",
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {
@@ -864,7 +897,7 @@
       "explanation_en": "The record was set by a Dutch team in Prinsenbeek, the Netherlands.",
       "explanation_nl": "Het record werd gevestigd door een Nederlands team in Prinsenbeek.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The longest bicycle is 55.16 m (180 ft 11 in), achieved by Ivan Schalk, Joost Sweep, Jimmy Vermeeren, Sander Vissers, Bas Zuidema, Steffie van de Riet, Daan Husson, Toine Kleemans, Jasper Korving and Op De Beek Hebben We De Langste (all Netherlands) in Prinsenbeek, Netherlands, on 30 April 2024.",
         "bron_geopend": true,
         "plezier": 5,
@@ -878,18 +911,32 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "'in 2024' weggehaald",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
+          "op": "2026-12-18T10:29:21Z"
+        },
+        "aangepast_op": "2026-12-18T07:30:00Z",
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Je kunt een gewone fiets als maat nemen en komt tientallen fietsen verder."
+          "reden": "Je kunt een gewone fiets als maat nemen en komt tientallen fietsen verder.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
         },
-        "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "'In 2024' weggehaald, anders voelt de vraag snel oud.",
-          "op": "2026-12-18T07:30:00Z"
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         },
-        "aangepast_op": "2026-12-18T07:30:00Z"
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe lang was de langste fiets ter wereld in 2024?",

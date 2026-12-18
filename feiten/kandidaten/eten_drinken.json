@@ -94,7 +94,7 @@
       "explanation_en": "The Big Mac was the idea of a franchisee in Pittsburgh, not of the McDonald's head office.",
       "explanation_nl": "De Big Mac was het idee van een franchisehouder in Pittsburgh, niet van het hoofdkantoor.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It was introduced by a Greater Pittsburgh area franchisee in 1967 and expanded nationwide in 1968, and is regarded as McDonald's flagship product.",
         "bron_geopend": true,
         "plezier": 4,
@@ -108,11 +108,22 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -129,7 +140,7 @@
       "explanation_en": "They were invented by Momofuku Ando of Nissin Foods in Japan.",
       "explanation_nl": "Ze werden uitgevonden door Momofuku Ando van Nissin Foods in Japan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "They were launched in 1958 under the brand name Chikin Ramen.",
         "bron_geopend": true,
         "plezier": 4,
@@ -143,11 +154,22 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -167,7 +189,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "It was first sold in 1928, advertised as \"the greatest forward step in the baking industry since bread was wrapped\".",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Voorgesneden brood lijkt ouder dan het is; 1928 verrast.",
         "gekeurd_op": "2026-12-13",
         "speler": {
@@ -187,7 +209,18 @@
           "oordeel": "goed",
           "tekst": "Jaartal, maar wel verrassend laat. Wel hetzelfde antwoord als Mickey Mouse en penicilline (1928).",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {

@@ -270,7 +270,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The maximum score is 300",
         "bron_geopend": true,
         "plezier": 3,
@@ -288,7 +288,18 @@
           "oordeel": "afkeuren",
           "tekst": "Te bekend of te klein getal, weinig te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Twaalf strikes op rij leveren een perfecte score van 300 op. (en.wikipedia.org)",
       "explanation_en": "Twelve consecutive strikes produce a perfect score of 300. (en.wikipedia.org)"

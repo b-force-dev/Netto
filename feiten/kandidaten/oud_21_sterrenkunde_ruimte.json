@@ -75,9 +75,9 @@
         "plezier_voor_spelers": 3,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "explanation_nl": "Mars 3 maakte op 2 december 1971 de eerste zachte landing. (en.wikipedia.org)",
@@ -381,7 +381,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "29,783 km/s",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -391,7 +391,24 @@
           "reden_a": "Dat we elke seconde zo ver reizen vertel ik door.",
           "reden_b": "Dertig kilometer in één seconde vind ik duizelingwekkend."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): schoolboekfeit, weinig verrassing). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De gemiddelde baansnelheid is 29,783 km/s, afgerond 30. (nl.wikipedia.org)",
       "explanation_en": "Earth averages 29.783 km/s, which rounds to 30. (nl.wikipedia.org)"
@@ -1286,10 +1303,10 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       },
       "explanation_nl": "Joeri Gagarin vloog op 12 april 1961 om de aarde. (en.wikipedia.org)",

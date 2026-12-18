@@ -117,17 +117,17 @@
     },
     {
       "id": "lake_baikal_max_depth",
-      "question_en": "How deep is Lake Baikal at its deepest point?",
-      "question_nl": "Hoe diep is het Baikalmeer op zijn diepste punt?",
+      "question_en": "How deep is the deepest lake in the world?",
+      "question_nl": "Hoe diep is het diepste meer ter wereld?",
       "answer": 1642,
       "unit": "meter",
       "category": "dieptes",
       "why_uncertain": "Het Baikalmeer staat bekend als diep, maar de exacte diepte kennen maar weinigen.",
       "source_url": "https://www.guinnessworldrecords.com/world-records/deepest-lake",
-      "checked_on": "2026-12-14",
+      "checked_on": "2026-12-18",
       "evidence_nl": "Guinness World Records: \"Soundings taken from the lake's Central Basin revealed it to be 1,642 metres (5,387 feet) deep.\"",
-      "explanation_en": "Lake Baikal in Siberia also holds more fresh water than any other lake on Earth.",
-      "explanation_nl": "Het Baikalmeer in Siberië bevat ook meer zoet water dan enig ander meer op aarde.",
+      "explanation_en": "It is Lake Baikal in Siberia. It holds more fresh water than all the North American Great Lakes combined.",
+      "explanation_nl": "Het is het Baikalmeer in Siberië. Er zit meer zoet water in dan in alle Grote Meren van Noord-Amerika samen.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Soundings taken from the lake's Central Basin revealed it to be 1,642 metres (5,387 feet) deep.",
@@ -142,7 +142,7 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "aanpassing": "vraag naar het record",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
@@ -151,15 +151,29 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Past bij de Kaspische Zee en de Dode Zee, die je goed vond.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "tekst": "Ja, het is het diepste meer ter wereld. Nu vraagt de vraag dat; het Baikalmeer staat in de uitleg.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: is dit liek het diepste ofzo want dit zegt eigenlijk ngo niet veel",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: is dit liek het diepste ofzo want dit zegt eigenlijk ngo niet veel",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter diep is het Baikalmeer op het diepste punt?",
-        "en": "How many metres deep is Lake Baikal at its deepest point?",
-        "herschreven_op": "2026-12-17"
-      }
+        "nl": "Hoe diep is het Baikalmeer op zijn diepste punt?",
+        "en": "How deep is Lake Baikal at its deepest point?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "norwegian_trench_max_depth",

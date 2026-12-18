@@ -121,7 +121,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Rotatietijd 243 aardse dagen",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -139,12 +139,12 @@
         },
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "niet een volledige dag op venus of een dag op venus?",
-          "op": "2026-12-17",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -155,6 +155,10 @@
             "opmerking": "niet een volledige dag op venus of een dag op venus?",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "explanation_nl": "Eén draai duurt 243 aardse dagen, langer dan een Venusjaar. (nl.wikipedia.org)",
@@ -199,7 +203,13 @@
           "reden_a": "Ik tel maanlandingen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): bekend getal, dus er valt weinig te schatten). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        }
       },
       "explanation_nl": "Tijdens het Apolloprogramma liepen twaalf mensen op de maan. (science.nasa.gov)",
       "explanation_en": "Twelve people walked on the Moon during the Apollo programme. (science.nasa.gov)"
@@ -465,7 +475,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "100 kilometer boven de Aarde",
         "bron_geopend": true,
         "plezier": 4,
@@ -483,7 +493,24 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): rond, bekend getal (100 km), dus er valt weinig te schatten). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De FAI legt deze grens van de ruimte op 100 km hoogte. (nl.wikipedia.org)",
       "explanation_en": "The FAI places this boundary of space at 100 km. (nl.wikipedia.org)",

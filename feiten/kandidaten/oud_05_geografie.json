@@ -144,14 +144,14 @@
     },
     {
       "id": "oud-nr981",
-      "question_en": "How many metres high was Mont Blanc in the Alps in 2025?",
-      "question_nl": "Hoeveel meter hoog was de Mont Blanc in de Alpen in 2025?",
+      "question_en": "How high is Mont Blanc?",
+      "question_nl": "Hoe hoog is de Mont Blanc?",
       "answer": 4807,
       "unit": "meter",
       "category": "Geografie",
       "why_uncertain": "De sneeuwlaag op de top verandert van jaar tot jaar.",
       "source_url": "https://en.wikipedia.org/wiki/Mont_Blanc",
-      "checked_on": "2026-12-16",
+      "checked_on": "2026-12-18",
       "evidence_nl": "De Mont Blanc is 4808 meter hoog.",
       "herkomst": {
         "catalog_id": "text-b799bb9b1b62667e",
@@ -163,8 +163,8 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "De meting uit 2025 gaf 4.807,3 meter. (Wikipedia)",
-      "explanation_en": "The 2025 measurement was 4,807.3 metres. (Wikipedia)",
+      "explanation_nl": "Zo hoog was hij bij de meting in 2025. De top is van ijs en sneeuw, dus de hoogte verschilt elk jaar een paar meter.",
+      "explanation_en": "That was its height when measured in 2025. The summit is ice and snow, so the height changes by a few metres each year.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "In 2025 the elevation increased to 4807.3 m",
@@ -185,19 +185,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aangepast_op": "2026-12-17",
-        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "aanpassing": "jaartal weg",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Het getal veroudert.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, jaartal weg: het verschil is hooguit een paar meter.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: nee opzich wel eluke vraag en veroudert nie theel veel dus kan 2025 nietw eg",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: nee opzich wel eluke vraag en veroudert nie theel veel dus kan 2025 nietw eg",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog was de Mont Blanc in de Alpen in 2025?",
-        "en": "How high was Mont Blanc in the Alps in metres in 2025?",
-        "herschreven_op": "2026-12-17"
+        "en": "How many metres high was Mont Blanc in the Alps in 2025?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
       }
     },
     {
@@ -567,10 +579,10 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Atlas- of schoolboekfeit zonder verrassing). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       }
     },

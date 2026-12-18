@@ -56,8 +56,8 @@
     },
     {
       "id": "kanakuri-marathon-years",
-      "question_en": "How many full years did Japanese runner Shiso Kanakuri take to finish his Olympic marathon?",
-      "question_nl": "Hoeveel volle jaren deed de Japanse loper Shiso Kanakuri over zijn olympische marathon?",
+      "question_en": "How many years did the slowest Olympic marathon ever take?",
+      "question_nl": "Hoeveel jaar duurde de langzaamste olympische marathon ooit?",
       "answer": 54,
       "unit": "jaar",
       "category": "Sport",
@@ -68,17 +68,44 @@
       "explanation_en": "Kanakuri went home without telling officials in 1912. Swedish TV brought him back to finish 54 years and 249 days later.",
       "explanation_nl": "Kanakuri ging in 1912 naar huis zonder zich af te melden. Dankzij de Zweedse tv finishte hij 54 jaar en 249 dagen na de start.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "With an elapsed time of 54 years, 249 days, 5 hours, 32 minutes, 20.3 seconds",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal gezien. Duidelijke wauw: een marathon die 54 jaar duurde. Onbekende naam heeft soortwoord (Japanse loper). 'Volle jaren' is nodig omdat de bron ook 249 dagen noemt.",
         "gekeurd_op": "2026-12-17",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een marathon die meer dan een halve eeuw duurt is een verhaal op zich."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eens met jou: het grappige zit in het verhaal (loper ging in 1912 naar huis en finishte 54 jaar later), en dat past niet in een korte vraag. Zonder verhaal zegt hij niks.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "wie is dezeg ast enw at is er zo bijzonder aan idk",
+            "labels": []
+          }
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel volle jaren deed de Japanse loper Shiso Kanakuri over zijn olympische marathon?",
+        "en": "How many full years did Japanese runner Shiso Kanakuri take to finish his Olympic marathon?",
+        "herschreven_op": "2026-12-18T10:29:21Z"
       }
     },
     {
@@ -95,17 +122,37 @@
       "explanation_en": "Annie Edson Taylor went over the falls on her 63rd birthday in 1901. She claimed to be in her forties.",
       "explanation_nl": "Annie Edson Taylor ging in 1901 op haar 63e verjaardag de waterval af. Zelf zei ze dat ze in de veertig was.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "a 63-year-old schoolteacher named Annie Edson Taylor",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal gezien. Je verwacht een jonge waaghals; 63 verrast.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "De leeftijd van de lerares maakt de tocht in een ton nog verrassender."
-        }
+          "reden": "De leeftijd van de lerares maakt de tocht in een ton nog verrassender.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Obscuur stuntje van een onbekend iemand: boeit spelers niet.",
+          "op": "2026-12-18T10:35:34Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -172,17 +219,37 @@
       "explanation_en": "In Las Vegas in 2016, Gareyev won 35 of the 48 games, drew seven and lost six.",
       "explanation_nl": "In 2016 won Gareyev in Las Vegas 35 van de 48 partijen, speelde hij er zeven remise en verloor hij er zes.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "GM Timur Gareyev played 48 chess games blindfolded simultaneously; performed his simul while riding an exercise bike",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal en hometrainer gezien. Absurd beeld, je kunt er toch naar schatten. Naam heeft soortwoord (grootmeester).",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Zelfs één partij zonder bord is al lastig voor te stellen."
-        }
+          "reden": "Zelfs één partij zonder bord is al lastig voor te stellen.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekende persoon en een omslachtige vraag: geen aanknopingspunt.",
+          "op": "2026-12-18T10:29:21Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -221,18 +288,38 @@
       "explanation_en": "A storm caught Alvarenga on a fishing trip off Mexico. He washed up on Ebon Atoll after 438 days adrift.",
       "explanation_nl": "Alvarenga kwam tijdens het vissen voor de Mexicaanse kust in een storm terecht. Na 438 dagen op drift spoelde hij aan op het atol Ebon.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "He had drifted for 438 days.",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal 438 staat meermaals in de tekst (in de URL staat 436, dat is de oude kop; de tekst zelf zegt 438). Groot verhaal, verrassend lang.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Met een oceaan als afstand is het verleidelijk de tijd op zee te onderschatten."
+          "reden": "Met een oceaan als afstand is het verleidelijk de tijd op zee te onderschatten.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
         },
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekende persoon: de speler heeft geen aanknopingspunt.",
+          "op": "2026-12-18T10:29:21Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel dagen dreef visser Salvador Alvarenga in een bootje van Mexico naar de Marshalleilanden?",
@@ -286,7 +373,7 @@
         "brongetal": "The prison contained only seven inmates at the time of its storming (Wikipedia; ook 'housing only seven prisoners')",
         "bron_geopend": true,
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille",
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Bron van de aanbieder gaf 403; 'seven' gezien op Wikipedia. Grote wauw: bekend ding, mensen denken aan honderden.",
         "gekeurd_op": "2026-12-17",
         "voorgedragen": {
@@ -295,36 +382,43 @@
           "reden": "De beroemde bestorming doet een veel vollere gevangenis vermoeden."
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "Misschien tijdens de bestorming in de Franse revolutie of niet?",
-          "op": "2026-12-17",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eens, 'tijdens de bestorming' leest beter. 1789 zegt genoeg; 'Franse Revolutie' maakt de zin alleen langer.",
-          "op": "2026-12-18T07:26:51Z",
+          "tekst": "Stippellijn toegevoegd bij 'Bastille': gevangenis in Parijs, de bestorming was het begin van de Franse Revolutie.",
+          "op": "2026-12-18T10:44:20Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "Misschien tijdens de bestorming in de Franse revolutie of niet?",
-            "labels": []
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
           }
         },
         "aangepast_op": "2026-12-18T07:26:51Z",
-        "aanpassing": "'tijdens de bestorming' en korter"
+        "aanpassing": "'tijdens de bestorming' en korter",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gevangenen zaten er in de Bastille toen de Parijzenaars die in 1789 bestormden?",
         "en": "How many prisoners were inside the Bastille when Parisians stormed it in 1789?",
         "herschreven_op": "2026-12-18T07:26:51Z"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "cessna-truck-refuel-days",
-      "question_en": "How many full days did two pilots stay airborne in a small plane refuelled from a moving truck in 1958–59?",
-      "question_nl": "Hoeveel volle dagen bleven twee piloten in 1958–1959 in de lucht door bij te tanken uit een rijdende truck?",
+      "question_en": "What is the longest a plane has stayed in the air without landing, in days?",
+      "question_nl": "Hoeveel dagen bleef een vliegtuig het langst in de lucht zonder te landen?",
       "answer": 64,
       "unit": "dagen",
       "category": "Luchtvaart",
@@ -332,8 +426,8 @@
       "source_url": "https://www.aopa.org/news-and-media/all-news/2008/march/01/endurance-test-circa-1958",
       "checked_on": "2026-12-17",
       "evidence_nl": "The airplane, with its two inhabitants, was to stay aloft for 64 days, 22 hours, 19 minutes, and five seconds.",
-      "explanation_en": "The pilots lowered a hook to pick up a fuel hose from the truck. Their flight lasted 64 days, 22 hours, 19 minutes and 5 seconds.",
-      "explanation_nl": "De piloten lieten een haak zakken om de tankslang van de truck op te hijsen. Hun vlucht duurde 64 dagen, 22 uur, 19 minuten en 5 seconden.",
+      "explanation_en": "In 1958–59 two pilots kept a small Cessna above Las Vegas. They refuelled from a moving truck by lowering a hook. The flight lasted 64 days, 22 hours, 19 minutes and 5 seconds.",
+      "explanation_nl": "In 1958–1959 bleven twee piloten met een kleine Cessna boven Las Vegas. Ze tankten bij uit een rijdende truck en lieten daarvoor een haak zakken. De vlucht duurde 64 dagen, 22 uur, 19 minuten en 5 seconden.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "stay aloft for 64 days, 22 hours, 19 minutes, and five seconds",
@@ -341,11 +435,43 @@
         "plezier": 4,
         "opmerking": "Getal gezien; 'volle dagen' klopt (64 dagen en 22 uur). Rijdende tankwagen genoemd (speeding fuel truck). Verrassend lang.",
         "gekeurd_op": "2026-12-17",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Tanken uit een rijdende truck maakt een vlucht van maanden ineens voorstelbaar."
+          "reden": "Tanken uit een rijdende truck maakt een vlucht van maanden ineens voorstelbaar.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Leuk idee, gedaan: de truck staat nu alleen in de uitleg. Het is het record voor de langste vlucht zonder landen.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "volgnens mij heb je deze afgekeurd maar dit kan je heel leuk doen van hoelang bleef pioloot in de lcuht maximum  dat is echt grappig misschien niet een s weggeven dat van bij tnakne uit truck",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "aanpassing": "vraag naar het record; truck alleen in de uitleg",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel volle dagen bleven twee piloten in 1958–1959 in de lucht door bij te tanken uit een rijdende truck?",
+        "en": "How many full days did two pilots stay airborne in a small plane refuelled from a moving truck in 1958–59?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       }
     },
     {
@@ -371,8 +497,8 @@
     },
     {
       "id": "miura-everest-age-heart-surgery",
-      "question_en": "How old was Japanese climber Yuichiro Miura when he summited Everest in 2013 after four heart operations?",
-      "question_nl": "Hoe oud was de Japanse klimmer Yuichiro Miura toen hij in 2013 na vier hartoperaties de Everest beklom?",
+      "question_en": "How old was the oldest person to reach the summit of Mount Everest?",
+      "question_nl": "Hoe oud was de oudste mens die de top van de Mount Everest bereikte?",
       "answer": 80,
       "unit": "jaar",
       "category": "Bergsport",
@@ -380,8 +506,8 @@
       "source_url": "https://www.theguardian.com/world/2013/may/23/nepalese-everest-climb-oldest-record",
       "checked_on": "2026-12-17",
       "evidence_nl": "I never imagined I could make it to the top of Mount Everest at age 80.",
-      "explanation_en": "Miura was 80 when he reached the summit in 2013. He called home from the top of Everest.",
-      "explanation_nl": "Miura was 80 toen hij in 2013 de top bereikte. Vanaf de top van de Everest belde hij naar huis.",
+      "explanation_en": "Japanese climber Yuichiro Miura was 80 when he reached the summit in 2013, after four heart operations. He phoned home from the top.",
+      "explanation_nl": "De Japanse klimmer Yuichiro Miura was 80 toen hij in 2013 de top bereikte, na vier hartoperaties. Vanaf de top belde hij naar huis.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Yuichiro Miura, who has had four heart surgery operations ... at age 80",
@@ -392,9 +518,9 @@
         "aanpassing": "Nationaliteit gelijkgetrokken en de zin ingekort."
       },
       "vorige_vraag": {
-        "nl": "Hoe oud was klimmer Yuichiro Miura toen hij in 2013 na vier hartoperaties de top van de Everest bereikte?",
-        "en": "How old was Japanese climber Yuichiro Miura when he reached Everest’s summit in 2013 after four heart operations?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe oud was de Japanse klimmer Yuichiro Miura toen hij in 2013 na vier hartoperaties de Everest beklom?",
+        "en": "How old was Japanese climber Yuichiro Miura when he summited Everest in 2013 after four heart operations?",
+        "herschreven_op": "2026-12-18T10:37:45Z"
       }
     },
     {
@@ -439,13 +565,30 @@
       "explanation_en": "After losing in Sydney in January 2003, Vergeer won every singles match she played for the rest of her career – 470 in a row.",
       "explanation_nl": "Na haar nederlaag in Sydney in januari 2003 won Vergeer alle enkelpartijen die ze de rest van haar carrière speelde. Dat waren er 470 op rij.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "ending her career on a winning streak of 470 matches (Wikipedia)",
         "bron_geopend": true,
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Esther_Vergeer",
         "plezier": 3,
         "opmerking": "Bron van de aanbieder gaf een lege pagina; 470 gezien op Wikipedia. Groot getal, maar de speler kent haar niet per se: plezier 3.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Persoon die internationale spelers niet kennen; losse sportstatistiek.",
+          "op": "2026-12-18T10:37:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -515,7 +658,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "His winning bid is 6,600 British pounds",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal gezien. Wereldberoemd monument voor een belachelijk laag bedrag: grote wauw.",
         "gekeurd_op": "2026-12-17",
         "voorgedragen": {
@@ -523,13 +666,41 @@
           "op": "2026-12-17",
           "reden": "Een wereldberoemd monument ging voor een verrassend laag bedrag onder de hamer."
         },
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-18",
+          "stap": "fix",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Inhoud klopt (History.com: 6600 pond). Met een foto van Stonehenge wordt hij beter; die moet nog gezocht worden.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": [
+              "foto"
+            ]
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Voor hoeveel Britse pond kocht een advocaat in 1915 Stonehenge op een veiling?",
         "en": "How many British pounds did a lawyer pay for Stonehenge at auction in 1915?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "kagge-south-pole-solo-days",

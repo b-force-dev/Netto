@@ -81,7 +81,7 @@
       "explanation_en": "Some estimates say up to 220,000 people were really inside the Maracanã.",
       "explanation_nl": "Volgens sommige schattingen zaten er zelfs 220.000 mensen in het Maracanã.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The officially recorded crowd of 173,850 people at the Maracanã Stadium is an all-time high in terms of number of paid spectators for a football game.",
         "bron_geopend": true,
         "plezier": 5,
@@ -100,10 +100,26 @@
           "reden": "Het publiek blijkt veel groter dan in de meeste moderne voetbalstadions."
         },
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Klassiek record.",
-          "op": "2026-12-18T07:30:00Z"
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eens: boeit niet.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "maar wei boeit",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       }
     },
@@ -297,10 +313,10 @@
         },
         "plezier_voor_spelers": 4,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Losse sportstatistiek.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Losse sportstatistiek). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       }
     },
@@ -552,8 +568,8 @@
     },
     {
       "id": "wk-milla-leeftijd",
-      "question_en": "How old was footballer Roger Milla when he scored at the 1994 World Cup?",
-      "question_nl": "Hoe oud was voetballer Roger Milla toen hij scoorde op het WK van 1994?",
+      "question_en": "How old was the oldest goalscorer ever at a football World Cup?",
+      "question_nl": "Hoe oud was de oudste doelpuntenmaker ooit op een WK voetbal?",
       "answer": 42,
       "unit": "jaar",
       "category": "WK voetbal",
@@ -561,13 +577,13 @@
       "source_url": "https://en.wikipedia.org/wiki/Roger_Milla",
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"Four years later, at the age of 42, Milla broke his own record as the oldest goalscorer in World Cup history by scoring against Russia in the 1994 FIFA World Cup.\"",
-      "explanation_en": "He is the oldest World Cup goalscorer ever.",
-      "explanation_nl": "Hij is de oudste doelpuntenmaker ooit op een WK.",
+      "explanation_en": "Cameroon's Roger Milla was 42 when he scored against Russia in 1994.",
+      "explanation_nl": "Roger Milla uit Kameroen was 42 toen hij in 1994 scoorde tegen Rusland.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Four years later, at the age of 42, Milla broke his own record as the oldest goalscorer in World Cup history by scoring against Russia in the 1994 FIFA World Cup.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Record oudste WK-doelpuntenmaker staat nog steeds op Milla (gecontroleerd dec 2026).",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -577,7 +593,7 @@
           "reden_b": "Milla scoren op 42-jarige leeftijd is een heerlijk onverwacht sportmoment dat meteen een gesprek oplevert."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Milla als voetballer aangeduid en de eenheid geschrapt.",
+        "aanpassing": "vraag naar het record in plaats van naar Milla",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
@@ -586,14 +602,31 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed te schatten, mooi verhaal.",
-          "op": "2026-12-18T07:30:00Z"
+          "tekst": "Milla kent niet iedereen; nu vraagt de vraag naar het record. Boeit het je nog steeds niet: afkeuren.",
+          "op": "2026-12-18T10:44:20Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "maar wie boeit",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true,
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel jaar oud was Roger Milla toen hij scoorde op het WK van 1994?",
-        "en": "How many years old was Roger Milla when he scored at the 1994 World Cup?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe oud was voetballer Roger Milla toen hij scoorde op het WK van 1994?",
+        "en": "How old was footballer Roger Milla when he scored at the 1994 World Cup?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       }
     },
     {
@@ -699,7 +732,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Fastest goal: 11 seconds – Hakan Şükür, for Turkey v South Korea, 2002",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Record na het WK van 2026 nog steeds 11 seconden (snelste in 2026: 64 seconden); gecontroleerd.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -720,7 +753,18 @@
           "oordeel": "goed",
           "tekst": "Kort en verrassend.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel seconden duurde het snelste doelpunt in de WK-geschiedenis?",

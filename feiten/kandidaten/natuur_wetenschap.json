@@ -639,7 +639,7 @@
       "explanation_en": "A 2015 survey measured 20,310 feet, which is 6,190 metres; the 1952 figure was 6,194 metres.",
       "explanation_nl": "Een meting uit 2015 kwam op 20.310 voet, dat is 6.190 meter; in 1952 was het 6.194 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "20,310 ft (6,190 m)",
         "bron_geopend": true,
         "plezier": 4,
@@ -656,7 +656,24 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): atlasfeit over een minder bekende berg). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is Denali, de hoogste berg van Noord-Amerika?",
@@ -732,9 +749,9 @@
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {
@@ -877,10 +894,10 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
+          "op": "2026-12-18T10:48:28Z"
         }
       },
       "vorige_vraag": {
@@ -915,9 +932,9 @@
         "plezier_voor_spelers": 2,
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -987,8 +1004,8 @@
     },
     {
       "id": "wind_gust",
-      "question_en": "How fast was the strongest wind gust ever recorded outside a tornado?",
-      "question_nl": "Hoe snel was de sterkste windstoot ooit gemeten buiten een tornado?",
+      "question_en": "What was the strongest wind gust ever recorded by an anemometer?",
+      "question_nl": "Wat was de hardste windstoot ooit op een windmeter?",
       "answer": 408,
       "unit": "kilometer per uur",
       "category": "weer",
@@ -1015,23 +1032,36 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 5,
-        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "aanpassing": "korter; 'buiten een tornado' wordt 'op een windmeter'",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Een storm op het weerbericht geeft houvast voor de extreme snelheid."
         },
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Klopt (Barrow Island, 1996). Er staat nog geen bronzin bij.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Niet goed te fixen: er is al een vraag over de sterkste tornado (486 km/u), en het verschil 'met of zonder tornado' snapt niemand.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "nu is het ook random hoe kunenn we dit fixen of kand at niet",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "nu is het ook random hoe kunenn we dit fixen of kand at niet",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T10:44:20Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel kilometer per uur was de sterkste windstoot ooit gemeten buiten een tornado?",
-        "en": "How many kilometers per hour was the strongest wind gust ever measured outside a tornado?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe snel was de sterkste windstoot ooit gemeten buiten een tornado?",
+        "en": "How fast was the strongest wind gust ever recorded outside a tornado?",
+        "herschreven_op": "2026-12-18T10:44:20Z"
       }
     },
     {
@@ -1153,11 +1183,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "is het duidelijken hoe het meten hier werkt?",
-          "op": "2026-12-17",
-          "stap": "fix"
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1396,7 +1426,7 @@
       "explanation_en": "A chinook wind raised the temperature from −4 °F to 45 °F: 49 °F, or 27 °C, in two minutes.",
       "explanation_nl": "Een warme valwind bracht de temperatuur van −20 naar 7 graden Celsius: 27 graden in twee minuten.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The 49 °F or 27 °C rise in two minutes",
         "bron_geopend": true,
         "plezier": 5,
@@ -1414,17 +1444,31 @@
         },
         "plezier_voor_spelers": 5,
         "aanpassing": "Spearfish als Amerikaanse stad aangeduid en de eenheid weggelaten.",
-        "voorgedragen": {
+        "voorgedragen": null,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekende stad en een weerfeitje waar spelers niets mee hebben.",
+          "op": "2026-12-18T10:35:34Z"
+        },
+        "voorgedragen_ingetrokken": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Een temperatuurstijging van een heel seizoen in twee minuten verrast."
+          "reden": "Een temperatuurstijging van een heel seizoen in twee minuten verrast.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
         },
-        "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Heel verrassend. Klopt: van -20 naar 7 graden.",
-          "op": "2026-12-18T07:30:00Z"
-        }
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel graden steeg de temperatuur in twee minuten in Spearfish in 1943?",
@@ -1852,15 +1896,15 @@
       "id": "hubble_altitude",
       "question_en": "How many kilometers above Earth does the Hubble Space Telescope orbit?",
       "question_nl": "Hoeveel kilometer boven de aarde vliegt de Hubble-ruimtetelescoop?",
-      "answer": 540,
+      "answer": 480,
       "unit": "kilometer",
       "category": "ruimte",
-      "why_uncertain": "Ongeveer 540 kilometer; de baan verandert licht.",
-      "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
-      "checked_on": "2026-12-12",
+      "why_uncertain": "Hubble zakt langzaam: bij de lancering in 1990 vloog hij nog op zo'n 610 kilometer.",
+      "source_url": "https://hst-docs.stsci.edu/hstos",
+      "checked_on": "2026-12-18",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "approximately 540 kilometers",
+        "brongetal": "480 km (STScI, 2026)",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal staat letterlijk op de pagina.",
@@ -1896,7 +1940,10 @@
           "reden_b": ""
         }
       },
-      "uitleg_of_foto": true
+      "uitleg_of_foto": true,
+      "evidence_nl": "STScI (HST Overview and Status): Hubble werkt nu op een hoogte van 480 km.",
+      "explanation_nl": "Hubble zakt elk jaar een stukje. Bij de lancering in 1990 vloog hij nog op zo'n 610 kilometer.",
+      "explanation_en": "Hubble sinks a little every year. When it was launched in 1990, it flew at about 610 kilometres."
     },
     {
       "id": "gps_altitude",
@@ -2069,9 +2116,9 @@
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
           "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Droge maat of specificatie, weinig plezier.",
-          "op": "2026-12-18T07:52:02Z"
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {
@@ -2125,10 +2172,10 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De hoogte expliciet gemaakt en de eenheid weggelaten.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       },
       "vorige_vraag": {
@@ -2277,11 +2324,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-17",
-          "stap": "fix"
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -2393,10 +2440,10 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       },
       "vorige_vraag": {
@@ -2431,10 +2478,10 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De vakterm voor verdamping in het Engels vereenvoudigd.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Onbekend onderwerp, geen houvast om te schatten). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       },
       "vorige_vraag": {
@@ -2507,7 +2554,7 @@
       "explanation_en": "The summit on the border of Chile and Argentina reaches 6,893 metres; other measurements give 6,879 or 6,887 metres.",
       "explanation_nl": "De top op de grens van Chili en Argentinië is 6.893 meter hoog; andere metingen komen op 6.879 of 6.887 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "6,893 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -2530,7 +2577,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is Ojos del Salado, de hoogste vulkaan ter wereld?",

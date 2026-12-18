@@ -208,10 +208,10 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Droge maat of specificatie, weinig plezier.",
-          "op": "2026-12-18T07:52:02Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eerder afgekeurd (Droge maat of specificatie, weinig plezier). Dat was te streng: prima vraag.",
+          "op": "2026-12-18T10:49:45Z"
         }
       },
       "vorige_vraag": {
@@ -543,7 +543,7 @@
       "explanation_en": "Conté's process mixed graphite and clay before baking the core.",
       "explanation_nl": "Conté mengde grafiet met klei en bakte het mengsel voordat het potlood ontstond.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "British Library: \"The modern pencil was invented in 1795 by Nicholas-Jacques Conte, a scientist serving in the army of Napoleon Bonaparte.\"",
         "bron_geopend": true,
         "plezier": 4,
@@ -569,7 +569,18 @@
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
         },
-        "twijfel": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel."
+        "twijfel": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
