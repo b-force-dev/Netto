@@ -37,8 +37,8 @@
     },
     {
       "id": "oud-nr643",
-      "question_en": "What is the upper end of the normal weight range for an adult male red kangaroo?",
-      "question_nl": "Wat is de bovengrens van het normale gewicht van een volwassen mannetje van de rode reuzenkangoeroe?",
+      "question_en": "How heavy can a male red kangaroo get?",
+      "question_nl": "Hoe zwaar kan een mannetje van de rode reuzenkangoeroe worden?",
       "answer": 90,
       "unit": "kilogram",
       "category": "Dieren",
@@ -75,20 +75,33 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De bovengrens in beide talen expliciet gemaakt.",
+        "aanpassing": "'bovengrens van het normale gewicht' weg",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zonder 'bovengrens'. Het klopt: grote mannetjes worden 90 kilo (Wikipedia: 55 tot 90 kg).",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "kan je anders formuleren? opzich wel leuke vraag maar ja klopt het dan wel en bovengrens is ook zo gek",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "kan je anders formuleren? opzich wel leuke vraag maar ja klopt het dan wel en bovengrens is ook zo gek",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
       "explanation_nl": "Voor mannetjes ligt het gebruikelijke bereik tussen 55 en 90 kg. (en.wikipedia.org)",
       "explanation_en": "Males typically weigh 55 to 90 kg. (en.wikipedia.org)",
       "vorige_vraag": {
-        "nl": "Hoeveel kilogram weegt een zwaar volwassen mannetje van de rode reuzenkangoeroe doorgaans?",
-        "en": "How many kilograms can an adult male red kangaroo weigh at the top of its typical range?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Wat is de bovengrens van het normale gewicht van een volwassen mannetje van de rode reuzenkangoeroe?",
+        "en": "What is the upper end of the normal weight range for an adult male red kangaroo?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
       }
     },
     {
@@ -668,8 +681,8 @@
     },
     {
       "id": "oud-nr7",
-      "question_en": "What is the upper end of the normal weight range for a king penguin?",
-      "question_nl": "Wat is de bovengrens van het normale gewicht van een koningspinguïn?",
+      "question_en": "How heavy can a king penguin get?",
+      "question_nl": "Hoe zwaar kan een koningspinguïn worden?",
       "answer": 18,
       "unit": "kilogram",
       "category": "Dieren",
@@ -707,21 +720,34 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De bovengrens korter en directer omschreven.",
+        "aanpassing": "'bovengrens van het normale gewicht' weg",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zonder 'bovengrens'.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wel leuke vrag hoe doen we hem want bovengrens is ook ziets",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "wel leuke vrag hoe doen we hem want bovengrens is ook ziets",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
       "uitleg_of_foto": true,
       "explanation_nl": "Het normale bereik is 9,3 tot 18 kg. Vóór de rui kan het gewicht hoger zijn. (en.wikipedia.org)",
       "explanation_en": "The usual range is 9.3 to 18 kg. Weight can rise before moulting. (en.wikipedia.org)",
       "vorige_vraag": {
-        "nl": "Hoeveel kilogram weegt een koningspinguïn aan de bovenkant van zijn normale gewichtsbereik?",
-        "en": "How many kilograms does a king penguin weigh at the upper end of its normal weight range?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Wat is de bovengrens van het normale gewicht van een koningspinguïn?",
+        "en": "What is the upper end of the normal weight range for a king penguin?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
       }
     },
     {

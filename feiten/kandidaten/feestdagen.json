@@ -308,10 +308,10 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "Het oudejaarsritueel in beide talen omschreven.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {
@@ -575,7 +575,7 @@
       "explanation_en": "The melody comes from 'Good Morning to All' by the Hill sisters; a US court only declared the song public domain in 2016.",
       "explanation_nl": "De melodie komt van 'Good Morning to All' van de zusjes Hill; pas in 2016 verklaarde een Amerikaanse rechtbank het liedje publiek domein.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The combination of melody and lyrics in Happy Birthday to You first appeared in print in 1912.",
         "bron_geopend": true,
         "plezier": 4,
@@ -593,7 +593,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

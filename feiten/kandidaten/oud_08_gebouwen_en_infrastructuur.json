@@ -472,7 +472,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
           "op": "2026-12-18T10:48:28Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Wat is de hoogte van de Eiffeltoren in meters (met antenne)?",

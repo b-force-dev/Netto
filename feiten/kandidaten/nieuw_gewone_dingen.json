@@ -18,7 +18,7 @@
       "explanation_en": "Finley the golden retriever was already carrying four balls at a time when he was two.",
       "explanation_nl": "Golden retriever Finley liep op zijn tweede al met vier ballen tegelijk in zijn bek.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "6 tennis balls at one time",
         "bron_geopend": true,
         "plezier": 3,
@@ -29,7 +29,18 @@
           "oordeel": "afkeuren",
           "tekst": "Stuntrecord van een onbekend iemand: geen aanknopingspunt, boeit spelers niet.",
           "op": "2026-12-18T10:37:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -144,7 +155,7 @@
       "explanation_en": "Ted Hastings started with size M and went all the way up to 20X.",
       "explanation_nl": "Ted Hastings droeg shirts van maat M tot en met maat 20X.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The most t-shirts worn at once is 260",
         "bron_geopend": true,
         "plezier": 4,
@@ -163,7 +174,18 @@
           "oordeel": "afkeuren",
           "tekst": "Record van een onbekend iemand: geen aanknopingspunt, het getal hangt af van hoe ver één persoon wilde gaan.",
           "op": "2026-12-18T10:28:03Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -258,9 +280,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -420,7 +442,7 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {

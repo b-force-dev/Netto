@@ -81,7 +81,7 @@
       "explanation_en": "Some estimates say up to 220,000 people were really inside the Maracanã.",
       "explanation_nl": "Volgens sommige schattingen zaten er zelfs 220.000 mensen in het Maracanã.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The officially recorded crowd of 173,850 people at the Maracanã Stadium is an all-time high in terms of number of paid spectators for a football game.",
         "bron_geopend": true,
         "plezier": 5,
@@ -111,12 +111,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "maar wei boeit",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       }
     },
     {
@@ -579,7 +583,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Four years later, at the age of 42, Milla broke his own record as the oldest goalscorer in World Cup history by scoring against Russia in the 1994 FIFA World Cup.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Record oudste WK-doelpuntenmaker staat nog steeds op Milla (gecontroleerd dec 2026).",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -607,13 +611,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "maar wie boeit",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T10:44:20Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe oud was voetballer Roger Milla toen hij scoorde op het WK van 1994?",

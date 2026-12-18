@@ -910,7 +910,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
           "op": "2026-12-18T10:48:28Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Mandela kwam op 11 februari 1990 vrij. (en.wikipedia.org)",
       "explanation_en": "Mandela was released on 11 February 1990. (en.wikipedia.org)"

@@ -760,7 +760,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "up to 150 years old",
         "bron_geopend": true,
         "plezier": 4,
@@ -783,7 +783,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Smithsonian’s National Zoo noemt voor de Aldabra-reuzenschildpad een leeftijd tot 150 jaar. (nationalzoo.si.edu)",
       "explanation_en": "Smithsonian’s National Zoo gives a lifespan of up to 150 years for the Aldabra giant tortoise. (nationalzoo.si.edu)",

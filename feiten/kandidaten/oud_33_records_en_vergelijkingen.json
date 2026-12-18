@@ -25,7 +25,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "1,164.2 kg",
         "bron_geopend": true,
         "plezier": 5,
@@ -57,7 +57,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
           "op": "2026-12-18T10:29:21Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "De Duitse hamburger woog 1.164,2 kilogram, meer dan een ton. (Guinness World Records)",
       "explanation_en": "The German hamburger weighed 1,164.2 kg, more than a metric tonne. (Guinness World Records)"
@@ -173,7 +184,7 @@
         "oude_waarschuwing": "was 8000, grof afgerond terwijl de bron het exacte getal geeft"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "8,957 participants",
         "bron_geopend": true,
         "plezier": 4,
@@ -197,7 +208,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig maakrecord: zo groot als de makers wilden, niets om op te schatten.",
           "op": "2026-12-18T10:37:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "In Lexington deden 8.957 mensen mee aan het waterballonnengevecht. (Guinness World Records)",
       "explanation_en": "In Lexington, 8,957 people joined the water balloon fight. (Guinness World Records)"
@@ -336,7 +358,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "215.16 cm",
         "bron_geopend": true,
         "plezier": 4,
@@ -360,7 +382,18 @@
           "oordeel": "afkeuren",
           "tekst": "Het getal veroudert.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Rumeysa Gelgi mat in 2021 precies 215,16 centimeter. (Guinness World Records)",
       "explanation_en": "Rumeysa Gelgi measured 215.16 cm in 2021. (Guinness World Records)"
@@ -389,7 +422,7 @@
         "oude_waarschuwing": "was 26000, grof afgerond terwijl de bron het exacte getal geeft"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "26.09 tonne(s)/metric ton(s)",
         "bron_geopend": true,
         "plezier": 5,
@@ -422,7 +455,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig record: de kaas is zo zwaar als de makers wilden, niets om op te schatten.",
           "op": "2026-12-18T10:27:47Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "De cheddar uit Granby woog 26,09 ton, dus 26.090 kilogram. (Guinness World Records)",
       "explanation_en": "The Granby cheddar weighed 26.09 metric tonnes, or 26,090 kilograms. (Guinness World Records)",
@@ -500,7 +544,7 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "5,792.50 kg",
         "bron_geopend": true,
         "plezier": 5,
@@ -524,7 +568,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig maakrecord: zo groot als de makers wilden, niets om op te schatten.",
           "op": "2026-12-18T10:37:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "De reep van Thorntons woog 5.792,50 kilogram en was vier bij vier meter groot. (Guinness World Records)",
       "explanation_en": "The Thorntons bar weighed 5,792.50 kg and measured four metres on each side. (Guinness World Records)"
@@ -921,7 +976,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "203 minutes",
         "bron_geopend": true,
         "plezier": 4,
@@ -940,7 +995,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "De wedstrijd duurde 203 minuten, meer dan drie uur. (Wikipedia)",
       "explanation_en": "The match lasted 203 minutes, more than three hours. (Wikipedia)",
@@ -1113,7 +1179,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "21.16 m",
         "bron_geopend": true,
         "plezier": 5,
@@ -1137,7 +1203,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig maakrecord: zo groot als de makers wilden, niets om op te schatten.",
           "op": "2026-12-18T10:37:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Het zandkasteel in het Deense Blokhus was 21,16 meter hoog. (Guinness World Records)",
       "explanation_en": "The sandcastle in Blokhus, Denmark, stood 21.16 metres tall. (Guinness World Records)"

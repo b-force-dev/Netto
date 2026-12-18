@@ -330,15 +330,15 @@
     },
     {
       "id": "oud-nr369",
-      "question_en": "How many restaurants did McDonald’s have worldwide at the end of 2024?",
-      "question_nl": "Hoeveel restaurants had McDonald’s wereldwijd eind 2024?",
-      "answer": 43477,
+      "question_en": "How many McDonald's restaurants are there in the world?",
+      "question_nl": "Hoeveel McDonald's-restaurants zijn er in de wereld?",
+      "answer": 45356,
       "unit": "restaurants",
       "category": "Gemengd",
       "why_uncertain": "Het aantal vestigingen groeit ieder jaar.",
-      "source_url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202024.pdf",
-      "checked_on": "2026-12-16",
-      "evidence_nl": "McDonald’s telde eind 2024 wereldwijd 43.477 restaurants.",
+      "source_url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "McDonald’s Restaurants by Market 2025: totaal 45.356.",
       "herkomst": {
         "catalog_id": "text-babd8a365b930319",
         "plekken": [
@@ -349,7 +349,7 @@
       },
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
-        "brongetal": "Total 43,477",
+        "brongetal": "45356",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Jaar en merknaam in vertaling hersteld.",
@@ -368,14 +368,34 @@
         },
         "plezier_voor_spelers": 4,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Het getal veroudert.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Bijgewerkt naar eind 2025: 45.356 (McDonald's jaaroverzicht). Jaartal uit de vraag, in de uitleg. Gemarkeerd als 'veroudert'.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "kan je updaten? wel leuk getal",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "kan je updaten? wel leuk getal",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "aanpassing": "bijgewerkt naar eind 2025, jaartal uit de vraag"
       },
-      "explanation_nl": "McDonald’s telde eind 2024 wereldwijd 43.477 restaurants. (Bron: corporate.mcdonalds.com.)",
-      "explanation_en": "McDonald’s had 43,477 restaurants worldwide at the end of 2024. (Source: corporate.mcdonalds.com.)"
+      "explanation_nl": "Zoveel waren het er eind 2025. Bijna 14.000 daarvan staan in de Verenigde Staten.",
+      "explanation_en": "That was the number at the end of 2025. Almost 14,000 of them are in the United States.",
+      "vorige_vraag": {
+        "nl": "Hoeveel restaurants had McDonald’s wereldwijd eind 2024?",
+        "en": "How many restaurants did McDonald’s have worldwide at the end of 2024?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
+      },
+      "veroudert": true
     },
     {
       "id": "oud-nr1228",

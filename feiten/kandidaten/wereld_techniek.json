@@ -355,7 +355,7 @@
       "explanation_en": "The sparkle comes from 20,000 flashing bulbs, first switched on for the millennium celebrations; they flash for five minutes every hour on the hour.",
       "explanation_nl": "Het fonkelen komt van 20.000 flitslampen, voor het eerst aangezet bij de millenniumviering; ze flitsen elk heel uur vijf minuten.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "20,000 flashing bulbs gave the tower a sparkly appearance for five minutes every hour on the hour",
         "bron_geopend": true,
         "plezier": 4,
@@ -390,12 +390,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "ja im not sure",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       }
     },
     {
@@ -909,10 +913,10 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Onbekend onderwerp, geen houvast om te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -2171,7 +2175,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 40 mm.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "a sphere having a mass of 2.7 grams and a diameter of 40 millimetres",
         "bron_geopend": true,
         "plezier": 4,
@@ -2190,7 +2194,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Droge maat of specificatie, weinig plezier). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Wat is de diameter van een standaard tafeltennisbal, in millimeter?",

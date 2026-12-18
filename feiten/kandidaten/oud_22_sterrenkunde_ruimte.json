@@ -475,7 +475,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "100 kilometer boven de Aarde",
         "bron_geopend": true,
         "plezier": 4,
@@ -499,7 +499,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): rond, bekend getal (100 km), dus er valt weinig te schatten). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De FAI legt deze grens van de ruimte op 100 km hoogte. (nl.wikipedia.org)",
       "explanation_en": "The FAI places this boundary of space at 100 km. (nl.wikipedia.org)",

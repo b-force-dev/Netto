@@ -83,9 +83,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -646,10 +646,10 @@
         },
         "plezier_voor_spelers": 5,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Losse sportstatistiek). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -1154,7 +1154,7 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -1335,17 +1335,17 @@
     },
     {
       "id": "huajiang-height",
-      "question_en": "How high above the gorge is the deck of the world's highest bridge?",
-      "question_nl": "Hoe hoog boven de kloof ligt het brugdek van de hoogste brug ter wereld?",
+      "question_en": "How high above the ground is the world's highest bridge?",
+      "question_nl": "Hoe hoog boven de grond ligt de hoogste brug ter wereld?",
       "answer": 625,
       "unit": "m",
       "category": "Bouwwerken",
       "why_uncertain": "De brug is de hoogste ter wereld; hoe diep de kloof eronder is, kun je alleen schatten.",
       "source_url": "https://en.wikipedia.org/wiki/Huajiang_Grand_Canyon_Bridge",
-      "checked_on": "2026-12-12",
+      "checked_on": "2026-12-18",
       "evidence_nl": "Wikipedia: \"is the world's highest bridge, measuring 625 metres (2,051 ft) from the bridge deck to the bottom of the gorge.\"",
-      "explanation_en": "It is the Huajiang Grand Canyon Bridge in China, which opened on 28 September 2025.",
-      "explanation_nl": "Het is de Huajiang-kloofbrug in China, die op 28 september 2025 openging.",
+      "explanation_en": "It is the Huajiang Grand Canyon Bridge in China, which opened in 2025. Its deck is 625 metres above the bottom of the gorge.",
+      "explanation_nl": "Het is de Huajiang-kloofbrug in China, die in 2025 openging. Het brugdek ligt 625 meter boven de bodem van de kloof.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "is the world's highest bridge, measuring 625 metres (2,051 ft) from the bridge deck to the bottom of the gorge.",
@@ -1355,19 +1355,26 @@
         "gekeurd_op": "2026-12-13",
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "",
-          "op": "2026-12-17",
-          "stap": "klaar",
+          "opmerking": "🤔 twijfel: nu staat er boven de koof terwijl niet duidelijk wat de kloof is yk",
+          "op": "2026-12-18",
+          "stap": "fix",
           "labels": [
             "foto"
           ]
         },
-        "definitief": true,
+        "definitief": false,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Op jouw verzoek herschreven: de vraag gaat nu over het record, de naam staat in de uitleg.",
-          "op": "2026-12-18T10:45:17Z"
+          "tekst": "Eens, 'kloof' zei niks. Nu gewoon 'boven de grond'; de brug hangt over een kloof van 625 meter diep.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: nu staat er boven de koof terwijl niet duidelijk wat de kloof is yk",
+            "labels": [
+              "foto"
+            ]
+          }
         },
         "speler": {
           "a": 4,
@@ -1379,12 +1386,13 @@
           "oordeel": "goedgekeurd",
           "plezier": 5
         },
-        "aangepast_op": "2026-12-18T10:45:17Z"
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "aanpassing": "'boven de kloof' wordt 'boven de grond'"
       },
       "vorige_vraag": {
-        "nl": "Hoe hoog is het brugdek van de Huajiang-kloofbrug boven de kloofbodem?",
-        "en": "How high is the Huajiang Canyon Bridge deck above the gorge floor?",
-        "herschreven_op": "2026-12-18T10:45:17Z"
+        "nl": "Hoe hoog boven de kloof ligt het brugdek van de hoogste brug ter wereld?",
+        "en": "How high above the gorge is the deck of the world's highest bridge?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
       },
       "vorige_vraag_2": {
         "en": "How many metres above the bottom of the gorge is the deck of the Huajiang Canyon Bridge in China, which opened in 2025?",
@@ -1749,7 +1757,7 @@
       "explanation_en": "It was 'America', a working toilet made of 18-carat gold by the Italian artist Maurizio Cattelan.",
       "explanation_nl": "Het was 'America', een werkende wc van 18 karaat goud, gemaakt door de Italiaanse kunstenaar Maurizio Cattelan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "America (2016), an 18-karat-gold, functioning toilet by Maurizio Cattelan, which sold for $12.1 million.",
         "bron_geopend": true,
         "plezier": 5,
@@ -1780,13 +1788,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "maar like misschien ja grappig met foto maar doe dan nog korter dnek ik toch",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T10:44:20Z"
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Voor hoeveel werd het gouden toilet ‘America’ van kunstenaar Maurizio Cattelan in 2025 verkocht?",

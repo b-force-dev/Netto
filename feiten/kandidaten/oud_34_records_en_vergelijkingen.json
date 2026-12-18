@@ -24,7 +24,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "453 piercings",
         "bron_geopend": true,
         "plezier": 4,
@@ -49,7 +49,18 @@
           "oordeel": "afkeuren",
           "tekst": "Stuntrecord van een onbekend iemand: geen aanknopingspunt, boeit spelers niet.",
           "op": "2026-12-18T10:37:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Bij Rolf Buchholz werden 453 piercings geteld, waarvan 158 rond zijn lippen. (Guinness World Records)",
       "explanation_en": "Rolf Buchholz had 453 piercings, including 158 around his lips. (Guinness World Records)"
@@ -478,7 +489,7 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "5,335,200 LEGO® bricks",
         "bron_geopend": true,
         "plezier": 5,
@@ -511,15 +522,26 @@
           "reden": "Met een eigen bouwset als vergelijking verrast het aantal steentjes.",
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Voor de levensgrote X-wing waren 5.335.200 LEGO-steentjes nodig. (Guinness World Records)",
       "explanation_en": "The life-size X-wing took 5,335,200 LEGO bricks to build. (Guinness World Records)"
     },
     {
       "id": "oud-nr443",
-      "question_en": "How long was the longest dog ever, from nose to tail?",
-      "question_nl": "Hoe lang was de langste hond ooit, van neus tot staart?",
+      "question_en": "How long was the longest dog ever?",
+      "question_nl": "Hoe lang was de langste hond ooit?",
       "answer": 250,
       "unit": "centimeter",
       "category": "Records en vergelijkingen",
@@ -558,15 +580,15 @@
           "reden_b": "Een hond van twee?nhalve meter vergeet ik niet."
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "vraag naar het record in plaats van naar Zorba",
+        "aanpassing": "'van neus tot staart' weg",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eens, de naam zei niks. Zorba is de langste hond ooit gemeten; nu vraagt de vraag naar het record.",
-          "op": "2026-12-18T10:44:20Z",
+          "tekst": "Eens, 'van neus tot staart' weg.",
+          "op": "2026-12-18T11:07:04Z",
           "voor": {
             "oordeel": "goed",
-            "opmerking": "🤔 twijfel: was dit bijzonder van wrm is dit een vraag?",
+            "opmerking": "wrm van neus tot staart is toch logisch of is staart ja hoe is staart maar ja",
             "labels": []
           }
         },
@@ -576,19 +598,19 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: was dit bijzonder van wrm is dit een vraag?",
+          "opmerking": "wrm van neus tot staart is toch logisch of is staart ja hoe is staart maar ja",
           "op": "2026-12-18",
           "stap": "fix"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T10:44:20Z"
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
       "explanation_nl": "Het was Zorba, een Engelse mastiff. Hij was 2,5 meter lang, oftewel 250 centimeter.",
       "explanation_en": "It was Zorba, an English Mastiff. He measured 2.5 metres, or 250 centimetres.",
       "vorige_vraag": {
-        "nl": "Hoe lang was de hond Zorba, een Engelse mastiff, van neus tot staart?",
-        "en": "How long was Zorba, an English Mastiff dog, from nose to tail?",
-        "herschreven_op": "2026-12-18T10:44:20Z"
+        "nl": "Hoe lang was de langste hond ooit, van neus tot staart?",
+        "en": "How long was the longest dog ever, from nose to tail?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
       }
     },
     {
@@ -705,7 +727,7 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       },
@@ -775,7 +797,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "668.6 kg",
         "bron_geopend": true,
         "plezier": 4,
@@ -813,10 +835,10 @@
           "plezier": 5
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       },
@@ -966,7 +988,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "203.80 m",
         "bron_geopend": true,
         "plezier": 5,
@@ -999,7 +1021,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
           "op": "2026-12-18T10:29:21Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "De hotdog uit Paraguay was 203,80 meter lang, afgerond 204 meter. (Guinness World Records)",
       "explanation_en": "The Paraguayan hot dog measured 203.80 metres, which rounds to 204 metres. (Guinness World Records)"

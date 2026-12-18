@@ -590,7 +590,7 @@
       "explanation_en": "Brian May, Freddie Mercury and Roger Taylor sang their parts over and over; the result was 180 separate overdubs layered on top of each other.",
       "explanation_nl": "Brian May, Freddie Mercury en Roger Taylor zongen hun partijen steeds opnieuw in; zo ontstonden 180 losse opnames (overdubs) die over elkaar zijn gelegd.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "in some sections featured 180 overdubs; The choir effect was created by having May, Mercury, and Taylor repeatedly sing their vocal parts, resulting in 180 separate overdubs",
         "bron_geopend": true,
         "plezier": 5,
@@ -628,13 +628,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "geen idee wat dit is",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T10:44:20Z"
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel zangopnames legde Queen over elkaar in Bohemian Rhapsody?",
@@ -1023,7 +1027,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'Over nearly 50 years, Schulz drew 17,897 published Peanuts strips.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Over nearly 50 years, Schulz drew 17,897 published Peanuts strips",
         "bron_geopend": true,
         "plezier": 4,
@@ -1053,14 +1057,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "ja maar niemand kent deze gast toch?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "aangepast_op": "2026-12-18T10:44:20Z",
-        "aanpassing": "Schulz weg, Snoopy erin"
+        "aanpassing": "Schulz weg, Snoopy erin",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel Peanuts-stripjes tekende Charles M. Schulz tussen 1950 en 2000?",
@@ -1477,7 +1485,7 @@
       "explanation_en": "Besides 11,095 volumes the work had 22,937 manuscript rolls and used 370 million Chinese characters.",
       "explanation_nl": "Naast 11.095 delen telde het werk 22.937 handschriftrollen en gebruikte het 370 miljoen Chinese tekens.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It comprised 22,937 manuscript rolls in 11,095 volumes",
         "bron_geopend": true,
         "plezier": 4,
@@ -1496,7 +1504,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Uit hoeveel delen bestond de handgeschreven Yongle-encyclopedie?",
@@ -1645,7 +1664,7 @@
       "explanation_en": "The atlas is 1.75 metres tall and 1.9 metres wide when open; the British Library needed six people to carry it.",
       "explanation_nl": "De atlas is 1,75 meter hoog en 1,9 meter breed als hij openligt; de British Library had zes mensen nodig om hem te dragen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "it is 1.75 metres (5 ft 9 in) tall by 1.9 metres (6 ft 3 in) wide when open",
         "bron_geopend": true,
         "plezier": 4,
@@ -1664,7 +1683,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe hoog is de Klencke Atlas in cm?",
@@ -1694,7 +1724,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The 65-metre-long (213 ft) main chamber of the Old Library, the Long Room ... houses 200,000 of the Library's oldest books.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "houses 200,000 of the Library's oldest books",
         "bron_geopend": true,
         "plezier": 4,
@@ -1713,7 +1743,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel van de oudste boeken van Trinity College Dublin staan in de Long Room?",
@@ -1849,7 +1890,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "an initial print run of 500 copies in hardback, three hundred of which were distributed to libraries",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina. Voor fans een bekend weetje, voor de rest een grote verrassing.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -1876,14 +1917,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "wat bedeole j hiermee",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T10:44:20Z",
-        "aanpassing": "'oplage' uitgelegd"
+        "aanpassing": "'oplage' uitgelegd",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe groot was de eerste oplage van Harry Potter and the Philosopher's Stone?",
@@ -1961,10 +2006,10 @@
         },
         "plezier_voor_spelers": 2,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Te bekend of te klein getal, weinig te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },

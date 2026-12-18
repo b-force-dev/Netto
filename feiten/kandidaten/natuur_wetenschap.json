@@ -639,7 +639,7 @@
       "explanation_en": "A 2015 survey measured 20,310 feet, which is 6,190 metres; the 1952 figure was 6,194 metres.",
       "explanation_nl": "Een meting uit 2015 kwam op 20.310 voet, dat is 6.190 meter; in 1952 was het 6.194 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "20,310 ft (6,190 m)",
         "bron_geopend": true,
         "plezier": 4,
@@ -662,7 +662,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): atlasfeit over een minder bekende berg). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is Denali, de hoogste berg van Noord-Amerika?",
@@ -737,10 +748,10 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Atlas- of schoolboekfeit zonder verrassing). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {
@@ -920,10 +931,10 @@
         },
         "plezier_voor_spelers": 2,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Atlas- of schoolboekfeit zonder verrassing). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -1028,26 +1039,21 @@
           "reden": "Een storm op het weerbericht geeft houvast voor de extreme snelheid."
         },
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Korter. 'Op een windmeter' houdt tornado's (gemeten met radar) erbuiten.",
-          "op": "2026-12-18T10:44:20Z",
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Niet goed te fixen: er is al een vraag over de sterkste tornado (486 km/u), en het verschil 'met of zonder tornado' snapt niemand.",
+          "op": "2026-12-18T11:07:04Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "",
-            "labels": [
-              "te_lang"
-            ]
+            "opmerking": "nu is het ook random hoe kunenn we dit fixen of kand at niet",
+            "labels": []
           }
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "",
+          "opmerking": "nu is het ook random hoe kunenn we dit fixen of kand at niet",
           "op": "2026-12-18",
-          "stap": "fix",
-          "labels": [
-            "te_lang"
-          ]
+          "stap": "fix"
         },
         "definitief": false,
         "aangepast_op": "2026-12-18T10:44:20Z"
@@ -2109,10 +2115,10 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Droge maat of specificatie, weinig plezier). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {
@@ -2548,7 +2554,7 @@
       "explanation_en": "The summit on the border of Chile and Argentina reaches 6,893 metres; other measurements give 6,879 or 6,887 metres.",
       "explanation_nl": "De top op de grens van Chili en Argentinië is 6.893 meter hoog; andere metingen komen op 6.879 of 6.887 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "6,893 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -2571,7 +2577,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is Ojos del Salado, de hoogste vulkaan ter wereld?",

@@ -17,7 +17,7 @@
       "explanation_en": "It was baked continuously for more than 11 hours.",
       "explanation_nl": "Hij werd ruim elf uur achter elkaar gebakken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The longest baguette is 140.53 metres, achieved by Municipality of Suresnes, Confédération National de la Boulangerie-Pâtisserie Française (both France) and Nutella (italy) in Suresnes, France, on 5 May 2024.",
         "bron_geopend": true,
         "plezier": 5,
@@ -44,7 +44,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig record: zo groot/lang als de makers wilden, niets om op te schatten.",
           "op": "2026-12-18T10:29:21Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter lang is het langste stokbrood ooit gebakken?",
@@ -93,7 +104,7 @@
       "explanation_en": "More than 100 people worked on it for 54 hours.",
       "explanation_nl": "Meer dan honderd mensen werkten er 54 uur aan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The longest pizza measures 1,930.39 m (6,333 ft 3.60 in), and was achieved by Pizzaovens.com, Venice Bakery, Orlando Foods, At-Pac, Sysco, TFX Non Stick, Capstone Scaffold Services, Scaffold Works, SoCal Gas, Tony Gemignani, Giulio Adriani, John Arena (all USA), and Italforni (Italy) in Fontana, California, USA, on 10 June 2017.",
         "bron_geopend": true,
         "plezier": 4,
@@ -104,12 +115,12 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-16",
-          "stap": "klaar"
+          "op": "2026-12-18",
+          "stap": "af"
         },
-        "definitief": true,
+        "definitief": false,
         "claude_mening": {
           "eens": false,
           "oordeel": "afkeuren",
@@ -289,7 +300,7 @@
       "explanation_en": "940 of the cheeses were French, and 61 came from other countries.",
       "explanation_nl": "940 kazen kwamen uit Frankrijk en 61 uit andere landen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A pungent pizza topped with 1,001 types of cheese has broken the record for the most varieties of cheese on a pizza.",
         "bron_geopend": true,
         "plezier": 4,
@@ -303,12 +314,12 @@
         },
         "plezier_voor_spelers": 3,
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-17",
-          "stap": "klaar"
+          "op": "2026-12-18",
+          "stap": "af"
         },
-        "definitief": true,
+        "definitief": false,
         "claude_mening": {
           "eens": false,
           "oordeel": "afkeuren",
@@ -436,7 +447,7 @@
       "explanation_en": "It took 639 participants 22 hours to fill the sandwich.",
       "explanation_nl": "639 deelnemers vulden de sandwich in 22 uur.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The longest sandwich measured 735 m (2,411 ft 5 in) and was created by members of three teams in total.",
         "bron_geopend": true,
         "plezier": 5,
@@ -455,7 +466,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurig maakrecord: zo groot als de makers wilden, niets om op te schatten.",
           "op": "2026-12-18T10:37:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter lang is het langste broodje ooit gemaakt?",
@@ -501,7 +523,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
           "op": "2026-12-18T10:48:28Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram woog de zwaarste peer ooit gemeten?",
@@ -528,7 +561,7 @@
       "explanation_en": "The recipe included 750 litres of coffee.",
       "explanation_nl": "Voor het recept was 750 liter koffie nodig.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The largest tiramisu is 3,015 kg (6,646 lb) and was prepared by Associazione Cons.erva, in collaboration with Despar, Latte Blanc, Caffè Toto and Uova Pascolo in Gemona del Friuli, Italy, on 25 May 2015.",
         "bron_geopend": true,
         "plezier": 5,
@@ -547,7 +580,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
           "op": "2026-12-18T10:48:28Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilogram woog de grootste tiramisu ooit?",
@@ -644,10 +688,10 @@
         },
         "plezier_voor_spelers": 2,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -679,10 +723,10 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Te bekend of te klein getal, weinig te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },

@@ -744,8 +744,8 @@
     },
     {
       "id": "oud-nr379",
-      "question_en": "What percentage of all freshwater on Earth is groundwater?",
-      "question_nl": "Hoeveel procent van al het zoete water op aarde zit in de grond als grondwater?",
+      "question_en": "What percentage of all fresh water on Earth is underground?",
+      "question_nl": "Hoeveel procent van al het zoete water op aarde zit onder de grond?",
       "answer": 30,
       "unit": "procent",
       "category": "Milieu en duurzaamheid",
@@ -763,7 +763,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "30.1",
         "bron_geopend": true,
         "plezier": 4,
@@ -786,12 +786,35 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
-          "op": "2026-12-18T10:48:28Z"
-        }
+          "tekst": "Iets eenvoudiger gezegd.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "uja kan maar kan je nog beter of inet",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "uja kan maar kan je nog beter of inet",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "aanpassing": "'als grondwater' wordt 'onder de grond'"
       },
       "explanation_nl": "De USGS schrijft 30,1 procent van de zoetwatervoorraad toe aan grondwater. (usgs.gov)",
-      "explanation_en": "The USGS puts groundwater at 30.1% of all freshwater. (usgs.gov)"
+      "explanation_en": "The USGS puts groundwater at 30.1% of all freshwater. (usgs.gov)",
+      "vorige_vraag": {
+        "nl": "Hoeveel procent van al het zoete water op aarde zit in de grond als grondwater?",
+        "en": "What percentage of all freshwater on Earth is groundwater?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
+      }
     },
     {
       "id": "oud-nr371",

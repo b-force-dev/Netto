@@ -153,7 +153,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "It was a polished metal sphere 58 cm (23 in) in diameter with four external radio antennas to broadcast radio pulses.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Een concreet beeld bij de eerste satelliet; het getal staat exact in de bron.",
         "gekeurd_op": "2026-12-14",
         "speler": {
@@ -183,16 +183,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "nu zegt het niks wat is spoetnik 1",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T10:44:20Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Wat was de diameter van de satelliet Spoetnik 1?",
@@ -247,7 +248,7 @@
       "explanation_en": "Leonov left the capsule on 18 March 1965 during the Voskhod 2 mission, connected by a 4.8-metre tether.",
       "explanation_nl": "Leonov verliet op 18 maart 1965 tijdens de Voskhod 2-missie de capsule, verbonden met een 4,8 meter lange koord.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On 18 March 1965, he became the first person to conduct a spacewalk, exiting the capsule during the Voskhod 2 mission for 12 minutes and 9 seconds.",
         "bron_geopend": true,
         "plezier": 4,
@@ -266,7 +267,18 @@
           "oordeel": "afkeuren",
           "tekst": "Vreemde eenheid voor dit getal.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel seconden duurde Alexei Leonovs eerste ruimtewandeling?",
@@ -579,17 +591,17 @@
     },
     {
       "id": "ruimte-astronauten-maan",
-      "question_en": "How many astronauts flew to the Moon aboard a Saturn V rocket?",
-      "question_nl": "Hoeveel astronauten vlogen met een Saturn V-raket naar de maan?",
+      "question_en": "How many people have ever flown to the Moon?",
+      "question_nl": "Hoeveel mensen zijn er ooit naar de maan gevlogen?",
       "answer": 24,
       "unit": "astronauten",
       "category": "Mensen in de ruimte",
       "why_uncertain": "De Saturn V bracht mensen naar de Maan, maar het totale aantal astronauten is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Saturn_V",
-      "checked_on": "2026-12-14",
+      "checked_on": "2026-12-18",
       "evidence_nl": "Wikipedia: \"nine of which launched 24 astronauts toward the Moon from Apollo 8 to Apollo 17\".",
-      "explanation_en": "Van die 24 astronauten liepen er twaalf daadwerkelijk op de Maan.",
-      "explanation_nl": "Van die 24 astronauten liepen er twaalf daadwerkelijk op de Maan.",
+      "explanation_en": "They all flew on a Saturn V rocket, from Apollo 8 to Apollo 17. Twelve of them actually walked on the Moon.",
+      "explanation_nl": "Ze vlogen allemaal met een Saturn V-raket, van Apollo 8 tot Apollo 17. Twaalf van hen liepen echt op de maan.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Thirteen Saturn V vehicles were launched, from 1967 to 1973, all from Kennedy Space Center Launch Complex 39, nine of which launched 24 astronauts toward the Moon from Apollo 8 to Apollo 17.",
@@ -604,18 +616,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Ook in het Nederlands duidelijk gemaakt dat het om een raket gaat.",
+        "aanpassing": "vraag naar het totaal ooit; Saturn V in de uitleg",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
-          "op": "2026-12-18T10:48:28Z"
-        }
+          "tekst": "Ja, dat zijn alle mensen die ooit naar de maan vlogen. Nu staat dat zo in de vraag.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: is dit like meest aantal ooit want azegt niet veel",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: is dit like meest aantal ooit want azegt niet veel",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel astronauten vlogen er met een Saturn V naar de Maan?",
+        "nl": "Hoeveel astronauten vlogen met een Saturn V-raket naar de maan?",
         "en": "How many astronauts flew to the Moon aboard a Saturn V rocket?",
-        "herschreven_op": "2026-12-17"
+        "herschreven_op": "2026-12-18T11:07:04Z"
       }
     },
     {
@@ -809,9 +834,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel minuten doet de Hubble-ruimtetelescoop over één baan om de Aarde?",
@@ -848,10 +873,10 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "Permanente bewoning eenvoudiger verwoord.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {

@@ -251,7 +251,7 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       },
@@ -308,7 +308,7 @@
       "explanation_en": "The record was set in Saskatoon, Canada, on 31 January 2016, beating the previous mark of 5,834 in Seattle.",
       "explanation_nl": "Het record werd op 31 januari 2016 gevestigd in Saskatoon (Canada) en overtrof het vorige record van 5.834 in Seattle.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In total 7,681 participants was the official Guinness record and was achieved by the City of Saskatoon thanks to Yukigassen Team Canada.",
         "bron_geopend": true,
         "plezier": 4,
@@ -332,12 +332,12 @@
           "plezier": 5
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-17",
-          "stap": "klaar"
+          "op": "2026-12-18",
+          "stap": "af"
         },
-        "definitief": true,
+        "definitief": false,
         "claude_mening": {
           "eens": false,
           "oordeel": "afkeuren",
@@ -454,10 +454,10 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "Uitgelegd dat de Striezelmarkt een kerstmarkt is.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {
@@ -513,7 +513,7 @@
       "explanation_en": "The tree of lights has been set up on the slopes of Monte Ingino above Gubbio since 1981 and was named the world's largest Christmas tree by Guinness in 1991.",
       "explanation_nl": "De lichtjesboom wordt sinds 1981 op de hellingen van de Monte Ingino boven Gubbio aangebracht en werd in 1991 door Guinness uitgeroepen tot de grootste kerstboom ter wereld.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The tree is 650 metres (2,130 ft) high and 350 m wide at its base and consists of 3000 multi-coloured lights and 8.5 kilometres of electrical cable, placed all the way up the slopes of Monte Ingino, which towers above the city.",
         "bron_geopend": true,
         "plezier": 4,
@@ -547,10 +547,10 @@
           "plezier": 5
         },
         "eigenaar": {
-          "oordeel": "goed",
-          "opmerking": "wat is hier bijzonder aan want monte ingino bij gubbio zegt dus ech thelemaal niks",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       },
@@ -606,7 +606,7 @@
       "explanation_en": "The Dubai Mall displayed the giant bauble in 2018; 4.68 metres equals 468 centimetres.",
       "explanation_nl": "The Dubai Mall hing de reuzenbal in 2018 op; 4,68 meter is 468 centimeter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The largest Christmas bauble ornament is 4.68 m (15 ft 4 in) in diameter, and was achieved by The Dubai Mall (Emaar Malls) (UAE) in Dubai, UAE, on 19 December 2018.",
         "bron_geopend": true,
         "plezier": 5,
@@ -633,7 +633,18 @@
           "reden": "Een kerstbal zo groot als een kamer is direct voor te stellen.",
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter in diameter was de grootste kerstbal ter wereld?",
@@ -655,7 +666,7 @@
       "explanation_en": "Villagers in Aughton, Lancashire, made the pudding in 1992; 3.28 tonnes equals 3,280 kilograms.",
       "explanation_nl": "Dorpsbewoners van Aughton in Lancashire maakten de pudding in 1992; 3,28 ton is 3.280 kilogram.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The largest Christmas pudding ever weighed 3.28 tonnes (7,231lb 1oz) and was made by the villagers of Aughton, Lancashire, UK and officially unveiled at the Famous Aughton Pudding Festival held on 11 July 1992.",
         "bron_geopend": true,
         "plezier": 5,
@@ -674,7 +685,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
           "op": "2026-12-18T10:48:28Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilogram woog de grootste kerstpudding ter wereld?",
@@ -815,8 +837,8 @@
     },
     {
       "id": "last-christmas-nummer-een",
-      "question_en": "In which year did 'Last Christmas' first reach number one in the UK?",
-      "question_nl": "In welk jaar bereikte 'Last Christmas' voor het eerst de eerste plaats in het Verenigd Koninkrijk?",
+      "question_en": "In which year did Wham!'s Christmas song 'Last Christmas' first reach number one in the UK?",
+      "question_nl": "In welk jaar werd het kerstnummer 'Last Christmas' van Wham! voor het eerst nummer 1 in Engeland?",
       "answer": 2021,
       "unit": "jaar",
       "category": "Kerstmuziek",
@@ -848,21 +870,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Dat je geen idee hebt is hier juist het leuke: iedereen denkt aan 1984, maar het werd pas in 2021 nummer 1.",
-          "op": "2026-12-18T10:44:20Z",
+          "tekst": "'Het kerstnummer' en Wham! erbij, dan weet je wat het is (dat liedje dat elke december overal draait).",
+          "op": "2026-12-18T11:07:04Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "geen idee",
+            "opmerking": "maar sorry wat is last christmas ik ben genz er lol",
             "labels": []
           }
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "geen idee",
+          "opmerking": "maar sorry wat is last christmas ik ben genz er lol",
           "op": "2026-12-18",
           "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "aanpassing": "'kerstnummer' en Wham! toegevoegd"
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar bereikte 'Last Christmas' voor het eerst de eerste plaats in het Verenigd Koninkrijk?",
+        "en": "In which year did 'Last Christmas' first reach number one in the UK?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
       }
     },
     {

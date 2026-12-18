@@ -1007,14 +1007,14 @@
     },
     {
       "id": "oud-nr271",
-      "question_en": "What was the total length of the passages in the US cave system Mammoth Cave in 2022?",
-      "question_nl": "Hoe lang waren alle gangen van het Amerikaanse grottenstelsel Mammoth Cave samen in 2022?",
+      "question_en": "How long are all the passages of the world's longest cave combined?",
+      "question_nl": "Hoe lang zijn alle gangen van de langste grot ter wereld samen?",
       "answer": 685,
       "unit": "kilometer",
       "category": "Geografie",
       "why_uncertain": "Het gangenstelsel bestaat uit veel vertakkingen op meerdere niveaus.",
       "source_url": "https://www.nps.gov/maca/learn/management/statistics.htm",
-      "checked_on": "2026-12-16",
+      "checked_on": "2026-12-18",
       "evidence_nl": "De National Park Service vermeldt 426 mijl, ongeveer 685 kilometer aan gekarteerde gangen.",
       "herkomst": {
         "catalog_id": "text-fdab06c9a65bef2b",
@@ -1026,8 +1026,8 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "De in 2022 bijgewerkte parkpagina vermeldt 685 km aan gangen. (nps.gov)",
-      "explanation_en": "The park page updated in 2022 lists 685 km of passages. (nps.gov)",
+      "explanation_nl": "Het is Mammoth Cave in Kentucky (VS). Onderzoekers vinden nog steeds nieuwe gangen; dit is de stand sinds 2022.",
+      "explanation_en": "It is Mammoth Cave in Kentucky (USA). Explorers keep finding new passages; this is the total since 2022.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "426 miles (685 kilometers)",
@@ -1047,19 +1047,33 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "vraag naar het record, jaartal weg",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Het getal veroudert.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, het is de langste grot ter wereld. Nu vraagt de vraag dat; Mammoth Cave staat in de uitleg. Jaartal weg (het getal is sinds 2022 hetzelfde), gemarkeerd als 'veroudert'.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "context opzich wel grappig toch? maar is dit  like iets is dit een record want ander szegt niet veel",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "context opzich wel grappig toch? maar is dit  like iets is dit een record want ander szegt niet veel",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel kilometer aan gangen telde het Amerikaanse grottenstelsel Mammoth Cave in 2022?",
-        "en": "How many kilometres of passages did the US cave system Mammoth Cave have in 2022?",
-        "herschreven_op": "2026-12-17"
-      }
+        "nl": "Hoe lang waren alle gangen van het Amerikaanse grottenstelsel Mammoth Cave samen in 2022?",
+        "en": "What was the total length of the passages in the US cave system Mammoth Cave in 2022?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
+      },
+      "veroudert": true
     },
     {
       "id": "oud-nr1268",
@@ -1130,10 +1144,10 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "De eerste waarneming actief geformuleerd.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {

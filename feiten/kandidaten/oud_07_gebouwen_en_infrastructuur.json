@@ -105,7 +105,7 @@
       "explanation_nl": "Taipei 101 is inclusief spits 508 meter hoog. (Wikipedia)",
       "explanation_en": "Taipei 101 is 508 metres tall including its spire. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "height of Taipei 101 as 508 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -129,7 +129,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Droge maat of specificatie, weinig plezier). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is de wolkenkrabber Taipei 101?",
@@ -640,7 +651,7 @@
       "explanation_nl": "Het uitzichtplatform ligt op de 86e verdieping; daar eindigt ook de jaarlijkse traploop.",
       "explanation_en": "The observation deck is on the 86th floor; it is also where the yearly stair race ends.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "1,576 steps",
         "bron_geopend": true,
         "plezier": 4,
@@ -671,14 +682,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "wrm 86e verdieping?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "aangepast_op": "2026-12-18T10:44:20Z",
-        "aanpassing": "'86e verdieping' wordt 'uitzichtplatform'"
+        "aanpassing": "'86e verdieping' wordt 'uitzichtplatform'",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel traptreden beklim je naar de 86e verdieping van het Empire State Building?",
@@ -759,8 +774,8 @@
     },
     {
       "id": "oud-nr222",
-      "question_en": "How long did it take to build the present Hagia Sophia in Istanbul?",
-      "question_nl": "Hoe lang duurde de bouw van de huidige Hagia Sophia in Istanbul?",
+      "question_en": "How long did it take to build the Hagia Sophia in Istanbul?",
+      "question_nl": "Hoe lang duurde de bouw van de Hagia Sophia in Istanbul?",
       "answer": 5,
       "unit": "jaar",
       "category": "Gebouwen en infrastructuur",
@@ -776,8 +791,8 @@
         ],
         "in_spel": true
       },
-      "explanation_nl": "De bouw van de huidige Hagia Sophia duurde van 532 tot 537, zo'n vijf jaar. (Wikipedia)",
-      "explanation_en": "The present Hagia Sophia was built from 532 to 537, a span of five years. (Wikipedia)",
+      "explanation_nl": "Hij werd gebouwd van 532 tot 537. Op die plek stonden eerder al twee kerken, die allebei afbrandden.",
+      "explanation_en": "It was built from 532 to 537. Two earlier churches had stood on the site; both burned down.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "five years after construction had begun",
@@ -806,8 +821,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Verrassend snel voor zo'n gebouw.",
-          "op": "2026-12-18T07:30:00Z"
+          "tekst": "'Huidige' weg. Het stond er omdat er eerder twee kerken op die plek stonden die afbrandden; dat staat nu in de uitleg.",
+          "op": "2026-12-18T11:08:17Z"
         },
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
@@ -822,14 +837,20 @@
             "foto"
           ]
         },
-        "definitief": true
+        "definitief": true,
+        "aangepast_op": "2026-12-18T11:08:17Z"
       },
       "vorige_vraag": {
+        "nl": "Hoe lang duurde de bouw van de huidige Hagia Sophia in Istanbul?",
+        "en": "How long did it take to build the present Hagia Sophia in Istanbul?",
+        "herschreven_op": "2026-12-18T11:08:17Z"
+      },
+      "uitleg_of_foto": true,
+      "vorige_vraag_2": {
         "nl": "Hoeveel jaar duurde de bouw van de huidige Hagia Sophia in Istanbul?",
         "en": "How many years did it take to build the present Hagia Sophia in Istanbul?",
         "herschreven_op": "2026-12-17"
-      },
-      "uitleg_of_foto": true
+      }
     },
     {
       "id": "oud-nr570",

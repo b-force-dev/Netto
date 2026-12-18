@@ -617,9 +617,21 @@
         "claude_mening": {
           "eens": false,
           "oordeel": "afkeuren",
-          "tekst": "Het getal veroudert.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "tekst": "Dubbel: dezelfde vraag als de andere McDonald's-vraag, en die heb ik bijgewerkt naar eind 2025.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: kan je updaten?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: kan je updaten?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "explanation_nl": "McDonald’s telde eind 2023 wereldwijd 41.822 restaurants. (Bron: corporate.mcdonalds.com.)",
       "explanation_en": "McDonald’s counted 41,822 restaurants worldwide at the end of 2023. (Source: corporate.mcdonalds.com.)"

@@ -552,7 +552,7 @@
       "explanation_en": "On 17 May 1884 the elephant Jumbo led the parade. It showed the public that the bridge was safe and advertised Barnum's circus.",
       "explanation_nl": "Op 17 mei 1884 liep de olifant Jumbo voorop. De optocht liet zien dat de brug veilig was en was reclame voor het circus van Barnum.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "On May 17, 1884, one of the circus master P. T. Barnum's most famous attractions, Jumbo the elephant, led a parade of 21 elephants over the Brooklyn Bridge",
         "bron_geopend": true,
         "plezier": 5,
@@ -588,14 +588,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "idkk misschien meer context maar wel juist zin kort houden like pt barnum zegt niemand iets",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "aangepast_op": "2026-12-18T10:44:20Z",
-        "aanpassing": "Barnum weg, korter"
+        "aanpassing": "Barnum weg, korter",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel olifanten liet circusbaas P.T. Barnum in 1884 over de Brooklyn Bridge lopen?",
@@ -615,7 +619,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'An 11 km (7 mi) road – Tongtian Avenue – with 99 bends also reaches the top of the mountain'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "An 11 km (7 mi) road – Tongtian Avenue – with 99 bends also reaches the top of the mountain",
         "bron_geopend": true,
         "plezier": 4,
@@ -634,10 +638,10 @@
           "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "wat random",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -650,6 +654,10 @@
             "opmerking": "wat random",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -964,7 +972,7 @@
       "explanation_en": "About 270 men set out. Magellan himself died in the Philippines in April 1521, before the Victoria came home.",
       "explanation_nl": "Bij vertrek waren er ongeveer 270 man. Magellan zelf kwam in april 1521 om op de Filipijnen, voordat de Victoria thuiskwam.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Only 18 men and one ship—the Victoria—completed the circumnavigation; verderop: only 18 men out of the original 270 were on board",
         "bron_geopend": true,
         "plezier": 5,
@@ -999,14 +1007,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "not sure",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "aangepast_op": "2026-12-18T10:44:20Z",
-        "aanpassing": "270 als aanknopingspunt; vijf schepen en 1519 weg"
+        "aanpassing": "270 als aanknopingspunt; vijf schepen en 1519 weg",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel mannen van Magellans vijf schepen uit 1519 voltooiden de reis om de wereld?",
@@ -1179,7 +1191,7 @@
       "explanation_en": "The flight lasted 33 hours and 30 minutes, which is 2,010 minutes.",
       "explanation_nl": "De vlucht duurde 33 uur en 30 minuten, dat is 2.010 minuten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "landed 33 hours, 30 minutes later at Aéroport Le Bourget in Paris",
         "bron_geopend": true,
         "plezier": 4,
@@ -1197,7 +1209,18 @@
           "oordeel": "afkeuren",
           "tekst": "Vreemde eenheid voor dit getal.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many minutes did Charles Lindbergh's non-stop flight from New York to Paris in 1927 last?",
@@ -1775,12 +1798,12 @@
           "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "klopt dit?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1791,6 +1814,10 @@
             "opmerking": "klopt dit?",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -2162,7 +2189,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The peak year for immigration at Ellis Island was 1907, with 1,004,756 immigrants processed'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The peak year for immigration at Ellis Island was 1907, with 1,004,756 immigrants processed",
         "bron_geopend": true,
         "plezier": 4,
@@ -2181,7 +2208,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Onbekend onderwerp, geen houvast om te schatten). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel immigranten werden er in 1907, het topjaar, op Ellis Island afgehandeld?",

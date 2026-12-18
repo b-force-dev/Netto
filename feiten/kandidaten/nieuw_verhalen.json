@@ -68,7 +68,7 @@
       "explanation_en": "Kanakuri went home without telling officials in 1912. Swedish TV brought him back to finish 54 years and 249 days later.",
       "explanation_nl": "Kanakuri ging in 1912 naar huis zonder zich af te melden. Dankzij de Zweedse tv finishte hij 54 jaar en 249 dagen na de start.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "With an elapsed time of 54 years, 249 days, 5 hours, 32 minutes, 20.3 seconds",
         "bron_geopend": true,
         "plezier": 4,
@@ -84,10 +84,10 @@
           "plezier": 5
         },
         "eigenaar": {
-          "oordeel": "goed",
-          "opmerking": "wie is dezeg ast enw at is er zo bijzonder aan idk",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -219,7 +219,7 @@
       "explanation_en": "In Las Vegas in 2016, Gareyev won 35 of the 48 games, drew seven and lost six.",
       "explanation_nl": "In 2016 won Gareyev in Las Vegas 35 van de 48 partijen, speelde hij er zeven remise en verloor hij er zes.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "GM Timur Gareyev played 48 chess games blindfolded simultaneously; performed his simul while riding an exercise bike",
         "bron_geopend": true,
         "plezier": 4,
@@ -238,7 +238,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekende persoon en een omslachtige vraag: geen aanknopingspunt.",
           "op": "2026-12-18T10:29:21Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -277,7 +288,7 @@
       "explanation_en": "A storm caught Alvarenga on a fishing trip off Mexico. He washed up on Ebon Atoll after 438 days adrift.",
       "explanation_nl": "Alvarenga kwam tijdens het vissen voor de Mexicaanse kust in een storm terecht. Na 438 dagen op drift spoelde hij aan op het atol Ebon.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "He had drifted for 438 days.",
         "bron_geopend": true,
         "plezier": 4,
@@ -297,7 +308,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekende persoon: de speler heeft geen aanknopingspunt.",
           "op": "2026-12-18T10:29:21Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel dagen dreef visser Salvador Alvarenga in een bootje van Mexico naar de Marshalleilanden?",
@@ -351,7 +373,7 @@
         "brongetal": "The prison contained only seven inmates at the time of its storming (Wikipedia; ook 'housing only seven prisoners')",
         "bron_geopend": true,
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille",
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Bron van de aanbieder gaf 403; 'seven' gezien op Wikipedia. Grote wauw: bekend ding, mensen denken aan honderden.",
         "gekeurd_op": "2026-12-17",
         "voorgedragen": {
@@ -360,15 +382,12 @@
           "reden": "De beroemde bestorming doet een veel vollere gevangenis vermoeden."
         },
         "eigenaar": {
-          "oordeel": "opmerking",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -383,7 +402,11 @@
           }
         },
         "aangepast_op": "2026-12-18T07:26:51Z",
-        "aanpassing": "'tijdens de bestorming' en korter"
+        "aanpassing": "'tijdens de bestorming' en korter",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gevangenen zaten er in de Bastille toen de Parijzenaars die in 1789 bestormden?",
@@ -432,14 +455,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "volgnens mij heb je deze afgekeurd maar dit kan je heel leuk doen van hoelang bleef pioloot in de lcuht maximum  dat is echt grappig misschien niet een s weggeven dat van bij tnakne uit truck",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T10:44:20Z",
-        "aanpassing": "vraag naar het record; truck alleen in de uitleg"
+        "aanpassing": "vraag naar het record; truck alleen in de uitleg",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel volle dagen bleven twee piloten in 1958–1959 in de lucht door bij te tanken uit een rijdende truck?",
@@ -538,7 +565,7 @@
       "explanation_en": "After losing in Sydney in January 2003, Vergeer won every singles match she played for the rest of her career – 470 in a row.",
       "explanation_nl": "Na haar nederlaag in Sydney in januari 2003 won Vergeer alle enkelpartijen die ze de rest van haar carrière speelde. Dat waren er 470 op rij.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "ending her career on a winning streak of 470 matches (Wikipedia)",
         "bron_geopend": true,
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Esther_Vergeer",
@@ -550,7 +577,18 @@
           "oordeel": "afkeuren",
           "tekst": "Persoon die internationale spelers niet kennen; losse sportstatistiek.",
           "op": "2026-12-18T10:37:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -620,7 +658,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "His winning bid is 6,600 British pounds",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal gezien. Wereldberoemd monument voor een belachelijk laag bedrag: grote wauw.",
         "gekeurd_op": "2026-12-17",
         "voorgedragen": {
@@ -630,29 +668,31 @@
         },
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "",
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
           "op": "2026-12-18",
           "stap": "fix",
           "labels": [
-            "foto",
-            "stippellijn"
+            "foto"
           ]
         },
         "definitief": false,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Stippellijn toegevoegd bij 'Stonehenge'. Een foto moet nog gezocht worden (vrije foto's genoeg op Wikimedia).",
-          "op": "2026-12-18T10:44:20Z",
+          "tekst": "Inhoud klopt (History.com: 6600 pond). Met een foto van Stonehenge wordt hij beter; die moet nog gezocht worden.",
+          "op": "2026-12-18T11:07:04Z",
           "voor": {
-            "oordeel": "opmerking",
-            "opmerking": "",
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
             "labels": [
-              "foto",
-              "stippellijn"
+              "foto"
             ]
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       },
       "vorige_vraag": {

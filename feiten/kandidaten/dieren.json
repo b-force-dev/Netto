@@ -232,7 +232,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Chicks weigh around 315 g after hatching, and fledge when they reach about 50% of adult weight.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "'around 315 g': het getal is niet rond (315), dus de schatting in de bron is geen probleem. Verrassend licht voor zo'n grote vogel.",
         "gekeurd_op": "2026-12-13",
         "speler": {
@@ -253,7 +253,18 @@
           "oordeel": "goed",
           "tekst": "De bron zegt 'around', maar het getal 315 staat er letterlijk.",
           "op": "2026-12-18T07:30:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoe zwaar weegt een keizerspinguïnkuiken net na het uitkomen, in gram?",

@@ -102,7 +102,7 @@
       "explanation_en": "You need 13 Yahtzees: the 12 Yahtzee bonuses of 100 points each make up most of the score.",
       "explanation_nl": "Je hebt 13 Yahtzees nodig: de 12 Yahtzee-bonussen van 100 punten vormen het grootste deel van de score.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The highest possible score is 1,575 and involves throwing 13 Yahtzees, scoring 12 Yahtzee bonuses of 100 points each",
         "bron_geopend": true,
         "plezier": 4,
@@ -120,7 +120,18 @@
           "oordeel": "afkeuren",
           "tekst": "Rekensom of spelregel, geen schatting.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -411,17 +422,17 @@
     },
     {
       "id": "dominoday-2009",
-      "question_en": "How many dominoes fell when the world record was set at Domino Day 2009 in Leeuwarden?",
-      "question_nl": "Hoeveel dominostenen vielen er bij het wereldrecord op Domino Day 2009 in Leeuwarden?",
+      "question_en": "How many dominoes fell in the biggest domino record ever?",
+      "question_nl": "Hoeveel dominostenen vielen er bij het grootste dominorecord ooit?",
       "answer": 4491863,
       "unit": "stenen",
       "category": "Spellen",
       "why_uncertain": "Domino Day was een Nederlands tv-evenement; een getal van miljoenen stenen is niet te raden.",
       "source_url": "https://en.wikipedia.org/wiki/Domino_Day",
-      "checked_on": "2026-12-12",
+      "checked_on": "2026-12-18",
       "evidence_nl": "Wikipedia (tabel): 13 november 2009, Leeuwarden, 4,491,863 gevallen stenen van een doel van 4,800,000.",
-      "explanation_en": "The target for that edition was 4,800,000 dominoes; 4,491,863 fell.",
-      "explanation_nl": "Het doel van die editie was 4.800.000 stenen; er vielen er 4.491.863.",
+      "explanation_en": "That was at Domino Day 2009 in Leeuwarden, the Netherlands. The record still stands.",
+      "explanation_nl": "Dat was op Domino Day 2009 in Leeuwarden. Het record staat nog steeds.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "13 November | 2009 | Leeuwarden, Netherlands | Success | 4,491,863 | 4,800,000 | 93.6 (tabel)",
@@ -436,19 +447,33 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Ook in het Engels Leeuwarden genoemd.",
+        "aanpassing": "korter, jaartal en plaats in de uitleg",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Willekeurig maakrecord: zo groot als de makers wilden, niets om op te schatten.",
-          "op": "2026-12-18T10:37:45Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter, zonder jaartal. Het record uit 2009 staat nog steeds. Gemarkeerd als 'veroudert'.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "opzich eigenlikj wel grappig maak zin korter en probeer updaten en weg te halen jaar en geef dan verouder d label ofzo",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "opzich eigenlikj wel grappig maak zin korter en probeer updaten en weg te halen jaar en geef dan verouder d label ofzo",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
       "vorige_vraag": {
         "nl": "Hoeveel dominostenen vielen er bij het wereldrecord op Domino Day 2009 in Leeuwarden?",
-        "en": "How many dominoes fell in the world record at Domino Day 2009 in the Netherlands?",
-        "herschreven_op": "2026-12-17"
-      }
+        "en": "How many dominoes fell when the world record was set at Domino Day 2009 in Leeuwarden?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
+      },
+      "veroudert": true
     },
     {
       "id": "risk-territories",
@@ -476,10 +501,10 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Te bekend of te klein getal, weinig te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       }
     },
@@ -519,7 +544,7 @@
       "explanation_en": "Level 256 is known as the 'kill screen': half of the screen is scrambled.",
       "explanation_nl": "Level 256 staat bekend als het 'kill screen': de helft van het scherm is vervormd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "An integer overflow causes the 256th level to load improperly, rendering it impossible to complete.",
         "bron_geopend": true,
         "plezier": 4,
@@ -537,7 +562,18 @@
           "door": "Claude",
           "op": "2026-12-18",
           "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Bij welk level raakt Pac-Man in de war, zodat het spel niet meer uit te spelen is?",
@@ -624,7 +660,7 @@
       "explanation_en": "He passed Lou Gehrig's earlier record of 2,130 games. The streak ran from May 1982 to September 1998.",
       "explanation_nl": "Hij verbeterde het oude record van Lou Gehrig (2.130 wedstrijden). De reeks liep van mei 1982 tot september 1998.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Ripken holds the record for consecutive games played (2,632)",
         "bron_geopend": true,
         "plezier": 4,
@@ -642,7 +678,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many games in a row did baseball player Cal Ripken Jr. play for the Baltimore Orioles?",
@@ -923,10 +970,10 @@
         "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
         "aangepast_op": "2026-12-17",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Losse sportstatistiek). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {
@@ -1043,7 +1090,7 @@
       "explanation_en": "His 35th stage win broke the record he had shared with Eddy Merckx (34).",
       "explanation_nl": "Zijn 35e etappezege verbeterde het record dat hij deelde met Eddy Merckx (34).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "From 2008 until 2024, Cavendish won 35 Tour de France stages, putting him first on the all-time list",
         "bron_geopend": true,
         "plezier": 4,
@@ -1061,7 +1108,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Losse sportstatistiek). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many Tour de France stages did Mark Cavendish win in his career?",
@@ -1133,8 +1191,8 @@
     },
     {
       "id": "australia-31",
-      "question_en": "How many goals did Australia score in the biggest international win ever?",
-      "question_nl": "Hoeveel goals maakte Australië bij de grootste interlandzege ooit?",
+      "question_en": "How many goals did Australia score in the biggest win ever in a match between countries?",
+      "question_nl": "Hoeveel goals maakte Australië bij de grootste zege ooit in een wedstrijd tussen landen?",
       "answer": 31,
       "unit": "doelpunten",
       "category": "Sport",
@@ -1158,36 +1216,36 @@
           "reden_b": "Zo?n monsterscore vertel ik meteen verder."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "korter",
+        "aanpassing": "'interland' uitgelegd",
         "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
           "reden": "Vanuit een gewone voetbaluitslag kom je nooit zomaar op 31 goals."
         },
-        "aangepast_op": "2026-12-18T10:44:20Z",
+        "aangepast_op": "2026-12-18T11:07:04Z",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Korter.",
-          "op": "2026-12-18T10:44:20Z",
+          "tekst": "'Interland' vervangen door 'wedstrijd tussen landen'.",
+          "op": "2026-12-18T11:07:04Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "ik weet niet beetje lange zin wel leuk opzich",
+            "opmerking": "leuk maar is duidelijke wat interland is",
             "labels": []
           }
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "ik weet niet beetje lange zin wel leuk opzich",
+          "opmerking": "leuk maar is duidelijke wat interland is",
           "op": "2026-12-18",
           "stap": "fix"
         },
         "definitief": false
       },
       "vorige_vraag": {
-        "nl": "Hoeveel doelpunten maakte Australië bij de grootste zege ooit in een mannenvoetbalinterland?",
-        "en": "How many goals did Australia score in the biggest win in men's international football?",
-        "herschreven_op": "2026-12-18T10:44:20Z"
+        "nl": "Hoeveel goals maakte Australië bij de grootste interlandzege ooit?",
+        "en": "How many goals did Australia score in the biggest international win ever?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
       },
       "vorige_vraag_2": {
         "nl": "Hoeveel doelpunten maakte Australië in de grootste interlandzege ooit?",
@@ -1790,7 +1848,7 @@
       "explanation_en": "The source gives the 2010 record as 5,410 kilometres.",
       "explanation_nl": "De bron noemt het record van 2010 als 5410 kilometer.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The record is 2010's 5,410 km (3,360 mi)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1809,7 +1867,18 @@
           "oordeel": "afkeuren",
           "tekst": "Losse sportstatistiek.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer reed de winnende auto in 24 uur op Le Mans in 2010?",
@@ -1881,10 +1950,10 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "Duidelijk gemaakt dat het om een stadion gaat.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Losse sportstatistiek). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {
@@ -2194,10 +2263,10 @@
         },
         "plezier_voor_spelers": 3,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Losse sportstatistiek). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: een droog jaartal, maat of telling zonder verrassing. Jij beslist.",
+          "op": "2026-12-18T11:08:03Z"
         }
       },
       "vorige_vraag": {

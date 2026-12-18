@@ -178,15 +178,15 @@
     },
     {
       "id": "oud-nr1060",
-      "question_en": "How many visitors did the Louvre receive in 2023?",
-      "question_nl": "Hoeveel bezoekers ontving het Louvre in 2023?",
-      "answer": 8900000,
-      "unit": "bezoekers",
+      "question_en": "How many people visited the Louvre in 2025?",
+      "question_nl": "Hoeveel mensen bezochten het Louvre in 2025?",
+      "answer": 9046000,
+      "unit": "mensen",
       "category": "Kunst en cultuur",
       "why_uncertain": "Je kunt je de wachtrij bij de Mona Lisa voorstellen, maar hoeveel mensen passeren er in een jaar?",
-      "source_url": "https://presse.louvre.fr/",
-      "checked_on": "2026-12-17",
-      "evidence_nl": "Het Louvre ontving in 2023 ongeveer 8,9 miljoen bezoekers.",
+      "source_url": "https://www.tovima.com/culture/global-museum-attendance-tops-200-million-in-2025/",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "To Vima en Euro Weekly News: het Louvre had in 2025 9.046.000 bezoekers, 4 procent meer dan in 2024 (8,7 miljoen).",
       "herkomst": {
         "catalog_id": "text-3995c721e5ddca0d",
         "plekken": [
@@ -197,7 +197,7 @@
       },
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "8.9 million visitors",
+        "brongetal": "9046000",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Je kunt je de wachtrij bij de Mona Lisa voorstellen, maar hoeveel mensen passeren er in een jaar?",
@@ -211,14 +211,42 @@
         },
         "plezier_voor_spelers": 4,
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Het getal veroudert.",
-          "op": "2026-12-18T07:52:02Z"
-        }
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Bijgewerkt naar 2025: 9.046.000 bezoekers. 'Bezoekers' zit nu in de zin als 'mensen'.",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "oke",
+            "opmerking": "nee dat doet he tnie kan jeupdaten naar like 2025 of kan dat niet en opzich leuek vraag",
+            "labels": [
+              "eenheid_weg"
+            ]
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "oke",
+          "opmerking": "nee dat doet he tnie kan jeupdaten naar like 2025 of kan dat niet en opzich leuek vraag",
+          "op": "2026-12-18",
+          "stap": "fix",
+          "labels": [
+            "eenheid_weg"
+          ]
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z",
+        "aanpassing": "bijgewerkt naar 2025"
       },
-      "explanation_nl": "Het Louvre meldde 8,9 miljoen bezoekers in 2023. (presse.louvre.fr)",
-      "explanation_en": "The Louvre reported 8.9 million visitors in 2023. (presse.louvre.fr)"
+      "explanation_nl": "Ongeveer drie op de vier bezoekers kwamen van buiten Frankrijk.",
+      "explanation_en": "About three in four visitors came from outside France.",
+      "vorige_vraag": {
+        "nl": "Hoeveel bezoekers ontving het Louvre in 2023?",
+        "en": "How many visitors did the Louvre receive in 2023?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
+      }
     },
     {
       "id": "oud-nr1068",

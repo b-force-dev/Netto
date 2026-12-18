@@ -11,7 +11,7 @@
     "checked_on": "2026-12-12",
     "source_note": "USDA FoodData Central (SR Legacy 171009, 'Salad dressing, mayonnaise, regular'): 680 kcal per 100 g.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "Energy 680 kcal per 100 g",
       "bron_geopend": true,
       "plezier": 3,
@@ -31,7 +31,18 @@
         "oordeel": "afkeuren",
         "tekst": "Droge maat of specificatie, weinig plezier.",
         "op": "2026-12-18T07:52:02Z"
-      }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 3
+      },
+      "eigenaar": {
+        "oordeel": "afgekeurd",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "af"
+      },
+      "definitief": false
     },
     "vorige_vraag": {
       "nl": "Hoeveel kilocalorieën zitten er in 100 gram gewone mayonaise?",
@@ -576,20 +587,20 @@
   },
   {
     "id": "eld-018",
-    "question_en": "How much milk did a Dutch dairy cow produce on average in 2023?",
-    "question_nl": "Hoeveel melk gaf een Nederlandse melkkoe gemiddeld in 2023?",
-    "answer": 9095,
+    "question_en": "How many kilos of milk does a Dutch dairy cow give per year?",
+    "question_nl": "Hoeveel kilo melk geeft een Nederlandse koe per jaar?",
+    "answer": 9368,
     "unit": "kg",
     "category": "animals_pets",
     "why_uncertain": "Few people know a cow's output; guesses range from 2,000 to 30,000 kg per year.",
-    "source_url": "https://www.cbs.nl/nl-nl/longread/aanvullende-statistische-diensten/2024/dierlijke-mest-en-mineralen-2023/6-resultaten",
-    "checked_on": "2026-12-12",
+    "source_url": "https://www.cbs.nl/nl-nl/longread/rapportages/2026/dierlijke-mest-en-mineralen-2025/6-resultaten",
+    "checked_on": "2026-12-18",
     "source_note": "CBS, 'Dierlijke mest en mineralen 2023': milk production per cow rose 1.4% to 9,095 kg (calendar year 2023). Other sources (CRV) use other periods.",
     "keuring": {
       "oordeel": "goedgekeurd",
-      "brongetal": "9095 kilogram",
+      "brongetal": "9368",
       "bron_geopend": true,
-      "plezier": 3,
+      "plezier": 4,
       "opmerking": "Getal staat letterlijk op de CBS-pagina. Overlapt met de bestaande vraag 'Hoeveel liter melk geeft een gemiddelde Nederlandse koe per jaar?' (antwoord 9200): niet samen plannen.",
       "gekeurd_op": "2026-12-12",
       "speler": {
@@ -599,19 +610,46 @@
         "reden_b": ""
       },
       "plezier_voor_spelers": 4,
-      "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+      "aanpassing": "bijgewerkt naar 2025, jaartal uit de vraag",
       "claude_mening": {
-        "eens": false,
-        "oordeel": "afkeuren",
-        "tekst": "Te Nederlands onderwerp voor een internationaal spel.",
-        "op": "2026-12-18T07:52:02Z"
-      }
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Bijgewerkt naar 2025: 9368 kilo per koe (CBS). Jaartal uit de vraag, gemarkeerd als 'veroudert'.",
+        "op": "2026-12-18T11:07:04Z",
+        "voor": {
+          "oordeel": "goed",
+          "opmerking": "opzich grapig  maar ja idk kan je niet updaten",
+          "labels": [
+            "alleen_nl"
+          ]
+        }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 3
+      },
+      "eigenaar": {
+        "oordeel": "goed",
+        "opmerking": "opzich grapig  maar ja idk kan je niet updaten",
+        "op": "2026-12-18",
+        "stap": "fix",
+        "labels": [
+          "alleen_nl"
+        ]
+      },
+      "definitief": false,
+      "aangepast_op": "2026-12-18T11:07:04Z"
     },
     "vorige_vraag": {
-      "nl": "Hoeveel kilo melk gaf een Nederlandse melkkoe gemiddeld in 2023?",
-      "en": "How many kilograms of milk did a Dutch dairy cow produce on average in 2023?",
-      "herschreven_op": "2026-12-17"
-    }
+      "nl": "Hoeveel melk gaf een Nederlandse melkkoe gemiddeld in 2023?",
+      "en": "How much milk did a Dutch dairy cow produce on average in 2023?",
+      "herschreven_op": "2026-12-18T11:07:04Z"
+    },
+    "alleen_nl": true,
+    "evidence_nl": "CBS (Dierlijke mest en mineralen 2025): melkproductie per koe steeg met 2,8 procent tot 9368 kilogram.",
+    "explanation_nl": "Dat was het gemiddelde in 2025, volgens het CBS. Dat is ruim 25 liter per dag.",
+    "explanation_en": "That was the average in 2025, according to Statistics Netherlands. It is over 25 litres a day.",
+    "veroudert": true
   },
   {
     "id": "eld-019",
@@ -845,7 +883,7 @@
       "oordeel": "goedgekeurd",
       "brongetal": "a minimum of 13,560 km",
       "bron_geopend": true,
-      "plezier": 5,
+      "plezier": 4,
       "opmerking": "Getal staat letterlijk op de Wikipedia-pagina.",
       "gekeurd_op": "2026-12-12",
       "speler": {
@@ -872,14 +910,18 @@
         }
       },
       "eigenaar": {
-        "oordeel": "opmerking",
-        "opmerking": "beetje random maar kan wel leuk zijn maar non stop dat kan toch niet of",
+        "oordeel": "goed",
+        "opmerking": "",
         "op": "2026-12-18",
-        "stap": "fix"
+        "stap": "klaar"
       },
-      "definitief": false,
+      "definitief": true,
       "aangepast_op": "2026-12-18T10:44:20Z",
-      "aanpassing": "vraag naar het record; grutto in de uitleg"
+      "aanpassing": "vraag naar het record; grutto in de uitleg",
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 5
+      }
     },
     "vorige_vraag": {
       "nl": "Hoe ver vloog een rosse grutto non-stop van Alaska naar Tasmanië?",

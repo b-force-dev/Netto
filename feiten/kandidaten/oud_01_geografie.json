@@ -502,7 +502,7 @@
       "explanation_nl": "Rusland loopt van UTC+2 tot UTC+12 en telt 11 tijdzones. (Wikipedia)",
       "explanation_en": "Russia spans 11 time zones from UTC+2 to UTC+12. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "11 tijdzones",
         "bron_geopend": true,
         "plezier": 4,
@@ -525,7 +525,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): bekend weetje, weinig verrassing). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {

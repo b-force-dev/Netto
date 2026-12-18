@@ -176,8 +176,8 @@
     },
     {
       "id": "giraf-voedsel",
-      "question_en": "How much food can an adult male giraffe eat in a day?",
-      "question_nl": "Hoeveel kan een volwassen mannetjesgiraf per dag eten?",
+      "question_en": "How many kilos of food can a male giraffe eat in one day?",
+      "question_nl": "Hoeveel kilo eten kan een giraffenmannetje op één dag op?",
       "answer": 34,
       "unit": "kg per dag",
       "category": "dieren",
@@ -201,18 +201,35 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "aanpassing": "zin natuurlijker",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
-        }
+          "tekst": "'Op kunnen' past bij een maximum; zo klopt de vraag met de bron (tot 34 kg).",
+          "op": "2026-12-18T11:07:04Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "ik weet niet wel leuk maar ja zo is vraag eignlikj niet dus",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "ik weet niet wel leuk maar ja zo is vraag eignlikj niet dus",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T11:07:04Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel kilo voedsel kan een volwassen mannetjesgiraf per dag eten?",
-        "en": "How many kilograms of food can an adult male giraffe eat daily?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoeveel kan een volwassen mannetjesgiraf per dag eten?",
+        "en": "How much food can an adult male giraffe eat in a day?",
+        "herschreven_op": "2026-12-18T11:07:04Z"
       }
     },
     {
@@ -284,12 +301,12 @@
           "reden": "Spelerstest: 5 lezers vonden hem leuk (gemiddeld 3,8 of hoger); getal nagekeken bij de bron."
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "meestal? like ja idk",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -301,7 +318,11 @@
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-18T10:44:20Z"
+        "aangepast_op": "2026-12-18T10:44:20Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang slaapt een giraf meestal achter elkaar als hij staat?",
@@ -612,11 +633,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "🤔 twijfel: Je kan creme puff weghalen toch en de oudste kat ooit done toch",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

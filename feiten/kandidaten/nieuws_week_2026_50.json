@@ -146,7 +146,7 @@
       "explanation_en": "Stefano Clerici's collection of 24,776 different sugar packets was recognised as the world's largest.",
       "explanation_nl": "De collectie van Stefano Clerici, 24.776 verschillende suikerzakjes, werd erkend als de grootste ter wereld.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "As of 13 September, the astonishing 24,776 items he owns were recognized as the world’s largest collection of sugar packets",
         "bron_geopend": true,
         "plezier": 4,
@@ -165,7 +165,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
           "op": "2026-12-18T07:52:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel suikerzakjes telt de wereldrecordverzameling van Stefano Clerici?",
@@ -247,7 +258,7 @@
       "explanation_en": "The Crimson Capsule, checked out in May 1983, was returned after 43 years with a note apologising for being a slow reader.",
       "explanation_nl": "Het boek The Crimson Capsule, geleend in mei 1983, werd na 43 jaar teruggebracht met een briefje over een trage lezer.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A Massachusetts library patron returned a book after 43 years.",
         "bron_geopend": true,
         "plezier": 5,
@@ -275,7 +286,18 @@
           "oordeel": "afkeuren",
           "tekst": "Nieuwsfeitje over een onbekend iemand: geen aanknopingspunt (en het nieuwsexperiment is gestopt).",
           "op": "2026-12-18T10:27:47Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe lang was een bibliotheekboek te laat toen het in 2026 terugkwam in Burlington (VS)?",
@@ -686,7 +708,7 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-17",
+          "op": "2026-12-18",
           "stap": "klaar"
         },
         "definitief": true,
@@ -779,7 +801,7 @@
       "explanation_en": "Leah Shutkever ate 613 grams of strawberries in one minute.",
       "explanation_nl": "Leah Shutkever at 613 gram aardbeien in één minuut.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the most strawberries eaten in one minute by scoffing 613 g (1.35 lb)",
         "bron_geopend": true,
         "plezier": 4,
@@ -806,7 +828,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekende persoon en een eetrecord zonder aanknopingspunt; kan ook zo weer verbroken worden.",
           "op": "2026-12-18T10:27:47Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram aardbeien at Leah Shutkever in één minuut?",
@@ -835,7 +868,7 @@
       "explanation_en": "The chocolate train in Milan is 55.27 metres long, or 5,527 centimetres.",
       "explanation_nl": "De chocoladetrein in Milaan is 55,27 meter lang, dat is 5.527 centimeter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "a 55.27-metre long old-style train.",
         "bron_geopend": true,
         "plezier": 5,
@@ -862,7 +895,18 @@
           "reden": "Je kunt de chocoladetrein vergelijken met echte treinwagons.",
           "ingetrokken_door": "Claude",
           "ingetrokken_op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe lang is het langste chocoladebeeld ter wereld, een chocoladetrein, in centimeter?",
