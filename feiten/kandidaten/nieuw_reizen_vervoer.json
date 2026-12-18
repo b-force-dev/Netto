@@ -1,13 +1,13 @@
 {
   "theme": "reizen en vervoer",
   "checked_on": "2026-12-18",
-  "source_note": "Gemaakt door Claude (Sonnet 5.5) op 18-12-2026; nog niet gekeurd.",
+  "source_note": "Gemaakt door Claude (Sonnet 5.5) op 18-12-2026; gekeurd op 18-12-2026 door Sonnet 5.5.",
   "puzzles": [],
   "questions": [
     {
       "id": "westray-kortste-vlucht",
-      "question_en": "How many seconds is the record for the world’s shortest scheduled flight?",
-      "question_nl": "Hoeveel seconden is het record op ’s werelds kortste lijnvlucht?",
+      "question_en": "How many seconds did the fastest-ever flight on the world’s shortest scheduled route take?",
+      "question_nl": "Hoeveel seconden duurde de snelste vlucht ooit op de kortste lijnvluchtroute ter wereld?",
       "answer": 53,
       "unit": "seconden",
       "category": "Luchtvaart",
@@ -16,7 +16,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The record for the fastest flight is 53 seconds. (also: 'Westray to Papa Westray route is the current shortest scheduled passenger flight in the world. Flights on the route are scheduled for one-and-a-half minutes')",
       "explanation_en": "The Loganair flight between the Orkney islands of Westray and Papa Westray is scheduled for under two minutes, and the fastest ever took just 53 seconds.",
-      "explanation_nl": "De Loganair-vlucht tussen de Schotse eilanden Westray en Papa Westray staat voor minder dan twee minuten gepland; de snelste ooit duurde maar 53 seconden."
+      "explanation_nl": "De Loganair-vlucht tussen de Schotse eilanden Westray en Papa Westray staat voor minder dan twee minuten gepland; de snelste ooit duurde maar 53 seconden.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The record for the fastest flight is 53 seconds.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "53 seconden staat letterlijk in de bron (Wikipedia). Het record is de snelste vlucht op de kortste lijnroute; de oude zin kon ook de geplande 90 seconden bedoelen, dus nu duidelijker. Bekend verrassend weetje, je kunt redeneren.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How many seconds is the record for the world’s shortest scheduled flight?",
+          "question_nl": "Hoeveel seconden is het record op ’s werelds kortste lijnvlucht?"
+        }
+      }
     },
     {
       "id": "lusitania-zinken",
@@ -30,7 +42,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The damage caused her to sink in 18 minutes, killing 1,197 passengers and crew.",
       "explanation_en": "A German U-boat torpedoed the British ocean liner in 1915; a second explosion followed and she sank far faster than the Titanic, which took almost three hours.",
-      "explanation_nl": "In 1915 torpedeerde een Duitse onderzeeër het Britse oceaanschip; na een tweede explosie zonk het veel sneller dan de Titanic, die er bijna drie uur over deed."
+      "explanation_nl": "In 1915 torpedeerde een Duitse onderzeeër het Britse oceaanschip; na een tweede explosie zonk het veel sneller dan de Titanic, die er bijna drie uur over deed.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The damage caused her to sink in 18 minutes, killing 1,197 passengers and crew.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "18 minuten staat letterlijk in de bron. Bekend schip, je kunt redeneren (Titanic deed er bijna drie uur over), getal verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "evel-knievel-wembley-bussen",
@@ -44,7 +64,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "On May 26, 1975, in front of 90,000 people at Wembley Stadium in London, Knievel crashed while trying to land a jump over 13 redundant single-deck AEC Merlin buses",
       "explanation_en": "The daredevil crashed on the landing, broke his pelvis and announced his retirement on the spot, although he did jump again later that year.",
-      "explanation_nl": "De stuntman kwam hard neer bij de landing, brak zijn bekken en kondigde ter plekke zijn afscheid aan, maar sprong later dat jaar toch weer."
+      "explanation_nl": "De stuntman kwam hard neer bij de landing, brak zijn bekken en kondigde ter plekke zijn afscheid aan, maar sprong later dat jaar toch weer.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Knievel crashed while trying to land a jump over 13 redundant single-deck AEC Merlin buses",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "13 bussen staat letterlijk in de bron. Bekende stuntman, je kunt je een rij bussen voorstellen; verrassing matig, daarom 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "suez-gele-vloot-schepen",
@@ -58,7 +86,14 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "From 1967 to 1975, 15 ships and their crews were trapped in the Suez Canal after the Six-Day War between Israel and Egypt.",
       "explanation_en": "The stranded crews, nicknamed the Yellow Fleet because desert sand covered the ships, founded their own association, held their own ‘Olympic Games’ and even issued stamps.",
-      "explanation_nl": "De vastgezette bemanningen kregen de bijnaam Gele Vloot omdat woestijnzand de schepen bedekte; ze richtten een eigen vereniging op, hielden hun eigen ‘Olympische Spelen’ en gaven zelfs postzegels uit."
+      "explanation_nl": "De vastgezette bemanningen kregen de bijnaam Gele Vloot omdat woestijnzand de schepen bedekte; ze richtten een eigen vereniging op, hielden hun eigen ‘Olympische Spelen’ en gaven zelfs postzegels uit.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "From 1967 to 1975, 15 ships and their crews were trapped in the Suez Canal (elders op dezelfde pagina: 'all fourteen ships')",
+        "bron_geopend": true,
+        "opmerking": "Bron spreekt zichzelf tegen: 15 schepen in de inleiding, 'all fourteen ships' in de tekst over 1967. Daarom geen betrouwbaar exact getal; afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "motor-meeste-mensen",
@@ -72,7 +107,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most people on one moving motorcycle is 58, achieved by The ASC Tornadoes Motorcycle Team (India) in Karnataka, India, on 19 November 2017.",
       "explanation_en": "A soldiers’ display team of the Indian Army rode a single motorcycle with 58 people on it, beating the old record by two riders.",
-      "explanation_nl": "Een stuntteam van het Indiase leger reed op één motor met 58 mensen en verbeterde het oude record met twee personen."
+      "explanation_nl": "Een stuntteam van het Indiase leger reed op één motor met 58 mensen en verbeterde het oude record met twee personen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The most people on one moving motorcycle is 58, achieved by The ASC Tornadoes Motorcycle Team (India) in Karnataka, India, on 19 November 2017.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "58 staat letterlijk op de Guinness-pagina. Gewoon voorwerp (motor), je kunt redeneren en het getal verrast. De verrassing zit in het getal, niet alleen in 'allemaal'.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "baychimo-spookschip",
@@ -86,7 +129,14 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The last recorded sighting of Baychimo was by a group of Inuit in 1969, 38 years after she was abandoned.",
       "explanation_en": "The cargo ship was abandoned in the ice off Alaska in 1931, but kept drifting and was spotted again and again; nobody knows what happened to it afterwards.",
-      "explanation_nl": "Het vrachtschip werd in 1931 in het ijs bij Alaska verlaten, maar bleef ronddrijven en werd steeds opnieuw gezien; wat er daarna mee gebeurde, weet niemand."
+      "explanation_nl": "Het vrachtschip werd in 1931 in het ijs bij Alaska verlaten, maar bleef ronddrijven en werd steeds opnieuw gezien; wat er daarna mee gebeurde, weet niemand.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The last recorded sighting of Baychimo was by a group of Inuit in 1969, 38 years after she was abandoned.",
+        "bron_geopend": true,
+        "opmerking": "Getal klopt (38), maar onbekend schip en een aantal jaren dat je niet kunt afleiden: pure gok. Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "bligh-open-boot-dagen",
@@ -100,7 +150,14 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Bligh succeeded in reaching Timor after a 47-day voyage, the only casualty being the crewman killed on Tofua.",
       "explanation_en": "Set adrift in a small launch with 18 loyal men, Bligh sailed 3,618 nautical miles to Timor and lost only one man, who was killed on the island of Tofua.",
-      "explanation_nl": "Met 18 trouwe mannen in een kleine sloep op zee gezet, voer Bligh 3.618 zeemijl naar Timor en verloor maar één man, die op het eiland Tofua werd gedood."
+      "explanation_nl": "Met 18 trouwe mannen in een kleine sloep op zee gezet, voer Bligh 3.618 zeemijl naar Timor en verloor maar één man, die op het eiland Tofua werd gedood.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Bligh succeeded in reaching Timor after a 47-day voyage",
+        "bron_geopend": true,
+        "opmerking": "Wikipedia noemt 47 dagen (gerekend vanaf de muiterij), maar de reis in de open boot wordt elders meestal als 41 dagen genoemd (4 mei tot 14 juni). Vraag is niet eenduidig en bronnen verschillen; afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "glacier-express-tunnels",
@@ -114,7 +171,14 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "It journeys 291 km through the center of the Swiss Alps, over 291 bridges, through 91 tunnels",
       "explanation_en": "Promoted as ‘the slowest express train in the world’, the Glacier Express runs 291 kilometres from Zermatt to Chur and crosses the Oberalp Pass at 2,033 metres.",
-      "explanation_nl": "De Glacier Express, aangeprezen als ‘de langzaamste sneltrein ter wereld’, rijdt 291 kilometer van Zermatt naar Chur en klimt over de Oberalppas op 2.033 meter."
+      "explanation_nl": "De Glacier Express, aangeprezen als ‘de langzaamste sneltrein ter wereld’, rijdt 291 kilometer van Zermatt naar Chur en klimt over de Oberalppas op 2.033 meter.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "It journeys 291 kilometres through the center of the Swiss Alps, over 291 bridges, through 91 tunnels",
+        "bron_geopend": true,
+        "opmerking": "Getal klopt (91 tunnels), maar het aantal tunnels van een toeristentrein is een gok zonder verrassing of houvast. Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "grand-central-perrons",
@@ -128,12 +192,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Grand Central covers 48 acres and has 44 platforms, more than any other railroad station in the world.",
       "explanation_en": "All 44 platforms lie underground on two levels and serve 67 tracks in total, more than at any other railway station in the world.",
-      "explanation_nl": "Alle 44 perrons liggen ondergronds op twee niveaus en horen bij 67 sporen in totaal, meer dan bij enig ander station ter wereld."
+      "explanation_nl": "Alle 44 perrons liggen ondergronds op twee niveaus en horen bij 67 sporen in totaal, meer dan bij enig ander station ter wereld.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Grand Central covers 48 acres and has 44 platforms, more than any other railroad station in the world.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "44 perrons staat letterlijk in de bron. Zeer bekend station; een gewoon station heeft 5 tot 15 perrons, dus 44 verrast; je kunt redeneren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "ford-model-t-minuten",
-      "question_en": "How many minutes did it take to build a Model T on Ford’s assembly line?",
-      "question_nl": "Hoeveel minuten duurde het om een Ford Model T aan de lopende band te bouwen?",
+      "question_en": "How many minutes did it take to build one complete Model T on Ford’s assembly line?",
+      "question_nl": "Hoeveel minuten duurde het om één complete Ford Model T aan de lopende band te bouwen?",
       "answer": 93,
       "unit": "minuten",
       "category": "Voertuigen",
@@ -142,7 +214,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Ford's cars came off the line in three-minute intervals, much faster than previous methods, reducing production time from 12½ hours before to 93 minutes by 1914",
       "explanation_en": "By 1914 a Model T needed only 93 minutes of production time instead of 12½ hours, and a finished car rolled off the line every three minutes.",
-      "explanation_nl": "In 1914 kostte een Model T nog maar 93 minuten productietijd in plaats van 12,5 uur, en elke drie minuten rolde er een nieuwe auto van de band."
+      "explanation_nl": "In 1914 kostte een Model T nog maar 93 minuten productietijd in plaats van 12,5 uur, en elke drie minuten rolde er een nieuwe auto van de band.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "reducing production time from 12½ hours before to 93 minutes by 1914",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "93 minuten staat letterlijk in de bron (Wikipedia). De oude zin kon ook met 3 beantwoord worden (elke drie minuten rolt er een auto af); nu staat er 'één complete auto'. Bekend onderwerp, verrassend getal.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How many minutes did it take to build a Model T on Ford’s assembly line?",
+          "question_nl": "Hoeveel minuten duurde het om een Ford Model T aan de lopende band te bouwen?"
+        }
+      }
     },
     {
       "id": "glenfinnan-viaduct-bogen",
@@ -156,7 +240,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The viaduct is built from mass concrete, and has 21 semicircular spans of 50 ft. (caption: 'Thirteen of the viaduct's twenty-one arches')",
       "explanation_en": "The Glenfinnan Viaduct, where the Hogwarts Express crosses in the Harry Potter films, is the longest concrete railway bridge in Scotland.",
-      "explanation_nl": "Het viaduct van Glenfinnan, waar de Zweinsteinexpres in de Harry Potter-films overheen rijdt, is de langste betonnen spoorbrug van Schotland."
+      "explanation_nl": "Het viaduct van Glenfinnan, waar de Zweinsteinexpres in de Harry Potter-films overheen rijdt, is de langste betonnen spoorbrug van Schotland.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The viaduct is built from mass concrete, and has 21 semicircular spans of 50 ft.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "21 bogen staat letterlijk in de bron; het onderschrift zegt ook 'twenty-one arches'. Bekend door Harry Potter, je kunt redeneren uit de lengte van 380 m; weinig verrassing, daarom 3.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "spirit-of-australia-snelheid",
@@ -170,7 +262,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Spirit of Australia is a wooden speed boat built in a Sydney backyard, by Ken Warby, that broke and set the world water speed record on 8 October 1978 with a speed of 511.11 km/h (317.58 mph).",
       "explanation_en": "Ken Warby built the wooden jet boat Spirit of Australia in his backyard in Sydney and set the record in 1978 on a dam in New South Wales; it still stands.",
-      "explanation_nl": "Ken Warby bouwde de houten straalboot Spirit of Australia in zijn achtertuin in Sydney en zette het record in 1978 op een stuwmeer in Nieuw-Zuid-Wales; het staat nog steeds."
+      "explanation_nl": "Ken Warby bouwde de houten straalboot Spirit of Australia in zijn achtertuin in Sydney en zette het record in 1978 op een stuwmeer in Nieuw-Zuid-Wales; het staat nog steeds.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "broke and set the world water speed record on 8 October 1978 with a speed of 511.11 km/h (317.58 mph)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "511,11 km/u in de bron, afgerond naar 511 (alleen decimalen). Record staat sinds 1978. Je kunt redeneren (speedboot) en 511 km/u verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "great-train-robbery-zakken",
@@ -184,7 +284,14 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "£2,631,784 is a figure quoted in the press, although the police investigation states the theft as £2,595,997 10s., in 636 packages, contained in 120 mailbags",
       "explanation_en": "The gang stopped a Royal Mail train in England and ran off with 120 bags of banknotes worth about £2.6 million; they could take no more because of a 30-minute time limit.",
-      "explanation_nl": "De bende hield in Engeland een postrein tegen en liep weg met 120 zakken bankbiljetten, samen zo’n 2,6 miljoen pond waard; meer lukte niet door een tijdslimiet van 30 minuten."
+      "explanation_nl": "De bende hield in Engeland een postrein tegen en liep weg met 120 zakken bankbiljetten, samen zo’n 2,6 miljoen pond waard; meer lukte niet door een tijdslimiet van 30 minuten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the police investigation states the theft as £2,595,997 10s., in 636 packages, contained in 120 mailbags",
+        "bron_geopend": true,
+        "opmerking": "Getal klopt (120), maar het aantal postzakken is een gok zonder verrassing en zonder houvast. Plezier 2.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "langste-file-lyon-parijs",
@@ -198,7 +305,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The longest ever reported was that which stretched 176 km (109 miles) northwards from Lyon towards Paris, France on 16 February 1980.",
       "explanation_en": "On 16 February 1980 returning skiers and bad weather piled up traffic from Lyon towards Paris over a stretch of 176 kilometres.",
-      "explanation_nl": "Op 16 februari 1980 zorgden terugkerende wintersporters en slecht weer voor een rij auto’s van Lyon richting Parijs over een afstand van 176 kilometer."
+      "explanation_nl": "Op 16 februari 1980 zorgden terugkerende wintersporters en slecht weer voor een rij auto’s van Lyon richting Parijs over een afstand van 176 kilometer.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The longest ever reported was that which stretched 176 km (109 miles) northwards from Lyon towards Paris, France on 16 February 1980.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "176 kilometer staat letterlijk op de Guinness-pagina. Iedereen kent files, je kunt redeneren en 176 km verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "fietstaxi-edinburgh-istanbul",
@@ -212,7 +327,14 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The longest journey by cycle rickshaw/pedicab (male) is 6,248.28 km (3882.50 miles) and was achieved by Len Collingwood (UK) between Edinburgh (UK) and Istanbul (Turkey) from 1 June to 17 September 2018.",
       "explanation_en": "Len Collingwood, aged 66, pedalled a cycle rickshaw from Edinburgh to Istanbul in 2018 and covered 6,248.28 kilometres, far more than the straight line.",
-      "explanation_nl": "De 66-jarige Len Collingwood trapte in 2018 een fietstaxi van Edinburgh naar Istanbul en legde 6.248,28 kilometer af, veel meer dan de rechte lijn."
+      "explanation_nl": "De 66-jarige Len Collingwood trapte in 2018 een fietstaxi van Edinburgh naar Istanbul en legde 6.248,28 kilometer af, veel meer dan de rechte lijn.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The longest journey by cycle rickshaw/pedicab (male) is 6,248.28 km",
+        "bron_geopend": true,
+        "opmerking": "Getal klopt, maar het is een maakrecord: de afstand is wat één man wilde fietsen. Het is een van vier 'langste reis met voertuig X'-records; alleen de taxi-wereldreis blijft. Plezier 3 en twijfel: afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "graf-zeppelin-vluchten",
@@ -226,12 +348,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Graf Zeppelin made 590 flights totalling almost 1.7 million kilometres (over 1 million miles).",
       "explanation_en": "Between 1928 and 1937 the German passenger airship made 590 flights, including a trip around the world, and covered almost 1.7 million kilometres.",
-      "explanation_nl": "Tussen 1928 en 1937 maakte het Duitse passagiersluchtschip 590 vluchten, waaronder een reis om de wereld, en legde bijna 1,7 miljoen kilometer af."
+      "explanation_nl": "Tussen 1928 en 1937 maakte het Duitse passagiersluchtschip 590 vluchten, waaronder een reis om de wereld, en legde bijna 1,7 miljoen kilometer af.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Graf Zeppelin made 590 flights totalling almost 1.7 million kilometres",
+        "bron_geopend": true,
+        "opmerking": "Getal klopt (590), maar het aantal vluchten van één luchtschip is een gok zonder houvast. Plezier 3 en twijfel: afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "kleinste-boot-atlantisch",
       "question_en": "How many centimetres long is the smallest sailing boat that crossed the Atlantic?",
-      "question_nl": "Hoeveel centimeter lang is het kleinste zeilbootje dat de Atlantische Oceaan overstak?",
+      "question_nl": "Hoeveel centimeter lang is de kleinste zeilboot die de Atlantische Oceaan overstak?",
       "answer": 162,
       "unit": "centimeter",
       "category": "Schepen",
@@ -240,7 +369,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The smallest wind-powered boat to cross the Atlantic is Father's Day , which measured 1.62 m (5 ft 4 in) and was captained by Hugo Vihlen (USA) from to 14 June to 27 September 1993.",
       "explanation_en": "The sailboat Father’s Day measured just 1.62 metres, shorter than most adults, and took 106 days to sail from Newfoundland to Falmouth in 1993.",
-      "explanation_nl": "Het zeilbootje Father’s Day was maar 1,62 meter lang, korter dan de meeste volwassenen, en deed er in 1993 106 dagen over om van Newfoundland naar Falmouth te zeilen."
+      "explanation_nl": "Het zeilbootje Father’s Day was maar 1,62 meter lang, korter dan de meeste volwassenen, en deed er in 1993 106 dagen over om van Newfoundland naar Falmouth te zeilen.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The smallest wind-powered boat to cross the Atlantic is Father's Day, which measured 1.62 m (5 ft 4 in)",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "1,62 m = 162 cm staat letterlijk op de Guinness-pagina. Een boot korter dan een volwassene over de oceaan: legendarisch wauw-effect. NL 'zeilbootje' veranderd in 'zeilboot' omdat het verkleinwoord al een hint geeft en de EN-zin dat niet doet.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How many centimetres long is the smallest sailing boat that crossed the Atlantic?",
+          "question_nl": "Hoeveel centimeter lang is het kleinste zeilbootje dat de Atlantische Oceaan overstak?"
+        }
+      }
     },
     {
       "id": "hoogste-spoorlijn-tanggula",
@@ -254,7 +395,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "the Tanggula Pass, the highest point on a railway in the world at 5,072 m above sea level",
       "explanation_en": "The Qinghai–Tibet railway crosses the Tanggula Pass at 5,072 metres, higher than any mountain in the Alps.",
-      "explanation_nl": "De spoorlijn van Qinghai naar Tibet kruist de Tanggulapas op 5.072 meter, hoger dan elke berg in de Alpen."
+      "explanation_nl": "De spoorlijn van Qinghai naar Tibet kruist de Tanggulapas op 5.072 meter, hoger dan elke berg in de Alpen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the Tanggula Pass, the highest point on a railway in the world at 5,072 m (16,640 ft) above sea level",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "5.072 meter staat letterlijk in de bron. Je kunt redeneren (hoger dan de Alpen) en het getal verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "taxi-hoogste-punt",
@@ -268,12 +417,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The highest altitude reached by taxi is 5,225.4 m (17,143 ft) by Leigh Purnell, Paul Archer, Johno Ellison and Matthew Prior (all UK) in Hannah, a 1992 LTI Fairway FX4 – a London black taxi cab – in Qinghai Province, China, on 29 August 2011.",
       "explanation_en": "A London black cab drove up to 5,225.4 metres on the Tibetan Plateau in 2011, higher than Mont Blanc, and the same cab later drove around the world.",
-      "explanation_nl": "Een Londense black cab reed in 2011 op het Tibetaanse plateau tot 5.225,4 meter hoogte, hoger dan de Mont Blanc, en dezelfde taxi reed later de hele wereld rond."
+      "explanation_nl": "Een Londense black cab reed in 2011 op het Tibetaanse plateau tot 5.225,4 meter hoogte, hoger dan de Mont Blanc, en dezelfde taxi reed later de hele wereld rond.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The highest altitude reached by taxi is 5,225.4 m (17,143 ft)",
+        "bron_geopend": true,
+        "opmerking": "Getal klopt, maar het is een stuntrecord met dezelfde taxi als de wereldreis (te veel bijna dezelfde vragen) en een van vier 'record met voertuig X'. Alleen de taxi-wereldreis blijft; afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "fietsen-24-uur-weg",
-      "question_en": "How far did the record cyclist ride on the road in 24 hours?",
-      "question_nl": "Hoe ver fietste de recordhouder in 24 uur op de weg?",
+      "question_en": "How far has one cyclist ever ridden on the road in 24 hours?",
+      "question_nl": "Hoe ver heeft één fietser ooit op de weg in 24 uur gefietst?",
       "answer": 1026,
       "unit": "kilometer",
       "category": "Voertuigen",
@@ -282,7 +438,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The greatest distance covered in 24 hours by bicycle (WUCA) (Male) (Solo) (Road) is 637.66 miles (1,026.217 km) and was achieved by Christoph Strasser (Austria)",
       "explanation_en": "Austrian ultra-cyclist Christoph Strasser rode 1,026.217 kilometres on a closed course in 24 hours in 2021, an average of 42.76 km/h (men’s solo road record).",
-      "explanation_nl": "De Oostenrijkse ultrafietser Christoph Strasser reed in 2021 in 24 uur 1.026,217 kilometer op een afgesloten parcours, gemiddeld 42,76 km/u (solorecord mannen op de weg)."
+      "explanation_nl": "De Oostenrijkse ultrafietser Christoph Strasser reed in 2021 in 24 uur 1.026,217 kilometer op een afgesloten parcours, gemiddeld 42,76 km/u (solorecord mannen op de weg).",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The greatest distance covered in 24 hours by bicycle (WUCA) (Male) (Solo) (Road) is 637.66 miles (1,026.217 km)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "1.026,217 km, afgerond naar 1026 (alleen decimalen); Guinness-pagina. De oude zin 'de recordhouder' liet open om welk record (baan, vrouwen) het ging; nu 'één fietser op de weg'. De voorwaarde man/solo staat in de uitleg. 1.026 km in één dag verrast; je kunt redeneren via de snelheid.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How far did the record cyclist ride on the road in 24 hours?",
+          "question_nl": "Hoe ver fietste de recordhouder in 24 uur op de weg?"
+        }
+      }
     },
     {
       "id": "eerste-autotocht-vs-dagen",
@@ -296,7 +464,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "They arrived in New York City on July 26, 1903, 63 days, 12 hours, and 30 minutes after commencing their journey in San Francisco, in the first automobile to successfully transit the North American continent.",
       "explanation_en": "In 1903 Horatio Nelson Jackson won a $50 bet by driving from San Francisco to New York with a mechanic and a dog named Bud, in 63 days and 12½ hours.",
-      "explanation_nl": "In 1903 won Horatio Nelson Jackson een weddenschap van 50 dollar door met een monteur en de hond Bud van San Francisco naar New York te rijden, in 63 dagen en 12,5 uur."
+      "explanation_nl": "In 1903 won Horatio Nelson Jackson een weddenschap van 50 dollar door met een monteur en de hond Bud van San Francisco naar New York te rijden, in 63 dagen en 12,5 uur.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "They arrived in New York City on July 26, 1903, 63 days, 12 hours, and 30 minutes after commencing their journey in San Francisco, in the first automobile to successfully transit the North American continent.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "63 dagen (en 12,5 uur) staat letterlijk in de bron; antwoord 63 is het gehele aantal dagen. Verhaal met hond Bud en een weddenschap; je kunt redeneren en het verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "taxi-wereldreis-kilometers",
@@ -310,7 +486,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Leigh Purnell, Paul Archer and Johno Ellison (all UK) left Covent Garden, London, UK, by taxi on 17 February 2011 and travelled 69,716.12 km (43,319.5 miles) around the globe, returning to Covent Garden, London, UK, on 11 May 2012.",
       "explanation_en": "Three friends drove a 1992 London black cab around the globe between 2011 and 2012 and covered 69,716.12 kilometres, with the meter reading £79,006.80.",
-      "explanation_nl": "Drie vrienden reden tussen 2011 en 2012 in een Londense black cab uit 1992 de wereld rond en legden 69.716,12 kilometer af; de meter stond uiteindelijk op 79.006,80 pond."
+      "explanation_nl": "Drie vrienden reden tussen 2011 en 2012 in een Londense black cab uit 1992 de wereld rond en legden 69.716,12 kilometer af; de meter stond uiteindelijk op 79.006,80 pond.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "travelled 69,716.12 km (43,319.5 miles) around the globe",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "69.716 km (afgerond van 69.716,12) staat op de Guinness-pagina. Sterkste van de vier 'langste reis'-records: bekende zwarte Londense taxi, en meer dan de omtrek van de aarde (40.000 km) verrast. Antwoord boven 20.000: lastig voor puzzels, maar sterk.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "dubbeldekker-wereldreis-kilometers",
@@ -324,7 +508,14 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Between 6 November 1988 and 3 December 1989 Hughie Thompson, John Weston and Richard Steel (all UK) covered 87,367 km (54,289 miles) through 18 countries in the World Bus, a red London Routemaster double-decker bus.",
       "explanation_en": "Between 1988 and 1989 three Britons drove a Routemaster double-decker through 18 countries, from London via Sydney and New York back to London, covering 87,367 kilometres.",
-      "explanation_nl": "Tussen 1988 en 1989 reden drie Britten met een Routemaster-dubbeldekker door 18 landen, van Londen via Sydney en New York terug naar Londen, in totaal 87.367 kilometer."
+      "explanation_nl": "Tussen 1988 en 1989 reden drie Britten met een Routemaster-dubbeldekker door 18 landen, van Londen via Sydney en New York terug naar Londen, in totaal 87.367 kilometer.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "covered 87,367 km (54,289 miles) through 18 countries in the World Bus",
+        "bron_geopend": true,
+        "opmerking": "Getal klopt, maar bijna dezelfde vraag als de taxi-wereldreis (Londens voertuig, record, kilometers; antwoord ook boven 20.000). Van de vier 'langste reis'-records blijft alleen de taxi; afgekeurd.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "pan-am-maanvluchten-wachtlijst",
@@ -338,7 +529,14 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Its waiting list was closed on March 3, 1971, when the program became an administrative burden during an era of financial troubles at the airline. By then, the list had 93,000 names from 90 countries",
       "explanation_en": "From 1968 to 1971 the airline gave out free membership cards for its ‘First Moon Flights Club’; the list closed with 93,000 names, among them Ronald Reagan and Walter Cronkite.",
-      "explanation_nl": "Van 1968 tot 1971 gaf de maatschappij gratis lidmaatschapskaarten uit voor haar ‘First Moon Flights Club’; de lijst sloot met 93.000 namen, onder wie Ronald Reagan en Walter Cronkite."
+      "explanation_nl": "Van 1968 tot 1971 gaf de maatschappij gratis lidmaatschapskaarten uit voor haar ‘First Moon Flights Club’; de lijst sloot met 93.000 namen, onder wie Ronald Reagan en Walter Cronkite.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the list had 93,000 names from 90 countries",
+        "bron_geopend": true,
+        "opmerking": "Getal staat in de bron, maar is een afgeronde schatting op duizendtallen (93.000 namen) en dus geen exact telgetal. Leuk onderwerp, maar afgekeurd op rond getal.",
+        "gekeurd_op": "2026-12-18"
+      }
     }
   ]
 }
