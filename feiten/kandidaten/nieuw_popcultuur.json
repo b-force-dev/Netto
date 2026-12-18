@@ -6,10 +6,10 @@
   "questions": [
     {
       "id": "chaplin-flower-takes",
-      "question_en": "What is the world record for the most takes of a single film scene?",
-      "question_nl": "Wat is het wereldrecord voor het aantal takes van één filmscène?",
+      "question_en": "What is the world record for how many times one film scene was shot?",
+      "question_nl": "Wat is het wereldrecord voor hoe vaak één filmscène opnieuw is opgenomen?",
       "answer": 342,
-      "unit": "takes",
+      "unit": "keer",
       "category": "film",
       "why_uncertain": "Een bloem kopen lijkt zo gepiept, maar hoe vaak wil een perfectionist dat overdoen?",
       "source_url": "https://www.guinnessworldrecords.com/world-records/69807-most-retakes-for-one-scene",
@@ -27,8 +27,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Het is het wereldrecord voor de meeste takes van één filmscène, maar de vraag zei dat niet. Nu vraagt hij naar het record; Chaplin staat in de uitleg.",
-          "op": "2026-12-18T12:34:02Z",
+          "tekst": "Het woord 'takes' kent niet iedereen. Nu staat er: hoe vaak één filmscène opnieuw is opgenomen.",
+          "op": "2026-12-18T12:41:22Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "wat is dit?",
@@ -42,10 +42,15 @@
           "stap": "fix"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T12:34:02Z",
-        "aanpassing": "Vraag gaat nu over het record; Chaplin en City Lights staan in de uitleg."
+        "aangepast_op": "2026-12-18T12:41:22Z",
+        "aanpassing": "'Takes' vervangen door gewone woorden: hoe vaak een scène opnieuw is opgenomen."
       },
       "vorige_vraag": {
+        "nl": "Wat is het wereldrecord voor het aantal takes van één filmscène?",
+        "en": "What is the world record for the most takes of a single film scene?",
+        "herschreven_op": "2026-12-18T12:41:22Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel takes had Charlie Chaplin nodig voor de scène waarin hij in City Lights een bloem koopt?",
         "en": "How many takes did Charlie Chaplin need for the scene where he buys a flower in City Lights?",
         "herschreven_op": "2026-12-18T12:34:02Z"
