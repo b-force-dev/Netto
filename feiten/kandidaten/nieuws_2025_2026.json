@@ -1494,7 +1494,7 @@
       "explanation_en": "The museum was fully inaugurated on 1 November 2025.",
       "explanation_nl": "Het museum werd op 1 november 2025 officieel geopend.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "such as the complete King Tutankhamun collection comprising 5,398 pieces, on display in a 7,500 m2 (81,000 ft2) section of the museum.",
         "bron_geopend": true,
         "plezier": 4,
@@ -1507,7 +1507,10 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 5,
-        "aanpassing": "Het onduidelijke woord Toetanchamon-stukken vervangen."
+        "aanpassing": "Het onduidelijke woord Toetanchamon-stukken vervangen.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Dubbel: zelfde getal (5398) als de definitieve vraag over de voorwerpen in het graf van Toetanchamon.",
+        "opgeruimd_op": "2026-12-18"
       },
       "vorige_vraag": {
         "nl": "Hoeveel Toetanchamon-stukken zijn te zien in het Grand Egyptian Museum?",
