@@ -311,7 +311,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "1.118 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -331,12 +331,12 @@
         },
         "plezier_voor_spelers": 4,
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "doe ook hier bij de schotweg",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -349,7 +349,11 @@
           }
         },
         "aangepast_op": "2026-12-18T18:16:40Z",
-        "aanpassing": "'Bij de schoft' weggehaald."
+        "aanpassing": "'Bij de schoft' weggehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "explanation_nl": "De Duitse dog Zeus was 1,118 meter, gemeten bij de schoft (de hoogste plek van de rug). Op zijn achterpoten was hij meer dan 2 meter.",
       "explanation_en": "Zeus the Great Dane stood 1.118 metres at the shoulder. On his hind legs he was over 2 metres tall.",
@@ -660,7 +664,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "219 cm",
         "bron_geopend": true,
         "plezier": 4,
@@ -681,12 +685,12 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "'Schofthoogte' weggehaald.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "duplicate? deze vraag hadden we toch al en domme schoft lol",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -698,7 +702,11 @@
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-18T18:16:40Z"
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "explanation_nl": "Het paard Sampson was 219 centimeter, gemeten bij de schoft: de hoogste plek van de rug, net achter de nek.",
       "explanation_en": "Sampson the horse stood 219 cm, measured at the withers: the top of the back, just behind the neck.",
@@ -1147,9 +1155,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T18:27:12Z",
         "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
         "claude_mening": {

@@ -1050,10 +1050,10 @@
       "explanation_nl": "De Grand Canyon bereikt een diepte van 1.857 meter. (Wikipedia)",
       "explanation_en": "The Grand Canyon reaches a depth of 1,857 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "1,857 meters",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Vraag in beide talen op dezelfde bronwaarde afgestemd.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Grand_Canyon",
@@ -1069,7 +1069,18 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep is de Grand Canyon op zijn diepste punt?",

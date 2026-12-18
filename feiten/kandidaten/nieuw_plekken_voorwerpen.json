@@ -88,7 +88,7 @@
         "brongetal": "Weight: 300kg including counterweights",
         "bron_geopend": false,
         "bron_gezien_via": "zoekresultaten die parliament.uk-pagina's citeren (bron zelf geeft 403)",
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Getal is 300 kg voor één wijzer incl. contragewichten (uitleg noemt dit). Bron zelf niet geopend; bevestigd via Parliament-pagina's in zoekresultaten. Plezier 3: wijzers lijken licht.",
         "gekeurd_op": "2026-12-17",
         "aanpassing": "'Big Ben-toren inclusief tegengewichten' vervangen door 'de klok op de Elizabeth Tower'.",
@@ -104,13 +104,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "dit zegt nu rare zin terwijl het wel leuk is maar die inclusief tegengewichten is en elizabetht tower noemde je bij andere vraag?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T18:16:40Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe zwaar is één uurwijzer van de Big Ben-toren inclusief tegengewichten?",

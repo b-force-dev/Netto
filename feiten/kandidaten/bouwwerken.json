@@ -631,7 +631,7 @@
       "explanation_en": "The castle also has 440 rooms and 84 staircases.",
       "explanation_nl": "Het kasteel heeft ook 440 kamers en 84 trappen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The château features 440 rooms, 282 fireplaces, and 84 staircases.",
         "bron_geopend": true,
         "plezier": 4,
@@ -656,12 +656,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       }
     },
     {

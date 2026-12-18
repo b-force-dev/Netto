@@ -115,7 +115,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel zout zit er gemiddeld in een kilogram zeewater?",
@@ -405,13 +416,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: wow dis wel cool maar wrm in 2011",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T18:16:40Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel zout zat er in 2011 in een kilogram water uit de Dode Zee?",
@@ -926,7 +941,7 @@
       "explanation_en": "The edge of the falls is 2,700 metres long and splits the water into 150 to 300 separate falls, depending on the water level.",
       "explanation_nl": "De rand van de watervallen is 2.700 meter lang en verdeelt het water over 150 tot 300 losse vallen, afhankelijk van de waterstand.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "2,700 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -949,7 +964,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
           "op": "2026-12-18T10:48:28Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter breed zijn de Iguaçuwatervallen?",
@@ -2265,7 +2291,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter wordt een volwassen giraffe maximaal?",

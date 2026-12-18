@@ -338,14 +338,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "misschien gwn effe duidelijk maken van engelsand tot frankrijk fozo",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -730,9 +727,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -758,7 +755,7 @@
       "explanation_nl": "Het beeld zelf is 30 meter hoog. Het staat op een sokkel van 8 meter, boven op een berg van 700 meter.",
       "explanation_en": "The statue itself is 30 metres tall. It stands on an 8-metre pedestal on top of a 700-metre mountain.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "30 metres (98 ft) high",
         "bron_geopend": true,
         "plezier": 4,
@@ -789,13 +786,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: dit is opzich prima alelen vink jammer zonder sokkel of ja eweet je maakt zin beetje goedkoop",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T18:16:40Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hoog is het Christusbeeld in Rio de Janeiro zonder sokkel?",

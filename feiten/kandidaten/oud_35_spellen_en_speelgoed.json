@@ -626,14 +626,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: eignelijk wel leuk maar misschien dan iet skorter of aantal velden op monopoly gwn ofzo?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T18:16:40Z",
-        "aanpassing": "Zin korter: straten, stations en nutsbedrijven staan nu in de uitleg."
+        "aanpassing": "Zin korter: straten, stations en nutsbedrijven staan nu in de uitleg.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "explanation_nl": "Het bord heeft 40 vakjes. 28 daarvan kun je kopen: 22 straten, 4 stations en 2 nutsbedrijven.",
       "explanation_en": "The board has 40 spaces. You can buy 28 of them: 22 streets, 4 stations and 2 utilities.",

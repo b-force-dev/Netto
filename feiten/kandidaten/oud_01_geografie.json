@@ -483,8 +483,8 @@
     },
     {
       "id": "oud-nr296",
-      "question_en": "How many time zones does Russia span?",
-      "question_nl": "Hoeveel tijdzones overspant Rusland over zijn gehele grondgebied?",
+      "question_en": "How many time zones does Russia have?",
+      "question_nl": "Hoeveel tijdzones heeft Rusland?",
       "answer": 11,
       "unit": "tijdzones",
       "category": "Geografie",
@@ -523,8 +523,13 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): bekend weetje, weinig verrassing). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Goede vraag, alleen de zin was stijf. Nu kort. (Er is ook een vraag over de Trans-Siberische spoorlijn: 8 tijdzones. Ander getal, mag samen.)",
+          "op": "2026-12-18T18:34:56Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         },
         "model_oordeel": {
           "oordeel": "goedgekeurd_na_aanpassing",
@@ -532,11 +537,18 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "",
+          "opmerking": "🤔 twijfel",
           "op": "2026-12-18",
-          "stap": "klaar"
+          "stap": "fix"
         },
-        "definitief": true
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:34:56Z",
+        "aanpassing": "'Overspant over zijn gehele grondgebied' vervangen door 'heeft'."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel tijdzones overspant Rusland over zijn gehele grondgebied?",
+        "en": "How many time zones does Russia span?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
       }
     },
     {

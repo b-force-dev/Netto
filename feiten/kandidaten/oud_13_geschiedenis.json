@@ -246,7 +246,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "ruim 28 jaar",
         "bron_geopend": true,
         "plezier": 4,
@@ -269,7 +269,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): uit te rekenen (1961 tot 1989), dus er valt niets te schatten). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Van augustus 1961 tot november 1989 stond de Muur ruim 28 jaar overeind. (nl.wikipedia.org)",
       "explanation_en": "The Wall stood for just over 28 years, from August 1961 to November 1989. (nl.wikipedia.org)",

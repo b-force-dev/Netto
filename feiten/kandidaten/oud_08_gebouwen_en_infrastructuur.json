@@ -609,7 +609,7 @@
       "explanation_nl": "Hij is nu 138,5 meter. Toen hij net af was, was hij 146,6 meter, maar de top is in de loop van de eeuwen verdwenen.",
       "explanation_en": "Today it is 138.5 metres. When it was finished it stood 146.6 metres, but the top has worn away over the centuries.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Current: 138.5 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -620,15 +620,15 @@
           "question_nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh nu?"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "wrm staat er 'nu'?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix",
+          "stap": "klaar",
           "labels": [
             "foto"
           ]
         },
-        "definitief": false,
+        "definitief": true,
         "speler": {
           "a": 3,
           "b": 4,
@@ -649,7 +649,11 @@
           }
         },
         "aangepast_op": "2026-12-18T18:27:12Z",
-        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg."
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "uitleg_of_foto": true,
       "vorige_vraag": {
@@ -886,9 +890,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -1342,9 +1346,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T18:27:12Z",
         "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
         "claude_mening": {

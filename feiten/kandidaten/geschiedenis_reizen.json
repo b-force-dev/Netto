@@ -366,8 +366,8 @@
     },
     {
       "id": "amundsen-dogs",
-      "question_en": "How many sled dogs did the first people to reach the South Pole set out with?",
-      "question_nl": "Met hoeveel sledehonden vertrokken de eerste mensen die de Zuidpool bereikten?",
+      "question_en": "How many sled dogs did Amundsen set out with for the South Pole?",
+      "question_nl": "Met hoeveel sledehonden vertrok Amundsen naar de Zuidpool?",
       "answer": 52,
       "unit": "honden",
       "category": "Ontdekkingsreizen",
@@ -395,15 +395,15 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Vraag krijgt een haak: de eerste tocht naar de Zuidpool.",
+        "aanpassing": "Zin korter; stippellijn bij 'Amundsen'.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Het verhaal is wel goed: dit was de race naar de Zuidpool, en Amundsen won. Maar de vraag zei dat niet. Nu staat er 'de eerste mensen die de Zuidpool bereikten', en in de uitleg dat maar 11 honden terugkwamen.",
-          "op": "2026-12-18T18:16:40Z",
+          "tekst": "De zin was te lang. Nu kort met Amundsen erin; de stippellijn zegt dat hij als eerste op de Zuidpool was.",
+          "op": "2026-12-18T18:34:56Z",
           "voor": {
             "oordeel": "goed",
-            "opmerking": "🤔 twijfel: is dit een leuk verhaal?? het zegt me nu erg weinig?",
+            "opmerking": "🤔 twijfel",
             "labels": []
           }
         },
@@ -413,23 +413,24 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: is dit een leuk verhaal?? het zegt me nu erg weinig?",
+          "opmerking": "🤔 twijfel",
           "op": "2026-12-18",
           "stap": "fix"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T18:16:40Z"
+        "aangepast_op": "2026-12-18T18:34:56Z"
       },
       "vorige_vraag": {
-        "nl": "Met hoeveel sledehonden vertrok Amundsen in 1911 naar de Zuidpool?",
-        "en": "How many sled dogs did Amundsen set out with for the South Pole in 1911?",
-        "herschreven_op": "2026-12-18T18:16:40Z"
+        "nl": "Met hoeveel sledehonden vertrokken de eerste mensen die de Zuidpool bereikten?",
+        "en": "How many sled dogs did the first people to reach the South Pole set out with?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
       },
       "vorige_vraag_2": {
         "en": "How many sled dogs did Roald Amundsen and his four companions take when they set out for the South Pole in 1911?",
         "nl": "Hoeveel sledehonden namen Roald Amundsen en zijn vier metgezellen mee toen ze in 1911 naar de Zuidpool vertrokken?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "grand-bazaar-streets",
@@ -576,12 +577,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: opzich leuk is trans-siberichte spporlijn duidleijk?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "en": "Across how many time zones does the Trans-Siberian Railway run between Moscow and Vladivostok?",

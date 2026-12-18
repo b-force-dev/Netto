@@ -154,7 +154,18 @@
           "reden_a": "Uno kent bijna iedereen en het oorspronkelijke kaartenaantal is leuk om te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How many cards are in the original Uno deck?",

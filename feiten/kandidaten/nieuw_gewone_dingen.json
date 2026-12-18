@@ -603,9 +603,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilo woog de zwaarste watermeloen ooit gemeten?",
@@ -635,12 +635,12 @@
         "gekeurd_op": "2026-12-17",
         "aanpassing": "'Als hij vlucht' weggehaald.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "moet als hij vlucht erbij?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -652,7 +652,11 @@
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-18T18:16:40Z"
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe ver kan een rode reuzenkangoeroe in één sprong komen als hij vlucht?",

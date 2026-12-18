@@ -249,8 +249,8 @@
     },
     {
       "id": "ship-titanic-height-bridge-32m",
-      "question_en": "How tall was the Titanic up to the top of its funnels?",
-      "question_nl": "Hoe hoog was de Titanic tot de top van zijn schoorstenen?",
+      "question_en": "How tall was the Titanic?",
+      "question_nl": "Hoe hoog was de Titanic?",
       "answer": 53,
       "unit": "meter",
       "category": "Schepen",
@@ -274,31 +274,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
+        "aanpassing": "'Tot de top van zijn schoorstenen' weggehaald; staat in de uitleg.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
-          "op": "2026-12-18T18:27:12Z",
+          "tekst": "53 meter is gewoon de hoogte die overal voor de Titanic genoemd wordt, dus 'tot de schoorstenen' kan weg. Dat staat in de uitleg.",
+          "op": "2026-12-18T18:34:56Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel: wrm van de kiel tot burg kan je niet in totaal ofzo?",
+            "opmerking": "🤔 twijfel",
             "labels": []
           }
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: wrm van de kiel tot burg kan je niet in totaal ofzo?",
+          "opmerking": "🤔 twijfel",
           "op": "2026-12-18",
           "stap": "fix"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T18:27:12Z"
+        "aangepast_op": "2026-12-18T18:34:56Z"
       },
       "vorige_vraag": {
-        "nl": "Hoe hoog was de Titanic, tot de top van de schoorstenen?",
-        "en": "How tall was the Titanic, up to the top of its funnels?",
-        "herschreven_op": "2026-12-18T18:27:12Z"
+        "nl": "Hoe hoog was de Titanic tot de top van zijn schoorstenen?",
+        "en": "How tall was the Titanic up to the top of its funnels?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
       },
       "vorige_vraag_2": {
         "nl": "Hoe hoog was de Titanic van de kiel tot de brug?",

@@ -697,9 +697,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T18:27:12Z",
         "claude_mening": {
           "eens": true,
@@ -2313,7 +2313,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "the men's shot weighs 7.26 kilograms (16 lb)",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina; 7,26 kilogram is precies 7.260 gram. Zelfde antwoord als de vraag over kogelslingeren: niet samen plannen.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -2336,13 +2336,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: dit is toch eigenlijk best wel leuke vraag?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T18:27:12Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Wat weegt de kogel bij het kogelstoten voor mannen?",

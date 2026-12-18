@@ -510,10 +510,10 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "155.6 kg",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Een grote hond is goed voor te stellen, maar deze woog meer dan veel volwassenen.",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -528,7 +528,18 @@
           "reden_a": "Een recordhond is een aansprekend onderwerp en het gewicht kan verrassen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "explanation_nl": "De Engelse mastiff Zorba woog 155,6 kilogram. (UC Davis)",
       "explanation_en": "Zorba the English Mastiff weighed 155.6 kg. (UC Davis)"

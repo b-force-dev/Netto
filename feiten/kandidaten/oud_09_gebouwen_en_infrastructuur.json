@@ -209,13 +209,32 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "wat was route 66 ook alweer misschien stippellijnen",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn toegevoegd.",
+          "op": "2026-12-18T18:34:56Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wat was route 66 ook alweer misschien stippellijnen",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer lang was Route 66?",
         "en": "How many kilometres long was Route 66?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr829",
@@ -466,7 +485,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "112,32 meter hoge Domtoren",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "alleen_nl": true,
@@ -483,8 +502,23 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Te Nederlands onderwerp voor een internationaal spel). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
-      }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar",
+          "labels": [
+            "alleen_nl"
+          ]
+        },
+        "definitief": true
+      },
+      "alleen_nl": true
     },
     {
       "id": "oud-nr569",
@@ -635,7 +669,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "132 kamers",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -645,7 +679,18 @@
           "reden_a": "Dit herhaalt de vraag over Witte Huis-badkamers en voelt als weinig nieuwe informatie.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -1187,15 +1232,15 @@
     },
     {
       "id": "oud-nr352",
-      "question_en": "How tall is the Statue of Liberty from the ground to the torch?",
-      "question_nl": "Hoe hoog is het Vrijheidsbeeld, van de grond tot de fakkel?",
-      "answer": 93,
+      "question_en": "How tall is the Statue of Liberty itself?",
+      "question_nl": "Hoe hoog is het Vrijheidsbeeld zelf?",
+      "answer": 46,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
       "why_uncertain": "Het voetstuk is ongeveer even hoog als het beeld.",
-      "source_url": "https://nl.wikipedia.org/wiki/Vrijheidsbeeld_%28New_York%29",
-      "checked_on": "2026-12-16",
-      "evidence_nl": "Inclusief voetstuk is het beeld 93 meter hoog; het beeld alleen 46 meter.",
+      "source_url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia (infobox): 'Height of copper statue: 151 ft 1 in (46 m)'; 'Foundation of pedestal (ground) to tip of torch: 305 ft 1 in (93 m)'.",
       "herkomst": {
         "catalog_id": "text-c506463d26d093f6",
         "plekken": [
@@ -1206,11 +1251,11 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "Het beeld zelf is 46 meter hoog en met voetstuk 93 meter. (Wikipedia)",
-      "explanation_en": "The statue alone is 46 metres tall and reaches 93 metres with its pedestal. (Wikipedia)",
+      "explanation_nl": "Het beeld zelf is 46 meter. Met het voetstuk erbij is het van de grond tot de fakkel 93 meter.",
+      "explanation_en": "The statue itself is 46 metres. Including the pedestal it is 93 metres from the ground to the torch.",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "93 meter als de sokkel wordt meegerekend",
+        "brongetal": "Height of copper statue: 151 ft 1 in (46 m)",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
@@ -1223,10 +1268,10 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "'Inclusief voetstuk' vervangen door 'van de grond tot de fakkel'.",
+        "aanpassing": "Vraag gaat nu over het beeld zonder voetstuk: 46 m (was 93 m).",
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "moet die voetstuk er echt bij?",
+          "opmerking": "🤔 twijfel",
           "op": "2026-12-18",
           "stap": "fix"
         },
@@ -1234,20 +1279,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "'Voetstuk' is weg; nu staat er 'van de grond tot de fakkel', wat hetzelfde is (93 meter).",
-          "op": "2026-12-18T18:16:40Z",
+          "tekst": "'Van de grond tot de fakkel' bleef omslachtig. Nu vraagt hij naar het beeld zelf (46 m), net als bij het Christusbeeld; met voetstuk (93 m) staat in de uitleg. Antwoord is aangepast.",
+          "op": "2026-12-18T18:34:56Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "moet die voetstuk er echt bij?",
+            "opmerking": "🤔 twijfel",
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-18T18:16:40Z"
+        "aangepast_op": "2026-12-18T18:34:56Z"
       },
       "vorige_vraag": {
-        "nl": "Hoe hoog is het Vrijheidsbeeld inclusief voetstuk?",
-        "en": "How tall is the Statue of Liberty including its pedestal?",
-        "herschreven_op": "2026-12-18T18:16:40Z"
+        "nl": "Hoe hoog is het Vrijheidsbeeld, van de grond tot de fakkel?",
+        "en": "How tall is the Statue of Liberty from the ground to the torch?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
       }
     },
     {

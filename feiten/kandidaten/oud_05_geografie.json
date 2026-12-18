@@ -900,9 +900,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep zijn de oceanen gemiddeld?",
@@ -1362,14 +1362,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "is begrip duidelijk denk je",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

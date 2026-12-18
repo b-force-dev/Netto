@@ -96,7 +96,7 @@
       "explanation_en": "Brandy, a boxer from Michigan, had a 43 cm tongue. The longest tongue on a dog alive today is only about half as long.",
       "explanation_nl": "De tong van bokser Brandy uit Michigan was 43 centimeter. De langste tong van een hond die nu leeft is maar ongeveer half zo lang.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "43 cm (17 in)",
         "bron_geopend": true,
         "plezier": 4,
@@ -118,14 +118,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: wrm van een leende hond niet gwn hond",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T18:16:40Z",
-        "aanpassing": "Record ooit in plaats van levende hond; antwoord 43 cm (was 20 cm)."
+        "aanpassing": "Record ooit in plaats van levende hond; antwoord 43 cm (was 20 cm).",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter lang is de langste tong van een levende hond?",

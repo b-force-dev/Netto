@@ -352,12 +352,12 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "Zin simpeler; de meting staat in de uitleg.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "kan snelst betrouwbare meting ja doei",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -369,7 +369,11 @@
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-18T18:16:40Z"
+        "aangepast_op": "2026-12-18T18:16:40Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hard liep een cheeta bij de snelste betrouwbare meting?",

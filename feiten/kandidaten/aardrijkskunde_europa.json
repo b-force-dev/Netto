@@ -665,8 +665,8 @@
     },
     {
       "id": "titicacameer-hoogte",
-      "question_en": "How high above sea level is Lake Titicaca in the Andes?",
-      "question_nl": "Hoe hoog boven zeeniveau ligt het Titicacameer in de Andes?",
+      "question_en": "How high is Lake Titicaca?",
+      "question_nl": "Hoe hoog ligt het Titicacameer?",
       "answer": 3812,
       "unit": "meter",
       "category": "meren",
@@ -680,7 +680,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "With a surface area of 8,372 km2 (3,232 sq mi) and an elevation of 3,812 m (12,507 ft), Lake Titicaca is often called the highest navigable lake in the world.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "",
         "gekeurd_op": "2026-12-14",
         "speler": {
@@ -690,13 +690,37 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "Zin korter; stippellijn bij 'Titicacameer'.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "🤔 twijfel: zat er al niet zon vraag in en is het niet het hoogste meer",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Er was er nog een, maar die is al afgekeurd als dubbel; deze blijft dus over. Het is niet het hoogste meer ooit, wel het hoogste meer waar grote boten varen. Dat staat nu in een stippellijn.",
+          "op": "2026-12-18T18:34:56Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "🤔 twijfel: zat er al niet zon vraag in en is het niet het hoogste meer",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T18:34:56Z"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter boven zeeniveau ligt het Titicacameer in de Andes?",
-        "en": "How many metres above sea level is Lake Titicaca in the Andes?",
-        "herschreven_op": "2026-12-17"
-      }
+        "nl": "Hoe hoog boven zeeniveau ligt het Titicacameer in de Andes?",
+        "en": "How high above sea level is Lake Titicaca in the Andes?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "michiganmeer-lengte",

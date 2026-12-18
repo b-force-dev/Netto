@@ -369,8 +369,8 @@
     },
     {
       "id": "alaska-tsunami-runup",
-      "question_en": "How high was the tallest tsunami ever recorded?",
-      "question_nl": "Hoe hoog was de hoogste tsunami ooit gemeten?",
+      "question_en": "How high up a mountain did the tallest tsunami ever surge?",
+      "question_nl": "Hoe hoog sloeg de hoogste tsunami ooit tegen een berg op?",
       "answer": 524,
       "unit": "meter",
       "category": "Natuur",
@@ -390,28 +390,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
-          "op": "2026-12-18T18:27:12Z",
+          "tekst": "Terechte twijfel: de golf zelf was niet 524 meter hoog. Het water sloeg zo hoog tegen een berg op. Dat staat er nu.",
+          "op": "2026-12-18T18:34:56Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "misschien luek maar wgaat dit over?",
+            "opmerking": "🤔 twijfel",
             "labels": []
           }
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "misschien luek maar wgaat dit over?",
+          "opmerking": "🤔 twijfel",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "fix"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T18:27:12Z",
-        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg."
+        "aangepast_op": "2026-12-18T18:34:56Z",
+        "aanpassing": "Klopt nu precies: het gaat om hoe hoog het water tegen de berg op kwam."
       },
       "vorige_vraag": {
-        "nl": "Hoe hoog spoelde de hoogste tsunami ooit gemeten tegen een berghelling op?",
-        "en": "How high up a mountainside did the tallest tsunami ever recorded reach?",
-        "herschreven_op": "2026-12-18T18:27:12Z"
+        "nl": "Hoe hoog was de hoogste tsunami ooit gemeten?",
+        "en": "How high was the tallest tsunami ever recorded?",
+        "herschreven_op": "2026-12-18T18:34:56Z"
       },
       "vorige_vraag_2": {
         "nl": "Tot hoeveel meter boven zeeniveau kwam het water aan land bij de tsunami in Alaska in 1958?",
