@@ -684,8 +684,8 @@
   },
   {
     "id": "eld-021",
-    "question_en": "How many eggs did the record-holding hen lay in 364 days?",
-    "question_nl": "Hoeveel eieren legde de recordkip in 364 dagen?",
+    "question_en": "How many eggs did the record-holding hen lay in one year?",
+    "question_nl": "Hoeveel eieren legde de recordkip in één jaar?",
     "answer": 371,
     "unit": "eggs",
     "category": "animals_pets",
@@ -727,6 +727,11 @@
         "tekst": "Klopt (Guinness, 1979). Er staat nog geen bronzin bij.",
         "op": "2026-12-18T07:30:00Z"
       }
+    },
+    "vorige_vraag": {
+      "nl": "Hoeveel eieren legde de recordkip in 364 dagen?",
+      "en": "How many eggs did the record-holding hen lay in 364 days?",
+      "herschreven_op": "2026-12-18T10:32:09Z"
     }
   },
   {
