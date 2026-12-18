@@ -573,10 +573,10 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "49.255 bladzijden",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "Exacte omvang in bladzijden gebruikt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -593,10 +593,28 @@
           "reden_a": "Bijna vijftigduizend pagina's in een Nederlands woordenboek is droog en extreem niche.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De omvang van dit Nederlandse woordenboek heeft weinig internationale aantrekkingskracht.",
+        "opgeruimd_op": "2026-12-17",
+        "model_oordeel": {
+          "oordeel": "afgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar",
+          "labels": [
+            "alleen_nl"
+          ]
+        },
+        "definitief": true
       },
       "explanation_nl": "Het Instituut voor de Nederlandse Taal vermeldt 49.255 bladzijden. (Bron: ivdnt.org.)",
-      "explanation_en": "The Dutch Language Institute lists 49,255 pages. (Source: ivdnt.org.)"
+      "explanation_en": "The Dutch Language Institute lists 49,255 pages. (Source: ivdnt.org.)",
+      "alleen_nl": true
     },
     {
       "id": "oud-nr956",

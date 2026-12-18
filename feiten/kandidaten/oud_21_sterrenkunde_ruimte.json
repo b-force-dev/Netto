@@ -72,7 +72,13 @@
           "reden_a": "Eerder dan ik dacht voor Mars.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Mars 3 maakte op 2 december 1971 de eerste zachte landing. (en.wikipedia.org)",
       "explanation_en": "Mars 3 made the first soft landing on 2 December 1971. (en.wikipedia.org)"
@@ -259,8 +265,8 @@
     },
     {
       "id": "oud-nr523",
-      "question_en": "How many kilometres per hour can the strongest winds on Neptune reach?",
-      "question_nl": "Hoeveel kilometer per uur kunnen de sterkste winden op Neptunus bereiken?",
+      "question_en": "How fast can the strongest winds on Neptune blow?",
+      "question_nl": "Hoe hard kan het op Neptunus waaien?",
       "answer": 2100,
       "unit": "kilometer per uur",
       "category": "Sterrenkunde & ruimte",
@@ -283,7 +289,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "tot wel 2100 km/h",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -293,10 +299,27 @@
           "reden_a": "Neptunus met wind van 2.100 km/u is een extreem en verrassend ruimtefeit.",
           "reden_b": "Wind sneller dan een straaljager spreekt tot de verbeelding."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Op Neptunus halen winden tot 2.100 km/u. (nl.wikipedia.org)",
-      "explanation_en": "Winds on Neptune reach 2,100 km/h. (nl.wikipedia.org)"
+      "explanation_en": "Winds on Neptune reach 2,100 km/h. (nl.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer per uur kunnen de sterkste winden op Neptunus bereiken?",
+        "en": "How many kilometres per hour can the strongest winds on Neptune reach?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr1431",
@@ -397,7 +420,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "one rotation every 24.6 hours",
         "bron_geopend": true,
         "plezier": 4,
@@ -410,7 +433,10 @@
           "reden_a": "Bijna dezelfde daglengte verrast me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Afronding te grof voor zo'n klein getal (meer dan 1,5% verschil met de bron); kan eventueel terug in een kleinere eenheid.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "NASA geeft 24,6 uur per draai, afgerond 25. (science.nasa.gov)",
       "explanation_en": "NASA gives 24.6 hours per rotation, which rounds to 25. (science.nasa.gov)"
@@ -1258,7 +1284,13 @@
           "reden_a": "Ik plaats de ruimterace.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Joeri Gagarin vloog op 12 april 1961 om de aarde. (en.wikipedia.org)",
       "explanation_en": "Yuri Gagarin orbited Earth on 12 April 1961. (en.wikipedia.org)"

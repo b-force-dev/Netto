@@ -39,7 +39,7 @@
       "explanation_en": "Four of the bells are medieval, and the three largest are bourdon bells.",
       "explanation_nl": "Vier van de klokken zijn middeleeuws en de drie grootste zijn bourdonklokken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The cathedral has eleven church bells, four of which are medieval, and the 3 largest bells are bourdon bells.",
         "bron_geopend": true,
         "plezier": 3,
@@ -51,7 +51,10 @@
           "reden_a": "De kathedraal is indrukwekkend, maar het aantal klokken is een detailfeit.",
           "reden_b": "Klokken tellen in ??n kerk boeit me weinig."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal klokken van één kerk biedt weinig houvast of verrassing.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -97,7 +100,7 @@
       "explanation_en": "The originals are now kept in museums; the statues on the bridge are replicas.",
       "explanation_nl": "De originelen staan inmiddels in musea; de beelden op de brug zijn replica's.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The bridge is decorated by a continuous alley of 30 statues and statuaries, most of them baroque-style, originally erected around 1700, but now all have been replaced by replicas.",
         "bron_geopend": true,
         "plezier": 3,
@@ -109,7 +112,10 @@
           "reden_a": "De brug is mooi en bekend, maar beelden tellen is nogal willekeurig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal beelden op deze brug is vooral lokale detailkennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -282,8 +288,8 @@
     },
     {
       "id": "mont-blanc-tunnel-length",
-      "question_en": "How many metres long is the Mont Blanc Tunnel?",
-      "question_nl": "Hoeveel meter lang is de Mont Blanctunnel?",
+      "question_en": "How long is the Mont Blanc Tunnel?",
+      "question_nl": "Hoe lang is de Mont Blanctunnel?",
       "answer": 11611,
       "unit": "m",
       "category": "Tunnel",
@@ -306,7 +312,19 @@
           "reden_a": "Een lange tunnel door de Alpen is interessant, maar de exacte lengte is lastig te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter lang is de Mont Blanctunnel?",
+        "en": "How many metres long is the Mont Blanc Tunnel?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -386,7 +404,18 @@
           "reden_a": "Twaalf lanen die samenkomen bij een bekend monument is een leuk stadsbeeld.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De rotonde is herkenbaar en je kunt de lanen als spaken voor je zien."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klein getal, maar je kunt het je voorstellen.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       }
     },
     {
@@ -446,7 +475,7 @@
       "explanation_en": "The bridge links Le Havre and Honfleur across the Seine.",
       "explanation_nl": "De brug verbindt Le Havre en Honfleur over de Seine.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Longest span 856 m (2,808 ft)",
         "bron_geopend": true,
         "plezier": 3,
@@ -458,7 +487,10 @@
           "reden_a": "Een grote brug is interessant, al is deze specifieke overspanning minder herkenbaar.",
           "reden_b": "Deze overspanning zegt me zonder beeld weinig."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De hoofdoverspanning van deze brug is een technisch detail zonder herkenbaar ijkpunt.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -610,7 +642,18 @@
           "reden_a": "Ik denk aan de eindeloze gangen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een paleis klinkt groot, maar ruim veertienhonderd kamers verrast."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Past bij de ramen van Versailles, die je fantastisch vond.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       }
     },
     {
@@ -660,7 +703,7 @@
       "explanation_en": "The bridge opened in 1849 and crosses the Danube.",
       "explanation_nl": "De brug opende in 1849 en overbrugt de Donau.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Total length 375 metres (1,230 ft)",
         "bron_geopend": true,
         "plezier": 3,
@@ -672,7 +715,10 @@
           "reden_a": "Ik schat de rivierbreedte.",
           "reden_b": "Die bruglengte vind ik een droog stadsfeit."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder de brug te kennen is de lengte een blinde gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -689,7 +735,7 @@
       "explanation_en": "The bridge has a total length of 1,560 m.",
       "explanation_nl": "De brug is in totaal 1.560 meter lang.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The distance between the towers (main span) is 1,074 m (3,524 ft) and the total height of the towers is 165 m (541 ft).",
         "bron_geopend": true,
         "plezier": 3,
@@ -701,7 +747,10 @@
           "reden_a": "De brug is interessant, maar een exacte overspanning voelt als een detailfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De hoofdoverspanning is een technisch detail tussen veel vergelijkbare brugvragen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -718,7 +767,7 @@
       "explanation_en": "The bridge carries the railway line between Edinburgh and Aberdeen.",
       "explanation_nl": "De brug draagt de spoorlijn tussen Edinburgh en Aberdeen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The bridge carries the Edinburgh–Aberdeen line across the Forth between the villages of South Queensferry and North Queensferry and has a total length of 2,467 metres (8,094 ft).",
         "bron_geopend": true,
         "plezier": 3,
@@ -730,7 +779,10 @@
           "reden_a": "Een lange brug is indrukwekkend, maar dit specifieke bouwwerk is minder herkenbaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van nog een specifieke brug voegt weinig toe.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -785,8 +837,8 @@
     },
     {
       "id": "fernsehturm-height",
-      "question_en": "How many metres tall is the Berlin TV Tower?",
-      "question_nl": "Hoeveel meter hoog is de Fernsehturm in Berlijn?",
+      "question_en": "How tall is the Berlin TV Tower?",
+      "question_nl": "Hoe hoog is de televisietoren van Berlijn?",
       "answer": 368,
       "unit": "m",
       "category": "Toren",
@@ -809,13 +861,25 @@
           "reden_a": "De Berlijnse toren is herkenbaar, maar de hoogte is een gewone maatvraag.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De Duitse naam verduidelijkt en de eenheid weggelaten.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is de Fernsehturm in Berlijn?",
+        "en": "How many metres tall is the Berlin TV Tower?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "itaipu-dam-length",
-      "question_en": "How many metres long is the Itaipu Dam on the Brazil–Paraguay border?",
-      "question_nl": "Hoeveel meter lang is de Itaipudam op de grens van Brazilië en Paraguay?",
+      "question_en": "How long is the Itaipu Dam on the Brazil–Paraguay border?",
+      "question_nl": "Hoe lang is de Itaipudam op de grens van Brazilië en Paraguay?",
       "answer": 7919,
       "unit": "m",
       "category": "Dam en sluis",
@@ -838,7 +902,19 @@
           "reden_a": "Een enorme dam is indrukwekkend, maar deze specifieke lengte is lastig te visualiseren.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter lang is de Itaipudam op de grens van Brazilië en Paraguay?",
+        "en": "How many metres long is the Itaipu Dam on the Brazil–Paraguay border?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -856,7 +932,7 @@
       "explanation_nl": "Het aquaduct voert het Llangollen-kanaal over de rivier de Dee in Wales.",
       "uitleg_of_foto": true,
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The 19-arched stone and cast iron structure is for use by narrowboats and was completed in 1805 having taken ten years to design and build.",
         "bron_geopend": true,
         "plezier": 3,
@@ -868,7 +944,10 @@
           "reden_a": "Een aquaduct is een leuk bouwwerk, maar het aantal bogen is weinig herkenbaar.",
           "reden_b": "Ik heb geen beeld van dit aquaduct."
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal bogen van een onbekend aquaduct is puur gokken.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

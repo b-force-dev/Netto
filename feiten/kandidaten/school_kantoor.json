@@ -181,8 +181,8 @@
     },
     {
       "id": "bic-cristal-length",
-      "question_en": "How many millimetres long is a BIC Cristal ballpoint pen?",
-      "question_nl": "Hoeveel millimeter lang is een BIC Cristal-balpen?",
+      "question_en": "How long is a BIC Cristal ballpoint pen?",
+      "question_nl": "Hoe lang is een BIC Cristal-balpen?",
       "answer": 147,
       "unit": "mm",
       "category": "Pennen",
@@ -205,7 +205,19 @@
           "reden_a": "Ik pak bijna een pen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel millimeter lang is een BIC Cristal-balpen?",
+        "en": "How many millimetres long is a BIC Cristal ballpoint pen?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -312,7 +324,7 @@
       "explanation_en": "The pads use a special adhesive that lets each note peel away.",
       "explanation_nl": "De blaadjes hebben een speciale lijmlaag zodat je ze los kunt halen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "3M: \"100 Sheets/Pad\"",
         "bron_geopend": true,
         "plezier": 3,
@@ -324,7 +336,10 @@
           "reden_a": "Een Post-it-blok is herkenbaar, maar het aantal velletjes is een simpel productdetail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal velletjes in één verpakking is weinig verrassend.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -540,7 +555,21 @@
           "reden_a": "Ik gebruik dat ding al mijn hele leven.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel.",
+          "op": "2026-12-18T07:30:00Z"
+        },
+        "voorgedragen_ingetrokken": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Het alledaagse potlood heeft een verrassend lange geschiedenis.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "twijfel": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel."
       }
     },
     {
@@ -579,7 +608,7 @@
       "explanation_en": "John Loud had patented an earlier ballpoint concept in 1888 for marking leather.",
       "explanation_nl": "John Loud had in 1888 al een eerder balpenidee gepatenteerd om leer te merken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "ASME: \"The ballpoint pen invented by Ladislao Jose Biro was originally patented in Hungary in 1938.\"",
         "bron_geopend": true,
         "plezier": 3,
@@ -591,7 +620,10 @@
           "reden_a": "De balpen is alledaags, maar dit patentjaar is een weinig levendig detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Een Hongaars patentjaar is te specifiek om naar te kunnen redeneren.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

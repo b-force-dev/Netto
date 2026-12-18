@@ -117,8 +117,8 @@
     },
     {
       "id": "lake_baikal_max_depth",
-      "question_en": "How many metres deep is Lake Baikal at its deepest point?",
-      "question_nl": "Hoeveel meter diep is het Baikalmeer op het diepste punt?",
+      "question_en": "How deep is Lake Baikal at its deepest point?",
+      "question_nl": "Hoe diep is het Baikalmeer op zijn diepste punt?",
       "answer": 1642,
       "unit": "meter",
       "category": "dieptes",
@@ -141,7 +141,24 @@
           "reden_a": "Anderhalve kilometer diep voor een meer vertel ik door.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De diepte van een meer blijkt die van een zee te kunnen evenaren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Past bij de Kaspische Zee en de Dode Zee, die je goed vond.",
+          "op": "2026-12-18T07:30:00Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter diep is het Baikalmeer op het diepste punt?",
+        "en": "How many metres deep is Lake Baikal at its deepest point?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -158,7 +175,7 @@
       "explanation_en": "The Norwegian Trench runs parallel to Norway's coast from Oslo to north of Bergen.",
       "explanation_nl": "De Noorse geul loopt evenwijdig aan de Noorse kust van Oslo tot ten noorden van Bergen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is between 20 and 30 kilometres (12 and 19 mi) wide and has a maximum depth of 725 metres (2,379 ft).",
         "bron_geopend": true,
         "plezier": 3,
@@ -170,7 +187,10 @@
           "reden_a": "Verrassend diep voor de Noordzee.",
           "reden_b": "Deze zeebodem ken ik te slecht om te schatten."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De diepte van deze weinig bekende geul is een atlasfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -187,7 +207,7 @@
       "explanation_en": "The Mediterranean's deepest point, the Calypso Deep, reaches 5,109 metres.",
       "explanation_nl": "Het diepste punt van de Middellandse Zee, de Calypso Deep, reikt tot 5.109 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Mediterranean Sea has an average depth of 1,500 m (4,900 ft).",
         "bron_geopend": true,
         "plezier": 3,
@@ -199,7 +219,10 @@
           "reden_a": "De Middellandse Zee is herkenbaar, maar de gemiddelde diepte is lastig te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De gemiddelde diepte van een zee is minder aansprekend dan het diepteverschil in een bekend meer.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -216,7 +239,7 @@
       "explanation_en": "This deepest point lies in the Sunda Trench, south of the island of Java.",
       "explanation_nl": "Dit diepste punt ligt in de Soendatrog, ten zuiden van het eiland Java.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is 3,200 kilometres (2,000 mi) long with a maximum depth of 7,290 metres (23,920 ft). Its maximum depth is the deepest point in the Indian Ocean.",
         "bron_geopend": true,
         "plezier": 3,
@@ -228,7 +251,10 @@
           "reden_a": "Ik vergelijk met andere oceanen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het diepste punt van nog een oceaan biedt weinig nieuws.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -245,7 +271,7 @@
       "explanation_en": "The North Sea is more than 970 kilometres long from north to south.",
       "explanation_nl": "De Noordzee is van noord naar zuid meer dan 970 kilometer lang.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is more than 970 kilometres (600 mi) long and 580 kilometres (360 mi) wide, covering 570,000 square kilometres (220,000 sq mi).",
         "bron_geopend": true,
         "plezier": 3,
@@ -257,7 +283,10 @@
           "reden_a": "De Noordzee is herkenbaar, maar haar breedte is lastig zonder kaart in gedachten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De breedte van de Noordzee is vooral een regionale atlasvraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     }
   ],

@@ -37,8 +37,8 @@
     },
     {
       "id": "oud-nr643",
-      "question_en": "How many kilograms can an adult male red kangaroo weigh at the top of its typical range?",
-      "question_nl": "Hoeveel kilogram weegt een zwaar volwassen mannetje van de rode reuzenkangoeroe doorgaans?",
+      "question_en": "What is the upper end of the normal weight range for an adult male red kangaroo?",
+      "question_nl": "Wat is de bovengrens van het normale gewicht van een volwassen mannetje van de rode reuzenkangoeroe?",
       "answer": 90,
       "unit": "kilogram",
       "category": "Dieren",
@@ -74,10 +74,22 @@
           "reden_a": "Zo zwaar als een mens verrast me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De bovengrens in beide talen expliciet gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Voor mannetjes ligt het gebruikelijke bereik tussen 55 en 90 kg. (en.wikipedia.org)",
-      "explanation_en": "Males typically weigh 55 to 90 kg. (en.wikipedia.org)"
+      "explanation_en": "Males typically weigh 55 to 90 kg. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram weegt een zwaar volwassen mannetje van de rode reuzenkangoeroe doorgaans?",
+        "en": "How many kilograms can an adult male red kangaroo weigh at the top of its typical range?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr159",
@@ -268,7 +280,7 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "1600 - 2000 kg",
         "bron_geopend": true,
         "plezier": 4,
@@ -281,7 +293,10 @@
           "reden_a": "Een neushoorn is indrukwekkend, maar het maximumgewicht is moeilijk te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een diergewicht met een zeer ronde bovengrens voegt weinig toe.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "EAZA geeft voor vrouwtjes een gewichtsbereik van 1.600 tot 2.000 kg. (eazawebsite-prod.s3.nl-ams.scw.cloud)",
       "explanation_en": "EAZA gives a weight range of 1,600 to 2,000 kg for females. (eazawebsite-prod.s3.nl-ams.scw.cloud)"
@@ -360,8 +375,8 @@
     },
     {
       "id": "oud-nr635",
-      "question_en": "How many centimetres tall can the largest emus grow?",
-      "question_nl": "Hoeveel centimeter hoog kunnen de grootste emoes worden?",
+      "question_en": "How tall can the largest emus grow?",
+      "question_nl": "Hoe hoog kunnen de grootste emoes worden?",
       "answer": 190,
       "unit": "centimeter",
       "category": "Dieren",
@@ -397,11 +412,23 @@
           "reden_a": "Zo'n vogel kijkt me recht aan.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "uitleg_of_foto": true,
       "explanation_nl": "De grootste emoes bereiken een hoogte van 190 cm. (en.wikipedia.org)",
-      "explanation_en": "The largest emus reach 190 cm in height. (en.wikipedia.org)"
+      "explanation_en": "The largest emus reach 190 cm in height. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter hoog kunnen de grootste emoes worden?",
+        "en": "How many centimetres tall can the largest emus grow?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr657",
@@ -630,8 +657,8 @@
     },
     {
       "id": "oud-nr7",
-      "question_en": "How many kilograms does a king penguin weigh at the upper end of its normal weight range?",
-      "question_nl": "Hoeveel kilogram weegt een koningspinguïn aan de bovenkant van zijn normale gewichtsbereik?",
+      "question_en": "What is the upper end of the normal weight range for a king penguin?",
+      "question_nl": "Wat is de bovengrens van het normale gewicht van een koningspinguïn?",
       "answer": 18,
       "unit": "kilogram",
       "category": "Dieren",
@@ -668,11 +695,23 @@
           "reden_a": "Ik stel me een flinke pingu?n voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De bovengrens korter en directer omschreven.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "uitleg_of_foto": true,
       "explanation_nl": "Het normale bereik is 9,3 tot 18 kg. Vóór de rui kan het gewicht hoger zijn. (en.wikipedia.org)",
-      "explanation_en": "The usual range is 9.3 to 18 kg. Weight can rise before moulting. (en.wikipedia.org)"
+      "explanation_en": "The usual range is 9.3 to 18 kg. Weight can rise before moulting. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram weegt een koningspinguïn aan de bovenkant van zijn normale gewichtsbereik?",
+        "en": "How many kilograms does a king penguin weigh at the upper end of its normal weight range?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr166",

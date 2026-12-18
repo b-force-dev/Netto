@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "oud-nr345",
-      "question_en": "How many centimetres tall is Michelangelo’s statue of David?",
-      "question_nl": "Hoeveel centimeter hoog is het beeld David van Michelangelo?",
+      "question_en": "How tall is Michelangelo's statue of David?",
+      "question_nl": "Hoe hoog is het beeld David van Michelangelo?",
       "answer": 517,
       "unit": "centimeter",
       "category": "Kunst en cultuur",
@@ -26,7 +26,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "517 cm",
         "bron_geopend": true,
         "plezier": 5,
@@ -44,10 +44,32 @@
           "reden_a": "Ik wist niet dat David ruim vijf meter hoog is.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een bekend mensbeeld blijkt meer dan drie keer zo groot als een mens."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De David in Florence meet 517 centimeter, ruim vijf meter. (Wikipedia)",
-      "explanation_en": "The David in Florence stands 517 centimetres tall, just over five metres. (Wikipedia)"
+      "explanation_en": "The David in Florence stands 517 centimetres tall, just over five metres. (Wikipedia)",
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter hoog is het beeld David van Michelangelo?",
+        "en": "How many centimetres tall is Michelangelo’s statue of David?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr673",
@@ -187,7 +209,13 @@
           "reden_a": "Het Louvre is bekend, maar het bezoekersaantal is droge jaarlijkse statistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal veroudert.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Het Louvre meldde 8,9 miljoen bezoekers in 2023. (presse.louvre.fr)",
       "explanation_en": "The Louvre reported 8.9 million visitors in 2023. (presse.louvre.fr)"
@@ -581,8 +609,8 @@
     },
     {
       "id": "oud-nr1062",
-      "question_en": "How many kilograms does a typical moai statue on Easter Island weigh?",
-      "question_nl": "Hoeveel kilogram weegt een typisch moai-beeld op Paaseiland?",
+      "question_en": "How much does a typical moai statue on Easter Island weigh?",
+      "question_nl": "Wat weegt een doorsnee moai-beeld op Paaseiland?",
       "answer": 12500,
       "unit": "kilogram",
       "category": "Kunst en cultuur",
@@ -620,10 +648,16 @@
           "reden_a": "De moai zijn iconisch en het gewicht geeft hun schaal een verrassend gevoel.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
       },
       "explanation_nl": "Het gebruikelijke gewicht van een moai is 12,5 ton, oftewel 12.500 kilogram. (Wikipedia)",
-      "explanation_en": "A typical moai weighs 12.5 metric tonnes, or 12,500 kilograms. (Wikipedia)"
+      "explanation_en": "A typical moai weighs 12.5 metric tonnes, or 12,500 kilograms. (Wikipedia)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram weegt een typisch moai-beeld op Paaseiland?",
+        "en": "How many kilograms does a typical moai statue on Easter Island weigh?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr1066",

@@ -119,7 +119,7 @@
       "explanation_en": "The Lauberhorn downhill in Wengen measures 4.48 kilometres, which equals 4,480 metres.",
       "explanation_nl": "De Lauberhorn-afdaling in Wengen is 4,48 kilometer lang, oftewel 4.480 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The downhill course is currently (as of 2016) the longest in the world; its length of 4.48 km (2.78 mi) results in run times of two and a half minutes.",
         "bron_geopend": true,
         "plezier": 3,
@@ -132,7 +132,10 @@
           "reden_a": "Een beroemde ski-afdaling heeft een voorstelbare lengte, maar is wat niche.",
           "reden_b": "Ik ken die specifieke skipiste nauwelijks."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van deze specifieke skipiste vraagt lokale parcourskennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -199,8 +202,8 @@
     },
     {
       "id": "grootste-sneeuwpop",
-      "question_en": "How many centimetres tall was the record snowwoman built in Bethel?",
-      "question_nl": "Hoeveel centimeter hoog was de record-sneeuwvrouw Olympia in Bethel?",
+      "question_en": "How tall was the tallest snowwoman ever?",
+      "question_nl": "Hoe hoog was de hoogste sneeuwvrouw ooit?",
       "answer": 3721,
       "unit": "centimeter",
       "category": "Sneeuw en ijs",
@@ -224,7 +227,24 @@
           "reden_a": "Een sneeuwvrouw van ruim 37 meter is een fantastisch absurd record.",
           "reden_b": "Een sneeuwpop zo hoog als een flat is fantastisch."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "Naam en plaats uit de recordvraag gehaald.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De hoogte van een zelfgemaakte sneeuwpop geeft een verrassend contrast."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Grappig record.",
+          "op": "2026-12-18T07:30:00Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter hoog was de record-sneeuwvrouw Olympia in Bethel?",
+        "en": "How many centimetres tall was the record snowwoman built in Bethel?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -241,7 +261,7 @@
       "explanation_en": "Guinness lists aggregated flakes from Fort Keogh, Montana, in January 1887 as the largest; 38 centimetres is far beyond the usual size of snowflakes.",
       "explanation_nl": "Guinness noemt aaneengeklonterde vlokken uit Fort Keogh in Montana uit januari 1887 als de grootste; 38 centimeter is veel groter dan gewone sneeuwvlokken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Guinness World Records lists the world's largest aggregated snowflakes as those of January 1887 at Fort Keogh, Montana, which were claimed to be 15 in (38 cm) wide",
         "bron_geopend": true,
         "plezier": 5,
@@ -254,13 +274,16 @@
           "reden_a": "Een sneeuwvlok groter dan een bord vertel ik door.",
           "reden_b": "Een sneeuwvlok groter dan een bord wil ik zien."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron noemt een onbevestigde claim over samengeklonterde vlokken uit 1887.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "sneeuwballengevecht-saskatoon",
-      "question_en": "How many people took part in the record snowball fight in Saskatoon?",
-      "question_nl": "Hoeveel mensen deden mee aan het record-sneeuwballengevecht in Saskatoon?",
+      "question_en": "How many people took part in the largest snowball fight ever?",
+      "question_nl": "Hoeveel mensen deden mee aan het grootste sneeuwballengevecht ooit?",
       "answer": 7681,
       "unit": "mensen",
       "category": "Sneeuw en ijs",
@@ -274,7 +297,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "In total 7,681 participants was the official Guinness record and was achieved by the City of Saskatoon thanks to Yukigassen Team Canada.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat letterlijk in de bron; een deelnemersaantal van een vrij onbekend record, dus plezier 3.",
         "gekeurd_op": "2026-12-16",
         "speler": {
@@ -283,13 +306,35 @@
           "reden_a": "Duizenden mensen in één sneeuwballengevecht is een vrolijk en absurd record.",
           "reden_b": "Ik zie die duizenden sneeuwballen al vliegen."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De plaatsnaam vervangen door een directe recordvraag.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een sneeuwballengevecht met duizenden deelnemers spreekt meteen tot de verbeelding."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel mensen deden mee aan het record-sneeuwballengevecht in Saskatoon?",
+        "en": "How many people took part in the record snowball fight in Saskatoon?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "grootste-sneeuwbal",
-      "question_en": "How many centimetres around was the largest snowball ever made?",
-      "question_nl": "Wat was de omtrek in centimeter van de grootste sneeuwbal ooit gemaakt?",
+      "question_en": "What was the circumference of the largest snowball ever made?",
+      "question_nl": "Wat was de omtrek van de grootste sneeuwbal ooit gemaakt?",
       "answer": 1004,
       "unit": "centimeter",
       "category": "Sneeuw en ijs",
@@ -313,7 +358,19 @@
           "reden_a": "Ik probeer de doorsnee te bedenken.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Wat was de omtrek in centimeter van de grootste sneeuwbal ooit gemaakt?",
+        "en": "How many centimetres around was the largest snowball ever made?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -330,7 +387,7 @@
       "explanation_en": "The Icehotel is in Jukkasjärvi near Kiruna in northern Sweden and is rebuilt every winter from ice taken from the Torne River.",
       "explanation_nl": "Het Icehotel ligt in Jukkasjärvi bij Kiruna in Noord-Zweden en wordt elke winter opnieuw gebouwd van ijs uit de Torne.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "After its first opening in 1990, the hotel has been rebuilt each year from December to April.",
         "bron_geopend": true,
         "plezier": 3,
@@ -342,13 +399,16 @@
           "reden_a": "Ik moet zomaar een openingsjaar raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het openingsjaar van dit Zweedse hotel biedt weinig houvast.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "striezelmarkt-jaar",
-      "question_en": "In which year was Dresden's Striezelmarkt first held?",
-      "question_nl": "In welk jaar werd de Striezelmarkt in Dresden voor het eerst gehouden?",
+      "question_en": "In what year was Dresden’s Striezelmarkt Christmas market first held?",
+      "question_nl": "In welk jaar werd de kerstmarkt Striezelmarkt in Dresden voor het eerst gehouden?",
       "answer": 1434,
       "unit": "jaar",
       "category": "Kerstmarkten",
@@ -371,7 +431,19 @@
           "reden_a": "Een kerstmarkt die eeuwen teruggaat is leuk, maar Dresden is niet voor iedereen bekend.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Uitgelegd dat de Striezelmarkt een kerstmarkt is.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar werd de Striezelmarkt in Dresden voor het eerst gehouden?",
+        "en": "In which year was Dresden's Striezelmarkt first held?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -409,8 +481,8 @@
     },
     {
       "id": "gubbio-kerstboom",
-      "question_en": "How many metres high is the giant Christmas tree on Mount Ingino?",
-      "question_nl": "Hoeveel meter hoog is de reuzenkerstboom op de Monte Ingino bij Gubbio?",
+      "question_en": "How tall is the Christmas tree made of lights on Mount Ingino near Gubbio?",
+      "question_nl": "Hoe hoog is de kerstboom van lichtjes op de Monte Ingino bij Gubbio?",
       "answer": 650,
       "unit": "meter",
       "category": "Kerstboom",
@@ -434,7 +506,13 @@
           "reden_a": "Ik ben benieuwd hoe die boom op de berg past.",
           "reden_b": "Een kerstboom van 650 meter hoog is zo absurd groot dat het antwoord echt blijft hangen."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "In beide talen duidelijk gemaakt dat lichtjes de boom vormen."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is de reuzenkerstboom op de Monte Ingino bij Gubbio?",
+        "en": "How many metres high is the giant Christmas tree on Mount Ingino?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -451,7 +529,7 @@
       "explanation_en": "Parents at Ley Hill School in Chesham built it in 2001; 63.1 metres equals 6,310 centimetres.",
       "explanation_nl": "Ouders van de Ley Hill School in Chesham maakten hem in 2001; 63,1 meter is 6.310 centimeter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The World's Largest Christmas Cracker was measured at 63.1 m (207 ft) long and 4 m (13 ft) in diameter and was made by the parents of children at Ley Hill School and Pre-School, Chesham, Buckinghamshire, UK on 20 December 2001.",
         "bron_geopend": true,
         "plezier": 5,
@@ -463,13 +541,16 @@
           "reden_a": "Een kerstcracker van 63 meter is absurd en meteen een leuk beeld.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De Britse kerstcracker is internationaal te weinig bekend voor deze recordvraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "grootste-kerstbal",
-      "question_en": "How many centimetres across was the world's largest Christmas bauble?",
-      "question_nl": "Hoeveel centimeter in diameter was de grootste kerstbal ter wereld?",
+      "question_en": "What was the diameter of the world’s largest Christmas bauble?",
+      "question_nl": "Wat was de diameter van de grootste kerstbal ter wereld?",
       "answer": 468,
       "unit": "centimeter",
       "category": "Kersttradities",
@@ -492,13 +573,30 @@
           "reden_a": "Ik vraag me af waar je die ophangt.",
           "reden_b": "Een kerstbal van bijna vijf meter is een heerlijk absurd beeld en een memorabel antwoord."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een kerstbal zo groot als een kamer is direct voor te stellen."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed voor rond de kerst.",
+          "op": "2026-12-18T07:30:00Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter in diameter was de grootste kerstbal ter wereld?",
+        "en": "How many centimetres across was the world's largest Christmas bauble?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "grootste-kerstpudding",
-      "question_en": "How many kilograms did the world's largest Christmas pudding weigh?",
-      "question_nl": "Hoeveel kilogram woog de grootste kerstpudding ter wereld?",
+      "question_en": "How much did the world’s largest Christmas pudding weigh?",
+      "question_nl": "Hoe zwaar was de grootste kerstpudding ter wereld?",
       "answer": 3280,
       "unit": "kilogram",
       "category": "Kersteten",
@@ -521,7 +619,19 @@
           "reden_a": "Een kerstpudding van ruim drie ton is heerlijk absurd en vertelwaardig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram woog de grootste kerstpudding ter wereld?",
+        "en": "How many kilograms did the world's largest Christmas pudding weigh?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -538,7 +648,7 @@
       "explanation_en": "Norwegian commandos brought two spruce trees to London in 1942; the annual gift has been given every year since 1947.",
       "explanation_nl": "Noorse commando's brachten in 1942 twee sparren naar Londen; de jaarlijkse gift wordt sinds 1947 elk jaar gegeven.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The very first Trafalgar Christmas tree from Norway appeared in 1942.",
         "bron_geopend": true,
         "plezier": 3,
@@ -550,7 +660,10 @@
           "reden_a": "Een lokale kersttraditie geeft weinig houvast.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het eerste jaar van een kerstboom op één Londens plein is lokale trivia.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -634,7 +747,7 @@
       "explanation_en": "Joseph Mohr wrote six verses; the familiar English translation by John Freeman Young uses only three of them.",
       "explanation_nl": "Joseph Mohr schreef zes coupletten; de bekende Engelse vertaling van John Freeman Young gebruikt er maar drie.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In 1859, the Episcopal priest John Freeman Young, then serving at Trinity Church, New York City, wrote and published the English translation that is most frequently sung today, translated from three of Mohr's original six verses.",
         "bron_geopend": true,
         "plezier": 3,
@@ -646,7 +759,10 @@
           "reden_a": "Ik neurie het liedje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal coupletten van de oorspronkelijke liedtekst is een toetsfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -675,7 +791,18 @@
           "reden_a": "Het kerstlied dat decennia wachtte op nummer één is een leuke muziekonthulling.",
           "reden_b": "Zo laat pas op ??n had ik nooit verwacht."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De lange tijd tussen de release en de eerste koppositie verrast."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Jaartal, maar heel verrassend: pas in 2021.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       }
     },
     {
@@ -692,7 +819,7 @@
       "explanation_en": "Dickens published the novella on 19 December 1843; the first edition had 166 pages and sold out within days.",
       "explanation_nl": "Dickens publiceerde het verhaal op 19 december 1843; de eerste editie telde 166 pagina's en was binnen enkele dagen uitverkocht.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Priced at five shillings, the first run of 6,000 copies sold out by Christmas Eve.",
         "bron_geopend": true,
         "plezier": 4,
@@ -704,7 +831,10 @@
           "reden_a": "De eerste druk van een bekende kerstklassieker is een leuk literair weetje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De oplage van één eerste druk is zonder uitgeverskennis een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

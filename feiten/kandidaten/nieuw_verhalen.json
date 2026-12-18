@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "pickles-world-cup-days",
-      "question_en": "How many days was the stolen football World Cup trophy missing before a dog named Pickles found it?",
-      "question_nl": "Hoeveel dagen was de gestolen wereldbeker voetbal zoek voordat de hond Pickles hem vond?",
+      "question_en": "How long was the stolen football World Cup trophy missing before a dog named Pickles found it?",
+      "question_nl": "Hoe lang was de gestolen wereldbeker voetbal zoek voordat de hond Pickles hem vond?",
       "answer": 7,
       "unit": "dagen",
       "category": "Sport",
@@ -24,7 +24,13 @@
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Pickles_(dog)",
         "plezier": 4,
         "opmerking": "Bron van de aanbieder gaf 403; getal 'seven days' gezien op Wikipedia. Bekend verhaal, redeneerbaar, verrassend kort.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen was de gestolen wereldbeker voetbal zoek voordat de hond Pickles hem vond?",
+        "en": "How many days was the stolen football World Cup trophy missing before a dog named Pickles found it?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -67,7 +73,12 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal gezien. Duidelijke wauw: een marathon die 54 jaar duurde. Onbekende naam heeft soortwoord (Japanse loper). 'Volle jaren' is nodig omdat de bron ook 249 dagen noemt.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een marathon die meer dan een halve eeuw duurt is een verhaal op zich."
+        }
       }
     },
     {
@@ -89,13 +100,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal gezien. Je verwacht een jonge waaghals; 63 verrast.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De leeftijd van de lerares maakt de tocht in een ton nog verrassender."
+        }
       }
     },
     {
       "id": "first-solo-nonstop-sail-days",
-      "question_en": "How many days did the first solo non-stop sailing voyage round the world take?",
-      "question_nl": "Hoeveel dagen duurde de eerste solozeiltocht om de wereld zonder tussenstop?",
+      "question_en": "How long did the first solo non-stop sailing voyage around the world take?",
+      "question_nl": "Hoe lang duurde de eerste solozeiltocht om de wereld zonder tussenstop?",
       "answer": 312,
       "unit": "dagen",
       "category": "Ontdekkingsreizen",
@@ -111,7 +127,13 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Getal gezien. Redeneerbaar maar geen grote verrassing: plezier 3.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen duurde de eerste solozeiltocht om de wereld zonder tussenstop?",
+        "en": "How many days did the first solo non-stop sailing voyage round the world take?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -155,7 +177,12 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal en hometrainer gezien. Absurd beeld, je kunt er toch naar schatten. Naam heeft soortwoord (grootmeester).",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Zelfs één partij zonder bord is al lastig voor te stellen."
+        }
       }
     },
     {
@@ -182,8 +209,8 @@
     },
     {
       "id": "alvarenga-pacific-drift-days",
-      "question_en": "How many days did fisherman Salvador Alvarenga drift from Mexico to the Marshall Islands in a small boat?",
-      "question_nl": "Hoeveel dagen dreef visser Salvador Alvarenga in een bootje van Mexico naar de Marshalleilanden?",
+      "question_en": "How long did fisherman Salvador Alvarenga drift from Mexico to the Marshall Islands in a small boat?",
+      "question_nl": "Hoe lang dreef visser Salvador Alvarenga in een bootje van Mexico naar de Marshalleilanden?",
       "answer": 438,
       "unit": "dagen",
       "category": "Reizen",
@@ -199,13 +226,24 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal 438 staat meermaals in de tekst (in de URL staat 436, dat is de oude kop; de tekst zelf zegt 438). Groot verhaal, verrassend lang.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Met een oceaan als afstand is het verleidelijk de tijd op zee te onderschatten."
+        },
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen dreef visser Salvador Alvarenga in een bootje van Mexico naar de Marshalleilanden?",
+        "en": "How many days did fisherman Salvador Alvarenga drift from Mexico to the Marshall Islands in a small boat?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "versailles-sheep-duck-rooster-minutes",
-      "question_en": "How many minutes did a sheep, a duck and a rooster spend in a hot-air balloon over Versailles in 1783?",
-      "question_nl": "Hoeveel minuten vlogen een schaap, een eend en een haan in 1783 in een luchtballon boven Versailles?",
+      "question_en": "How long did a sheep, a duck and a rooster spend in a hot-air balloon over Versailles in 1783?",
+      "question_nl": "Hoe lang vlogen een schaap, een eend en een haan in 1783 in een luchtballon boven Versailles?",
       "answer": 8,
       "unit": "minuten",
       "category": "Luchtvaart",
@@ -221,13 +259,19 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal gezien (als woord 'eight'). Grappig beeld. Let op: de al bestaande vraag over de eerste bemande vlucht (25 minuten) is een ander getal.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel minuten vlogen een schaap, een eend en een haan in 1783 in een luchtballon boven Versailles?",
+        "en": "How many minutes did a sheep, a duck and a rooster spend in a hot-air balloon over Versailles in 1783?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "bastille-prisoners-storming",
-      "question_en": "How many prisoners were inside the Bastille when Parisians stormed it in 1789?",
-      "question_nl": "Hoeveel gevangenen zaten er in de Bastille toen de Parijzenaars die in 1789 bestormden?",
+      "question_en": "How many prisoners were in the Bastille when it was stormed in 1789?",
+      "question_nl": "Hoeveel gevangenen zaten er in de Bastille tijdens de bestorming in 1789?",
       "answer": 7,
       "unit": "gevangenen",
       "category": "Geschiedenis",
@@ -244,7 +288,37 @@
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille",
         "plezier": 5,
         "opmerking": "Bron van de aanbieder gaf 403; 'seven' gezien op Wikipedia. Grote wauw: bekend ding, mensen denken aan honderden.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De beroemde bestorming doet een veel vollere gevangenis vermoeden."
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "Misschien tijdens de bestorming in de Franse revolutie of niet?",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, 'tijdens de bestorming' leest beter. 1789 zegt genoeg; 'Franse Revolutie' maakt de zin alleen langer.",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "Misschien tijdens de bestorming in de Franse revolutie of niet?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T07:26:51Z",
+        "aanpassing": "'tijdens de bestorming' en korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel gevangenen zaten er in de Bastille toen de Parijzenaars die in 1789 bestormden?",
+        "en": "How many prisoners were inside the Bastille when Parisians stormed it in 1789?",
+        "herschreven_op": "2026-12-18T07:26:51Z"
       }
     },
     {
@@ -266,7 +340,12 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal gezien; 'volle dagen' klopt (64 dagen en 22 uur). Rijdende tankwagen genoemd (speeding fuel truck). Verrassend lang.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Tanken uit een rijdende truck maakt een vlucht van maanden ineens voorstelbaar."
+        }
       }
     },
     {
@@ -292,8 +371,8 @@
     },
     {
       "id": "miura-everest-age-heart-surgery",
-      "question_en": "How old was Japanese climber Yuichiro Miura when he reached Everest’s summit in 2013 after four heart operations?",
-      "question_nl": "Hoe oud was klimmer Yuichiro Miura toen hij in 2013 na vier hartoperaties de top van de Everest bereikte?",
+      "question_en": "How old was Japanese climber Yuichiro Miura when he summited Everest in 2013 after four heart operations?",
+      "question_nl": "Hoe oud was de Japanse klimmer Yuichiro Miura toen hij in 2013 na vier hartoperaties de Everest beklom?",
       "answer": 80,
       "unit": "jaar",
       "category": "Bergsport",
@@ -309,12 +388,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal en vier hartoperaties gezien (Guardian, via curl). Verrassend hoge leeftijd.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "Nationaliteit gelijkgetrokken en de zin ingekort."
+      },
+      "vorige_vraag": {
+        "nl": "Hoe oud was klimmer Yuichiro Miura toen hij in 2013 na vier hartoperaties de top van de Everest bereikte?",
+        "en": "How old was Japanese climber Yuichiro Miura when he reached Everest’s summit in 2013 after four heart operations?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "pacific-bath-toys-overboard",
-      "question_en": "How many plastic bath toys fell off a cargo ship in the Pacific in 1992?",
+      "question_en": "How many plastic bath toy animals fell off a cargo ship in the Pacific in 1992?",
       "question_nl": "Hoeveel plastic baddiertjes vielen in 1992 van een vrachtschip in de Stille Oceaan?",
       "answer": 28800,
       "unit": "baddiertjes",
@@ -331,7 +416,13 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal gezien (Guardian, via curl). Grappig en bekend verhaal (Friendly Floatees); je zit er ver naast.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "Ook in het Engels staat dat het om diertjes ging."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel plastic baddiertjes vielen in 1992 van een vrachtschip in de Stille Oceaan?",
+        "en": "How many plastic bath toys fell off a cargo ship in the Pacific in 1992?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -359,8 +450,8 @@
     },
     {
       "id": "chile-mine-rescue-days",
-      "question_en": "How many days were 33 miners trapped underground in Chile before the rescue capsule brought them up in 2010?",
-      "question_nl": "Hoeveel dagen zaten 33 mijnwerkers in Chili in 2010 vast onder de grond voordat een capsule ze omhoog bracht?",
+      "question_en": "How long were 33 miners trapped underground in Chile before a rescue capsule brought them up in 2010?",
+      "question_nl": "Hoe lang zaten 33 mijnwerkers in Chili in 2010 onder de grond vast tot een capsule ze omhoog bracht?",
       "answer": 69,
       "unit": "dagen",
       "category": "Geschiedenis",
@@ -376,7 +467,13 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Getal gezien (Guardian, via curl). Bekend nieuws, 33 mijnwerkers als haak. Plezier 3.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen zaten 33 mijnwerkers in Chili in 2010 vast onder de grond voordat een capsule ze omhoog bracht?",
+        "en": "How many days were 33 miners trapped underground in Chile before the rescue capsule brought them up in 2010?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -403,8 +500,8 @@
     },
     {
       "id": "stonehenge-auction-price",
-      "question_en": "How many British pounds did a lawyer pay for Stonehenge at auction in 1915?",
-      "question_nl": "Voor hoeveel Britse pond kocht een advocaat in 1915 Stonehenge op een veiling?",
+      "question_en": "How much did a lawyer pay for Stonehenge at auction in 1915?",
+      "question_nl": "Hoeveel betaalde een advocaat in 1915 op een veiling voor Stonehenge?",
       "answer": 6600,
       "unit": "Britse pond",
       "category": "Geschiedenis",
@@ -420,7 +517,18 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Getal gezien. Wereldberoemd monument voor een belachelijk laag bedrag: grote wauw.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een wereldberoemd monument ging voor een verrassend laag bedrag onder de hamer."
+        },
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Voor hoeveel Britse pond kocht een advocaat in 1915 Stonehenge op een veiling?",
+        "en": "How many British pounds did a lawyer pay for Stonehenge at auction in 1915?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {

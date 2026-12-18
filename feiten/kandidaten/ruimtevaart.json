@@ -17,7 +17,7 @@
       "explanation_en": "Tereshkova flew solo on Vostok 6 on 16 June 1963 and remains the only woman to have flown a solo space mission.",
       "explanation_nl": "Teresjkova vloog solo met Vostok 6 op 16 juni 1963 en is de enige vrouw die een solo-ruimtevlucht heeft gemaakt.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "She orbited the Earth 48 times, spent almost three days in space.",
         "bron_geopend": true,
         "plezier": 3,
@@ -29,7 +29,10 @@
           "reden_a": "Ik mis haar vluchtduur.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder vluchtduur is het aantal omlopen van deze ruimtevaarder een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -80,7 +83,13 @@
           "reden_a": "De gouden spiegel van Webb is herkenbaar en het aantal segmenten is leuk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -129,8 +138,8 @@
     },
     {
       "id": "ruimte-sputnik-diameter",
-      "question_en": "What was the diameter of the Sputnik 1 satellite, in centimetres?",
-      "question_nl": "Wat was de diameter van de satelliet Sputnik 1, in centimeter?",
+      "question_en": "What was the diameter of the Sputnik 1 satellite?",
+      "question_nl": "Wat was de diameter van de satelliet Spoetnik 1?",
       "answer": 58,
       "unit": "cm",
       "category": "Satellieten",
@@ -153,7 +162,24 @@
           "reden_a": "Zo klein had ik de eerste satelliet nooit gedacht.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De eerste satelliet blijkt zo klein dat je hem in je armen zou kunnen houden."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Verrassend klein.",
+          "op": "2026-12-18T07:30:00Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Wat was de diameter van de satelliet Sputnik 1, in centimeter?",
+        "en": "What was the diameter of the Sputnik 1 satellite, in centimetres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -170,7 +196,7 @@
       "explanation_en": "Sputnik 1 orbited Earth for 22 days before its batteries ran out.",
       "explanation_nl": "Sputnik 1 cirkelde 22 dagen om de Aarde tot zijn batterijen leeg waren.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Sputnik 1 burned up while reentering Earth's atmosphere, having completed 1,440 orbits of the Earth.",
         "bron_geopend": true,
         "plezier": 3,
@@ -182,13 +208,16 @@
           "reden_a": "Ik mis de tijd in de ruimte.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder levensduur is het aantal omlopen van de satelliet een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "ruimte-leonov-ruimtewandeling",
-      "question_en": "How many seconds did Alexei Leonov's first spacewalk last?",
-      "question_nl": "Hoeveel seconden duurde Alexei Leonovs eerste ruimtewandeling?",
+      "question_en": "How long did astronaut Alexei Leonov's first spacewalk last?",
+      "question_nl": "Hoe lang duurde de eerste ruimtewandeling van astronaut Aleksej Leonov?",
       "answer": 729,
       "unit": "seconden",
       "category": "Mensen in de ruimte",
@@ -211,13 +240,25 @@
           "reden_a": "De eerste ruimtewandeling van Leonov is een spannend historisch moment.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Beroep toegevoegd en tijdseenheid weggelaten.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vreemde eenheid voor dit getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel seconden duurde Alexei Leonovs eerste ruimtewandeling?",
+        "en": "How many seconds did Alexei Leonov's first spacewalk last?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "ruimte-saturnv-hoogte",
-      "question_en": "How tall is the Saturn V rocket, in metres?",
-      "question_nl": "Hoe hoog is de Saturn V raket, in meter?",
+      "question_en": "How tall was the Saturn V rocket with the Apollo spacecraft on top?",
+      "question_nl": "Hoe hoog was de Saturn V-raket met het Apollo-ruimtevaartuig erop?",
       "answer": 111,
       "unit": "m",
       "category": "Raketten",
@@ -240,7 +281,13 @@
           "reden_a": "De Saturn V is iconisch en zijn enorme hoogte is goed te visualiseren.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De raket met Apollo erbovenop expliciet benoemd."
+      },
+      "vorige_vraag": {
+        "nl": "Hoe hoog is de Saturn V raket, in meter?",
+        "en": "How tall is the Saturn V rocket, in metres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -257,7 +304,7 @@
       "explanation_en": "The 88 constellations together cover the entire sky.",
       "explanation_nl": "De 88 sterrenbeelden beslaan samen de hele hemel.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In 1922, the International Astronomical Union (IAU) formally accepted the modern list of 88 constellations, and in 1928 adopted official constellation boundaries that together cover the entire celestial sphere.",
         "bron_geopend": true,
         "plezier": 4,
@@ -269,7 +316,10 @@
           "reden_a": "Ik kom zelf maar op een handvol.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het officiële aantal sterrenbeelden is een toetsfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -286,7 +336,7 @@
       "explanation_en": "De manen heten Phobos en Deimos, genoemd naar de zoons van de Griekse god Ares.",
       "explanation_nl": "De manen heten Phobos en Deimos, genoemd naar de zoons van de Griekse god Ares.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Mars has two relatively small (compared to Earth?s) natural moons, Phobos (about 22 km (14 mi) in diameter) and Deimos (about 12 km (7.5 mi) in diameter).",
         "bron_geopend": true,
         "plezier": 4,
@@ -298,7 +348,10 @@
           "reden_a": "Mars heeft maar twee manen; een simpele maar leuke ruimte-onthulling.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 1
+        "plezier_voor_spelers": 1,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal Marsmanen is een schoolboekvraag met een klein antwoord.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -337,7 +390,7 @@
       "explanation_en": "Alle dertien lanceringen vertrokken vanaf Kennedy Space Center in Florida.",
       "explanation_nl": "Alle dertien lanceringen vertrokken vanaf Kennedy Space Center in Florida.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Thirteen Saturn V vehicles were launched, from 1967 to 1973, all from Kennedy Space Center Launch Complex 39.",
         "bron_geopend": true,
         "plezier": 4,
@@ -349,7 +402,10 @@
           "reden_a": "Saturn V is iconisch en het totale aantal lanceringen is een leuk historisch feit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal lanceringen van één rakettype vraagt specialistische kennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -388,7 +444,7 @@
       "explanation_en": "Licht doet ongeveer 1,3 seconde over de afstand van de Maan naar de Aarde.",
       "explanation_nl": "Licht doet ongeveer 1,3 seconde over de afstand van de Maan naar de Aarde.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "As a result of this definition, the value of the speed of light in vacuum is exactly 299 792 458 m/s and has become a defined constant in the SI system of units.",
         "bron_geopend": true,
         "plezier": 3,
@@ -400,7 +456,10 @@
           "reden_a": "Ik ken het afgeronde getal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Deze natuurconstante toetst vooral het onthouden van cijfers.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -417,7 +476,7 @@
       "explanation_en": "De telescoop werd op 25 december 2021 gelanceerd met een Ariane 5 raket.",
       "explanation_nl": "De telescoop werd op 25 december 2021 gelanceerd met een Ariane 5 raket.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Launch mass  |  6,500 kg (14,300 lb).",
         "bron_geopend": true,
         "plezier": 3,
@@ -429,7 +488,10 @@
           "reden_a": "Een flinke vracht voor een raket.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het lanceergewicht is zonder schaal een technische specificatie.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -446,7 +508,7 @@
       "explanation_en": "Hubble was launched on 24 April 1990 aboard the Space Shuttle Discovery.",
       "explanation_nl": "Hubble werd op 24 april 1990 gelanceerd aan boord van de spaceshuttle Discovery.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Launch mass  |  11,110 kg (24,490 lb).",
         "bron_geopend": true,
         "plezier": 4,
@@ -458,7 +520,10 @@
           "reden_a": "Ik denk aan een zware vrachtwagen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het opgegeven lanceergewicht zegt weinig over de huidige massa van Hubble.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -475,7 +540,7 @@
       "explanation_en": "Sputnik 1 transmitted a beeping signal for 22 days that radio amateurs around the world could pick up.",
       "explanation_nl": "Sputnik 1 stuurde gedurende 22 dagen een pieptoon uit die door radioamateurs over de hele wereld werd opgevangen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The signals continued for 22 days until the transmitter batteries depleted on 26 October 1957.",
         "bron_geopend": true,
         "plezier": 4,
@@ -487,13 +552,16 @@
           "reden_a": "Ik denk aan de batterijduur.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De batterijduur van deze satelliet is een losse technische statistiek.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "ruimte-astronauten-maan",
       "question_en": "How many astronauts flew to the Moon aboard a Saturn V rocket?",
-      "question_nl": "Hoeveel astronauten vlogen er met een Saturn V naar de Maan?",
+      "question_nl": "Hoeveel astronauten vlogen met een Saturn V-raket naar de maan?",
       "answer": 24,
       "unit": "astronauten",
       "category": "Mensen in de ruimte",
@@ -516,7 +584,19 @@
           "reden_a": "Ik tel bemanningen mee.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Ook in het Nederlands duidelijk gemaakt dat het om een raket gaat.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel astronauten vlogen er met een Saturn V naar de Maan?",
+        "en": "How many astronauts flew to the Moon aboard a Saturn V rocket?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -562,7 +642,7 @@
       "explanation_en": "Hubble werd gelanceerd met de spaceshuttle Discovery tijdens missie STS-31.",
       "explanation_nl": "Hubble werd gelanceerd met de spaceshuttle Discovery tijdens missie STS-31.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Launch date  |  April 24, 1990, 12:33:51 UTC.",
         "bron_geopend": true,
         "plezier": 3,
@@ -574,7 +654,10 @@
           "reden_a": "Ik herinner me oude ruimtefoto's.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het lanceerjaar biedt minder verhaal dan de omlooptijd van dezelfde telescoop.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -591,7 +674,7 @@
       "explanation_en": "Apollo 11 werd gelanceerd op 16 juli 1969 en landde op 24 juli 1969 in de Grote Oceaan.",
       "explanation_nl": "Apollo 11 werd gelanceerd op 16 juli 1969 en landde op 24 juli 1969 in de Grote Oceaan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Mission duration  |  8 days, 3 hours, 18 minutes, 35 seconds.",
         "bron_geopend": true,
         "plezier": 4,
@@ -603,7 +686,10 @@
           "reden_a": "Ik schat de heenreis en terugreis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De missie duurde volgens de bron 8 dagen, 3 uur, 18 minuten en 35 seconden.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -658,8 +744,8 @@
     },
     {
       "id": "ruimte-hubble-baan",
-      "question_en": "How many minutes does the Hubble Space Telescope take for one orbit around Earth?",
-      "question_nl": "Hoeveel minuten doet de Hubble-ruimtetelescoop over één baan om de Aarde?",
+      "question_en": "How long does the Hubble Space Telescope take to orbit Earth once?",
+      "question_nl": "Hoe lang doet de Hubble-ruimtetelescoop over één baan om de aarde?",
       "answer": 94,
       "unit": "minuten",
       "category": "Telescopen",
@@ -682,13 +768,25 @@
           "reden_a": "Een rondje in een filmduur spreekt aan.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel minuten doet de Hubble-ruimtetelescoop over één baan om de Aarde?",
+        "en": "How many minutes does the Hubble Space Telescope take for one orbit around Earth?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "ruimte-iss-bewoning",
-      "question_en": "In which year did permanent occupation of the International Space Station begin?",
-      "question_nl": "In welk jaar begon de permanente bewoning van het Internationaal Ruimtestation?",
+      "question_en": "Since what year have people lived continuously aboard the International Space Station?",
+      "question_nl": "Sinds welk jaar wonen er onafgebroken mensen in het internationale ruimtestation ISS?",
       "answer": 2000,
       "unit": "jaar",
       "category": "Ruimtestations",
@@ -711,7 +809,19 @@
           "reden_a": "Permanente bewoning van het ISS is een herkenbare mijlpaal met een modern jaartal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Permanente bewoning eenvoudiger verwoord.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar begon de permanente bewoning van het Internationaal Ruimtestation?",
+        "en": "In which year did permanent occupation of the International Space Station begin?",
+        "herschreven_op": "2026-12-17"
       }
     }
   ],

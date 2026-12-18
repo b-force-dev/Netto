@@ -35,8 +35,8 @@
     },
     {
       "id": "oud-nr664",
-      "question_en": "How many metres long can a large male saltwater crocodile grow?",
-      "question_nl": "Hoeveel meter lang kan een grote mannelijke zoutwaterkrokodil worden?",
+      "question_en": "How long can a large male saltwater crocodile grow?",
+      "question_nl": "Hoe lang kan een groot mannetje van de zoutwaterkrokodil worden?",
       "answer": 6,
       "unit": "meter",
       "category": "Dieren",
@@ -70,10 +70,22 @@
           "reden_a": "Een krokodil van zes meter is angstaanjagend en goed voor te stellen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Grote mannetjes halen 6 meter en komen zelden boven 6,3 meter. (en.wikipedia.org)",
-      "explanation_en": "Large males reach 6 metres and rarely exceed 6.3 metres. (en.wikipedia.org)"
+      "explanation_en": "Large males reach 6 metres and rarely exceed 6.3 metres. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel meter lang kan een grote mannelijke zoutwaterkrokodil worden?",
+        "en": "How many metres long can a large male saltwater crocodile grow?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr682",
@@ -171,8 +183,8 @@
     },
     {
       "id": "oud-nr686",
-      "question_en": "How many hours a day can a koala sleep?",
-      "question_nl": "Hoeveel uur per dag kan een koala slapen?",
+      "question_en": "How long does a koala sleep per day?",
+      "question_nl": "Hoe lang slaapt een koala per dag?",
       "answer": 20,
       "unit": "uur",
       "category": "Dieren",
@@ -204,10 +216,33 @@
           "reden_a": "Dat koala's twintig uur slapen klinkt verrassend en maakt hun gedrag memorabel.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "'kan' weg: gewoon hoe lang een koala per dag slaapt",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Op jouw verzoek: gewoon 20 uur per dag, zonder 'kan'.",
+          "op": "2026-12-18T07:34:00Z"
+        },
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt uit een etmaal afleiden hoe weinig tijd een koala wakker is."
+        },
+        "aangepast_op": "2026-12-18T07:34:00Z"
       },
-      "explanation_nl": "Een koala kan tot 20 uur per dag slapen om energie te sparen. (animals.sandiegozoo.org)",
-      "explanation_en": "Koalas can sleep up to 20 hours a day to conserve energy. (animals.sandiegozoo.org)"
+      "explanation_nl": "Een koala slaapt 18 tot 22 uur per dag, meestal zo'n 20 uur. Zijn voedsel, eucalyptusbladeren, levert weinig energie op, dus hij spaart die door veel te slapen.",
+      "explanation_en": "A koala sleeps 18 to 22 hours a day, usually around 20. Its food, eucalyptus leaves, provides little energy, so it saves energy by sleeping a lot.",
+      "vorige_vraag": {
+        "nl": "Hoe lang kan een koala per dag slapen?",
+        "en": "How long can a koala sleep in a day?",
+        "herschreven_op": "2026-12-18"
+      },
+      "vorige_vraag_2": {
+        "nl": "Hoeveel uur per dag kan een koala slapen?",
+        "en": "How many hours a day can a koala sleep?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr656",
@@ -468,8 +503,8 @@
     },
     {
       "id": "oud-nr647",
-      "question_en": "How many kilograms does an adult male Bengal tiger weigh?",
-      "question_nl": "Hoeveel kilogram weegt een volwassen mannelijke Bengaalse tijger?",
+      "question_en": "How much does an adult male Bengal tiger weigh?",
+      "question_nl": "Wat weegt een volwassen mannetje van de Bengaalse tijger?",
       "answer": 220,
       "unit": "kilogram",
       "category": "Dieren",
@@ -500,10 +535,22 @@
           "reden_a": "Een volwassen tijger is aansprekend, maar het precieze gewicht is lastig te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "SeaWorld noemt voor een volwassen mannetje zo’n 220 kg. (seaworld.org)",
-      "explanation_en": "SeaWorld puts an adult male at about 220 kg. (seaworld.org)"
+      "explanation_en": "SeaWorld puts an adult male at about 220 kg. (seaworld.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram weegt een volwassen mannelijke Bengaalse tijger?",
+        "en": "How many kilograms does an adult male Bengal tiger weigh?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr671",
@@ -570,8 +617,8 @@
     },
     {
       "id": "oud-nr155",
-      "question_en": "How many times per minute can a hummingbird’s heart beat?",
-      "question_nl": "Hoe vaak per minuut kan het hart van een kolibrie kloppen?",
+      "question_en": "How many times per minute does a hummingbird's heart beat at its fastest?",
+      "question_nl": "Hoe vaak per minuut klopt het hart van een kolibrie op zijn snelst?",
       "answer": 1260,
       "unit": "slagen per minuut",
       "category": "Dieren",
@@ -587,7 +634,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "1,260 beats per minute",
         "bron_geopend": true,
         "plezier": 5,
@@ -606,15 +653,49 @@
           "reden_a": "Meer dan twintig hartslagen per seconde verbaast me.",
           "reden_b": "Ruim twintig hartslagen per seconde vind ik verbluffend."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je eigen hartslag geeft een mooi vertrekpunt voor dit razendsnelle hart."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "goed toch of zin formuliering?3",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Getal klopt (1260, hoogste meting). 'Kan kloppen' klonk vaag; nu 'op zijn snelst'.",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "goed toch of zin formuliering?3",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-18T07:26:51Z",
+        "aanpassing": "'kan kloppen' vervangen door 'op zijn snelst'"
       },
       "explanation_nl": "Bij een blauwkeelkolibrie is een hartslag van 1.260 slagen per minuut gemeten. (en.wikipedia.org)",
-      "explanation_en": "A blue-throated hummingbird was recorded at 1,260 beats per minute. (en.wikipedia.org)"
+      "explanation_en": "A blue-throated hummingbird was recorded at 1,260 beats per minute. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoe vaak per minuut kan het hart van een kolibrie kloppen?",
+        "en": "How many times per minute can a hummingbird’s heart beat?",
+        "herschreven_op": "2026-12-18T07:26:51Z"
+      }
     },
     {
       "id": "oud-nr691",
-      "question_en": "How many tonnes can a blue whale weigh at the upper end of its weight range?",
-      "question_nl": "Hoeveel ton kan een blauwe vinvis aan de bovenkant van zijn gewichtsbereik wegen?",
+      "question_en": "How heavy can a blue whale get?",
+      "question_nl": "Hoe zwaar kan een blauwe vinvis worden?",
       "answer": 170,
       "unit": "ton",
       "category": "Dieren",
@@ -652,15 +733,27 @@
           "reden_a": "Ik reken in olifanten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "De omslachtige bovengrens vervangen door een directe vraag.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "De bron geeft 150 tot 170 ton als bereik voor zware exemplaren. (nl.wikipedia.org)",
-      "explanation_en": "The source gives a range of 150 to 170 tonnes for heavy individuals. (nl.wikipedia.org)"
+      "explanation_en": "The source gives a range of 150 to 170 tonnes for heavy individuals. (nl.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel ton kan een blauwe vinvis aan de bovenkant van zijn gewichtsbereik wegen?",
+        "en": "How many tonnes can a blue whale weigh at the upper end of its weight range?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr8",
-      "question_en": "How many kilograms does a blue whale’s tongue weigh?",
-      "question_nl": "Hoeveel kilogram weegt de tong van een blauwe vinvis?",
+      "question_en": "How much does a blue whale's tongue weigh?",
+      "question_nl": "Wat weegt de tong van een blauwe vinvis?",
       "answer": 2700,
       "unit": "kilogram",
       "category": "Dieren",
@@ -677,10 +770,10 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Blue whale tongue weight: 2.7 tonnes",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Vraag verduidelijkt en afgestemd op de bron.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -694,10 +787,32 @@
           "reden_a": "De tong van een blauwe vinvis weegt verrassend veel en maakt het dier tastbaar.",
           "reden_b": "Alleen de tong al weegt meerdere tonnen."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Alleen de tong weegt al meer dan een auto."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "IFAW noemt 2,7 ton voor de tong, oftewel 2.700 kilogram. (s3.amazonaws.com)",
-      "explanation_en": "IFAW gives 2.7 tonnes for the tongue, equivalent to 2,700 kilograms. (s3.amazonaws.com)"
+      "explanation_en": "IFAW gives 2.7 tonnes for the tongue, equivalent to 2,700 kilograms. (s3.amazonaws.com)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram weegt de tong van een blauwe vinvis?",
+        "en": "How many kilograms does a blue whale’s tongue weigh?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr167",
@@ -735,7 +850,13 @@
           "reden_a": "Die vleugeltjes zijn onvoorstelbaar snel.",
           "reden_b": "Tachtig slagen in één seconde verklaren die wazige vleugeltjes."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Kolibries kunnen in de vlucht tot 80 vleugelslagen per seconde maken. (en.wikipedia.org)",
       "explanation_en": "Hummingbirds can beat their wings up to 80 times per second. (en.wikipedia.org)"
@@ -806,8 +927,8 @@
     },
     {
       "id": "oud-nr644",
-      "question_en": "How many kilograms of vegetation can an adult African bush elephant eat in a day?",
-      "question_nl": "Hoeveel kilogram planten kan een volwassen Afrikaanse savanneolifant per dag eten?",
+      "question_en": "How much plant matter can an adult African bush elephant eat in a day?",
+      "question_nl": "Hoeveel plantaardig voedsel kan een volwassen Afrikaanse savanneolifant per dag eten?",
       "answer": 150,
       "unit": "kilogram",
       "category": "Dieren",
@@ -842,10 +963,22 @@
           "reden_a": "Ik zie een berg groenvoer.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Een volwassen savanneolifant kan per dag 150 kg planten eten. (en.wikipedia.org)",
-      "explanation_en": "An adult African bush elephant can eat 150 kg of vegetation per day. (en.wikipedia.org)"
+      "explanation_en": "An adult African bush elephant can eat 150 kg of vegetation per day. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram planten kan een volwassen Afrikaanse savanneolifant per dag eten?",
+        "en": "How many kilograms of vegetation can an adult African bush elephant eat in a day?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr660",

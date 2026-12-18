@@ -39,8 +39,8 @@
     },
     {
       "id": "kontiki-days",
-      "question_en": "How many days did the Kon-Tiki raft take to cross the Pacific?",
-      "question_nl": "Hoeveel dagen deed het Kon-Tiki-vlot over de Grote Oceaan?",
+      "question_en": "How long did the raft Kon-Tiki take to cross the Pacific?",
+      "question_nl": "Hoe lang deed het vlot Kon-Tiki over de oversteek van de Stille Oceaan?",
       "answer": 101,
       "unit": "dagen",
       "category": "Ontdekkingsreizen",
@@ -63,9 +63,15 @@
           "reden_a": "Een vlot dat de Stille Oceaan oversteekt is een sterk avontuur met een verrassende duur.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "vorige_vraag": {
+        "nl": "Hoeveel dagen deed het Kon-Tiki-vlot over de Grote Oceaan?",
+        "en": "How many days did the Kon-Tiki raft take to cross the Pacific?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many days did Thor Heyerdahl's raft Kon-Tiki take to cross the Pacific Ocean in 1947?",
         "nl": "Hoeveel dagen deed Thor Heyerdahls vlot Kon-Tiki in 1947 over de oversteek van de Grote Oceaan?",
         "herschreven_op": "2026-12-13"
@@ -119,7 +125,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The Kiel Canal ... is a 98-kilometer-long (61 mi) freshwater canal that links the North Sea to the Baltic Sea.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "is a 98-kilometer-long (61 mi) freshwater canal that links the North Sea to the Baltic Sea; infobox: Length 98.26 km",
         "bron_geopend": true,
         "plezier": 3,
@@ -131,7 +137,10 @@
           "reden_a": "Een kanaal tussen twee zeeën is nuttig om te kennen, maar de afstand is lastig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van het Kielkanaal is een kaal atlasfeit.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How long is the Kiel Canal between the North Sea and the Baltic Sea, in kilometres?",
@@ -141,8 +150,8 @@
     },
     {
       "id": "nellie-bly-days",
-      "question_en": "How many days did Nellie Bly take to travel around the world?",
-      "question_nl": "Hoeveel dagen deed Nellie Bly over haar reis om de wereld?",
+      "question_en": "How long did journalist Nellie Bly take to travel around the world?",
+      "question_nl": "Hoe lang deed journaliste Nellie Bly over haar reis om de wereld?",
       "answer": 72,
       "unit": "dagen",
       "category": "Ontdekkingsreizen",
@@ -165,16 +174,22 @@
           "reden_a": "Ik denk meteen aan tachtig dagen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Beroep toegevoegd en de dubbele tijdseenheid weggehaald."
       },
       "vorige_vraag": {
-        "en": "How many days did the journalist Nellie Bly need for her record trip round the world?",
-        "nl": "Hoeveel dagen had de journaliste Nellie Bly nodig voor haar recordreis rond de wereld?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel dagen deed Nellie Bly over haar reis om de wereld?",
+        "en": "How many days did Nellie Bly take to travel around the world?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many days did journalist Nellie Bly need to travel round the world, racing Jules Verne's 80 days?",
         "nl": "Hoeveel dagen deed journaliste Nellie Bly over haar reis om de wereld, tegen de 80 dagen van Jules Verne?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_3": {
+        "en": "How many days did the journalist Nellie Bly need for her record trip round the world?",
+        "nl": "Hoeveel dagen had de journaliste Nellie Bly nodig voor haar recordreis rond de wereld?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -190,7 +205,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'On 8 July 1497 Vasco da Gama led a fleet of four ships with a crew of 170 men from Lisbon.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On 8 July 1497 Vasco da Gama led a fleet of four ships with a crew of 170 men from Lisbon",
         "bron_geopend": true,
         "plezier": 3,
@@ -202,7 +217,10 @@
           "reden_a": "Ik schat de bemanning per schip.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bemanningsgrootte is weinig verrassend naast het verhaal van Magellans terugkeerders.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many men sailed with Vasco da Gama when his fleet left Lisbon for India in 1497?",
@@ -255,8 +273,8 @@
     },
     {
       "id": "marco-polo-years-away",
-      "question_en": "How many years was Marco Polo away from Venice on his travels in Asia?",
-      "question_nl": "Hoeveel jaar was Marco Polo weg uit Venetië op zijn reis door Azië?",
+      "question_en": "How long was Marco Polo away from Venice on his travels in Asia?",
+      "question_nl": "Hoe lang was Marco Polo weg uit Venetië tijdens zijn reizen door Azië?",
       "answer": 24,
       "unit": "jaar",
       "category": "Ontdekkingsreizen",
@@ -265,7 +283,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'They returned to Venice in 1295, after 24 years, with many riches and treasures.'",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "They returned to Venice in 1295, after 24 years, with many riches and treasures; inleiding: returning home after 24 years",
         "bron_geopend": true,
         "plezier": 5,
@@ -280,13 +298,30 @@
           "reden_a": "Bijna een kwart eeuw van huis maakt indruk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel jaar was Marco Polo weg uit Venetië op zijn reis door Azië?",
+        "en": "How many years was Marco Polo away from Venice on his travels in Asia?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "amundsen-dogs",
-      "question_en": "How many sled dogs did Amundsen take to the South Pole in 1911?",
-      "question_nl": "Hoeveel sledehonden nam Amundsen mee naar de Zuidpool in 1911?",
+      "question_en": "How many sled dogs did Amundsen set out with for the South Pole in 1911?",
+      "question_nl": "Met hoeveel sledehonden vertrok Amundsen in 1911 naar de Zuidpool?",
       "answer": 52,
       "unit": "honden",
       "category": "Ontdekkingsreizen",
@@ -313,9 +348,15 @@
           "reden_a": "De poolexpeditie is een aansprekend verhaal en het aantal honden roept nieuwsgierigheid op.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Het vertrek als telmoment verduidelijkt."
       },
       "vorige_vraag": {
+        "nl": "Hoeveel sledehonden nam Amundsen mee naar de Zuidpool in 1911?",
+        "en": "How many sled dogs did Amundsen take to the South Pole in 1911?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many sled dogs did Roald Amundsen and his four companions take when they set out for the South Pole in 1911?",
         "nl": "Hoeveel sledehonden namen Roald Amundsen en zijn vier metgezellen mee toen ze in 1911 naar de Zuidpool vertrokken?",
         "herschreven_op": "2026-12-13"
@@ -398,8 +439,8 @@
     },
     {
       "id": "sphinx-length-m",
-      "question_en": "How long is the Great Sphinx of Giza, from its paws to its tail, in metres?",
-      "question_nl": "Hoe lang is de Grote Sfinx van Gizeh, van de poten tot de staart, in meter?",
+      "question_en": "How long is the Great Sphinx of Giza from its front paws to its tail?",
+      "question_nl": "Hoe lang is de Grote Sfinx van Gizeh van voorpoten tot staart?",
       "answer": 73,
       "unit": "m",
       "category": "Oude bouwwerken",
@@ -420,7 +461,13 @@
           "reden_a": "De Sfinx van Gizeh is iconisch en zijn lengte is makkelijk voor te stellen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang is de Grote Sfinx van Gizeh, van de poten tot de staart, in meter?",
+        "en": "How long is the Great Sphinx of Giza, from its paws to its tail, in metres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -447,7 +494,13 @@
           "reden_a": "Een treinreis door meerdere tijdzones is een leuk vergelijkbaar vervolg op Ruslands zones.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "Across how many time zones does the Trans-Siberian Railway run between Moscow and Vladivostok?",
@@ -467,7 +520,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'Opened in 1935 with one 11-kilometre (6.8 mi) line and 13 stations'; 'The first line ... was 11 kilometres long and included 13 stations.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Opened in 1935 with one 11-kilometre (6.8 mi) line and 13 stations; verderop: It was 11 kilometres (6.8 mi) long and included 13 stations",
         "bron_geopend": true,
         "plezier": 3,
@@ -479,7 +532,10 @@
           "reden_a": "Een concrete historische vraag, al is het onderwerp niet heel aansprekend.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De stations bij de opening van één metrolijn zijn een lokaal weetje.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -514,7 +570,18 @@
           "reden_a": "Een kudde olifanten over een brug paraderen is een ongelooflijk tafereel om te onthullen.",
           "reden_b": "Die olifantenparade is al een verhaal op zich."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een parade van olifanten op een bekende brug is een beeld dat bijblijft."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Een van de topvoorbeelden.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       }
     },
     {
@@ -566,8 +633,8 @@
     },
     {
       "id": "brasilia-build-months",
-      "question_en": "How many months did it take to build the Brazilian capital Brasília?",
-      "question_nl": "Hoeveel maanden duurde het om de Braziliaanse hoofdstad Brasília te bouwen?",
+      "question_en": "How long did it take to build Brazil’s capital, Brasília?",
+      "question_nl": "Hoe lang duurde de bouw van de Braziliaanse hoofdstad Brasília?",
       "answer": 41,
       "unit": "maanden",
       "category": "Steden en landen",
@@ -588,7 +655,24 @@
           "reden_a": "Een hoofdstad in amper drie jaar verbaast me.",
           "reden_b": "Een hoofdstad in amper drieënhalf jaar blijft me bij."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een complete hoofdstad bouwen in nog geen vier jaar is moeilijk voor te stellen."
+        },
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Verrassend snel, goed te schatten.",
+          "op": "2026-12-18T07:30:00Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel maanden duurde het om de Braziliaanse hoofdstad Brasília te bouwen?",
+        "en": "How many months did it take to build the Brazilian capital Brasília?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -625,7 +709,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'it was built as a bow bridge with 16 arches shielded by ice guards'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "it was built as a bow bridge with 16 arches shielded by ice guards",
         "bron_geopend": true,
         "plezier": 3,
@@ -637,7 +721,10 @@
           "reden_a": "De brug is mooi en bekend, maar het aantal bogen is vrij willekeurig.",
           "reden_b": "Zonder foto boeien de bogen me weinig."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder beeld van de brug is het aantal bogen een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -654,7 +741,7 @@
       "explanation_en": "Mounted couriers were supposed to ride from Susa to Sardis in nine days; on foot the journey took ninety days.",
       "explanation_nl": "Ruiters moesten de weg van Susa naar Sardis in negen dagen afleggen; te voet duurde de tocht negentig dagen.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "It included one hundred and eleven posting stations maintained with a supply of fresh horses; inleiding: 1,677 miles (2,699 km) from Susa to Sardis",
         "bron_geopend": true,
         "plezier": 3,
@@ -672,7 +759,10 @@
           "reden_a": "De oude route is interessant, maar het precieze aantal poststations is lastig te benaderen.",
           "reden_b": "Zonder weglengte ontbreekt elk houvast."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het aantal posthuizen op een onbekende route is een toetsfeit.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many posting stations with fresh horses stood along the 2,699-kilometre Royal Road of the Persian Empire?",
@@ -752,7 +842,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The wall stretches 63 kilometres (39 miles) from Old Kilpatrick in West Dunbartonshire on the Firth of Clyde to Carriden'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The wall stretches 63 kilometres (39 miles) from Old Kilpatrick in West Dunbartonshire on the Firth of Clyde to Carriden; inleiding: It spanned approximately 63 kilometres (39 miles)",
         "bron_geopend": true,
         "plezier": 3,
@@ -764,7 +854,10 @@
           "reden_a": "Een Romeinse muur in Schotland is interessant, maar de precieze lengte is niche.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van deze minder bekende Romeinse muur is moeilijk te plaatsen.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How long was the Antonine Wall in Scotland, in kilometres?",
@@ -835,7 +928,18 @@
           "reden_a": "Van vijf schepen maar achttien terug vind ik aangrijpend.",
           "reden_b": "Van vijf schepen maar achttien mannen terug is aangrijpend."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Van vijf schepen keren verrassend weinig mensen na de wereldreis terug."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Sterk verhaal in één getal.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "vorige_vraag": {
         "en": "Five ships left Spain with Magellan in 1519 to sail round the world. How many men completed the voyage?",
@@ -907,7 +1011,7 @@
       "explanation_en": "Wikipedia says 'around 117,000 km', which is more than Zheng He (about 50,000 km) and Marco Polo (24,000 km). Ibn Battuta came from Morocco and travelled between 1325 and 1354.",
       "explanation_nl": "Volgens Wikipedia is het zo'n 117.000 km, meer dan Zheng He (zo'n 50.000 km) en Marco Polo (24.000 km). Ibn Battuta kwam uit Marokko en reisde tussen 1325 en 1354.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "totalling around 117,000 km (73,000 mi), surpassing Zheng He with about 50,000 km (31,000 mi) and Marco Polo with 24,000 km (15,000 mi)",
         "bron_geopend": true,
         "plezier": 4,
@@ -919,7 +1023,10 @@
           "reden_a": "Zijn reisverhaal is boeiend, maar die afstand is te enorm om gericht te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De afstand is een ruwe schatting van alle reizen van een weinig bekende reiziger.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many kilometres did the Moroccan traveller Ibn Battuta cover on his journeys in total?",
@@ -964,7 +1071,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (Oregon Trail): \"2,170-mile (3,490 km)\"",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "2,170-mile (3,490 km)",
         "bron_geopend": true,
         "plezier": 3,
@@ -976,7 +1083,10 @@
           "reden_a": "Ik denk aan de Amerikaanse kaart.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van de Oregon Trail is vooral Amerikaanse topografie.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How long was the Oregon Trail, in miles?",
@@ -1014,7 +1124,13 @@
           "reden_a": "Lindberghs non-stop vlucht is een klassiek avontuur en de duur is concreet.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vreemde eenheid voor dit getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many minutes did Charles Lindbergh's non-stop flight from New York to Paris in 1927 last?",
@@ -1034,7 +1150,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (Transatlantic flight of Alcock and Brown): \"covered 1,890 miles (3,040 km) in 15 hours and 57 minutes\"",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "covered 1,890 miles (3,040 km) in 15 hours and 57 minutes",
         "bron_geopend": true,
         "plezier": 4,
@@ -1046,7 +1162,10 @@
           "reden_a": "De eerste non-stop Atlantische vlucht is een sterk avonturenverhaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder vertrekpunt en bestemming is deze vliegafstand nauwelijks te schatten.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many miles did Alcock and Brown fly on the first non-stop flight across the Atlantic in 1919?",
@@ -1077,7 +1196,7 @@
       "explanation_en": "The flight lasted 14 hours and 56 minutes, which is 15 in whole hours.",
       "explanation_nl": "De vlucht duurde 14 uur en 56 minuten; in hele uren is dat 15.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "After a flight lasting 14 hours, 56 minutes, during which she contended with strong northerly winds, icy conditions and mechanical problems",
         "bron_geopend": true,
         "plezier": 4,
@@ -1099,13 +1218,16 @@
           "reden_a": "Ik stel me vijftien uur alleen vliegen voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron vermeldt 14 uur en 56 minuten en het antwoord maakt daar 15 uur van.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "berlin-airlift-flights",
-      "question_en": "How many flights did the 1948–49 Berlin Airlift make?",
-      "question_nl": "Hoeveel vluchten maakte de Berlijnse luchtbrug van 1948–49?",
+      "question_en": "How many flights were made during the Berlin Airlift of 1948–49?",
+      "question_nl": "Hoeveel vluchten waren er tijdens de Berlijnse luchtbrug van 1948–1949?",
       "answer": 278228,
       "unit": "vluchten",
       "category": "Luchtvaart",
@@ -1128,16 +1250,22 @@
           "reden_a": "Ik reken terug naar vluchten per uur.",
           "reden_b": "Zoveel vluchten voor één stad vind ik verbluffend."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De luchtbrug is niet langer zelf degene die vliegt."
       },
       "vorige_vraag": {
-        "en": "How many flights did the American and British air forces make to supply West Berlin during the airlift of 1948 and 1949?",
-        "nl": "Hoeveel vluchten maakten de Amerikaanse en Britse luchtmacht om West-Berlijn te bevoorraden tijdens de luchtbrug van 1948 en 1949?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel vluchten maakte de Berlijnse luchtbrug van 1948–49?",
+        "en": "How many flights did the 1948–49 Berlin Airlift make?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many flights did it take to supply West Berlin by air during the 1948–49 blockade?",
         "nl": "Hoeveel vluchten waren nodig om West-Berlijn tijdens de blokkade van 1948–49 door de lucht te bevoorraden?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_3": {
+        "en": "How many flights did the American and British air forces make to supply West Berlin during the airlift of 1948 and 1949?",
+        "nl": "Hoeveel vluchten maakten de Amerikaanse en Britse luchtmacht om West-Berlijn te bevoorraden tijdens de luchtbrug van 1948 en 1949?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1155,7 +1283,7 @@
       "explanation_en": "The St. Petersburg–Tampa Airboat Line flew a flying boat across Tampa Bay in Florida, a trip of about 23 minutes.",
       "explanation_nl": "De St. Petersburg–Tampa Airboat Line vloog met een vliegboot over de Tampa Bay in Florida, een tocht van ongeveer 23 minuten.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "From start to finish, the airline covered over 7,000 miles (11,000 km), 172 flights, and 1,205 passengers",
         "bron_geopend": true,
         "plezier": 3,
@@ -1173,7 +1301,10 @@
           "reden_a": "Ik mis het aantal vluchten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het passagierstotaal van een onbekende vlieglijn biedt weinig houvast.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many passengers did the first scheduled airline in the United States carry between January and May 1914?",
@@ -1205,8 +1336,8 @@
     },
     {
       "id": "hindenburg-people-aboard",
-      "question_en": "How many people were aboard the Hindenburg when it burned?",
-      "question_nl": "Hoeveel mensen waren aan boord van de Hindenburg bij de brand?",
+      "question_en": "How many people were aboard the airship Hindenburg when it caught fire?",
+      "question_nl": "Hoeveel mensen waren aan boord van het luchtschip Hindenburg toen het in brand vloog?",
       "answer": 97,
       "unit": "mensen",
       "category": "Luchtvaart",
@@ -1229,9 +1360,15 @@
           "reden_a": "Ik stel me de cabine voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Hindenburg als luchtschip benoemd."
       },
       "vorige_vraag": {
+        "nl": "Hoeveel mensen waren aan boord van de Hindenburg bij de brand?",
+        "en": "How many people were aboard the Hindenburg when it burned?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many people were on board the airship Hindenburg when it caught fire at Lakehurst in 1937?",
         "nl": "Hoeveel mensen waren er aan boord van het luchtschip Hindenburg toen het in 1937 bij Lakehurst vlam vatte?",
         "herschreven_op": "2026-12-13"
@@ -1352,8 +1489,8 @@
     },
     {
       "id": "canada-us-border-km",
-      "question_en": "How long is the border between Canada and the United States, in kilometres?",
-      "question_nl": "Hoe lang is de grens tussen Canada en de Verenigde Staten, in kilometer?",
+      "question_en": "How long is the border between Canada and the United States?",
+      "question_nl": "Hoe lang is de grens tussen Canada en de Verenigde Staten?",
       "answer": 8891,
       "unit": "km",
       "category": "Steden en landen",
@@ -1376,7 +1513,19 @@
           "reden_a": "De langste internationale grens is aansprekend, al is de schaal lastig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang is de grens tussen Canada en de Verenigde Staten, in kilometer?",
+        "en": "How long is the border between Canada and the United States, in kilometres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1391,7 +1540,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'a popular tourist attraction for its steep incline of 10% and eleven hairpin bends up a steep mountainside'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "a popular tourist attraction for its steep incline of 10% and eleven hairpin bends up a steep mountainside",
         "bron_geopend": true,
         "plezier": 3,
@@ -1403,7 +1552,10 @@
           "reden_a": "Een beroemde Noorse bergweg met haarspeldbochten geeft een levendig reisbeeld.",
           "reden_b": "Zonder de route gok ik blind."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De telling van bochten op deze bergweg herhaalt de sterkere vraag over Tianmen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1420,7 +1572,7 @@
       "explanation_en": "The southern side has 34 hairpin turns; this question asks only about the northern side.",
       "explanation_nl": "De zuidkant heeft 34 haarspeldbochten; deze vraag gaat alleen over de noordkant.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The 48 mostly tight hairpin turns on the 28 km long northern side part, numbered with stones; fotobijschrift: Some of the 48 hairpin turns",
         "bron_geopend": true,
         "plezier": 3,
@@ -1436,7 +1588,10 @@
           "reden_a": "De beroemde bergpas met tientallen haarspeldbochten geeft een leuk reisbeeld.",
           "reden_b": "E?n kant van een bergpas is erg specifiek."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Nog een telling van haarspeldbochten op een specifieke bergweg voegt weinig toe.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many hairpin turns does the 28-kilometre road up the northern side of the Stelvio Pass in the Alps have?",
@@ -1456,7 +1611,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'a single lock-free 6,343-metre (20,810 ft) channel excavated 8 metres (26 ft) deep'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "a single lock-free 6,343-metre (20,810 ft) channel excavated 8 metres (26 ft) deep; infobox: Length 6.34 km; inleiding: 6.4 kilometres (4 miles) in length",
         "bron_geopend": true,
         "plezier": 3,
@@ -1468,7 +1623,10 @@
           "reden_a": "Een kanaal door een landengte is interessant, maar de lengte is lastig te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van dit kanaal is vooral een topografiefeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1485,7 +1643,7 @@
       "explanation_en": "The canal of 1825 was 363 miles (584 km) long; the modern canal measures 351 miles.",
       "explanation_nl": "Het kanaal van 1825 was 363 mijl (584 km) lang; het huidige kanaal is 351 mijl.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The original canal was 363 miles (584 km) long, from Albany on the Hudson to Buffalo on Lake Erie.",
         "bron_geopend": true,
         "plezier": 3,
@@ -1501,7 +1659,10 @@
           "reden_a": "Een historisch kanaal is interessant, maar de precieze lengte is lastig te gokken.",
           "reden_b": "De oude kanaalroute zegt me weinig."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De historische lengte van het Eriekanaal is een lokaal toetsfeit.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How long was the Erie Canal between Albany and Buffalo when it was completed in 1825, in miles?",
@@ -1545,8 +1706,8 @@
     },
     {
       "id": "brooklyn-bridge-opening-day-people",
-      "question_en": "How many people crossed the Brooklyn Bridge on its opening day in 1883?",
-      "question_nl": "Hoeveel mensen liepen er op de openingsdag in 1883 over de Brooklyn Bridge?",
+      "question_en": "How many people crossed the Brooklyn Bridge on opening day in 1883?",
+      "question_nl": "Hoeveel mensen staken op de openingsdag in 1883 de Brooklyn Bridge over?",
       "answer": 150300,
       "unit": "mensen",
       "category": "Geschiedenis",
@@ -1567,7 +1728,13 @@
           "reden_a": "Meer dan 150.000 mensen op de openingsdag geeft een levendig historisch beeld.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De Nederlandse zin beperkt de telling niet meer tot voetgangers."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel mensen liepen er op de openingsdag in 1883 over de Brooklyn Bridge?",
+        "en": "How many people crossed the Brooklyn Bridge on its opening day in 1883?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1711,7 +1878,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The surviving piece depicts 627 human figures, 37 animals, 416 plants, 33 buildings and fortifications, 37 ships and boats'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The surviving piece depicts 627 human figures, 37 animals, 416 plants, 33 buildings and fortifications, 37 ships and boats",
         "bron_geopend": true,
         "plezier": 3,
@@ -1723,7 +1890,10 @@
           "reden_a": "Het tapijt vertelt een boeiend verhaal, maar figuren tellen is een willekeurige maat.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het tellen van alle mensfiguren op dit tapijt vraagt vooral een wilde gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1738,7 +1908,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The Palace of Westminster contains over 1,100 rooms, 100 staircases and 3 miles (4.8 km) of passageways'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Palace of Westminster contains over 1,100 rooms, 100 staircases and 3 miles (4.8 km) of passageways",
         "bron_geopend": true,
         "plezier": 3,
@@ -1750,7 +1920,10 @@
           "reden_a": "Het aantal trappen in een overheidsgebouw is een willekeurig en droog detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal trappen in dit paleis heeft weinig verrassingswaarde.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1794,7 +1967,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'Nauru is a 21 km2 (8.1 sq mi), oval-shaped island in the southwestern Pacific Ocean.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Nauru is a 21 km2 (8.1 sq mi), oval-shaped island in the southwestern Pacific Ocean; inleiding: With an area of 21 square kilometres",
         "bron_geopend": true,
         "plezier": 4,
@@ -1806,7 +1979,10 @@
           "reden_a": "Een klein eilandland is een aardig onderwerp, maar de exacte oppervlakte is niche.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De oppervlakte van Nauru is een atlasfeit zonder vergelijkingspunt.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1821,7 +1997,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'Queen Victoria's message of 98 words took 16 hours to send.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Queen Victoria's message of 98 words took 16 hours to send",
         "bron_geopend": true,
         "plezier": 3,
@@ -1833,7 +2009,10 @@
           "reden_a": "Een vroeg trans-Atlantisch bericht is interessant, maar het woordenaantal is willekeurig.",
           "reden_b": "Het woordenaantal van ??n bericht voelt willekeurig."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal woorden van één koninklijk bericht is zonder de verzendtijd weinig bijzonder.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many words long was Queen Victoria's message sent over the first transatlantic telegraph cable in 1858?",
@@ -1858,7 +2037,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'the all-time daily high occurred on April 17 of that year, when 11,747 immigrants arrived.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the all-time daily high occurred on April 17 of that year, when 11,747 immigrants arrived",
         "bron_geopend": true,
         "plezier": 3,
@@ -1870,7 +2049,10 @@
           "reden_a": "Bijna twaalfduizend immigranten op één dag maakt de geschiedenis tastbaar.",
           "reden_b": "Waarom juist die aprildag."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De vraag over het hele topjaar op Ellis Island geeft meer houvast dan deze ene dag.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many immigrants arrived at Ellis Island on 17 April 1907, the busiest day in its history?",
@@ -1880,8 +2062,8 @@
     },
     {
       "id": "ellis-island-1907-immigrants",
-      "question_en": "How many immigrants were processed at Ellis Island in 1907, its peak year?",
-      "question_nl": "Hoeveel immigranten werden er in 1907, het topjaar, op Ellis Island afgehandeld?",
+      "question_en": "How many immigrants did the Ellis Island immigration station process in its peak year, 1907?",
+      "question_nl": "Hoeveel immigranten registreerde het immigratiestation op Ellis Island in het topjaar 1907?",
       "answer": 1004756,
       "unit": "immigranten",
       "category": "Geschiedenis",
@@ -1902,7 +2084,19 @@
           "reden_a": "Een miljoen immigranten in één jaar vertelt een groot en menselijk historisch verhaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De functie van Ellis Island verduidelijkt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel immigranten werden er in 1907, het topjaar, op Ellis Island afgehandeld?",
+        "en": "How many immigrants were processed at Ellis Island in 1907, its peak year?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1939,7 +2133,7 @@
       "explanation_en": "The ring of windows lets in light so that the dome seems to float.",
       "explanation_nl": "De ring van ramen laat licht binnen, waardoor de koepel lijkt te zweven.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "rests on an arcade of 40 arched windows; verderop: inserting forty windows around the base of the original structure",
         "bron_geopend": true,
         "plezier": 3,
@@ -1951,7 +2145,10 @@
           "reden_a": "Hagia Sophia is indrukwekkend, maar het aantal koepelramen is detailkennis.",
           "reden_b": "Zonder foto tel ik die ramen niet mee."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder foto is het aantal ramen in de koepelrand puur gokken.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1978,7 +2175,13 @@
           "reden_a": "Bijna twee miljoen bezoekers bij de opening is een mooi historisch publieksfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     }
   ],

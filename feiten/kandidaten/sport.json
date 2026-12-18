@@ -17,7 +17,7 @@
       "explanation_en": "The supply is limited on purpose: when the 32 houses run out, nobody can build more.",
       "explanation_nl": "De voorraad is met opzet beperkt: als de 32 huisjes op zijn, kan niemand meer bouwen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A standard Monopoly set contains 32 houses and 12 hotels",
         "bron_geopend": true,
         "plezier": 3,
@@ -29,7 +29,10 @@
           "reden_a": "Deze vraag is bijna identiek aan de Monopoly-huizen-vraag in blok 02.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De aantallen losse onderdelen van Monopoly leveren te veel vergelijkbare vragen op.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -56,7 +59,13 @@
           "reden_a": "Net als het aantal Monopoly-huizen is dit een herkenbaar spelonderdeel om te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -105,7 +114,13 @@
           "reden_a": "Ik herinner me het scoreblok.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Rekensom of spelregel, geen schatting.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -120,7 +135,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The game is played with a deck of 55 cards, each featuring eight different symbols.\"",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The game is played with a deck of 55 cards, each featuring eight different symbols; infobox: Cards 55",
         "bron_geopend": true,
         "plezier": 3,
@@ -132,7 +147,10 @@
           "reden_a": "Ik herinner me het ronde blikje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De stapelgrootte van dit kaartspel is vooral een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -161,7 +179,13 @@
           "reden_a": "Een bekend spel maakt het aantal stenen herkenbaar, maar nogal detailgericht.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -178,7 +202,7 @@
       "explanation_en": "The River mini-expansion adds another 12 tiles; the question is about the original base game.",
       "explanation_nl": "De miniuitbreiding River voegt nog 12 tegels toe; de vraag gaat over het oorspronkelijke basisspel.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The original board game has 72 tiles with city, field, and road features; the River mini-expansion adds 12 tiles with river features",
         "bron_geopend": true,
         "plezier": 3,
@@ -190,7 +214,10 @@
           "reden_a": "Ik ken de stapeltjes.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal tegels in één speldoos vraagt specifieke spelkennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -207,7 +234,7 @@
       "explanation_en": "Colours may repeat in the code; that is why it is 6 × 6 × 6 × 6.",
       "explanation_nl": "Kleuren mogen in de code herhaald worden; daarom is het 6 × 6 × 6 × 6.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "With four holes and six colors, there are 6^4 = 1,296 different patterns (allowing duplicate colors but not blanks)",
         "bron_geopend": true,
         "plezier": 4,
@@ -219,7 +246,10 @@
           "reden_a": "Het aantal mogelijke Mastermind-combinaties verrast en past bij een puzzelspel.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Dit is een rekensom over machten.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many different secret codes are possible in classic Mastermind, with four pegs and six colours?",
@@ -241,7 +271,7 @@
       "explanation_en": "The order in which the cards are dealt does not matter, only which five cards you hold.",
       "explanation_nl": "De volgorde waarin de kaarten komen maakt niet uit, alleen welke vijf kaarten je vasthoudt.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the total number of 5-card hands (the sample space; (52 over 5) = 2,598,960)",
         "bron_geopend": true,
         "plezier": 3,
@@ -253,7 +283,10 @@
           "reden_a": "Dit voelt als wiskundehuiswerk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Dit is een combinatieberekening uit de wiskundeles.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many different five-card hands can be dealt from a standard 52-card deck?",
@@ -322,8 +355,8 @@
     },
     {
       "id": "rubik-god",
-      "question_en": "How many moves are always enough to solve any Rubik's Cube?",
-      "question_nl": "Hoeveel zetten zijn altijd genoeg om elke Rubiks kubus op te lossen?",
+      "question_en": "With perfect play, how many moves does the hardest Rubik's Cube position take to solve?",
+      "question_nl": "Hoeveel zetten kost de kortste oplossing van een Rubiks kubus in het lastigste geval?",
       "answer": 20,
       "unit": "zetten",
       "category": "Spellen",
@@ -337,7 +370,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "proved that the so-called \"God's number\" for Rubik's Cube is 20. This means that all initial configurations can be solved in 20 moves or less",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Getal staat op de pagina. Geldt als een halve draai als één zet telt; dat staat in de uitleg. De bank heeft al vragen over de kleuren en de vierkantjes van de kubus, niet over dit getal.",
         "gekeurd_op": "2026-12-12",
         "speler": {
@@ -346,12 +379,29 @@
           "reden_a": "Het antwoord twintig is verrassend en sluit aan bij een bekende kubuspuzzel.",
           "reden_b": "Dat twintig zetten altijd volstaan verbaast me."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Duidelijk gemaakt dat de kortste oplossing in het moeilijkste geval telt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Zelfs de moeilijkste kubus vraagt verrassend weinig zetten."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
-        "en": "How many moves are always enough to solve any scrambled Rubik's Cube, if you solve it in the best possible way?",
-        "nl": "Hoeveel zetten zijn altijd genoeg om elke door elkaar gedraaide Rubiks kubus op te lossen, als je het zo slim mogelijk doet?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel zetten zijn altijd genoeg om elke Rubiks kubus op te lossen?",
+        "en": "How many moves are always enough to solve any Rubik's Cube?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many moves are always enough to solve any scrambled Rubik's Cube, if you solve it in the best possible way?",
@@ -361,7 +411,7 @@
     },
     {
       "id": "dominoday-2009",
-      "question_en": "How many dominoes fell in the world record at Domino Day 2009 in the Netherlands?",
+      "question_en": "How many dominoes fell when the world record was set at Domino Day 2009 in Leeuwarden?",
       "question_nl": "Hoeveel dominostenen vielen er bij het wereldrecord op Domino Day 2009 in Leeuwarden?",
       "answer": 4491863,
       "unit": "stenen",
@@ -385,12 +435,13 @@
           "reden_a": "Ik herinner me die lange kettingreacties.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Ook in het Engels Leeuwarden genoemd."
       },
       "vorige_vraag": {
-        "en": "How many dominoes fell at Domino Day in Leeuwarden in 2009?",
-        "nl": "Hoeveel dominostenen vielen er op Domino Day in Leeuwarden in 2009?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel dominostenen vielen er bij het wereldrecord op Domino Day 2009 in Leeuwarden?",
+        "en": "How many dominoes fell in the world record at Domino Day 2009 in the Netherlands?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -417,7 +468,13 @@
           "reden_a": "Risk is herkenbaar en het aantal gebieden is een aardige spelkennisvraag.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -444,8 +501,8 @@
     },
     {
       "id": "pacman-level",
-      "question_en": "At which level does Pac-Man break down, so that the game can no longer be completed?",
-      "question_nl": "Bij welk level raakt Pac-Man in de war, zodat het spel niet meer uit te spelen is?",
+      "question_en": "Which level of the original Pac-Man game is impossible to finish because of a bug?",
+      "question_nl": "Welk level van het originele spel Pac-Man kun je door een fout niet uitspelen?",
       "answer": 256,
       "unit": "level",
       "category": "Spellen",
@@ -468,7 +525,13 @@
           "reden_a": "Dit herhaalt de Pac-Man-level-256-vraag uit eerder in de lijst.",
           "reden_b": "Een spel dat op een vast level stukgaat is een mooi verhaal."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De spelfout en het onspeelbare level direct benoemd."
+      },
+      "vorige_vraag": {
+        "nl": "Bij welk level raakt Pac-Man in de war, zodat het spel niet meer uit te spelen is?",
+        "en": "At which level does Pac-Man break down, so that the game can no longer be completed?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -483,7 +546,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (nl): \"Het spel heeft 30 schijven.\" (drie beurten van 10 schijven).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Het spel heeft 30 schijven.",
         "bron_geopend": true,
         "plezier": 4,
@@ -495,13 +558,16 @@
           "reden_a": "Ik herinner me het stapeltje schijven.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Sjoelen is te Nederlands voor een internationale spelersgroep.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "isner-games",
-      "question_en": "How many games were played in the longest tennis match ever, at Wimbledon in 2010?",
-      "question_nl": "Hoeveel games telde de langste tenniswedstrijd ooit, op Wimbledon in 2010?",
+      "question_en": "How many games were played in the longest tennis match ever?",
+      "question_nl": "Hoeveel games telde de langste tenniswedstrijd ooit?",
       "answer": 183,
       "unit": "games",
       "category": "Sport",
@@ -524,12 +590,13 @@
           "reden_a": "Ik denk aan eindeloze sets.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "Plaats en jaar van het record weggelaten."
       },
       "vorige_vraag": {
-        "en": "How many games were played in the 2010 Wimbledon match between John Isner and Nicolas Mahut?",
-        "nl": "Hoeveel games werden er gespeeld in de Wimbledon-wedstrijd van 2010 tussen John Isner en Nicolas Mahut?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel games telde de langste tenniswedstrijd ooit, op Wimbledon in 2010?",
+        "en": "How many games were played in the longest tennis match ever, at Wimbledon in 2010?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -558,7 +625,13 @@
           "reden_a": "Zoveel wedstrijden zonder onderbreking maakt indruk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many games in a row did baseball player Cal Ripken Jr. play for the Baltimore Orioles?",
@@ -578,7 +651,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"He holds MLB records for the most career wins, with 511\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "He holds MLB records for the most career wins, with 511",
         "bron_geopend": true,
         "plezier": 3,
@@ -590,7 +663,10 @@
           "reden_a": "Een enorm honkbalrecord is indrukwekkend, maar de sport is internationaal minder bekend.",
           "reden_b": "Ik ken zijn carri?re nauwelijks."
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal zeges van deze werper vraagt specialistische honkbalkennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many games did pitcher Cy Young win in his Major League Baseball career?",
@@ -607,8 +683,8 @@
     },
     {
       "id": "sotomayor-cm",
-      "question_en": "How high is the men's high jump world record, in centimetres?",
-      "question_nl": "Hoe hoog is het wereldrecord hoogspringen voor mannen, in centimeter?",
+      "question_en": "How high is the men's high jump world record?",
+      "question_nl": "Hoe hoog ligt het wereldrecord hoogspringen voor mannen?",
       "answer": 245,
       "unit": "cm",
       "category": "Sport",
@@ -631,12 +707,13 @@
           "reden_a": "Een hoogspringrecord van bijna 2,5 meter is indrukwekkend en goed voorstelbaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
       },
       "vorige_vraag": {
-        "en": "How high, in centimetres, did Javier Sotomayor jump in 1993 to set the men's high jump world record?",
-        "nl": "Hoe hoog sprong Javier Sotomayor in 1993, in centimeter, bij zijn wereldrecord hoogspringen voor mannen?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe hoog is het wereldrecord hoogspringen voor mannen, in centimeter?",
+        "en": "How high is the men's high jump world record, in centimetres?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How high is the men's high jump world record, unbeaten since 1993, in centimetres?",
@@ -646,8 +723,8 @@
     },
     {
       "id": "powell-cm",
-      "question_en": "How far is the men's long jump world record, in centimetres?",
-      "question_nl": "Hoe ver is het wereldrecord verspringen voor mannen, in centimeter?",
+      "question_en": "How far was the men's world record long jump?",
+      "question_nl": "Hoe ver is er bij het wereldrecord verspringen voor mannen gesprongen?",
       "answer": 895,
       "unit": "cm",
       "category": "Sport",
@@ -670,12 +747,13 @@
           "reden_a": "Ik meet de sprong in mijn woonkamer.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
       },
       "vorige_vraag": {
-        "en": "How far, in centimetres, did Mike Powell jump in 1991 to set the men's long jump world record?",
-        "nl": "Hoe ver sprong Mike Powell in 1991, in centimeter, bij zijn wereldrecord verspringen voor mannen?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe ver is het wereldrecord verspringen voor mannen, in centimeter?",
+        "en": "How far is the men's long jump world record, in centimetres?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How far is the men's long jump world record, unbeaten since 1991, in centimetres?",
@@ -726,7 +804,7 @@
       "explanation_en": "Of the 15 medals, 8 are gold, 4 silver and 3 bronze. She won medals at the Games of 2002, 2006, 2010, 2014 and 2018.",
       "explanation_nl": "Van de 15 medailles zijn er 8 van goud, 4 van zilver en 3 van brons. Ze won medailles op de Spelen van 2002, 2006, 2010, 2014 en 2018.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "brought her total number of medals up to a record 15, making her the most decorated Winter Olympian of all time; 15 medals – (8 gold, 4 silver, 3 bronze)",
         "bron_geopend": true,
         "plezier": 3,
@@ -738,7 +816,10 @@
           "reden_a": "Een grote olympische carrière is indrukwekkend, maar het exacte totaal is sportstatistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De medailletelling herhaalt de bekendere vraag over Phelps.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many Olympic medals did cross-country skier Marit Bjørgen win in her career?",
@@ -760,7 +841,7 @@
       "explanation_en": "She won gold at five Games in a row.",
       "explanation_nl": "Ze won goud op vijf Spelen achter elkaar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "she has won a record thirteen Olympic medals, more than any other speed skater",
         "bron_geopend": true,
         "plezier": 3,
@@ -772,7 +853,10 @@
           "reden_a": "Een indrukwekkende sportcarrière, maar het exacte medailletotaal is lastig te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De medailletelling herhaalt de bekendere vraag over Phelps.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many Olympic medals did speed skater Ireen Wüst win in her career?",
@@ -782,8 +866,8 @@
     },
     {
       "id": "fontaine-goals",
-      "question_en": "How many goals did Just Fontaine score in six matches at the 1958 World Cup?",
-      "question_nl": "Hoeveel doelpunten maakte Just Fontaine in zes wedstrijden op het WK van 1958?",
+      "question_en": "How many goals did footballer Just Fontaine score in six matches at the 1958 World Cup?",
+      "question_nl": "Hoeveel doelpunten maakte voetballer Just Fontaine in zes wedstrijden op het WK van 1958?",
       "answer": 13,
       "unit": "doelpunten",
       "category": "Sport",
@@ -806,12 +890,25 @@
           "reden_a": "Dertien goals in één WK-toernooi is een indrukwekkend en memorabel record.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
+        "aangepast_op": "2026-12-17",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many goals did Just Fontaine score at the 1958 World Cup?",
-        "nl": "Hoeveel doelpunten maakte Just Fontaine op het WK van 1958?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel goals maakte voetballer Just Fontaine in zes wedstrijden op het WK van 1958?",
+        "en": "How many goals did footballer Just Fontaine score in six matches at the 1958 World Cup?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
+        "nl": "Hoeveel doelpunten maakte Just Fontaine in zes wedstrijden op het WK van 1958?",
+        "en": "How many goals did Just Fontaine score in six matches at the 1958 World Cup?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -826,7 +923,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"his all-time single-season record of 92 goals with just 369 shots\" (seizoen 1981–82).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "He ended the 1981–82 season with records of 92 goals, 120 assists, and 212 points in 80 games",
         "bron_geopend": true,
         "plezier": 4,
@@ -838,7 +935,10 @@
           "reden_a": "92 goals in één ijshockeyseizoen is een indrukwekkend en goed bekend record.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder aantal wedstrijden vraagt dit seizoensrecord veel ijshockeykennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many goals did ice hockey player Wayne Gretzky score in the 1981–82 NHL season?",
@@ -926,7 +1026,13 @@
           "reden_a": "Een indrukwekkende wielerrecordhouder maakt het aantal zeges interessant.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many Tour de France stages did Mark Cavendish win in his career?",
@@ -998,8 +1104,8 @@
     },
     {
       "id": "australia-31",
-      "question_en": "How many goals did Australia score in the biggest international football win?",
-      "question_nl": "Hoeveel doelpunten maakte Australië in de grootste interlandzege ooit?",
+      "question_en": "How many goals did Australia score in the biggest win in men's international football?",
+      "question_nl": "Hoeveel doelpunten maakte Australië bij de grootste zege ooit in een mannenvoetbalinterland?",
       "answer": 31,
       "unit": "doelpunten",
       "category": "Sport",
@@ -1022,14 +1128,32 @@
           "reden_a": "Een voetbalploeg die 31 keer scoort klinkt absurd en is een leuk record.",
           "reden_b": "Zo?n monsterscore vertel ik meteen verder."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Vanuit een gewone voetbaluitslag kom je nooit zomaar op 31 goals."
+        },
+        "aangepast_op": "2026-12-17",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Sterk record.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many goals did Australia score against American Samoa in a World Cup qualifier in 2001?",
-        "nl": "Hoeveel doelpunten maakte Australië in 2001 in een WK-kwalificatiewedstrijd tegen Amerikaans-Samoa?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel goals maakte Australië bij de grootste zege ooit in een mannenvoetbalinterland?",
+        "en": "How many goals did Australia score in the biggest win in men's international football?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
+        "nl": "Hoeveel doelpunten maakte Australië in de grootste interlandzege ooit?",
+        "en": "How many goals did Australia score in the biggest international football win?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_3": {
         "en": "How many goals did Australia score in 2001 in the biggest win ever in international football?",
         "nl": "Hoeveel doelpunten maakte Australië in 2001 bij de grootste zege ooit in een interland?",
         "herschreven_op": "2026-12-13"
@@ -1049,7 +1173,7 @@
       "explanation_en": "He stayed 'not out', so the innings ended on 400 without him being dismissed.",
       "explanation_nl": "Hij bleef 'not out': zijn innings eindigde op 400 zonder dat hij werd uitgemaakt.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "the record for the highest individual score in an international Test innings, after scoring 400 not out at Antigua during the 4th test against England in 2004",
         "bron_geopend": true,
         "plezier": 3,
@@ -1065,7 +1189,10 @@
           "reden_a": "Een cricketspeler die 400 runs maakt is een opvallend en groot sportrecord.",
           "reden_b": "Zonder cricketkennis gok ik blind."
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De crickettermen maken deze score voor veel spelers onbegrijpelijk.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many runs did Brian Lara score in his record Test innings against England in 2004?",
@@ -1110,7 +1237,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"MLB records: 5,714 career strikeouts\".",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "He has 5,714 career strikeouts, an MLB record that is 839 more than runner-up Randy Johnson",
         "bron_geopend": true,
         "plezier": 3,
@@ -1125,7 +1252,10 @@
           "reden_a": "Een groot honkbalrecord is indrukwekkend, maar voor veel spelers erg niche.",
           "reden_b": "Zo?n loopbaantotaal is vooral voor honkbalfans."
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De loopbaantelling van deze werper vraagt te veel honkbalkennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many batters did pitcher Nolan Ryan strike out in his Major League Baseball career?",
@@ -1142,8 +1272,8 @@
     },
     {
       "id": "comaneci-tens",
-      "question_en": "How many perfect 10s did Nadia Comăneci receive at the 1976 Olympics?",
-      "question_nl": "Hoeveel keer kreeg Nadia Comăneci een perfecte 10 op de Spelen van 1976?",
+      "question_en": "How many perfect 10s did gymnast Nadia Comăneci receive at the 1976 Olympics?",
+      "question_nl": "Hoe vaak kreeg turnster Nadia Comăneci een perfecte 10 op de Spelen van 1976?",
       "answer": 7,
       "unit": "keer 10",
       "category": "Sport",
@@ -1166,12 +1296,13 @@
           "reden_a": "Zoveel perfecte oefeningen maken indruk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De sport van Comăneci toegevoegd."
       },
       "vorige_vraag": {
-        "en": "How many perfect scores of 10 did gymnast Nadia Comăneci earn at the 1976 Olympics?",
-        "nl": "Hoeveel keer kreeg turnster Nadia Comăneci op de Spelen van 1976 een perfecte 10?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel keer kreeg Nadia Comăneci een perfecte 10 op de Spelen van 1976?",
+        "en": "How many perfect 10s did Nadia Comăneci receive at the 1976 Olympics?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many perfect 10s did gymnast Nadia Comăneci get at the 1976 Olympics, the first ever awarded?",
@@ -1191,7 +1322,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"With a record 45 total championships (yūshō) at the top makuuchi division\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "With a record 45 total championships (yūshō) at the top makuuchi division",
         "bron_geopend": true,
         "plezier": 3,
@@ -1203,7 +1334,10 @@
           "reden_a": "Een sumorecord is indrukwekkend, maar voor veel internationale spelers erg niche.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder loopbaanduur is deze sumostatistiek een gok.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many tournament championships did sumo wrestler Hakuhō win in the top division?",
@@ -1225,7 +1359,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"MLB records: 73 home runs, single season\" (2001).",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "most home runs in a single season (73, set in 2001)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1240,7 +1374,10 @@
           "reden_a": "73 homeruns in één seizoen is een indrukwekkend en herkenbaar sportrecord.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Een seizoensrecord in homeruns vraagt veel kennis van Amerikaans honkbal.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many home runs did baseball player Barry Bonds hit in the 2001 season?",
@@ -1260,7 +1397,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"he took nineteen (of a maximum twenty) wickets in a Test match at Old Trafford\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "he took nineteen (of a maximum twenty) wickets in a Test match at Old Trafford",
         "bron_geopend": true,
         "plezier": 4,
@@ -1272,7 +1409,10 @@
           "reden_a": "Eén cricketspeler die bijna alle wickets pakt is een verrassend sportrecord.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De vraag leunt op specifieke cricketregels en vaktaal.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many wickets did Jim Laker take in a single Test match in 1956?",
@@ -1287,8 +1427,8 @@
     },
     {
       "id": "beam-width",
-      "question_en": "How wide is a gymnastics balance beam, in centimetres?",
-      "question_nl": "Hoe breed is een turnbalk, in centimeter?",
+      "question_en": "How wide is a gymnastics balance beam?",
+      "question_nl": "Hoe breed is een turnbalk?",
       "answer": 10,
       "unit": "cm",
       "category": "Sport",
@@ -1311,7 +1451,19 @@
           "reden_a": "De breedte van een turnbalk is een droge reglementaire sportmaat.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoe breed is een turnbalk, in centimeter?",
+        "en": "How wide is a gymnastics balance beam, in centimetres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1461,7 +1613,7 @@
       "explanation_en": "The source gives 2.2 metres; the bar weighs 20 kg.",
       "explanation_nl": "De bron noemt 2,2 meter; de stang weegt 20 kg.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A men's Olympic bar is a metal bar that is 2.2 metres (7.2 ft) long and weighs 20 kilograms (44 lb)",
         "bron_geopend": true,
         "plezier": 3,
@@ -1473,7 +1625,10 @@
           "reden_a": "De lengte van een specifieke halter voelt droog en weinig verrassend.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De precieze maat van een halterstang is een weinig verrassende technische norm.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1582,8 +1737,8 @@
     },
     {
       "id": "lemans-km",
-      "question_en": "How many kilometres did the winning car cover in 24 hours at Le Mans in 2010?",
-      "question_nl": "Hoeveel kilometer reed de winnende auto in 24 uur op Le Mans in 2010?",
+      "question_en": "How far did the winning car travel in the 2010 24 Hours of Le Mans?",
+      "question_nl": "Hoe ver reed de winnende auto tijdens de 24 uur van Le Mans in 2010?",
       "answer": 5410,
       "unit": "km",
       "category": "Sport",
@@ -1606,12 +1761,19 @@
           "reden_a": "De afstand in 24 uur maakt de snelheid en uithouding van Le Mans tastbaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many kilometres did the winning car drive in the record 24 Hours of Le Mans of 2010?",
-        "nl": "Hoeveel kilometer reed de winnende auto in 2010 in het recordjaar van de 24 uur van Le Mans?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel kilometer reed de winnende auto in 24 uur op Le Mans in 2010?",
+        "en": "How many kilometres did the winning car cover in 24 hours at Le Mans in 2010?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many kilometres did the winning car cover in 24 hours at Le Mans in the record year 2010?",
@@ -1631,7 +1793,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"capacity = 14,979 seats\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Capacity: 14,979 seats (infobox); tekst: capacity increased to 15,000 (2009)",
         "bron_geopend": true,
         "plezier": 3,
@@ -1643,13 +1805,16 @@
           "reden_a": "Ik schat de tribunes.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het precieze aantal stoelen op één tennisbaan is een losse stadionstatistiek.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "mcg-capacity",
-      "question_en": "How many people can the Melbourne Cricket Ground hold?",
-      "question_nl": "Hoeveel mensen passen er in het Melbourne Cricket Ground?",
+      "question_en": "How many spectators can the Melbourne Cricket Ground stadium hold?",
+      "question_nl": "Hoeveel toeschouwers passen er in het stadion Melbourne Cricket Ground?",
       "answer": 100024,
       "unit": "mensen",
       "category": "Sport",
@@ -1672,12 +1837,19 @@
           "reden_a": "Ik schat een groot stadion.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Duidelijk gemaakt dat het om een stadion gaat.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many people can the Melbourne Cricket Ground hold?",
         "nl": "Hoeveel mensen passen er in het Melbourne Cricket Ground?",
-        "herschreven_op": "2026-12-13"
+        "en": "How many people can the Melbourne Cricket Ground hold?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many people can the Melbourne Cricket Ground, Australia's largest stadium, hold?",
@@ -1747,7 +1919,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): \"Laps: 78\" (circuitlengte 3,337 km).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Laps: 78 (infobox)",
         "bron_geopend": true,
         "plezier": 3,
@@ -1759,13 +1931,16 @@
           "reden_a": "Monaco is een bekende race, maar het aantal ronden is een reglementair detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het vaste aantal ronden op één circuit is vooral Formule 1-kennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "tour1903-km",
-      "question_en": "How many kilometres were the first Tour de France's six stages combined?",
-      "question_nl": "Hoeveel kilometer waren de zes etappes van de eerste Tour de France samen?",
+      "question_en": "What was the combined length of the six stages of the first Tour de France?",
+      "question_nl": "Hoe lang waren de zes etappes van de eerste Tour de France samen?",
       "answer": 2428,
       "unit": "km",
       "category": "Sport",
@@ -1788,12 +1963,24 @@
           "reden_a": "Vierhonderd kilometer per rit klinkt onmenselijk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Zes etappes geven houvast en de afstand per dag is verbluffend."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed te schatten.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many kilometres long was the first Tour de France in 1903?",
-        "nl": "Hoeveel kilometer lang was de eerste Tour de France in 1903?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel kilometer waren de zes etappes van de eerste Tour de France samen?",
+        "en": "How many kilometres were the first Tour de France's six stages combined?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many kilometres long were the six stages of the first Tour de France in 1903, added together?",
@@ -1852,7 +2039,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"There were 21 cyclists who had completed all six stages.\"",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "There were 21 cyclists who had completed all six stages.",
         "bron_geopend": true,
         "plezier": 3,
@@ -1864,7 +2051,10 @@
           "reden_a": "De eerste Tour is een aardig sportverhaal, al is het precieze aantal finishers niche.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder aantal starters is het aantal finishers een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1908,7 +2098,7 @@
       "explanation_en": "Sixteen teams had planned to come, but only 13 made the trip to Uruguay.",
       "explanation_nl": "Zestien landen waren van plan te komen, maar slechts 13 maakten de reis naar Uruguay.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "However, only 13 teams participated because Egypt, Japan, and Siam withdrew",
         "bron_geopend": true,
         "plezier": 4,
@@ -1920,7 +2110,10 @@
           "reden_a": "Het eerste WK met slechts dertien landen is een leuk contrast met nu.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal deelnemende landen is een klassieke sportquizvraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1947,7 +2140,13 @@
           "reden_a": "Het aantal goals bij het eerste WK biedt een leuk vergelijkingspunt met moderne toernooien.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many goals were scored at the 1930 World Cup in Uruguay?",
@@ -1967,7 +2166,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): \"matches = 64, goals = 172\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "With 172 goals, the tournament set a record for the highest number of goals scored in the 32-team format",
         "bron_geopend": true,
         "plezier": 4,
@@ -1979,7 +2178,10 @@
           "reden_a": "Een WK-doelpuntentotaal is interessant, maar blijft een statistiek na afloop.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Bijna dezelfde doelpuntenschatting als bij het eerste WK.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many goals were scored at the 2022 World Cup in Qatar?",
@@ -2056,7 +2258,21 @@
           "reden_a": "Basketbal heeft een herkenbaar oorsprongsverhaal en het jaartal is interessant.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel.",
+          "op": "2026-12-18T07:30:00Z"
+        },
+        "voorgedragen_ingetrokken": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De twee perzikmanden geven de uitvinding van basketbal een herkenbaar beeld.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "twijfel": "Nog een jaartal, en dit verrast weinig. Er zijn er al veel."
       },
       "vorige_vraag": {
         "en": "In what year did James Naismith invent basketball?",
@@ -2078,7 +2294,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Volleyball was invented in 1895 by the American educator William G. Morgan\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Volleyball was invented in 1895 by the American educator William G. Morgan",
         "bron_geopend": true,
         "plezier": 4,
@@ -2090,7 +2306,10 @@
           "reden_a": "Volleybal ontstond in een herkenbare periode en het jaar is leuk om te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het ontstaansjaar mist het verhaal van de perzikmanden bij basketbal.",
+        "opgeruimd_op": "2026-12-17"
       }
     }
   ],

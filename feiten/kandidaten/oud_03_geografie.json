@@ -187,7 +187,7 @@
       "explanation_nl": "Het zeeoppervlak wordt geschat op 575.000 km². (Wikipedia)",
       "explanation_en": "The sea covers an estimated 575,000 km². (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "ongeveer 575.000 km²",
         "bron_geopend": true,
         "plezier": 3,
@@ -204,7 +204,10 @@
           "reden_a": "Nog een oppervlak uit de atlas.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De oppervlakte van de Noordzee is zonder duidelijke grenzen moeilijk te schatten.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -357,8 +360,8 @@
     },
     {
       "id": "oud-nr944",
-      "question_en": "How many metres below sea level was the surface of the Dead Sea in 2019?",
-      "question_nl": "Hoeveel meter onder zeeniveau lag de waterspiegel van de Dode Zee in 2019?",
+      "question_en": "How far below sea level was the surface of the Dead Sea in 2019?",
+      "question_nl": "Hoe ver onder zeeniveau lag de waterspiegel van de Dode Zee in 2019?",
       "answer": 431,
       "unit": "meter",
       "category": "Geografie",
@@ -397,7 +400,19 @@
           "reden_a": "Zo ver onder zeeniveau verbaast me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal veroudert.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter onder zeeniveau lag de waterspiegel van de Dode Zee in 2019?",
+        "en": "How many metres below sea level was the surface of the Dead Sea in 2019?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -686,7 +701,7 @@
       "explanation_nl": "De oppervlakte wordt geschat op 9.065.000 km². (Wikipedia)",
       "explanation_en": "The estimated area is 9,065,000 km². (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "9.065.000 vierkante kilometer",
         "bron_geopend": true,
         "plezier": 3,
@@ -704,7 +719,10 @@
           "reden_a": "Ik schat een flink stuk Afrika.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De oppervlakte van de Sahara is een kaal atlasfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -732,7 +750,7 @@
       "explanation_nl": "Mount Kosciuszko is 2.228 meter hoog. (Wikipedia)",
       "explanation_en": "Mount Kosciuszko is 2,228 metres high. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "2228 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -749,7 +767,10 @@
           "reden_a": "Kosciuszko is een minder bekende berg en de hoogte is lastig betekenisvol te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De hoogte van deze Australische berg toetst vooral topografie.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -777,7 +798,7 @@
       "explanation_nl": "De volkstelling van 2025 kwam op 34.157.732 inwoners. (Wikipedia)",
       "explanation_en": "The 2025 census counted 34,157,732 residents. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "2025 census 34,157,732",
         "bron_geopend": true,
         "plezier": 3,
@@ -795,7 +816,10 @@
           "reden_a": "Een actuele Peruaanse censusuitkomst is droge en snel verouderende statistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het exacte resultaat van één Peruaanse volkstelling is weinig verrassend.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -989,8 +1013,8 @@
     },
     {
       "id": "oud-nr258",
-      "question_en": "What is the maximum depth of the Grand Canyon in metres?",
-      "question_nl": "Hoeveel meter diep is de Grand Canyon op zijn diepste punt?",
+      "question_en": "How deep is the Grand Canyon at its deepest point?",
+      "question_nl": "Hoe diep is de Grand Canyon op zijn diepste punt?",
       "answer": 1857,
       "unit": "meter",
       "category": "Geografie",
@@ -1026,7 +1050,13 @@
           "reden_a": "Ik kijk in gedachten over de rand.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter diep is de Grand Canyon op zijn diepste punt?",
+        "en": "What is the maximum depth of the Grand Canyon in metres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1054,7 +1084,7 @@
       "explanation_nl": "Het Baikalmeer beslaat 31.722 km². (Wikipedia)",
       "explanation_en": "Lake Baikal covers 31,722 km². (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Surface area 31,722 km 2",
         "bron_geopend": true,
         "plezier": 3,
@@ -1072,7 +1102,10 @@
           "reden_a": "Baikal is een bekende natuurplek, al is het meeroppervlak weinig intuïtief.",
           "reden_b": "Het meeroppervlak zegt me weinig."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De oppervlakte van het Baikalmeer is vooral een topografiefeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1098,7 +1131,7 @@
       "explanation_nl": "De kust van het vasteland meet 35.821 km zonder de eilanden. (Wikipedia)",
       "explanation_en": "The mainland coastline measures 35,821 km excluding islands. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "35,821 km",
         "bron_geopend": true,
         "plezier": 3,
@@ -1117,7 +1150,10 @@
           "reden_a": "Die grillige kust geeft weinig houvast.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De kustlengte hangt sterk af van de meetmethode en biedt weinig houvast.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1243,7 +1279,7 @@
       "explanation_nl": "Fiji telt 332 eilanden, waarvan er 106 bewoond zijn. (Wikipedia)",
       "explanation_en": "Fiji has 332 islands, of which 106 are inhabited. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "332 [ 5 ] islands",
         "bron_geopend": true,
         "plezier": 4,
@@ -1260,7 +1296,10 @@
           "reden_a": "Ik dacht aan veel minder eilanden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Deze eilandentelling herhaalt de verrassendere vraag over de Malediven.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1286,7 +1325,7 @@
       "explanation_nl": "De tabel geeft een maximale diepte van 1.470 meter. (Wikipedia)",
       "explanation_en": "The table gives a maximum depth of 1,470 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Max. depth 1,470 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -1303,7 +1342,10 @@
           "reden_a": "Tanganyika is een indrukwekkend meer, maar de exacte diepte blijft abstract.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De diepte van dit specifieke meer vraagt vooral aardrijkskundekennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

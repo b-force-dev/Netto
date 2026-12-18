@@ -72,7 +72,7 @@
       "explanation_en": "The forty days refer to Jesus fasting in the desert; the Sundays are feast days and do not count.",
       "explanation_nl": "De veertig dagen verwijzen naar de veertig dagen die Jezus in de woestijn vastte; de zondagen zijn feestdagen en tellen niet mee.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "This calculation makes Lent last 46 days if the 6 Sundays are included, but only 40 days if they are excluded.",
         "bron_geopend": true,
         "plezier": 3,
@@ -84,7 +84,10 @@
           "reden_a": "Een herkenbaar religieus seizoen, maar de duur is een vrij eenvoudig weetje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Met of zonder zondagen kom je op verschillende aantallen vastendagen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -101,7 +104,7 @@
       "explanation_en": "Sir Henry Cole ordered the card in London from illustrator John Callcott Horsley; it cost a shilling each.",
       "explanation_nl": "Sir Henry Cole bestelde de kaart in Londen bij tekenaar John Callcott Horsley; ze kostte een shilling per stuk.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Two batches totaling 2,050 cards were printed and sold that year for a shilling each.",
         "bron_geopend": true,
         "plezier": 4,
@@ -113,7 +116,10 @@
           "reden_a": "De eerste commerciële kerstkaartoplage is een leuk begin van een herkenbare traditie.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De oplage van één kerstkaart is minder aansprekend dan het jaar van de eerste kaart.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -275,8 +281,8 @@
     },
     {
       "id": "times-square-bal-jaar",
-      "question_en": "In which year was the first Times Square ball drop held?",
-      "question_nl": "In welk jaar vond de eerste ball drop op Times Square plaats?",
+      "question_en": "In what year did the Times Square ball first drop on New Year’s Eve?",
+      "question_nl": "In welk jaar zakte de lichtbol op Times Square voor het eerst op oudejaarsavond?",
       "answer": 1907,
       "unit": "jaar",
       "category": "Oud en nieuw",
@@ -299,7 +305,19 @@
           "reden_a": "Die traditie gaat ver terug.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Het oudejaarsritueel in beide talen omschreven.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar vond de eerste ball drop op Times Square plaats?",
+        "en": "In which year was the first Times Square ball drop held?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -481,7 +499,7 @@
       "explanation_en": "After the Penny Black stamp arrived in 1840, the number sent in the UK rose to 400,000 in a single year.",
       "explanation_nl": "Na de komst van de Penny Black-zegel in 1840 steeg het aantal verstuurde kaarten in het Verenigd Koninkrijk binnen een jaar naar 400.000.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In 1835, 60,000 Valentine cards were sent by post in the United Kingdom, despite postage being expensive.",
         "bron_geopend": true,
         "plezier": 3,
@@ -493,7 +511,10 @@
           "reden_a": "Valentijnskaarten hebben een leuk verleden, maar het precieze aantal is lastig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het postvolume in één willekeurig jaar is nauwelijks te schatten.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -566,7 +587,13 @@
           "reden_a": "Het publicatiejaar van het bekendste verjaardagslied is een leuk herkenbaar weetje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -617,7 +644,18 @@
           "reden_a": "Een kerstkaart uit 1611 had ik nooit verwacht.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De eerste kerstkaart gaat verrassend ver terug voor zo’n vertrouwd gebruik."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Jaartal, maar echt verrassend: veel eerder dan je denkt.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       }
     },
     {

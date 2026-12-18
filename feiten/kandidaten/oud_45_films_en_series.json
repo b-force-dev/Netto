@@ -165,7 +165,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Afleveringen 73",
         "bron_geopend": true,
         "plezier": 4,
@@ -178,7 +178,10 @@
           "reden_a": "Ik reken per seizoen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal afleveringen is vooral een telweetje voor fans van de serie.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Game of Thrones telt 73 afleveringen. (Bron: Wikipedia.)",
       "explanation_en": "Game of Thrones has 73 episodes. (Source: Wikipedia.)"
@@ -535,7 +538,13 @@
           "reden_a": "De eerste betaalde filmvertoning is een leuke mijlpaal uit de filmgeschiedenis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "De Parijse voorstelling vond plaats op 28 december 1895. (Bron: Wikipedia.)",
       "explanation_en": "The Paris screening took place on 28 December 1895. (Source: Wikipedia.)"
@@ -1053,7 +1062,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "of episodes 62",
         "bron_geopend": true,
         "plezier": 4,
@@ -1066,7 +1075,10 @@
           "reden_a": "Ik tel de seizoenen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een afleveringentelling biedt weinig verrassing.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Breaking Bad telt 62 afleveringen. (Bron: Wikipedia.)",
       "explanation_en": "Breaking Bad has 62 episodes. (Source: Wikipedia.)"
@@ -1094,7 +1106,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "of episodes 201",
         "bron_geopend": true,
         "plezier": 4,
@@ -1107,7 +1119,10 @@
           "reden_a": "Ik reken met seizoenen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal afleveringen van één versie van de serie is vooral fantrivia.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "The Office (US) telt 201 afleveringen. (Bron: Wikipedia.)",
       "explanation_en": "The Office (US) has 201 episodes. (Source: Wikipedia.)"
@@ -1376,7 +1391,7 @@
         "oude_waarschuwing": "was 35: Hoeveel seizoenen telt The Simpsons?"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "thirty-seventh season",
         "bron_geopend": true,
         "plezier": 3,
@@ -1394,7 +1409,10 @@
           "reden_a": "Een seizoennummer is een droge actuele tv-statistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het seizoensnummer op één specifieke datum is vooral fantrivia.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Seizoen 37 begon in september 2025. (Bron: Wikipedia.)",
       "explanation_en": "Season 37 premiered in September 2025. (Source: Wikipedia.)"

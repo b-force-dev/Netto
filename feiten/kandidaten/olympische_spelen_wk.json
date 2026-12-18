@@ -17,7 +17,7 @@
       "explanation_en": "Athens 1896 had just 43 events; Paris 2024 had 329.",
       "explanation_nl": "Athene 1896 had maar 43 onderdelen; Parijs 2024 had er 329.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The 1896 Summer Olympics programme featured 9 sports encompassing 10 disciplines and 43 events.",
         "bron_geopend": true,
         "plezier": 4,
@@ -29,7 +29,10 @@
           "reden_a": "De eerste moderne Spelen bieden een mooi vergelijkingspunt met vandaag.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal onderdelen op de eerste Spelen is een historische programmatelling.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -46,7 +49,7 @@
       "explanation_en": "England beat West Germany 4-2 after extra time.",
       "explanation_nl": "Engeland won na verlenging met 4-2 van West-Duitsland.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The final took place in front of 96,924 supporters, with an estimated 32.3 million watching on television, and was refereed by Gottfried Dienst from Switzerland.",
         "bron_geopend": true,
         "plezier": 3,
@@ -58,7 +61,10 @@
           "reden_a": "Ik schat een vol Wembley.",
           "reden_b": "Het precieze publiek van die oude finale boeit me weinig."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het bezoekersaantal van nog een WK-finale voegt weinig toe naast het Maracanã-record.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -87,7 +93,18 @@
           "reden_a": "Zo'n mensenmassa in ??n stadion vertel ik door.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Het publiek blijkt veel groter dan in de meeste moderne voetbalstadions."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klassiek record.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       }
     },
     {
@@ -104,7 +121,7 @@
       "explanation_en": "That is 5.38 goals per match, still the highest of any World Cup.",
       "explanation_nl": "Dat is 5,38 doelpunt per wedstrijd, nog altijd het hoogste van alle WK's.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In total, 140 goals were scored by 63 players, with four of them credited as own goals.",
         "bron_geopend": true,
         "plezier": 3,
@@ -116,7 +133,10 @@
           "reden_a": "Een WK-totaal van decennia geleden is droge sporthistorische statistiek.",
           "reden_b": "Ik mis het aantal wedstrijden als houvast."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het doelpuntentotaal voor een heel toernooi uit 1954 vraagt te veel historische voorkennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -275,7 +295,13 @@
           "reden_a": "Tien goals in één WK-wedstrijd is een spectaculair en makkelijk voorstelbaar feit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -345,7 +371,7 @@
       "explanation_en": "Each runner covered less than one kilometre.",
       "explanation_nl": "Elke loper liep minder dan één kilometer.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "At the first Olympic torch relay, the flame was transported from Olympia to Berlin over 3,187 kilometers (1,980 miles) by 3,331 runners in twelve days and eleven nights.",
         "bron_geopend": true,
         "plezier": 3,
@@ -357,7 +383,10 @@
           "reden_a": "Ik schat de afstand per loper.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal fakkeldragers is zonder route en etappelengte een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -428,7 +457,7 @@
       "explanation_en": "They were held in Chamonix, France.",
       "explanation_nl": "Ze werden gehouden in Chamonix in Frankrijk.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Athletes from 16 nations competed in the first Winter Olympic Games.",
         "bron_geopend": true,
         "plezier": 4,
@@ -440,7 +469,10 @@
           "reden_a": "Het kleine deelnemersveld bij de eerste Winterspelen is leuk om met nu te vergelijken.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal deelnemende landen is een schoolse telvraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -520,8 +552,8 @@
     },
     {
       "id": "wk-milla-leeftijd",
-      "question_en": "How many years old was Roger Milla when he scored at the 1994 World Cup?",
-      "question_nl": "Hoeveel jaar oud was Roger Milla toen hij scoorde op het WK van 1994?",
+      "question_en": "How old was footballer Roger Milla when he scored at the 1994 World Cup?",
+      "question_nl": "Hoe oud was voetballer Roger Milla toen hij scoorde op het WK van 1994?",
       "answer": 42,
       "unit": "jaar",
       "category": "WK voetbal",
@@ -544,7 +576,24 @@
           "reden_a": "Op die leeftijd nog scoren maakt indruk.",
           "reden_b": "Milla scoren op 42-jarige leeftijd is een heerlijk onverwacht sportmoment dat meteen een gesprek oplevert."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Milla als voetballer aangeduid en de eenheid geschrapt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De leeftijd van een doorsnee profvoetballer maakt dit doelpunt extra bijzonder."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed te schatten, mooi verhaal.",
+          "op": "2026-12-18T07:30:00Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel jaar oud was Roger Milla toen hij scoorde op het WK van 1994?",
+        "en": "How many years old was Roger Milla when he scored at the 1994 World Cup?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -561,7 +610,7 @@
       "explanation_en": "Rio 2016 was the first Olympics held in South America.",
       "explanation_nl": "Rio 2016 waren de eerste Spelen in Zuid-Amerika.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "11,238 athletes from 207 nations took part in the 2016 Games, including first-time entrants Kosovo, South Sudan, and the Refugee Olympic Team.",
         "bron_geopend": true,
         "plezier": 3,
@@ -573,7 +622,10 @@
           "reden_a": "Het exacte aantal olympische deelnemers is droge statistiek zonder schatbasis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het exacte deelnemersaantal van één editie van de Spelen verrast weinig.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -590,7 +642,7 @@
       "explanation_en": "The number matched the year of the Games.",
       "explanation_nl": "Het aantal kwam overeen met het jaar van de Spelen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The 2,008 drummers played the bronze Fou drums and sang lyrics that quoted from The Analects of Confucius.",
         "bron_geopend": true,
         "plezier": 4,
@@ -602,7 +654,10 @@
           "reden_a": "Het jaartal geeft een grappige hint.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het jaartal in de vraag geeft het antwoord al weg.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -629,8 +684,8 @@
     },
     {
       "id": "wk-sukur-seconden",
-      "question_en": "How many seconds did the fastest goal in World Cup history take?",
-      "question_nl": "Hoeveel seconden duurde het snelste doelpunt in de WK-geschiedenis?",
+      "question_en": "How soon after kick-off was the fastest goal in football World Cup history scored?",
+      "question_nl": "Na hoeveel tijd viel het snelste doelpunt ooit op een WK voetbal?",
       "answer": 11,
       "unit": "seconden",
       "category": "WK voetbal",
@@ -653,7 +708,24 @@
           "reden_a": "Een recorddoelpunt in elf seconden is een leuk en snel sportmoment.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "Verduidelijkt dat het om de tijd vanaf de aftrap gaat.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt de eerste paar passes na de aftrap voor je zien."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Kort en verrassend.",
+          "op": "2026-12-18T07:30:00Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel seconden duurde het snelste doelpunt in de WK-geschiedenis?",
+        "en": "How many seconds did the fastest goal in World Cup history take?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -692,7 +764,7 @@
       "explanation_en": "The medals also contain a piece of Eiffel Tower iron.",
       "explanation_nl": "In de medailles zit ook een stukje ijzer van de Eiffeltoren.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Each medal weighs 455–529 g (16–19 oz), has a diameter of 85 mm (3.3 in) and is 9.2 mm (0.36 in) thick.",
         "bron_geopend": true,
         "plezier": 3,
@@ -704,7 +776,10 @@
           "reden_a": "De exacte diameter van een olympische medaille voelt als droge productspecificatie.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De diameter van een medaille uit één editie is een weinig verrassend detail.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

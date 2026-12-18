@@ -29,7 +29,13 @@
           "reden_a": "Ik ken de oude serie.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -63,8 +69,8 @@
     },
     {
       "id": "rocky-steps-count",
-      "question_en": "How many stone steps are the Rocky Steps in Philadelphia?",
-      "question_nl": "Hoeveel stenen treden zijn de Rocky Steps in Philadelphia?",
+      "question_en": "How many stone steps make up the staircase from the film Rocky in Philadelphia?",
+      "question_nl": "Hoeveel stenen treden telt de trap uit de film Rocky in Philadelphia?",
       "answer": 72,
       "unit": "treden",
       "category": "Filmlocatie",
@@ -87,7 +93,13 @@
           "reden_a": "De Rocky-trappen zijn een bekend filmbeeld, maar het aantal is een willekeurig detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De film als herkenningspunt gebruikt."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel stenen treden zijn de Rocky Steps in Philadelphia?",
+        "en": "How many stone steps are the Rocky Steps in Philadelphia?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -214,7 +226,13 @@
           "reden_a": "Cannes is een wereldwijd bekend festival en het oprichtingsjaar is leuk om te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -294,7 +312,7 @@
       "explanation_en": "The original run lasted eleven seasons from 1993 to 2004; the revival series that started in 2023 is counted separately.",
       "explanation_nl": "De oorspronkelijke reeks duurde elf seizoenen van 1993 tot 2004; de revival-serie uit 2023 telt apart.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "264 episodes of Frasier were broadcast, with each season containing 24 episodes",
         "bron_geopend": true,
         "plezier": 3,
@@ -306,13 +324,16 @@
           "reden_a": "Ik weet dat het lang liep.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Weer een afleveringtelling met minder internationale herkenning dan Friends.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "schindlers-list-runtime-min",
-      "question_en": "How many minutes long is the film Schindler's List?",
-      "question_nl": "Hoeveel minuten duurt de film Schindler's List?",
+      "question_en": "How long is the film Schindler’s List?",
+      "question_nl": "Hoe lang duurt de film Schindler’s List?",
       "answer": 195,
       "unit": "minuten",
       "category": "Film",
@@ -335,13 +356,25 @@
           "reden_a": "Ik herinner me een lange zit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel minuten duurt de film Schindler's List?",
+        "en": "How many minutes long is the film Schindler's List?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "bond-eon-films-by-2021",
-      "question_en": "How many Eon James Bond films had been released by 2021?",
-      "question_nl": "Hoeveel Eon-James Bond-films waren er in 2021 verschenen?",
+      "question_en": "How many James Bond films had the studio Eon Productions released by the end of 2021?",
+      "question_nl": "Hoeveel James Bond-films had filmstudio Eon Productions eind 2021 uitgebracht?",
       "answer": 25,
       "unit": "films",
       "category": "Film",
@@ -364,12 +397,24 @@
           "reden_a": "Ik tel Bondacteurs mee.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Eon als filmstudio benoemd en de einddatum verduidelijkt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal veroudert.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel Eon-James Bond-films waren er in 2021 verschenen?",
+        "en": "How many Eon James Bond films had been released by 2021?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "pixar-feature-films-by-2023",
-      "question_en": "How many Pixar feature films had been released by end of 2023?",
+      "question_en": "How many Pixar feature films had been released by the end of 2023?",
       "question_nl": "Hoeveel Pixar-speelfilms waren er eind 2023 verschenen?",
       "answer": 27,
       "unit": "films",
@@ -393,7 +438,19 @@
           "reden_a": "Ik kan films meetellen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Het ontbrekende Engelse lidwoord toegevoegd.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal veroudert.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel Pixar-speelfilms waren er eind 2023 verschenen?",
+        "en": "How many Pixar feature films had been released by end of 2023?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -422,7 +479,13 @@
           "reden_a": "Ik denk aan oude tekenfilms.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -513,7 +576,13 @@
           "reden_a": "Ik denk aan de oude tekenstijl.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -530,7 +599,7 @@
       "explanation_en": "Pulp Fiction from 1994 tells four intertwining tales of crime and violence in Los Angeles, told out of chronological order.",
       "explanation_nl": "Pulp Fiction uit 1994 vertelt vier verweven verhalen over misdaad en geweld in Los Angeles, niet in chronologische volgorde.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Running time 154 minutes",
         "bron_geopend": true,
         "plezier": 3,
@@ -542,7 +611,10 @@
           "reden_a": "Ik herinner me een lange film.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De speelduur van Pulp Fiction voegt weinig toe naast de andere filmvragen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -559,7 +631,7 @@
       "explanation_en": "A Dutch pilot called Sesamplein was made in 1974, but the regular Dutch-Belgian Sesamstraat only started in 1976.",
       "explanation_nl": "In 1974 werd een Nederlandse proefaflevering met de werktitel Sesamplein gemaakt, maar de gewone Nederlands-Belgische Sesamstraat begon pas in 1976.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Op 4 januari 1976 werd de eerste reguliere Nederlands-Vlaamse versie van Sesamstraat uitgezonden",
         "bron_geopend": true,
         "plezier": 3,
@@ -571,7 +643,10 @@
           "reden_a": "Bekende kinderklassieker, maar het precieze jaar is lastig te schatten.",
           "reden_b": "De Nederlandse startdatum is erg lokaal."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het Nederlandse uitzendjaar van Sesamstraat is te lokaal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -600,7 +675,13 @@
           "reden_a": "Die serie gaat verrassend lang mee.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -617,7 +698,7 @@
       "explanation_en": "Later versions added nine and then sixteen minutes, and the extended edition also included 45 minutes of deleted scenes and extras.",
       "explanation_nl": "Latere versies voegden negen en daarna zestien minuten toe, en de uitgebreide editie bevatte ook 45 minuten aan verwijderde scenes en extras.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the original theatrical cut (162 minutes), the special edition cut (170 minutes), and a collector's extended cut (178 minutes)",
         "bron_geopend": true,
         "plezier": 3,
@@ -629,7 +710,10 @@
           "reden_a": "Ik weet nog hoe lang ik zat.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De speelduur van deze specifieke versie is een weinig verrassend filmfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -658,7 +742,13 @@
           "reden_a": "Ik denk aan de beroemde sc?nes.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -708,7 +798,7 @@
       "explanation_en": "Miyazaki first planned to retire after The Wind Rises in 2013, but returned ten years later with The Boy and the Heron.",
       "explanation_nl": "Miyazaki wilde eerst met pensioen na The Wind Rises in 2013, maar keerde tien jaar later terug met The Boy and the Heron.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It's his 12th feature film directing",
         "bron_geopend": true,
         "plezier": 3,
@@ -720,13 +810,16 @@
           "reden_a": "Ik ken enkele titels.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Deze telling vraagt om kennis van de filmografie tot een willekeurig eindjaar.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "ruby-slippers-surviving-pairs",
-      "question_en": "How many film-worn pairs of ruby slippers from The Wizard of Oz survived?",
-      "question_nl": "Hoeveel paren ruby slippers uit The Wizard of Oz bleven bewaard?",
+      "question_en": "How many pairs of ruby slippers worn in the film The Wizard of Oz are known to survive?",
+      "question_nl": "Hoeveel paar rode schoentjes die in de film The Wizard of Oz zijn gedragen, zijn bewaard gebleven?",
       "answer": 4,
       "unit": "paren",
       "category": "Film",
@@ -749,7 +842,13 @@
           "reden_a": "Wat leuk dat die schoentjes nog bestaan.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "In beide talen duidelijk gemaakt dat de schoenen in de film gedragen zijn."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel paren ruby slippers uit The Wizard of Oz bleven bewaard?",
+        "en": "How many film-worn pairs of ruby slippers from The Wizard of Oz survived?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -766,7 +865,7 @@
       "explanation_en": "Director Christopher Nolan wanted to film about 40 minutes with IMAX cameras, and the finished film includes about 28 minutes of IMAX footage.",
       "explanation_nl": "Regisseur Christopher Nolan wilde ongeveer 40 minuten met IMAX-camera's filmen, en de afgewerkte film bevat ongeveer 28 minuten IMAX-beeld.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Dark Knight was shot on a 127-day schedule from April to November 2007",
         "bron_geopend": true,
         "plezier": 3,
@@ -778,7 +877,10 @@
           "reden_a": "De film is bekend, maar het aantal draaidagen is een productiegegeven.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De duur van dit specifieke draaischema is vooral een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -795,7 +897,7 @@
       "explanation_en": "It was the first film to win more than five Academy Awards, and its eight wins were a record at the time.",
       "explanation_nl": "Het was de eerste film die meer dan vijf Academy Awards won, en de acht prijzen waren destijds een record.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Gone with the Wind received the most nominations of the year with thirteen, winning eight Oscars (both records at the time)",
         "bron_geopend": true,
         "plezier": 3,
@@ -807,7 +909,10 @@
           "reden_a": "Ik weet dat het een klassieker is.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een Oscartelling naast Forrest Gump levert weinig nieuws op.",
+        "opgeruimd_op": "2026-12-17"
       }
     }
   ],

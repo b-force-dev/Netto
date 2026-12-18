@@ -89,7 +89,7 @@
       "explanation_en": "The hall was designed for 8,000 people and has held as many as 12,000; safety rules now cap it at 5,272, including standing room in the Gallery.",
       "explanation_nl": "De zaal is ontworpen voor 8.000 mensen en heeft er ooit 12.000 gehad; door veiligheidsregels is het maximum nu 5.272, met de staanplaatsen op de galerij erbij.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "It has a seating capacity of 5,272; verderop: the maximum permitted capacity is now 5,272 including standing in the Gallery",
         "bron_geopend": true,
         "plezier": 3,
@@ -106,13 +106,16 @@
           "reden_a": "Ik zie de ronde zaal.",
           "reden_b": "De toegestane zaalcapaciteit boeit me weinig."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De toegestane zaalbezetting is een weinig verrassend voorschrift.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "stalacpipe-stalactites",
-      "question_en": "How many stalactites does the Great Stalacpipe Organ tap?",
-      "question_nl": "Hoeveel druipstenen tikt het Great Stalacpipe Organ met hamers?",
+      "question_en": "How many stalactites does the Great Stalacpipe Organ strike with mallets in its cave?",
+      "question_nl": "Op hoeveel stalactieten slaat het grotorgel Great Stalacpipe Organ met hamertjes?",
       "answer": 37,
       "unit": "druipstenen",
       "category": "Muziek",
@@ -135,16 +138,28 @@
           "reden_a": "Alleen dat druipsteenorgel al fascineert me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Het grotorgel en de hamertjes in beide talen benoemd.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many stalactites are tapped to make music in the Great Stalacpipe Organ in the Luray Caverns?",
-        "nl": "Op hoeveel druipstenen wordt in het Great Stalacpipe Organ in de Luray Caverns muziek gemaakt?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel druipstenen tikt het Great Stalacpipe Organ met hamers?",
+        "en": "How many stalactites does the Great Stalacpipe Organ tap?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many cave stalactites are tapped by rubber mallets in the Great Stalacpipe Organ?",
         "nl": "Op hoeveel druipstenen in een grot tikken rubberen hamertjes in het Great Stalacpipe Organ?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_3": {
+        "en": "How many stalactites are tapped to make music in the Great Stalacpipe Organ in the Luray Caverns?",
+        "nl": "Op hoeveel druipstenen wordt in het Great Stalacpipe Organ in de Luray Caverns muziek gemaakt?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -213,8 +228,8 @@
     },
     {
       "id": "satie-vexations-repeats",
-      "question_en": "How many times must pianists repeat Satie's Vexations motif?",
-      "question_nl": "Hoe vaak moeten pianisten Saties Vexations-motief herhalen?",
+      "question_en": "How many times in a row is the motif in Satie’s piano piece Vexations usually played?",
+      "question_nl": "Hoe vaak klinkt het motief van Saties pianostuk Vexations gewoonlijk achter elkaar?",
       "answer": 840,
       "unit": "keer",
       "category": "Muziek",
@@ -237,16 +252,28 @@
           "reden_a": "Ik krijg al medelijden met de pianist.",
           "reden_b": "Ik moet er niet aan denken hetzelfde motief 840 keer te spelen."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Verduidelijkt dat het om de gebruikelijke lezing en het totale aantal gaat.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many times in a row is the short motif of Erik Satie's Vexations meant to be played?",
-        "nl": "Hoe vaak achter elkaar moet het korte motief van Erik Satie's Vexations worden gespeeld?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe vaak moeten pianisten Saties Vexations-motief herhalen?",
+        "en": "How many times must pianists repeat Satie's Vexations motif?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many times in a row does Erik Satie's Vexations tell pianists to repeat its short motif?",
         "nl": "Hoe vaak achter elkaar moeten pianisten het korte motief van Erik Saties Vexations herhalen?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_3": {
+        "en": "How many times in a row is the short motif of Erik Satie's Vexations meant to be played?",
+        "nl": "Hoe vaak achter elkaar moet het korte motief van Erik Satie's Vexations worden gespeeld?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -346,8 +373,8 @@
     },
     {
       "id": "stradivari-instruments",
-      "question_en": "How many instruments did Antonio Stradivari make?",
-      "question_nl": "Hoeveel instrumenten maakte Antonio Stradivari?",
+      "question_en": "How many instruments did violin maker Antonio Stradivari make?",
+      "question_nl": "Hoeveel instrumenten maakte vioolbouwer Antonio Stradivari?",
       "answer": 1116,
       "unit": "instrumenten",
       "category": "Muziek",
@@ -370,13 +397,19 @@
           "reden_a": "Ik reken in violen per jaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Het beroep van Stradivari toegevoegd."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel instrumenten maakte Antonio Stradivari?",
+        "en": "How many instruments did Antonio Stradivari make?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "tsar-bell-kg",
-      "question_en": "How heavy is Moscow's Tsar Bell, in kilograms?",
-      "question_nl": "Hoe zwaar is de Tsarklok in Moskou, in kilogram?",
+      "question_en": "How much does Moscow’s Tsar Bell weigh?",
+      "question_nl": "Hoe zwaar is de Tsarklok in Moskou?",
       "answer": 201924,
       "unit": "kg",
       "category": "Muziek",
@@ -399,16 +432,22 @@
           "reden_a": "Een klok van tweehonderd ton spreekt tot de verbeelding.",
           "reden_b": "Een klok van tweehonderd ton klinkt ongelooflijk."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "vorige_vraag": {
-        "en": "How heavy is the Tsar Bell in the Moscow Kremlin, in kilograms?",
-        "nl": "Hoe zwaar is de Tsarklok in het Kremlin van Moskou, in kilogram?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe zwaar is de Tsarklok in Moskou, in kilogram?",
+        "en": "How heavy is Moscow's Tsar Bell, in kilograms?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How heavy is Moscow's Tsar Bell, the world's largest bell that has never been rung, in kilograms?",
         "nl": "Hoe zwaar is de Moskouse Tsarklok, de grootste klok ter wereld die nooit heeft geklonken, in kilogram?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_3": {
+        "en": "How heavy is the Tsar Bell in the Moscow Kremlin, in kilograms?",
+        "nl": "Hoe zwaar is de Tsarklok in het Kremlin van Moskou, in kilogram?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -465,7 +504,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The Main Hall (Grote Zaal) seats 1,974.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Main Hall (Grote Zaal) seats 1,974; infobox: 1,974 (Main Hall)",
         "bron_geopend": true,
         "plezier": 3,
@@ -477,7 +516,10 @@
           "reden_a": "Ik schat rijen stoelen.",
           "reden_b": "Stoelen tellen in een concertzaal boeit me weinig."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het precieze aantal stoelen in deze Amsterdamse zaal spreekt internationaal weinig aan.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -494,7 +536,7 @@
       "explanation_en": "It is an outdoor amphitheatre; the figure is the capacity given for concerts.",
       "explanation_nl": "Het is een openluchttheater; het getal is de capaciteit bij concerten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "infobox: Capacity 17,500",
         "bron_geopend": true,
         "plezier": 3,
@@ -506,13 +548,16 @@
           "reden_a": "De Hollywood Bowl is bekend, maar de capaciteit is lastig in te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De capaciteit van alweer een concertzaal voegt weinig toe.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "bohemian-rhapsody-overdubs",
-      "question_en": "How many vocal overdubs are in Queen's Bohemian Rhapsody?",
-      "question_nl": "Hoeveel zangopnames zijn over elkaar gelegd in Bohemian Rhapsody?",
+      "question_en": "How many vocal tracks did Queen layer in Bohemian Rhapsody?",
+      "question_nl": "Hoeveel zangopnames legde Queen over elkaar in Bohemian Rhapsody?",
       "answer": 180,
       "unit": "zangopnames (overdubs)",
       "category": "Muziek",
@@ -542,9 +587,26 @@
           "reden_a": "Die stapel stemmen hoor ik meteen in mijn hoofd.",
           "reden_b": "Honderdtachtig zanglagen in een iconisch nummer is een verbluffend studiofeit."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De bekende koorzang krijgt een verrassende schaal als je hoort hoeveel lagen Queen opnam."
+        },
+        "aanpassing": "Het opnameproces en de band in beide talen benoemd.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Een van de topvoorbeelden.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel zangopnames zijn over elkaar gelegd in Bohemian Rhapsody?",
+        "en": "How many vocal overdubs are in Queen's Bohemian Rhapsody?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many separate vocal recordings were layered to create the choir effect in Queen's Bohemian Rhapsody?",
         "nl": "Hoeveel losse zangopnames zijn over elkaar gelegd voor het kooreffect in Bohemian Rhapsody van Queen?",
         "herschreven_op": "2026-12-13"
@@ -562,7 +624,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'Concert Hall: With 2,679 seats, the home of the Sydney Symphony Orchestra'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Concert Hall: With 2,679 seats; infobox: Concert Hall 2,679",
         "bron_geopend": true,
         "plezier": 3,
@@ -574,7 +636,10 @@
           "reden_a": "Een zaalcapaciteit is een droge statistiek zonder veel schatplezier.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal stoelen in één zaal van het operagebouw is een willekeurig detail.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -691,8 +756,8 @@
     },
     {
       "id": "titanic-film-budget",
-      "question_en": "What was the Titanic film budget, in millions of US dollars?",
-      "question_nl": "Wat was het budget van de film Titanic, in miljoenen Amerikaanse dollars?",
+      "question_en": "What was the production budget for the film Titanic?",
+      "question_nl": "Wat was het productiebudget van de film Titanic?",
       "answer": 200,
       "unit": "miljoen dollar",
       "category": "Film",
@@ -713,9 +778,21 @@
           "reden_a": "Een enorm filmbudget is interessant, maar het afgeronde bedrag is weinig speels.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Wat was het budget van de film Titanic, in miljoenen Amerikaanse dollars?",
+        "en": "What was the Titanic film budget, in millions of US dollars?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "What was the budget of James Cameron's film Titanic (1997), in millions of US dollars?",
         "nl": "Wat was het budget van de film Titanic (1997) van James Cameron, in miljoenen Amerikaanse dollars?",
         "herschreven_op": "2026-12-13"
@@ -745,8 +822,8 @@
     },
     {
       "id": "star-wars-1977-budget",
-      "question_en": "What was the budget of the first Star Wars film (1977), in millions of US dollars?",
-      "question_nl": "Wat was het budget van de eerste Star Wars-film (1977), in miljoenen Amerikaanse dollars?",
+      "question_en": "What was the budget for the first Star Wars film in 1977?",
+      "question_nl": "Wat was het budget van de eerste Star Wars-film uit 1977?",
       "answer": 11,
       "unit": "miljoen dollar",
       "category": "Film",
@@ -767,7 +844,13 @@
           "reden_a": "Ik denk aan de oude effecten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Wat was het budget van de eerste Star Wars-film (1977), in miljoenen Amerikaanse dollars?",
+        "en": "What was the budget of the first Star Wars film (1977), in millions of US dollars?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -784,7 +867,7 @@
       "explanation_en": "The exact budget was $806,947; further down, the source rounds it to $807,000.",
       "explanation_nl": "Het exacte budget was 806.947 dollar; verderop rondt de bron dat af op 807.000 dollar.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "with a budget of US$806,947 (inleiding); on a tight budget of $807,000 (verderop)",
         "bron_geopend": true,
         "plezier": 3,
@@ -800,7 +883,10 @@
           "reden_a": "Oude filmbudgetten in dollars blijven giswerk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het budget van Psycho is naast de andere filmbudgetten vooral een gok naar een onopvallend bedrag.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "What was the budget of Alfred Hitchcock's Psycho (1960), in US dollars?",
@@ -914,7 +1000,18 @@
           "reden_a": "Ik reken met ??n strip per dag.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Met vijftig jaar en een dagelijkse strip kun je verrassend dicht bij het antwoord komen."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Groot getal, maar je kunt redeneren: 50 jaar, elke dag één.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many Peanuts comic strips did Charles M. Schulz draw?",
@@ -966,7 +1063,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'his four novels and fifty-six short stories about the fictional consulting detective Sherlock Holmes'; ook op de pagina Sherlock Holmes: 'four novels and 56 short stories'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "his four novels and fifty-six short stories about the fictional consulting detective Sherlock Holmes; Holmes was ultimately featured in a total of 56 short stories",
         "bron_geopend": true,
         "plezier": 3,
@@ -978,7 +1075,10 @@
           "reden_a": "Ik ken vooral de verfilmingen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een telling van detectiveverhalen voegt weinig toe naast Agatha Christie.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many short stories did Arthur Conan Doyle write that feature Sherlock Holmes?",
@@ -993,8 +1093,8 @@
     },
     {
       "id": "green-eggs-and-ham-words",
-      "question_en": "How many different words does Dr. Seuss's Green Eggs and Ham use?",
-      "question_nl": "Hoeveel verschillende woorden telt Green Eggs and Ham van Dr. Seuss?",
+      "question_en": "How many different words are in the children’s book Green Eggs and Ham by Dr. Seuss?",
+      "question_nl": "Hoeveel verschillende woorden telt het kinderboek Green Eggs and Ham van Dr. Seuss?",
       "answer": 50,
       "unit": "woorden",
       "category": "Boeken",
@@ -1017,16 +1117,33 @@
           "reden_a": "Een bekend kinderboek en een verrassend klein vocabulaire vormen een leuk weetje.",
           "reden_b": "Een heel boek met vijftig woorden vind ik briljant."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een heel kinderboek met zo weinig verschillende woorden is een mooie verrassing."
+        },
+        "aanpassing": "Verduidelijkt dat dit een kinderboek is.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Mooi verhaal: een weddenschap.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many different words are used in Dr. Seuss's book Green Eggs and Ham?",
-        "nl": "Hoeveel verschillende woorden staan er in het boek Green Eggs and Ham van Dr. Seuss?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel verschillende woorden telt Green Eggs and Ham van Dr. Seuss?",
+        "en": "How many different words does Dr. Seuss's Green Eggs and Ham use?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many different words are in Dr. Seuss's Green Eggs and Ham, written on a publisher's bet?",
         "nl": "Hoeveel verschillende woorden staan er in Green Eggs and Ham van Dr. Seuss, geschreven om een weddenschap?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_3": {
+        "en": "How many different words are used in Dr. Seuss's book Green Eggs and Ham?",
+        "nl": "Hoeveel verschillende woorden staan er in het boek Green Eggs and Ham van Dr. Seuss?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1073,7 +1190,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): 'Lines 12109'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The epic has 12 109 lines composed in dactylic hexameter; infobox: Lines 12 109",
         "bron_geopend": true,
         "plezier": 3,
@@ -1085,7 +1202,10 @@
           "reden_a": "Het aantal regels van een klassiek epos is obscure schoolse literatuurkennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal versregels van de Odyssee is een literatuurtoets.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1211,7 +1331,7 @@
       "explanation_en": "The first edition of A Dictionary of the English Language (1755) contained a list of 42,773 words; later editions added only a few more.",
       "explanation_nl": "De eerste uitgave van A Dictionary of the English Language (1755) had een lijst van 42.773 woorden; in latere uitgaven kwamen er maar een paar bij.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "This first edition of the dictionary contained a 42,773-word list, to which only a few more were added in subsequent editions",
         "bron_geopend": true,
         "plezier": 3,
@@ -1228,7 +1348,10 @@
           "reden_a": "Het precieze aantal woorden in een oud woordenboek voelt als schoolse trivia.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het aantal trefwoorden van dit specifieke woordenboek is nauwelijks te schatten.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many words are listed in Samuel Johnson's Dictionary of the English Language of 1755?",
@@ -1280,8 +1403,8 @@
     },
     {
       "id": "yongle-volumes",
-      "question_en": "How many volumes did China's handwritten Yongle Encyclopedia have?",
-      "question_nl": "Uit hoeveel delen bestond de handgeschreven Yongle-encyclopedie?",
+      "question_en": "How many volumes did China’s handwritten Yongle Encyclopedia have?",
+      "question_nl": "Uit hoeveel delen bestond de handgeschreven Chinese Yongle-encyclopedie?",
       "answer": 11095,
       "unit": "delen",
       "category": "Boeken",
@@ -1304,16 +1427,28 @@
           "reden_a": "Een handgeschreven encyclopedie in duizenden delen is te niche en abstract.",
           "reden_b": "Zoveel delen met de hand schrijven is onvoorstelbaar."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "China in beide talen genoemd.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many volumes did the Yongle Encyclopedia of 1408 comprise?",
-        "nl": "Uit hoeveel delen bestond de Yongle-encyclopedie van 1408?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Uit hoeveel delen bestond de handgeschreven Yongle-encyclopedie?",
+        "en": "How many volumes did China's handwritten Yongle Encyclopedia have?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many volumes made up China's handwritten Yongle Encyclopedia of 1408, the largest until Wikipedia?",
         "nl": "Uit hoeveel delen bestond de handgeschreven Chinese Yongle-encyclopedie uit 1408, de grootste tot Wikipedia?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_3": {
+        "en": "How many volumes did the Yongle Encyclopedia of 1408 comprise?",
+        "nl": "Uit hoeveel delen bestond de Yongle-encyclopedie van 1408?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1353,7 +1488,7 @@
       "explanation_en": "The book is 92 cm long, 50 cm wide and 22 cm thick and weighs 74.8 kg.",
       "explanation_nl": "Het boek is 92 cm lang, 50 cm breed en 22 cm dik en weegt 74,8 kg.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "the largest extant medieval illuminated manuscript in the world, at a length of 92 cm (36 in); At 92 cm (36 in) long, 50 cm (20 in) wide and 22 cm (8.7 in) thick",
         "bron_geopend": true,
         "plezier": 3,
@@ -1369,7 +1504,10 @@
           "reden_a": "Ik ken dit handschrift niet.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Zonder informatie over het bijzondere formaat zegt de naam van dit manuscript weinig.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How long is the Codex Gigas ('Devil's Bible'), the largest medieval manuscript in the world, in centimetres?",
@@ -1433,8 +1571,8 @@
     },
     {
       "id": "klencke-atlas-height-cm",
-      "question_en": "How tall is the Klencke Atlas in cm?",
-      "question_nl": "Hoe hoog is de Klencke Atlas in cm?",
+      "question_en": "How tall is the Klencke Atlas?",
+      "question_nl": "Hoe hoog is de Klencke-atlas?",
       "answer": 175,
       "unit": "cm",
       "category": "Boeken",
@@ -1457,23 +1595,35 @@
           "reden_a": "Een enorme atlas is bijzonder, maar de hoogte ervan is een weinig bekend detail.",
           "reden_b": "Een atlas zo groot als een mens wil ik zien."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How tall is the Klencke Atlas, one of the world's largest atlases, in centimetres?",
-        "nl": "Hoe hoog is de Klencke Atlas, een van de grootste atlassen ter wereld, in centimeter?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe hoog is de Klencke Atlas in cm?",
+        "en": "How tall is the Klencke Atlas in cm?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How tall is the Klencke Atlas of 1660, so big that six people were needed to carry it, in centimetres?",
         "nl": "Hoe hoog is de Klencke Atlas uit 1660, zo groot dat zes mensen hem moesten dragen, in centimeter?",
         "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_3": {
+        "en": "How tall is the Klencke Atlas, one of the world's largest atlases, in centimetres?",
+        "nl": "Hoe hoog is de Klencke Atlas, een van de grootste atlassen ter wereld, in centimeter?",
+        "herschreven_op": "2026-12-13"
       }
     },
     {
       "id": "long-room-oldest-books",
-      "question_en": "How many of Trinity College Dublin's oldest books are in the Long Room?",
-      "question_nl": "Hoeveel van de oudste boeken van Trinity College Dublin staan in de Long Room?",
+      "question_en": "How many of Trinity College Dublin’s oldest books are in its Long Room library hall?",
+      "question_nl": "Hoeveel van de oudste boeken van Trinity College Dublin staan in de bibliotheekzaal Long Room?",
       "answer": 200000,
       "unit": "boeken",
       "category": "Boeken",
@@ -1494,16 +1644,28 @@
           "reden_a": "Ik stel me eindeloze boekenkasten voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Duidelijk gemaakt dat de Long Room een bibliotheekzaal is.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many of Trinity College Dublin's oldest books are housed in the Long Room?",
-        "nl": "Hoeveel van de oudste boeken van Trinity College Dublin staan er in de Long Room?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel van de oudste boeken van Trinity College Dublin staan in de Long Room?",
+        "en": "How many of Trinity College Dublin's oldest books are in the Long Room?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many of Trinity College Dublin's oldest books line the two-tier shelves of its Long Room?",
         "nl": "Hoeveel van de oudste boeken van Trinity College Dublin staan in de dubbele kasten van de Long Room?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_3": {
+        "en": "How many of Trinity College Dublin's oldest books are housed in the Long Room?",
+        "nl": "Hoeveel van de oudste boeken van Trinity College Dublin staan er in de Long Room?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1519,7 +1681,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The 65-metre-long (213 ft) main chamber of the Old Library, the Long Room'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The 65-metre-long (213 ft) main chamber of the Old Library, the Long Room",
         "bron_geopend": true,
         "plezier": 3,
@@ -1531,7 +1693,10 @@
           "reden_a": "Een precieze bibliotheeklengte is te niche en niet goed te beredeneren.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van deze bibliotheekzaal is een weinig verrassend detail.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1587,7 +1752,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'published the first edition of The Hobbit on 21 September 1937 with a print run of 1,500 copies, which sold out by December'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "published the first edition of The Hobbit on 21 September 1937 with a print run of 1,500 copies, which sold out by December",
         "bron_geopend": true,
         "plezier": 4,
@@ -1599,7 +1764,10 @@
           "reden_a": "Leuk hoe klein dit avontuur begon.",
           "reden_b": "Eerste oplages zijn leuk uitgeversnieuws, maar dit lijkt op de Harry Potter-oplagevraag in dit blok."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De eerste oplage van Harry Potter geeft dezelfde vraag met een sterkere verrassing.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1628,7 +1796,18 @@
           "reden_a": "Slechts vijfhonderd voor zo'n wereldhit vertel ik door.",
           "reden_b": "Een eerste oplage van slechts 500 exemplaren is een verrassend begin voor zo'n wereldhit."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Van zo’n wereldberoemd boek verwacht je veel meer dan vijfhonderd exemplaren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Een van de topvoorbeelden.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many copies were in the first print run of Harry Potter and the Philosopher's Stone (1997)?",
@@ -1650,7 +1829,7 @@
       "explanation_en": "The first printing was withdrawn because illustrator Tenniel objected to the print quality; the book was reprinted later in 1865.",
       "explanation_nl": "De eerste drukgang werd teruggehaald omdat illustrator Tenniel bezwaar had tegen de drukkwaliteit; het boek werd later in 1865 opnieuw gedrukt.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "2,000 copies were printed by July, but Tenniel objected to their quality",
         "bron_geopend": true,
         "plezier": 3,
@@ -1662,7 +1841,10 @@
           "reden_a": "Een bescheiden start voor zo'n klassieker.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Deze oplage herhaalt het idee van de sterkere Harry Potter-vraag.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many copies of Alice's Adventures in Wonderland were printed in the first printing of 1865?",
@@ -1701,7 +1883,13 @@
           "reden_a": "Ik zie de achterkaft met titels.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -1716,7 +1904,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'A single complete copy of the Gutenberg Bible has 1,288 pages (4×322 = 1288)'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A single complete copy of the Gutenberg Bible has 1,288 pages (4×322 = 1288)",
         "bron_geopend": true,
         "plezier": 3,
@@ -1728,7 +1916,10 @@
           "reden_a": "Ik stel me een dik boek voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal bladzijden van deze Bijbel wijkt weinig af van wat je zou verwachten.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many pages does a complete copy of the Gutenberg Bible have?",
@@ -1743,8 +1934,8 @@
     },
     {
       "id": "last-supper-width-cm",
-      "question_en": "How wide is da Vinci's wall painting The Last Supper, in cm?",
-      "question_nl": "Hoe breed is het Laatste Avondmaal van Da Vinci, in cm?",
+      "question_en": "How wide is Leonardo da Vinci’s mural The Last Supper?",
+      "question_nl": "Hoe breed is de muurschildering Het Laatste Avondmaal van Da Vinci?",
       "answer": 880,
       "unit": "cm",
       "category": "Kunst",
@@ -1767,9 +1958,15 @@
           "reden_a": "Bijna negen meter breed had ik nooit gedacht.",
           "reden_b": "De exacte breedte is een catalogusmaat en lijkt sterk op Las Meninas in dit blok."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "vorige_vraag": {
+        "nl": "Hoe breed is het Laatste Avondmaal van Da Vinci, in cm?",
+        "en": "How wide is da Vinci's wall painting The Last Supper, in cm?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How wide is Leonardo da Vinci's wall painting The Last Supper in Milan, in centimetres?",
         "nl": "Hoe breed is de muurschildering Het Laatste Avondmaal van Leonardo da Vinci in Milaan, in centimeter?",
         "herschreven_op": "2026-12-13"
@@ -1789,7 +1986,7 @@
       "explanation_en": "The fresco is 500 cm tall and 770 cm wide.",
       "explanation_nl": "De fresco is 500 cm hoog en 770 cm breed.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "infobox: Dimensions 500 cm × 770 cm (200 in × 300 in)",
         "bron_geopend": true,
         "plezier": 3,
@@ -1801,7 +1998,10 @@
           "reden_a": "Een fresco-afmeting in centimeters is te kunsthistorisch en weinig speels.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De breedte van nog een fresco voegt weinig toe naast Het Laatste Avondmaal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1898,8 +2098,8 @@
     },
     {
       "id": "rosetta-stone-kg",
-      "question_en": "How heavy is the Rosetta Stone, in kilograms?",
-      "question_nl": "Hoe zwaar is de Steen van Rosetta, in kilogram?",
+      "question_en": "How much does the Rosetta Stone weigh?",
+      "question_nl": "Hoe zwaar is de Steen van Rosetta?",
       "answer": 760,
       "unit": "kg",
       "category": "Kunst",
@@ -1926,16 +2126,22 @@
           "reden_a": "De Rosettasteen is iconisch en zijn zware gewicht maakt het object concreet.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "vorige_vraag": {
-        "en": "How heavy is the Rosetta Stone in the British Museum, in kilograms?",
-        "nl": "Hoe zwaar is de Steen van Rosetta in het British Museum, in kilogram?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe zwaar is de Steen van Rosetta, in kilogram?",
+        "en": "How heavy is the Rosetta Stone, in kilograms?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How heavy is the Rosetta Stone, the key to reading Egyptian hieroglyphs, in kilograms?",
         "nl": "Hoe zwaar is de Steen van Rosetta, de sleutel tot het lezen van Egyptische hiërogliefen, in kilogram?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_3": {
+        "en": "How heavy is the Rosetta Stone in the British Museum, in kilograms?",
+        "nl": "Hoe zwaar is de Steen van Rosetta in het British Museum, in kilogram?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1986,7 +2192,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The eggs were commissioned for the Russian tsar Alexander III (10 eggs) and tsar Nicholas II (40 eggs) as Easter gifts'.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The eggs were commissioned for the Russian tsar Alexander III (10 eggs) and tsar Nicholas II (40 eggs)",
         "bron_geopend": true,
         "plezier": 3,
@@ -1998,7 +2204,10 @@
           "reden_a": "Fabergé-eieren zijn bijzonder, maar het aantal voor één tsaar is nogal niche.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Deze vraag herhaalt de Fabergé-telling voor slechts één tsaar.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many Imperial Easter eggs did Fabergé make for Tsar Alexander III?",

@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "lic-001",
-      "question_en": "What percentage of a person's body weight is bone mass?",
-      "question_nl": "Welk deel van het lichaamsgewicht van een mens is botmassa, in procenten?",
+      "question_en": "What share of your body weight comes from your bones?",
+      "question_nl": "Welk deel van je lichaamsgewicht bestaat uit botten?",
       "answer": 14,
       "unit": "procent",
       "category": "botten",
@@ -20,7 +20,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The bone mass in the skeleton makes up about 14% of the total body weight (ca. 10–11 kg for an average person) and reaches maximum mass between the ages of 25 and 30.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "De bron noemt about, maar 14 eindigt niet op nul en is geen rond getal.",
         "gekeurd_op": "2026-12-14",
         "speler": {
@@ -29,13 +29,41 @@
           "reden_a": "Lichaamskennis is herkenbaar en een percentage is nog enigszins te gokken.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Welk deel van het lichaamsgewicht van een mens is botmassa, in procenten?",
+        "en": "What percentage of a person's body weight is bone mass?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "lic-002",
-      "question_en": "How long is the human tongue from the throat to the tip, in centimetres?",
-      "question_nl": "Hoe lang is de menselijke tong van de keel tot de punt, in centimeters?",
+      "question_en": "What is the average length of the human tongue from throat to tip?",
+      "question_nl": "Hoe lang is de menselijke tong gemiddeld van de keel tot de punt?",
       "answer": 10,
       "unit": "centimeter",
       "category": "spieren",
@@ -58,7 +86,19 @@
           "reden_a": "Een tonglengte vanaf de keel is een vreemd anatomisch detail en lastig te interpreteren.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Gemiddelde verduidelijkt en eenheid weggehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang is de menselijke tong van de keel tot de punt, in centimeters?",
+        "en": "How long is the human tongue from the throat to the tip, in centimetres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -75,7 +115,7 @@
       "explanation_en": "Until then the soft spots between the skull bones are still open.",
       "explanation_nl": "Tot die tijd staan de zachte plekken tussen de schedelbotten nog open.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The human skull fully develops two years after birth.",
         "bron_geopend": true,
         "plezier": 3,
@@ -87,7 +127,10 @@
           "reden_a": "Schedelontwikkeling is een technisch biologisch detail en voelt als toetskennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Volledig ontwikkeld is bij een groeiende schedel te vaag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -104,7 +147,7 @@
       "explanation_en": "The soft spots between those pieces let the head squeeze through the birth canal.",
       "explanation_nl": "De zachte plekken tussen die stukken laten het hoofd door het geboortekanaal passen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "At birth, the human skull is made up of 44 separate bony elements.",
         "bron_geopend": true,
         "plezier": 3,
@@ -116,7 +159,10 @@
           "reden_a": "Schedelbeentjes bij geboorte is technisch anatomisch detailkennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal afzonderlijke botstukken is een anatomietoets.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -133,7 +179,7 @@
       "explanation_en": "The remaining four percent is water and organic material.",
       "explanation_nl": "De overige vier procent bestaat uit water en organisch materiaal.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "96% of enamel consists of mineral, with water and organic material comprising the rest.",
         "bron_geopend": true,
         "plezier": 3,
@@ -145,7 +191,10 @@
           "reden_a": "Een hoog mineraalpercentage in glazuur is verrassend, maar vrij biologisch-schoolachtig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het mineraalgehalte van tandglazuur is een schoolboekfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -200,8 +249,8 @@
     },
     {
       "id": "lic-007",
-      "question_en": "How much does the tongue of an adult man weigh, in grams?",
-      "question_nl": "Hoeveel weegt de tong van een volwassen man, in grammen?",
+      "question_en": "How much does an adult man's tongue weigh on average?",
+      "question_nl": "Wat weegt de tong van een volwassen man gemiddeld?",
       "answer": 99,
       "unit": "gram",
       "category": "spieren",
@@ -224,7 +273,19 @@
           "reden_a": "Het gewicht van een volwassen tong voelt als een willekeurig anatomisch weetje.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Gemiddelde verduidelijkt en eenheid weggehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel weegt de tong van een volwassen man, in grammen?",
+        "en": "How much does the tongue of an adult man weigh, in grams?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -263,7 +324,7 @@
       "explanation_en": "Sixteen of them are in the upper jaw and sixteen in the lower jaw.",
       "explanation_nl": "Zestien daarvan staan in de bovenkaak en zestien in de onderkaak.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Humans usually have 20 primary (deciduous, \"baby\" or \"milk\") teeth and 32 permanent (adult) teeth.",
         "bron_geopend": true,
         "plezier": 3,
@@ -275,7 +336,10 @@
           "reden_a": "Ik kan zelf tellen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het vaste aantal volwassen tanden is vooral parate kennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -304,7 +368,13 @@
           "reden_a": "Melktanden zijn herkenbaar, al voelt het exacte aantal als schoolkennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -387,7 +457,7 @@
       "explanation_en": "That plasma is itself for 92 percent water.",
       "explanation_nl": "Dat plasma bestaat zelf voor 92 procent uit water.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Plasma, which constitutes 55% of blood fluid, is mostly water (92% by volume), and contains proteins, glucose, mineral ions, and hormones.",
         "bron_geopend": true,
         "plezier": 3,
@@ -399,7 +469,10 @@
           "reden_a": "Dit voelt als een biologietoets.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Bloedvocht en plasma zijn hier nauwelijks van elkaar te onderscheiden.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -502,8 +575,8 @@
     },
     {
       "id": "lic-018",
-      "question_en": "How long is the world's longest documented human hair, in millimetres?",
-      "question_nl": "Hoe lang is het langste gedocumenteerde menselijke haar, in millimeters?",
+      "question_en": "How long was the longest human hair ever measured?",
+      "question_nl": "Hoe lang was het langste mensenhaar ooit gemeten?",
       "answer": 5627,
       "unit": "millimeter",
       "category": "records",
@@ -526,7 +599,29 @@
           "reden_a": "Meer dan vijf meter haar is zo bizar dat ik het antwoord aan iemand zou vertellen.",
           "reden_b": "Haar van ruim vijf meter blijft me bij."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt het haar langs je eigen lichaam denken en komt meerdere lichaamslengtes tekort."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang is het langste gedocumenteerde menselijke haar, in millimeters?",
+        "en": "How long is the world's longest documented human hair, in millimetres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -576,7 +671,7 @@
       "explanation_en": "They are called the hammer, the anvil and the stirrup.",
       "explanation_nl": "Ze heten de hamer, het aambeeld en de stijgbeugel.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The ossicles are three small bones that function together to receive, amplify, and transmit the sound from the eardrum to the inner ear.",
         "bron_geopend": true,
         "plezier": 3,
@@ -588,7 +683,10 @@
           "reden_a": "Ik probeer de namen te herinneren.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal gehoorbeentjes is een toetsfeit met een klein antwoord.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -681,8 +779,8 @@
     },
     {
       "id": "lic-025",
-      "question_en": "What percentage of the body weight of a person is blood?",
-      "question_nl": "Welk percentage van het lichaamsgewicht van een mens is bloed?",
+      "question_en": "What share of your body weight comes from blood?",
+      "question_nl": "Welk deel van je lichaamsgewicht bestaat uit bloed?",
       "answer": 7,
       "unit": "procent",
       "category": "bloed",
@@ -705,7 +803,19 @@
           "reden_a": "Een percentage van lichaamsgewicht als bloed is herkenbaar, maar nogal schoolboekachtig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Welk percentage van het lichaamsgewicht van een mens is bloed?",
+        "en": "What percentage of the body weight of a person is blood?",
+        "herschreven_op": "2026-12-17"
       }
     }
   ],

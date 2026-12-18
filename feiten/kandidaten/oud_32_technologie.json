@@ -39,7 +39,13 @@
           "reden_a": "Verrassend vroeg voor computeropslag.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "IBM kondigde de schijf in 1956 aan bij de RAMAC-computer. (en.wikipedia.org)",
       "explanation_en": "IBM announced the drive in 1956 with its RAMAC computer. (en.wikipedia.org)"
@@ -243,8 +249,8 @@
     },
     {
       "id": "oud-nr546",
-      "question_en": "How many thousand searches per second did Google process in 2024?",
-      "question_nl": "Hoeveel duizend zoekopdrachten per seconde verwerkte Google in 2024?",
+      "question_en": "How many searches did Google process per second in 2024?",
+      "question_nl": "Hoeveel zoekopdrachten verwerkte Google in 2024 per seconde?",
       "answer": 99,
       "unit": "duizend zoekopdrachten",
       "category": "Technologie",
@@ -276,10 +282,22 @@
           "reden_a": "Ik denk aan al mijn zoekopdrachten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De schaal van duizend staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal veroudert.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "De raming is 99.000 zoekopdrachten per seconde. (mediafederation.org.au)",
-      "explanation_en": "The estimate is 99,000 searches per second. (mediafederation.org.au)"
+      "explanation_en": "The estimate is 99,000 searches per second. (mediafederation.org.au)",
+      "vorige_vraag": {
+        "nl": "Hoeveel duizend zoekopdrachten per seconde verwerkte Google in 2024?",
+        "en": "How many thousand searches per second did Google process in 2024?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr630",
@@ -508,7 +526,13 @@
           "reden_a": "De eerste commerciële CD is een herkenbare technologische mijlpaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "De cd verscheen in oktober 1982 in Japan en in 1983 in Europa. (en.wikipedia.org)",
       "explanation_en": "The CD debuted in Japan in October 1982 and in Europe in 1983. (en.wikipedia.org)"
@@ -698,7 +722,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "2008 Android smartphone",
         "bron_geopend": true,
         "plezier": 4,
@@ -711,7 +735,10 @@
           "reden_a": "Androids startjaar is herkenbaar en relevant voor veel telefoongebruikers.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het introductiejaar van de eerste Android-telefoon is weinig verrassend.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De HTC Dream verscheen in 2008. (en.wikipedia.org)",
       "explanation_en": "The HTC Dream was released in 2008. (en.wikipedia.org)"

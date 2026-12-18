@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "longest-baguette-2024",
-      "question_en": "How many centimetres long is the longest baguette ever baked?",
-      "question_nl": "Hoeveel centimeter lang is het langste stokbrood ooit gebakken?",
+      "question_en": "How long was the longest baguette ever baked?",
+      "question_nl": "Hoe lang was het langste stokbrood ooit gebakken?",
       "answer": 14053,
       "unit": "centimetres",
       "category": "Brood en records",
@@ -29,9 +29,15 @@
           "reden_a": "Ik wil weten hoe die oven eruitzag.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "vorige_vraag": {
+        "nl": "Hoeveel centimeter lang is het langste stokbrood ooit gebakken?",
+        "en": "How many centimetres long is the longest baguette ever baked?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many centimetres long was the 2024 record baguette?",
         "nl": "Hoeveel centimeter lang was de recordbaguette uit 2024?",
         "herschreven_op": "2026-12-15"
@@ -116,8 +122,8 @@
     },
     {
       "id": "longest-cucumber-2022",
-      "question_en": "How many millimetres long is the longest cucumber ever measured?",
-      "question_nl": "Hoeveel millimeter lang is de langste komkommer ooit gemeten?",
+      "question_en": "How long was the longest cucumber ever measured?",
+      "question_nl": "Hoe lang was de langste komkommer ooit gemeten?",
       "answer": 1134,
       "unit": "millimetres",
       "category": "Groente en records",
@@ -140,9 +146,15 @@
           "reden_a": "Een komkommer van ruim een meter klinkt heerlijk absurd en is een leuk record om te delen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "vorige_vraag": {
+        "nl": "Hoeveel millimeter lang is de langste komkommer ooit gemeten?",
+        "en": "How many millimetres long is the longest cucumber ever measured?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many millimetres long was the record cucumber in 2022?",
         "nl": "Hoeveel millimeter lang was de recordkomkommer uit 2022?",
         "herschreven_op": "2026-12-15"
@@ -200,8 +212,8 @@
     },
     {
       "id": "heaviest-strawberry-2021",
-      "question_en": "How many grams did the heaviest strawberry ever recorded weigh?",
-      "question_nl": "Hoeveel gram woog de zwaarste aardbei ooit gemeten?",
+      "question_en": "How much did the heaviest strawberry on record weigh?",
+      "question_nl": "Hoe zwaar was de zwaarste aardbei ooit gemeten?",
       "answer": 322,
       "unit": "grams",
       "category": "Fruit en records",
@@ -224,9 +236,31 @@
           "reden_a": "E?n aardbei zwaarder dan een bakje verrast me.",
           "reden_b": "Één aardbei zo zwaar als een bakje verrast me."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Iedereen kan een aardbei in de hand voorstellen en dit gewicht verrast."
+        },
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
+        "nl": "Hoeveel gram woog de zwaarste aardbei ooit gemeten?",
+        "en": "How many grams did the heaviest strawberry ever recorded weigh?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many grams did the record strawberry from 2021 weigh?",
         "nl": "Hoeveel gram woog de recordaardbei uit 2021?",
         "herschreven_op": "2026-12-15"
@@ -290,8 +324,8 @@
     },
     {
       "id": "heaviest-onion-2023",
-      "question_en": "How many grams did the heaviest onion ever recorded weigh?",
-      "question_nl": "Hoeveel gram woog de zwaarste ui ooit gemeten?",
+      "question_en": "How much did the heaviest onion on record weigh?",
+      "question_nl": "Hoe zwaar was de zwaarste ui ooit gemeten?",
       "answer": 8970,
       "unit": "grams",
       "category": "Groente en records",
@@ -314,9 +348,15 @@
           "reden_a": "Een ui van bijna negen kilo is een heerlijk absurd record.",
           "reden_b": "Zo?n ui vult in zijn eentje een emmer."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "vorige_vraag": {
+        "nl": "Hoeveel gram woog de zwaarste ui ooit gemeten?",
+        "en": "How many grams did the heaviest onion ever recorded weigh?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many grams did the record onion presented in 2023 weigh?",
         "nl": "Hoeveel gram woog de recordui die in 2023 werd getoond?",
         "herschreven_op": "2026-12-15"
@@ -324,8 +364,8 @@
     },
     {
       "id": "tallest-pancakes-2025",
-      "question_en": "How many millimetres tall is the tallest stack of pancakes ever?",
-      "question_nl": "Hoeveel millimeter hoog is de hoogste stapel pannenkoeken ooit?",
+      "question_en": "How tall was the tallest stack of pancakes ever made?",
+      "question_nl": "Hoe hoog was de hoogste stapel pannenkoeken ooit?",
       "answer": 1083,
       "unit": "millimetres",
       "category": "Pannenkoeken en records",
@@ -336,7 +376,7 @@
       "explanation_en": "The stack consisted of 230 pancakes.",
       "explanation_nl": "De stapel bestond uit 230 pannenkoeken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The tallest stack of pancakes is 108.3 cm and was achieved by Pancakes On The Rocks (Australia) in Sydney, New South Wales, Australia on 19 August 2025.",
         "bron_geopend": true,
         "plezier": 5,
@@ -348,9 +388,31 @@
           "reden_a": "Een pannenkoekentoren van ruim een meter klinkt heerlijk absurd en memorabel.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt pannenkoeken in gedachten stapelen tot de toren omvalt."
+        },
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
+        "nl": "Hoeveel millimeter hoog is de hoogste stapel pannenkoeken ooit?",
+        "en": "How many millimetres tall is the tallest stack of pancakes ever?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many millimetres tall was the pancake stack made in 2025?",
         "nl": "Hoeveel millimeter hoog was de stapel pannenkoeken uit 2025?",
         "herschreven_op": "2026-12-15"
@@ -358,8 +420,8 @@
     },
     {
       "id": "longest-sandwich-2011",
-      "question_en": "How many metres long is the longest sandwich ever made?",
-      "question_nl": "Hoeveel meter lang is het langste broodje ooit gemaakt?",
+      "question_en": "How long was the longest sandwich ever made?",
+      "question_nl": "Hoe lang was de langste sandwich ooit gemaakt?",
       "answer": 735,
       "unit": "metres",
       "category": "Brood en records",
@@ -382,9 +444,15 @@
           "reden_a": "Een sandwich van 735 meter is heerlijk absurd en makkelijk door te vertellen.",
           "reden_b": "Ik zie die eindeloze sandwich al liggen."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "vorige_vraag": {
+        "nl": "Hoeveel meter lang is het langste broodje ooit gemaakt?",
+        "en": "How many metres long is the longest sandwich ever made?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many metres long was the sandwich made in Lebanon in 2011?",
         "nl": "Hoeveel meter lang was de sandwich die in 2011 in Libanon werd gemaakt?",
         "herschreven_op": "2026-12-15"
@@ -392,8 +460,8 @@
     },
     {
       "id": "heaviest-pear-2011",
-      "question_en": "How many grams did the heaviest pear ever recorded weigh?",
-      "question_nl": "Hoeveel gram woog de zwaarste peer ooit gemeten?",
+      "question_en": "How much did the heaviest pear on record weigh?",
+      "question_nl": "Hoe zwaar was de zwaarste peer ooit gemeten?",
       "answer": 2948,
       "unit": "grams",
       "category": "Fruit en records",
@@ -416,9 +484,21 @@
           "reden_a": "Een recordpeer van bijna drie kilo is onverwacht en makkelijk te visualiseren.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel gram woog de zwaarste peer ooit gemeten?",
+        "en": "How many grams did the heaviest pear ever recorded weigh?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many grams did the record pear from 2011 weigh?",
         "nl": "Hoeveel gram woog de recordpeer uit 2011?",
         "herschreven_op": "2026-12-15"
@@ -426,8 +506,8 @@
     },
     {
       "id": "largest-tiramisu-2015",
-      "question_en": "How many kilograms did the largest tiramisu ever weigh?",
-      "question_nl": "Hoeveel kilogram woog de grootste tiramisu ooit?",
+      "question_en": "How much did the largest tiramisu ever made weigh?",
+      "question_nl": "Hoe zwaar was de grootste tiramisu ooit gemaakt?",
       "answer": 3015,
       "unit": "kilograms",
       "category": "Desserts en records",
@@ -450,9 +530,21 @@
           "reden_a": "Een tiramisu van meer dan drie ton is heerlijk absurd en vertelwaardig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel kilogram woog de grootste tiramisu ooit?",
+        "en": "How many kilograms did the largest tiramisu ever weigh?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
         "en": "How many kilograms did the largest tiramisu recorded in 2015 weigh?",
         "nl": "Hoeveel kilogram woog de grootste tiramisu uit 2015?",
         "herschreven_op": "2026-12-15"
@@ -540,7 +632,13 @@
           "reden_a": "Die chocoladereep is ouder dan verwacht.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -569,7 +667,13 @@
           "reden_a": "Ik tel de kleuren terug.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {

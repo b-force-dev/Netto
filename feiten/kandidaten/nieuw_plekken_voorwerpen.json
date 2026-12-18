@@ -28,8 +28,8 @@
     },
     {
       "id": "liberty-index-finger",
-      "question_en": "How long is the Statue of Liberty’s index finger in centimetres?",
-      "question_nl": "Hoeveel centimeter lang is de wijsvinger van het Vrijheidsbeeld?",
+      "question_en": "How long is the Statue of Liberty’s index finger?",
+      "question_nl": "Hoe lang is de wijsvinger van het Vrijheidsbeeld?",
       "answer": 244,
       "unit": "centimeter",
       "category": "monumenten",
@@ -45,13 +45,24 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "244 cm staat letterlijk in de NPS-tabel (2.44m). Vraag kort en metrisch. Bekend beeld, wauw-getal.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt de verhoudingen van je eigen hand gebruiken om te schatten."
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter lang is de wijsvinger van het Vrijheidsbeeld?",
+        "en": "How long is the Statue of Liberty’s index finger in centimetres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "big-ben-hour-hand-weight",
-      "question_en": "How many kilograms does one hour hand on Big Ben’s tower weigh?",
-      "question_nl": "Hoeveel kilo weegt één uurwijzer op de toren van Big Ben?",
+      "question_en": "How much does one hour hand on Big Ben’s tower weigh including its counterweights?",
+      "question_nl": "Hoe zwaar is één uurwijzer van de Big Ben-toren inclusief tegengewichten?",
       "answer": 300,
       "unit": "kilogram",
       "category": "bouwwerken",
@@ -68,7 +79,13 @@
         "bron_gezien_via": "zoekresultaten die parliament.uk-pagina's citeren (bron zelf geeft 403)",
         "plezier": 3,
         "opmerking": "Getal is 300 kg voor één wijzer incl. contragewichten (uitleg noemt dit). Bron zelf niet geopend; bevestigd via Parliament-pagina's in zoekresultaten. Plezier 3: wijzers lijken licht.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "Verduidelijkt dat de tegengewichten meetellen."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilo weegt één uurwijzer op de toren van Big Ben?",
+        "en": "How many kilograms does one hour hand on Big Ben’s tower weigh?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -90,7 +107,12 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "357 staat letterlijk op de officiele Versailles-pagina. Bekende zaal, je zit er ver naast.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De beroemde zaal laat je het aantal spiegels voor je zien."
+        }
       }
     },
     {
@@ -129,13 +151,16 @@
       "explanation_en": "The crown was made for George VI in 1937. One of its 2,868 diamonds is Cullinan II, the second largest cut from the Cullinan diamond.",
       "explanation_nl": "De kroon werd in 1937 gemaakt voor George VI. Een van de 2.868 diamanten is Cullinan II, de op één na grootste steen uit de Cullinan-diamant.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "2,868 diamonds (rct.uk geeft 403; bevestigd door zoekresultaten rct.uk en hrp.org.uk)",
         "bron_geopend": false,
         "bron_gezien_via": "zoekresultaten: rct.uk en hrp.org.uk noemen beide 2.868",
         "plezier": 3,
         "opmerking": "Getal 2.868 consistent in meerdere officiele bronnen. Bron zelf niet geopend (403). Plezier 3.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bronnotitie noemt tegenstrijdige aantallen diamanten en de bron is niet geopend.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -183,6 +208,11 @@
         "oud": {
           "question_en": "What’s the record for the most people squeezed into a classic Mini at once?",
           "question_nl": "Hoeveel mensen pasten er bij het wereldrecord tegelijk in een klassieke Mini?"
+        },
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt je eigen auto voor je zien en toch ver naast het record zitten."
         }
       }
     },
@@ -231,8 +261,8 @@
     },
     {
       "id": "disneyland-paris-dragon-length",
-      "question_en": "How many metres long is the dragon beneath the castle at Disneyland Paris?",
-      "question_nl": "Hoeveel meter lang is de draak onder het kasteel van Disneyland Paris?",
+      "question_en": "How long is the dragon beneath the castle at Disneyland Paris?",
+      "question_nl": "Hoe lang is de draak onder het kasteel van Disneyland Paris?",
       "answer": 24,
       "unit": "meter",
       "category": "attracties",
@@ -248,7 +278,13 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "24 m staat letterlijk in de bron. Verborgen draak onder een beroemd kasteel; grote verrassing.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "De eenheid staat al bij het antwoord."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter lang is de draak onder het kasteel van Disneyland Paris?",
+        "en": "How many metres long is the dragon beneath the castle at Disneyland Paris?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -274,8 +310,8 @@
     },
     {
       "id": "paris-medal-eiffel-iron",
-      "question_en": "How many grams of Eiffel Tower iron went into each Paris 2024 Olympic medal?",
-      "question_nl": "Hoeveel gram ijzer van de Eiffeltoren zit er in elke olympische medaille van Parijs 2024?",
+      "question_en": "How much iron from the Eiffel Tower went into each Paris 2024 Olympic medal?",
+      "question_nl": "Hoeveel ijzer van de Eiffeltoren zit er in elke olympische medaille van Parijs 2024?",
       "answer": 18,
       "unit": "gram",
       "category": "sport",
@@ -292,7 +328,13 @@
         "bron_gezien_via": "zoekresultaten: olympics.com, NPR, paris.fr (olympics.com-pagina zelf gaf time-out)",
         "plezier": 4,
         "opmerking": "18 gram in elke medaille bevestigd door meerdere bronnen. Leuk beeld, klein getal verrast.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "De eenheid staat al bij het antwoord."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel gram ijzer van de Eiffeltoren zit er in elke olympische medaille van Parijs 2024?",
+        "en": "How many grams of Eiffel Tower iron went into each Paris 2024 Olympic medal?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -331,12 +373,15 @@
       "explanation_en": "The 140 statues stand above four rows of columns. Each statue is more than three metres tall.",
       "explanation_nl": "De 140 beelden staan boven vier rijen zuilen. Elk beeld is meer dan drie meter hoog.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On top of the colonnade, consisting of 284 columns in four rows, 16 metres high, stand 140 statues",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "140 staat letterlijk op de officiele Sint-Pieterspagina. Bekend plein; plezier 3.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het tellen van beelden op een specifieke zuilengalerij is een detailvraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -385,8 +430,8 @@
     },
     {
       "id": "emirates-a380-paint-weight",
-      "question_en": "How many kilograms of paint did Emirates use to repaint its fourth Airbus A380?",
-      "question_nl": "Hoeveel kilo verf gebruikte Emirates om zijn vierde Airbus A380 opnieuw te schilderen?",
+      "question_en": "How much paint did Emirates use to repaint its fourth Airbus A380?",
+      "question_nl": "Hoeveel verf gebruikte Emirates om zijn vierde Airbus A380 opnieuw te schilderen?",
       "answer": 1100,
       "unit": "kilogram",
       "category": "luchtvaart",
@@ -402,7 +447,13 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "1.100 kg staat letterlijk in de Emirates-bron (vierde A380). Plezier 3: beeld klopt, vraag wat specifiek.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "De eenheid staat al bij het antwoord."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilo verf gebruikte Emirates om zijn vierde Airbus A380 opnieuw te schilderen?",
+        "en": "How many kilograms of paint did Emirates use to repaint its fourth Airbus A380?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -424,7 +475,12 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "214 staat letterlijk op statueofliberty.org. Bekend beeld met een mooi verhaal.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De reis van zo’n groot beeld in losse kisten roept meteen een beeld op."
+        }
       }
     },
     {
@@ -441,12 +497,15 @@
       "explanation_en": "Disney lists 14 shades of pink. The painters used 1,200 litres of paint to repaint the castle by hand.",
       "explanation_nl": "Disney telt 14 tinten roze. De schilders gebruikten 1.200 liter verf om het kasteel met de hand opnieuw te schilderen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Sleeping Beauty Castle's color scheme is made up of 14 shades of pink.",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "14 staat letterlijk in de Disneyland Paris-bron. Je zou maar 2 of 3 tinten roze verwachten.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal roze tinten op één kasteel is een willekeurig ontwerpdetail.",
+        "opgeruimd_op": "2026-12-17"
       }
     }
   ]

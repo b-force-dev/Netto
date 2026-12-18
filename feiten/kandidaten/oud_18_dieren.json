@@ -24,7 +24,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Weight 30–45 kg",
         "bron_geopend": true,
         "plezier": 3,
@@ -36,7 +36,10 @@
           "reden_a": "Ik vergelijk met een struisvogel.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het maximale gewicht van een emoe is zonder beeld moeilijk te schatten.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Perth Zoo geeft voor de emoe een gewicht van 30 tot 45 kilogram. (perthzoo.wa.gov.au)",
       "explanation_en": "Perth Zoo gives a weight range of 30 to 45 kilograms for emus. (perthzoo.wa.gov.au)"
@@ -94,7 +97,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "2,000 pounds",
         "bron_geopend": true,
         "plezier": 3,
@@ -111,7 +114,10 @@
           "reden_a": "Ik vergelijk met een koe.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron noemt 2.000 pond en de omrekening naar 907 kilo is afgerond.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De Amerikaanse parkdienst noemt 2.000 pond, omgerekend 907,18474 kilogram. (nps.gov)",
       "explanation_en": "The National Park Service lists 2,000 pounds, equivalent to 907.18474 kilograms. (nps.gov)"
@@ -183,7 +189,21 @@
           "reden_a": "Een bijenkoningin die 1.500 eitjes per dag legt is verrassend en goed voorstelbaar.",
           "reden_b": "Dat is meer dan een eitje per minuut."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "De bron zegt 'tot tweeduizend', maar het antwoord is 1500. Dat klopt niet met elkaar.",
+          "op": "2026-12-18T07:30:00Z"
+        },
+        "voorgedragen_ingetrokken": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt terugrekenen hoeveel tijd de koningin voor één eitje heeft.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "twijfel": "De bron zegt 'tot tweeduizend', maar het antwoord is 1500. Dat klopt niet met elkaar."
       },
       "explanation_nl": "Tijdens de groei van het volk in het voorjaar kan een goede koningin zo’n 1.500 eitjes per dag leggen. (en.wikipedia.org)",
       "explanation_en": "During spring colony growth, a healthy queen can lay about 1,500 eggs per day. (en.wikipedia.org)"
@@ -711,8 +731,8 @@
     },
     {
       "id": "oud-nr641",
-      "question_en": "How many years can a giant tortoise from Aldabra Island live?",
-      "question_nl": "Hoe oud kan een reuzenschildpad van het eiland Aldabra worden, in jaren?",
+      "question_en": "How old can a giant tortoise from Aldabra Island live to be?",
+      "question_nl": "Hoe oud kan een reuzenschildpad van het eiland Aldabra worden?",
       "answer": 150,
       "unit": "jaar",
       "category": "Dieren",
@@ -745,10 +765,22 @@
           "reden_a": "Een schildpad die anderhalve eeuw leeft is een indrukwekkend natuurfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Smithsonian’s National Zoo noemt voor de Aldabra-reuzenschildpad een leeftijd tot 150 jaar. (nationalzoo.si.edu)",
-      "explanation_en": "Smithsonian’s National Zoo gives a lifespan of up to 150 years for the Aldabra giant tortoise. (nationalzoo.si.edu)"
+      "explanation_en": "Smithsonian’s National Zoo gives a lifespan of up to 150 years for the Aldabra giant tortoise. (nationalzoo.si.edu)",
+      "vorige_vraag": {
+        "nl": "Hoe oud kan een reuzenschildpad van het eiland Aldabra worden, in jaren?",
+        "en": "How many years can a giant tortoise from Aldabra Island live?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr675",
@@ -834,7 +866,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "measured 6.45 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -851,7 +883,10 @@
           "reden_a": "Een zes meter lange krokodil is een spectaculair en goed voorstelbaar dierfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron vermeldt 6,45 meter en geen 6.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Het bij Mwanza in Tanzania gemeten mannetje was 6,45 meter lang. (en.wikipedia.org)",
       "explanation_en": "The male measured near Mwanza in Tanzania was 6.45 metres long. (en.wikipedia.org)"

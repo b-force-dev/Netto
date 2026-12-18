@@ -40,18 +40,21 @@
       "explanation_en": "Kathy Wafler spent 11½ hours peeling a 567-gram apple to get one continuous strip measuring 52.51 metres.",
       "explanation_nl": "Kathy Wafler schilde 11½ uur aan een appel van 567 gram en kreeg zo één sliert van 52,51 meter.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "peel length of 52.51m",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "52,51 m, naar 53 afgerond (alleen decimalen). Bekend ding, je zit er ver naast.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron vermeldt 52,51 meter en geen 53.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "langste-hik",
-      "question_en": "How many years did the longest recorded bout of hiccups last?",
-      "question_nl": "Hoeveel jaar duurde de langste hikaanval ooit?",
+      "question_en": "How long did the longest recorded bout of hiccups last?",
+      "question_nl": "Hoe lang duurde de langste hikaanval ooit?",
       "answer": 68,
       "unit": "jaar",
       "category": "lichaamsrecords",
@@ -67,7 +70,29 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Bron bevestigt 68 jaar en 1922-1990. Iedereen kent hik; het getal verrast.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Iedereen kent de hik en niemand verwacht dat die tientallen jaren kan duren."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel jaar duurde de langste hikaanval ooit?",
+        "en": "How many years did the longest recorded bout of hiccups last?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -84,7 +109,7 @@
       "explanation_en": "Liu Liwen’s plane flew 98.43 metres, nearly the length of a football pitch.",
       "explanation_nl": "Het vliegtuigje van Liu Liwen vloog 98,43 meter, bijna de lengte van een voetbalveld.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "That plane flew 98.43 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -93,7 +118,10 @@
         "oud": {
           "explanation_en": "Liu Liwen’s plane flew 98.43 metres in Shanghai, nearly the length of a football pitch.",
           "explanation_nl": "Het vliegtuigje van Liu Liwen vloog in Shanghai 98,43 meter, bijna de lengte van een voetbalveld."
-        }
+        },
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron vermeldt 98,43 meter en geen 98.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -115,7 +143,12 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal exact in de bron. Iedereen kent een T-shirt; 260 is onvoorstelbaar.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je ziet de lagen voor je en vraagt je af hoe iemand nog kon bewegen."
+        }
       }
     },
     {
@@ -132,12 +165,15 @@
       "explanation_en": "Chris went years without a haircut and grew a 41.1 kg fleece, more than eight times the average for a merino.",
       "explanation_nl": "Chris bleef jarenlang ongeschoren en kreeg een vacht van 41,1 kilo, ruim acht keer zo zwaar als een gemiddelde merinovacht.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The RSPCA ACT donated the 41.1 kilogram fleece",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "41,1 kg naar 41 (decimalen). Nationaal museum van Australië bevestigt (gewone gemiddelde merino: 5 kg).",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De vacht woog volgens de bron 41,1 kilo en geen 41.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -154,12 +190,15 @@
       "explanation_en": "You Jianxia’s record went from 12.4 cm in 2016 to 20.5 cm in 2021, on her upper left eyelid.",
       "explanation_nl": "You Jianxia verbeterde haar record van 12,4 cm in 2016 naar 20,5 cm in 2021 met een wimper op haar linkerbovenooglid.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The longest eyelash measures 20.5 cm",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "20,5 cm naar 21 (decimalen, precies op de helft). Uitleg met 12,4 cm in 2016 klopt met de bron.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron meet 20,5 centimeter en geen 21.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -181,7 +220,12 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal en hoorntje van 7,3 cm in de bron. Bekend ding, 132 is een echte wauw.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Eén hoorntje biedt een herkenbare schaal voor een onvoorstelbare stapel ijs."
+        }
       }
     },
     {
@@ -208,8 +252,8 @@
     },
     {
       "id": "kauwgombel-doorsnee",
-      "question_en": "How many centimetres across was the largest bubblegum bubble blown without using hands?",
-      "question_nl": "Hoeveel centimeter was de doorsnee van de grootste kauwgombel die iemand zonder handen blies?",
+      "question_en": "How wide was the largest bubblegum bubble blown without using hands?",
+      "question_nl": "Hoe breed was de grootste kauwgombel die iemand zonder handen blies?",
       "answer": 51,
       "unit": "centimeter",
       "category": "eten en drinken",
@@ -230,7 +274,13 @@
         "oud": {
           "explanation_en": "Chad Fell blew his 50.8 cm bubble with three pieces of gum.",
           "explanation_nl": "Chad Fell blies met drie stukjes kauwgom een bel van 50,8 cm doorsnee."
-        }
+        },
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter was de doorsnee van de grootste kauwgombel die iemand zonder handen blies?",
+        "en": "How many centimetres across was the largest bubblegum bubble blown without using hands?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -247,7 +297,7 @@
       "explanation_en": "Joris Gijsbers’ goldfish from the Netherlands measured 47.4 cm in 2003, almost half a metre.",
       "explanation_nl": "De goudvis van de Nederlander Joris Gijsbers mat in 2003 47,4 cm, bijna een halve meter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "measured to be 47.4 cm (18.7 in) long",
         "bron_geopend": true,
         "plezier": 4,
@@ -256,7 +306,10 @@
         "oud": {
           "explanation_en": "From its nose to the tip of its tail, the fish measured 47.4 cm, almost half a metre.",
           "explanation_nl": "Van zijn snuit tot het puntje van zijn staart mat de vis 47,4 cm, bijna een halve meter."
-        }
+        },
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De goudvis mat volgens de bron 47,4 centimeter en geen 47.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -320,9 +373,36 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The most people inside a soap bubble is 417",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Getal exact in de Guinness-bron. Zeepbel is herkenbaar, 417 mensen verrast.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Een zeepbel met ruimte voor honderden mensen zet je schatting op zijn kop."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -383,12 +463,15 @@
       "explanation_en": "Sheena was a bantam, a small chicken that flew 192.07 metres in Pennsylvania.",
       "explanation_nl": "Sheena was een krielkip die in de Amerikaanse staat Pennsylvania 192,07 meter ver vloog.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "flew 192.07 m (630 ft 2 in)",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "192,07 m naar 192 (decimalen). Kippen vliegen niet: groot verrassingseffect.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron vermeldt een vlucht van 192,07 meter en geen 192.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -415,8 +498,8 @@
     },
     {
       "id": "watermeloen-gewicht",
-      "question_en": "How many kilograms did the heaviest watermelon ever recorded weigh?",
-      "question_nl": "Hoeveel kilo woog de zwaarste watermeloen ooit gemeten?",
+      "question_en": "How much did the heaviest watermelon on record weigh?",
+      "question_nl": "Wat woog de zwaarste watermeloen ooit?",
       "answer": 159,
       "unit": "kilogram",
       "category": "eten en drinken",
@@ -432,13 +515,19 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Getal exact in de Guinness-bron (Hamilton, Ohio klopt). Bekend ding, groot getal.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilo woog de zwaarste watermeloen ooit gemeten?",
+        "en": "How many kilograms did the heaviest watermelon ever recorded weigh?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "kangoeroe-sprong",
-      "question_en": "How many metres can a red kangaroo cover in one leap when escaping danger?",
-      "question_nl": "Hoeveel meter ver kan een rode reuzenkangoeroe in één sprong komen als hij vlucht?",
+      "question_en": "How far can a red kangaroo jump in one leap when escaping danger?",
+      "question_nl": "Hoe ver kan een rode reuzenkangoeroe in één sprong komen als hij vlucht?",
       "answer": 12,
       "unit": "meter",
       "category": "dieren",
@@ -454,7 +543,13 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "San Diego Zoo noemt 12 meter, ook de 3 m hoogte klopt. Je kunt redeneren en 12 m verrast.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter ver kan een rode reuzenkangoeroe in één sprong komen als hij vlucht?",
+        "en": "How many metres can a red kangaroo cover in one leap when escaping danger?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -471,12 +566,15 @@
       "explanation_en": "Claude Moore’s 5,251.69 kg ball outgrew his garage and needed a storage unit of its own.",
       "explanation_nl": "De bal van Claude Moore woog 5.251,69 kilo en werd zo groot dat hij van de garage naar een eigen opslagruimte moest.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The largest rubber band ball weighs 5,251.69 kg",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "5.251,69 kg naar 5252 (decimalen); datum 29 augustus 2026 en opslagruimte-verhaal staan in de bron.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron noemt 5.251,69 kilo en geen 5.252.",
+        "opgeruimd_op": "2026-12-17"
       }
     }
   ]

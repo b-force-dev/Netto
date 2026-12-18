@@ -38,7 +38,13 @@
           "reden_a": "Ik tel de banen in gedachten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -355,7 +361,7 @@
       "explanation_nl": "De hoogte van 8.848,86 meter komt uit op 8.849 hele meters. (Wikipedia)",
       "explanation_en": "The elevation of 8,848.86 metres rounds to 8,849 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "8849 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -368,7 +374,10 @@
           "reden_a": "Een klassieker uit de atlas.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De hoogte van de Mount Everest is een klassiek toetsfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -435,8 +444,8 @@
     },
     {
       "id": "oud-nr936",
-      "question_en": "How many metres does Australia's Uluru rise above the surrounding plain?",
-      "question_nl": "Hoeveel meter steekt de Australische rots Uluru boven de vlakte uit?",
+      "question_en": "How high does Australia's Uluru rock rise above the surrounding plain?",
+      "question_nl": "Hoe hoog steekt de Australische rots Uluru boven de vlakte uit?",
       "answer": 348,
       "unit": "meter",
       "category": "Geografie",
@@ -474,7 +483,13 @@
           "reden_a": "Ik vergelijk de rots met een flat.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Uluru ook in het Engels als rots aangeduid."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter steekt de Australische rots Uluru boven de vlakte uit?",
+        "en": "How many metres does Australia's Uluru rise above the surrounding plain?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -699,7 +714,7 @@
       "explanation_nl": "Op 30 juni 2024 telde Australië 27,2 miljoen inwoners. (abs.gov.au)",
       "explanation_en": "On 30 June 2024 Australia had 27.2 million residents. (abs.gov.au)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "27.2 million people",
         "bron_geopend": true,
         "plezier": 3,
@@ -712,7 +727,10 @@
           "reden_a": "Een actuele bevolkingsschatting van Australië is droge statistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron noemt 27,2 miljoen inwoners en geen 27 miljoen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -991,8 +1009,8 @@
     },
     {
       "id": "oud-nr266",
-      "question_en": "How many kilometres long is the Grand Canyon?",
-      "question_nl": "Hoeveel kilometer lang is de Grand Canyon?",
+      "question_en": "How long is the Grand Canyon?",
+      "question_nl": "Hoe lang is de Grand Canyon?",
       "answer": 446,
       "unit": "kilometer",
       "category": "Geografie",
@@ -1032,7 +1050,19 @@
           "reden_a": "Ik stel me de tocht langs de rand voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer lang is de Grand Canyon?",
+        "en": "How many kilometres long is the Grand Canyon?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1242,7 +1272,7 @@
       "explanation_nl": "De gangbare lengte is 6.400 km, maar andere metingen wijken af. (Wikipedia)",
       "explanation_en": "The commonly cited length is 6,400 km, though other measurements differ. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "recognized length of 6,400 kilometers",
         "bron_geopend": true,
         "plezier": 3,
@@ -1255,7 +1285,10 @@
           "reden_a": "Ik volg de rivier in gedachten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een rivierlengte zonder verrassende invalshoek.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

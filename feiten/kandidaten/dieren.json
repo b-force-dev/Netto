@@ -217,8 +217,8 @@
     },
     {
       "id": "dier-005",
-      "question_en": "How much does an emperor penguin chick weigh just after hatching, in grams?",
-      "question_nl": "Hoe zwaar weegt een keizerspinguïnkuiken net na het uitkomen, in gram?",
+      "question_en": "How much does an emperor penguin chick weigh just after hatching?",
+      "question_nl": "Wat weegt een kuiken van een keizerspinguïn net na het uitkomen?",
       "answer": 315,
       "unit": "grams",
       "category": "eggs",
@@ -241,7 +241,24 @@
           "reden_a": "Ik zie zo'n klein kuiken voor me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt het kuiken naast een ei denken en het lage gewicht verrast."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De bron zegt 'around', maar het getal 315 staat er letterlijk.",
+          "op": "2026-12-18T07:30:00Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoe zwaar weegt een keizerspinguïnkuiken net na het uitkomen, in gram?",
+        "en": "How much does an emperor penguin chick weigh just after hatching, in grams?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -296,8 +313,8 @@
     },
     {
       "id": "dier-007",
-      "question_en": "What is the highest reliably reported running speed of a cheetah, in km/h?",
-      "question_nl": "Wat is de hoogste betrouwbaar gemeten loopsnelheid van een cheeta, in km/u?",
+      "question_en": "What is the fastest reliably recorded speed of a running cheetah?",
+      "question_nl": "Hoe hard liep een cheeta bij de snelste betrouwbare meting?",
       "answer": 104,
       "unit": "km/h",
       "category": "speed",
@@ -320,7 +337,13 @@
           "reden_a": "Ik vergelijk met snelwegverkeer.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De betrouwbaar gemeten topsnelheid korter gevraagd."
+      },
+      "vorige_vraag": {
+        "nl": "Wat is de hoogste betrouwbaar gemeten loopsnelheid van een cheeta, in km/u?",
+        "en": "What is the highest reliably reported running speed of a cheetah, in km/h?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -544,7 +567,7 @@
       "explanation_en": "New feathers grow to a third of their length before the old ones are shed, so the bird stays insulated.",
       "explanation_nl": "Nieuwe veren groeien al op een derde van hun lengte voordat de oude uitvallen, zodat de vogel warm blijft.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Moulting is rapid in this species compared with other birds, taking only around 34 days.",
         "bron_geopend": true,
         "plezier": 3,
@@ -556,7 +579,10 @@
           "reden_a": "Keizerspinguïns zijn aansprekend, maar de ruiperiode in dagen voelt vrij specifiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De ruiperiode van één pinguïnsoort is te specialistisch.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

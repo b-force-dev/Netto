@@ -13,7 +13,7 @@
     "explanation_en": "Dyson states that the Hyperdymium motor spins at up to 125,000 rpm.",
     "explanation_nl": "Dyson geeft voor de Hyperdymium-motor een toerental tot 125.000 per minuut op.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "up to 125,000rpm",
       "bron_geopend": true,
       "plezier": 3,
@@ -29,7 +29,10 @@
         "reden_a": "Een motortoerental blijft een wilde gok.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+      "opruim_reden": "De motorsnelheid lijkt te veel op de sterkere vraag over de Dyson-föhn.",
+      "opgeruimd_op": "2026-12-17"
     },
     "vorige_vraag": {
       "en": "How many revolutions per minute does the motor of a Dyson V15 Detect cordless vacuum cleaner reach at top speed?",
@@ -39,8 +42,8 @@
   },
   {
     "id": "hs-002",
-    "question_en": "How many rpm does a Dyson Supersonic hair dryer motor spin?",
-    "question_nl": "Hoeveel toeren per minuut draait een Dyson Supersonic-haardroger?",
+    "question_en": "How fast does the motor in a Dyson Supersonic hair dryer spin?",
+    "question_nl": "Hoe snel draait de motor van een Dyson Supersonic-föhn?",
     "answer": 110000,
     "unit": "rpm",
     "category": "appliances",
@@ -67,12 +70,27 @@
         "reden_a": "Zoveel toeren in een f?hn klinkt absurd.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 3
+      "plezier_voor_spelers": 3,
+      "aanpassing": "In beide talen naar de motor gevraagd en de eenheid weggelaten.",
+      "claude_mening": {
+        "eens": false,
+        "oordeel": "twijfel",
+        "tekst": "Een getal uit een reclame van Dyson. Er staat geen bronzin bij en het verrast weinig.",
+        "op": "2026-12-18T07:30:00Z"
+      },
+      "voorgedragen_ingetrokken": {
+        "door": "GPT-6.3 Astra",
+        "op": "2026-12-17",
+        "reden": "De snelheid van een gewone föhnmotor gaat de verwachting ver te boven.",
+        "ingetrokken_door": "Claude",
+        "ingetrokken_op": "2026-12-18"
+      },
+      "twijfel": "Een getal uit een reclame van Dyson. Er staat geen bronzin bij en het verrast weinig."
     },
     "vorige_vraag": {
-      "en": "How many revolutions per minute does the motor of the Dyson Supersonic hair dryer (HD07) spin?",
-      "nl": "Hoeveel toeren per minuut draait de motor van de Dyson Supersonic haardroger (HD07)?",
-      "herschreven_op": "2026-12-13"
+      "nl": "Hoeveel toeren per minuut draait een Dyson Supersonic-haardroger?",
+      "en": "How many rpm does a Dyson Supersonic hair dryer motor spin?",
+      "herschreven_op": "2026-12-17"
     }
   },
   {
@@ -89,7 +107,7 @@
     "explanation_en": "The US FTC puts a traditional 60-watt bulb at about 800 lumens; individual bulbs differ a little.",
     "explanation_nl": "De Amerikaanse FTC noemt ongeveer 800 lumen voor een gloeilamp van 60 watt; per lamp verschilt het iets.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "about 800 lumens",
       "bron_geopend": true,
       "plezier": 3,
@@ -107,13 +125,16 @@
         "reden_a": "Een ouderwetse gloeilamp is herkenbaar, maar lumens zijn een technische maat.",
         "reden_b": "Lumen omrekenen vind ik droog."
       },
-      "plezier_voor_spelers": 3
+      "plezier_voor_spelers": 3,
+      "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+      "opruim_reden": "De lichtopbrengst in lumen is vooral een technische omrekenvraag.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
     "id": "hs-004",
-    "question_en": "What did the first product ever barcode-scanned, a pack of Juicy Fruit, cost?",
-    "question_nl": "Wat kostte het pakje Juicy Fruit dat in 1974 als eerste werd gescand?",
+    "question_en": "What did the first product scanned by barcode in 1974, a pack of Juicy Fruit gum, cost?",
+    "question_nl": "Wat kostte het pakje Juicy Fruit-kauwgom waarvan in 1974 als eerste de barcode werd gescand?",
     "answer": 67,
     "unit": "US cents",
     "category": "shops and products",
@@ -134,12 +155,13 @@
         "reden_a": "Het eerste product met een barcode is een leuk alledaags stukje technologiegeschiedenis.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "aanpassing": "Kauwgom, barcode en jaartal in beide talen vermeld."
     },
     "vorige_vraag": {
-      "en": "The first product ever scanned with a barcode (1974, Marsh supermarket, Ohio) was a 10-pack of Wrigley's Juicy Fruit gum. What did it cost, in US cents?",
-      "nl": "Het eerste product dat ooit met een streepjescode werd gescand (1974, Marsh-supermarkt, Ohio) was een tienstuks Wrigley's Juicy Fruit-kauwgom. Hoeveel kostte dat, in Amerikaanse centen?",
-      "herschreven_op": "2026-12-13"
+      "nl": "Wat kostte het pakje Juicy Fruit dat in 1974 als eerste werd gescand?",
+      "en": "What did the first product ever barcode-scanned, a pack of Juicy Fruit, cost?",
+      "herschreven_op": "2026-12-17"
     }
   },
   {
@@ -277,7 +299,18 @@
         "reden_a": "Ik vergelijk met een laptop nu.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "voorgedragen": {
+        "door": "GPT-6.3 Astra",
+        "op": "2026-12-17",
+        "reden": "Een moderne computerprijs geeft houvast en het oude prijskaartje verrast."
+      },
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Leuk voor de vergelijking met nu.",
+        "op": "2026-12-18T07:30:00Z"
+      }
     },
     "vorige_vraag": {
       "en": "What was the suggested US retail price of the first Apple Macintosh at its launch in January 1984, in US dollars?",
@@ -319,8 +352,8 @@
   },
   {
     "id": "hs-009",
-    "question_en": "What did the Amana Radarange, the first home microwave, cost in 1967?",
-    "question_nl": "Wat kostte de Amana Radarange, de eerste huismagnetron, in 1967?",
+    "question_en": "What did the Radarange, Amana’s first home microwave, cost in 1967?",
+    "question_nl": "Wat kostte de Amana Radarange, Amana’s eerste magnetron voor thuis, in 1967?",
     "answer": 495,
     "unit": "US dollars",
     "category": "appliances (price with year)",
@@ -341,12 +374,19 @@
         "reden_a": "De eerste magnetron klinkt als een leuk stukje dagelijks-technologiegeschiedenis.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "aanpassing": "Verduidelijkt dat het om de eerste thuismagnetron van Amana gaat.",
+      "claude_mening": {
+        "eens": false,
+        "oordeel": "afkeuren",
+        "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+        "op": "2026-12-18T07:52:02Z"
+      }
     },
     "vorige_vraag": {
-      "en": "The Amana Radarange (1967) was the first microwave oven for a home countertop. What did it cost, in US dollars?",
-      "nl": "De Amana Radarange (1967) was de eerste magnetron voor op het aanrecht thuis. Wat kostte die, in Amerikaanse dollars?",
-      "herschreven_op": "2026-12-13"
+      "nl": "Wat kostte de Amana Radarange, de eerste huismagnetron, in 1967?",
+      "en": "What did the Amana Radarange, the first home microwave, cost in 1967?",
+      "herschreven_op": "2026-12-17"
     }
   },
   {
@@ -361,7 +401,7 @@
     "checked_on": "2026-12-12",
     "source_note": "Apple press release 23 Oct 2001: 'suggested retail price of $399 (US)'; opened directly.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "$399 (US)",
       "bron_geopend": true,
       "plezier": 4,
@@ -373,7 +413,10 @@
         "reden_a": "De eerste iPod is nostalgisch en de introductieprijs is een leuke onthulling.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "Nog een introductieprijs van een Apple-apparaat voegt weinig toe.",
+      "opgeruimd_op": "2026-12-17"
     },
     "vorige_vraag": {
       "en": "What was the suggested US retail price of the first iPod (5 GB), announced in October 2001, in US dollars?",
@@ -425,7 +468,7 @@
     "checked_on": "2026-12-12",
     "source_note": "Amazon press release 19 Nov 2007 ($399); AP/Computerworld agree; confirmed via search snippet. Same answer as hs-010: do not pair them.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "$399",
       "bron_geopend": true,
       "plezier": 4,
@@ -437,7 +480,10 @@
         "reden_a": "Ik vergelijk met de prijs van boeken.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 3
+      "plezier_voor_spelers": 3,
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "De prijs van nog een apparaat uit 2007 herhaalt de iPhone-vraag.",
+      "opgeruimd_op": "2026-12-17"
     },
     "vorige_vraag": {
       "en": "What was the launch price of the first Amazon Kindle e-reader in November 2007, in US dollars?",
@@ -547,7 +593,7 @@
     "checked_on": "2026-12-12",
     "source_note": "GSMArena lists 133 g; Mobile-review and Softpedia agree. Secondary source: medium reliability.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "133 g",
       "bron_geopend": true,
       "plezier": 4,
@@ -559,7 +605,10 @@
         "reden_a": "Ik voel dat oude toestel haast weer.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "oordeel_voor_opruimen": "goedgekeurd",
+      "opruim_reden": "Het gewicht van nog een oude telefoon ligt vrijwel gelijk aan dat van de eerste iPhone.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -576,7 +625,7 @@
     "explanation_en": "Energizer's datasheet lists a typical weight of 23.0 grams.",
     "explanation_nl": "Het datablad van Energizer noemt een gewicht van 23,0 gram.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "Typical Weight: 23.0 grams",
       "bron_geopend": true,
       "plezier": 3,
@@ -594,7 +643,10 @@
         "reden_a": "Ik voel een batterijtje in mijn hand.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 3
+      "plezier_voor_spelers": 3,
+      "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+      "opruim_reden": "Het precieze gewicht van dit batterijmodel is een weinig verrassend productdetail.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -638,8 +690,8 @@
   },
   {
     "id": "hs-018",
-    "question_en": "How many litres of fresh water does it take to make one cotton T-shirt?",
-    "question_nl": "Hoeveel liter zoet water is er nodig om één katoenen T-shirt te maken?",
+    "question_en": "How much water does it take to make one cotton T-shirt?",
+    "question_nl": "Hoeveel water is er nodig om één katoenen T-shirt te maken?",
     "answer": 2700,
     "unit": "litres",
     "category": "clothes",
@@ -650,7 +702,7 @@
     "explanation_en": "The European Commission puts it at an estimated 2,700 litres; other studies use different methods.",
     "explanation_nl": "De Europese Commissie schat het op 2.700 liter; andere onderzoeken rekenen anders.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "goedgekeurd",
       "brongetal": "an estimated 2,700 litres",
       "bron_geopend": true,
       "plezier": 5,
@@ -666,7 +718,41 @@
         "reden_a": "Zoveel water voor ??n shirt vertel ik door.",
         "reden_b": "Duizenden liters voor één shirt blijven hangen."
       },
-      "plezier_voor_spelers": 5
+      "plezier_voor_spelers": 5,
+      "aanpassing": "'zoet' weggehaald",
+      "voorgedragen": {
+        "door": "GPT-6.3 Astra",
+        "op": "2026-12-17",
+        "reden": "De hoeveelheid water achter één alledaags kledingstuk is verbluffend."
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 5
+      },
+      "eigenaar": {
+        "oordeel": "fantastisch",
+        "opmerking": "Niet hvl water? Zonder zoet",
+        "op": "2026-12-17",
+        "stap": "fix"
+      },
+      "definitief": false,
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Eens: 'zoet' weg, het blijft duidelijk.",
+        "op": "2026-12-18T07:26:51Z",
+        "voor": {
+          "oordeel": "fantastisch",
+          "opmerking": "Niet hvl water? Zonder zoet",
+          "labels": []
+        }
+      },
+      "aangepast_op": "2026-12-18T07:26:51Z"
+    },
+    "vorige_vraag": {
+      "nl": "Hoeveel zoet water is er nodig om één katoenen T-shirt te maken?",
+      "en": "How much fresh water does it take to make one cotton T-shirt?",
+      "herschreven_op": "2026-12-18T07:26:51Z"
     }
   },
   {
@@ -720,7 +806,7 @@
     "explanation_en": "Samsung's specifications list 218 grams.",
     "explanation_nl": "De specificaties van Samsung noemen 218 gram.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "The Galaxy S25 Ultra weighs 218 g",
       "bron_geopend": true,
       "plezier": 3,
@@ -736,7 +822,10 @@
         "reden_a": "Het gewicht van een specifiek telefoonmodel is productinformatie die snel veroudert.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 3
+      "plezier_voor_spelers": 3,
+      "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+      "opruim_reden": "Het gewicht van dit specifieke telefoonmodel herhaalt de eerdere telefoonvraag.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
@@ -771,7 +860,21 @@
         "reden_a": "Ik tel denkbeeldige schappen.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "claude_mening": {
+        "eens": false,
+        "oordeel": "twijfel",
+        "tekst": "Een droog cijfer uit 2024 dat elk jaar verandert, en er staat geen bronzin bij.",
+        "op": "2026-12-18T07:30:00Z"
+      },
+      "voorgedragen_ingetrokken": {
+        "door": "GPT-6.3 Astra",
+        "op": "2026-12-17",
+        "reden": "Je kunt vanuit één gangpad naar een hele supermarkt redeneren.",
+        "ingetrokken_door": "Claude",
+        "ingetrokken_op": "2026-12-18"
+      },
+      "twijfel": "Een droog cijfer uit 2024 dat elk jaar verandert, en er staat geen bronzin bij."
     }
   },
   {
@@ -808,7 +911,7 @@
     "explanation_en": "The World Footwear Yearbook reports 22.4 billion pairs for 2023, 6% fewer than the year before.",
     "explanation_nl": "Het World Footwear Yearbook noemt 22,4 miljard paar over 2023, 6 procent minder dan een jaar eerder.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "22.4 billion pairs",
       "bron_geopend": true,
       "plezier": 3,
@@ -824,13 +927,16 @@
         "reden_a": "Wereldwijde schoenproductie is zo'n enorm en abstract cijfer dat het puur gokken wordt.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+      "opruim_reden": "De wereldproductie in één jaar is nauwelijks in te schatten en het getal is onhandig groot.",
+      "opgeruimd_op": "2026-12-17"
     }
   },
   {
     "id": "hs-024",
-    "question_en": "How many grams does an empty 330 ml aluminium drinks can weigh?",
-    "question_nl": "Hoeveel gram weegt een leeg aluminium drankblikje van 330 ml?",
+    "question_en": "How much does an empty 330 ml aluminium drinks can weigh?",
+    "question_nl": "Hoe zwaar is een leeg aluminium drankblikje van 330 ml?",
     "answer": 13,
     "unit": "grams",
     "category": "packaging",
@@ -857,7 +963,13 @@
         "reden_a": "Een leeg blikje is herkenbaar, maar het exacte gewicht is een klein productdetail.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "aanpassing": "De eenheid staat al bij het antwoord."
+    },
+    "vorige_vraag": {
+      "nl": "Hoeveel gram weegt een leeg aluminium drankblikje van 330 ml?",
+      "en": "How many grams does an empty 330 ml aluminium drinks can weigh?",
+      "herschreven_op": "2026-12-17"
     }
   },
   {
@@ -874,7 +986,7 @@
     "explanation_en": "Nintendo lists approximately 420 grams with the Joy-Con attached and 320 grams without.",
     "explanation_nl": "Nintendo noemt ongeveer 420 gram met Joy-Con-controllers en 320 gram zonder.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "Approx. 420 g with Joy-Con controllers attached",
       "bron_geopend": true,
       "plezier": 3,
@@ -890,7 +1002,10 @@
         "reden_a": "Ik vergelijk met een tablet.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 3
+      "plezier_voor_spelers": 3,
+      "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+      "opruim_reden": "Nog een gewicht van een spelcomputer voegt weinig toe naast de Game Boy.",
+      "opgeruimd_op": "2026-12-17"
     },
     "vorige_vraag": {
       "en": "How many grams does a Nintendo Switch OLED model weigh with both Joy-Con controllers attached?",

@@ -66,8 +66,8 @@
     },
     {
       "id": "oud-N35",
-      "question_en": "How many kilometres long was the Berlin Wall?",
-      "question_nl": "Hoeveel kilometer lang was de Berlijnse Muur?",
+      "question_en": "How long was the Berlin Wall?",
+      "question_nl": "Hoe lang was de Berlijnse Muur?",
       "answer": 155,
       "unit": "kilometer",
       "category": "Geschiedenis",
@@ -86,7 +86,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Border length around West Berlin: 155 km",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "De omweg rond heel West-Berlijn maakt de lengte verrassend.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Berlin_Wall",
@@ -96,15 +96,37 @@
           "reden_a": "De Berlijnse Muur is een bekend symbool en de lengte geeft een tastbare schaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De lengte verrast wie alleen aan de muur dwars door de stad denkt."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De volledige grens rond West-Berlijn was 155 km lang. (en.wikipedia.org)",
-      "explanation_en": "The border around West Berlin ran for 155 km. (en.wikipedia.org)"
+      "explanation_en": "The border around West Berlin ran for 155 km. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer lang was de Berlijnse Muur?",
+        "en": "How many kilometres long was the Berlin Wall?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr1000",
-      "question_en": "How many years did the Hundred Years War between England and France last?",
-      "question_nl": "Hoeveel jaar duurde de Honderdjarige Oorlog tussen Engeland en Frankrijk?",
+      "question_en": "How long did the Hundred Years’ War between England and France last?",
+      "question_nl": "Hoe lang duurde de Honderdjarige Oorlog tussen Engeland en Frankrijk?",
       "answer": 116,
       "unit": "jaar",
       "category": "Geschiedenis",
@@ -134,10 +156,32 @@
           "reden_a": "De Honderdjarige Oorlog die 116 jaar duurde is een mooie onverwachte onthulling.",
           "reden_b": "De naam zet me heerlijk op het verkeerde been."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De naam lokt een voor de hand liggende schatting uit die er flink naast zit."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "De oorlog besloeg 116 jaar, inclusief perioden van vrede. (nl.wikipedia.org)",
-      "explanation_en": "The war spanned 116 years, including periods of peace. (nl.wikipedia.org)"
+      "explanation_en": "The war spanned 116 years, including periods of peace. (nl.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel jaar duurde de Honderdjarige Oorlog tussen Engeland en Frankrijk?",
+        "en": "How many years did the Hundred Years War between England and France last?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr310",
@@ -417,8 +461,8 @@
     },
     {
       "id": "oud-nr38",
-      "question_en": "How many days did the sailing ship Mayflower take to cross from England to North America?",
-      "question_nl": "Hoeveel dagen duurde de oversteek van het zeilschip Mayflower van Engeland naar Noord-Amerika?",
+      "question_en": "How long did the sailing ship Mayflower take to cross from England to North America?",
+      "question_nl": "Hoe lang deed het zeilschip Mayflower over de oversteek van Engeland naar Noord-Amerika?",
       "answer": 66,
       "unit": "dagen",
       "category": "Geschiedenis",
@@ -451,10 +495,16 @@
           "reden_a": "Ik stel me weken op zee voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord."
       },
       "explanation_nl": "In 1620 bracht de Mayflower 66 dagen op zee door. (plimoth.org)",
-      "explanation_en": "The Mayflower spent 66 days at sea in 1620. (plimoth.org)"
+      "explanation_en": "The Mayflower spent 66 days at sea in 1620. (plimoth.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen duurde de oversteek van het zeilschip Mayflower van Engeland naar Noord-Amerika?",
+        "en": "How many days did the sailing ship Mayflower take to cross from England to North America?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr333",
@@ -487,8 +537,8 @@
     },
     {
       "id": "oud-nr1004",
-      "question_en": "How many years was Nelson Mandela in prison?",
-      "question_nl": "Hoeveel jaar zat Nelson Mandela gevangen?",
+      "question_en": "How long was Nelson Mandela in prison?",
+      "question_nl": "Hoe lang zat Nelson Mandela gevangen?",
       "answer": 27,
       "unit": "jaar",
       "category": "Geschiedenis",
@@ -518,10 +568,16 @@
           "reden_a": "Die tijdsduur maakt indruk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord."
       },
       "explanation_nl": "Mandela zat 27 jaar gevangen, onder meer op Robbeneiland. (en.wikipedia.org)",
-      "explanation_en": "Mandela spent 27 years in prison, including time on Robben Island. (en.wikipedia.org)"
+      "explanation_en": "Mandela spent 27 years in prison, including time on Robben Island. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel jaar zat Nelson Mandela gevangen?",
+        "en": "How many years was Nelson Mandela in prison?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr1015",
@@ -649,7 +705,13 @@
           "reden_a": "Ik plaats de ramp in de tijd.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "De ramp vond plaats op 26 april 1986. (nl.wikipedia.org)",
       "explanation_en": "The disaster occurred on 26 April 1986. (nl.wikipedia.org)"

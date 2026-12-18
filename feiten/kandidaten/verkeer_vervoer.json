@@ -62,7 +62,18 @@
           "reden_a": "De eerste ondergrondse spoorlijn is een belangrijke en goed herkenbare mijlpaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De eerste metro reed verrassend vroeg in de tijd van de stoomtrein."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Jaartal, maar verrassend vroeg.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       }
     },
     {
@@ -125,8 +136,8 @@
     },
     {
       "id": "trans-siberian-km",
-      "question_en": "How long is the Trans-Siberian Railway from Moscow to Vladivostok, in kilometres?",
-      "question_nl": "Hoe lang is de Trans-Siberische spoorlijn van Moskou naar Vladivostok, in kilometer?",
+      "question_en": "How long is the Trans-Siberian Railway from Moscow to Vladivostok?",
+      "question_nl": "Hoe lang is de Trans-Siberische spoorlijn van Moskou naar Vladivostok?",
       "answer": 9289,
       "unit": "km",
       "category": "Spoorwegen",
@@ -149,7 +160,13 @@
           "reden_a": "Een beroemde treinroute en een enorme afstand maken dit leuk om te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang is de Trans-Siberische spoorlijn van Moskou naar Vladivostok, in kilometer?",
+        "en": "How long is the Trans-Siberian Railway from Moscow to Vladivostok, in kilometres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -257,7 +274,13 @@
           "reden_a": "De Titanic is een iconisch schip en het aantal dekken is een leuk detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -322,7 +345,7 @@
       "explanation_en": "Precisely 345.03 metres (1,132 feet). She entered service in 2004 and is still the largest ocean liner ever built.",
       "explanation_nl": "Precies 345,03 meter (1132 voet). Ze voer in 2004 in dienst en is nog steeds de grootste oceaanlijner ooit.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Length: 345.03 metres / 1,132 feet.",
         "bron_geopend": true,
         "plezier": 3,
@@ -334,7 +357,10 @@
           "reden_a": "Dit herhaalt de Queen Mary 2-lengte uit blok 10 vrijwel identiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron geeft 345,03 meter en geen 345.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many feet long is the ocean liner Queen Mary 2?",
@@ -371,7 +397,13 @@
           "reden_a": "Grappig dat ik ineens twijfel.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -388,7 +420,7 @@
       "explanation_en": "One of the six runways is used mainly for general aviation.",
       "explanation_nl": "Eén van de zes banen wordt vooral gebruikt door de algemene luchtvaart.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Schiphol has six runways, one of which is used mainly by general aviation.",
         "bron_geopend": true,
         "plezier": 3,
@@ -400,7 +432,10 @@
           "reden_a": "Ik denk aan landende vliegtuigen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal banen op Schiphol is een kleine lokale gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -417,7 +452,7 @@
       "explanation_en": "The QE2 was 963 feet (293.5 metres) long.",
       "explanation_nl": "De QE2 was 963 voet (293,5 meter) lang.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Length: 963 feet.",
         "bron_geopend": true,
         "plezier": 3,
@@ -429,7 +464,10 @@
           "reden_a": "Een oceaanstomer is een interessant beeld, maar lengte is lastig zonder vergelijkingsschaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron noemt 963 voet en de omrekening naar 294 meter is afgerond.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many feet long is the ocean liner Queen Elizabeth 2 (QE2)?",
@@ -442,8 +480,8 @@
     },
     {
       "id": "longest-train-wagons",
-      "question_en": "How many ore cars did the longest freight train ever (BHP, 2001) consist of?",
-      "question_nl": "Uit hoeveel ertswagons bestond de langste goederentrein ooit (BHP, 2001)?",
+      "question_en": "How many ore cars were in the longest freight train on record?",
+      "question_nl": "Hoeveel ertswagons telde de langste goederentrein ooit?",
       "answer": 682,
       "unit": "wagons",
       "category": "Spoorwegen",
@@ -466,7 +504,24 @@
           "reden_a": "Een recordlange goederentrein is een sterk beeld en het aantal wagons verrast.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Bedrijf en jaartal uit de recordvraag gehaald.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je ziet de wagons voorbijkomen en blijft veel langer tellen dan verwacht."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Sterk record.",
+          "op": "2026-12-18T07:30:00Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Uit hoeveel ertswagons bestond de langste goederentrein ooit (BHP, 2001)?",
+        "en": "How many ore cars did the longest freight train ever (BHP, 2001) consist of?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -512,7 +567,7 @@
       "explanation_en": "Airbus ended A380 production in 2021.",
       "explanation_nl": "Airbus stopte de productie van de A380 in 2021.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Number built 254 (including 3 test aircraft)",
         "bron_geopend": true,
         "plezier": 3,
@@ -524,7 +579,10 @@
           "reden_a": "Ik zie ze zelden vliegen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Opnieuw een productietotaal van een vliegtuigtype zonder bijzondere invalshoek.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -553,7 +611,13 @@
           "reden_a": "De Model T is een bekend auto-icoon en het introductiejaar spreekt aan.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -587,8 +651,8 @@
     },
     {
       "id": "trans-canada-km",
-      "question_en": "How long is the Trans-Canada Highway from coast to coast, in kilometres?",
-      "question_nl": "Hoe lang is de Trans-Canada Highway van kust tot kust, in kilometer?",
+      "question_en": "How long is the Trans-Canada Highway from coast to coast?",
+      "question_nl": "Hoe lang is de Trans-Canada Highway van kust tot kust?",
       "answer": 7821,
       "unit": "km",
       "category": "Wegen",
@@ -611,13 +675,25 @@
           "reden_a": "Een snelweg van kust tot kust geeft een groot en voorstelbaar reisbeeld.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang is de Trans-Canada Highway van kust tot kust, in kilometer?",
+        "en": "How long is the Trans-Canada Highway from coast to coast, in kilometres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "orient-express-year",
-      "question_en": "In what year did the Orient Express run its first service?",
-      "question_nl": "In welk jaar reed de Orient Express zijn eerste dienst?",
+      "question_en": "In what year did the Orient Express train first run?",
+      "question_nl": "In welk jaar reed de trein Orient Express voor het eerst?",
       "answer": 1883,
       "unit": "jaar",
       "category": "Spoorwegen",
@@ -640,7 +716,19 @@
           "reden_a": "Ik denk aan ouderwetse treinreizen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De Orient Express als trein aangeduid.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar reed de Orient Express zijn eerste dienst?",
+        "en": "In what year did the Orient Express run its first service?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -722,7 +810,7 @@
       "explanation_en": "The Zeeland Bridge was opened in 1965 by Queen Juliana.",
       "explanation_nl": "De Zeelandbrug werd in 1965 geopend door koningin Juliana.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It has a total length of 5,022 metres; infobox: length = 5,022 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -734,7 +822,10 @@
           "reden_a": "Ik schat de rijtijd.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van de Zeelandbrug is vooral voor Nederlanders interessant.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -761,8 +852,8 @@
     },
     {
       "id": "longest-bicycle-cm",
-      "question_en": "How many centimetres long was the world's longest bicycle in 2024?",
-      "question_nl": "Hoeveel centimeter lang was de langste fiets ter wereld in 2024?",
+      "question_en": "How long is the longest bicycle ever built?",
+      "question_nl": "Hoe lang is de langste fiets ooit gemaakt?",
       "answer": 5516,
       "unit": "cm",
       "category": "Fietsen",
@@ -785,12 +876,25 @@
           "reden_a": "Een fiets van ruim 55 meter is zo absurd dat het antwoord blijft hangen.",
           "reden_b": "Hoe neem je met zo?n fiets een bocht."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "'in 2024' weggehaald",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt een gewone fiets als maat nemen en komt tientallen fietsen verder."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'In 2024' weggehaald, anders voelt de vraag snel oud.",
+          "op": "2026-12-18T07:30:00Z"
+        },
+        "aangepast_op": "2026-12-18T07:30:00Z"
       },
       "vorige_vraag": {
-        "en": "How many centimetres long was the world's longest bicycle when it set the 2024 Guinness record?",
-        "nl": "Hoeveel centimeter lang was 's werelds langste fiets toen deze in 2024 het Guinness-record vestigde?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe lang was de langste fiets ter wereld in 2024?",
+        "en": "How long was the world's longest bicycle in 2024?",
+        "herschreven_op": "2026-12-18"
       }
     },
     {
@@ -807,7 +911,7 @@
       "explanation_en": "It was the world's first public railway to use steam locomotives.",
       "explanation_nl": "Het was 's werelds eerste openbare spoorlijn die stoomlocomotieven gebruikte.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "was officially opened on 27 September 1825",
         "bron_geopend": true,
         "plezier": 3,
@@ -819,7 +923,10 @@
           "reden_a": "De vroege spoorweggeschiedenis is interessant, maar het precieze jaar is schools.",
           "reden_b": "Ik mis wat deze spoorlijn bijzonder maakt."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het openingsjaar van deze onbekende spoorlijn geeft weinig houvast.",
+        "opgeruimd_op": "2026-12-17"
       }
     }
   ],

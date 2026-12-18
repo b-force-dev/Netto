@@ -282,7 +282,13 @@
           "reden_a": "Ik herinner me het scorebord.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Twaalf strikes op rij leveren een perfecte score van 300 op. (en.wikipedia.org)",
       "explanation_en": "Twelve consecutive strikes produce a perfect score of 300. (en.wikipedia.org)"
@@ -338,7 +344,7 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "199 km: Leeuwarden",
         "bron_geopend": true,
         "plezier": 3,
@@ -355,7 +361,10 @@
           "reden_a": "De Elfstedentocht is erg Nederlands en de routeafstand voelt als een quizfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De lengte van de schaatsroute in één editie is te lokaal.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De route van 1997 eindigde na 199 kilometer in Leeuwarden. (en.wikipedia.org)",
       "explanation_en": "The 1997 route finished in Leeuwarden after 199 kilometres. (en.wikipedia.org)"
@@ -684,7 +693,7 @@
         "oude_waarschuwing": "geen bron · geen EN-vertaling"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "99.354 plaatsen",
         "bron_geopend": true,
         "plezier": 3,
@@ -700,7 +709,10 @@
           "reden_a": "Een specifiek oud stadioncapaciteitscijfer voelt als een toetsfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De capaciteit na één specifieke verbouwing is een willekeurig stadionfeit.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Na de verbouwing van 1994 had Camp Nou 99.354 plaatsen. (nl.wikipedia.org)",
       "explanation_en": "After the 1994 renovation, Camp Nou had 99,354 seats. (nl.wikipedia.org)"
@@ -786,7 +798,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Lengte: 50 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -798,7 +810,10 @@
           "reden_a": "Een vertrouwde zwemafstand.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De standaardlengte van een olympisch zwembad is een eenvoudige kennisvraag.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Een olympisch zwembad is 50 meter lang en 25 meter breed. (nl.wikipedia.org)",
       "explanation_en": "An Olympic pool is 50 metres long and 25 metres wide. (nl.wikipedia.org)"

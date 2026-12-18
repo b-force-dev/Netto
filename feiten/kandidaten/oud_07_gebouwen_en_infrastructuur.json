@@ -59,7 +59,7 @@
       "explanation_nl": "Het viaduct is 2.460 meter lang. (Wikipedia)",
       "explanation_en": "The viaduct is 2,460 metres long. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "2,460 metres",
         "bron_geopend": true,
         "plezier": 4,
@@ -76,13 +76,16 @@
           "reden_a": "Het Millauviaduct is spectaculair en zijn lengte is goed te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De lengte van dit Franse viaduct biedt weinig houvast zonder beeld.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "oud-nr231",
-      "question_en": "How many metres tall is the Taipei 101 skyscraper?",
-      "question_nl": "Hoeveel meter hoog is de wolkenkrabber Taipei 101?",
+      "question_en": "How tall is the Taipei 101 skyscraper?",
+      "question_nl": "Hoe hoog is de wolkenkrabber Taipei 101?",
       "answer": 508,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -119,7 +122,19 @@
           "reden_a": "Taipei 101 is een bekend hoog gebouw en de hoogte is goed voorstelbaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is de wolkenkrabber Taipei 101?",
+        "en": "How many metres tall is the Taipei 101 skyscraper?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -324,7 +339,7 @@
       "explanation_nl": "Sinds de uitbreiding in 1970 is de toren 185 meter hoog. (Wikipedia)",
       "explanation_en": "The tower has stood 185 metres tall since its extension in 1970. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "185 m (1970-heden)",
         "bron_geopend": true,
         "plezier": 3,
@@ -342,7 +357,10 @@
           "reden_a": "Een herkenbaar gebouw met een aardig voorstelbare hoogte.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De Euromast en zijn uitkijktoren zijn vooral in Nederland bekend.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -451,8 +469,8 @@
     },
     {
       "id": "oud-nr774",
-      "question_en": "How many years did the construction of the Cologne Cathedral take?",
-      "question_nl": "Hoeveel jaar duurde de bouw van de Dom van Keulen?",
+      "question_en": "How long did it take to build Cologne Cathedral?",
+      "question_nl": "Hoe lang duurde de bouw van de Dom van Keulen?",
       "answer": 632,
       "unit": "jaar",
       "category": "Gebouwen en infrastructuur",
@@ -474,7 +492,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "632 years of construction",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Waarde en vraag komen overeen.",
         "gekeurd_op": "2026-12-16",
         "plezier_herkeurd": "2026-12-17",
@@ -484,7 +502,29 @@
           "reden_a": "Een kathedraal die eeuwenlang gebouwd werd is een verrassend historisch verhaal.",
           "reden_b": "Zes eeuwen bouwen is een geweldig verhaal."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De bouw van één kerk duurde langer dan veel mensen zich kunnen voorstellen."
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel jaar duurde de bouw van de Dom van Keulen?",
+        "en": "How many years did the construction of the Cologne Cathedral take?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -559,7 +599,7 @@
       "explanation_nl": "De Elizabeth Tower met de klok Big Ben is 96,3 meter hoog. (Wikipedia)",
       "explanation_en": "Elizabeth Tower, home to the bell Big Ben, stands 96.3 metres tall. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "96.3 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -572,7 +612,10 @@
           "reden_a": "Ik zie die Londense toren voor me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bron noemt 96,3 meter en geen 96.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -610,7 +653,18 @@
           "reden_a": "Een herkenbaar gebouw en een verrassend concrete fysieke uitdaging.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Met het aantal treden per verdieping kom je verrassend dicht bij het totaal."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Bekend gebouw, goed te schatten.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       }
     },
     {
@@ -686,8 +740,8 @@
     },
     {
       "id": "oud-nr222",
-      "question_en": "How many years did it take to build the present Hagia Sophia in Istanbul?",
-      "question_nl": "Hoeveel jaar duurde de bouw van de huidige Hagia Sophia in Istanbul?",
+      "question_en": "How long did it take to build the present Hagia Sophia in Istanbul?",
+      "question_nl": "Hoe lang duurde de bouw van de huidige Hagia Sophia in Istanbul?",
       "answer": 5,
       "unit": "jaar",
       "category": "Gebouwen en infrastructuur",
@@ -723,7 +777,24 @@
           "reden_a": "Zo'n gebouw in vijf jaar verbaast me.",
           "reden_b": "Zo'n enorm gebouw in vijf jaar verbaast me."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De omvang van de kerk maakt de korte bouwtijd verrassend."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Verrassend snel voor zo'n gebouw.",
+          "op": "2026-12-18T07:30:00Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel jaar duurde de bouw van de huidige Hagia Sophia in Istanbul?",
+        "en": "How many years did it take to build the present Hagia Sophia in Istanbul?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -748,7 +819,7 @@
       "explanation_nl": "De totale lengte inclusief de delen onder land is 50,46 km. (Wikipedia)",
       "explanation_en": "The total length including the sections under land is 50.46 km. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "50.46-kilometre",
         "bron_geopend": true,
         "plezier": 4,
@@ -765,7 +836,10 @@
           "reden_a": "De Kanaaltunnel is een indrukwekkend project en de lengte is voorstelbaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 50,46 kilometer en geen 50.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -962,7 +1036,7 @@
       "explanation_nl": "Tokyo Tower is 332,9 meter hoog. (Wikipedia)",
       "explanation_en": "Tokyo Tower stands 332.9 metres tall. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "332.9 meters",
         "bron_geopend": true,
         "plezier": 3,
@@ -979,7 +1053,10 @@
           "reden_a": "Tokyo Tower is herkenbaar, maar de hoogte is een standaard gebouwmaat.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 332,9 meter en geen 333.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1101,7 +1178,7 @@
       "explanation_nl": "Het hoofdplatform ligt op 1.776 treden en de bovenste bestemming op 2.579. (Wikipedia)",
       "explanation_en": "The main deck is 1,776 steps up and the upper destination is 2,579 steps up. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "1,776 steps",
         "bron_geopend": true,
         "plezier": 4,
@@ -1118,7 +1195,10 @@
           "reden_a": "Ik stel me de klim voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Bijna dezelfde trapvraag als bij het Empire State Building.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

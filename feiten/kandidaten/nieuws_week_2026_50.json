@@ -19,7 +19,7 @@
       "explanation_en": "The meet in Beijing ended with 32 world records, the most ever at a short-course world championships.",
       "explanation_nl": "Het toernooi in Peking eindigde met 32 wereldrecords, het meeste ooit op een WK kortebaan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A total of 32 world records were established during the championships, the highest ever at a short-course event",
         "bron_geopend": true,
         "plezier": 3,
@@ -31,7 +31,10 @@
           "reden_a": "E?n zwemtoernooi volg ik onvoldoende.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal records op één kortebaan-WK is nauwelijks te schatten.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many world records were set at the short-course swimming world championships in Beijing in December 2026?",
@@ -54,7 +57,7 @@
       "explanation_en": "Alicia Tournebize of South Carolina became the 10th player on record to dunk in a Division I women's game.",
       "explanation_nl": "Alicia Tournebize van South Carolina werd de 10e speelster die bewezen heeft gedunkt in een Division I-wedstrijd bij de vrouwen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "is the 10th player on record to dunk in a game in Division I women's basketball history",
         "bron_geopend": false,
         "plezier": 3,
@@ -66,7 +69,10 @@
           "reden_a": "Een zeldzame basketbalprestatie is interessant, maar de formulering is erg specialistisch.",
           "reden_b": "Die Amerikaanse competitie ken ik amper."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Deze Amerikaanse universiteitscompetitie vergt te veel voorkennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "As far as records show, how many players have dunked in a Division I women's college basketball game, as of 12 December 2026?",
@@ -126,8 +132,8 @@
     },
     {
       "id": "n50-sugar-packets",
-      "question_en": "How many sugar packets are in Stefano Clerici's record collection?",
-      "question_nl": "Hoeveel suikerzakjes telt de wereldrecordverzameling van Stefano Clerici?",
+      "question_en": "How many sugar packets are in the world's largest collection?",
+      "question_nl": "Hoeveel suikerzakjes telt de grootste verzameling ter wereld?",
       "answer": 24776,
       "unit": "suikerzakjes",
       "category": "Records",
@@ -152,12 +158,19 @@
           "reden_a": "Een verzameling van bijna 25.000 suikerzakjes is eigenaardig en memorabel.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "De naam van de verzamelaar weggelaten.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many different sugar packets does Stefano Clerici of Italy own, in the collection that Guinness World Records recognised as the world's largest in December 2026?",
-        "nl": "Hoeveel verschillende suikerzakjes bezit de Italiaan Stefano Clerici in de collectie die Guinness World Records in december 2026 erkende als de grootste ter wereld?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel suikerzakjes telt de wereldrecordverzameling van Stefano Clerici?",
+        "en": "How many sugar packets are in Stefano Clerici's record collection?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many different sugar packets does Stefano Clerici of Italy own in his world-record collection?",
@@ -220,8 +233,8 @@
     },
     {
       "id": "n50-library-book-43",
-      "question_en": "How many years overdue was a library book returned in Burlington, USA, in 2026?",
-      "question_nl": "Hoeveel jaar te laat kwam een bibliotheekboek in 2026 terug in Burlington (VS)?",
+      "question_en": "How long overdue was a library book returned in Burlington, USA, in 2026?",
+      "question_nl": "Hoe lang was een bibliotheekboek te laat toen het in 2026 terugkwam in Burlington (VS)?",
       "answer": 43,
       "unit": "jaar",
       "category": "Offbeat",
@@ -246,12 +259,13 @@
           "reden_a": "Ik wil meteen weten hoe hoog de boete was.",
           "reden_b": "Ik vraag me direct af waar dat boek al die tijd lag."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
       },
       "vorige_vraag": {
-        "en": "How many years overdue was the library book that was returned to the Burlington Public Library in Massachusetts in late 2026?",
-        "nl": "Hoeveel jaar te laat werd het boek teruggebracht dat eind 2026 weer opdook bij de openbare bibliotheek van Burlington in Massachusetts?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel jaar te laat kwam een bibliotheekboek in 2026 terug in Burlington (VS)?",
+        "en": "How many years overdue was a library book returned in Burlington, USA, in 2026?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many years overdue was the library book returned in Burlington, Massachusetts, in 2026?",
@@ -275,7 +289,7 @@
       "explanation_en": "Eleven Komodo dragons hatched at Zoo Miami in early September 2026, the second hatching in the zoo's history.",
       "explanation_nl": "Elf Komodovaranen kwamen begin september 2026 uit het ei in Zoo Miami, pas de tweede keer ooit in die dierentuin.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The zoo said the 11 Komodo dragons that hatched in early September are only the second of their species to ever hatch at the zoo and the first to hatch this century.",
         "bron_geopend": false,
         "plezier": 3,
@@ -287,7 +301,10 @@
           "reden_a": "Elf jonge Komodovaranen uit één dierentuin is een onverwacht natuurverhaal.",
           "reden_b": "Dit ene nest voelt willekeurig."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De grootte van één legsel in één dierentuin is een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -360,12 +377,15 @@
       "explanation_en": "Sotheby's New York watch sale closed on US$33,493,400, with 191 of 201 lots sold.",
       "explanation_nl": "De horlogeveiling van Sotheby's in New York sloot af op 33.493.400 dollar; 191 van de 201 kavels werden verkocht.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Sotheby’s realizes US$33,493,400 — 191 of 201 lots sold (95% sell-through rate)",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "33.493.400 dollar staat exact in de resultaten; verkoop is afgesloten. Vraag is kort genoeg. Alleen Race/Live (13-12): veilingtotaal is zonder \"inclusief kosten\" dubbelzinnig en past in geen som.",
-        "gekeurd_op": "2026-12-13"
+        "gekeurd_op": "2026-12-13",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder de aangeboden horloges te kennen is de veilingopbrengst een gok.",
+        "opgeruimd_op": "2026-12-17"
       },
       "alleen_race": true
     },
@@ -551,7 +571,7 @@
       "explanation_en": "Roman assembled its Carina mini mosaic in 9 hours.",
       "explanation_nl": "Roman maakte de kleine Carina-mozaïek in 9 uur.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Roman assembled this mini mosaic in 9 hours;",
         "bron_geopend": true,
         "plezier": 3,
@@ -563,7 +583,10 @@
           "reden_a": "Een ruimtebeeld maken van een nevel klinkt interessant, al is het specifieke verhaal niche.",
           "reden_b": "Zonder het moza?ek zegt de opnameduur me weinig."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De opnametijd van dit specifieke mozaïek vraagt specialistische kennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many hours did NASA's Roman Space Telescope need to assemble its mini mosaic of the Carina Nebula region, one of its first images released in December 2026?",
@@ -722,8 +745,8 @@
     },
     {
       "id": "n50-strawberries-1min",
-      "question_en": "How many grams of strawberries did Leah Shutkever eat in one minute?",
-      "question_nl": "Hoeveel gram aardbeien at Leah Shutkever in één minuut?",
+      "question_en": "What was the total weight of the strawberries competitive eater Leah Shutkever ate in one minute?",
+      "question_nl": "Wat wogen de aardbeien die wedstrijdeter Leah Shutkever in één minuut at?",
       "answer": 613,
       "unit": "gram",
       "category": "Records",
@@ -748,12 +771,13 @@
           "reden_a": "Ik zie een vol bakje aardbeien.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De rol van de eter en het gevraagde gewicht verduidelijkt."
       },
       "vorige_vraag": {
-        "en": "How many grams of strawberries did Leah Shutkever of the UK eat in one minute on 4 August 2026, a Guinness World Record for women?",
-        "nl": "Hoeveel gram aardbeien at Leah Shutkever uit het Verenigd Koninkrijk op 4 augustus 2026 in één minuut voor een Guinness-record bij de vrouwen?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel gram aardbeien at Leah Shutkever in één minuut?",
+        "en": "How many grams of strawberries did Leah Shutkever eat in one minute?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many grams of strawberries did Leah Shutkever eat in one minute for a women's world record?",
@@ -763,8 +787,8 @@
     },
     {
       "id": "n50-chocolate-train-cm",
-      "question_en": "How long is the world's longest chocolate sculpture, a chocolate train, in centimetres?",
-      "question_nl": "Hoe lang is het langste chocoladebeeld ter wereld, een chocoladetrein, in centimeter?",
+      "question_en": "How long is the chocolate train that holds the record for the world's longest chocolate sculpture?",
+      "question_nl": "Hoe lang is de chocoladetrein die het wereldrecord voor het langste chocoladebeeld heeft?",
       "answer": 5527,
       "unit": "cm",
       "category": "Records",
@@ -789,12 +813,24 @@
           "reden_a": "Een chocoladetrein van ruim vijftig meter zie ik zo voor me.",
           "reden_b": "Een half voetbalveld aan chocolade is onweerstaanbaar."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Je kunt de chocoladetrein vergelijken met echte treinwagons."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Leuk record, maar dat kan ooit verbroken worden.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How long is the chocolate train that Guinness World Records recognised in 2026 as the longest chocolate sculpture, in centimetres?",
-        "nl": "Hoe lang is de chocoladetrein die Guinness World Records in 2026 erkende als het langste chocoladebeeld, in centimeter?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe lang is het langste chocoladebeeld ter wereld, een chocoladetrein, in centimeter?",
+        "en": "How long is the world's longest chocolate sculpture, a chocolate train, in centimetres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -813,7 +849,7 @@
       "explanation_en": "Lisa Marshall has 22 different Prince designs tattooed on her body.",
       "explanation_nl": "Lisa Marshall heeft 22 verschillende Prince-ontwerpen op haar lichaam laten zetten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "with 22 different Prince designs.",
         "bron_geopend": true,
         "plezier": 4,
@@ -825,7 +861,10 @@
           "reden_a": "Wat een toegewijde fan.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal tatoeages van één fan biedt weinig houvast.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many different Prince designs has Lisa Marshall of Canada had tattooed on her body, a Guinness World Record verified on 21 January 2026?",

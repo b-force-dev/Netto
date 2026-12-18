@@ -59,8 +59,8 @@
     },
     {
       "id": "oud-nr797",
-      "question_en": "How many metres high is the Taj Mahal?",
-      "question_nl": "Hoeveel meter hoog is de Taj Mahal?",
+      "question_en": "How tall is the Taj Mahal?",
+      "question_nl": "Hoe hoog is de Taj Mahal?",
       "answer": 73,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -97,7 +97,13 @@
           "reden_a": "De Taj Mahal is beroemd, maar de hoogte zegt minder dan haar uiterlijk of geschiedenis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is de Taj Mahal?",
+        "en": "How many metres high is the Taj Mahal?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -160,8 +166,8 @@
     },
     {
       "id": "oud-nr784",
-      "question_en": "How many kilometres long was Route 66?",
-      "question_nl": "Hoeveel kilometer lang was Route 66?",
+      "question_en": "How long was Route 66?",
+      "question_nl": "Hoe lang was Route 66?",
       "answer": 3940,
       "unit": "kilometer",
       "category": "Gebouwen en infrastructuur",
@@ -202,7 +208,13 @@
           "reden_a": "Route 66 is iconisch en de routeafstand roept een duidelijk reisbeeld op.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer lang was Route 66?",
+        "en": "How many kilometres long was Route 66?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -289,7 +301,7 @@
       "explanation_nl": "Met de spits bereikt de toren 541 meter. (Wikipedia)",
       "explanation_en": "Including its spire the tower reaches 541 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "full height of 1,776 feet (541 m)",
         "bron_geopend": true,
         "plezier": 3,
@@ -302,7 +314,10 @@
           "reden_a": "Ik vergelijk met de skyline.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De hoogte van nog een wolkenkrabber levert weinig verrassing op.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -456,7 +471,13 @@
           "reden_a": "De Domtoren is herkenbaar, maar deze Utrechtse vraag is minder internationaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te Nederlands onderwerp voor een internationaal spel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -559,7 +580,7 @@
       "explanation_nl": "De twee torens zijn in de bron 85 meter hoog. (Wikipedia)",
       "explanation_en": "The two towers are listed as 85 metres tall. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "278 feet (85 m) tall",
         "bron_geopend": true,
         "plezier": 3,
@@ -577,7 +598,10 @@
           "reden_a": "Ik zie de stenen bogen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De hoogte van deze brugtorens is een weinig verrassend bouwdetail.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -741,7 +765,7 @@
       "explanation_nl": "Van kust tot kust meet de Afsluitdijk 32 km. (Wikipedia)",
       "explanation_en": "The Afsluitdijk runs 32 km from coast to coast. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "32 km lang",
         "bron_geopend": true,
         "plezier": 3,
@@ -755,7 +779,10 @@
           "reden_a": "Ik denk aan de autorit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van de Afsluitdijk is vooral Nederlandse topografie.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -782,7 +809,7 @@
       "explanation_nl": "De bron vermeldt voor de dakhoogte 380 meter en voor de 102e verdieping 381 meter. (Wikipedia)",
       "explanation_en": "The source lists 380 metres for the roof and 381 metres for the 102nd floor. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "roof height of 1,250 feet (380 m)",
         "bron_geopend": true,
         "plezier": 4,
@@ -801,7 +828,10 @@
           "reden_a": "Een Empire State Building-hoogte, opnieuw als gebouwmaat, voegt weinig nieuws toe.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De dakhoogte naast de andere hoogtes van wolkenkrabbers is een weinig verrassend bouwdetail.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -874,8 +904,8 @@
     },
     {
       "id": "oud-nr802",
-      "question_en": "How many metres long is the Golden Gate Bridge?",
-      "question_nl": "Hoeveel meter lang is de Golden Gate Bridge?",
+      "question_en": "How long is the Golden Gate Bridge?",
+      "question_nl": "Hoe lang is de Golden Gate Bridge?",
       "answer": 2737,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -909,13 +939,25 @@
           "reden_a": "Ik schat hoe lang je erover loopt.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter lang is de Golden Gate Bridge?",
+        "en": "How many metres long is the Golden Gate Bridge?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "oud-nr818",
-      "question_en": "How many tonnes does the Eiffel Tower weigh in total?",
-      "question_nl": "Hoeveel ton weegt de Eiffeltoren in totaal?",
+      "question_en": "How much does the Eiffel Tower weigh in total?",
+      "question_nl": "Hoeveel weegt de Eiffeltoren in totaal?",
       "answer": 10100,
       "unit": "ton",
       "category": "Gebouwen en infrastructuur",
@@ -955,7 +997,19 @@
           "reden_a": "Dat ijzer maakt me nieuwsgierig.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel ton weegt de Eiffeltoren in totaal?",
+        "en": "How many tonnes does the Eiffel Tower weigh in total?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -996,7 +1050,13 @@
           "reden_a": "Het aantal traptreden van de Burj Khalifa is willekeurig en moeilijk te benaderen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -1085,7 +1145,7 @@
       "explanation_nl": "De torens steken 227 meter boven het water uit. (Wikipedia)",
       "explanation_en": "The towers rise 227 metres above the water. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "227 m) above the water",
         "bron_geopend": true,
         "plezier": 3,
@@ -1102,13 +1162,16 @@
           "reden_a": "Ik schat vanaf de brugfoto.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Deze torenhoogte voegt weinig toe naast de totale lengte van de Golden Gate Bridge.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "oud-nr352",
-      "question_en": "How many meters high is the Statue of Liberty including pedestal?",
-      "question_nl": "Hoeveel meter hoog is het Vrijheidsbeeld inclusief voetstuk?",
+      "question_en": "How tall is the Statue of Liberty including its pedestal?",
+      "question_nl": "Hoe hoog is het Vrijheidsbeeld inclusief voetstuk?",
       "answer": 93,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -1142,7 +1205,13 @@
           "reden_a": "Het Vrijheidsbeeld is wereldwijd herkenbaar en de totale hoogte verrast mogelijk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is het Vrijheidsbeeld inclusief voetstuk?",
+        "en": "How many meters high is the Statue of Liberty including pedestal?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1168,7 +1237,7 @@
       "explanation_nl": "Beide torens zijn 452 meter hoog. (Wikipedia)",
       "explanation_en": "Both towers are 452 metres tall. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "452.0 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -1185,7 +1254,10 @@
           "reden_a": "De Petronas-torens zijn herkenbaar, maar de exacte hoogte is een standaard maatfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De hoogte van nog een stel wolkenkrabbers is een herhaling.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

@@ -35,7 +35,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: zeven klokken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "There are seven bells; Total number of bells: 7",
         "bron_geopend": true,
         "plezier": 4,
@@ -47,7 +47,10 @@
           "reden_a": "Ik vergeet vaak dat het een klokkentoren is.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal klokken in de toren is een klein gokgetal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -62,7 +65,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 330.000 m³ beton.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "330,000 m3 (431,600 cu yd) of concrete",
         "bron_geopend": true,
         "plezier": 3,
@@ -74,7 +77,10 @@
           "reden_a": "De Burj Khalifa is indrukwekkend, maar betonvolume in kubieke meters is abstract.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het betonvolume vraagt bouwkundige kennis en is moeilijk voor te stellen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -120,7 +126,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 22 miljoen manuren.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "construction took 22 million man-hours",
         "bron_geopend": true,
         "plezier": 3,
@@ -132,7 +138,10 @@
           "reden_a": "Miljoenen werkuren blijven abstract.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder ploegomvang of bouwtijd is het aantal manuren een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -197,7 +206,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 22 verdiepingen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "22-story; Floor count: 22",
         "bron_geopend": true,
         "plezier": 3,
@@ -209,7 +218,10 @@
           "reden_a": "Het gebouw is herkenbaar, maar het aantal verdiepingen is een gewoon detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De verdiepingen van dit specifieke gebouw leveren weinig verrassing op.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -224,7 +236,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 533 stenen treden naar het uitzichtplatform.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Visitors can climb 533 stone steps of the spiral staircase to a viewing platform",
         "bron_geopend": true,
         "plezier": 3,
@@ -236,7 +248,10 @@
           "reden_a": "Een kathedraal beklimmen is een goed beeld, maar treden tellen is detailkennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een traptelling met minder houvast dan bij het Empire State Building.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -271,7 +286,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 768 treden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Visitors can climb the 768 steps that lead to the top of the minster's spire",
         "bron_geopend": true,
         "plezier": 3,
@@ -283,7 +298,10 @@
           "reden_a": "Het aantal traptreden van een specifieke kerk is willekeurige detailkennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De traptelling van deze minder bekende kerk voegt weinig toe.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -354,7 +372,18 @@
           "reden_a": "De lichtshow van de Eiffeltoren is bekend en twintigduizend lampjes verrassen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De fonkelende toren is bekend en het aantal lampen verrast."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Mooi beeld, past bij je Eiffeltorenfavorieten.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       }
     },
     {
@@ -369,7 +398,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 8 liften.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Lifts/elevators: 8 (infobox)",
         "bron_geopend": true,
         "plezier": 3,
@@ -381,7 +410,10 @@
           "reden_a": "De Eiffeltoren is herkenbaar, maar liften tellen voelt als een willekeurig detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal liften is een kleine gok naast de sterkere vraag over de lichtjes.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -487,7 +519,18 @@
           "reden_a": "Meer dan duizend schoorstenen lijkt me een sprookje.",
           "reden_b": "Ik zie een heel bos schoorstenen op dat dak."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Elke haard heeft een afvoer nodig, maar ruim duizend schoorstenen is onverwacht."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Past bij de ramen van Versailles.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       }
     },
     {
@@ -502,7 +545,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 67 trappenhuizen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the palace has 2,143 windows, 1,252 chimneys, and 67 staircases",
         "bron_geopend": true,
         "plezier": 4,
@@ -514,7 +557,10 @@
           "reden_a": "Ik stel me voor hoe je er verdwaalt.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een telling in Versailles naast de verrassendere schoorstenen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -592,8 +638,8 @@
     },
     {
       "id": "christ-weight",
-      "question_en": "How much does the Christ the Redeemer statue weigh, in tonnes?",
-      "question_nl": "Hoeveel ton weegt het Christus de Verlosser-beeld?",
+      "question_en": "How much does the Christ the Redeemer statue in Rio de Janeiro weigh?",
+      "question_nl": "Wat weegt het beeld Christus de Verlosser in Rio de Janeiro?",
       "answer": 635,
       "unit": "t",
       "category": "Bouwwerken",
@@ -614,7 +660,13 @@
           "reden_a": "Het beeld is iconisch, maar het gewicht herhaalt de eerdere Christusbeeld-afmetingen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel ton weegt het Christus de Verlosser-beeld?",
+        "en": "How much does the Christ the Redeemer statue weigh, in tonnes?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -753,7 +805,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 259 treden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is reached by 259 steps from ground level",
         "bron_geopend": true,
         "plezier": 3,
@@ -765,7 +817,10 @@
           "reden_a": "Ik stel me de wenteltrap voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De weg naar deze galerij is te onbekend om de treden te schatten.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -829,13 +884,19 @@
           "reden_a": "De basiliek is indrukwekkend, maar de capaciteit is lastig in te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
       "id": "hindenburg-length",
-      "question_en": "How long was the Hindenburg airship, in metres?",
-      "question_nl": "Hoe lang was de Hindenburg, in meter?",
+      "question_en": "How long was the Hindenburg airship?",
+      "question_nl": "Hoe lang was het luchtschip Hindenburg?",
       "answer": 245,
       "unit": "m",
       "category": "Transport",
@@ -856,7 +917,13 @@
           "reden_a": "Ik vergelijk met voetbalvelden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Ook in het Nederlands luchtschip toegevoegd en de eenheid weggelaten."
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang was de Hindenburg, in meter?",
+        "en": "How long was the Hindenburg airship, in metres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -871,7 +938,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 200.000 m³.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Volume: 200,000 m3 (7,062,000 cu ft)",
         "bron_geopend": true,
         "plezier": 3,
@@ -883,7 +950,10 @@
           "reden_a": "Kubieke meters gas blijven abstract.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het gasvolume is abstracter dan de lengte van hetzelfde luchtschip.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -947,7 +1017,7 @@
       "explanation_en": "The ship is 345.03 metres long.",
       "explanation_nl": "Het schip is 345,03 meter lang.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Length: 1,132 ft 0 in (345.03 m)",
         "bron_geopend": true,
         "plezier": 4,
@@ -963,7 +1033,10 @@
           "reden_a": "Een groot cruiseschip is interessant, maar lengte is lastig te schatten zonder maatgevoel.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 345,03 meter en geen 345.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -980,7 +1053,7 @@
       "explanation_en": "On 12 January 2004 she left Southampton for Fort Lauderdale with 2,620 passengers; since a refit in 2016 there is room for 2,695.",
       "explanation_nl": "Op 12 januari 2004 vertrok ze uit Southampton naar Fort Lauderdale met 2.620 passagiers; sinds een verbouwing in 2016 is er plaats voor 2.695.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "maiden voyage ... carrying 2,620 passengers; infobox: 2,695 passengers (after 2016 refit), 2,620 passengers (original design)",
         "bron_geopend": true,
         "plezier": 3,
@@ -997,7 +1070,10 @@
           "reden_a": "Een groot cruiseschip is interessant, maar het passagiersaantal is lastig te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bezetting van één reis van dit schip is een gok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1074,7 +1150,7 @@
       "explanation_en": "The capacity is 20,124 TEU; one TEU is a standard container twenty feet long.",
       "explanation_nl": "De capaciteit is 20.124 TEU; één TEU is een standaardcontainer van twintig voet lang.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The ship's container capacity is 20,124 TEU",
         "bron_geopend": true,
         "plezier": 4,
@@ -1091,7 +1167,10 @@
           "reden_a": "Het vastgelopen megaschip maakt de containercapaciteit tastbaar en verrassend.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De technische laadmaat TEU is geen telling van werkelijk vervoerde containers.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1106,7 +1185,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 397 m.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Length: 397 m (1,302 ft 6 in)",
         "bron_geopend": true,
         "plezier": 3,
@@ -1118,13 +1197,16 @@
           "reden_a": "Ik mis wat de Emma precies is.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van dit onbekende vrachtschip biedt weinig houvast.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "an225-mtow",
-      "question_en": "What was the maximum take-off weight of the Antonov An-225, in tonnes?",
-      "question_nl": "Wat was het maximale startgewicht van de Antonov An-225, in ton?",
+      "question_en": "What was the maximum take-off weight of the Antonov An-225 cargo plane?",
+      "question_nl": "Wat was het maximale startgewicht van het vrachtvliegtuig Antonov An-225?",
       "answer": 640,
       "unit": "t",
       "category": "Transport",
@@ -1151,7 +1233,13 @@
           "reden_a": "Dat zoiets zwaars opstijgt maakt indruk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Het vliegtuigtype verduidelijkt en de eenheid weggelaten."
+      },
+      "vorige_vraag": {
+        "nl": "Wat was het maximale startgewicht van de Antonov An-225, in ton?",
+        "en": "What was the maximum take-off weight of the Antonov An-225, in tonnes?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1168,7 +1256,7 @@
       "explanation_en": "The wingspan is 79.75 metres, just inside the 80-metre box that airports allow.",
       "explanation_nl": "De spanwijdte is 79,75 meter, net binnen het vak van 80 meter dat vliegvelden toestaan.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Wing: 79.75 m (261.8 ft) span",
         "bron_geopend": true,
         "plezier": 4,
@@ -1188,7 +1276,10 @@
           "reden_a": "Ik vergelijk met een voetbalveld.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 79,75 meter en geen 80.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1225,7 +1316,7 @@
       "explanation_en": "Concorde was 61.66 metres long.",
       "explanation_nl": "De Concorde was 61,66 meter lang.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Length: 202 ft 4 in (61.66 m)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1245,7 +1336,10 @@
           "reden_a": "Concorde is iconisch en de lengte maakt het supersonische vliegtuig tastbaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 61,66 meter en geen 62.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1260,7 +1354,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 2,4 m, omgerekend 240 cm.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Diameter: 2.4 m (7 ft 10 in)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1272,7 +1366,10 @@
           "reden_a": "De Hubble is iconisch en de spiegelmaat maakt het instrument tastbaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Bijna dezelfde spiegelvraag als bij de James Webb-telescoop.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1297,8 +1394,8 @@
     },
     {
       "id": "jwst-mirror-cm",
-      "question_en": "How wide is the James Webb telescope's primary mirror, in centimetres?",
-      "question_nl": "Hoe breed is de hoofdspiegel van de James Webb-telescoop, in centimeter?",
+      "question_en": "How wide is the James Webb Space Telescope's primary mirror?",
+      "question_nl": "Hoe breed is de hoofdspiegel van de James Webb-ruimtetelescoop?",
       "answer": 650,
       "unit": "cm",
       "category": "Technologie",
@@ -1319,18 +1416,19 @@
           "reden_a": "De Webb-spiegel is enorm en de maat is leuk te koppelen aan het ruimtebeeld.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
       },
       "vorige_vraag": {
-        "en": "What is the diameter of the James Webb Space Telescope's primary mirror, in centimetres?",
-        "nl": "Hoe groot is de diameter van de hoofdspiegel van de James Webb-ruimtetelescoop, in centimeter?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe breed is de hoofdspiegel van de James Webb-telescoop, in centimeter?",
+        "en": "How wide is the James Webb telescope's primary mirror, in centimetres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "curiosity-mass",
-      "question_en": "How much does the Curiosity rover weigh, in kilograms?",
-      "question_nl": "Hoeveel kilogram weegt de Curiosity-rover?",
+      "question_en": "How much does the Curiosity Mars rover weigh?",
+      "question_nl": "Wat weegt de Marsverkenner Curiosity?",
       "answer": 899,
       "unit": "kg",
       "category": "Technologie",
@@ -1351,7 +1449,13 @@
           "reden_a": "Een Marsrover is fascinerend en het gewicht geeft een concreet beeld.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Mars vermeld en de eenheid weggelaten."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram weegt de Curiosity-rover?",
+        "en": "How much does the Curiosity rover weigh, in kilograms?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1366,7 +1470,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 2,9 m, omgerekend 290 cm.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The rover is 2.9 m (9 ft 6 in) long",
         "bron_geopend": true,
         "plezier": 4,
@@ -1378,7 +1482,10 @@
           "reden_a": "Curiosity is interessant, maar het formaat herhaalt het eerdere rovergewicht-thema.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een afmeting van dezelfde Marswagen naast zijn gewicht.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1450,7 +1557,7 @@
       "explanation_en": "Sputnik 1 had a mass of 83.6 kilograms and a diameter of 58 centimetres.",
       "explanation_nl": "De Spoetnik 1 had een massa van 83,6 kilogram en een doorsnede van 58 centimeter.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Launch mass: 83.6 kg (184 lb); It had a mass of 83.6 kilograms",
         "bron_geopend": true,
         "plezier": 4,
@@ -1469,7 +1576,10 @@
           "reden_a": "Ik vergelijk met mijn gewicht.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 83,6 kilo en geen 84.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1695,8 +1805,8 @@
     },
     {
       "id": "hadrian-length",
-      "question_en": "How long was Hadrian's Wall, in kilometres?",
-      "question_nl": "Hoe lang was de Muur van Hadrianus, in kilometer?",
+      "question_en": "How long was Hadrian's Wall?",
+      "question_nl": "Hoe lang was de Muur van Hadrianus?",
       "answer": 117,
       "unit": "km",
       "category": "Geschiedenis",
@@ -1717,7 +1827,13 @@
           "reden_a": "Ik denk aan de breedte van Engeland.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang was de Muur van Hadrianus, in kilometer?",
+        "en": "How long was Hadrian's Wall, in kilometres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1732,7 +1848,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 20,832 km, omgerekend 20.832 m.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Nordschleife (1983–present): Length 20.832 km (12.944 mi)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1744,7 +1860,10 @@
           "reden_a": "De beroemde Nordschleife is geliefd bij autoliefhebbers en erg lang.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van deze specifieke circuitvariant vraagt veel racekennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1759,7 +1878,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 3,337 km, omgerekend 3.337 m.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Length: 3.337 km (2.074 mi)",
         "bron_geopend": true,
         "plezier": 3,
@@ -1771,7 +1890,10 @@
           "reden_a": "Ik denk aan de rondetijd.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een precieze circuitlengte zonder verrassend verhaal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1891,7 +2013,7 @@
       "explanation_en": "For the 2008 Games the stadium held 91,000 with temporary seats; afterwards 11,000 seats were removed, leaving 80,000.",
       "explanation_nl": "Tijdens de Spelen van 2008 konden er met tijdelijke stoelen 91.000 mensen in; daarna zijn 11.000 stoelen weggehaald en bleven er 80.000 over.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "80,000 person capacity (91,000 with temporary seating); capacity to current 80,000",
         "bron_geopend": true,
         "plezier": 3,
@@ -1908,7 +2030,10 @@
           "reden_a": "Het stadion is herkenbaar, maar de capaciteit is een droge evenementmaat.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Opnieuw een stadioncapaciteit met weinig extra verrassing.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many spectators could the Beijing National Stadium (Bird's Nest) hold during the 2008 Olympics?",
@@ -1930,7 +2055,7 @@
       "explanation_en": "Count on 12 December 2026: 175 stations on nine lines.",
       "explanation_nl": "Stand op 12 december 2026: 175 stations op negen lijnen.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Number of stations: 175; the U-Bahn serves 175 stations spread across nine lines",
         "bron_geopend": true,
         "plezier": 4,
@@ -1942,7 +2067,10 @@
           "reden_a": "Ik denk aan de metrolijnen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het aantal haltes van één metronet is vooral lokale kennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -2010,8 +2138,8 @@
     },
     {
       "id": "tabletennis-ball",
-      "question_en": "What is the diameter of a standard table tennis ball, in millimetres?",
-      "question_nl": "Wat is de diameter van een standaard tafeltennisbal, in millimeter?",
+      "question_en": "What is the diameter of a standard table tennis ball?",
+      "question_nl": "Wat is de diameter van een standaard tafeltennisbal?",
       "answer": 40,
       "unit": "mm",
       "category": "Sport",
@@ -2032,13 +2160,25 @@
           "reden_a": "Ik zie het balletje in mijn hand.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Wat is de diameter van een standaard tafeltennisbal, in millimeter?",
+        "en": "What is the diameter of a standard table tennis ball, in millimetres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "shotput-weight",
-      "question_en": "How much does a men's competition shot put weigh, in grams?",
-      "question_nl": "Hoeveel gram weegt een kogel bij het kogelstoten voor mannen?",
+      "question_en": "How much does the shot weigh in men's shot put?",
+      "question_nl": "Wat weegt de kogel bij het kogelstoten voor mannen?",
       "answer": 7260,
       "unit": "g",
       "category": "Sport",
@@ -2059,7 +2199,19 @@
           "reden_a": "Het reglementaire gewicht van een kogel is sporttechnische trivia.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel gram weegt een kogel bij het kogelstoten voor mannen?",
+        "en": "How much does a men's competition shot put weigh, in grams?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -2074,7 +2226,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 2 kg, omgerekend 2.000 g.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "International weights, men 20–49: 2 kg; Discus (2 kg), World Athletics certified",
         "bron_geopend": true,
         "plezier": 3,
@@ -2086,7 +2238,10 @@
           "reden_a": "Een standaardgewicht voor een wedstrijddiscus is droge reglementkennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De voorgeschreven discusmassa is een technische sportnorm.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -2156,7 +2311,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 7,26 kg, omgerekend 7.260 g.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The men's hammer weighs 7.26 kilograms (16 lb)",
         "bron_geopend": true,
         "plezier": 3,
@@ -2168,7 +2323,10 @@
           "reden_a": "Een wedstrijdgewicht in grammen voelt technisch.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Hetzelfde gewicht en vrijwel dezelfde vraag als bij het kogelstoten.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -2299,7 +2457,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 23 districten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the 23 named city sections of Vienna",
         "bron_geopend": true,
         "plezier": 3,
@@ -2311,7 +2469,10 @@
           "reden_a": "Wenen is herkenbaar, maar het districtenaantal is administratieve trivia.",
           "reden_b": "De stadsindeling van Wenen laat me koud."
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal Weense districten is lokale bestuurskennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -2328,7 +2489,7 @@
       "explanation_en": "Greater London has 32 boroughs; the City of London is a separate, 33rd area.",
       "explanation_nl": "Groot-Londen telt 32 boroughs; de City of London is een apart, 33e gebied.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The London boroughs are 32 of the districts ...; The City of London ... is the 33rd area ... and is not a London borough",
         "bron_geopend": true,
         "plezier": 3,
@@ -2345,7 +2506,10 @@
           "reden_a": "Londen is herkenbaar, maar het stadsdelenaantal is vooral administratieve kennis.",
           "reden_b": "De bestuurlijke indeling vind ik droog."
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bestuurlijke indeling van Londen is een lokaal toetsfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -2390,8 +2554,8 @@
     },
     {
       "id": "londoneye-height",
-      "question_en": "How tall is the London Eye, in metres?",
-      "question_nl": "Hoe hoog is het London Eye, in meter?",
+      "question_en": "How tall is the London Eye Ferris wheel?",
+      "question_nl": "Hoe hoog is het reuzenrad London Eye?",
       "answer": 135,
       "unit": "m",
       "category": "Bouwwerken",
@@ -2412,7 +2576,13 @@
           "reden_a": "Ik zie het reuzenrad voor me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Reuzenrad toegevoegd en de eenheid weggelaten."
+      },
+      "vorige_vraag": {
+        "nl": "Hoe hoog is het London Eye, in meter?",
+        "en": "How tall is the London Eye, in metres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -2427,7 +2597,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 120 m.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Diameter: 120 metres (394 ft)",
         "bron_geopend": true,
         "plezier": 4,
@@ -2439,7 +2609,10 @@
           "reden_a": "Het London Eye is herkenbaar, al herhaalt dit het reuzenradthema uit eerdere vragen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 2
+        "plezier_voor_spelers": 2,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De wieldiameter is bijna dezelfde schatting als de hoogte van het London Eye.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

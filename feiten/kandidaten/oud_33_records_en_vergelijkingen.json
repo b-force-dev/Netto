@@ -50,8 +50,8 @@
     },
     {
       "id": "oud-nr447",
-      "question_en": "How many years did the oldest dog ever live?",
-      "question_nl": "Hoeveel jaar werd de oudste hond ooit?",
+      "question_en": "How old was the oldest dog ever when it died?",
+      "question_nl": "Hoe oud werd de oudste hond ooit?",
       "answer": 29,
       "unit": "jaar",
       "category": "Records en vergelijkingen",
@@ -90,10 +90,16 @@
           "reden_a": "Een hond van bijna dertig is een prachtig verhaal.",
           "reden_b": "Een hond die bijna dertig werd vertel ik door."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "explanation_nl": "De Australische hond Bluey werd 29 jaar en 5 maanden oud. (Guinness World Records)",
-      "explanation_en": "Bluey, an Australian cattle dog, lived for 29 years and 5 months. (Guinness World Records)"
+      "explanation_en": "Bluey, an Australian cattle dog, lived for 29 years and 5 months. (Guinness World Records)",
+      "vorige_vraag": {
+        "nl": "Hoeveel jaar werd de oudste hond ooit?",
+        "en": "How many years did the oldest dog ever live?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-q1309",
@@ -178,8 +184,8 @@
     },
     {
       "id": "oud-nr445",
-      "question_en": "How many centimetres long was the longest domestic cat ever?",
-      "question_nl": "Hoeveel centimeter lang was de langste huiskat ooit?",
+      "question_en": "How long was the longest domestic cat ever recorded?",
+      "question_nl": "Hoe lang was de langste huiskat ooit?",
       "answer": 123,
       "unit": "centimeter",
       "category": "Records en vergelijkingen",
@@ -217,10 +223,27 @@
           "reden_a": "Een huiskat van 123 centimeter is een verrassend en sympathiek record.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Vergelijk de lengte met een kat op de bank en het record springt eruit."
+        },
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed record om te schatten.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "explanation_nl": "De kat Stewie mat 123 centimeter, langer dan een meter. (Guinness World Records)",
-      "explanation_en": "Stewie the cat measured 123 cm, well over a metre. (Guinness World Records)"
+      "explanation_en": "Stewie the cat measured 123 cm, well over a metre. (Guinness World Records)",
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter lang was de langste huiskat ooit?",
+        "en": "How many centimetres long was the longest domestic cat ever?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr1305",
@@ -300,15 +323,21 @@
           "reden_a": "Ik vergelijk met een deuropening.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal veroudert.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Rumeysa Gelgi mat in 2021 precies 215,16 centimeter. (Guinness World Records)",
       "explanation_en": "Rumeysa Gelgi measured 215.16 cm in 2021. (Guinness World Records)"
     },
     {
       "id": "oud-nr448",
-      "question_en": "How many kilograms did the heaviest cheese made from cow’s milk weigh?",
-      "question_nl": "Hoeveel kilogram woog de zwaarste kaas van koemelk ooit?",
+      "question_en": "How much did the heaviest cheese ever made from cow’s milk weigh?",
+      "question_nl": "Hoe zwaar was de zwaarste kaas van koemelk ooit?",
       "answer": 26090,
       "unit": "kilogram",
       "category": "Records en vergelijkingen",
@@ -347,10 +376,16 @@
           "reden_a": "Een kaas van meer dan 26 ton is heerlijk absurd en een record om door te vertellen.",
           "reden_b": "Hoe verplaats je in vredesnaam zo?n kaas."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
       },
       "explanation_nl": "De cheddar uit Granby woog 26,09 ton, dus 26.090 kilogram. (Guinness World Records)",
-      "explanation_en": "The Granby cheddar weighed 26.09 metric tonnes, or 26,090 kilograms. (Guinness World Records)"
+      "explanation_en": "The Granby cheddar weighed 26.09 metric tonnes, or 26,090 kilograms. (Guinness World Records)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram woog de zwaarste kaas van koemelk ooit?",
+        "en": "How many kilograms did the heaviest cheese made from cow’s milk weigh?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr449",
@@ -466,7 +501,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "5.33 m",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Een baard tot de grond is al lang en toch nog ver van het record.",
         "gekeurd_op": "2026-12-17",
         "bron_gezien_via": "https://www.guinnessworldrecords.com/world-records/longest-beard-male",
@@ -478,15 +513,12 @@
         },
         "plezier_voor_spelers": 4,
         "eigenaar": {
-          "oordeel": "opmerking",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-17",
-          "stap": "fix",
-          "labels": [
-            "eenheid_weg"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -501,7 +533,11 @@
           }
         },
         "aangepast_op": "2026-12-17T15:22:15Z",
-        "aanpassing": "', in centimeters' weggehaald"
+        "aanpassing": "', in centimeters' weggehaald",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "explanation_nl": "De baard van Hans Langseth was bij zijn begrafenis 5,33 meter lang. (Guinness World Records)",
       "explanation_en": "Hans Langseth’s beard measured 5.33 metres at his burial. (Guinness World Records)",
@@ -558,8 +594,8 @@
     },
     {
       "id": "oud-nr1300",
-      "question_en": "How many centimetres tall was the tallest man ever?",
-      "question_nl": "Hoeveel centimeter lang was de langste man ooit?",
+      "question_en": "How tall was the tallest man ever recorded?",
+      "question_nl": "Hoe lang was de langste man ooit?",
       "answer": 272,
       "unit": "centimeter",
       "category": "Records en vergelijkingen",
@@ -577,7 +613,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "272 cm",
         "bron_geopend": true,
         "plezier": 5,
@@ -595,10 +631,27 @@
           "reden_a": "Een man van 2,72 meter is een indrukwekkend en voorstelbaar record.",
           "reden_b": "Ik vergelijk hem meteen met mijn plafond."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Robert Wadlow bereikte een lengte van 272 centimeter. (Guinness World Records)",
-      "explanation_en": "Robert Wadlow grew to a height of 272 cm. (Guinness World Records)"
+      "explanation_en": "Robert Wadlow grew to a height of 272 cm. (Guinness World Records)",
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter lang was de langste man ooit?",
+        "en": "How many centimetres tall was the tallest man ever?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr438",
@@ -720,7 +773,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "7.353 km",
         "bron_geopend": true,
         "plezier": 5,
@@ -733,7 +786,10 @@
           "reden_a": "Een trein van zeven kilometer is een spectaculair en makkelijk voorstelbaar record.",
           "reden_b": "Bij die overweg sta je wel even."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Afronding te grof voor zo'n klein getal (meer dan 1,5% verschil met de bron); kan eventueel terug in een kleinere eenheid.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De Australische trein met 682 ertswagons was 7,353 kilometer lang. (Guinness World Records)",
       "explanation_en": "The Australian train had 682 ore cars and measured 7.353 km. (Guinness World Records)"
@@ -795,8 +851,8 @@
     },
     {
       "id": "oud-nr67",
-      "question_en": "How many minutes did the Stockport County v Doncaster Rovers football match on 30 March 1946 last?",
-      "question_nl": "Hoeveel minuten duurde de voetbalwedstrijd Stockport County–Doncaster Rovers op 30 maart 1946?",
+      "question_en": "How long did the football match between Stockport County and Doncaster Rovers last on 30 March 1946?",
+      "question_nl": "Hoe lang duurde de voetbalwedstrijd Stockport County–Doncaster Rovers op 30 maart 1946?",
       "answer": 203,
       "unit": "minuten",
       "category": "Records en vergelijkingen",
@@ -826,10 +882,22 @@
           "reden_a": "Een wedstrijd van ruim drie uur is een obscure voetbalstatistiek zonder goede schatbasis.",
           "reden_b": "Ruim drie uur voetbal vraagt om het verhaal erachter."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "De wedstrijd duurde 203 minuten, meer dan drie uur. (Wikipedia)",
-      "explanation_en": "The match lasted 203 minutes, more than three hours. (Wikipedia)"
+      "explanation_en": "The match lasted 203 minutes, more than three hours. (Wikipedia)",
+      "vorige_vraag": {
+        "nl": "Hoeveel minuten duurde de voetbalwedstrijd Stockport County–Doncaster Rovers op 30 maart 1946?",
+        "en": "How many minutes did the Stockport County v Doncaster Rovers football match on 30 March 1946 last?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "oud-nr452",
@@ -932,7 +1000,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "251 cm",
         "bron_geopend": true,
         "plezier": 4,
@@ -950,7 +1018,10 @@
           "reden_a": "Een levende man van 2,51 meter is een indrukwekkend record.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De langste levende man lijkt te veel op de vraag over de langste man ooit.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Sultan Kösen werd in 2011 gemeten op 251 centimeter. (Guinness World Records)",
       "explanation_en": "Sultan Kösen measured 251 cm in 2011. (Guinness World Records)"
@@ -1019,7 +1090,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "909.6 cm",
         "bron_geopend": true,
         "plezier": 5,
@@ -1038,7 +1109,10 @@
           "reden_a": "Negen meter nagels aan één hand is zo bizar dat ik het iemand zou vertellen.",
           "reden_b": "Negen meter nagels aan ??n hand blijft hangen."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron geeft 909,6 centimeter en het antwoord is afgerond op 9 meter.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De vijf nagels van Shridhar Chillal waren samen 909,6 centimeter lang. (Guinness World Records)",
       "explanation_en": "Shridhar Chillal’s five nails measured a combined 909.6 centimetres. (Guinness World Records)"

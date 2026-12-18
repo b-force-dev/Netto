@@ -68,7 +68,13 @@
           "reden_a": "Een eindtotaal aan WK-doelpunten is een droge sportuitslagstatistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -85,7 +91,7 @@
       "explanation_en": "Spain beat Argentina 1-0 after extra time.",
       "explanation_nl": "Spanje won na verlenging met 1-0 van Argentinië.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Attendance: 80,663",
         "bron_geopend": true,
         "plezier": 3,
@@ -97,7 +103,10 @@
           "reden_a": "Het publiekstal van een toekomstige finale is een droge, willekeurige statistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het exacte bezoekersaantal van deze finale zegt weinig meer dan de stadioncapaciteit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -169,7 +178,7 @@
       "explanation_en": "Eleven cities were in the United States, three in Mexico and two in Canada.",
       "explanation_nl": "Elf steden lagen in de Verenigde Staten, drie in Mexico en twee in Canada.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It was jointly hosted by 16 cities—11 in the United States, 3 in Mexico, and 2 in Canada.",
         "bron_geopend": true,
         "plezier": 3,
@@ -181,7 +190,10 @@
           "reden_a": "Ik tel gastlanden mee.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal speelsteden is een weinig verrassend organisatiefeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -198,7 +210,7 @@
       "explanation_en": "The first day (11 June) and the last day (19 July) both count.",
       "explanation_nl": "De eerste dag (11 juni) en de laatste dag (19 juli) tellen allebei mee.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The tournament lasted 39 days, an increase from the 32 days of the 2014 and 2018 tournaments, and from the 29 days of the 2022 tournament",
         "bron_geopend": true,
         "plezier": 3,
@@ -210,7 +222,10 @@
           "reden_a": "Ik reken in speelweken.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De toernooiduur is een kalenderfeit zonder veel verrassing.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -227,7 +242,7 @@
       "explanation_en": "Canada and Mexico hosted 13 matches each.",
       "explanation_nl": "Canada en Mexico organiseerden er elk 13.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The U.S. hosted 78 matches, including all quarterfinals, semifinals, and the final",
         "bron_geopend": true,
         "plezier": 3,
@@ -239,7 +254,10 @@
           "reden_a": "Het aantal wedstrijden per gastland is een planningsfeit en lastig te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De verdeling van wedstrijden over de gastlanden is een detail van het speelschema.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -294,7 +312,7 @@
       "explanation_en": "There were seven more medal events than at the 2022 Games in Beijing.",
       "explanation_nl": "Er waren zeven onderdelen meer dan bij de Spelen van 2022 in Peking.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The 2026 Winter Olympics featured 116 medal events in 16 disciplines, an increase of seven events and one discipline over Beijing 2022.",
         "bron_geopend": true,
         "plezier": 3,
@@ -306,7 +324,10 @@
           "reden_a": "Onderdelen optellen wordt saai.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal medailleonderdelen is vooral kennis van het olympische programma.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many medal events were held at the 2026 Winter Olympics in Milan and Cortina?",
@@ -328,7 +349,7 @@
       "explanation_en": "The count is of committees, not of countries in the strict sense.",
       "explanation_nl": "Het gaat om het aantal comités, niet strikt om het aantal landen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A total of 92 National Olympic Committees (NOCs) had qualified athletes.",
         "bron_geopend": true,
         "plezier": 3,
@@ -340,7 +361,10 @@
           "reden_a": "Een telling van nationale olympische comités is droge evenementadministratie.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De telling van olympische comités is een administratief weetje.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many National Olympic Committees had athletes at the 2026 Winter Olympics?",
@@ -395,7 +419,7 @@
       "explanation_en": "Eighteen golds were also a record for a single Winter Olympics.",
       "explanation_nl": "Ook 18 gouden medailles was een record voor één Winterspelen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Norway finished at the top of the medal table for the fourth successive Winter Olympics with 18 gold and 41 medals overall, setting a new record for the largest number of gold and total medals won at a single Winter Olympics.",
         "bron_geopend": true,
         "plezier": 3,
@@ -407,7 +431,10 @@
           "reden_a": "Een losse medaillestand vergeet ik direct.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal Noorse gouden medailles is een losse uitslag uit de medaillespiegel.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -424,7 +451,7 @@
       "explanation_en": "The United States also won 33 medals in total.",
       "explanation_nl": "De Verenigde Staten wonnen in totaal ook 33 medailles.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The United States finished second with 12 gold and 33 medals overall, making this the team's most successful Winter Olympics",
         "bron_geopend": true,
         "plezier": 3,
@@ -436,13 +463,16 @@
           "reden_a": "Een landentotaal aan gouden medailles is droge sportstatistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Nog een nationale medailletelling uit hetzelfde toernooi voegt weinig toe.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "artemis2-farthest",
-      "question_en": "How far from Earth was Artemis II at its farthest point in April 2026, in kilometres?",
-      "question_nl": "Hoe ver van de aarde was Artemis II op zijn verste punt in april 2026, in kilometer?",
+      "question_en": "How far from Earth did the Artemis II Moon mission get in April 2026?",
+      "question_nl": "Hoe ver kwam de maanmissie Artemis II in april 2026 maximaal van de aarde?",
       "answer": 406771,
       "unit": "km",
       "category": "Ruimtevaart",
@@ -465,12 +495,13 @@
           "reden_a": "De maan geeft me houvast.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "Artemis II als maanmissie aangeduid en de dubbele afstandsaanduiding geschrapt."
       },
       "vorige_vraag": {
-        "en": "How far from Earth did the Artemis II crew travel at their farthest point during the Moon flyby in April 2026, in kilometres?",
-        "nl": "Hoe ver van de aarde waren de astronauten van Artemis II op het verste punt van hun vlucht om de maan in april 2026, in kilometer?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe ver van de aarde was Artemis II op zijn verste punt in april 2026, in kilometer?",
+        "en": "How far from Earth was Artemis II at its farthest point in April 2026, in kilometres?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -537,8 +568,8 @@
     },
     {
       "id": "rg2025-final-minutes",
-      "question_en": "How many minutes did the men's singles final of the 2025 French Open last?",
-      "question_nl": "Hoeveel minuten duurde de finale van het enkelspel voor mannen op Roland Garros 2025?",
+      "question_en": "How long did the 2025 French Open men’s singles final last?",
+      "question_nl": "Hoe lang duurde de finale van het mannenenkelspel op Roland Garros in 2025?",
       "answer": 329,
       "unit": "minuten",
       "category": "Sport",
@@ -561,7 +592,19 @@
           "reden_a": "Ruim vijf uur tennis maakt indruk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel minuten duurde de finale van het enkelspel voor mannen op Roland Garros 2025?",
+        "en": "How many minutes did the men's singles final of the 2025 French Open last?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -590,7 +633,13 @@
           "reden_a": "Een exact deelnemersaantal van een marathon is droge statistiek zonder leuke schatbasis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -607,7 +656,7 @@
       "explanation_en": "It was a world record for any women's rugby match.",
       "explanation_nl": "Het was een wereldrecord voor een wedstrijd in het vrouwenrugby.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "the final at Twickenham Stadium drew an attendance of 81,885 spectators, a new world record for any women's rugby match",
         "bron_geopend": true,
         "plezier": 3,
@@ -619,7 +668,10 @@
           "reden_a": "Een exacte stadionbezetting is droge sportevenementstatistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De bezoekersvraag herhaalt andere stadionvragen zonder een opvallend getal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -717,7 +769,7 @@
       "explanation_en": "It broke the record set by the 2022 tournament in England.",
       "explanation_nl": "Het brak het record van het EK van 2022 in Engeland.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The tournament broke the total attendance record, previously held by England in 2022, with 657,291 spectators.",
         "bron_geopend": true,
         "plezier": 3,
@@ -729,7 +781,10 @@
           "reden_a": "Ik schat volle stadions.",
           "reden_b": "Een toernooitotaal aan bezoekers blijft abstract."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder het speelschema is het totale aantal stadionbezoeken nauwelijks te schatten.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many spectators attended the matches of the 2025 UEFA Women's Euro in Switzerland in total?",
@@ -875,7 +930,7 @@
       "explanation_en": "Nine wins were the most in a single year.",
       "explanation_nl": "Negen prijzen was het meeste in één jaar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Clair Obscur: Expedition 33 led the ceremony with thirteen nominations and nine wins, the most in a single year, including Game of the Year, the first debut game to win this accolade.",
         "bron_geopend": true,
         "plezier": 3,
@@ -887,7 +942,10 @@
           "reden_a": "Dit sluit direct aan op de nominatievraag over hetzelfde spel en evenement.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal prijzen voor dit spel is vooral interessant voor ingewijden.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -937,7 +995,7 @@
       "explanation_en": "The source also gives the amount as almost 397.7 million pounds.",
       "explanation_nl": "De bron noemt het bedrag ook in ponden: bijna 397,7 miljoen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The tour grossed $525,282,160 (almost £397.7 million) and was attended by over two million people, making it the second-highest-grossing and third-most-attended tour of 2025.",
         "bron_geopend": true,
         "plezier": 3,
@@ -949,7 +1007,10 @@
           "reden_a": "De totale tourinkomsten zijn een onvoorstelbare en snel verouderende geldstatistiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De tourneeopbrengst is zonder bezoekersaantal of ticketprijs vooral gokken.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -966,7 +1027,7 @@
       "explanation_en": "The stadium opened to the public on 1 March 2025 and Coldplay was the first musical event there.",
       "explanation_nl": "Het stadion ging op 1 maart 2025 open en Coldplay was het eerste muziekevenement daar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The performances attracted 183,980 attendees in total.",
         "bron_geopend": true,
         "plezier": 3,
@@ -978,7 +1039,10 @@
           "reden_a": "Ik deel door vier avonden.",
           "reden_b": "Die specifieke concertreeks zegt me weinig."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het publiek bij vier concerten in één stadion is een willekeurige lokale telling.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many people in total attended Coldplay's four concerts at Kai Tak Stadium in Hong Kong in April 2025?",
@@ -1048,8 +1112,8 @@
     },
     {
       "id": "kamirita-32",
-      "question_en": "How many times had Kami Rita Sherpa reached Everest's summit after his 2026 climb?",
-      "question_nl": "Hoe vaak had Kami Rita Sherpa de Everesttop bereikt na zijn klim in 2026?",
+      "question_en": "How many times had climber Kami Rita Sherpa reached the summit of Mount Everest after his 2026 climb?",
+      "question_nl": "Hoe vaak had bergbeklimmer Kami Rita Sherpa na zijn klim in 2026 de top van de Mount Everest bereikt?",
       "answer": 32,
       "unit": "keer",
       "category": "Records",
@@ -1072,18 +1136,42 @@
           "reden_a": "32 beklimmingen van de Everest is een buitensporig en memorabel record.",
           "reden_b": "Zelfs ??n beklimming lijkt me al onmogelijk."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "De bergbeklimmer en de berg duidelijker aangeduid.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Zelfs één beklimming is uitzonderlijk en hier gaat het om tientallen."
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Kan niet meeste ofzo dit is random man lijkt het geen houvast",
+          "op": "2026-12-17",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eens: onbekende man, geen houvast om te schatten, en het getal loopt elk jaar op.",
+          "op": "2026-12-18T07:26:51Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Kan niet meeste ofzo dit is random man lijkt het geen houvast",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
-        "en": "How many times had Kami Rita Sherpa reached the summit of Mount Everest after his climb on 17 May 2026?",
-        "nl": "Hoe vaak had Kami Rita Sherpa de top van de Mount Everest bereikt na zijn beklimming van 17 mei 2026?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoe vaak had Kami Rita Sherpa de Everesttop bereikt na zijn klim in 2026?",
+        "en": "How many times had Kami Rita Sherpa reached Everest's summit after his 2026 climb?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
       "id": "crew9-days",
-      "question_en": "How many days were Wilmore and Williams in space before returning in 2025?",
-      "question_nl": "Hoeveel dagen waren Wilmore en Williams in de ruimte voor hun terugkeer in 2025?",
+      "question_en": "How long were astronauts Wilmore and Williams in space before returning in 2025?",
+      "question_nl": "Hoe lang waren de astronauten Wilmore en Williams in de ruimte voor hun terugkeer in 2025?",
       "answer": 286,
       "unit": "dagen",
       "category": "Ruimtevaart",
@@ -1106,12 +1194,13 @@
           "reden_a": "Een onverwacht lange ruimtemissie geeft dit actuele verhaal een concreet tijdsgetal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "Beide namen als astronauten aangeduid en de eenheid geschrapt."
       },
       "vorige_vraag": {
-        "en": "How many days did NASA astronauts Butch Wilmore and Suni Williams spend in space on their flight that ended in March 2025?",
-        "nl": "Hoeveel dagen verbleven de NASA-astronauten Butch Wilmore en Suni Williams in de ruimte tijdens hun vlucht die in maart 2025 eindigde?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel dagen waren Wilmore en Williams in de ruimte voor hun terugkeer in 2025?",
+        "en": "How many days were Wilmore and Williams in space before returning in 2025?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many days did Butch Wilmore and Suni Williams spend in space before returning in March 2025?",
@@ -1133,7 +1222,7 @@
       "explanation_en": "10 minutes and 21 seconds is 621 seconds.",
       "explanation_nl": "10 minuten en 21 seconden is 621 seconden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The flight took place on April 14, 2025, and lasted 10 minutes and 21 seconds.",
         "bron_geopend": true,
         "plezier": 3,
@@ -1145,7 +1234,10 @@
           "reden_a": "Ik reken minuten om.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De vluchtcode geeft weinig houvast voor de duur van deze specifieke ruimtevlucht.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many seconds did the New Shepard NS-31 spaceflight with an all-female crew last on 14 April 2025?",
@@ -1172,7 +1264,7 @@
       "explanation_en": "All six people on board were women.",
       "explanation_nl": "Alle zes de inzittenden waren vrouwen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The six-person mission was the eleventh launch of Jeff Bezos's Blue Origin New Shepard space tourism program",
         "bron_geopend": true,
         "plezier": 3,
@@ -1184,7 +1276,10 @@
           "reden_a": "Ik herinner me de groepsfoto.",
           "reden_b": "Die vluchtcode roept weinig bij me op."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal passagiers van deze vlucht is een klein gokgetal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1305,7 +1400,7 @@
       "explanation_en": "The main span is the part between the two towers.",
       "explanation_nl": "Het hoofdspan is het deel tussen de twee torens.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The bridge has a total length of 2,890 metres (9,480 ft), including a main span of 1,420 metres (4,660 ft).",
         "bron_geopend": true,
         "plezier": 3,
@@ -1317,7 +1412,10 @@
           "reden_a": "Een enorme brug is boeiend, maar deze minder bekende brug is niche.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De hoofdoverspanning van deze onbekende brug vraagt technische voorkennis.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How long is the main span of the Huajiang Canyon Bridge in China, which opened in 2025, in metres?",
@@ -1339,7 +1437,7 @@
       "explanation_en": "The total includes the approach spans on both sides.",
       "explanation_nl": "In het totaal zitten ook de delen aan beide kanten van het hoofdspan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The bridge has a total length of 2,890 metres (9,480 ft), including a main span of 1,420 metres (4,660 ft).",
         "bron_geopend": true,
         "plezier": 3,
@@ -1351,7 +1449,10 @@
           "reden_a": "Ik stel me de kloof voor.",
           "reden_b": "Zonder beeld kan ik die brug moeilijk plaatsen."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van deze brug is een van vele vergelijkbare brugvragen.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How long is the Huajiang Canyon Bridge in China, which opened in 2025, in total, in metres?",
@@ -1399,8 +1500,8 @@
     },
     {
       "id": "gem-tutankhamun",
-      "question_en": "How many Tutankhamun pieces are on display at the Grand Egyptian Museum?",
-      "question_nl": "Hoeveel Toetanchamon-stukken zijn te zien in het Grand Egyptian Museum?",
+      "question_en": "How many objects from Tutankhamun’s collection are on display at the Grand Egyptian Museum?",
+      "question_nl": "Hoeveel voorwerpen uit de collectie van Toetanchamon toont het Grand Egyptian Museum?",
       "answer": 5398,
       "unit": "stukken",
       "category": "Bouwwerken",
@@ -1411,7 +1512,7 @@
       "explanation_en": "The museum was fully inaugurated on 1 November 2025.",
       "explanation_nl": "Het museum werd op 1 november 2025 officieel geopend.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "such as the complete King Tutankhamun collection comprising 5,398 pieces, on display in a 7,500 m2 (81,000 ft2) section of the museum.",
         "bron_geopend": true,
         "plezier": 4,
@@ -1423,12 +1524,16 @@
           "reden_a": "Zoveel schatten uit ??n graf verrassen me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "Het onduidelijke woord Toetanchamon-stukken vervangen.",
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Dubbel: zelfde getal (5398) als de definitieve vraag over de voorwerpen in het graf van Toetanchamon.",
+        "opgeruimd_op": "2026-12-18"
       },
       "vorige_vraag": {
-        "en": "How many pieces of the complete Tutankhamun collection are on display in the Grand Egyptian Museum, which opened in November 2025?",
-        "nl": "Hoeveel stukken van de complete Toetanchamon-collectie zijn te zien in het Grand Egyptian Museum, dat in november 2025 openging?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Hoeveel Toetanchamon-stukken zijn te zien in het Grand Egyptian Museum?",
+        "en": "How many Tutankhamun pieces are on display at the Grand Egyptian Museum?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many pieces of the complete Tutankhamun collection are on display in the Grand Egyptian Museum?",
@@ -1620,8 +1725,8 @@
     },
     {
       "id": "cattelan-america",
-      "question_en": "How many dollars did Cattelan's golden toilet 'America' sell for in 2025?",
-      "question_nl": "Voor hoeveel dollar werd Cattelans gouden toilet 'America' in 2025 verkocht?",
+      "question_en": "How much did artist Maurizio Cattelan’s golden toilet ‘America’ sell for in 2025?",
+      "question_nl": "Voor hoeveel werd het gouden toilet ‘America’ van kunstenaar Maurizio Cattelan in 2025 verkocht?",
       "answer": 12100000,
       "unit": "dollar",
       "category": "Veilingen",
@@ -1644,12 +1749,24 @@
           "reden_a": "Twaalf miljoen voor een wc vertel ik door.",
           "reden_b": "Twaalf miljoen voor een wc vertel ik door."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "aanpassing": "De maker als kunstenaar aangeduid en de valuta weggelaten.",
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De waarde van het goud biedt een aanknopingspunt voor deze opvallende veilingprijs."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Leuk nieuwsfeit met een vast jaartal.",
+          "op": "2026-12-18T07:30:00Z"
+        }
       },
       "vorige_vraag": {
-        "en": "How many US dollars did the golden toilet 'America' by Maurizio Cattelan sell for at Sotheby's in New York in November 2025?",
-        "nl": "Voor hoeveel Amerikaanse dollars werd het gouden toilet 'America' van Maurizio Cattelan in november 2025 bij Sotheby's in New York verkocht?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Voor hoeveel dollar werd Cattelans gouden toilet 'America' in 2025 verkocht?",
+        "en": "How many dollars did Cattelan's golden toilet 'America' sell for in 2025?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many dollars did Cattelan's golden toilet 'America' fetch at Sotheby's in November 2025?",
@@ -1671,7 +1788,7 @@
       "explanation_en": "The programme started in 1995 with 51 birds.",
       "explanation_nl": "Het programma begon in 1995 met 51 vogels.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The official population of the critically endangered kākāpō has reached a recovery-era high of 325 birds.",
         "bron_geopend": true,
         "plezier": 4,
@@ -1683,7 +1800,10 @@
           "reden_a": "Een zeldzame papegaaiensoort met een kleine populatie maakt de inzet voelbaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De populatie van deze weinig bekende papegaai op één dag is een blinde gok.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many kākāpō parrots were counted in the population of the New Zealand recovery programme on 1 September 2026?",
@@ -1705,7 +1825,7 @@
       "explanation_en": "A chick is counted once it is 150 days old. Ninety chicks in one season was a record.",
       "explanation_nl": "Een kuiken telt mee als het 150 dagen oud is. Negentig kuikens in één seizoen was een record.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Ninety chicks from the 2026 breeding season were officially added to the population today (1 September), after the youngest surviving chick reached 150 days of age",
         "bron_geopend": true,
         "plezier": 3,
@@ -1717,7 +1837,10 @@
           "reden_a": "Negentig zeldzame kakapokuikens is hoopvol en een onverwacht natuurverhaal.",
           "reden_b": "Bij die telling mis ik de populatiegrootte."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Een administratieve telling van kuikens van een onbekende soort biedt geen houvast.",
+        "opgeruimd_op": "2026-12-17"
       },
       "vorige_vraag": {
         "en": "How many chicks from the 2026 breeding season were added to the kākāpō population count on 1 September 2026?",

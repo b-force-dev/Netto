@@ -24,7 +24,7 @@
       "explanation_nl": "Antarctica beslaat 14.200.000 km². (Wikipedia)",
       "explanation_en": "Antarctica covers 14,200,000 km². (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "14,200,000 km 2",
         "bron_geopend": true,
         "plezier": 3,
@@ -41,7 +41,10 @@
           "reden_a": "Antarctica's enorme oppervlakte is abstract en voelt als droge geografiekennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De oppervlakte van Antarctica is een atlasfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -139,7 +142,7 @@
       "explanation_nl": "De vermelde oppervlakte is 7.688.287 km². (Wikipedia)",
       "explanation_en": "The listed area is 7,688,287 km². (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "7,688,287 km 2",
         "bron_geopend": true,
         "plezier": 3,
@@ -158,7 +161,10 @@
           "reden_a": "Australië is herkenbaar, maar een landoppervlakte is lastig intuïtief te gokken.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De oppervlakte van Australië is een atlasfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -215,7 +221,7 @@
       "explanation_nl": "Land en oceanen beslaan samen zo'n 510 miljoen km². (Wikipedia)",
       "explanation_en": "Land and oceans together cover about 510 million km². (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "about 510 million km 2",
         "bron_geopend": true,
         "plezier": 3,
@@ -233,7 +239,10 @@
           "reden_a": "Ik denk aan de wereldbol.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het aardoppervlak in miljoenen vierkante kilometers is een schoolboekfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -330,7 +339,7 @@
       "explanation_nl": "De Yangtze is met 6.300 km de langste rivier van Azië. (Britannica)",
       "explanation_en": "At 6,300 km, the Yangtze is Asia's longest river. (Britannica)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "6,300 km",
         "bron_geopend": true,
         "plezier": 3,
@@ -347,7 +356,10 @@
           "reden_a": "De Yangtze is bekend, maar de precieze lengte van een rivier is moeilijk te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De lengte van de Yangtze is een standaard aardrijkskundevraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -637,7 +649,7 @@
       "explanation_nl": "De omtrek langs de evenaar is 40.075 km. (Wikipedia)",
       "explanation_en": "The equatorial circumference is 40,075 km. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "40.075 kilometer",
         "bron_geopend": true,
         "plezier": 3,
@@ -654,7 +666,10 @@
           "reden_a": "Ik herinner me de aardrijkskundeles.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De omtrek van de aarde is een bekend schoolboekgetal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -683,7 +698,7 @@
       "explanation_nl": "De top van de Kilimanjaro ligt op 5.895 meter. (Wikipedia)",
       "explanation_en": "The summit of Kilimanjaro is 5,895 metres above sea level. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "5895 meter",
         "bron_geopend": true,
         "plezier": 3,
@@ -696,7 +711,10 @@
           "reden_a": "Een vertrouwde bergvraag.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De hoogte van de Kilimanjaro is vooral stampwerk.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -731,7 +749,7 @@
     },
     {
       "id": "oud-nr1227",
-      "question_en": "What percentage of the Netherlands lies below sea level?",
+      "question_en": "What share of the Netherlands lies below sea level?",
       "question_nl": "Hoeveel procent van Nederland ligt onder zeeniveau?",
       "answer": 26,
       "unit": "procent",
@@ -771,7 +789,19 @@
           "reden_a": "Een percentage van Nederland onder zeeniveau is herkenbaar, maar lastig te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
+        "aangepast_op": "2026-12-17"
+      },
+      "vorige_vraag": {
+        "nl": "Welk deel van Nederland ligt onder zeeniveau?",
+        "en": "What share of the Netherlands lies below sea level?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
+        "nl": "Hoeveel procent van Nederland ligt onder zeeniveau?",
+        "en": "What percentage of the Netherlands lies below sea level?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1038,7 +1068,7 @@
       "explanation_nl": "De vermelde kustlengte is 29.751 km en hangt af van de meetschaal. (Wikipedia)",
       "explanation_en": "The listed coastline is 29,751 km and depends on measurement scale. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Coastline 29,751 km",
         "bron_geopend": true,
         "plezier": 3,
@@ -1056,7 +1086,10 @@
           "reden_a": "Japan heeft een lange kustlijn, maar het precieze cijfer is abstract.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De kustlengte hangt af van de meetmethode en is lastig te schatten.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1082,7 +1115,7 @@
       "explanation_nl": "De rivier de Kongo is 4.700 km lang. (Wikipedia)",
       "explanation_en": "The Congo River is 4,700 km long. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Lengte 4 700 km",
         "bron_geopend": true,
         "plezier": 3,
@@ -1099,7 +1132,10 @@
           "reden_a": "De Congo is een indrukwekkende rivier, maar de exacte lengte is moeilijk te gokken.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Nog een rivierlengte die vooral feitenkennis toetst.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1251,7 +1287,7 @@
       "explanation_nl": "Het systeem omvat ruim 2.900 afzonderlijke riffen. (Wikipedia)",
       "explanation_en": "The system comprises over 2,900 individual reefs. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "over 2,900 individual reefs",
         "bron_geopend": true,
         "plezier": 4,
@@ -1268,7 +1304,10 @@
           "reden_a": "Een beroemd rifstelsel is boeiend, al is het aantal losse riffen nogal niche.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De bron zegt meer dan 2.900 riffen en geeft geen exact aantal.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1340,8 +1379,8 @@
     },
     {
       "id": "oud-nr929",
-      "question_en": "How many metres wide are Victoria Falls?",
-      "question_nl": "Hoeveel meter breed zijn de Victoriawatervallen?",
+      "question_en": "How wide are Victoria Falls?",
+      "question_nl": "Hoe breed zijn de Victoriawatervallen?",
       "answer": 1708,
       "unit": "meter",
       "category": "Geografie",
@@ -1379,7 +1418,13 @@
           "reden_a": "Bijna twee kilometer watergeweld maakt indruk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter breed zijn de Victoriawatervallen?",
+        "en": "How many metres wide are Victoria Falls?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -1410,7 +1455,7 @@
       "explanation_nl": "UNESCO vermeldt gemiddeld 100 meter en op het diepste punt 108 meter. (whc.unesco.org)",
       "explanation_en": "UNESCO gives an average depth of 100 metres and a maximum of 108 metres. (whc.unesco.org)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "deepest point being 108 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -1427,7 +1472,10 @@
           "reden_a": "Een wereldberoemde waterval en een indrukwekkende hoogte zijn leuk om te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De breedte van dezelfde watervallen levert een verrassender beeld op.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {

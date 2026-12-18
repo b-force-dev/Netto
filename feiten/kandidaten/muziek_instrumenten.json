@@ -6,7 +6,7 @@
     {
       "id": "concert-harp-pedalen",
       "question_en": "How many pedals does a concert harp have?",
-      "question_nl": "Hoeveel pedalen heeft een concert harp?",
+      "question_nl": "Hoeveel pedalen heeft een concertharp?",
       "answer": 7,
       "unit": "pedalen",
       "category": "snaarinstrumenten",
@@ -29,7 +29,19 @@
           "reden_a": "Ik wist amper dat een harp pedalen had.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De Nederlandse samenstelling gecorrigeerd.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel pedalen heeft een concert harp?",
+        "en": "How many pedals does a concert harp have?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -46,7 +58,7 @@
       "explanation_en": "The nine extra keys sit at the bass end, where they add resonance even when they are not played.",
       "explanation_nl": "De negen extra toetsen liggen aan de baszijde en geven extra resonantie, ook als ze niet worden bespeeld.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Bösendorfer Imperial features 97 keys: a full eight octaves.",
         "bron_geopend": true,
         "plezier": 3,
@@ -58,7 +70,10 @@
           "reden_a": "Ik vergelijk met een gewone piano.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal toetsen van één specifiek vleugelmodel vraagt specialistische kennis.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -75,7 +90,7 @@
       "explanation_en": "Each of the ten holes holds two reeds: one sounds on blowing and one on drawing.",
       "explanation_nl": "Elk van de tien gaten heeft twee rieten: één klinkt bij blazen en één bij zuigen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The most common type of harmonica is a diatonic Richter-tuned instrument with ten air passages and twenty reeds, often called a blues harp.",
         "bron_geopend": true,
         "plezier": 3,
@@ -87,7 +102,10 @@
           "reden_a": "Ik weet amper wat die rietjes doen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De vraag veronderstelt kennis van het binnenwerk van een bepaald type mondharmonica.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -104,7 +122,7 @@
       "explanation_en": "Steinway's flagship concert grand is just under nine feet long.",
       "explanation_nl": "De Steinway Model D is net geen drie meter lang.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "At 8' 11¾\\\" (274 cm) in length, this majestic musical instrument — the pinnacle of concert grand pianos — is the overwhelming choice of the world's greatest pianists and for anyone who demands the highest level of musical expression.",
         "bron_geopend": true,
         "plezier": 3,
@@ -116,7 +134,10 @@
           "reden_a": "Ik schat vanaf de pianokruk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De lengte van één model concertvleugel is een weinig verrassende productspecificatie.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -133,7 +154,7 @@
       "explanation_en": "The violin is kept in the Ashmolean Museum in Oxford and is unusually well preserved.",
       "explanation_nl": "De viool hangt in het Ashmolean Museum in Oxford en is uitzonderlijk goed bewaard gebleven.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Messiah - Salabue Stradivarius of 1716 is a violin made by the Italian luthier Antonio Stradivari of Cremona.",
         "bron_geopend": true,
         "plezier": 3,
@@ -145,7 +166,10 @@
           "reden_a": "Een beroemde viool heeft een interessant verleden, maar het jaartal is niche.",
           "reden_b": "Het bouwjaar van ??n viool is specialistisch."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het bouwjaar van één specifieke viool is een kennersvraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -174,7 +198,13 @@
           "reden_a": "Een herkenbaar instrument, maar een patentjaar blijft vooral een jaartalfeit.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -191,7 +221,7 @@
       "explanation_en": "It is played by moving the hands near two antennas, without touching the instrument.",
       "explanation_nl": "Je bespeelt hem door je handen bij twee antennes te bewegen, zonder het instrument aan te raken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The instrument was invented in October 1920 by the Russian physicist Lev Sergeyevich Termen, known in the West as Leon Theremin.",
         "bron_geopend": true,
         "plezier": 3,
@@ -203,7 +233,10 @@
           "reden_a": "Ik ken het instrument nauwelijks.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het uitvindingsjaar van dit weinig bekende instrument biedt geen houvast.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -220,7 +253,7 @@
       "explanation_en": "The guitar's basic shape has survived for decades with few changes.",
       "explanation_nl": "De basisvorm van de gitaar is decennia lang vrijwel ongewijzigd gebleven.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Finally, the Stratocaster was introduced in spring 1954 as Fender’s new top-line guitar, in tremolo and non-tremolo versions.",
         "bron_geopend": true,
         "plezier": 4,
@@ -232,7 +265,10 @@
           "reden_a": "De Stratocaster is iconisch en het introductiejaar spreekt muziekliefhebbers aan.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het introductiejaar van één gitaarmodel is vooral een merkfeit.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -249,7 +285,7 @@
       "explanation_en": "It began in Constantinople and later moved to the United States.",
       "explanation_nl": "Het begon in Constantinopel en verhuisde later naar de Verenigde Staten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Founded in Constantinople in 1623, the company is the world's largest maker of cymbals and drumsticks, the world's oldest manufacturer of musical instruments, and one of the world's oldest continuously operating companies.",
         "bron_geopend": true,
         "plezier": 3,
@@ -261,7 +297,10 @@
           "reden_a": "Een eeuwenoud cymbalenmerk heeft een aardig verleden, maar is niche.",
           "reden_b": "Ik mis wat dit bedrijf eigenlijk maakt."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De oprichtingsdatum van deze weinig bekende fabrikant is puur gokken.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -367,8 +406,8 @@
     },
     {
       "id": "elizabeth-toren-treden",
-      "question_en": "How many steps lead from the base of the Elizabeth Tower to the belfry?",
-      "question_nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower naar de belfort?",
+      "question_en": "How many steps lead from the base of London’s Elizabeth Tower to the belfry housing Big Ben?",
+      "question_nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower in Londen naar de klokkenkamer waar Big Ben hangt?",
       "answer": 334,
       "unit": "treden",
       "category": "klokken",
@@ -391,7 +430,19 @@
           "reden_a": "Een bekend monument helpt, maar traptreden tellen is een vrij willekeurig detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
+        "aangepast_op": "2026-12-17"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower in Londen naar de klokkenkamer van Big Ben?",
+        "en": "How many steps lead from the base of London’s Elizabeth Tower to the belfry housing Big Ben?",
+        "herschreven_op": "2026-12-17"
+      },
+      "vorige_vraag_2": {
+        "nl": "Hoeveel treden leiden van de voet van de Elizabeth Tower naar de belfort?",
+        "en": "How many steps lead from the base of the Elizabeth Tower to the belfry?",
+        "herschreven_op": "2026-12-17"
       }
     },
     {
@@ -440,7 +491,7 @@
       "explanation_en": "It hangs in the north tower of St. Stephen's Cathedral and is Austria's largest bell.",
       "explanation_nl": "Hij hangt in de noordtoren van de Stephansdom en is de grootste klok van Oostenrijk.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "At 20,130 kg (44,380 lb) (without the clapper which weighs 813 kg), the new Pummerin is the largest bell in Austria and the third largest swinging bell in Europe after the 23,500 kg (51,810 lb) Petersglocke in Cologne Cathedral and the 22,700 kg Maria Dolens in Rovereto, Italy.",
         "bron_geopend": true,
         "plezier": 3,
@@ -452,7 +503,10 @@
           "reden_a": "Een enorme klok is indrukwekkend, maar het precieze gewicht is detailgericht.",
           "reden_b": "Waarom moet de klepel eraf."
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het gewicht zonder klepel herhaalt de sterkere vraag over de Tsarklok.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -481,7 +535,13 @@
           "reden_a": "Een eeuwenoude astronomische klok is fascinerend en heeft een leuk jaartal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -531,7 +591,7 @@
       "explanation_en": "The bell was recast in Philadelphia in 1753 after the first version cracked.",
       "explanation_nl": "De bel werd in 1753 in Philadelphia omgegoten nadat de eerste versie barstte.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The bell weighed 2,080 lbs. at order.",
         "bron_geopend": true,
         "plezier": 3,
@@ -543,7 +603,10 @@
           "reden_a": "De Liberty Bell is herkenbaar, maar het gewicht bij bestelling is detailgericht.",
           "reden_b": "Het bestelgewicht in ponden boeit me weinig."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het antwoord staat in niet-metrische ponden en het bestelgewicht is een weinig bekend detail.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -593,7 +656,7 @@
       "explanation_en": "The snare drum keeps the same rhythm going for 169 repetitions.",
       "explanation_nl": "De kleine trom houdt hetzelfde ritme 169 keer vol.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Boléro consists of two similar themes that are repeated 18 times over a constant snare drum rhythm.",
         "bron_geopend": true,
         "plezier": 4,
@@ -605,7 +668,10 @@
           "reden_a": "Een beroemd muziekstuk met herhaling maakt het antwoord vermakelijk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De herhaling van twee thema’s is voor een gewone speler moeilijk eenduidig te tellen.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -699,7 +765,7 @@
       "explanation_en": "Pluto was only discovered in 1930, after the suite was finished.",
       "explanation_nl": "Pluto werd pas in 1930 ontdekt, nadat de suite klaar was.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Planets, Op. 32, is a seven-movement orchestral suite by the English composer Gustav Holst, written between 1914 and 1917.",
         "bron_geopend": true,
         "plezier": 3,
@@ -711,13 +777,16 @@
           "reden_a": "The Planets is bekend, maar het aantal delen is vooral muziektrivia.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal delen van deze orkestsuite is een muziekkennisvraag.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
       "id": "grootste-orkest-record",
-      "question_en": "How many musicians were in the Guinness-record orchestra in Caracas in 2021?",
-      "question_nl": "Hoeveel musici zaten in het Guinness-recordorkest in Caracas in 2021?",
+      "question_en": "How many musicians played in the orchestra that set a world record in Caracas in 2021?",
+      "question_nl": "Met hoeveel musici vestigde een orkest in Caracas in 2021 een wereldrecord?",
       "answer": 8573,
       "unit": "musici",
       "category": "orkestmuziek",
@@ -740,7 +809,13 @@
           "reden_a": "Hoe houdt ??n dirigent zoveel mensen bij elkaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "aanpassing": "Het historische record in natuurlijker taal omschreven."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel musici zaten in het Guinness-recordorkest in Caracas in 2021?",
+        "en": "How many musicians were in the Guinness-record orchestra in Caracas in 2021?",
+        "herschreven_op": "2026-12-17"
       }
     }
   ],

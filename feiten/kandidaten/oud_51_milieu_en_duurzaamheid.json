@@ -146,7 +146,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "449 kilogram",
         "bron_geopend": true,
         "plezier": 3,
@@ -159,7 +159,10 @@
           "reden_a": "Ik reken mijn vuilniszakken om.",
           "reden_b": "Het Nederlandse afvalcijfer per persoon is een droge statistiek zonder verrassend verhaal."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Deze Nederlandse afvalstatistiek mist een internationale invalshoek.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Gemeenten zamelden in 2025 per inwoner 449 kilogram huishoudelijk afval in, zes kilo minder dan een jaar eerder. (cbs.nl)",
       "explanation_en": "In 2025 municipalities collected 449 kg of household waste per person, six kilos less than a year earlier. (cbs.nl)"
@@ -306,7 +309,13 @@
           "reden_a": "Het grootste deel van de aarde is water; het percentage is bekend maar nog leuk om te raden.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Oceanen en zeeën bedekken 70,8 procent van het aardoppervlak. (Wikipedia)",
       "explanation_en": "Oceans and seas cover 70.8% of Earth’s surface. (Wikipedia)"
@@ -773,7 +782,13 @@
           "reden_a": "Grondwater als deel van zoetwater is een relevant en verrassend percentage.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "De USGS schrijft 30,1 procent van de zoetwatervoorraad toe aan grondwater. (usgs.gov)",
       "explanation_en": "The USGS puts groundwater at 30.1% of all freshwater. (usgs.gov)"
@@ -909,7 +924,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "22%",
         "bron_geopend": true,
         "plezier": 3,
@@ -928,7 +943,10 @@
           "reden_a": "Een zorgelijk maar interessant aandeel.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De lange opsomming van afvalcategorieën maakt een zinvolle schatting lastig.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "De OESO telt deze drie bestemmingen samen en komt op 22 procent. (oecd.org)",
       "explanation_en": "The OECD groups these three outcomes together at 22%. (oecd.org)"
@@ -952,7 +970,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "129 liter",
         "bron_geopend": true,
         "plezier": 3,
@@ -971,7 +989,10 @@
           "reden_a": "Een Nederlands waterverbruikscijfer is droog en minder internationaal herkenbaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "De Nederlandse huishoudstatistiek voor één peiljaar is te lokaal.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "In 2021 lag het dagelijkse watergebruik thuis op 129 liter per persoon. (cbs.nl)",
       "explanation_en": "In 2021 daily household water use averaged 129 litres per person. (cbs.nl)"

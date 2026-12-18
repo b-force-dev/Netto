@@ -539,7 +539,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "52 white keys and 36 black keys",
         "bron_geopend": true,
         "plezier": 3,
@@ -552,7 +552,10 @@
           "reden_a": "De verdeling van pianotoetsen is een technische weetvraag zonder verrassing.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De witte toetsen zijn het spiegelbeeld van de vraag over de zwarte pianotoetsen.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Een piano heeft 52 witte en 36 zwarte toetsen. (en.wikipedia.org)",
       "explanation_en": "A piano has 52 white keys and 36 black keys. (en.wikipedia.org)"
@@ -678,7 +681,7 @@
         "in_spel": true
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "47 strings",
         "bron_geopend": true,
         "plezier": 4,
@@ -695,7 +698,10 @@
           "reden_a": "Ik zie de snarenwaaier.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
+        "opruim_reden": "Het precieze type pedaalharp maakt dit een specialistische muziekvraag.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_nl": "Een concertpedaalharp heeft gewoonlijk 47 snaren. (en.wikipedia.org)",
       "explanation_en": "A concert pedal harp typically has 47 strings. (en.wikipedia.org)"

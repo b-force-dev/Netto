@@ -208,7 +208,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Royal Mint, specificaties 50p: \"Diameter: 27.3mm / Weight: 8.0g / Thickness: 1.78mm\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Diameter: 27.3mm / Weight: 8.0g / Thickness: 1.78mm",
         "bron_geopend": true,
         "plezier": 3,
@@ -220,7 +220,10 @@
           "reden_a": "Het gewicht van een Britse munt is een droog en lokaal detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het gewicht van dit muntje biedt weinig verrassing.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -284,8 +287,8 @@
     },
     {
       "id": "euro50-length-mm",
-      "question_en": "How long is a 50-euro banknote, in millimetres?",
-      "question_nl": "Hoe lang is een eurobiljet van 50 euro, in millimeter?",
+      "question_en": "How long is a €50 banknote?",
+      "question_nl": "Hoe lang is een biljet van 50 euro?",
       "answer": 140,
       "unit": "mm",
       "category": "Geld",
@@ -306,10 +309,22 @@
           "reden_a": "Bijna dezelfde vraag als de andere eurobiljetvraag, dus weinig nieuws.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_en": "The note is 140 mm long and 77 mm wide.",
-      "explanation_nl": "Het biljet is 140 mm lang en 77 mm breed."
+      "explanation_nl": "Het biljet is 140 mm lang en 77 mm breed.",
+      "vorige_vraag": {
+        "nl": "Hoe lang is een eurobiljet van 50 euro, in millimeter?",
+        "en": "How long is a 50-euro banknote, in millimetres?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "euro200-length-mm",
@@ -323,7 +338,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (tabel Euro banknotes): \"153 × 82 mm\" voor het biljet van 200 euro (eerste serie); de lengte is in beide series gelijk.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "153 × 82 mm",
         "bron_geopend": true,
         "plezier": 4,
@@ -335,15 +350,18 @@
           "reden_a": "Een bankbiljet kan ik me voorstellen en de lengte verrast mogelijk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Bijna dezelfde vraag als de lengte van het bekendere biljet van 50 euro.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_en": "Each euro banknote is longer than the one below it, so that people who cannot see well can tell them apart.",
       "explanation_nl": "Elk eurobiljet is langer dan het biljet met een lagere waarde, zodat slechtzienden ze uit elkaar kunnen houden."
     },
     {
       "id": "passport-long-side-mm",
-      "question_en": "How long is the long side of a standard passport booklet, in millimetres?",
-      "question_nl": "Hoe lang is de lange zijde van een standaard paspoortboekje, in millimeter?",
+      "question_en": "How long is the longer side of a standard passport booklet?",
+      "question_nl": "Hoe lang is de langste zijde van een standaardpaspoort?",
       "answer": 125,
       "unit": "mm",
       "category": "Post en papieren",
@@ -364,10 +382,22 @@
           "reden_a": "Ik zie mijn paspoort voor me.",
           "reden_b": "De millimetermaat van een paspoort is een droge productspecificatie."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_en": "The booklet is 125 mm by 88 mm.",
-      "explanation_nl": "Het boekje is 125 bij 88 mm."
+      "explanation_nl": "Het boekje is 125 bij 88 mm.",
+      "vorige_vraag": {
+        "nl": "Hoe lang is de lange zijde van een standaard paspoortboekje, in millimeter?",
+        "en": "How long is the long side of a standard passport booklet, in millimetres?",
+        "herschreven_op": "2026-12-17"
+      }
     },
     {
       "id": "penny-black-sheet",
@@ -381,7 +411,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The sheets ... consisted of 240 stamps in 20 rows of 12 columns. One full sheet cost 240 pence or one pound.\"",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The sheets, printed by Perkins Bacon, consisted of 240 stamps in 20 rows of 12 columns.",
         "bron_geopend": true,
         "plezier": 3,
@@ -393,7 +423,10 @@
           "reden_a": "De eerste postzegel is een leuk stukje geschiedenis, maar het aantal per vel is niche.",
           "reden_b": "De velindeling is echt voor verzamelaars."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Het aantal postzegels per vel uit 1840 is een willekeurig drukdetail.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_en": "One full sheet cost exactly one pound, because every stamp cost one penny.",
       "explanation_nl": "Een vol vel kostte precies één pond, omdat elke zegel één penny kostte."
@@ -770,7 +803,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (Paper size): A0 is \"841 × 1189 mm\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "841 × 1189",
         "bron_geopend": true,
         "plezier": 3,
@@ -782,7 +815,10 @@
           "reden_a": "De precieze papiermaat in millimeters is droog en voelt als toetskennis.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De breedte van A0 toetst vooral papierformaten.",
+        "opgeruimd_op": "2026-12-17"
       }
     },
     {
@@ -1010,7 +1046,21 @@
           "reden_a": "Bijna elke dag een cadeau is een leuke uitkomst.",
           "reden_b": "Bijna een cadeau per dag voor een heel jaar is een heerlijke uitkomst."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Dit is een rekensom (1+3+6+...), geen schatting. Wie gaat rekenen, weet het precies.",
+          "op": "2026-12-18T07:30:00Z"
+        },
+        "voorgedragen_ingetrokken": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "Wie de coupletten meezingt kan de stapel cadeaus in gedachten zien groeien.",
+          "ingetrokken_door": "Claude",
+          "ingetrokken_op": "2026-12-18"
+        },
+        "twijfel": "Dit is een rekensom (1+3+6+...), geen schatting. Wie gaat rekenen, weet het precies."
       },
       "explanation_en": "Every day all earlier gifts are repeated: 1 + 3 + 6 + ... + 78 = 364.",
       "explanation_nl": "Elke dag komen alle eerdere cadeaus opnieuw: 1 + 3 + 6 + ... + 78 = 364.",
@@ -1032,7 +1082,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "CBS News: \"It is covered with 2,688 Waterford Crystal triangles that vary in size\". Het officiële factsheet van Times Square (NYE 2024) noemt hetzelfde aantal (via zoekresultaat).",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is covered with 2,688 Waterford Crystal triangles that vary in size",
         "bron_geopend": true,
         "plezier": 3,
@@ -1044,7 +1094,10 @@
           "reden_a": "De versiering is te specifiek.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "Zonder de maat van de driehoekjes is dit een willekeurige telling.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_en": "A new ball with 5,280 crystals was introduced in 2025, so this is the count for the earlier ball.",
       "explanation_nl": "In 2025 kwam er een nieuwe bal met 5.280 kristallen; dit is het aantal voor de vorige bal.",
@@ -1197,8 +1250,8 @@
     },
     {
       "id": "birthday-50",
-      "question_en": "How many people give a better than 50% chance that two share a birthday?",
-      "question_nl": "Vanaf hoeveel mensen is de kans op een gedeelde verjaardag groter dan 50%?",
+      "question_en": "How many people does a group need for the chance of a shared birthday to exceed 50%?",
+      "question_nl": "Vanaf hoeveel mensen in een groep is de kans groter dan 50% dat er twee op dezelfde dag jarig zijn?",
       "answer": 23,
       "unit": "mensen",
       "category": "Dagelijks leven",
@@ -1207,7 +1260,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Harvey Mudd College (Math Fun Facts): bij 23 mensen is de kans 50,73% (volgens zoekresultaat); Wikipedia (Birthday problem) noemt hetzelfde.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Surprisingly, the answer is only 23 people to have at least a 50 percent chance of a match.",
         "bron_geopend": true,
         "plezier": 5,
@@ -1219,18 +1272,40 @@
           "reden_a": "Met ??n schoolklas al zoveel kans verrast me.",
           "reden_b": "Het verrassend kleine antwoord van 23 maakt dit een elegant raadsel dat je meteen met vrienden kunt uitproberen."
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "voorgedragen": {
+          "door": "GPT-6.3 Astra",
+          "op": "2026-12-17",
+          "reden": "De kans loopt veel sneller op dan je in een kleine groep verwacht."
+        },
+        "aanpassing": "De groepsgrootte en de kansgrens expliciet gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-17",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_en": "This assumes 365 equally likely birthdays and ignores leap years. With 23 people the chance is 50.7%.",
       "explanation_nl": "Dit gaat uit van 365 even waarschijnlijke verjaardagen zonder schrikkeldag. Bij 23 mensen is de kans 50,7%.",
       "vorige_vraag": {
-        "en": "How many people must be in a room for a better than 50% chance that two of them share a birthday?",
-        "nl": "Hoeveel mensen moeten er in een ruimte zijn om meer dan 50% kans te hebben dat twee van hen op dezelfde dag jarig zijn?",
-        "herschreven_op": "2026-12-13"
+        "nl": "Vanaf hoeveel mensen is de kans op een gedeelde verjaardag groter dan 50%?",
+        "en": "How many people give a better than 50% chance that two share a birthday?",
+        "herschreven_op": "2026-12-17"
       },
       "vorige_vraag_2": {
         "en": "How many people must be in a room for a better than 50% chance that two of them share a birthday?",
         "nl": "Vanaf hoeveel mensen in een ruimte is de kans groter dan 50% dat twee dezelfde verjaardag hebben?",
+        "herschreven_op": "2026-12-13"
+      },
+      "vorige_vraag_3": {
+        "en": "How many people must be in a room for a better than 50% chance that two of them share a birthday?",
+        "nl": "Hoeveel mensen moeten er in een ruimte zijn om meer dan 50% kans te hebben dat twee van hen op dezelfde dag jarig zijn?",
         "herschreven_op": "2026-12-13"
       }
     },
@@ -1290,7 +1365,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"The IBAN consists of up to 34 alphanumeric characters\".",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The IBAN consists of up to 34 alphanumeric characters",
         "bron_geopend": true,
         "plezier": 3,
@@ -1302,7 +1377,10 @@
           "reden_a": "IBAN is herkenbaar, maar de maximale lengte is een technisch bankdetail.",
           "reden_b": "Een banknorm vind ik droog."
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "oordeel_voor_opruimen": "goedgekeurd",
+        "opruim_reden": "De maximale lengte van een IBAN is een technische regel.",
+        "opgeruimd_op": "2026-12-17"
       },
       "explanation_en": "Each country has its own fixed length.",
       "explanation_nl": "Elk land heeft zijn eigen vaste lengte."
