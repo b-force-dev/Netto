@@ -12,6 +12,18 @@
     "status": "definitief"
   },
   {
+    "sleutel": "puzzel:aardrijkskunde_wereld/petronas-skybridge|−|lichaam/lic-007|oud_51_milieu_en_duurzaamheid/oud-nr52",
+    "vragen": [
+      "aardrijkskunde_wereld/petronas-skybridge",
+      "lichaam/lic-007",
+      "oud_51_milieu_en_duurzaamheid/oud-nr52"
+    ],
+    "operator": "−",
+    "calculation": "170 − 99 = 71",
+    "op": "2026-12-18T20:51:51.6691+00:00",
+    "status": "definitief"
+  },
+  {
     "sleutel": "puzzel:boeken_taal/gutenbergbijbel-regels|−|nieuw_sport_natuur/spider-web-river|sport/sudoku-clues",
     "vragen": [
       "boeken_taal/gutenbergbijbel-regels",
@@ -20,7 +32,7 @@
     ],
     "operator": "−",
     "calculation": "42 − 25 = 17",
-    "op": "2026-12-18T20:31:32.472Z",
+    "op": "2026-12-18T20:31:32.694147+00:00",
     "status": "definitief"
   },
   {
@@ -32,7 +44,19 @@
     ],
     "operator": "×",
     "calculation": "12 × 15 = 180",
-    "op": "2026-12-18T20:39:54.091Z",
+    "op": "2026-12-18T20:39:53.654624+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:bouwwerken/notre-dame-tower-steps|−|dieren/dier-007|oud_50_landbouw_en_industrie/oud-nr357",
+    "vragen": [
+      "bouwwerken/notre-dame-tower-steps",
+      "dieren/dier-007",
+      "oud_50_landbouw_en_industrie/oud-nr357"
+    ],
+    "operator": "−",
+    "calculation": "387 − 104 = 283",
+    "op": "2026-12-18T20:51:55.546321+00:00",
     "status": "definitief"
   },
   {
@@ -44,7 +68,103 @@
     ],
     "operator": "÷",
     "calculation": "220 ÷ 11 = 20",
-    "op": "2026-12-18T20:39:42.971Z",
+    "op": "2026-12-18T20:39:42.55461+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:computers_games/nintendo-opgericht|−|dieren/dier-005|verkeer_vervoer/boeing747-built",
+    "vragen": [
+      "computers_games/nintendo-opgericht",
+      "dieren/dier-005",
+      "verkeer_vervoer/boeing747-built"
+    ],
+    "operator": "−",
+    "calculation": "1889 − 315 = 1574",
+    "op": "2026-12-18T21:15:12.237042+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:computers_games/pokemon-eerste-spellen|−|oud_51_milieu_en_duurzaamheid/oud-nr53|schepen_zeevaart/canal-panama-length-82km",
+    "vragen": [
+      "computers_games/pokemon-eerste-spellen",
+      "oud_51_milieu_en_duurzaamheid/oud-nr53",
+      "schepen_zeevaart/canal-panama-length-82km"
+    ],
+    "operator": "−",
+    "calculation": "151 − 69 = 82",
+    "op": "2026-12-18T20:51:50.070662+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:cultuur/harry-potter-first-print-run|×|dieren/dier-017|nieuw_dieren_eten/giant-anteater-daily-insects",
+    "vragen": [
+      "cultuur/harry-potter-first-print-run",
+      "dieren/dier-017",
+      "nieuw_dieren_eten/giant-anteater-daily-insects"
+    ],
+    "operator": "×",
+    "calculation": "500 × 70 = 35000",
+    "op": "2026-12-18T21:12:41.798889+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:dagelijks_leven/dime-reeds|−|dieren/dier-011|oud_33_records_en_vergelijkingen/oud-nr447",
+    "vragen": [
+      "dagelijks_leven/dime-reeds",
+      "dieren/dier-011",
+      "oud_33_records_en_vergelijkingen/oud-nr447"
+    ],
+    "operator": "−",
+    "calculation": "118 − 89 = 29",
+    "op": "2026-12-18T20:52:32.143205+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:dagelijks_leven/gbp2-weight|×|oud_35_spellen_en_speelgoed/oud-nr489|nieuw_plekken_voorwerpen/alcatraz-prison-capacity",
+    "vragen": [
+      "dagelijks_leven/gbp2-weight",
+      "oud_35_spellen_en_speelgoed/oud-nr489",
+      "nieuw_plekken_voorwerpen/alcatraz-prison-capacity"
+    ],
+    "operator": "×",
+    "calculation": "12 × 28 = 336",
+    "op": "2026-12-18T21:12:36.794449+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:dagelijks_leven/gregorian-skipped-days|×|dieren/dier-020|wereld_techniek/ingenuity-mass-g",
+    "vragen": [
+      "dagelijks_leven/gregorian-skipped-days",
+      "dieren/dier-020",
+      "wereld_techniek/ingenuity-mass-g"
+    ],
+    "operator": "×",
+    "calculation": "10 × 180 = 1800",
+    "op": "2026-12-18T21:12:40.144692+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:dieren/dier-002|+|planten/coco_de_mer_seed|oud_28_muziek/oud-nr398",
+    "vragen": [
+      "dieren/dier-002",
+      "planten/coco_de_mer_seed",
+      "oud_28_muziek/oud-nr398"
+    ],
+    "operator": "+",
+    "calculation": "63 + 25 = 88",
+    "op": "2026-12-18T20:51:59.196176+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:dieren/dier-006|×|ruimtevaart/ruimte-astronauten-maan|aardrijkskunde_wereld/sydney-harbour-bridge-boog",
+    "vragen": [
+      "dieren/dier-006",
+      "ruimtevaart/ruimte-astronauten-maan",
+      "aardrijkskunde_wereld/sydney-harbour-bridge-boog"
+    ],
+    "operator": "×",
+    "calculation": "21 × 24 = 504",
+    "op": "2026-12-18T21:11:00.899458+00:00",
     "status": "definitief"
   },
   {
@@ -56,7 +176,19 @@
     ],
     "operator": "×",
     "calculation": "15 × 68 = 1020",
-    "op": "2026-12-18T20:39:29.383Z",
+    "op": "2026-12-18T20:39:28.982783+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:dieren/dier-021|+|natuur_wetenschap/peregrine_speed|huis_spullen/hs-011",
+    "vragen": [
+      "dieren/dier-021",
+      "natuur_wetenschap/peregrine_speed",
+      "huis_spullen/hs-011"
+    ],
+    "operator": "+",
+    "calculation": "110 + 389 = 499",
+    "op": "2026-12-18T20:52:00.568307+00:00",
     "status": "definitief"
   },
   {
@@ -68,7 +200,55 @@
     ],
     "operator": "×",
     "calculation": "14 × 122 = 1708",
-    "op": "2026-12-18T20:31:56.444Z",
+    "op": "2026-12-18T20:31:56.556339+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:dieren_2/blauwe-vinvis-duikduur|+|oud_26_vervoer/oud-nr99|ruimtevaart/ruimte-sputnik-diameter",
+    "vragen": [
+      "dieren_2/blauwe-vinvis-duikduur",
+      "oud_26_vervoer/oud-nr99",
+      "ruimtevaart/ruimte-sputnik-diameter"
+    ],
+    "operator": "+",
+    "calculation": "36 + 22 = 58",
+    "op": "2026-12-18T21:08:57.057972+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:dieren_2/giraf-tong|+|oud_25_vervoer/oud-nr574|aardrijkskunde_europa/venetie-eilanden",
+    "vragen": [
+      "dieren_2/giraf-tong",
+      "oud_25_vervoer/oud-nr574",
+      "aardrijkskunde_europa/venetie-eilanden"
+    ],
+    "operator": "+",
+    "calculation": "45 + 73 = 118",
+    "op": "2026-12-18T20:53:52.56101+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:eten_drinken_2/heaviest-strawberry-2021|−|nieuw_gewone_dingen/watermeloen-gewicht|oud_10_gebouwen_en_infrastructuur/oud-nr27",
+    "vragen": [
+      "eten_drinken_2/heaviest-strawberry-2021",
+      "nieuw_gewone_dingen/watermeloen-gewicht",
+      "oud_10_gebouwen_en_infrastructuur/oud-nr27"
+    ],
+    "operator": "−",
+    "calculation": "322 − 159 = 163",
+    "op": "2026-12-18T20:52:11.093367+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:eten_lichaam_dieren/eld-023|−|aardrijkskunde_europa/kaspische-zee-diepte|oud_29_biologie_gezondheid/oud-nr125",
+    "vragen": [
+      "eten_lichaam_dieren/eld-023",
+      "aardrijkskunde_europa/kaspische-zee-diepte",
+      "oud_29_biologie_gezondheid/oud-nr125"
+    ],
+    "operator": "−",
+    "calculation": "2992 − 1025 = 1967",
+    "op": "2026-12-18T21:25:20.808023+00:00",
     "status": "definitief"
   },
   {
@@ -80,7 +260,7 @@
     ],
     "operator": "×",
     "calculation": "299 × 30 = 8970",
-    "op": "2026-12-18T20:39:47.325Z",
+    "op": "2026-12-18T20:39:46.881183+00:00",
     "status": "definitief"
   },
   {
@@ -92,7 +272,19 @@
     ],
     "operator": "÷",
     "calculation": "2700 ÷ 108 = 25",
-    "op": "2026-12-18T20:39:22.387Z",
+    "op": "2026-12-18T20:39:22.007054+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:kunst_geld/mona-lisa-height|+|nieuw_plekken_voorwerpen/liberty-index-finger|oud_25_vervoer/oud-nr97",
+    "vragen": [
+      "kunst_geld/mona-lisa-height",
+      "nieuw_plekken_voorwerpen/liberty-index-finger",
+      "oud_25_vervoer/oud-nr97"
+    ],
+    "operator": "+",
+    "calculation": "77 + 244 = 321",
+    "op": "2026-12-18T20:51:43.331469+00:00",
     "status": "definitief"
   },
   {
@@ -116,7 +308,19 @@
     ],
     "operator": "+",
     "calculation": "14 + 22 = 36",
-    "op": "2026-12-18T20:31:56.672Z",
+    "op": "2026-12-18T21:08:57.056282+00:00",
+    "status": "afgekeurd"
+  },
+  {
+    "sleutel": "puzzel:lichaam/lic-006|×|nieuw_verhalen/miura-everest-age-heart-surgery|wereld_techniek/an225-mtow",
+    "vragen": [
+      "lichaam/lic-006",
+      "nieuw_verhalen/miura-everest-age-heart-surgery",
+      "wereld_techniek/an225-mtow"
+    ],
+    "operator": "×",
+    "calculation": "8 × 80 = 640",
+    "op": "2026-12-18T21:12:40.986223+00:00",
     "status": "definitief"
   },
   {
@@ -128,7 +332,31 @@
     ],
     "operator": "×",
     "calculation": "7 × 51 = 357",
-    "op": "2026-12-18T20:39:55.093Z",
+    "op": "2026-12-18T20:39:54.654653+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:mensenrecords/breath-2025|−|natuur_wetenschap/great_white|nieuw_dieren_eten/dung-beetle-strength",
+    "vragen": [
+      "mensenrecords/breath-2025",
+      "natuur_wetenschap/great_white",
+      "nieuw_dieren_eten/dung-beetle-strength"
+    ],
+    "operator": "−",
+    "calculation": "1743 − 602 = 1141",
+    "op": "2026-12-18T21:12:21.637473+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:natuur_wetenschap/hubble_altitude|−|nieuw_gewone_dingen/ijsbolletjes-hoorntje|oud_04_geografie/oud-nr936",
+    "vragen": [
+      "natuur_wetenschap/hubble_altitude",
+      "nieuw_gewone_dingen/ijsbolletjes-hoorntje",
+      "oud_04_geografie/oud-nr936"
+    ],
+    "operator": "−",
+    "calculation": "480 − 132 = 348",
+    "op": "2026-12-18T20:51:46.847652+00:00",
     "status": "definitief"
   },
   {
@@ -144,6 +372,42 @@
     "status": "definitief"
   },
   {
+    "sleutel": "puzzel:natuur_wetenschap/ocean_salinity|÷|dieren_2/honingbij-ogen|muziek_instrumenten/elizabeth-toren-wijzerplaat",
+    "vragen": [
+      "natuur_wetenschap/ocean_salinity",
+      "dieren_2/honingbij-ogen",
+      "muziek_instrumenten/elizabeth-toren-wijzerplaat"
+    ],
+    "operator": "÷",
+    "calculation": "35 ÷ 5 = 7",
+    "op": "2026-12-18T21:25:30.225247+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:natuur_wetenschap/tornado_speed|+|ruimtevaart/ruimte-sputnik-lancering|nieuw_verrassend/bee-stings-survived",
+    "vragen": [
+      "natuur_wetenschap/tornado_speed",
+      "ruimtevaart/ruimte-sputnik-lancering",
+      "nieuw_verrassend/bee-stings-survived"
+    ],
+    "operator": "+",
+    "calculation": "486 + 1957 = 2443",
+    "op": "2026-12-18T21:26:28.212336+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:natuur_wetenschap/whale_shark|+|oud_49_filosofie_psychologie_en_relig/oud-nr757|nieuw_sport_natuur/snowfall-twelve-months",
+    "vragen": [
+      "natuur_wetenschap/whale_shark",
+      "oud_49_filosofie_psychologie_en_relig/oud-nr757",
+      "nieuw_sport_natuur/snowfall-twelve-months"
+    ],
+    "operator": "+",
+    "calculation": "19 + 12 = 31",
+    "op": "2026-12-18T21:09:06.8833+00:00",
+    "status": "definitief"
+  },
+  {
     "sleutel": "puzzel:nieuw_sport_natuur/badminton-smash-speed|×|oud_30_biologie_gezondheid/oud-nr610|eten_lichaam_dieren/eld-024",
     "vragen": [
       "nieuw_sport_natuur/badminton-smash-speed",
@@ -152,7 +416,91 @@
     ],
     "operator": "×",
     "calculation": "565 × 24 = 13560",
-    "op": "2026-12-18T20:39:11.653Z",
+    "op": "2026-12-18T20:39:11.682695+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:nieuw_sport_natuur/deepest-tree-roots|+|oud_33_records_en_vergelijkingen/oud-nr445|oud_22_sterrenkunde_ruimte/oud-nr80",
+    "vragen": [
+      "nieuw_sport_natuur/deepest-tree-roots",
+      "oud_33_records_en_vergelijkingen/oud-nr445",
+      "oud_22_sterrenkunde_ruimte/oud-nr80"
+    ],
+    "operator": "+",
+    "calculation": "120 + 123 = 243",
+    "op": "2026-12-18T21:12:33.545317+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:nieuws_2025_2026/wc26-goals|÷|dieren_2/keizerspinguin-duikduur|lichaam/lic-001",
+    "vragen": [
+      "nieuws_2025_2026/wc26-goals",
+      "dieren_2/keizerspinguin-duikduur",
+      "lichaam/lic-001"
+    ],
+    "operator": "÷",
+    "calculation": "308 ÷ 22 = 14",
+    "op": "2026-12-18T22:36:40.025783+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:olympische_spelen_wk/wk-sukur-seconden|+|oud_12_geschiedenis/oud-nr1004|dieren_2/kat-creme-puff-leeftijd",
+    "vragen": [
+      "olympische_spelen_wk/wk-sukur-seconden",
+      "oud_12_geschiedenis/oud-nr1004",
+      "dieren_2/kat-creme-puff-leeftijd"
+    ],
+    "operator": "+",
+    "calculation": "11 + 27 = 38",
+    "op": "2026-12-18T21:12:38.634047+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:oud_05_geografie/oud-nr288|−|eten_drinken/sliced-bread-1928|oud_25_vervoer/oud-nr580",
+    "vragen": [
+      "oud_05_geografie/oud-nr288",
+      "eten_drinken/sliced-bread-1928",
+      "oud_25_vervoer/oud-nr580"
+    ],
+    "operator": "−",
+    "calculation": "2400 − 1928 = 472",
+    "op": "2026-12-18T21:15:19.907619+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:oud_07_gebouwen_en_infrastructuur/oud-nr783|÷|dagelijks_leven/atp-flight-hours|oud_29_biologie_gezondheid/oud-nr3",
+    "vragen": [
+      "oud_07_gebouwen_en_infrastructuur/oud-nr783",
+      "dagelijks_leven/atp-flight-hours",
+      "oud_29_biologie_gezondheid/oud-nr3"
+    ],
+    "operator": "÷",
+    "calculation": "129000 ÷ 1500 = 86",
+    "op": "2026-12-18T20:54:29.4954+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:oud_08_gebouwen_en_infrastructuur/oud-nr18|+|oud_33_records_en_vergelijkingen/oud-nr71|wereld_techniek/titanic-people",
+    "vragen": [
+      "oud_08_gebouwen_en_infrastructuur/oud-nr18",
+      "oud_33_records_en_vergelijkingen/oud-nr71",
+      "wereld_techniek/titanic-people"
+    ],
+    "operator": "+",
+    "calculation": "775 + 1432 = 2207",
+    "op": "2026-12-18T20:49:37.331249+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:oud_08_gebouwen_en_infrastructuur/oud-nr773|+|oud_22_sterrenkunde_ruimte/oud-nr511|wereld_techniek/hindenburg-length",
+    "vragen": [
+      "oud_08_gebouwen_en_infrastructuur/oud-nr773",
+      "oud_22_sterrenkunde_ruimte/oud-nr511",
+      "wereld_techniek/hindenburg-length"
+    ],
+    "operator": "+",
+    "calculation": "80 + 165 = 245",
+    "op": "2026-12-18T20:48:41.746328+00:00",
     "status": "definitief"
   },
   {
@@ -168,6 +516,42 @@
     "status": "definitief"
   },
   {
+    "sleutel": "puzzel:oud_33_records_en_vergelijkingen/oud-nr449|+|oud_53_kunst_en_cultuur/oud-nr345|wereld_techniek/louvre-panes",
+    "vragen": [
+      "oud_33_records_en_vergelijkingen/oud-nr449",
+      "oud_53_kunst_en_cultuur/oud-nr345",
+      "wereld_techniek/louvre-panes"
+    ],
+    "operator": "+",
+    "calculation": "156 + 517 = 673",
+    "op": "2026-12-18T20:52:01.666335+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:planten/baobab_water|÷|cultuur/last-supper-width-cm|oud_12_geschiedenis/oud-N35",
+    "vragen": [
+      "planten/baobab_water",
+      "cultuur/last-supper-width-cm",
+      "oud_12_geschiedenis/oud-N35"
+    ],
+    "operator": "÷",
+    "calculation": "136400 ÷ 880 = 155",
+    "op": "2026-12-18T20:45:10.430412+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:planten/victoria_leaf|÷|geschiedenis_reizen/montgolfier-flight-minutes|nieuw_gewone_dingen/kangoeroe-sprong",
+    "vragen": [
+      "planten/victoria_leaf",
+      "geschiedenis_reizen/montgolfier-flight-minutes",
+      "nieuw_gewone_dingen/kangoeroe-sprong"
+    ],
+    "operator": "÷",
+    "calculation": "300 ÷ 25 = 12",
+    "op": "2026-12-18T20:49:29.61307+00:00",
+    "status": "definitief"
+  },
+  {
     "sleutel": "puzzel:planten/victoria_leaf|÷|geschiedenis_reizen/montgolfier-flight-minutes|oud_30_biologie_gezondheid/oud-nr120",
     "vragen": [
       "planten/victoria_leaf",
@@ -176,7 +560,19 @@
     ],
     "operator": "÷",
     "calculation": "300 ÷ 25 = 12",
-    "op": "2026-12-18T20:39:34.486Z",
+    "op": "2026-12-18T20:49:29.636494+00:00",
+    "status": "afgekeurd"
+  },
+  {
+    "sleutel": "puzzel:verkeer_vervoer/london-underground-year|−|nieuw_techniek_ruimte/auto-geluidsbarriere|wereld_techniek/christ-weight",
+    "vragen": [
+      "verkeer_vervoer/london-underground-year",
+      "nieuw_techniek_ruimte/auto-geluidsbarriere",
+      "wereld_techniek/christ-weight"
+    ],
+    "operator": "−",
+    "calculation": "1863 − 1228 = 635",
+    "op": "2026-12-18T22:37:05.931343+00:00",
     "status": "definitief"
   }
 ]

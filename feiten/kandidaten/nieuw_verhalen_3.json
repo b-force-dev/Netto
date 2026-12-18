@@ -357,7 +357,7 @@
       "explanation_en": "Seventeen-year-old Randy Gardner stayed awake for eleven days and 25 minutes in his sleep experiment.",
       "explanation_nl": "De 17-jarige Randy Gardner bleef elf dagen en 25 minuten wakker tijdens zijn slaapexperiment.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "the then 17-year-old Gardner stayed awake for 11 days and 25 minutes (264.4 hours)",
         "bron_geopend": true,
         "plezier": 4,
@@ -399,7 +399,18 @@
           "oordeel": "twijfel",
           "tekst": "Vraag noemt 'een scholier' (onbekend). Beter: 'Hoe lang bleef iemand ooit het langst wakker?'",
           "op": "2026-12-18T22:36:37Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -497,7 +508,7 @@
       "explanation_en": "Joe Kittinger jumped from over 31 kilometres up and fell at nearly the speed of sound.",
       "explanation_nl": "Joe Kittinger sprong op ruim 31 kilometer hoogte en viel bijna zo snel als het geluid.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In the free-fall stage, he reached a top speed of 614 miles per hour (988 km/h).",
         "bron_geopend": true,
         "plezier": 4,
@@ -535,7 +546,18 @@
           "oordeel": "twijfel",
           "tekst": "Vraag noemt 'de piloot' (onbekend). Beter: 'Hoe hard viel de eerste mens die uit de stratosfeer sprong?'",
           "op": "2026-12-18T22:36:37Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -606,7 +628,7 @@
       "explanation_en": "Just off Santorini a gust snapped the tail off the pedal-powered plane.",
       "explanation_nl": "Vlak voor de kust van Santorini brak een windvlaag de staart van het trapvliegtuig af.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Kanellos Kanellopoulos (Greece) pedalled his Daedalus 88 aircraft 115.11 km (71.52 miles) from Heraklion, Crete, to the Greek island of Santorini on 23 April 1988.",
         "bron_geopend": true,
         "plezier": 4,
@@ -648,7 +670,18 @@
           "oordeel": "twijfel",
           "tekst": "Vraag noemt een losse tocht. Beter: 'Hoe ver vloog een vliegtuig ooit op spierkracht?'",
           "op": "2026-12-18T22:36:37Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -769,7 +802,7 @@
       "explanation_en": "In 1954 physician John Stapp came to a stop in 1.4 seconds to test what the body could withstand.",
       "explanation_nl": "In 1954 liet arts John Stapp zich in 1,4 seconde afremmen om te onderzoeken wat het lichaam aankan.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Stapp reached a speed of 632 mph (1,017 km/h), which exceeded the land speed record and made him the fastest man on Earth.",
         "bron_geopend": true,
         "plezier": 4,
@@ -811,7 +844,18 @@
           "oordeel": "twijfel",
           "tekst": "Vraag noemt 'een arts' (onbekend). Beter: 'Hoe hard ging de snelste raketslee met een mens erop?'",
           "op": "2026-12-18T22:36:37Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -828,7 +872,7 @@
       "explanation_en": "Antibodies from James Harrison’s blood helped doctors protect babies from a blood disorder.",
       "explanation_nl": "Met antistoffen uit het bloed van James Harrison konden artsen baby’s beschermen tegen een bloedziekte.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "known as the \"Man with the Golden Arm\" for his prolific history of donations, 1,173 times between the ages 18 to 81.",
         "bron_geopend": true,
         "plezier": 4,
@@ -866,7 +910,18 @@
           "oordeel": "afkeuren",
           "tekst": "Jan Jantje: onbekende Australische bloeddonor; de speler heeft geen aanknopingspunt.",
           "op": "2026-12-18T22:27:09Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -964,7 +1019,7 @@
       "explanation_en": "In 2021 Dario Costa flew a racing plane through a tunnel near Istanbul.",
       "explanation_nl": "In 2021 vloog Dario Costa met een racevliegtuig door een tunnel bij Istanbul.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "The longest tunnel flown through with an airplane measures 1,730 m (5675 ft 10.23 in)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1001,7 +1056,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     }
   ]

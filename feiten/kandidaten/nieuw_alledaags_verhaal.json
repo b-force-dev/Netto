@@ -214,7 +214,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -385,7 +396,7 @@
       "explanation_en": "Mary Grams lost the ring in her garden in 2004; in 2017 her daughter-in-law dug it up wrapped around a carrot.",
       "explanation_nl": "Mary Grams verloor de ring in 2004 in haar tuin; in 2017 groef haar schoondochter hem op, om een wortel gewikkeld.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "until the diamond ring showed up this week – 13 years after she lost it –wrapped tightly around a misshapen carrot",
         "bron_geopend": true,
         "plezier": 4,
@@ -423,7 +434,18 @@
           "oordeel": "afkeuren",
           "tekst": "Jan Jantje: onbekende vrouw in Canada; de speler heeft geen aanknopingspunt.",
           "op": "2026-12-18T22:27:09Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -657,7 +679,7 @@
       "explanation_en": "A woman found a poetry book 47 years overdue and paid $345.14 in fines at two cents per day.",
       "explanation_nl": "Een vrouw vond een dichtbundel die 47 jaar te laat was en betaalde 345,14 dollar boete, twee cent per dag.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The world’s largest fine for an overdue library book is $345.14 (£203.29)",
         "bron_geopend": true,
         "plezier": 4,
@@ -694,7 +716,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -711,7 +744,7 @@
       "explanation_en": "Eight guards came and went as the camera filmed the New Yorker from Friday evening until Sunday afternoon.",
       "explanation_nl": "Acht bewakers kwamen en gingen terwijl de camera de New Yorker van vrijdagavond tot zondagmiddag filmde.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "He had been trapped for forty-one hours.",
         "bron_geopend": true,
         "plezier": 4,
@@ -753,7 +786,18 @@
           "oordeel": "afkeuren",
           "tekst": "Jan Jantje: onbekende man in een lift; de speler heeft geen aanknopingspunt.",
           "op": "2026-12-18T22:27:09Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

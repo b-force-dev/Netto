@@ -303,7 +303,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The Empire State Building was structurally completed on April 11, 1931, twelve days ahead of schedule and 410 days after construction commenced.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "410 dagen staat letterlijk in de bron. Wereldberoemd gebouw, speler kan redeneren (jaren?), het getal verrast. Niet dubbel: de bouwtijd staat niet in de bank (wel hoogte, trappen, liften, bliksem).",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -333,7 +333,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -605,7 +616,7 @@
       "explanation_en": "In the legend 130 children follow the piper out of Hamelin and are never seen again; the story dates the event to 1284.",
       "explanation_nl": "In de sage volgen 130 kinderen de rattenvanger de stad uit en worden nooit meer gezien; het verhaal dateert het in 1284.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "130 children follow him out of town and into a mountain cave, after which they are never seen again.",
         "bron_geopend": true,
         "plezier": 4,
@@ -638,7 +649,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

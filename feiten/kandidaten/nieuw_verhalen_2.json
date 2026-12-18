@@ -813,7 +813,7 @@
       "explanation_en": "Seats were removed from planes during Operation Solomon to make room for more people.",
       "explanation_nl": "Voor Operatie Salomo werden stoelen uit vliegtuigen gehaald om meer mensen mee te nemen.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Non-stop flights of 35 Israeli aircraft, including Israeli Air Force C-130s and El Al Boeing 747s, transported 14,325 Ethiopian Jews to Israel in 36 hours.",
         "bron_geopend": true,
         "plezier": 4,
@@ -850,7 +850,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

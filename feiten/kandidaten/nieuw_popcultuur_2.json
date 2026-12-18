@@ -303,7 +303,7 @@
       "explanation_en": "Steven Spielberg had just 55 days on the original shooting schedule.",
       "explanation_nl": "Steven Spielberg had voor de opnamen op papier maar 55 dagen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "it did not wrap until October 6, 1974, after 159 days",
         "bron_geopend": true,
         "plezier": 4,
@@ -336,7 +336,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

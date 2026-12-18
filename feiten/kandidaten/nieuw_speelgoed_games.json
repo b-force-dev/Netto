@@ -670,7 +670,7 @@
       "explanation_en": "William Higinbotham designed the game within a few hours; with technician Robert Dvorak he built it in three weeks for a visitors’ exhibition, where people queued to play.",
       "explanation_nl": "William Higinbotham ontwierp het spel in een paar uur; samen met technicus Robert Dvorak bouwde hij het in drie weken voor een open dag, waar mensen in de rij stonden om te spelen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Tennis for Two (also known as Computer Tennis) is a 1958 sports video game designed by the American physicist William Higinbotham",
         "bron_geopend": true,
         "plezier": 4,
@@ -703,7 +703,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

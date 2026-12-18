@@ -257,7 +257,7 @@
       "explanation_en": "After more than seven hours of boxing in New Orleans in 1893, the referee declared no winner.",
       "explanation_nl": "Na ruim zeven uur boksen in New Orleans in 1893 wees de scheidsrechter geen winnaar aan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The fight lasted 110 rounds over seven hours and 19 minutes (each round lasting three minutes).",
         "bron_geopend": true,
         "plezier": 4,
@@ -290,7 +290,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -496,7 +507,7 @@
       "explanation_en": "In Richmond in 1984, Vicki Nelson and Jean Hepner spent 29 minutes playing a single point.",
       "explanation_nl": "Vicki Nelson en Jean Hepner speelden in 1984 in Richmond 29 minuten om één punt.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The longest rally in a competitive match saw the ball pass over the net 643 times. The players were Jean Hepner and Vicky Nelson during a match at Richmond, Virginia in October 1984.",
         "bron_geopend": true,
         "plezier": 4,
@@ -533,7 +544,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
