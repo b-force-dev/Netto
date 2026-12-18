@@ -1,0 +1,608 @@
+{
+  "theme": "natuur en weer",
+  "checked_on": "2026-12-18",
+  "source_note": "Gemaakt door Claude Sonnet 5.5 op 18-12-2026; gekeurd op 18-12-2026.",
+  "puzzles": [],
+  "questions": [
+    {
+      "id": "giant-kelp-growth",
+      "question_en": "How many centimetres can the seaweed giant kelp grow in a single day?",
+      "question_nl": "Hoeveel centimeter kan het zeewier reuzenkelp op één dag groeien?",
+      "answer": 60,
+      "unit": "centimeter",
+      "category": "planten",
+      "why_uncertain": "Het is een maximum dat alleen onder ideale omstandigheden wordt gehaald, dus het is moeilijk te schatten.",
+      "source_url": "https://en.wikipedia.org/wiki/Macrocystis_pyrifera",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"Individual algae may grow to more than 45 metres (150 feet) long at a rate of as much as 60 cm (2 ft) per day.\"",
+      "explanation_en": "That is two and a half centimetres every hour, so you could almost watch the seaweed grow in the underwater kelp forests off California.",
+      "explanation_nl": "Dat is twee en een halve centimeter per uur, dus je kunt het zeewier in de onderwaterbossen voor Californië bijna zien groeien.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "at a rate of as much as 60 cm (2 ft) per day",
+        "bron_geopend": true,
+        "opmerking": "Bron zegt \"as much as 60 cm\": een bovengrens onder ideale omstandigheden, geen vast gemeten getal. Ook rond getal. Wel leuk onderwerp, maar het antwoord is een maximum.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Bron zegt \"as much as 60 cm\": een bovengrens onder ideale omstandigheden, geen vast gemeten getal. Ook rond getal. Wel leuk onderwerp, maar het antwoord is een maximum.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "alaska-polar-night",
+      "question_en": "How many days in a row does the sun stay below the horizon in the northernmost town in the United States?",
+      "question_nl": "Hoeveel dagen op rij blijft de zon onder de horizon in de noordelijkste stad van de Verenigde Staten?",
+      "answer": 66,
+      "unit": "dagen",
+      "category": "weer",
+      "why_uncertain": "Het hangt af van hoe je de poolnacht telt; het gaat hier om de dagen dat de zon helemaal niet boven de horizon komt in de stad Utqiagvik.",
+      "source_url": "https://en.wikipedia.org/wiki/Utqiagvik,_Alaska",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"When the sun sets on November 18, it stays below the horizon until January 23, resulting in a polar night that lasts about 66 days.\"",
+      "explanation_en": "In Utqiagvik, the northernmost town in the United States, the sun sets on 18 November and does not come back until 23 January.",
+      "explanation_nl": "In Utqiagvik, de noordelijkste stad van de Verenigde Staten, gaat de zon op 18 november onder en komt pas op 23 januari terug.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "When the sun sets on November 18, it stays below the horizon until January 23, resulting in a polar night that lasts about 66 days.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Telt na: 18 nov t/m 23 jan is precies 66 dagen (Washington Post noemt ook 66). \"Noorden van Alaska\" was vaag (de duur hangt af van de plek); nu de noordelijkste stad van de VS, de plek waar de bron over gaat. Goed te redeneren (twee maanden), mild wauw.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How many days in a row does the sun stay below the horizon in northern Alaska?",
+          "question_nl": "Hoeveel dagen op rij blijft de zon weg in het noorden van Alaska?"
+        }
+      }
+    },
+    {
+      "id": "glaciers-melt-sea-level",
+      "question_en": "How many metres would sea level rise if all the glaciers melted?",
+      "question_nl": "Hoeveel meter zou de zeespiegel stijgen als alle gletsjers smolten?",
+      "answer": 70,
+      "unit": "meter",
+      "category": "weer",
+      "why_uncertain": "Het is een schatting van het totale ijsvolume; de volledige hoeveelheid ijs op aarde is niet precies bekend.",
+      "source_url": "https://www.usgs.gov/faqs/how-would-sea-level-change-if-glaciers-melted",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "USGS: \"There is still some uncertainty about the full volume of glaciers and ice caps on Earth, but if all of them were to melt, global sea level would rise approximately 70 meters (approximately 230 feet), flooding every coastal city on the planet.\"",
+      "explanation_en": "That is higher than a 20-storey building. It would take a very long time to melt that much ice, so this is only a thought experiment.",
+      "explanation_nl": "Dat is hoger dan een flatgebouw van twintig verdiepingen. Zoveel ijs smelt pas na heel lange tijd, dus het blijft een denkexperiment.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "global sea level would rise approximately 70 meters (approximately 230 feet)",
+        "bron_geopend": true,
+        "opmerking": "Bron zegt \"approximately 70 meters\" en noemt het zelf onzeker: ronde schatting van een denkbeeldig scenario. Afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Bron zegt \"approximately 70 meters\" en noemt het zelf onzeker: ronde schatting van een denkbeeldig scenario. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "empire-state-lightning",
+      "question_en": "How many times a year is the Empire State Building hit by lightning?",
+      "question_nl": "Hoeveel keer per jaar slaat de bliksem in het Empire State Building?",
+      "answer": 25,
+      "unit": "keer per jaar",
+      "category": "weer",
+      "why_uncertain": "Het is een gemiddelde dat per jaar sterk kan verschillen met de onweersbuien.",
+      "source_url": "https://www.nyc.gov/site/em/ready/thunderstorms.page",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "NYC Emergency Management: \"According to the National Weather Service, the Empire State Building is hit by lightning an average of 25 times per year. In one storm, it was hit eight times in 24 minutes.\"",
+      "explanation_en": "The tower acts as a giant lightning rod, and in one storm it was struck eight times in just 24 minutes.",
+      "explanation_nl": "De toren werkt als een gigantische bliksemafleider; in één onweer werd hij acht keer geraakt in slechts 24 minuten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "the Empire State Building is hit by lightning an average of 25 times per year",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (NYC Emergency Management, naar NWS) geeft exact \"an average of 25 times per year\". Beroemd gebouw, je kunt redeneren (een paar keer? elke maand?), en 25 verrast. Let op: gemiddelde, geen vast gemeten getal; de uitleg noemt dat.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "draupner-rogue-wave",
+      "question_en": "How tall was the first rogue wave ever measured?",
+      "question_nl": "Hoe hoog was de eerste monstergolf die ooit werd gemeten?",
+      "answer": 26,
+      "unit": "meter",
+      "category": "zee",
+      "why_uncertain": "Bij golven weet je niet welk deel meetelt; de Draupner-golf is 25,6 meter hoog, afgerond naar 26.",
+      "source_url": "https://en.wikipedia.org/wiki/Draupner_wave",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"The Draupner wave, also known as the New Year's wave or Draupner freak wave, was a rare rogue wave that was the first to be detected by a measuring instrument.\" Infobox: \"Height 25.6 m (84 ft)\".",
+      "explanation_en": "On New Year's Day 1995 a laser sensor on an oil platform in the North Sea measured it, proving that rogue waves are real and not just sailors' tales.",
+      "explanation_nl": "Op nieuwjaarsdag 1995 mat een lasersensor op een booreiland in de Noordzee de golf; daarmee was bewezen dat monstergolven echt bestaan en geen zeemansverhalen zijn.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The wave, determined to be 25.6 m (84 ft) in height, was recorded on 1 January 1995 at Unit E of the Draupner platform",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "25,6 m staat in de bron; afronden van decimalen naar 26 mag. Monstergolf is een bekend begrip, je kunt een schatting maken (10? 30 meter?), mild wauw. Geen 4 omdat het getal dicht bij een redelijke gok ligt.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "giant-sequoia-bark",
+      "question_en": "How thick can the bark of a giant sequoia get?",
+      "question_nl": "Hoe dik kan de schors van een mammoetboom worden?",
+      "answer": 90,
+      "unit": "centimeter",
+      "category": "bomen",
+      "why_uncertain": "De dikte verschilt per boom en per hoogte aan de stam; 90 centimeter is de maximale dikte onderaan de stam.",
+      "source_url": "https://en.wikipedia.org/wiki/Sequoiadendron_giganteum",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"Giant sequoia bark is fibrous, furrowed, and may be 90 cm (3 ft) thick at the base of the columnar trunk.\"",
+      "explanation_en": "The thick, spongy bark contains tannic acid and protects these giants against forest fires.",
+      "explanation_nl": "De dikke, sponsachtige schors bevat looizuur en beschermt deze reuzen tegen bosbranden.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "may be 90 cm (3 ft) thick at the base of the columnar trunk",
+        "bron_geopend": true,
+        "opmerking": "Bron zegt \"may be 90 cm thick\": bovengrens (\"kan worden\"), en rond getal. Afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Bron zegt \"may be 90 cm thick\": bovengrens (\"kan worden\"), en rond getal. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "dallol-average-temperature",
+      "question_en": "What is the average yearly temperature at the hottest inhabited place on Earth?",
+      "question_nl": "Wat is de gemiddelde jaartemperatuur op de heetste bewoonde plek ter wereld?",
+      "answer": 35,
+      "unit": "graden Celsius",
+      "category": "weer",
+      "why_uncertain": "De meting komt uit 1960 tot 1966 en is 34,6 graden, afgerond naar 35.",
+      "source_url": "https://en.wikipedia.org/wiki/Dallol,_Ethiopia",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"Dallol is the hottest place year-round on the planet and currently holds the record high average temperature for an inhabited location on Earth, where an average annual temperature of 34.6 °C (94.3 °F) was recorded between the years 1960 and 1966.\"",
+      "explanation_en": "Dallol lies in the Danakil Desert in Ethiopia, below sea level. It is not just hot in summer; it is hot every month of the year.",
+      "explanation_nl": "Dallol ligt in de Danakilwoestijn in Ethiopië, onder zeeniveau. Het is er niet alleen in de zomer heet, maar elke maand van het jaar.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "an average annual temperature of 34.6 °C (94.3 °F) was recorded between the years 1960 and 1966",
+        "bron_geopend": true,
+        "opmerking": "Getal klopt (34,6), maar het is één meetreeks uit 1960-1966 en het antwoord (35) ligt dicht bij een gewone gok (30-40); weinig wauw, onbekende plek. Twijfel tussen 3 en afkeuren: afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (34,6), maar het is één meetreeks uit 1960-1966 en het antwoord (35) ligt dicht bij een gewone gok (30-40); weinig wauw, onbekende plek. Twijfel tussen 3 en afkeuren: afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "clover-most-leaflets",
+      "question_en": "How many leaflets did the clover with the most leaflets ever found have?",
+      "question_nl": "Hoeveel blaadjes had de klaver met de meeste blaadjes ooit?",
+      "answer": 63,
+      "unit": "blaadjes",
+      "category": "planten",
+      "why_uncertain": "Het is een record uit 2023 dat later verbroken kan worden.",
+      "source_url": "https://en.wikipedia.org/wiki/Four-leaf_clover",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"According to Guinness World Records, the clover with the most leaflets ever found had 63 of them, and was discovered by Yoshiharu Watanabe of Nasushiobara city, Tochigi prefecture, Japan, on 2 August 2023.\"",
+      "explanation_en": "An ordinary clover has three leaflets; this white clover found in Japan had sixty-three.",
+      "explanation_nl": "Een gewone klaver heeft drie blaadjes; deze witte klaver uit Japan had er drieënzestig.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the clover with the most leaflets ever found had 63 of them, and was discovered by Yoshiharu Watanabe ... on 2 August 2023",
+        "bron_geopend": true,
+        "opmerking": "Recent Guinness-record (2023, vorige 56) dat zo weer verbroken kan worden. Ook een kleine gok zonder aanknopingspunt. Afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Recent Guinness-record (2023, vorige 56) dat zo weer verbroken kan worden. Ook een kleine gok zonder aanknopingspunt. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "verkhoyansk-temperature-range",
+      "question_en": "How many degrees apart are the lowest and highest temperatures ever recorded in one place?",
+      "question_nl": "Hoeveel graden scheelt het tussen de laagste en hoogste temperatuur ooit op één plek gemeten?",
+      "answer": 106,
+      "unit": "graden Celsius",
+      "category": "weer",
+      "why_uncertain": "Het verschil is 105,8 graden en wordt afgerond naar 106; het gaat om het grootste verschil dat betrouwbaar is gemeten, in de Siberische stad Verchojansk.",
+      "source_url": "https://en.wikipedia.org/wiki/Verkhoyansk",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"On 20 June 2020 Verkhoyansk recorded a temperature of +38.0 °C (100.4 °F), yielding a temperature range of 105.8 °C (190.4 °F) based on reliable records, making it the largest temperature range in the world.\"",
+      "explanation_en": "In the Siberian town of Verkhoyansk it has been as cold as -67.8 °C and as warm as +38.0 °C.",
+      "explanation_nl": "In de Siberische stad Verchojansk is het ooit -67,8 graden geweest en ook +38,0 graden.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "yielding a temperature range of 105.8 °C (190.4 °F) based on reliable records, making it the largest temperature range in the world",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "105,8 staat in de bron; afronden naar 106 mag. \"Koudste en warmste dag\" was onnauwkeurig (het gaat om de laagste en hoogste temperatuur ooit gemeten); zin aangepast. Wauw: meer dan 100 graden verschil op één plek, en je kunt ernaar redeneren. Record staat al lang vast (-67,8 in 1885/1892, +38,0 in 2020).",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How many degrees apart are the coldest and warmest day ever recorded in one place?",
+          "question_nl": "Hoeveel graden scheelt het tussen de koudste en warmste dag ooit op één plek?"
+        }
+      }
+    },
+    {
+      "id": "paricutin-height",
+      "question_en": "How tall did the volcano that grew out of a cornfield become?",
+      "question_nl": "Hoe hoog werd de vulkaan die uit een maïsveld opkwam?",
+      "answer": 424,
+      "unit": "meter",
+      "category": "vulkanen",
+      "why_uncertain": "De hoogte is die van de kegel in 1952, toen de vulkaan na negen jaar stopte met uitbarsten.",
+      "source_url": "https://en.wikipedia.org/wiki/Par%C3%ADcutin",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"...from the cornfield of local farmer Dionisio Pulido in 1943... By 1952, the eruption had left a 424-meter-high (1,391 ft) cone...\"",
+      "explanation_en": "The Mexican volcano Parícutin appeared in 1943 in a farmer's field and erupted for nine years.",
+      "explanation_nl": "De Mexicaanse vulkaan Parícutin verscheen in 1943 op het land van een boer en barstte negen jaar lang uit.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "By 1952, the eruption had left a 424-meter-high (1,391 ft) cone",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geeft exact 424 meter (metrisch). Sterk verhaal: een vulkaan die uit een maïsveld opkomt. Je kunt redeneren (tientallen? honderden meters?) en 424 verrast. Onbekende naam staat niet in de vraag, dus geen houvast nodig.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "tenere-tree-isolation",
+      "question_en": "How far was the lonely tree in the Sahara from the next tree?",
+      "question_nl": "Hoe ver stond de eenzame boom in de Sahara van de dichtstbijzijnde boom?",
+      "answer": 400,
+      "unit": "kilometer",
+      "category": "bomen",
+      "why_uncertain": "Bronnen noemen 400 kilometer of 250 mijl als afstand tot de dichtstbijzijnde boom.",
+      "source_url": "https://www.atlasobscura.com/places/tree-of-tenere",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Atlas Obscura: \"The Tree of Ténéré, as it came to be called, had no companions for 400 kilometers in every direction.\"",
+      "explanation_en": "The acacia known as the Tree of Ténéré was a landmark for desert caravans in Niger until a truck driver ran into it in 1973.",
+      "explanation_nl": "De acacia die bekendstond als de Boom van Ténéré was een baken voor karavanen in Niger, totdat een vrachtwagenchauffeur er in 1973 tegenaan reed.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "had no companions for 400 kilometers in every direction",
+        "bron_geopend": true,
+        "opmerking": "Rond getal (400 km) dat een omrekening is van \"250 miles\" in dezelfde bron: geen gemeten getal. Afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Rond getal (400 km) dat een omrekening is van \"250 miles\" in dezelfde bron: geen gemeten getal. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "hurricane-patricia-wind",
+      "question_en": "How fast were the winds in the strongest hurricane ever measured?",
+      "question_nl": "Hoe hard waaide het in de sterkste orkaan ooit gemeten?",
+      "answer": 345,
+      "unit": "kilometer per uur",
+      "category": "weer",
+      "why_uncertain": "Het gaat om de hoogste gemiddelde windsnelheid over één minuut, niet om een losse windstoot.",
+      "source_url": "https://en.wikipedia.org/wiki/Hurricane_Patricia",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"Highest winds 215 mph (345 km/h) (Record highest worldwide by maximum sustained wind)\"",
+      "explanation_en": "Hurricane Patricia reached that speed off the coast of Mexico in October 2015, but weakened before it reached land.",
+      "explanation_nl": "Orkaan Patricia haalde die snelheid in oktober 2015 voor de kust van Mexico, maar werd zwakker voordat hij aan land kwam.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Highest winds 215 mph (345 km/h) (Record highest worldwide by maximum sustained wind)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geeft 345 km/h metrisch (de lopende tekst zegt voor de schatting ook 346; infobox 345). Bekend onderwerp, de meeste spelers gokken 200-250, dus verrassing. Record staat sinds 2015; kan in theorie verbroken worden, maar is bijna een natuurlijke grens. Let op: schatting door vliegtuigmetingen, geen directe meting.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "silver-lake-snowfall",
+      "question_en": "How many centimetres of snow fell in the American 24-hour snowfall record?",
+      "question_nl": "Hoeveel centimeter sneeuw viel er in het Amerikaanse record voor 24 uur?",
+      "answer": 193,
+      "unit": "centimeter",
+      "category": "weer",
+      "why_uncertain": "In de bron staat 75,8 inch, oftewel 1,9253 meter; dat is afgerond naar 193 centimeter.",
+      "source_url": "https://currentresults.com/Weather-Extremes/US/snowiest-day.php",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "CurrentResults: \"A much deeper heap of snow landed in 24 hours spanning April 14 and 15, 1921 at Silver Lake in Colorado, that totalled 75.8 inches (1.9253 metres).\"",
+      "explanation_en": "That is taller than most adults. It fell at Silver Lake in the Colorado mountains on 14 and 15 April 1921.",
+      "explanation_nl": "Dat is hoger dan de meeste volwassenen. De sneeuw viel in de bergen van Colorado, bij Silver Lake, op 14 en 15 april 1921.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "A much deeper heap of snow landed in 24 hours spanning April 14 and 15, 1921 at Silver Lake in Colorado, that totalled 75.8 inches (1.9253 metres).",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geeft 1,9253 meter metrisch; 192,53 afgerond naar 193 (decimalen mogen). Bijna twee meter sneeuw in een dag is een beeld waar je een schatting bij kunt maken. Plezier 3: Amerikaans record, geen groot wauw.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "surtsey-eruption-depth",
+      "question_en": "How deep below the sea did the eruption that made a new island near Iceland begin?",
+      "question_nl": "Hoe diep onder water begon de uitbarsting die bij IJsland een nieuw eiland maakte?",
+      "answer": 130,
+      "unit": "meter",
+      "category": "vulkanen",
+      "why_uncertain": "Het is de diepte waarop de uitbarsting begon, niet de hoogte van het eiland.",
+      "source_url": "https://en.wikipedia.org/wiki/Surtsey",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"It was formed in a volcanic eruption which began 130 metres (430 feet) below sea level, and reached the surface on 14 November 1963.\"",
+      "explanation_en": "The island Surtsey rose out of the sea in 1963 and kept growing until the eruption stopped in 1967.",
+      "explanation_nl": "Het eiland Surtsey kwam in 1963 uit zee omhoog en groeide door tot de uitbarsting in 1967 stopte.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a volcanic eruption which began 130 metres (430 feet) below sea level",
+        "bron_geopend": true,
+        "opmerking": "Getal klopt, maar Surtsey is voor gewone spelers onbekend en 130 meter is niet te redeneren. Onbekend onderwerp: geen 3. Afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt, maar Surtsey is voor gewone spelers onbekend en 130 meter is niet te redeneren. Onbekend onderwerp: geen 3. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "powder-avalanche-speed",
+      "question_en": "How fast can a powder avalanche go?",
+      "question_nl": "Hoe hard kan een poederlawine gaan?",
+      "answer": 300,
+      "unit": "kilometer per uur",
+      "category": "weer",
+      "why_uncertain": "Het is een snelheid die bij grote lawines wordt gehaald; de bron zegt dat ze die snelheid kunnen overschrijden.",
+      "source_url": "https://en.wikipedia.org/wiki/Avalanche",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"They can exceed speeds of 300 km/h (190 mph), and masses of 1,000,000 tons\"",
+      "explanation_en": "A powder avalanche is a cloud of snow dust on top of a dense avalanche, and it can be faster than a high-speed train.",
+      "explanation_nl": "Een poederlawine is een wolk sneeuwstof boven op een zwaardere lawine en kan sneller gaan dan een hogesnelheidstrein.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "They can exceed speeds of 300 km/h (190 mph)",
+        "bron_geopend": true,
+        "opmerking": "\"can exceed 300 km/h\": geen vast getal maar een ondergrens, en rond getal. Afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "\"can exceed 300 km/h\": geen vast getal maar een ondergrens, en rond getal. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "krakatoa-heard-distance",
+      "question_en": "How far away could the explosion of the volcano Krakatoa be heard?",
+      "question_nl": "Hoe ver weg was de knal van de vulkaan Krakatau te horen?",
+      "answer": 4800,
+      "unit": "kilometer",
+      "category": "vulkanen",
+      "why_uncertain": "Het gaat om de verste plek waar het geluid is gehoord, en in 1883 zijn er geen precieze metingen gedaan.",
+      "source_url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"The explosion was heard 3,110 kilometres (1,930 mi) away in Perth, Western Australia, and Rodrigues near Mauritius, 4,800 kilometres (3,000 mi) away.\"",
+      "explanation_en": "The third explosion on 27 August 1883 is the loudest sound in recorded history.",
+      "explanation_nl": "De derde explosie op 27 augustus 1883 is het hardste geluid uit de geschiedenis.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Rodrigues near Mauritius, 4,800 kilometres (3,000 mi) away",
+        "bron_geopend": true,
+        "opmerking": "Dubbel met nieuw_verhalen_2/krakatau-knal (4800 km, goedgekeurd). Afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Dubbel met nieuw_verhalen_2/krakatau-knal (4800 km, goedgekeurd). Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "four-leaf-clover-frequency",
+      "question_en": "How many ordinary three-leaf clovers are there for every four-leaf clover?",
+      "question_nl": "Op hoeveel gewone klavers met drie blaadjes groeit één klavertje vier?",
+      "answer": 5076,
+      "unit": "klavers",
+      "category": "planten",
+      "why_uncertain": "Het is de uitkomst van één onderzoek; vaak wordt 10.000 genoemd.",
+      "source_url": "https://en.wikipedia.org/wiki/Four-leaf_clover",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"A 2017 survey of approximately 5.7 million clovers in six European countries found the frequency of 4-leaf clovers to be around 5000 to 1 (one 4-leaf clover for every 5076 normal 3-leaf clovers), almost twice the commonly stated probability of 10,000 to 1.\"",
+      "explanation_en": "Researchers counted millions of clovers and found that a four-leaf clover is twice as common as people used to think.",
+      "explanation_nl": "Onderzoekers telden miljoenen klavers en ontdekten dat een klavertje vier twee keer zo vaak voorkomt als men dacht.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "one 4-leaf clover for every 5076 normal 3-leaf clovers",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Exact getal uit een Europees onderzoek van 2017 (5,7 miljoen klavers); de bron zegt ook \"around 5000 to 1\". Heel bekend ding en de verrassing is dat het de helft is van het bekende 10.000. Let op: uitkomst van één onderzoek; de uitleg noemt dat.",
+        "gekeurd_op": "2026-12-18"
+      }
+    },
+    {
+      "id": "amazon-tree-species",
+      "question_en": "How many species of trees grow in the Amazon rainforest?",
+      "question_nl": "Hoeveel soorten bomen groeien er in het Amazonewoud?",
+      "answer": 16000,
+      "unit": "soorten",
+      "category": "bomen",
+      "why_uncertain": "Het is een schatting, want het regenwoud is te groot om alles te tellen.",
+      "source_url": "https://en.wikipedia.org/wiki/Amazon_rainforest",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"...the largest and most biodiverse tract of tropical rainforest in the world, with an estimated 390 billion individual trees in about 16,000 species.\"",
+      "explanation_en": "The Amazon holds an estimated 390 billion trees, and they belong to about 16,000 different species.",
+      "explanation_nl": "In het Amazonewoud staan naar schatting 390 miljard bomen, en die horen bij zo'n 16.000 verschillende soorten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "an estimated 390 billion individual trees in about 16,000 species",
+        "bron_geopend": true,
+        "opmerking": "Rond geschat getal (\"about 16,000\", \"estimated\"). Aantal soorten is niet te redeneren. Afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Rond geschat getal (\"about 16,000\", \"estimated\"). Aantal soorten is niet te redeneren. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "date-palm-seed-age",
+      "question_en": "How many years old was the date seed that was grown into a palm tree again?",
+      "question_nl": "Hoeveel jaar oud was het dadelzaad dat weer tot een palm uitgroeide?",
+      "answer": 2000,
+      "unit": "jaar",
+      "category": "bomen",
+      "why_uncertain": "De leeftijd komt uit koolstofdatering, die een marge heeft, en staat in de bron afgerond op 2000 jaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Judean_date_palm",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"In 2005, a team of Israeli scientists sprouted a preserved 2,000-year-old seed, the oldest seed germinated with human-assistance. The palm, a male, was named Methuselah\"",
+      "explanation_en": "The seed was found at King Herod's fortress Masada in Israel, and the palm that grew from it was named Methuselah.",
+      "explanation_nl": "Het zaad werd gevonden in de vesting Masada van koning Herodes in Israël, en de palm die eruit groeide kreeg de naam Methusalem.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "sprouted a preserved 2,000-year-old seed",
+        "bron_geopend": true,
+        "opmerking": "Rond getal (2.000) en koolstofdatering met marge. Afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Rond getal (2.000) en koolstofdatering met marge. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "lotus-seed-age",
+      "question_en": "How many years old was the lotus seed that could still sprout?",
+      "question_nl": "Hoeveel jaar oud was het lotuszaad dat nog kon ontkiemen?",
+      "answer": 1300,
+      "unit": "jaar",
+      "category": "planten",
+      "why_uncertain": "De leeftijd is geschat met koolstofdatering en heeft een marge van 270 jaar.",
+      "source_url": "https://en.wikipedia.org/wiki/Nelumbo_nucifera",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"the oldest recorded lotus germination being from seeds 1,300 years old recovered from a dry lakebed in northeastern China.\"",
+      "explanation_en": "That is one reason why the Chinese see the lotus as a symbol of long life.",
+      "explanation_nl": "Dat is een van de redenen waarom de Chinezen de lotus als een symbool van een lang leven zien.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "the oldest recorded lotus germination being from seeds 1,300 years old",
+        "bron_geopend": true,
+        "opmerking": "Geschatte leeftijd (1.300 ± 270 jaar), rond getal, en een record dat verbroken kan worden. Afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Geschatte leeftijd (1.300 ± 270 jaar), rond getal, en een record dat verbroken kan worden. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "washington-cherry-trees",
+      "question_en": "How many cherry trees did Washington receive from Japan in 1912?",
+      "question_nl": "Hoeveel kersenbomen kreeg Washington in 1912 cadeau van Japan?",
+      "answer": 3020,
+      "unit": "bomen",
+      "category": "bomen",
+      "why_uncertain": "Er was eerder al een kleinere gift die niet gezond aankwam; het gaat om de tweede lading van 1912.",
+      "source_url": "https://en.wikipedia.org/wiki/National_Cherry_Blossom_Festival",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"On February 14, 1912, 3020 cherry trees of twelve cultivars were shipped on board the Awa Maru and arrived in D.C. via rail car from Seattle on March 26.\"",
+      "explanation_en": "The gift is still celebrated every spring at the National Cherry Blossom Festival in Washington.",
+      "explanation_nl": "Het cadeau wordt nog elke lente gevierd tijdens het National Cherry Blossom Festival in Washington.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "On February 14, 1912, 3020 cherry trees of twelve cultivars were shipped on board the Awa Maru",
+        "bron_geopend": true,
+        "opmerking": "Getal klopt (3020), maar het is een aantal uit een cadeau-verhaal zonder wauw en zonder houvast om te schatten. Twijfel tussen 3 en afkeuren: afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Getal klopt (3020), maar het is een aantal uit een cadeau-verhaal zonder wauw en zonder houvast om te schatten. Twijfel tussen 3 en afkeuren: afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "hurricane-harvey-rain",
+      "question_en": "How many millimetres of rain fell at the wettest spot during Hurricane Harvey?",
+      "question_nl": "Hoeveel millimeter regen viel er op de natste plek tijdens orkaan Harvey?",
+      "answer": 1539,
+      "unit": "millimeter",
+      "category": "weer",
+      "why_uncertain": "Het is de hoogste hoeveelheid die op één plek is gemeten, niet het gemiddelde van het hele gebied.",
+      "source_url": "https://en.wikipedia.org/wiki/Hurricane_Harvey",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"With peak accumulations of 60.58 in (1,539 mm) in Nederland, Texas, Harvey was the wettest tropical cyclone on record in the United States.\"",
+      "explanation_en": "It rained that much in about four days in Nederland, a town in Texas.",
+      "explanation_nl": "Dat viel in ongeveer vier dagen in Nederland, een plaatsje in Texas.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "With peak accumulations of 60.58 in (1,539 mm) in Nederland, Texas, Harvey was the wettest tropical cyclone on record in the United States.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron geeft 1.539 mm metrisch. \"Op één plek\" was vaag; nu \"op de natste plek\". Bijna anderhalve meter regen in een paar dagen; je kunt ernaar redeneren en het verrast. Wettest in de VS, record kan in theorie verbroken worden, maar staat sinds 2017.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How many millimetres of rain fell in one place during Hurricane Harvey?",
+          "question_nl": "Hoeveel millimeter regen viel er op één plek tijdens orkaan Harvey?"
+        }
+      }
+    },
+    {
+      "id": "thames-last-frost-fair",
+      "question_en": "In which year was the last frost fair held on the frozen Thames in London?",
+      "question_nl": "In welk jaar was de laatste ijsmarkt op de bevroren Theems in Londen?",
+      "answer": 1814,
+      "unit": "jaar",
+      "category": "weer",
+      "why_uncertain": "Er zijn meerdere ijsmarkten geweest; het gaat om de laatste.",
+      "source_url": "https://en.wikipedia.org/wiki/Frost_fair",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"Frost fair, 1814 (last frost fair)\" en \"The frost fair of 1814 began on 1 February, and lasted four days, between Blackfriars Bridge and London Bridge. An elephant was led across the river below Blackfriars.\"",
+      "explanation_en": "Even an elephant was led across the ice during that last fair.",
+      "explanation_nl": "Tijdens die laatste ijsmarkt werd er zelfs een olifant over het ijs geleid.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Frost fair, 1814 (last frost fair)",
+        "bron_geopend": true,
+        "opmerking": "Jaartal verrast niet en de bank heeft al veel \"in welk jaar\"-vragen. Zonder de olifant in de vraag is er geen haak. Twijfel tussen 3 en afkeuren: afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "Jaartal verrast niet en de bank heeft al veel \"in welk jaar\"-vragen. Zonder de olifant in de vraag is er geen haak. Twijfel tussen 3 en afkeuren: afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    },
+    {
+      "id": "year-without-a-summer",
+      "question_en": "In which year was the 'Year Without a Summer'?",
+      "question_nl": "In welk jaar was het 'jaar zonder zomer'?",
+      "answer": 1816,
+      "unit": "jaar",
+      "category": "weer",
+      "why_uncertain": "Het jaar is bekend, maar weinig mensen weten het uit hun hoofd.",
+      "source_url": "https://en.wikipedia.org/wiki/Year_Without_a_Summer",
+      "checked_on": "2026-12-18",
+      "evidence_nl": "Wikipedia: \"The year 1816 is known as the Year Without a Summer because of severe climate abnormalities that caused average global temperatures to decrease by 0.4–0.7 °C (0.7–1 °F).\"",
+      "explanation_en": "The cold was caused by the eruption of the volcano Tambora in Indonesia a year earlier, which led to crop failures across the world.",
+      "explanation_nl": "De kou kwam door de uitbarsting van de vulkaan Tambora in Indonesië een jaar eerder, waardoor overal ter wereld oogsten mislukten.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The year 1816 is known as the Year Without a Summer",
+        "bron_geopend": true,
+        "opmerking": "De naam geeft het onderwerp weg en het jaartal is puur kennis: geen schatting mogelijk, weinig verrassing. Afkeuren.",
+        "gekeurd_op": "2026-12-18",
+        "claude_mening": {
+          "oordeel": "afkeuren",
+          "tekst": "De naam geeft het onderwerp weg en het jaartal is puur kennis: geen schatting mogelijk, weinig verrassing. Afkeuren.",
+          "op": "2026-12-18T21:20:41Z"
+        }
+      }
+    }
+  ]
+}
