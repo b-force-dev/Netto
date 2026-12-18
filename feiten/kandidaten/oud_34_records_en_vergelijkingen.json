@@ -530,7 +530,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "2.5 metres",
         "bron_geopend": true,
         "plezier": 5,
@@ -550,10 +550,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "Het dier bij de rasnaam benoemd en de eenheid geschrapt.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Zorba was 2,5 meter lang, oftewel 250 centimeter. (Wikipedia)",
       "explanation_en": "Zorba measured 2.5 metres, or 250 centimetres. (Wikipedia)",

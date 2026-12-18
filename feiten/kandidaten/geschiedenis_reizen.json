@@ -482,7 +482,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'At a Moscow–Vladivostok track length of 9,289 kilometers (5,772 miles), it spans a record eight time zones.'",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "At a Moscow–Vladivostok track length of 9,289 kilometers (5,772 miles), it spans a record eight time zones; voetnoot: Moscow is at UTC+3, Vladivostok is at UTC+10; therefore the line passes through 8 time zones",
         "bron_geopend": true,
         "plezier": 4,
@@ -495,10 +495,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 2,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "Across how many time zones does the Trans-Siberian Railway run between Moscow and Vladivostok?",
@@ -1110,7 +1112,7 @@
       "explanation_en": "The flight lasted 33 hours and 30 minutes, which is 2,010 minutes.",
       "explanation_nl": "De vlucht duurde 33 uur en 30 minuten, dat is 2.010 minuten.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "landed 33 hours, 30 minutes later at Aéroport Le Bourget in Paris",
         "bron_geopend": true,
         "plezier": 4,
@@ -1123,10 +1125,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Vreemde eenheid voor dit getal.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vreemde eenheid voor dit getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many minutes did Charles Lindbergh's non-stop flight from New York to Paris in 1927 last?",
@@ -1497,7 +1501,7 @@
       "explanation_en": "The length includes the 2,475 km border with Alaska and the water boundaries; the land border with the lower 48 states is 6,416 km.",
       "explanation_nl": "De lengte omvat de 2.475 km grens met Alaska en de grenzen over water; de landgrens met de 48 aaneengesloten staten is 6.416 km.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The boundary (including boundaries on the Pacific coast, Great Lakes, and Atlantic coasts) is 8,891 kilometers (5,525 mi) long",
         "bron_geopend": true,
         "plezier": 4,
@@ -1511,10 +1515,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Atlas- of schoolboekfeit zonder verrassing.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang is de grens tussen Canada en de Verenigde Staten, in kilometer?",
@@ -2066,7 +2072,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The peak year for immigration at Ellis Island was 1907, with 1,004,756 immigrants processed'.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The peak year for immigration at Ellis Island was 1907, with 1,004,756 immigrants processed",
         "bron_geopend": true,
         "plezier": 4,
@@ -2080,10 +2086,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De functie van Ellis Island verduidelijkt.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel immigranten werden er in 1907, het topjaar, op Ellis Island afgehandeld?",
@@ -2155,7 +2163,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'by the end of the exhibition there had been 1,896,987 visitors.'",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "by the end of the exhibition there had been 1,896,987 visitors",
         "bron_geopend": true,
         "plezier": 4,
@@ -2168,10 +2176,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     }
   ],

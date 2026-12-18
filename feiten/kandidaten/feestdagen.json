@@ -293,7 +293,7 @@
       "explanation_en": "The first ball was made of wood and iron, 1.5 metres wide and lit by a hundred light bulbs.",
       "explanation_nl": "De eerste bal was van hout en ijzer, 1,5 meter breed en verlicht door honderd gloeilampen.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "First held on December 31, 1907, to welcome 1908, the ball drop has been held annually since.",
         "bron_geopend": true,
         "plezier": 4,
@@ -307,10 +307,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "Het oudejaarsritueel in beide talen omschreven.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "In welk jaar vond de eerste ball drop op Times Square plaats?",
@@ -573,7 +575,7 @@
       "explanation_en": "The melody comes from 'Good Morning to All' by the Hill sisters; a US court only declared the song public domain in 2016.",
       "explanation_nl": "De melodie komt van 'Good Morning to All' van de zusjes Hill; pas in 2016 verklaarde een Amerikaanse rechtbank het liedje publiek domein.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The combination of melody and lyrics in Happy Birthday to You first appeared in print in 1912.",
         "bron_geopend": true,
         "plezier": 4,
@@ -586,10 +588,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {

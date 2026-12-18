@@ -107,7 +107,7 @@
       "explanation_nl": "De CN Tower in Toronto is 553,3 meter hoog. (Wikipedia)",
       "explanation_en": "Toronto's CN Tower stands 553.3 metres tall. (Wikipedia)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "553.3-metre-high",
         "bron_geopend": true,
         "plezier": 3,
@@ -121,10 +121,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -704,7 +706,7 @@
       "explanation_nl": "Het beeld zelf is 30 meter hoog en de sokkel acht meter. (Wikipedia)",
       "explanation_en": "The statue is 30 metres tall and its pedestal eight metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "30 metres (98 ft) high",
         "bron_geopend": true,
         "plezier": 4,
@@ -723,10 +725,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is het Christusbeeld in Rio de Janeiro zonder sokkel?",

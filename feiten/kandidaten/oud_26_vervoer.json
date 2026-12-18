@@ -837,7 +837,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "35,000 kilometres",
         "bron_geopend": true,
         "plezier": 4,
@@ -857,10 +857,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Te Nederlands onderwerp voor een internationaal spel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te Nederlands onderwerp voor een internationaal spel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Het netwerk beslaat zo’n 35.000 km aan fietspaden. (en.wikipedia.org)",
       "explanation_en": "The network includes about 35,000 km of cycle paths. (en.wikipedia.org)",

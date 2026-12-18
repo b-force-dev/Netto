@@ -457,7 +457,7 @@
       "explanation_nl": "De Utrechtse Domtoren is 112,32 meter hoog. (Wikipedia)",
       "explanation_en": "Utrecht's Dom Tower stands 112.32 metres tall. (Wikipedia)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "112,32 meter hoge Domtoren",
         "bron_geopend": true,
         "plezier": 3,
@@ -472,10 +472,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Te Nederlands onderwerp voor een internationaal spel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te Nederlands onderwerp voor een internationaal spel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -924,7 +926,7 @@
       "explanation_nl": "De totale lengte tussen de landhoofden is 2.737 meter. (Wikipedia)",
       "explanation_en": "The bridge measures 2,737 metres between abutments. (Wikipedia)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "8,981 feet (2,737 m)",
         "bron_geopend": true,
         "plezier": 4,
@@ -939,10 +941,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter lang is de Golden Gate Bridge?",
@@ -976,7 +980,7 @@
       "explanation_nl": "De hele toren weegt 10.100 ton, inclusief het metalen geraamte. (toureiffel.paris)",
       "explanation_en": "The entire tower weighs 10,100 tonnes including its metal frame. (toureiffel.paris)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "Total weight 10,100 tons",
         "bron_geopend": true,
         "plezier": 4,
@@ -995,10 +999,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel ton weegt de Eiffeltoren in totaal?",
@@ -1027,7 +1033,7 @@
       "explanation_nl": "De trap van de begane grond tot de 160e verdieping telt 2.909 treden. (Wikipedia)",
       "explanation_en": "There are 2,909 steps from ground level to the 160th floor. (Wikipedia)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "2,909 stairs from the ground floor to the 160th floor",
         "bron_geopend": true,
         "plezier": 3,
@@ -1045,10 +1051,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {

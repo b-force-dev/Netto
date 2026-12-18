@@ -300,7 +300,7 @@
       "explanation_en": "The tunnel connects France and Italy under Mont Blanc.",
       "explanation_nl": "De tunnel verbindt Frankrijk en Italië onder de Mont Blanc.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The tunnel is 11.611 km (7.215 mi) in length, 8.6 m (28 ft) in width, and 4.35 m (14.3 ft) in height.",
         "bron_geopend": true,
         "plezier": 3,
@@ -314,10 +314,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter lang is de Mont Blanctunnel?",
@@ -847,7 +849,7 @@
       "explanation_en": "It is the tallest structure in Germany.",
       "explanation_nl": "Het is de hoogste constructie van Duitsland.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "With a height of 368 metres (1,207 ft) (including antenna) it is the tallest structure in Germany, and the third-tallest structure in the European Union.",
         "bron_geopend": true,
         "plezier": 3,
@@ -861,10 +863,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De Duitse naam verduidelijkt en de eenheid weggelaten.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is de Fernsehturm in Berlijn?",
@@ -886,7 +890,7 @@
       "explanation_en": "The dam is 196 m high.",
       "explanation_nl": "De dam is 196 meter hoog.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Length 7,919 m (25,981 ft)",
         "bron_geopend": true,
         "plezier": 3,
@@ -900,10 +904,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter lang is de Itaipudam op de grens van Brazilië en Paraguay?",

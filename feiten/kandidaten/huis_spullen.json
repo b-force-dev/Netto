@@ -362,7 +362,7 @@
     "checked_on": "2026-12-12",
     "source_note": "IEEE Spectrum: 'a 110-volt countertop model, sold for $495'; opened directly.",
     "keuring": {
-      "oordeel": "afgekeurd",
+      "oordeel": "goedgekeurd",
       "brongetal": "$495",
       "bron_geopend": true,
       "plezier": 4,
@@ -376,10 +376,12 @@
       },
       "plezier_voor_spelers": 4,
       "aanpassing": "Verduidelijkt dat het om de eerste thuismagnetron van Amana gaat.",
-      "oordeel_voor_opruimen": "goedgekeurd",
-      "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-      "opgeruimd_op": "2026-12-18",
-      "opgeruimd_door": "Claude"
+      "claude_mening": {
+        "eens": false,
+        "oordeel": "afkeuren",
+        "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+        "op": "2026-12-18T07:52:02Z"
+      }
     },
     "vorige_vraag": {
       "nl": "Wat kostte de Amana Radarange, de eerste huismagnetron, in 1967?",

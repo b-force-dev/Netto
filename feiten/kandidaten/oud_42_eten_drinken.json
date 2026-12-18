@@ -22,7 +22,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "300 calories in a McDonald’s Cheeseburger",
         "bron_geopend": true,
         "plezier": 3,
@@ -38,10 +38,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "McDonald’s VS vermeldt 300 kcal per cheeseburger. (Bron: mcdonalds.com.)",
       "explanation_en": "McDonald’s lists 300 kcal per US cheeseburger. (Source: mcdonalds.com.)",

@@ -472,7 +472,7 @@
       "explanation_en": "It was an Atago pear, a variety known for its large size in Japan.",
       "explanation_nl": "Het was een Atago-peer, een vari?teit die in Japan bekendstaat om zijn grote formaat.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The heaviest pear was 2.948 kg (6 lb 8 oz) and was grown by JA Aichi Toyota Nashi Bukai (Japan) and presented at the JA Aichi Toyota main office in Toyota, Aichi, Japan on 11 November 2011.",
         "bron_geopend": true,
         "plezier": 4,
@@ -486,10 +486,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram woog de zwaarste peer ooit gemeten?",
@@ -516,7 +518,7 @@
       "explanation_en": "The recipe included 750 litres of coffee.",
       "explanation_nl": "Voor het recept was 750 liter koffie nodig.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The largest tiramisu is 3,015 kg (6,646 lb) and was prepared by Associazione Cons.erva, in collaboration with Despar, Latte Blanc, Caffè Toto and Uova Pascolo in Gemona del Friuli, Italy, on 25 May 2015.",
         "bron_geopend": true,
         "plezier": 5,
@@ -530,10 +532,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilogram woog de grootste tiramisu ooit?",
@@ -616,7 +620,7 @@
       "explanation_en": "The name combines Tobler with torrone, the Italian term for honey-almond nougat.",
       "explanation_nl": "De naam combineert Tobler met torrone, de Italiaanse term voor honing-amandelnougat.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "1908 — THEODOR TOBLER UND EMIL BAUMANN ERFINDEN DIE TOBLERONE",
         "bron_geopend": true,
         "plezier": 4,
@@ -629,10 +633,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 2,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -649,7 +655,7 @@
       "explanation_en": "The flavours include apple, pineapple and raspberry.",
       "explanation_nl": "De smaken zijn onder meer appel, ananas en framboos.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Unseren Klassiker die HARIBO Goldbären gibt es in sechs verschiedenen Geschmacksrichtungen: Himbeere (dunkelrot), Erdbeere (hellrot), Orange (orange), Zitrone (gelb), Ananas (weiß) und Apfel (grün).",
         "bron_geopend": true,
         "plezier": 4,
@@ -662,10 +668,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Te bekend of te klein getal, weinig te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {

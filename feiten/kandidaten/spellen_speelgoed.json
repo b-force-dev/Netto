@@ -54,7 +54,7 @@
       "explanation_en": "The board has 15 by 15 squares, so the total is 225.",
       "explanation_nl": "Het bord heeft 15 bij 15 squares, dus het totaal is 225.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Scrabble is played on a 15x15 board, containing 225 squares.",
         "bron_geopend": true,
         "plezier": 4,
@@ -67,10 +67,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 2,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many squares are on a standard Scrabble board?",
@@ -378,7 +380,7 @@
       "explanation_en": "The Jenga tower starts with 18 layers of three blocks each.",
       "explanation_nl": "De Jenga-toren begint met 18 lagen van drie blokken elk.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "To begin the game, the blocks are stacked into a solid rectangular tower of 18 layers, with three blocks per layer.",
         "bron_geopend": true,
         "plezier": 4,
@@ -391,10 +393,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many layers does the Jenga tower have at the start?",

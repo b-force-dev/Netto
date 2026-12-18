@@ -146,7 +146,7 @@
       "explanation_en": "Stefano Clerici's collection of 24,776 different sugar packets was recognised as the world's largest.",
       "explanation_nl": "De collectie van Stefano Clerici, 24.776 verschillende suikerzakjes, werd erkend als de grootste ter wereld.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "As of 13 September, the astonishing 24,776 items he owns were recognized as the world’s largest collection of sugar packets",
         "bron_geopend": true,
         "plezier": 4,
@@ -160,10 +160,12 @@
         },
         "plezier_voor_spelers": 5,
         "aanpassing": "De naam van de verzamelaar weggelaten.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel suikerzakjes telt de wereldrecordverzameling van Stefano Clerici?",

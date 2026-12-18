@@ -25,7 +25,7 @@
       "explanation_nl": "De dertien strepen staan voor de oorspronkelijke kolonies. (Wikipedia)",
       "explanation_en": "The thirteen stripes represent the original colonies. (Wikipedia)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "dertien strepen",
         "bron_geopend": true,
         "plezier": 3,
@@ -39,10 +39,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Te bekend of te klein getal, weinig te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -1031,7 +1033,7 @@
       "explanation_nl": "De Grand Canyon is 446 km lang. (Wikipedia)",
       "explanation_en": "The Grand Canyon is 446 km long. (Wikipedia)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "446 km",
         "bron_geopend": true,
         "plezier": 4,
@@ -1050,10 +1052,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer lang is de Grand Canyon?",

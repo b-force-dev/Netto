@@ -56,7 +56,7 @@
       "explanation_en": "That is an average of 2.96 goals per match.",
       "explanation_nl": "Dat is gemiddeld 2,96 doelpunten per wedstrijd.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "There were 308 goals scored in 104 matches, for an average of 2.96 goals per match.",
         "bron_geopend": true,
         "plezier": 3,
@@ -69,10 +69,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Losse sportstatistiek.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -578,7 +580,7 @@
       "explanation_en": "5 hours and 29 minutes is 329 minutes. It was the longest French Open final ever.",
       "explanation_nl": "5 uur en 29 minuten is 329 minuten. Het was de langste finale ooit op Roland Garros.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "After 5 hours and 29 minutes of play, Alcaraz defeated Sinner 4–6, 6–7(4–7), 6–4, 7–6(7–3), 7–6(10–2). It was the longest French Open final in history",
         "bron_geopend": true,
         "plezier": 4,
@@ -592,10 +594,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Losse sportstatistiek.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel minuten duurde de finale van het enkelspel voor mannen op Roland Garros 2025?",
@@ -617,7 +621,7 @@
       "explanation_en": "It was a Guinness World Record for the largest number of finishers in a marathon.",
       "explanation_nl": "Het was een Guinness-wereldrecord voor de meeste finishers bij een marathon.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "the 2025 TCS London Marathon has broken the record title for the Largest number of finishers in a marathon with a total of 56,640, beating 55,646 set by the TCS New York City marathon in November 2024.",
         "bron_geopend": true,
         "plezier": 3,
@@ -630,10 +634,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 5,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Losse sportstatistiek.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Losse sportstatistiek.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {

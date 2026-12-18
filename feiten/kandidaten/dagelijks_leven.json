@@ -297,7 +297,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (tabel Euro banknotes): \"140 × 77 mm\" voor het biljet van 50 euro. Besluit 2013/211/EU noemt dezelfde maten (via zoekresultaat).",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "140 × 77 mm",
         "bron_geopend": true,
         "plezier": 3,
@@ -311,10 +311,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_en": "The note is 140 mm long and 77 mm wide.",
       "explanation_nl": "Het biljet is 140 mm lang en 77 mm breed.",
@@ -368,7 +370,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"This page is in the ID-3 size of 125 × 88 mm\" (het paspoortformaat volgens de ICAO-norm).",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "This page is in the ID-3 size of 125 × 88 mm",
         "bron_geopend": true,
         "plezier": 3,
@@ -382,10 +384,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_en": "The booklet is 125 mm by 88 mm.",
       "explanation_nl": "Het boekje is 125 bij 88 mm.",

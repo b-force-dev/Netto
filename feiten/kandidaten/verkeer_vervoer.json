@@ -262,7 +262,7 @@
       "explanation_en": "The decks ran from the Boat Deck at the top to the Tank Top at the bottom.",
       "explanation_nl": "De dekken liepen van het dek bovenaan tot de Tank Top onderaan.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Number of decks 10",
         "bron_geopend": true,
         "plezier": 4,
@@ -275,10 +275,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -383,7 +385,7 @@
       "explanation_en": "The octagonal shape was chosen so drivers can recognise a stop sign by silhouette alone.",
       "explanation_nl": "De achthoekige vorm is gekozen zodat bestuurders een stopbord aan de contour herkennen.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The unique eight-sided shape of the sign allows drivers facing the back of the sign to identify that oncoming drivers have a stop sign and prevent confusion with other traffic signs.",
         "bron_geopend": true,
         "plezier": 4,
@@ -396,10 +398,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 2,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Te bekend of te klein getal, weinig te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -595,7 +599,7 @@
       "explanation_en": "The first production Model T was built on 12 August 1908.",
       "explanation_nl": "De eerste productie-Model T werd gebouwd op 12 augustus 1908.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "When Ford Motor Company introduced its new Model T automobile in 1908, the car was the culmination of Henry Ford's quest to develop an inexpensive, efficient, and reliable vehicle.",
         "bron_geopend": true,
         "plezier": 4,
@@ -608,10 +612,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -657,7 +663,7 @@
       "explanation_en": "The Trans-Canada Highway passes through all ten Canadian provinces.",
       "explanation_nl": "De Trans-Canada Highway loopt door alle tien Canadese provincies.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The road extends west-east between the Pacific and Atlantic coasts across the breadth of the country for 4,860 miles (7,821 km), between Victoria (Vancouver Island, British Columbia) and St. John's (Newfoundland, Newfoundland and Labrador).",
         "bron_geopend": true,
         "plezier": 4,
@@ -671,10 +677,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Atlas- of schoolboekfeit zonder verrassing.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang is de Trans-Canada Highway van kust tot kust, in kilometer?",
@@ -696,7 +704,7 @@
       "explanation_en": "The first journey ran from Paris to Vienna.",
       "explanation_nl": "De eerste reis liep van Parijs naar Wenen.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "infobox: first = 4 June 1883; tekst: created in 1883",
         "bron_geopend": true,
         "plezier": 4,
@@ -710,10 +718,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De Orient Express als trein aangeduid.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "In welk jaar reed de Orient Express zijn eerste dienst?",

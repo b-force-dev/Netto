@@ -17,7 +17,7 @@
       "explanation_en": "NBC cancelled the show after three seasons, but reruns turned it into a cult classic and the start of a huge franchise.",
       "explanation_nl": "NBC zette de serie na drie seizoenen stop, maar herhalingen maakten er een cultserie van en het begin van een enorme franchise.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "the network canceled it after three seasons and 79 episodes",
         "bron_geopend": true,
         "plezier": 3,
@@ -30,10 +30,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Te bekend of te klein getal, weinig te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -212,7 +214,7 @@
       "explanation_en": "A first edition had been planned for 1939, but it was cancelled when the Second World War broke out.",
       "explanation_nl": "Eerst was een editie voor 1939 gepland, maar die ging niet door toen de Tweede Wereldoorlog uitbrak.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "It was not until 1946, with post-war France in a benighted state, that the International Film Festival, initially launched nine years earlier by Philippe Erlanger, finally took place for the first time, beginning on 20 September",
         "bron_geopend": true,
         "plezier": 4,
@@ -225,10 +227,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -340,7 +344,7 @@
       "explanation_en": "The 1993 Spielberg film tells how Oskar Schindler saved mostly Polish-Jewish refugees from the Holocaust by employing them in his factories.",
       "explanation_nl": "De Spielberg-film uit 1993 vertelt hoe Oskar Schindler vooral Poolse Joodse vluchtelingen redde door hen in zijn fabrieken te werk te stellen.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Running time 195 minutes",
         "bron_geopend": true,
         "plezier": 3,
@@ -354,10 +358,12 @@
         },
         "plezier_voor_spelers": 2,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel minuten duurt de film Schindler's List?",
@@ -379,7 +385,7 @@
       "explanation_en": "No Time to Die was the twenty-fifth Eon film and Daniel Craig's fifth and final Bond film.",
       "explanation_nl": "No Time to Die was de vijfentwintigste Eon-film en Daniel Craigs vijfde en laatste Bond-film.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The Eon series currently has twenty-five films, with the most recent, No Time to Die, released in September 2021",
         "bron_geopend": true,
         "plezier": 4,
@@ -393,10 +399,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "Eon als filmstudio benoemd en de einddatum verduidelijkt.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Het getal veroudert.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal veroudert.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel Eon-James Bond-films waren er in 2021 verschenen?",
@@ -418,7 +426,7 @@
       "explanation_en": "Elemental, released in June 2023, was Pixar's twenty-seventh feature film; the next one followed in 2024.",
       "explanation_nl": "Elemental, uitgebracht in juni 2023, was de zevenentwintigste Pixar-speelfilm; de volgende kwam in 2024.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "27 Elemental June 16, 2023",
         "bron_geopend": true,
         "plezier": 4,
@@ -432,10 +440,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "Het ontbrekende Engelse lidwoord toegevoegd.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Het getal veroudert.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal veroudert.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel Pixar-speelfilms waren er eind 2023 verschenen?",
@@ -457,7 +467,7 @@
       "explanation_en": "The Wise Little Hen was part of Disney's Silly Symphonies series, and Donald danced to The Sailor's Hornpipe in his debut.",
       "explanation_nl": "The Wise Little Hen hoorde bij Disneys Silly Symphonies-reeks, en Donald danste daarin op The Sailor's Hornpipe bij zijn debuut.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Donald Duck's first film appearance was in the 1934 cartoon The Wise Little Hen",
         "bron_geopend": true,
         "plezier": 4,
@@ -470,10 +480,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -552,7 +564,7 @@
       "explanation_en": "That first story, Tintin in the Land of the Soviets, first appeared in the weekly supplement Le Petit Vingtième from January 1929.",
       "explanation_nl": "Dat eerste verhaal, Kuifje in het land van de Sovjets, verscheen eerst vanaf januari 1929 in het weekblad Le Petit Vingtième.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "was serialised weekly from January 1929 to May 1930 before being published in a collected volume by ?ditions du Petit Vingti?me in 1930",
         "bron_geopend": true,
         "plezier": 4,
@@ -565,10 +577,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -649,7 +663,7 @@
       "explanation_en": "The first episode, An Unearthly Child, was overshadowed by news of the assassination of US President John F. Kennedy and was repeated a week later.",
       "explanation_nl": "De eerste aflevering, An Unearthly Child, werd overschaduwd door het nieuws over de moord op de Amerikaanse president John F. Kennedy en een week later herhaald.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Doctor Who is a British science fiction television series first broadcast by the BBC in 1963",
         "bron_geopend": true,
         "plezier": 4,
@@ -662,10 +676,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -714,7 +730,7 @@
       "explanation_en": "Tom Hanks became the first actor since Spencer Tracy to win two consecutive Academy Awards for Best Actor, after Philadelphia the year before.",
       "explanation_nl": "Tom Hanks was de eerste acteur sinds Spencer Tracy die twee jaar achter elkaar de Oscar voor beste acteur won, na Philadelphia het jaar ervoor.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "won six Academy Awards: Best Picture, Best Director, Best Actor for Hanks, Best Adapted Screenplay, Best Visual Effects, and Best Film Editing",
         "bron_geopend": true,
         "plezier": 4,
@@ -727,10 +743,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 2,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Te bekend of te klein getal, weinig te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {

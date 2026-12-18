@@ -57,7 +57,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "55 to 90 kg",
         "bron_geopend": true,
         "plezier": 4,
@@ -76,10 +76,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De bovengrens in beide talen expliciet gemaakt.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Voor mannetjes ligt het gebruikelijke bereik tussen 55 en 90 kg. (en.wikipedia.org)",
       "explanation_en": "Males typically weigh 55 to 90 kg. (en.wikipedia.org)",
@@ -391,7 +393,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "150 to 190 cm",
         "bron_geopend": true,
         "plezier": 4,
@@ -412,10 +414,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "uitleg_of_foto": true,
       "explanation_nl": "De grootste emoes bereiken een hoogte van 190 cm. (en.wikipedia.org)",
@@ -672,7 +676,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "weighs from 9.3 to 18 kg",
         "bron_geopend": true,
         "plezier": 4,
@@ -693,10 +697,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De bovengrens korter en directer omschreven.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "uitleg_of_foto": true,
       "explanation_nl": "Het normale bereik is 9,3 tot 18 kg. Vóór de rui kan het gewicht hoger zijn. (en.wikipedia.org)",

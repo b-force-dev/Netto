@@ -17,7 +17,7 @@
       "explanation_en": "ABBA released many compilations, but their studio album count is nine.",
       "explanation_nl": "ABBA bracht veel verzamelalbums uit, maar het aantal studioalbums is negen.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Swedish pop group ABBA has released nine studio albums, two live albums, thirteen compilation albums, four box sets, sixteen video albums, 53 singles, and 41 music videos.",
         "bron_geopend": true,
         "plezier": 4,
@@ -30,10 +30,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Te bekend of te klein getal, weinig te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -268,7 +270,7 @@
       "explanation_en": "Thriller won eight Grammy Awards, including Album of the Year.",
       "explanation_nl": "Thriller won acht Grammy Awards, waaronder Album van het Jaar.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The album won a record-breaking eight Grammy Awards, including Album of the Year.",
         "bron_geopend": true,
         "plezier": 4,
@@ -281,10 +283,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {

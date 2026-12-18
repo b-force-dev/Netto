@@ -126,7 +126,7 @@
       "explanation_en": "Rubber mallets tap 37 selected stalactites, spread over about 3.5 acres of the caverns.",
       "explanation_nl": "Rubberen hamertjes tikken op 37 uitgekozen druipstenen, verspreid over een deel van de grotten.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "the selected thirty-seven naturally formed stalactites",
         "bron_geopend": true,
         "plezier": 4,
@@ -140,10 +140,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "Het grotorgel en de hamertjes in beide talen benoemd.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel druipstenen tikt het Great Stalacpipe Organ met hamers?",
@@ -238,7 +240,7 @@
       "explanation_en": "The inscription on the score is mostly read as an instruction to repeat the motif 840 times; the first marathon performance took place in New York in 1963.",
       "explanation_nl": "Het opschrift in de partituur wordt meestal gelezen als de opdracht het motief 840 keer te herhalen; de eerste marathonuitvoering was in 1963 in New York.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "In order to play the motif 840 times in succession (opschrift in de partituur); mostly interpreted as an instruction that the page of music should be played 840 times, although this may not have been Satie's intention",
         "bron_geopend": true,
         "plezier": 5,
@@ -252,10 +254,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "Verduidelijkt dat het om de gebruikelijke lezing en het totale aantal gaat.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe vaak moeten pianisten Saties Vexations-motief herhalen?",
@@ -762,7 +766,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia (infobox): 'Budget $200 million'.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "infobox: Budget $200 million; tekst: with a production budget of $200 million; The filming costs reached $200 million",
         "bron_geopend": true,
         "plezier": 4,
@@ -776,10 +780,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Wat was het budget van de film Titanic, in miljoenen Amerikaanse dollars?",
@@ -1409,7 +1415,7 @@
       "explanation_en": "Besides 11,095 volumes the work had 22,937 manuscript rolls and used 370 million Chinese characters.",
       "explanation_nl": "Naast 11.095 delen telde het werk 22.937 handschriftrollen en gebruikte het 370 miljoen Chinese tekens.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "It comprised 22,937 manuscript rolls in 11,095 volumes",
         "bron_geopend": true,
         "plezier": 4,
@@ -1423,10 +1429,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "China in beide talen genoemd.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Uit hoeveel delen bestond de handgeschreven Yongle-encyclopedie?",
@@ -1575,7 +1583,7 @@
       "explanation_en": "The atlas is 1.75 metres tall and 1.9 metres wide when open; the British Library needed six people to carry it.",
       "explanation_nl": "De atlas is 1,75 meter hoog en 1,9 meter breed als hij openligt; de British Library had zes mensen nodig om hem te dragen.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "it is 1.75 metres (5 ft 9 in) tall by 1.9 metres (6 ft 3 in) wide when open",
         "bron_geopend": true,
         "plezier": 4,
@@ -1589,10 +1597,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hoog is de Klencke Atlas in cm?",
@@ -1622,7 +1632,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'The 65-metre-long (213 ft) main chamber of the Old Library, the Long Room ... houses 200,000 of the Library's oldest books.'",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "houses 200,000 of the Library's oldest books",
         "bron_geopend": true,
         "plezier": 4,
@@ -1636,10 +1646,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "Duidelijk gemaakt dat de Long Room een bibliotheekzaal is.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel van de oudste boeken van Trinity College Dublin staan in de Long Room?",
@@ -1859,7 +1871,7 @@
       "explanation_en": "The series has 24 albums; the last one, Tintin and Alph-Art, was left unfinished and published in 1986, after Hergé's death.",
       "explanation_nl": "De reeks telt 24 albums; het laatste, Kuifje en de Alfa-kunst, bleef onvoltooid en verscheen in 1986, na de dood van Hergé.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "a series of 24 comic albums; the twenty-four canonical Tintin comic albums; elders: the twenty-three completed Tintin albums",
         "bron_geopend": true,
         "plezier": 4,
@@ -1872,10 +1884,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 2,
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Te bekend of te klein getal, weinig te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {

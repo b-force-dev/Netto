@@ -382,7 +382,7 @@
       "explanation_nl": "In 2019 lag het wateroppervlak 430,5 meter onder zeeniveau. (Wikipedia)",
       "explanation_en": "In 2019 the water surface was 430.5 metres below sea level. (Wikipedia)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "430,5 meter onder zeeniveau",
         "bron_geopend": true,
         "plezier": 4,
@@ -402,10 +402,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Het getal veroudert.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal veroudert.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter onder zeeniveau lag de waterspiegel van de Dode Zee in 2019?",

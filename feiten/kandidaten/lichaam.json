@@ -74,7 +74,7 @@
       "explanation_en": "The measurement starts at the oropharynx, further back than most people imagine.",
       "explanation_nl": "De meting begint in de keelmond, verder achterin dan de meeste mensen denken.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The average length of the human tongue from the oropharynx to the tip is 10 cm.",
         "bron_geopend": true,
         "plezier": 3,
@@ -88,10 +88,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "Gemiddelde verduidelijkt en eenheid weggehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang is de menselijke tong van de keel tot de punt, in centimeters?",
@@ -259,7 +261,7 @@
       "explanation_en": "The tongue of an adult woman weighs about 79 grams on average.",
       "explanation_nl": "De tong van een volwassen vrouw weegt gemiddeld ongeveer 79 gram.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The average weight of the human tongue from adult males is 99g and for adult females 79g.",
         "bron_geopend": true,
         "plezier": 3,
@@ -273,10 +275,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "Gemiddelde verduidelijkt en eenheid weggehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel weegt de tong van een volwassen man, in grammen?",
@@ -352,7 +356,7 @@
       "explanation_en": "Ten of them are in the upper jaw and ten in the lower jaw.",
       "explanation_nl": "Tien daarvan staan in de bovenkaak en tien in de onderkaak.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The first set, deciduous teeth, also called \"primary teeth\", \"baby teeth\", or \"milk teeth\", normally eventually contains 20 teeth.",
         "bron_geopend": true,
         "plezier": 4,
@@ -365,10 +369,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Te bekend of te klein getal, weinig te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te bekend of te klein getal, weinig te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -785,7 +791,7 @@
       "explanation_en": "For an adult of seventy kilograms that is about five litres of blood.",
       "explanation_nl": "Voor een volwassene van zeventig kilogram is dat ongeveer vijf liter bloed.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Blood accounts for 7% of the human body weight, with an average density around 1060 kg/m³, very close to pure water's density of 1000 kg/m³.",
         "bron_geopend": true,
         "plezier": 4,
@@ -799,10 +805,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Atlas- of schoolboekfeit zonder verrassing.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Welk percentage van het lichaamsgewicht van een mens is bloed?",

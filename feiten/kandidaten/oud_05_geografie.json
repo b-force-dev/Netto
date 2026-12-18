@@ -166,7 +166,7 @@
       "explanation_nl": "De meting uit 2025 gaf 4.807,3 meter. (Wikipedia)",
       "explanation_en": "The 2025 measurement was 4,807.3 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "In 2025 the elevation increased to 4807.3 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -187,10 +187,12 @@
         "plezier_voor_spelers": 3,
         "aangepast_op": "2026-12-17",
         "aanpassing": "Taalcontrole 17-12: zin vloeiender of gelijk getrokken met NL/EN.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Het getal veroudert.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal veroudert.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog was de Mont Blanc in de Alpen in 2025?",
@@ -549,7 +551,7 @@
       "explanation_nl": "De ijskap bedekt 98% van Antarctica. (Wikipedia)",
       "explanation_en": "The ice sheet covers 98% of Antarctica. (Wikipedia)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "covering 98% of the Antarctic continent",
         "bron_geopend": true,
         "plezier": 4,
@@ -564,10 +566,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Atlas- of schoolboekfeit zonder verrassing.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {

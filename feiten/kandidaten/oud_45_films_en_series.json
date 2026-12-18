@@ -521,7 +521,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "28 December 1895",
         "bron_geopend": true,
         "plezier": 4,
@@ -539,10 +539,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "De Parijse voorstelling vond plaats op 28 december 1895. (Bron: Wikipedia.)",
       "explanation_en": "The Paris screening took place on 28 December 1895. (Source: Wikipedia.)"

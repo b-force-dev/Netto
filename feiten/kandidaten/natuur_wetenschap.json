@@ -712,7 +712,7 @@
       "explanation_en": "The Alps stretch approximately 1,200 km from Monaco to Slovenia.",
       "explanation_nl": "De Alpen strekken zich ongeveer 1.200 kilometer uit, van Monaco tot Slovenië.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "approximately 1,200 km",
         "bron_geopend": true,
         "plezier": 3,
@@ -730,10 +730,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Atlas- of schoolboekfeit zonder verrassing.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer lang is het Alpengebergte?",
@@ -856,7 +858,7 @@
       "explanation_en": "The edge of the falls is 2,700 metres long and splits the water into 150 to 300 separate falls, depending on the water level.",
       "explanation_nl": "De rand van de watervallen is 2.700 meter lang en verdeelt het water over 150 tot 300 losse vallen, afhankelijk van de waterstand.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "2,700 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -874,10 +876,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter breed zijn de Iguaçuwatervallen?",
@@ -896,7 +900,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Lake_Geneva",
       "checked_on": "2026-12-12",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "580.03 km2",
         "bron_geopend": true,
         "plezier": 3,
@@ -909,10 +913,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 2,
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Atlas- of schoolboekfeit zonder verrassing.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Atlas- of schoolboekfeit zonder verrassing.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       }
     },
     {
@@ -2047,7 +2053,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Liver",
       "checked_on": "2026-12-12",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "approximately 1.5 kilograms",
         "bron_geopend": true,
         "plezier": 4,
@@ -2061,10 +2067,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Droge maat of specificatie, weinig plezier.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Droge maat of specificatie, weinig plezier.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram weegt een menselijke lever gemiddeld?",
@@ -2102,7 +2110,7 @@
       "source_url": "https://en.wikipedia.org/wiki/Giraffe",
       "checked_on": "2026-12-12",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "4.3–5.7 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -2116,10 +2124,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De hoogte expliciet gemaakt en de eenheid weggelaten.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter wordt een volwassen giraffe maximaal?",
@@ -2368,7 +2378,7 @@
       "source_url": "https://en.wikipedia.org/wiki/King_cobra",
       "checked_on": "2026-12-12",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "record length of 5.85 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -2382,10 +2392,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vraagt een bovengrens ('kan', 'tot'), geen vast getal.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter wordt een koningscobra maximaal?",
@@ -2404,7 +2416,7 @@
       "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/evapotranspiration-and-water-cycle",
       "checked_on": "2026-12-12",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "40,000 gallons (151,000 liters) per year",
         "bron_geopend": true,
         "plezier": 3,
@@ -2418,10 +2430,12 @@
         },
         "plezier_voor_spelers": 4,
         "aanpassing": "De vakterm voor verdamping in het Engels vereenvoudigd.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel liter water verdampt een grote eik per jaar?",
@@ -2493,7 +2507,7 @@
       "explanation_en": "The summit on the border of Chile and Argentina reaches 6,893 metres; other measurements give 6,879 or 6,887 metres.",
       "explanation_nl": "De top op de grens van Chili en Argentinië is 6.893 meter hoog; andere metingen komen op 6.879 of 6.887 meter.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "6,893 m",
         "bron_geopend": true,
         "plezier": 4,
@@ -2511,10 +2525,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is Ojos del Salado, de hoogste vulkaan ter wereld?",

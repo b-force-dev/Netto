@@ -441,7 +441,7 @@
       "explanation_nl": "Met antennes bereikt de Eiffeltoren 330 meter. (Wikipedia)",
       "explanation_en": "Including its antennas, the Eiffel Tower reaches 330 metres. (Wikipedia)",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "330 meter, met zijn 116 antennes",
         "bron_geopend": true,
         "plezier": 4,
@@ -456,10 +456,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Wat is de hoogte van de Eiffeltoren in meters (met antenne)?",

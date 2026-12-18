@@ -305,7 +305,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "215.16 cm",
         "bron_geopend": true,
         "plezier": 4,
@@ -324,10 +324,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "Het getal veroudert.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal veroudert.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "Rumeysa Gelgi mat in 2021 precies 215,16 centimeter. (Guinness World Records)",
       "explanation_en": "Rumeysa Gelgi measured 215.16 cm in 2021. (Guinness World Records)"
@@ -868,7 +870,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "203 minutes",
         "bron_geopend": true,
         "plezier": 4,
@@ -882,10 +884,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Onbekend onderwerp, geen houvast om te schatten.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend onderwerp, geen houvast om te schatten.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "explanation_nl": "De wedstrijd duurde 203 minuten, meer dan drie uur. (Wikipedia)",
       "explanation_en": "The match lasted 203 minutes, more than three hours. (Wikipedia)",

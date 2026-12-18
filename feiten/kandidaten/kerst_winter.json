@@ -345,7 +345,7 @@
       "explanation_en": "Students in Houghton, Michigan, rolled it in 2013; 10.04 metres equals 1,004 centimetres, with a diameter of 3.20 metres.",
       "explanation_nl": "Studenten in Houghton (Michigan) rolden hem in 2013; 10,04 meter is 1.004 centimeter, met een diameter van 3,20 meter.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The largest snowball measures 10.04 m (32.94 ft) in circumference and was rolled by students from ASME Michigan Technological University (USA), in Houghton, Michigan, USA, on 29 March 2013.",
         "bron_geopend": true,
         "plezier": 4,
@@ -360,10 +360,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Wat was de omtrek in centimeter van de grootste sneeuwbal ooit gemaakt?",
@@ -417,7 +419,7 @@
       "explanation_en": "The market began as a one-day event on the Altmarkt in Dresden and was first mentioned under Elector Frederick II of Saxony.",
       "explanation_nl": "De markt begon als eendaags evenement op de Altmarkt in Dresden en werd voor het eerst genoemd onder keurvorst Frederik II van Saksen.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Founded as a one-day market in 1434, it celebrated its 590th anniversary in 2024.",
         "bron_geopend": true,
         "plezier": 3,
@@ -431,10 +433,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "Uitgelegd dat de Striezelmarkt een kerstmarkt is.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nog een jaartal dat weinig verrast; er zijn er al veel.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "In welk jaar werd de Striezelmarkt in Dresden voor het eerst gehouden?",
@@ -603,7 +607,7 @@
       "explanation_en": "Villagers in Aughton, Lancashire, made the pudding in 1992; 3.28 tonnes equals 3,280 kilograms.",
       "explanation_nl": "Dorpsbewoners van Aughton in Lancashire maakten de pudding in 1992; 3,28 ton is 3.280 kilogram.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "The largest Christmas pudding ever weighed 3.28 tonnes (7,231lb 1oz) and was made by the villagers of Aughton, Lancashire, UK and officially unveiled at the Famous Aughton Pudding Festival held on 11 July 1992.",
         "bron_geopend": true,
         "plezier": 5,
@@ -617,10 +621,12 @@
         },
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
-        "oordeel_voor_opruimen": "goedgekeurd",
-        "opruim_reden": "Lijkt te veel op een andere vraag over hetzelfde ding.",
-        "opgeruimd_op": "2026-12-18",
-        "opgeruimd_door": "Claude"
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Lijkt te veel op een andere vraag over hetzelfde ding.",
+          "op": "2026-12-18T07:52:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilogram woog de grootste kerstpudding ter wereld?",
