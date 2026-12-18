@@ -279,7 +279,9 @@
     const rv = reviewAt(q);
     const older = stamp(m.op) < rv;
     // Definitief blijft definitief, tenzij Claude daarna de zin aanpaste of bezwaar maakte.
-    const rewritten = Math.max(stamp(q.keuring?.aangepast_op), stamp(q.vorige_vraag?.herschreven_op)) > stamp(m.op);
+    // Een herschrijving op verzoek van de eigenaar zelf hoeft niet opnieuw bekeken te worden.
+    const own = q.vorige_vraag?.op_verzoek_eigenaar;
+    const rewritten = Math.max(stamp(q.keuring?.aangepast_op), own ? 0 : stamp(q.vorige_vraag?.herschreven_op)) > stamp(m.op);
     if (isDone(m)) return older && (rewritten || claudeVerdict(q) !== 'goed') ? 'herkeur' : 'klaar';
     const no = m.oordeel === 'afgekeurd';
     const cm = q.keuring?.claude_mening;

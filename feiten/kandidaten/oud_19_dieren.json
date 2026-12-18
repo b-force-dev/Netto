@@ -751,8 +751,8 @@
     },
     {
       "id": "oud-nr155",
-      "question_en": "How many times per minute does a hummingbird's heart beat at its fastest?",
-      "question_nl": "Hoe vaak per minuut klopt het hart van een kolibrie op zijn snelst?",
+      "question_en": "How fast does a hummingbird's heart beat?",
+      "question_nl": "Hoe snel klopt het hart van een kolibrie?",
       "answer": 1260,
       "unit": "slagen per minuut",
       "category": "Dieren",
@@ -816,7 +816,7 @@
           }
         },
         "aangepast_op": "2026-12-18T07:26:51Z",
-        "aanpassing": "'kan kloppen' vervangen door 'op zijn snelst'",
+        "aanpassing": "korter, op verzoek van de eigenaar (blijft definitief)",
         "spelers": {
           "gem": 3.8,
           "kent": 2.4,
@@ -846,9 +846,15 @@
           "op": "2026-12-18"
         }
       },
-      "explanation_nl": "Bij een blauwkeelkolibrie is een hartslag van 1.260 slagen per minuut gemeten. (en.wikipedia.org)",
-      "explanation_en": "A blue-throated hummingbird was recorded at 1,260 beats per minute. (en.wikipedia.org)",
+      "explanation_nl": "Op zijn snelst: bij een blauwkeelkolibrie is een hartslag van 1.260 slagen per minuut gemeten. (en.wikipedia.org)",
+      "explanation_en": "At its fastest: a blue-throated hummingbird was recorded at 1,260 beats per minute. (en.wikipedia.org)",
       "vorige_vraag": {
+        "nl": "Hoe vaak per minuut klopt het hart van een kolibrie op zijn snelst?",
+        "en": "How many times per minute does a hummingbird's heart beat at its fastest?",
+        "herschreven_op": "2026-12-18T20:26:04Z",
+        "op_verzoek_eigenaar": true
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe vaak per minuut kan het hart van een kolibrie kloppen?",
         "en": "How many times per minute can a hummingbird’s heart beat?",
         "herschreven_op": "2026-12-18T07:26:51Z"

@@ -605,8 +605,8 @@
     },
     {
       "id": "christus-verlosser-armen",
-      "question_en": "How many metres wide do the arms of Christ the Redeemer stretch?",
-      "question_nl": "Hoeveel meter is het Christusbeeld in Rio de Janeiro breed van hand tot hand?",
+      "question_en": "How wide is Christ the Redeemer in Rio?",
+      "question_nl": "Hoe breed is het Christusbeeld in Rio?",
       "answer": 28,
       "unit": "meter",
       "category": "standbeelden",
@@ -614,8 +614,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia: \"The arms stretch 28 metres (92 ft) wide.\"",
-      "explanation_en": "The statue overlooks Rio de Janeiro from the top of Corcovado mountain.",
-      "explanation_nl": "Het beeld kijkt uit over Rio de Janeiro vanaf de berg Corcovado.",
+      "explanation_en": "Measured from hand to hand. The statue overlooks Rio de Janeiro from the top of Corcovado mountain.",
+      "explanation_nl": "Gemeten van hand tot hand. Het beeld kijkt uit over Rio de Janeiro vanaf de berg Corcovado.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The arms stretch 28 metres (92 ft) wide.",
@@ -678,9 +678,16 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "aanpassing": "korter, op verzoek van de eigenaar (blijft definitief)"
       },
       "vorige_vraag": {
+        "nl": "Hoeveel meter is het Christusbeeld in Rio de Janeiro breed van hand tot hand?",
+        "en": "How many metres wide do the arms of Christ the Redeemer stretch?",
+        "herschreven_op": "2026-12-18T20:26:04Z",
+        "op_verzoek_eigenaar": true
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe breed is de spanwijdte van de armen van Christus de Verlosser in Rio, in meters?",
         "herschreven_op": "2026-12-15"
       }
