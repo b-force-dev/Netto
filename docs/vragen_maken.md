@@ -30,6 +30,11 @@ huiskat, oudste kat, meeste mensen in een Mini).
 
 - Eén korte zin, hooguit ±115 tekens, NL en EN die precies hetzelfde vragen. Geen "ongeveer, minstens,
   circa / about, roughly, approximately, at least".
+- Formuleren: begin met "Hoe hoog / lang / zwaar / ver / hard" en laat de eenheid weg (die staat bij
+  het antwoord). Geen vakwoorden (schoft, takes, sokkel, kiel) en geen meetdetails ("bij de snelste
+  betrouwbare meting", "inclusief tegengewichten", "4 GB", "in 2011"): die horen in de uitleg. Kies
+  liever een gewone maat ("tot de fakkel", "tot de top van de schoorstenen") dan een technische.
+  Noem hetzelfde ding overal hetzelfde (Christusbeeld, Elizabeth Tower). Eenheden in het Nederlands.
 - Antwoord = het exacte getal uit de bron; alleen decimalen mag je wegronden. Metrisch. Geen aarde of
   heelal van miljoenen of miljarden jaren.
 - Open de bron echt en citeer de zin letterlijk in `evidence_nl`. Betrouwbare bron (officiële site,
