@@ -150,7 +150,7 @@
       "explanation_en": "The Sognefjord is nicknamed the King of the Fjords and stretches far inland from the coast.",
       "explanation_nl": "De Sognefjord wordt de koning van de fjorden genoemd en reikt ver het land in vanaf de kust.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The fjord reaches a maximum depth of 1,308 metres (4,291 ft) below sea level",
         "bron_geopend": true,
         "plezier": 4,
@@ -176,12 +176,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: is het iets bijzonders?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep is de Noorse Sognefjord op zijn diepste punt?",
@@ -872,8 +876,13 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Onbekend onderwerp, geen houvast om te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        },
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
         }
       }
     },

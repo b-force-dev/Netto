@@ -33,7 +33,25 @@
           "reden_a": "Hoe bespeel je zo'n reus.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar bijna niemand kent de octobas. 'Reuzencontrabas' geeft wel wat houvast. Ik zou hem eerder weglaten.",
+          "op": "2026-12-18T12:34:02Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "i ken niet",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "i ken niet",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "How long is the octobass, the giant double bass in the Musée de la Musique in Paris, in centimetres?",
@@ -72,7 +90,13 @@
           "reden_a": "Pijpen tellen gaat me vervelen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -430,8 +454,8 @@
     },
     {
       "id": "tsar-bell-kg",
-      "question_en": "How much does Moscow’s Tsar Bell weigh?",
-      "question_nl": "Hoe zwaar is de Tsarklok in Moskou?",
+      "question_en": "How much does the largest bell in the world weigh?",
+      "question_nl": "Hoe zwaar is de grootste klok ter wereld?",
       "answer": 201924,
       "unit": "kg",
       "category": "Muziek",
@@ -439,8 +463,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Tsar_Bell",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'weighing 201,924 kilograms (445,166 lb)'.",
-      "explanation_en": "The bell cracked in a fire after it was cast and has never been rung.",
-      "explanation_nl": "De klok barstte bij een brand na het gieten en is nooit geluid.",
+      "explanation_en": "That is the Tsar Bell in Moscow. It cracked in a fire after it was cast and has never been rung.",
+      "explanation_nl": "Dat is de Tsarklok in Moskou. Hij barstte bij een brand na het gieten en heeft nooit geluid.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "weighing 201,924 kilograms (445,166 lb)",
@@ -455,12 +479,36 @@
           "reden_b": "Een klok van tweehonderd ton klinkt ongelooflijk."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "Vraag gaat nu over het record; de Tsarklok staat in de uitleg.",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "De Tsarklok is de grootste klok ter wereld, maar dat stond er niet bij. Nu vraagt de vraag naar het record; de naam staat in de uitleg.",
+          "op": "2026-12-18T12:34:02Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ken ik niet",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "ken ik niet",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T12:34:02Z"
       },
       "vorige_vraag": {
-        "nl": "Hoe zwaar is de Tsarklok in Moskou, in kilogram?",
-        "en": "How heavy is Moscow's Tsar Bell, in kilograms?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe zwaar is de Tsarklok in Moskou?",
+        "en": "How much does Moscow’s Tsar Bell weigh?",
+        "herschreven_op": "2026-12-18T12:34:02Z"
       },
       "vorige_vraag_2": {
         "en": "How heavy is Moscow's Tsar Bell, the world's largest bell that has never been rung, in kilograms?",
@@ -884,7 +932,18 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Wat was het budget van de eerste Star Wars-film (1977), in miljoenen Amerikaanse dollars?",
@@ -2309,7 +2368,13 @@
           "reden_a": "Ik denk aan jaarlijkse cadeaus.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {

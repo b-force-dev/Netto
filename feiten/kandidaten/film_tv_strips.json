@@ -105,7 +105,18 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De film als herkenningspunt gebruikt."
+        "aanpassing": "De film als herkenningspunt gebruikt.",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel stenen treden zijn de Rocky Steps in Philadelphia?",
@@ -510,8 +521,8 @@
     },
     {
       "id": "donald-duck-debut-year",
-      "question_en": "In what year did Donald Duck first appear?",
-      "question_nl": "In welk jaar verscheen Donald Duck voor het eerst?",
+      "question_en": "In what year did Donald Duck first appear in a cartoon?",
+      "question_nl": "In welk jaar was Donald Duck voor het eerst te zien in een tekenfilm?",
       "answer": 1934,
       "unit": "jaar",
       "category": "Animatie",
@@ -538,28 +549,32 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eens, simpeler. De tekenfilm staat in de uitleg.",
-          "op": "2026-12-18T11:23:54Z",
+          "tekst": "Goed punt: 'verscheen' kan ook over het stripblad gaan. Nu staat er duidelijk 'in een tekenfilm'. Een vraag over het eerste Donald Duck-blad kan later apart.",
+          "op": "2026-12-18T12:34:02Z",
           "voor": {
-            "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel: opzich leuke vraag misschien wanner kwam donald duck ofzo im not sure.",
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: wacht, maar nu lijkt het alsof de strip donald duck uitkwam, wat ooke en leuke vraag is?!",
             "labels": []
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: opzich leuke vraag misschien wanner kwam donald duck ofzo im not sure.",
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: wacht, maar nu lijkt het alsof de strip donald duck uitkwam, wat ooke en leuke vraag is?!",
           "op": "2026-12-18",
           "stap": "fix"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T11:23:54Z",
-        "aanpassing": "naam van de tekenfilm uit de vraag"
+        "aangepast_op": "2026-12-18T12:34:02Z",
+        "aanpassing": "Duidelijk gemaakt dat het om de tekenfilm gaat, niet de strip.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
-        "nl": "In welk jaar debuteerde Donald Duck in The Wise Little Hen?",
-        "en": "In what year did Donald Duck debut in The Wise Little Hen?",
-        "herschreven_op": "2026-12-18T11:23:54Z"
+        "nl": "In welk jaar verscheen Donald Duck voor het eerst?",
+        "en": "In what year did Donald Duck first appear?",
+        "herschreven_op": "2026-12-18T12:34:02Z"
       }
     },
     {
@@ -966,7 +981,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "In beide talen duidelijk gemaakt dat de schoenen in de film gedragen zijn."
+        "aanpassing": "In beide talen duidelijk gemaakt dat de schoenen in de film gedragen zijn.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel paren ruby slippers uit The Wizard of Oz bleven bewaard?",

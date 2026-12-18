@@ -184,7 +184,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The flower of Rafflesia arnoldii grows to a diameter of around 1 m (3 ft 3 in), and weighs up to 11 kg (24 lb).",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "De rafflesia is wereldberoemd als grootste bloem; het gewicht is verrassend. Het woord around slaat op de diameter, niet op het gevraagde gewicht.",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -194,7 +194,18 @@
           "reden_b": "Een bloem van elf kilo wil ik zien."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilogram weegt de grootste bloem ter wereld?",
@@ -377,7 +388,29 @@
           "reden_b": "Een boom met een zwembad aan water vertel ik door."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid verwijderd en beide talen laten verwijzen naar de hele boom."
+        "aanpassing": "De eenheid verwijderd en beide talen laten verwijzen naar de hele boom.",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel liter water kan een grote baobab in zijn stam opslaan?",

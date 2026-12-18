@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "chaplin-flower-takes",
-      "question_en": "How many takes did Charlie Chaplin need for the scene where he buys a flower in City Lights?",
-      "question_nl": "Hoeveel takes had Charlie Chaplin nodig voor de scène waarin hij in City Lights een bloem koopt?",
+      "question_en": "What is the world record for the most takes of a single film scene?",
+      "question_nl": "Wat is het wereldrecord voor het aantal takes van één filmscène?",
       "answer": 342,
       "unit": "takes",
       "category": "film",
@@ -15,15 +15,45 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/69807-most-retakes-for-one-scene",
       "checked_on": "2026-12-17",
       "evidence_nl": "“sells the little tramp a flower in the mistaken belief he is a wealthy tycoon, took 342 takes.”",
-      "explanation_en": "Chaplin finally used the sound of a limousine door closing to make the blind flower seller think he was rich.",
-      "explanation_nl": "Uiteindelijk liet Chaplin een limousinedeur dichtvallen zodat de blinde bloemenverkoopster dacht dat hij rijk was.",
+      "explanation_en": "Charlie Chaplin did it in City Lights: the scene where he buys a flower from a blind girl. In the end he used the sound of a car door slamming so she would think he was rich.",
+      "explanation_nl": "Charlie Chaplin deed het in City Lights: de scène waarin hij een bloem koopt van een blind meisje. Uiteindelijk liet hij een autodeur dichtslaan, zodat zij dacht dat hij rijk was.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "sells the little tramp a flower in the mistaken belief he is a wealthy tycoon, took 342 takes.",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Voor één bloem verwacht je een paar pogingen. De 342 takes maken Chaplins perfectionisme tastbaar.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het is het wereldrecord voor de meeste takes van één filmscène, maar de vraag zei dat niet. Nu vraagt hij naar het record; Chaplin staat in de uitleg.",
+          "op": "2026-12-18T12:34:02Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wat is dit?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "wat is dit?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T12:34:02Z",
+        "aanpassing": "Vraag gaat nu over het record; Chaplin en City Lights staan in de uitleg."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel takes had Charlie Chaplin nodig voor de scène waarin hij in City Lights een bloem koopt?",
+        "en": "How many takes did Charlie Chaplin need for the scene where he buys a flower in City Lights?",
+        "herschreven_op": "2026-12-18T12:34:02Z"
       }
     },
     {
@@ -45,7 +75,18 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "De tros naast het huis geeft houvast. De bron onderscheidt het opstijgen uitdrukkelijk van het zweven.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -71,6 +112,17 @@
         "oud": {
           "question_en": "How many words are in Eminem’s six-minute song ‘Rap God’, including the intro?",
           "question_nl": "Hoeveel woorden telt Eminems zes minuten durende nummer ‘Rap God’, inclusief de intro?"
+        },
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
         }
       }
     },
@@ -132,7 +184,13 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Juist bij zo’n gevaarlijke stunt verrast het dat Cruise zelf zo vaak sprong.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -197,7 +255,18 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Bij een wereldhit kun je vanuit het dagelijkse aantal kijkers naar de mijlpaal redeneren.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -219,7 +288,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Hetzelfde stipje telt beeldje na beeldje mee. Dat maakt het enorme totaal begrijpelijk.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -263,7 +343,13 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De speelduur van een film geeft houvast en zelfs dan zijn 85 wissels verrassend veel.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -312,6 +398,12 @@
           "question_en": "How many languages can you hear in Disney’s multilingual ‘Let It Go’ video from Frozen released in 2014?",
           "question_nl": "Hoeveel talen hoor je in Disney’s meertalige videoclip uit 2014 van ‘Let It Go’ uit Frozen?",
           "unit": "talen"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
         }
       }
     },
@@ -334,7 +426,13 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Een straat vol auto's geeft een goede maatstaf. De bron presenteert het aantal als gemeld cijfer.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -356,7 +454,18 @@
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "De 149 optredens en de capaciteit van een stadion geven een bruikbaar vertrekpunt voor de totale opkomst.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -401,7 +510,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Een eigen haardos biedt vergelijkingsmateriaal en de precisie van de digitale vacht verrast.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {

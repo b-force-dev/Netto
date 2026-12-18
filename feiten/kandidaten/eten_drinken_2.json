@@ -364,7 +364,25 @@
           "reden_b": "Zo?n ui vult in zijn eentje een emmer."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "goed?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, goed: een record met een gewone maat ernaast (een ui uit de winkel weegt zo'n 150 gram).",
+          "op": "2026-12-18T12:34:02Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "goed?",
+            "labels": []
+          }
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram woog de zwaarste ui ooit gemeten?",

@@ -381,10 +381,10 @@
         "plezier_voor_spelers": 3,
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
-          "op": "2026-12-18T10:48:28Z"
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig maakrecord: zo groot als de makers wilden.",
+          "op": "2026-12-18T12:31:02Z"
         }
       },
       "vorige_vraag": {
@@ -863,7 +863,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "It has entered the UK singles chart every year since 2007, reached number one for the first time on New Year's Day 2021, and became Christmas number one in 2023.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "2021 staat exact in de bron. Verrassend: het lied stamt uit 1984 en stond pas in 2021 op nummer 1.",
         "gekeurd_op": "2026-12-16",
         "speler": {
@@ -890,14 +890,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: na doe maar wham weg ik was even confused my bad",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T11:23:54Z",
-        "aanpassing": "Wham! weg"
+        "aanpassing": "Wham! weg",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "In welk jaar werd het kerstnummer 'Last Christmas' van Wham! voor het eerst nummer 1 in Engeland?",

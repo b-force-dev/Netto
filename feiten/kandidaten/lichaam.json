@@ -77,7 +77,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The average length of the human tongue from the oropharynx to the tip is 10 cm.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Het afgeronde antwoord staat exact als gemiddelde in de bron.",
         "gekeurd_op": "2026-12-14",
         "speler": {
@@ -100,13 +100,17 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: is leuk akn nog korter gwn zonder keel tot de punt ik bedoel wat is dep utn ofn iet?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
-        "aangepast_op": "2026-12-18T11:23:54Z"
+        "definitief": true,
+        "aangepast_op": "2026-12-18T11:23:54Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang is de menselijke tong gemiddeld van de keel tot de punt?",
@@ -277,7 +281,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The average weight of the human tongue from adult males is 99g and for adult females 79g.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "De bronzin is grammaticaal onhandig, maar noemt 99 gram exact.",
         "gekeurd_op": "2026-12-14",
         "speler": {
@@ -300,12 +304,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: grappig toch,?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Wat weegt de tong van een volwassen man gemiddeld?",
@@ -386,7 +394,7 @@
       "explanation_en": "Ten of them are in the upper jaw and ten in the lower jaw.",
       "explanation_nl": "Tien daarvan staan in de bovenkaak en tien in de onderkaak.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The first set, deciduous teeth, also called \"primary teeth\", \"baby teeth\", or \"milk teeth\", normally eventually contains 20 teeth.",
         "bron_geopend": true,
         "plezier": 4,
@@ -411,12 +419,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: is er wel eentje met hoeveel tanden in totala ofzo gwn volwassen ?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       }
     },
     {

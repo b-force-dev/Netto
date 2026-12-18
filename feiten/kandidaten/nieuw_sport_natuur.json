@@ -166,6 +166,17 @@
         "oud": {
           "question_en": "How many metres did the ball travel on the longest football throw-in ever recorded?",
           "question_nl": "Hoeveel meter vloog de bal bij de verste ingooi ooit in het voetbal?"
+        },
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
         }
       }
     },
@@ -274,7 +285,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De hoogte is goed te vergelijken met een deur. De 2,47 meter is precies 247 centimeter.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -296,7 +318,18 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Iedereen kent fietsen uit de wind, maar bijna 300 km/u ligt ver buiten die ervaring.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -340,13 +373,24 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Het verschil tussen alle verse sneeuw samen en de dikte van het sneeuwdek maakt dit een sterke schatvraag.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
       "id": "alaska-tsunami-runup",
-      "question_en": "How many metres above sea level did the 1958 tsunami in Alaska reach on shore?",
-      "question_nl": "Tot hoeveel meter boven zeeniveau kwam het water aan land bij de tsunami in Alaska in 1958?",
+      "question_en": "How high up a mountainside did the tallest tsunami ever recorded reach?",
+      "question_nl": "Hoe hoog spoelde de hoogste tsunami ooit gemeten tegen een berghelling op?",
       "answer": 524,
       "unit": "meter",
       "category": "Natuur",
@@ -354,15 +398,45 @@
       "source_url": "https://www.usgs.gov/programs/landslide-hazards/science/potential-landslide-paths-and-implications-tsunami-hazards",
       "checked_on": "2026-12-17",
       "evidence_nl": "The tsunami reached 524m (1,719 ft) above sea level on the opposite shoreline and killed two people in a small boat.",
-      "explanation_en": "An earthquake sent rock tumbling into Lituya Bay and drove water up the opposite slope.",
-      "explanation_nl": "Door een aardbeving stortten rotsblokken in de Lituyabaai en schoot het water aan de overkant tegen de helling op.",
+      "explanation_en": "This happened in 1958 in Lituya Bay, Alaska. An earthquake sent rock tumbling into the bay and drove the water up the opposite slope.",
+      "explanation_nl": "Dat was in 1958 in de Lituyabaai in Alaska. Een aardbeving liet rotsblokken in de baai storten en het water schoot aan de overkant tegen de helling op.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "524m (1,719 ft) above sea level",
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "De vraag meet precies hoe hoog het water aan land kwam. De bestaande vraag gaat over snelheid op zee.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Dit is de hoogste tsunami ooit gemeten, maar dat stond er niet bij. Nu vraagt de vraag naar het record zelf, en Alaska en 1958 staan in de uitleg.",
+          "op": "2026-12-18T12:34:02Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "misschien luek maar wgaat dit over?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "misschien luek maar wgaat dit over?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T12:34:02Z",
+        "aanpassing": "Vraag gaat nu over het record; plaats en jaar staan in de uitleg."
+      },
+      "vorige_vraag": {
+        "nl": "Tot hoeveel meter boven zeeniveau kwam het water aan land bij de tsunami in Alaska in 1958?",
+        "en": "How many metres above sea level did the 1958 tsunami in Alaska reach on shore?",
+        "herschreven_op": "2026-12-18T12:34:02Z"
       }
     },
     {
@@ -406,7 +480,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Hier staat de overleving van één persoon centraal. Het kleine getal verrast juist doordat zelfs een tweede keer al uitzonderlijk lijkt.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -428,7 +513,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De hoogte van een vliegtuig geeft houvast. De bron bevestigt dat de aswolk tot in de mesosfeer kwam.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -450,7 +546,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Een boom boven de grond biedt een mooi vergelijkingspunt. Guinness vermeldt een berekende diepte.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -476,6 +583,17 @@
         "oud": {
           "question_en": "How many metres can a single spider’s web span across a river in Madagascar?",
           "question_nl": "Hoeveel meter kan één spin in Madagaskar overbruggen met een web over een rivier?"
+        },
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
         }
       }
     },
@@ -498,7 +616,18 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Vijf geplande proefvluchten geven houvast. Het aantal echte vluchten vertelt een ander verhaal dan het gewicht in wereld_techniek.json/ingenuity-mass-g.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -564,7 +693,13 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "De drie minuscule chips maken het aantal tastbaar. NASA noemt uitdrukkelijk het aantal deelnemers.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -586,7 +721,13 @@
         "bron_geopend": true,
         "plezier": 5,
         "opmerking": "Een koekje thuis geeft een prima vergelijking. Het vijfde en laatste koekje zat inderdaad het langst in de oven.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {
@@ -614,6 +755,12 @@
           "question_nl": "Uit hoeveel lagen bestaat het NASA-ruimtepak dat astronauten dragen tijdens ruimtewandelingen?",
           "source_url": "https://www.asc-csa.gc.ca/eng/astronauts/about-the-job/spacewalks.asp",
           "evidence_nl": "For example, the NASA spacesuit, called the Extravehicular Mobility Unit (EMU), has a total of 16 layers, divided into three parts:"
+        },
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
         }
       }
     }

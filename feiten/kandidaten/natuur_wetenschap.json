@@ -109,7 +109,18 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel zout zit er gemiddeld in een kilogram zeewater?",
@@ -386,7 +397,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Het meetjaar toegevoegd omdat het zoutgehalte verandert."
+        "aanpassing": "Het meetjaar toegevoegd omdat het zoutgehalte verandert.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram zout zit er in een kilogram water van de Dode Zee?",
@@ -757,17 +774,17 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Ja, leuk: iedereen kent de Alpen, en 1200 km is goed te schatten met een kaart van Europa in je hoofd.",
-          "op": "2026-12-18T11:23:54Z",
+          "tekst": "Eens, leuk: iedereen kent de Alpen en kan het schatten met een kaart van Europa in zijn hoofd.",
+          "op": "2026-12-18T12:34:02Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel: opzich leuk toch?",
+            "opmerking": "opzich leuk toch?",
             "labels": []
           }
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: opzich leuk toch?",
+          "opmerking": "opzich leuk toch?",
           "op": "2026-12-18",
           "stap": "fix"
         },
@@ -2160,12 +2177,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: das wel garppig toch?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe zwaar is een menselijke lever gemiddeld?",
@@ -2533,8 +2554,13 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Onbekend onderwerp, geen houvast om te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        },
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
         }
       },
       "vorige_vraag": {
@@ -2567,7 +2593,18 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 5,
-        "aanpassing": "De naam van de boring verduidelijkt en de eenheid weggelaten."
+        "aanpassing": "De naam van de boring verduidelijkt en de eenheid weggelaten.",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter diep is de Kola-superdiepboring?",
@@ -2785,7 +2822,18 @@
           "reden_b": "Het gewicht van een kubieke meter lucht voelt als een natuurkundig toetsfeit zonder intu�tieve schaal."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De temperatuur uit de bron toegevoegd voor een eenduidig gewicht."
+        "aanpassing": "De temperatuur uit de bron toegevoegd voor een eenduidig gewicht.",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram weegt een kubieke meter lucht op zeeniveau?",

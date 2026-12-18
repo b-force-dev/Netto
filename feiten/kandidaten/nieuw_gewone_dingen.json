@@ -332,7 +332,13 @@
           "explanation_en": "Chad Fell blew his 50.8 cm bubble with three pieces of gum.",
           "explanation_nl": "Chad Fell blies met drie stukjes kauwgom een bel van 50,8 cm doorsnee."
         },
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter was de doorsnee van de grootste kauwgombel die iemand zonder handen blies?",
@@ -388,7 +394,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Strook van 1.219 m (4.000 ft) en 12 keer staan in de Guinness-bron. Je kunt redeneren (elke vouw verdubbelt de dikte) en 12 verrast.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       }
     },
     {

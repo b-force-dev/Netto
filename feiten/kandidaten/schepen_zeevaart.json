@@ -69,11 +69,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: ik zou gwn doen voor de scheepvaart weg opzich wel leuk",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T11:23:54Z",
         "aanpassing": "'voor de scheepvaart' weg"
       },
@@ -274,7 +274,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog was de Titanic, van kiel tot brug?",
@@ -353,7 +359,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De Carpathia als schip benoemd en de zin actief gemaakt."
+        "aanpassing": "De Carpathia als schip benoemd en de zin actief gemaakt.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel overlevenden van de Titanic-ramp werden gered door de RMS Carpathia?",
@@ -400,7 +412,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "an artificial 82 km waterway in Panama",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Exact 82 km in de bron (infobox length_km = 82). Verrassend, want mensen schatten het kanaal vaak langer. Let op: eenheid staat achteraan ('in kilometer').",
         "gekeurd_op": "2026-12-15",
         "speler": {
@@ -423,12 +435,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Leuk tcoh!",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer lang is het Panamakanaal?",

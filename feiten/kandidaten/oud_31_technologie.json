@@ -710,10 +710,10 @@
         },
         "plezier_voor_spelers": 4,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
-          "op": "2026-12-18T10:48:28Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Klopt, maar zegt spelers weinig: droog, te klein getal of een rekensom. Jij beslist.",
+          "op": "2026-12-18T12:31:02Z"
         }
       },
       "explanation_nl": "Op 26 juni 1974 werd een pakje kauwgom gescand. (en.wikipedia.org)",
@@ -847,7 +847,18 @@
           "reden_a": "Zo vroeg al een muis verrast me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-18",
+          "reden": "Leuk en met aanknopingspunt: verrast, maar je kunt redeneren."
+        },
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Voorgedragen: leuk en met aanknopingspunt.",
+          "op": "2026-12-18T12:31:02Z"
+        }
       },
       "explanation_nl": "Bill English hielp Engelbart in 1964 met het eerste prototype. (en.wikipedia.org)",
       "explanation_en": "Bill English helped Engelbart build the first prototype in 1964. (en.wikipedia.org)"
