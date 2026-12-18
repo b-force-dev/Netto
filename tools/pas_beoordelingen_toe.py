@@ -29,6 +29,8 @@ import argparse
 import json
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # werkt ook met python -I
+import controleer_puzzels_definitief as puzzels  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "feiten" / "kandidaten"
@@ -59,9 +61,32 @@ def main() -> int:
 
     items = json.loads(Path(args.export).read_text(encoding="utf-8"))["beoordelingen"]
     per_file: dict[str, list[dict]] = {}
+    puzzelregels = []
     for it in items:
+        if it["vraag_id"].startswith("puzzel:"):
+            puzzelregels.append(it)
+            continue
         stem, _, qid = it["vraag_id"].partition("/")
         per_file.setdefault(stem, []).append({**it, "id": qid})
+
+    if puzzelregels:
+        vragen = puzzels.vragenbank()
+        rows = {r["sleutel"]: r for r in json.loads(puzzels.BESTAND.read_text(encoding="utf-8"))}
+        for it in puzzelregels:
+            key = it["vraag_id"]
+            ids, teken = puzzels.ontleed(key)
+            if it["oordeel"] == "afgekeurd":
+                status = "afgekeurd"
+            elif it["oordeel"] == "goed" and (it.get("opmerking") or "").startswith(DEFINITIEF):
+                status = "definitief"
+            else:
+                raise ValueError(f"Onbekend puzzeloordeel bij {key}")
+            rows[key] = {"sleutel": key, "vragen": ids, "operator": teken,
+                         "calculation": puzzels.berekening(ids, teken, vragen),
+                         "op": it.get("op") or "", "status": status}
+        print(f"{len(puzzelregels)} puzzeloordelen")
+        if not args.droog:
+            save(puzzels.BESTAND, [rows[k] for k in sorted(rows)], False)
 
     changed = missing = 0
     for stem, its in sorted(per_file.items()):

@@ -6,7 +6,7 @@
   <title>Netto · Vragenbank</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/keuren.css?v=15">
+  <link rel="stylesheet" href="css/keuren.css?v=17">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -52,6 +52,7 @@
       <div class="toolbar">
         <div class="filters">
           <input id="search" type="search" placeholder="🔍 Zoek een vraag, antwoord of bron…" autocomplete="off">
+          <select id="qUsage" aria-label="Gebruik in puzzels"><option value="">Alle vragen</option><option value="used">Gebruikt in puzzel</option><option value="free">Nog vrij</option></select>
           <select id="sortBy" aria-label="Sorteren" title="Volgorde van de vragen">
             <option value="">🔀 Gemengd</option>
             <option value="plezier">★ Meeste plezier eerst</option>
@@ -106,6 +107,7 @@
           <span class="pos" id="cPos"></span>
         </div>
         <h1 class="q" id="cQ"></h1>
+        <div id="cUsage" class="muted"></div>
         <p class="q-en" id="cQen"></p>
 
         <div class="answer"><span class="num" id="cAns"></span> <span class="unit" id="cUnit"></span></div>
@@ -174,11 +176,23 @@
 
   <!-- ===== Puzzels ===== -->
   <main class="page" id="tabPuzzels" hidden>
-    <div class="filters">
-      <input id="pSearch" type="search" placeholder="Zoek in puzzels…" autocomplete="off">
-      <span class="muted" id="pCount"></span>
+    <p id="pSummary"></p>
+    <div id="pControls">
+      <div class="filters">
+        <select id="pMode" aria-label="Puzzelbak"><option value="new">Voorstellen</option><option value="done">Definitief</option><option value="bad">⚠️ Ongeldig</option></select>
+        <select id="pOp" aria-label="Bewerking"><option value="">Alle bewerkingen</option></select>
+        <select id="pCat" aria-label="Categorie"><option value="">Alle categorieën</option></select>
+        <input id="pSearch" type="search" placeholder="Zoek in puzzels…">
+      </div>
+      <div class="pz" id="pRules"></div>
+      <div class="filters">
+        <label id="pUsage"><input type="checkbox" id="pUsed"> Toon ook puzzels met gebruikte vragen</label>
+        <button id="pFocus" hidden></button>
+        <strong id="pCount"></strong>
+      </div>
     </div>
     <div class="cards" id="puzzles"></div>
+    <button id="pMore" hidden>Meer puzzels</button>
   </main>
 
   <!-- ===== Daily ===== -->
@@ -197,6 +211,6 @@
 
   <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="toast" id="toast" hidden></div>
-  <script src="js/keuren.js?v=23"></script>
+  <script src="js/keuren.js?v=25"></script>
 </body>
 </html>

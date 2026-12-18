@@ -463,3 +463,20 @@ kbd {
 .sp-list button { display: flex; gap: 10px; align-items: baseline; width: 100%; border: 0; background: none; text-align: left; padding: 5px 6px; border-radius: 8px; font-size: 13px; line-height: 1.35; }
 .sp-list button:hover { background: var(--accent-soft); }
 .sp-list b { flex: none; font-size: 12px; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--sp) 30%, transparent); }
+
+/* Puzzelmaker */
+#pRules:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:8px; margin-bottom:14px; }
+#pControls { font-size:14px; }
+#pControls label { cursor:pointer; }
+#pCount { margin-left:auto; }
+#puzzles { grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); }
+#puzzles .pz { display:flex; flex-direction:column; overflow-wrap:anywhere; }
+#puzzles .pz-head b { white-space:normal; }
+#puzzles .bulk-btns { margin-top:auto; display:flex; gap:8px; }
+.p-question { display:grid; grid-template-columns:1fr auto; gap:3px 8px; padding:10px 0; background:none; border:none; border-top:1px solid var(--line); text-align:left; font-size:14px; }
+.p-question:hover span { text-decoration:underline; }
+#pFocus, #pMore { background:var(--card); padding:9px 14px; border:1px solid var(--line); border-radius:12px; }
+#pMore { margin-top:16px; }
+.pz-forms { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; margin-top:8px; }
+.pz-forms button { background:none; border:1px solid var(--line); border-radius:8px; padding:3px 8px; font-size:13px; }
+.pz-forms button:hover { background:var(--accent-soft); }
