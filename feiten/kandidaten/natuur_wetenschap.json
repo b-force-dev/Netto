@@ -656,7 +656,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Spelerstest (5 lezers, allemaal laag): atlasfeit over een minder bekende berg.",
+          "op": "2026-12-18T08:31:02Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is Denali, de hoogste berg van Noord-Amerika?",

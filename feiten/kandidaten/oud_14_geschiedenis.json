@@ -664,7 +664,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Spelerstest (5 lezers, allemaal laag): veel mensen weten dit al (70 jaar), dus er valt niets te schatten.",
+          "op": "2026-12-18T08:31:02Z"
+        }
       },
       "explanation_nl": "Elizabeth II regeerde 70 jaar en 214 dagen. (en.wikipedia.org)",
       "explanation_en": "Elizabeth II reigned for 70 years and 214 days. (en.wikipedia.org)",

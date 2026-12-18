@@ -565,7 +565,13 @@
           "reden_a": "De kubus is herkenbaar, al is het tellen van zichtbare stukken wat technisch.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Spelerstest (5 lezers, allemaal laag): uit te rekenen (3×3×3 min het midden), dus het is een rekensom.",
+          "op": "2026-12-18T08:31:02Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many pieces are on a standard Rubik's Cube?",

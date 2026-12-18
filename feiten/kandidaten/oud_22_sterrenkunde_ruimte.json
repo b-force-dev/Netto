@@ -199,7 +199,13 @@
           "reden_a": "Ik tel maanlandingen.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Spelerstest (5 lezers, allemaal laag): bekend getal, dus er valt weinig te schatten.",
+          "op": "2026-12-18T08:31:02Z"
+        }
       },
       "explanation_nl": "Tijdens het Apolloprogramma liepen twaalf mensen op de maan. (science.nasa.gov)",
       "explanation_en": "Twelve people walked on the Moon during the Apollo programme. (science.nasa.gov)"
@@ -483,7 +489,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Spelerstest (5 lezers, allemaal laag): rond, bekend getal (100 km), dus er valt weinig te schatten.",
+          "op": "2026-12-18T08:31:02Z"
+        }
       },
       "explanation_nl": "De FAI legt deze grens van de ruimte op 100 km hoogte. (nl.wikipedia.org)",
       "explanation_en": "The FAI places this boundary of space at 100 km. (nl.wikipedia.org)",
