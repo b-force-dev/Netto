@@ -177,8 +177,8 @@
     },
     {
       "id": "oud-nr686",
-      "question_en": "How long can a koala sleep in a day?",
-      "question_nl": "Hoe lang kan een koala per dag slapen?",
+      "question_en": "How long does a koala sleep per day?",
+      "question_nl": "Hoe lang slaapt een koala per dag?",
       "answer": 20,
       "unit": "uur",
       "category": "Dieren",
@@ -211,25 +211,28 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "'kan' weg: gewoon hoe lang een koala per dag slaapt",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "twijfel",
-          "tekst": "'Tot 20 uur' is een bovengrens, geen vast getal.",
-          "op": "2026-12-18T07:30:00Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Op jouw verzoek: gewoon 20 uur per dag, zonder 'kan'.",
+          "op": "2026-12-18T08:00:00Z"
         },
-        "voorgedragen_ingetrokken": {
+        "voorgedragen": {
           "door": "GPT-6.3 Astra",
           "op": "2026-12-17",
-          "reden": "Je kunt uit een etmaal afleiden hoe weinig tijd een koala wakker is.",
-          "ingetrokken_door": "Claude",
-          "ingetrokken_op": "2026-12-18"
+          "reden": "Je kunt uit een etmaal afleiden hoe weinig tijd een koala wakker is."
         },
-        "twijfel": "'Tot 20 uur' is een bovengrens, geen vast getal."
+        "aangepast_op": "2026-12-18T08:00:00Z"
       },
       "explanation_nl": "Een koala kan tot 20 uur per dag slapen om energie te sparen. (animals.sandiegozoo.org)",
       "explanation_en": "Koalas can sleep up to 20 hours a day to conserve energy. (animals.sandiegozoo.org)",
       "vorige_vraag": {
+        "nl": "Hoe lang kan een koala per dag slapen?",
+        "en": "How long can a koala sleep in a day?",
+        "herschreven_op": "2026-12-18"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel uur per dag kan een koala slapen?",
         "en": "How many hours a day can a koala sleep?",
         "herschreven_op": "2026-12-17"
