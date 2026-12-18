@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "popsicle-uitvinder",
-      "question_en": "How old was the inventor of the Popsicle ice pop?",
-      "question_nl": "Hoe oud was de uitvinder van het Popsicle-waterijsje?",
+      "question_en": "How old was the Popsicle’s inventor when he came up with it?",
+      "question_nl": "Hoe oud was de uitvinder van het Popsicle-waterijsje toen hij het bedacht?",
       "answer": 11,
       "unit": "jaar",
       "category": "Eten en drinken",
@@ -16,7 +16,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Believe it or not, the person who invented the Popsicle® was 11-year old Frank Epperson in 1905!",
       "explanation_en": "Frank Epperson left his drink outside overnight with the stirrer in it and found it frozen the next morning.",
-      "explanation_nl": "Frank Epperson liet zijn drankje met het roerstaafje erin een nacht buiten staan en vond het de volgende ochtend bevroren terug."
+      "explanation_nl": "Frank Epperson liet zijn drankje met het roerstaafje erin een nacht buiten staan en vond het de volgende ochtend bevroren terug.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Believe it or not, the person who invented the Popsicle® was 11-year old Frank Epperson in 1905!",
+        "bron_geopend": true,
+        "bron_gezien_via": "https://web.archive.org/web/2024/https://www.popsicle.com/us/en/faq.html",
+        "plezier": 4,
+        "opmerking": "Bron (archiefkopie van de FAQ; live pagina geeft 403) zegt 11 jaar. Bekend ijsje, een kind als uitvinder verrast. Zin verduidelijkt: 'toen hij het bedacht', anders lijkt het de leeftijd bij overlijden.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How old was the inventor of the Popsicle ice pop?",
+          "question_nl": "Hoe oud was de uitvinder van het Popsicle-waterijsje?"
+        }
+      }
     },
     {
       "id": "esdoornsap-siroop",
@@ -30,7 +43,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "It takes about 40 litres of sap to make just one litre of syrup.",
       "explanation_en": "In Quebec, producers boil down maple sap until just one litre remains out of forty.",
-      "explanation_nl": "In Québec koken ze het sap van de esdoorn in tot er van veertig liter nog maar één over is."
+      "explanation_nl": "In Québec koken ze het sap van de esdoorn in tot er van veertig liter nog maar één over is.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "It takes about 40 litres of sap to make just one litre of syrup.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk in de bron (bron zegt 'about'; hulpwoord staat niet in de vraag). Bekend ding, je kunt redeneren naar een schatting en 40 verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "dunkin-eerste-assortiment",
@@ -44,7 +65,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The original Dunkin’ location raised the stakes with 52 varieties, one for each week of the year",
       "explanation_en": "Most shops had four varieties back then, but Dunkin’ had one for every week of the year.",
-      "explanation_nl": "De meeste zaken hadden toen vier soorten, maar Dunkin’ bedacht er één voor elke week van het jaar."
+      "explanation_nl": "De meeste zaken hadden toen vier soorten, maar Dunkin’ bedacht er één voor elke week van het jaar.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The original Dunkin’ location raised the stakes with 52 varieties, one for each week of the year",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal staat in het Dunkin'-persbericht (PDF geopend). Bekend merk, kleine wauw omdat andere zaken er vier hadden. Eén keer ja: plezier 3, grensgeval.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "kers-recordgewicht",
@@ -58,7 +87,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The heaviest cherry weighs 33.05 g (1.16 oz)",
       "explanation_en": "Alberto and Giuseppe Rosso’s record cherry weighed exactly 33.05 grams in Italy in 2021.",
-      "explanation_nl": "De Italiaanse recordkers van Alberto en Giuseppe Rosso woog in 2021 precies 33,05 gram."
+      "explanation_nl": "De Italiaanse recordkers van Alberto en Giuseppe Rosso woog in 2021 precies 33,05 gram.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The heaviest cherry weighs 33.05 g (1.16 oz)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "33,05 g naar 33 (decimalen). Guinness-pagina geopend, record van 22 juni 2021. Een gewone kers weegt een paar gram: 33 verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "appelhappen-minuut",
@@ -72,7 +109,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most apples bobbed in one minute is 37",
       "explanation_en": "In Japan in 2015, Cherry Yoshitake averaged more than one apple every two seconds.",
-      "explanation_nl": "In 2015 haalde Cherry Yoshitake in Japan gemiddeld elke twee seconden meer dan één appel uit het water."
+      "explanation_nl": "In 2015 haalde Cherry Yoshitake in Japan gemiddeld elke twee seconden meer dan één appel uit het water.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most apples bobbed in one minute is 37",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (37). Afgekeurd op plezier: puur gokken, onbekende recordhouder en een stuntrecord op een Guinness-challenge; vergelijkbare 'in één minuut'-vragen keurde de eigenaar af (hotdogs, aardbeien).",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "baskin-robbins-smaken",
@@ -86,7 +131,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "Burt Baskin and Irv Robbins had the crazy idea of offering 31 flavors of ice cream, a different flavor for every day of the month",
       "explanation_en": "The founders wanted you to be able to pick a different flavour every day for a month.",
-      "explanation_nl": "Het idee van de oprichters was dat je een maand lang elke dag een andere smaak kon kiezen."
+      "explanation_nl": "Het idee van de oprichters was dat je een maand lang elke dag een andere smaak kon kiezen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "Burt Baskin and Irv Robbins had the crazy idea of offering 31 flavors of ice cream, a different flavor for every day of the month",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Getal klopt (31). Afgekeurd: de 31 zit in het logo en de slogan van het merk en is te raden met 'een per dag van de maand'; Baskin-Robbins is bovendien nauwelijks bekend in Europa.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "olifantenknoflook-breedte",
@@ -100,7 +153,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The full bulb had a diameter of about 7.5 in (19 cm).",
       "explanation_en": "British grower Graham Barratt harvested the 1.75-kilogram bulb in 2026.",
-      "explanation_nl": "De Britse teler Graham Barratt oogstte in 2026 een bol van 1,75 kilogram."
+      "explanation_nl": "De Britse teler Graham Barratt oogstte in 2026 een bol van 1,75 kilogram.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The full bulb had a diameter of about 7.5 in (19 cm).",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: bron zegt 'about 7.5 in (19 cm)', een ongeveer-getal dat bijna een bijzaak is bij het gewichtsrecord (1,75 kg). Olifantenknoflook kent niemand, en 'breedte van de zwaarste bol' is vaag.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "marshmallows-vangen",
@@ -114,12 +175,20 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most marshmallows caught by mouth in one minute is 58",
       "explanation_en": "David Rush and Jonathan Hannon managed nearly one catch per second as a team in Idaho.",
-      "explanation_nl": "David Rush en Jonathan Hannon haalden in Idaho samen een tempo van bijna één vangst per seconde."
+      "explanation_nl": "David Rush en Jonathan Hannon haalden in Idaho samen een tempo van bijna één vangst per seconde.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most marshmallows caught by mouth in one minute is 58",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (58). Afgekeurd: stuntrecord van twee onbekende mensen, geen houvast om te schatten; vergelijkbaar met de afgekeurde 'in één minuut'-vragen.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "tootsie-pop-likmachine",
       "question_en": "How many licks did Purdue’s machine need to reach a lolly’s centre?",
-      "question_nl": "Hoeveel likken had de likmachine van Purdue nodig tot de lollykern?",
+      "question_nl": "Hoeveel likken had de likmachine van Purdue nodig om het midden van een lolly te bereiken?",
       "answer": 364,
       "unit": "likken",
       "category": "Eten en drinken",
@@ -128,7 +197,19 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "took an average of 364 licks to get to the center of a Tootsie Pop.",
       "explanation_en": "On a Tootsie Pop, Purdue’s artificial tongue averaged 364 licks, while the volunteers got there in just 252.",
-      "explanation_nl": "Bij een Tootsie Pop had de kunsttong van Purdue gemiddeld 364 likken nodig, terwijl de vrijwilligers er met 252 al waren."
+      "explanation_nl": "Bij een Tootsie Pop had de kunsttong van Purdue gemiddeld 364 likken nodig, terwijl de vrijwilligers er met 252 al waren.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "took an average of 364 licks to get to the center of a Tootsie Pop.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat in de bron (gemiddelde van de machine van Purdue; andere studies geven 411 en 252, dus 'Purdue' moet in de vraag blijven). Beroemde vraag, je kunt redeneren en 364 verrast. NL-zin verbeterd: 'lollykern' is geen Nederlands.",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "question_en": "How many licks did Purdue’s machine need to reach a lolly’s centre?",
+          "question_nl": "Hoeveel likken had de likmachine van Purdue nodig tot de lollykern?"
+        }
+      }
     },
     {
       "id": "popcorn-poftemperatuur",
@@ -142,7 +223,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "96% of popcorn are popped at 180°C (48 out of 50)",
       "explanation_en": "Only 17 of 50 kernels popped at 170 degrees Celsius, but ten degrees higher 48 popped.",
-      "explanation_nl": "Bij 170 graden poften maar 17 van de 50 korrels en tien graden hoger al 48."
+      "explanation_nl": "Bij 170 graden poften maar 17 van de 50 korrels en tien graden hoger al 48.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "96% of popcorn are popped at 180°C (48 out of 50)",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: de bron noemt 180 °C een 'kritische temperatuur van ongeveer 180 °C' (96 % gepoft, andere metingen 177-187 °C), dus geen vast brongetal; bovendien natuurkunde en een rond getal.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "subway-openingsdag",
@@ -156,7 +245,16 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "they sell 312 sandwiches the first day.",
       "explanation_en": "The shop opened by 17-year-old Fred DeLuca and his business partner was still called Pete’s Super Submarines.",
-      "explanation_nl": "De zaak van de 17-jarige Fred DeLuca en zijn zakenpartner heette toen nog Pete’s Super Submarines."
+      "explanation_nl": "De zaak van de 17-jarige Fred DeLuca en zijn zakenpartner heette toen nog Pete’s Super Submarines.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "they sell 312 sandwiches the first day.",
+        "bron_geopend": true,
+        "bron_gezien_via": "https://web.archive.org/web/2024/https://www.subway.com/en-us/aboutus/history",
+        "plezier": 3,
+        "opmerking": "Getal klopt (312, archiefkopie; live pagina niet bereikbaar). Afgekeurd: bekend merk, maar het getal van één openingsdag is puur gokken en verrast niet; twijfel tussen 3 en afkeuren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "saffraan-krokussen",
@@ -169,8 +267,20 @@
       "source_url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/saffron",
       "checked_on": "2026-12-18",
       "evidence_nl": "Each plant typically produces 2 to 4 flowers, and approximately 150 flowers are needed to yield 1 gram of dried spice.",
-      "explanation_en": "Only the tiny stigmas of each saffron crocus are dried to make the spice.",
-      "explanation_nl": "Van elke saffraankrokus worden alleen de piepkleine stempels van de bloem gedroogd."
+      "explanation_en": "Only the tiny stigmas of each saffron crocus are dried to make the spice; the source puts it at approximately 150 flowers per gram.",
+      "explanation_nl": "Van elke saffraankrokus worden alleen de piepkleine stempels gedroogd; volgens de bron zijn ongeveer 150 bloemen nodig voor één gram.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Each plant typically produces 2 to 4 flowers, and approximately 150 flowers are needed to yield 1 gram of dried spice.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (UC Master Gardeners) zegt 'approximately 150'. Andere bronnen geven iets andere aantallen, dus de nuance staat nu in de uitleg. Saffraan is bekend en 150 bloemen voor één gram verrast sterk; je kunt redeneren (piepkleine stempels).",
+        "gekeurd_op": "2026-12-18",
+        "oud": {
+          "explanation_en": "Only the tiny stigmas of each saffron crocus are dried to make the spice.",
+          "explanation_nl": "Van elke saffraankrokus worden alleen de piepkleine stempels van de bloem gedroogd."
+        }
+      }
     },
     {
       "id": "tonijn-veilinggewicht",
@@ -184,7 +294,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "It was caught in Oma, Aomori, Japan, and it weighed 243 kg (535 lb 11.52 oz).",
       "explanation_en": "The bluefin fetched over three million dollars in Tokyo, but the sushi sold at the usual price.",
-      "explanation_nl": "De blauwvintonijn bracht in Tokio ruim drie miljoen dollar op, maar de sushi ging voor de gewone prijs over de toonbank."
+      "explanation_nl": "De blauwvintonijn bracht in Tokio ruim drie miljoen dollar op, maar de sushi ging voor de gewone prijs over de toonbank.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "It was caught in Oma, Aomori, Japan, and it weighed 243 kg (535 lb 11.52 oz).",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (243 kg, record van 5 januari 2026). Afgekeurd: het record wordt bijna elk jaar in januari verbroken (volgende veiling begin januari 2027), dus het getal veroudert; en de wauw zit in de prijs, niet in het gewicht.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "bladerdeeg-laagjes",
@@ -198,7 +316,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "What you end up with is a super-light, crisp and flaky pastry that has exactly 729 layers and about 100000001 uses.",
       "explanation_en": "The baker rolls out the dough each time and folds it in thirds like a letter.",
-      "explanation_nl": "De bakker rolt het deeg telkens uit en vouwt het in drieën zoals een brief."
+      "explanation_nl": "De bakker rolt het deeg telkens uit en vouwt het in drieën zoals een brief.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "What you end up with is a super-light, crisp and flaky pastry that has exactly 729 layers",
+        "bron_geopend": true,
+        "plezier": 1,
+        "opmerking": "Afgekeurd: rekensom (3 tot de zesde macht) en de bron is zelf onzeker (een lezer wijst op 729 of 2187 lagen, afhankelijk van de telwijze).",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "perzik-recordgewicht",
@@ -212,7 +338,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The heaviest peach is 926.33 g (2 lb 0.67 oz)",
       "explanation_en": "Japanese grower Hidenori Abe’s peach came close to a kilogram in 2026 at 926.33 grams.",
-      "explanation_nl": "De perzik van de Japanse teler Hidenori Abe kwam in 2026 met 926,33 gram dicht bij een kilo."
+      "explanation_nl": "De perzik van de Japanse teler Hidenori Abe kwam in 2026 met 926,33 gram dicht bij een kilo.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The heaviest peach is 926.33 g (2 lb 0.67 oz)",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "926,33 g naar 926 (decimalen). Guinness-pagina geopend, verificatie 11 september 2026. Een perzik weegt zo'n 150 gram, bijna een kilo verrast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "theezetten-uur",
@@ -226,7 +360,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most cups of tea made in one hour (individual) is 249",
       "explanation_en": "Ingar Valentyn made three kinds of rooibos in South Africa, including strawberry and vanilla blends.",
-      "explanation_nl": "Ingar Valentyn zette in Zuid-Afrika rooibos in drie smaken, waaronder aardbei en vanille."
+      "explanation_nl": "Ingar Valentyn zette in Zuid-Afrika rooibos in drie smaken, waaronder aardbei en vanille.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most cups of tea made in one hour (individual) is 249",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (249), maar de Guinness-pagina meldt dat het record niet meer actief is. Bovendien onbekende recordhouder en een stunt zonder houvast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "kroningsquiche-spinazie",
@@ -240,7 +382,16 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "180g cooked spinach, lightly chopped",
       "explanation_en": "The royal recipe calls for cooked, chopped spinach alongside broad beans and cheddar.",
-      "explanation_nl": "In het recept van het Britse hof gaat de spinazie gekookt en fijngehakt bij de tuinbonen en cheddar."
+      "explanation_nl": "In het recept van het Britse hof gaat de spinazie gekookt en fijngehakt bij de tuinbonen en cheddar.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "180g cooked spinach, lightly chopped",
+        "bron_geopend": true,
+        "bron_gezien_via": "https://web.archive.org/web/2024/https://www.royal.uk/the-coronation-quiche",
+        "plezier": 2,
+        "opmerking": "Getal staat in het recept (archiefkopie; live pagina geeft 403). Afgekeurd: receptdetail waar je niet naar kunt redeneren; gram gekookte spinazie is een gok.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "ijssalon-keuzerecord",
@@ -254,7 +405,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The most flavours of ice cream commercially available is 238",
       "explanation_en": "La Casa Gelato in Vancouver had all those flavours on sale at once when Guinness visited in 2019.",
-      "explanation_nl": "La Casa Gelato in Vancouver had al die smaken tegelijk te koop toen Guinness in 2019 langskwam."
+      "explanation_nl": "La Casa Gelato in Vancouver had al die smaken tegelijk te koop toen Guinness in 2019 langskwam.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "The most flavours of ice cream commercially available is 238",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Getal klopt (238, La Casa Gelato in Vancouver, 2019), maar die zaak heeft volgens de bron over 500 smaken gehad; verwarrend. Een onbekende ijssalon als onderwerp en 'recordijssalon' geeft geen houvast.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "lajia-noedels",
@@ -268,7 +427,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "A 4,000-year-old bowl of noodles unearthed in China is the earliest example ever found",
       "explanation_en": "Buried under three metres of sediment at Lajia was a bowl of thin yellow noodles made from two kinds of millet.",
-      "explanation_nl": "Onder drie meter aarde lag in Lajia een kom met dunne gele noedels van twee soorten gierst."
+      "explanation_nl": "Onder drie meter aarde lag in Lajia een kom met dunne gele noedels van twee soorten gierst.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "A 4,000-year-old bowl of noodles unearthed in China is the earliest example ever found",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: rond geschat getal (4.000 jaar); een oudheidkundige schatting, geen vast brongetal.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "restaurant-zitplaatsen",
@@ -282,7 +449,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The largest restaurant is the Bawabet Dimashq Restaurant (Damascus Gate Restaurant) which has 6,014 seats.",
       "explanation_en": "When the record was verified in 2008, the restaurant in Damascus covered 20,000 square metres.",
-      "explanation_nl": "Bij de recordmeting in 2008 besloeg het restaurant in Damascus in totaal 20.000 vierkante meter."
+      "explanation_nl": "Bij de recordmeting in 2008 besloeg het restaurant in Damascus in totaal 20.000 vierkante meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The largest restaurant is the Bawabet Dimashq Restaurant (Damascus Gate Restaurant) which has 6,014 seats.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk bij Guinness (geverifieerd 15 mei 2008). Je kunt redeneren (een gewoon restaurant heeft tientallen plaatsen) en zesduizend verrast. Let op: de zaak in Damascus kan veranderd zijn; de vraag staat daarom in de verleden tijd.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "ben-jerry-startkapitaal",
@@ -296,7 +471,16 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "a $12,000 investment ($4,000 of it borrowed)",
       "explanation_en": "They borrowed a third of the money and opened their ice cream shop in a converted petrol station.",
-      "explanation_nl": "Ze leenden een derde van het startkapitaal en openden hun ijssalon in een verbouwd tankstation."
+      "explanation_nl": "Ze leenden een derde van het startkapitaal en openden hun ijssalon in een verbouwd tankstation.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "a $12,000 investment ($4,000 of it borrowed)",
+        "bron_geopend": true,
+        "bron_gezien_via": "https://web.archive.org/web/2024/https://www.benjerry.com/about-us",
+        "plezier": 3,
+        "opmerking": "Getal klopt (archiefkopie 2023; live pagina geeft 403). Afgekeurd: bedrag in dollars van 1978 zonder houvast en een rond getal; een speler weet niet wat 12.000 dollar toen was.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "oudste-brood",
@@ -310,7 +494,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "The oldest bread is 14,400 years old, and was discovered by the University of Copenhagen Archaeological Research Group (Denmark) in the Black Desert, Jordan.",
       "explanation_en": "Researchers found the bread in Jordan’s Black Desert, pushing the history of breadmaking back by 5,000 years.",
-      "explanation_nl": "Onderzoekers vonden het brood in de Zwarte Woestijn in Jordanië en schoven de geschiedenis van het broodbakken zo 5.000 jaar terug."
+      "explanation_nl": "Onderzoekers vonden het brood in de Zwarte Woestijn in Jordanië en schoven de geschiedenis van het broodbakken zo 5.000 jaar terug.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The oldest bread is 14,400 years old, and was discovered by the University of Copenhagen Archaeological Research Group (Denmark) in the Black Desert, Jordan.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Getal staat letterlijk bij Guinness. Brood is bekend; mensen denken aan Egypte (ongeveer 5.000 jaar), dus 14.400 jaar (voor de landbouw) verrast. Een datering uit onderzoek, geen record dat jaarlijks verandert.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "elizabeth-bruidstaart",
@@ -324,7 +516,16 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "It produced 2,000 slices for guests and hundreds more were sent on to charities and organisations.",
       "explanation_en": "One tier of the cake was saved for Prince Charles’s christening the following year.",
-      "explanation_nl": "Eén laag van de taart bleef bewaard voor de doop van prins Charles een jaar later."
+      "explanation_nl": "Eén laag van de taart bleef bewaard voor de doop van prins Charles een jaar later.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "It produced 2,000 slices for guests and hundreds more were sent on to charities and organisations.",
+        "bron_geopend": true,
+        "bron_gezien_via": "https://web.archive.org/web/2024/https://www.royal.uk/royal-wedding-cakes-history",
+        "plezier": 2,
+        "opmerking": "Getal staat in de bron (archiefkopie; live pagina geeft 403). Afgekeurd: rond getal (2.000), een bruiloft uit 1948 zonder houvast en een taart waar je niet naar kunt redeneren.",
+        "gekeurd_op": "2026-12-18"
+      }
     },
     {
       "id": "ierse-veenboter",
@@ -338,7 +539,15 @@
       "checked_on": "2026-12-18",
       "evidence_nl": "In 2013, a turf cutter in County Offaly found a 100-pound, 5,000-year-old chunk.",
       "explanation_en": "In 2013 a turf cutter in County Offaly found a lump heavier than a packed suitcase.",
-      "explanation_nl": "Een turfsteker stuitte in 2013 in het Ierse graafschap Offaly op een klomp die zwaarder was dan een volle koffer."
+      "explanation_nl": "Een turfsteker stuitte in 2013 in het Ierse graafschap Offaly op een klomp die zwaarder was dan een volle koffer.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "In 2013, a turf cutter in County Offaly found a 100-pound, 5,000-year-old chunk.",
+        "bron_geopend": true,
+        "plezier": 2,
+        "opmerking": "Afgekeurd: rond geschat getal (5.000 jaar) van een onbekende vondst zonder bekend houvast.",
+        "gekeurd_op": "2026-12-18"
+      }
     }
   ]
 }
