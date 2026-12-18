@@ -1727,8 +1727,8 @@
     },
     {
       "id": "baseball-stitches",
-      "question_en": "How many double stitches hold a regulation baseball together?",
-      "question_nl": "Hoeveel dubbele steken houden een honkbal bij elkaar?",
+      "question_en": "How many stitches are on a baseball?",
+      "question_nl": "Hoeveel steken zitten er in een honkbal?",
       "answer": 108,
       "unit": "dubbele steken",
       "category": "Sport",
@@ -1756,7 +1756,18 @@
           "reden_a": "De naden van een honkbal zijn een niche sportdetail en moeilijk te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dubbele steken houden een honkbal bij elkaar?",
+        "en": "How many double stitches hold a regulation baseball together?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {

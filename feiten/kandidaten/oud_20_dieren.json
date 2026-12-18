@@ -460,8 +460,8 @@
     },
     {
       "id": "oud-nr657",
-      "question_en": "What top speed in kilometres per hour was recorded for a sprinting lion?",
-      "question_nl": "Hoeveel kilometer per uur haalde een leeuw bij een meting van zijn topsnelheid?",
+      "question_en": "How fast can a lion run?",
+      "question_nl": "Hoe hard kan een leeuw rennen?",
       "answer": 74,
       "unit": "kilometer per uur",
       "category": "Dieren",
@@ -497,10 +497,21 @@
           "reden_a": "Een sprintende leeuw is boeiend, maar topsnelheden van dieren blijven lastig te schatten.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "explanation_nl": "Bij een leeuw werd 74,1 km/u gemeten, afgerond 74 km/u. (en.wikipedia.org)",
-      "explanation_en": "A lion was recorded at 74.1 km/h, which rounds to 74 km/h. (en.wikipedia.org)"
+      "explanation_en": "A lion was recorded at 74.1 km/h, which rounds to 74 km/h. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer per uur haalde een leeuw bij een meting van zijn topsnelheid?",
+        "en": "What top speed in kilometres per hour was recorded for a sprinting lion?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      }
     },
     {
       "id": "oud-nr163",

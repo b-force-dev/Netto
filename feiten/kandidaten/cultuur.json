@@ -434,8 +434,8 @@
     },
     {
       "id": "stradivari-instruments",
-      "question_en": "How many instruments did violin maker Antonio Stradivari make?",
-      "question_nl": "Hoeveel instrumenten maakte vioolbouwer Antonio Stradivari?",
+      "question_en": "How many instruments did Stradivari make?",
+      "question_nl": "Hoeveel instrumenten maakte Stradivari?",
       "answer": 1116,
       "unit": "instrumenten",
       "category": "Muziek",
@@ -459,9 +459,20 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Het beroep van Stradivari toegevoegd."
+        "aanpassing": "Het beroep van Stradivari toegevoegd.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel instrumenten maakte vioolbouwer Antonio Stradivari?",
+        "en": "How many instruments did violin maker Antonio Stradivari make?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel instrumenten maakte Antonio Stradivari?",
         "en": "How many instruments did Antonio Stradivari make?",
         "herschreven_op": "2026-12-17"
@@ -745,8 +756,8 @@
     },
     {
       "id": "first-oscars-attendees",
-      "question_en": "How many people attended the very first Academy Awards dinner in 1929?",
-      "question_nl": "Hoeveel mensen waren er bij het allereerste Oscardiner in 1929?",
+      "question_en": "How many people attended the very first Oscars ceremony?",
+      "question_nl": "Hoeveel mensen waren er bij de allereerste Oscaruitreiking?",
       "answer": 270,
       "unit": "mensen",
       "category": "Film",
@@ -767,7 +778,18 @@
           "reden_a": "Ik stel me een klein diner voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel mensen waren er bij het allereerste Oscardiner in 1929?",
+        "en": "How many people attended the very first Academy Awards dinner in 1929?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
@@ -1170,8 +1192,8 @@
     },
     {
       "id": "christie-detective-novels",
-      "question_en": "How many detective novels did Agatha Christie write between 1920 and her death in 1976?",
-      "question_nl": "Hoeveel detectiveromans schreef Agatha Christie tussen 1920 en haar dood in 1976?",
+      "question_en": "How many detective novels did Agatha Christie write?",
+      "question_nl": "Hoeveel detectiveromans schreef Agatha Christie?",
       "answer": 66,
       "unit": "romans",
       "category": "Boeken",
@@ -1192,9 +1214,20 @@
           "reden_a": "Ik reken in boeken per jaar.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 3
+        "plezier_voor_spelers": 3,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel detectiveromans schreef Agatha Christie tussen 1920 en haar dood in 1976?",
+        "en": "How many detective novels did Agatha Christie write between 1920 and her death in 1976?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "en": "How many detective novels did Agatha Christie write?",
         "nl": "Hoeveel detectiveromans schreef Agatha Christie?",
         "herschreven_op": "2026-12-13"
@@ -2156,8 +2189,8 @@
     },
     {
       "id": "last-supper-width-cm",
-      "question_en": "How wide is Leonardo da Vinci’s mural The Last Supper?",
-      "question_nl": "Hoe breed is de muurschildering Het Laatste Avondmaal van Da Vinci?",
+      "question_en": "How wide is Leonardo da Vinci's The Last Supper?",
+      "question_nl": "Hoe breed is Het Laatste Avondmaal van Leonardo da Vinci?",
       "answer": 880,
       "unit": "cm",
       "category": "Kunst",
@@ -2181,14 +2214,25 @@
           "reden_b": "De exacte breedte is een catalogusmaat en lijkt sterk op Las Meninas in dit blok."
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoe breed is de muurschildering Het Laatste Avondmaal van Da Vinci?",
+        "en": "How wide is Leonardo da Vinci’s mural The Last Supper?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe breed is het Laatste Avondmaal van Da Vinci, in cm?",
         "en": "How wide is da Vinci's wall painting The Last Supper, in cm?",
         "herschreven_op": "2026-12-17"
       },
-      "vorige_vraag_2": {
+      "vorige_vraag_3": {
         "en": "How wide is Leonardo da Vinci's wall painting The Last Supper in Milan, in centimetres?",
         "nl": "Hoe breed is de muurschildering Het Laatste Avondmaal van Leonardo da Vinci in Milaan, in centimeter?",
         "herschreven_op": "2026-12-13"
@@ -2349,7 +2393,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe zwaar is de Steen van Rosetta, in kilogram?",

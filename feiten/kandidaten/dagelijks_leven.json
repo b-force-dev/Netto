@@ -862,8 +862,8 @@
     },
     {
       "id": "iso838-hole-spacing-mm",
-      "question_en": "How far apart are the centres of the holes from a two-hole punch?",
-      "question_nl": "Hoe ver uit elkaar liggen de middens van de gaten van een tweegaatsperforator?",
+      "question_en": "How far apart are the two holes made by a hole punch?",
+      "question_nl": "Hoe ver liggen de twee gaatjes van een perforator uit elkaar?",
       "answer": 80,
       "unit": "mm",
       "category": "Kantoor",
@@ -884,11 +884,22 @@
           "reden_a": "Ik zie mijn perforator voor me.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
-      "explanation_en": "The standard is ISO 838. The holes have a diameter of 6 mm.",
-      "explanation_nl": "De norm is ISO 838. De gaten hebben een diameter van 6 mm.",
+      "explanation_en": "Measured from centre to centre. It is the same everywhere in the world, so every binder fits.",
+      "explanation_nl": "Gemeten van midden tot midden. Het is overal ter wereld hetzelfde, zodat alle ordners passen.",
       "vorige_vraag": {
+        "nl": "Hoe ver uit elkaar liggen de middens van de gaten van een tweegaatsperforator?",
+        "en": "How far apart are the centres of the holes from a two-hole punch?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "en": "How many millimetres are between the centres of the two holes made by a standard two-hole office punch?",
         "nl": "Hoeveel millimeter zit er tussen de middelpunten van de twee gaten die een standaard tweegaats-perforator maakt?",
         "herschreven_op": "2026-12-13"

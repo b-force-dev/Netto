@@ -634,8 +634,8 @@
     },
     {
       "id": "oud-nr1062",
-      "question_en": "How much does a typical moai statue on Easter Island weigh?",
-      "question_nl": "Wat weegt een doorsnee moai-beeld op Paaseiland?",
+      "question_en": "How much does a moai on Easter Island weigh on average?",
+      "question_nl": "Hoe zwaar is een moai op Paaseiland gemiddeld?",
       "answer": 12500,
       "unit": "kilogram",
       "category": "Kunst en cultuur",
@@ -674,15 +674,27 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg. Stippellijn toegevoegd.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "explanation_nl": "Het gebruikelijke gewicht van een moai is 12,5 ton, oftewel 12.500 kilogram. (Wikipedia)",
       "explanation_en": "A typical moai weighs 12.5 metric tonnes, or 12,500 kilograms. (Wikipedia)",
       "vorige_vraag": {
+        "nl": "Wat weegt een doorsnee moai-beeld op Paaseiland?",
+        "en": "How much does a typical moai statue on Easter Island weigh?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel kilogram weegt een typisch moai-beeld op Paaseiland?",
         "en": "How many kilograms does a typical moai statue on Easter Island weigh?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr1066",

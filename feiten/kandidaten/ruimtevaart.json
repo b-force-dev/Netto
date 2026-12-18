@@ -299,8 +299,8 @@
     },
     {
       "id": "ruimte-saturnv-hoogte",
-      "question_en": "How tall was the Saturn V rocket with the Apollo spacecraft on top?",
-      "question_nl": "Hoe hoog was de Saturn V-raket met het Apollo-ruimtevaartuig erop?",
+      "question_en": "How tall was the Saturn V, the rocket of the Moon missions?",
+      "question_nl": "Hoe hoog was de Saturn V, de raket van de maanreizen?",
       "answer": 111,
       "unit": "m",
       "category": "Raketten",
@@ -324,9 +324,20 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De raket met Apollo erbovenop expliciet benoemd."
+        "aanpassing": "De raket met Apollo erbovenop expliciet benoemd.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoe hoog was de Saturn V-raket met het Apollo-ruimtevaartuig erop?",
+        "en": "How tall was the Saturn V rocket with the Apollo spacecraft on top?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe hoog is de Saturn V raket, in meter?",
         "en": "How tall is the Saturn V rocket, in metres?",
         "herschreven_op": "2026-12-17"

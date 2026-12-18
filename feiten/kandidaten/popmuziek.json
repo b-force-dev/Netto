@@ -161,8 +161,8 @@
     },
     {
       "id": "eurovision-1956-countries",
-      "question_en": "How many countries took part in the first Eurovision Song Contest in 1956?",
-      "question_nl": "Hoeveel landen deden mee aan het eerste Eurovisiesongfestival in 1956?",
+      "question_en": "How many countries took part in the very first Eurovision Song Contest?",
+      "question_nl": "Hoeveel landen deden mee aan het allereerste Songfestival?",
       "answer": 7,
       "unit": "landen",
       "category": "eurovisie",
@@ -185,7 +185,18 @@
           "reden_a": "Eurovisie is bekend en het kleine deelnemersaantal bij de start is leuk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel landen deden mee aan het eerste Eurovisiesongfestival in 1956?",
+        "en": "How many countries took part in the first Eurovision Song Contest in 1956?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
@@ -215,7 +226,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel seconden duurt het nummer Bohemian Rhapsody van Queen?",
@@ -383,7 +400,13 @@
           "reden_a": "Een wereldberoemd album en de lange hitgeschiedenis maken het aantal weken leuk.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 5
+        "plezier_voor_spelers": 5,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
         "en": "How many non-consecutive weeks did Thriller top the US Billboard album chart?",

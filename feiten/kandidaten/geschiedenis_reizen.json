@@ -86,7 +86,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed. Stippellijn toegevoegd.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel dagen deed het Kon-Tiki-vlot over de Grote Oceaan?",
@@ -97,7 +103,8 @@
         "en": "How many days did Thor Heyerdahl's raft Kon-Tiki take to cross the Pacific Ocean in 1947?",
         "nl": "Hoeveel dagen deed Thor Heyerdahls vlot Kon-Tiki in 1947 over de oversteek van de Grote Oceaan?",
         "herschreven_op": "2026-12-13"
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "mallard-record-mph",
@@ -536,8 +543,8 @@
     },
     {
       "id": "sphinx-length-m",
-      "question_en": "How long is the Great Sphinx of Giza from its front paws to its tail?",
-      "question_nl": "Hoe lang is de Grote Sfinx van Gizeh van voorpoten tot staart?",
+      "question_en": "How long is the Great Sphinx of Giza?",
+      "question_nl": "Hoe lang is de Grote Sfinx van Gizeh?",
       "answer": 73,
       "unit": "m",
       "category": "Oude bouwwerken",
@@ -559,13 +566,26 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoe lang is de Grote Sfinx van Gizeh van voorpoten tot staart?",
+        "en": "How long is the Great Sphinx of Giza from its front paws to its tail?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe lang is de Grote Sfinx van Gizeh, van de poten tot de staart, in meter?",
         "en": "How long is the Great Sphinx of Giza, from its paws to its tail, in metres?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "explanation_nl": "Gemeten van de voorpoten tot de staart.",
+      "explanation_en": "Measured from the front paws to the tail."
     },
     {
       "id": "trans-siberian-time-zones",
@@ -2325,7 +2345,13 @@
           "reden_a": "Bijna duizend gebouwen maakt de naam logisch.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       }
     },
     {

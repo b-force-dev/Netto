@@ -496,7 +496,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "explanation_nl": "In 1620 bracht de Mayflower 66 dagen op zee door. (plimoth.org)",
       "explanation_en": "The Mayflower spent 66 days at sea in 1620. (plimoth.org)",
@@ -841,8 +847,8 @@
     },
     {
       "id": "oud-nr323",
-      "question_en": "How many Allied soldiers were evacuated from Dunkirk during World War II?",
-      "question_nl": "Hoeveel geallieerde soldaten werden in de Tweede Wereldoorlog uit Duinkerke geëvacueerd?",
+      "question_en": "How many Allied soldiers were rescued from Dunkirk in 1940?",
+      "question_nl": "Hoeveel geallieerde soldaten werden er in 1940 uit Duinkerken gered?",
       "answer": 338226,
       "unit": "soldaten",
       "category": "Geschiedenis",
@@ -875,10 +881,21 @@
           "reden_a": "De evacuatie bij Duinkerke is een groot menselijk verhaal met indrukwekkende schaal.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "explanation_nl": "De geallieerden evacueerden 338.226 soldaten uit Duinkerke. (en.wikipedia.org)",
-      "explanation_en": "The Allies evacuated 338,226 soldiers from Dunkirk. (en.wikipedia.org)"
+      "explanation_en": "The Allies evacuated 338,226 soldiers from Dunkirk. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel geallieerde soldaten werden in de Tweede Wereldoorlog uit Duinkerke geëvacueerd?",
+        "en": "How many Allied soldiers were evacuated from Dunkirk during World War II?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      }
     },
     {
       "id": "oud-nr40",

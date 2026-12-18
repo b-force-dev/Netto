@@ -244,8 +244,8 @@
     },
     {
       "id": "machu-picchu-hoogte",
-      "question_en": "How high above sea level is the Inca city of Machu Picchu?",
-      "question_nl": "Hoe hoog boven zeeniveau ligt de Incastad Machu Picchu?",
+      "question_en": "How high is Machu Picchu?",
+      "question_nl": "Hoe hoog ligt Machu Picchu?",
       "answer": 2430,
       "unit": "meter",
       "category": "steden",
@@ -269,9 +269,20 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald."
+        "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoe hoog boven zeeniveau ligt de Incastad Machu Picchu?",
+        "en": "How high above sea level is the Inca city of Machu Picchu?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Op hoeveel meter boven zeeniveau ligt de Inca-stad Machu Picchu?",
         "en": "At how many metres above sea level is the Inca city of Machu Picchu?",
         "herschreven_op": "2026-12-17"

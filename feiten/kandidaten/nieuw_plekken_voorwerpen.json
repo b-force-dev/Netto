@@ -592,8 +592,8 @@
     },
     {
       "id": "apollo-11-lunar-samples",
-      "question_en": "How many kilograms of Moon rocks and soil did the Apollo 11 astronauts collect?",
-      "question_nl": "Hoeveel kilo maanstenen en maangrond verzamelden de astronauten van Apollo 11?",
+      "question_en": "How much Moon rock did Apollo 11 bring back to Earth?",
+      "question_nl": "Hoeveel maansteen nam Apollo 11 mee terug naar de aarde?",
       "answer": 22,
       "unit": "kilogram",
       "category": "ruimtevaart",
@@ -609,7 +609,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "NASA geeft 21,55 kg; 22 is afronding van een decimaal en mag. Verrassend weinig.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilo maanstenen en maangrond verzamelden de astronauten van Apollo 11?",
+        "en": "How many kilograms of Moon rocks and soil did the Apollo 11 astronauts collect?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {

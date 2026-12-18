@@ -494,8 +494,8 @@
     },
     {
       "id": "cyclone-lifetime",
-      "question_en": "How many days did the longest tropical cyclone on record last?",
-      "question_nl": "Hoeveel dagen duurde de langste tropische cycloon ooit gemeten?",
+      "question_en": "How long did the longest-lasting hurricane ever recorded last?",
+      "question_nl": "Hoe lang duurde de langste orkaan ooit gemeten?",
       "answer": 36,
       "unit": "dagen",
       "category": "Natuur",
@@ -511,7 +511,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Vanuit een storm die na een dag overwaait is ruim een maand verrassend. De uitleg noemt de juiste grens voor stormkracht.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen duurde de langste tropische cycloon ooit gemeten?",
+        "en": "How many days did the longest tropical cyclone on record last?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
@@ -750,8 +761,8 @@
     },
     {
       "id": "opportunity-total-drive",
-      "question_en": "How many kilometres did NASA’s Opportunity rover drive in its 14 years on Mars?",
-      "question_nl": "Hoeveel kilometer reed de Marswagen Opportunity in zijn veertien jaar op Mars?",
+      "question_en": "How far did the Opportunity rover drive in its fourteen years on Mars?",
+      "question_nl": "Hoe ver reed Marswagen Opportunity in zijn veertien jaar op Mars?",
       "answer": 45,
       "unit": "kilometer",
       "category": "Ruimtevaart",
@@ -767,7 +778,18 @@
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Veertien jaar rijden en dan nauwelijks verder dan een marathon komen is een mooie tegenstelling.",
-        "gekeurd_op": "2026-12-17"
+        "gekeurd_op": "2026-12-17",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer reed de Marswagen Opportunity in zijn veertien jaar op Mars?",
+        "en": "How many kilometres did NASA’s Opportunity rover drive in its 14 years on Mars?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {

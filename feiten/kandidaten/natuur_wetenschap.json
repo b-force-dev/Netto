@@ -1028,8 +1028,8 @@
     },
     {
       "id": "hottest",
-      "question_en": "How many degrees Celsius is the highest temperature ever recorded on Earth?",
-      "question_nl": "Hoeveel graden Celsius is de hoogste temperatuur ooit op aarde gemeten?",
+      "question_en": "What is the highest temperature ever recorded on Earth?",
+      "question_nl": "Wat is de hoogste temperatuur ooit gemeten op aarde?",
       "answer": 57,
       "unit": "graden Celsius",
       "category": "weer",
@@ -1049,7 +1049,18 @@
           "reden_a": "Ik vergelijk met een hittegolf.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel graden Celsius is de hoogste temperatuur ooit op aarde gemeten?",
+        "en": "How many degrees Celsius is the highest temperature ever recorded on Earth?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
@@ -2470,8 +2481,8 @@
     },
     {
       "id": "whale_shark",
-      "question_en": "How many meters long was the largest reliably recorded whale shark?",
-      "question_nl": "Hoeveel meter lang was de grootste betrouwbaar gemeten walvishaai?",
+      "question_en": "How long was the largest whale shark ever measured?",
+      "question_nl": "Hoe lang was de grootste walvishaai ooit gemeten?",
       "answer": 19,
       "unit": "meter",
       "category": "plant en dier",
@@ -2497,13 +2508,24 @@
           "reden_a": "Ik denk aan een lange bus.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter lang was de grootste betrouwbaar gemeten walvishaai?",
+        "en": "How many meters long was the largest reliably recorded whale shark?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
       "id": "great_white",
-      "question_en": "How long was the longest reliably measured great white shark?",
-      "question_nl": "Hoe lang was de langste betrouwbaar gemeten witte haai?",
+      "question_en": "How long was the largest great white shark ever measured?",
+      "question_nl": "Hoe lang was de grootste witte haai ooit gemeten?",
       "answer": 602,
       "unit": "centimeter",
       "category": "plant en dier",
@@ -2532,9 +2554,20 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid staat al bij het antwoord."
+        "aanpassing": "De eenheid staat al bij het antwoord.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoe lang was de langste betrouwbaar gemeten witte haai?",
+        "en": "How long was the longest reliably measured great white shark?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel centimeter lang was de langste betrouwbaar gemeten witte haai?",
         "en": "How many centimeters long was the longest reliably measured great white shark?",
         "herschreven_op": "2026-12-17"

@@ -499,8 +499,8 @@
     },
     {
       "id": "oud-nr247",
-      "question_en": "How many steps lead from the top of the Statue of Liberty's pedestal to the crown?",
-      "question_nl": "Hoeveel traptreden leiden van de bovenkant van de sokkel van het Vrijheidsbeeld naar de kroon?",
+      "question_en": "How many steps does the spiral staircase inside the Statue of Liberty have up to the crown?",
+      "question_nl": "Hoeveel treden heeft de wenteltrap in het Vrijheidsbeeld naar de kroon?",
       "answer": 162,
       "unit": "traptreden",
       "category": "Gebouwen en infrastructuur",
@@ -538,7 +538,18 @@
           "reden_a": "Ik voel de klim al.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel traptreden leiden van de bovenkant van de sokkel van het Vrijheidsbeeld naar de kroon?",
+        "en": "How many steps lead from the top of the Statue of Liberty's pedestal to the crown?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {

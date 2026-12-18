@@ -366,10 +366,10 @@
   },
   {
     "id": "hs-008",
-    "question_en": "What was the Sony PlayStation's US launch price in 1995?",
-    "question_nl": "Wat kostte de PlayStation in de VS bij de introductie in 1995?",
+    "question_en": "How much did the first PlayStation cost in the US?",
+    "question_nl": "Wat kostte de eerste PlayStation in Amerika?",
     "answer": 299,
-    "unit": "US dollars",
+    "unit": "dollar",
     "category": "toys and games (price with year)",
     "why_uncertain": "Consoles today cost 400-600 dollars; in 1995 money the price is not obvious.",
     "source_url": "https://en.wikipedia.org/wiki/PlayStation_(console)",
@@ -388,13 +388,26 @@
         "reden_a": "Ik vergelijk met consoles van nu.",
         "reden_b": ""
       },
-      "plezier_voor_spelers": 4
+      "plezier_voor_spelers": 4,
+      "claude_mening": {
+        "eens": true,
+        "oordeel": "goed",
+        "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+        "op": "2026-12-18T19:08:14Z"
+      }
     },
     "vorige_vraag": {
+      "nl": "Wat kostte de PlayStation in de VS bij de introductie in 1995?",
+      "en": "What was the Sony PlayStation's US launch price in 1995?",
+      "herschreven_op": "2026-12-18T19:08:14Z"
+    },
+    "vorige_vraag_2": {
       "en": "What was the launch price of the Sony PlayStation in the US in September 1995, in US dollars?",
       "nl": "Wat was de introductieprijs van de Sony PlayStation in de VS in september 1995, in Amerikaanse dollars?",
       "herschreven_op": "2026-12-13"
-    }
+    },
+    "explanation_nl": "Zo duur was hij in 1995, toen hij in de VS in de winkel kwam.",
+    "explanation_en": "That was the price in 1995, when it went on sale in the US."
   },
   {
     "id": "hs-009",

@@ -147,8 +147,8 @@
     },
     {
       "id": "trans-siberian-km",
-      "question_en": "How long is the Trans-Siberian Railway from Moscow to Vladivostok?",
-      "question_nl": "Hoe lang is de Trans-Siberische spoorlijn van Moskou naar Vladivostok?",
+      "question_en": "How long is the Trans-Siberian Railway?",
+      "question_nl": "Hoe lang is de Trans-Siberische spoorlijn?",
       "answer": 9289,
       "unit": "km",
       "category": "Spoorwegen",
@@ -172,9 +172,20 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt."
+        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Hoe lang is de Trans-Siberische spoorlijn van Moskou naar Vladivostok?",
+        "en": "How long is the Trans-Siberian Railway from Moscow to Vladivostok?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe lang is de Trans-Siberische spoorlijn van Moskou naar Vladivostok, in kilometer?",
         "en": "How long is the Trans-Siberian Railway from Moscow to Vladivostok, in kilometres?",
         "herschreven_op": "2026-12-17"

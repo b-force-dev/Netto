@@ -979,7 +979,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Ook in het Nederlands luchtschip toegevoegd en de eenheid weggelaten."
+        "aanpassing": "Ook in het Nederlands luchtschip toegevoegd en de eenheid weggelaten.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang was de Hindenburg, in meter?",
@@ -1039,8 +1045,8 @@
     },
     {
       "id": "titanic-people",
-      "question_en": "How many passengers and crew were aboard the Titanic?",
-      "question_nl": "Hoeveel passagiers en bemanningsleden waren er aan boord van de Titanic?",
+      "question_en": "How many people were on board the Titanic?",
+      "question_nl": "Hoeveel mensen waren er aan boord van de Titanic?",
       "answer": 2207,
       "unit": "personen",
       "category": "Transport",
@@ -1061,7 +1067,18 @@
           "reden_a": "Ik stel me de volle dekken voor.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel passagiers en bemanningsleden waren er aan boord van de Titanic?",
+        "en": "How many passengers and crew were aboard the Titanic?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
       }
     },
     {
@@ -1266,17 +1283,17 @@
     },
     {
       "id": "an225-mtow",
-      "question_en": "What was the maximum take-off weight of the Antonov An-225 cargo plane?",
-      "question_nl": "Wat was het maximale startgewicht van het vrachtvliegtuig Antonov An-225?",
+      "question_en": "How heavy could the heaviest aircraft ever be at take-off?",
+      "question_nl": "Hoe zwaar mocht het zwaarste vliegtuig ooit zijn bij het opstijgen?",
       "answer": 640,
-      "unit": "t",
+      "unit": "ton",
       "category": "Transport",
       "why_uncertain": "Het grootste vliegtuig ooit is bekend, maar het maximale startgewicht is een schaal die je zelden tegenkomt.",
       "source_url": "https://en.wikipedia.org/wiki/Antonov_An-225",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 640 t.",
-      "explanation_en": "The only completed An-225 could take off at 640 tonnes; it was destroyed in 2022 during the Battle of Antonov Airport.",
-      "explanation_nl": "De enige voltooide An-225 mocht met 640 ton opstijgen; het toestel is in 2022 vernield bij de slag om het vliegveld Antonov.",
+      "explanation_en": "That was the Antonov An-225, a Ukrainian cargo plane with six engines. It was destroyed in the war in 2022.",
+      "explanation_nl": "Dat was de Antonov An-225, een Oekraïens vrachtvliegtuig met zes motoren. Hij werd in 2022 in de oorlog verwoest.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "maximum takeoff weight of 640 tonnes; Max takeoff weight: 640,000 kg",
@@ -1295,9 +1312,20 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Het vliegtuigtype verduidelijkt en de eenheid weggelaten."
+        "aanpassing": "Het vliegtuigtype verduidelijkt en de eenheid weggelaten.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Wat was het maximale startgewicht van het vrachtvliegtuig Antonov An-225?",
+        "en": "What was the maximum take-off weight of the Antonov An-225 cargo plane?",
+        "herschreven_op": "2026-12-18T19:08:14Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Wat was het maximale startgewicht van de Antonov An-225, in ton?",
         "en": "What was the maximum take-off weight of the Antonov An-225, in tonnes?",
         "herschreven_op": "2026-12-17"
@@ -2498,7 +2526,13 @@
           "reden_a": "Ik draai de shuttle in gedachten rond.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       }
     },
     {
@@ -2722,7 +2756,13 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "Reuzenrad toegevoegd en de eenheid weggelaten."
+        "aanpassing": "Reuzenrad toegevoegd en de eenheid weggelaten.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hoog is het London Eye, in meter?",
@@ -2784,7 +2824,13 @@
           "reden_a": "Het London Eye is bekend en het aantal capsules is een leuk concreet detail.",
           "reden_b": ""
         },
-        "plezier_voor_spelers": 4
+        "plezier_voor_spelers": 4,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Simpel en goed.",
+          "op": "2026-12-18T19:08:14Z"
+        }
       }
     }
   ],
