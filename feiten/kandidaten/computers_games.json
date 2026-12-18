@@ -524,8 +524,8 @@
     },
     {
       "id": "pokemon-eerste-spellen",
-      "question_en": "How many Pokémon species were in the original Pokémon games?",
-      "question_nl": "Hoeveel Pokémon-soorten zaten er in de allereerste Pokémon-spellen?",
+      "question_en": "How many Pokémon were in the first Pokémon games?",
+      "question_nl": "Hoeveel Pokémon zaten er in de eerste Pokémon-spellen?",
       "answer": 151,
       "unit": "Pokémon",
       "category": "Games",
@@ -533,8 +533,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon",
       "checked_on": "2026-12-15",
       "evidence_nl": "Wikipedia (Pokémon): \"The original pair of games feature 151 Pokémon species\"",
-      "explanation_en": "Today there are over a thousand.",
-      "explanation_nl": "Nu zijn het er ruim duizend.",
+      "explanation_en": "The first games were Pokémon Red and Green from 1996. There are now more than 1,000 Pokémon.",
+      "explanation_nl": "De eerste spellen waren Pokémon Rood en Groen uit 1996. Inmiddels zijn er meer dan 1000 Pokémon.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "The original pair of games feature 151 Pokémon species",
@@ -552,9 +552,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): elke fan kent 151, dus er valt niets te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
-        }
+          "tekst": "Het klopt: de eerste twee spellen (Rood en Groen, 1996) hadden 151 Pokémon. Nu zijn het er meer dan 1000. Zin iets simpeler gemaakt.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ja isi dat goed wrm like in de alleerseerst epokemon spellen sorry geen expert",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "ja isi dat goed wrm like in de alleerseerst epokemon spellen sorry geen expert",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "'Pokémon-soorten' en 'allereerste' simpeler gemaakt."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel Pokémon-soorten zaten er in de allereerste Pokémon-spellen?",
+        "en": "How many Pokémon species were in the original Pokémon games?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       }
     },
     {

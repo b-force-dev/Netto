@@ -35,7 +35,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoe lang duurde de eerste vrije bemande ballonvlucht in 1783?",
@@ -190,7 +201,7 @@
       "explanation_en": "Bly set out to beat Phileas Fogg, the fictional traveller of Jules Verne's novel Around the World in Eighty Days.",
       "explanation_nl": "Bly wilde de fictieve Phileas Fogg uit Jules Vernes roman 'In tachtig dagen de wereld rond' verslaan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "her record-breaking trip around the world in 72 days in emulation of Jules Verne's fictional character Phileas Fogg",
         "bron_geopend": true,
         "plezier": 4,
@@ -209,7 +220,18 @@
           "oordeel": "twijfel",
           "tekst": "Leuk verhaal, maar weinig spelers kennen Nellie Bly. Jij beslist.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel dagen deed Nellie Bly over haar reis om de wereld?",
@@ -418,11 +440,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T18:34:56Z"
       },
       "vorige_vraag": {
@@ -1722,7 +1744,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "en": "How long is the longest straight stretch of railway track in the world, across Australia's Nullarbor Plain, in kilometres?",
@@ -1788,7 +1821,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Atlas- of schoolboekfeit zonder verrassing). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoe lang is de grens tussen Canada en de Verenigde Staten, in kilometer?",
@@ -2061,7 +2105,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'In total the temples were cut into 1,036 blocks.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In total the temples were cut into 1,036 blocks",
         "bron_geopend": true,
         "plezier": 4,
@@ -2079,7 +2123,18 @@
           "oordeel": "twijfel",
           "tekst": "Mooi verhaal, maar weinig spelers kennen Aboe Simbel en het getal zegt weinig. Jij beslist.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "en": "Into how many blocks were the Abu Simbel temples cut to move them to higher ground in the 1960s?",

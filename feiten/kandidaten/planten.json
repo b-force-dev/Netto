@@ -705,8 +705,8 @@
     },
     {
       "id": "tulip_mania",
-      "question_en": "In which year did the tulip market crash during tulip mania?",
-      "question_nl": "In welk jaar stortte de tulpenmarkt in tijdens de tulpomanie?",
+      "question_en": "In what year did tulip mania end?",
+      "question_nl": "In welk jaar eindigde de tulpomanie?",
       "answer": 1637,
       "unit": "jaar",
       "category": "bloemen",
@@ -733,10 +733,30 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
-        }
-      }
+          "tekst": "Korter, met een stippellijn. Niet alleen NL: de tulpomanie is wereldwijd bekend als de eerste beurszeepbel.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: misschien stippellijn? en misschien alleen nl of meer uitleg wel kort houden idk",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: misschien stippellijn? en misschien alleen nl of meer uitleg wel kort houden idk",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Zin korter; stippellijn bij 'tulpomanie'."
+      },
+      "vorige_vraag": {
+        "nl": "In welk jaar stortte de tulpenmarkt in tijdens de tulpomanie?",
+        "en": "In which year did the tulip market crash during tulip mania?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "general_sherman_mass",

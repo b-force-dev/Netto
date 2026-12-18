@@ -299,7 +299,7 @@
       "explanation_en": "Hungary is the only team to score 10 goals in a World Cup match.",
       "explanation_nl": "Hongarije is het enige land met 10 doelpunten in één WK-wedstrijd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On 15 June 1982, Hungary defeated El Salvador by a score of 10–1 at the 1982 FIFA World Cup.",
         "bron_geopend": true,
         "plezier": 4,
@@ -317,7 +317,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

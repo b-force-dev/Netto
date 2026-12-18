@@ -400,7 +400,7 @@
       "explanation_en": "Britney Gallivan spent eight hours crawling along the floor to fold the strip for a maths challenge.",
       "explanation_nl": "Britney Gallivan kroop acht uur over de vloer om de strook te vouwen voor een uitdaging van haar wiskundeleraar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "fold the paper in half 12 times",
         "bron_geopend": true,
         "plezier": 4,
@@ -411,7 +411,18 @@
           "oordeel": "twijfel",
           "tekst": "Over een onbekende scholier, en het record is later verbeterd. Jij beslist.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

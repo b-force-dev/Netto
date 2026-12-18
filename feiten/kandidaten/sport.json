@@ -205,9 +205,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
-          "op": "2026-12-18T10:48:28Z"
-        }
+          "tekst": "Rummikub komt uit Israël en wordt in heel veel landen gespeeld, al is het in Nederland extra populair. Ik zou hem voor iedereen houden.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "is dit niet erg nederlands of?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "is dit niet erg nederlands of?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       }
     },
     {
@@ -651,7 +663,7 @@
       "explanation_en": "The fifth set alone had 138 games (70–68) and the match took 11 hours and 5 minutes. The match was between John Isner and Nicolas Mahut.",
       "explanation_nl": "De vijfde set alleen telde al 138 games (70–68) en de wedstrijd duurde 11 uur en 5 minuten. De wedstrijd ging tussen John Isner en Nicolas Mahut.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "183 games were played, which were also the most in a single match",
         "bron_geopend": true,
         "plezier": 4,
@@ -670,7 +682,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel games telde de langste tenniswedstrijd ooit, op Wimbledon in 2010?",
@@ -773,8 +796,8 @@
     },
     {
       "id": "sotomayor-cm",
-      "question_en": "How high is the men's high jump world record?",
-      "question_nl": "Hoe hoog ligt het wereldrecord hoogspringen voor mannen?",
+      "question_en": "What is the high jump world record?",
+      "question_nl": "Wat is het wereldrecord hoogspringen?",
       "answer": 245,
       "unit": "cm",
       "category": "Sport",
@@ -782,8 +805,8 @@
       "source_url": "https://en.wikipedia.org/wiki/High_jump",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Javier Sotomayor (Cuba) is the world record holder with a jump of 2.45 m set in 1993\".",
-      "explanation_en": "The source gives 2.45 metres; it is the longest-standing record in the men's high jump. The record belongs to Javier Sotomayor of Cuba.",
-      "explanation_nl": "De bron noemt 2,45 meter; het is het langst staande record bij het hoogspringen voor mannen. Het record is van de Cubaan Javier Sotomayor.",
+      "explanation_en": "Javier Sotomayor of Cuba jumped 2.45 metres in 1993. The women's record is 2.10 metres.",
+      "explanation_nl": "Javier Sotomayor uit Cuba sprong in 1993 2,45 meter. Het vrouwenrecord is 2,10 meter.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Javier Sotomayor (Cuba) is the world record holder with a jump of 2.45 m (8 ft 1⁄4 in) set in 1993",
@@ -798,18 +821,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "'Voor mannen' weggehaald; mannen- en vrouwenrecord in de uitleg.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): losse sportrecord-maat, weinig plezier). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
-        }
+          "tekst": "Het mannenrecord is ook het hoogste record overall, dus 'voor mannen' kan weg. Het vrouwenrecord staat in de uitleg.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "voor mannen of gwn in helemaal?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "voor mannen of gwn in helemaal?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z"
       },
       "vorige_vraag": {
-        "nl": "Hoe hoog is het wereldrecord hoogspringen voor mannen, in centimeter?",
-        "en": "How high is the men's high jump world record, in centimetres?",
-        "herschreven_op": "2026-12-17"
+        "nl": "Hoe hoog ligt het wereldrecord hoogspringen voor mannen?",
+        "en": "How high is the men's high jump world record?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       },
       "vorige_vraag_2": {
         "en": "How high is the men's high jump world record, unbeaten since 1993, in centimetres?",
@@ -819,8 +855,8 @@
     },
     {
       "id": "powell-cm",
-      "question_en": "How far is the men's long jump world record?",
-      "question_nl": "Hoe ver is het wereldrecord verspringen voor mannen?",
+      "question_en": "What is the long jump world record?",
+      "question_nl": "Wat is het wereldrecord verspringen?",
       "answer": 895,
       "unit": "cm",
       "category": "Sport",
@@ -828,8 +864,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Long_jump",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Powell's record of 8.95 m\" (1991).",
-      "explanation_en": "The source gives 8.95 metres. It beat Bob Beamon's 8.90 metres from 1968. The record belongs to Mike Powell of the United States.",
-      "explanation_nl": "De bron noemt 8,95 meter. Het verbeterde de 8,90 meter van Bob Beamon uit 1968. Het record is van de Amerikaan Mike Powell.",
+      "explanation_en": "Mike Powell jumped 8.95 metres in 1991. The women's record is 7.52 metres.",
+      "explanation_nl": "Mike Powell sprong in 1991 8,95 meter. Het vrouwenrecord is 7,52 meter.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Powell's record of 8.95 m (29 ft 4+1⁄4 in)",
@@ -844,18 +880,31 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "'Voor mannen' weggehaald; staat in de uitleg.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T18:49:35Z"
-        }
+          "tekst": "Net als bij hoogspringen: het mannenrecord is het verste overall, dus 'voor mannen' kan weg.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: voor mannen of vor yk alle mensen? ik zou korter doen",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: voor mannen of vor yk alle mensen? ik zou korter doen",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z"
       },
       "vorige_vraag": {
-        "nl": "Hoe ver is er bij het wereldrecord verspringen voor mannen gesprongen?",
-        "en": "How far was the men's world record long jump?",
-        "herschreven_op": "2026-12-18T18:49:35Z"
+        "nl": "Hoe ver is het wereldrecord verspringen voor mannen?",
+        "en": "How far is the men's long jump world record?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       },
       "vorige_vraag_2": {
         "nl": "Hoe ver is het wereldrecord verspringen voor mannen, in centimeter?",
@@ -882,7 +931,7 @@
       "explanation_en": "Of the 28 medals, 23 are gold.",
       "explanation_nl": "Van de 28 medailles zijn er 23 van goud.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "He won more Olympic medals than any other athlete, a total of 28 medals across four Olympic Games.",
         "bron_geopend": true,
         "plezier": 4,
@@ -900,7 +949,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): bekend getal, dus er valt weinig te schatten). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1435,7 +1495,7 @@
       "explanation_en": "Her first perfect 10 appeared as '1.00' on the scoreboard, which could not display a 10.",
       "explanation_nl": "Haar eerste perfecte 10 verscheen als '1.00' op het scorebord, dat geen 10 kon laten zien.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "she was awarded the first perfect 10 in Olympic gymnastics; she earned six more perfect 10s; 'four of her seven 10s on the uneven bars'",
         "bron_geopend": true,
         "plezier": 4,
@@ -1454,7 +1514,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel keer kreeg Nadia Comăneci een perfecte 10 op de Spelen van 1976?",
@@ -1596,7 +1667,7 @@
       "explanation_en": "The beam is 125 cm high and 500 cm long.",
       "explanation_nl": "De balk is 125 cm hoog en 500 cm lang.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Width: 10 centimetres (3.9 in)",
         "bron_geopend": true,
         "plezier": 3,
@@ -1615,7 +1686,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe breed is een turnbalk, in centimeter?",

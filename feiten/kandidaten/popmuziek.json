@@ -281,7 +281,7 @@
       "explanation_en": "Thriller won eight Grammy Awards, including Album of the Year.",
       "explanation_nl": "Thriller won acht Grammy Awards, waaronder Album van het Jaar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The album won a record-breaking eight Grammy Awards, including Album of the Year.",
         "bron_geopend": true,
         "plezier": 4,
@@ -299,7 +299,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
           "op": "2026-12-18T10:48:28Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

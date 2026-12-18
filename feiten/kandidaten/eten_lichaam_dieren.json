@@ -459,7 +459,7 @@
     "explanation_en": "Guinness World Records recognised Pepper X in 2023 at an average of 2,693,000 Scoville heat units.",
     "explanation_nl": "Guinness World Records erkende Pepper X in 2023 met gemiddeld 2.693.000 Scoville-eenheden.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "an average of 2,693,000 Scoville Heat Units",
       "bron_geopend": true,
       "plezier": 4,
@@ -482,7 +482,18 @@
         "oordeel": "twijfel",
         "tekst": "Klopt, maar de Scoville-schaal kent bijna niemand: lastig te schatten. Jij beslist.",
         "op": "2026-12-18T18:49:35Z"
-      }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "afgekeurd",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "af"
+      },
+      "definitief": false
     },
     "vorige_vraag": {
       "nl": "Hoeveel Scoville-eenheden haalt Pepper X, de heetste peper ter wereld, gemiddeld?",
@@ -594,7 +605,18 @@
         "oordeel": "goed",
         "tekst": "leuk en met aanknopingspunt.",
         "op": "2026-12-18T12:31:02Z"
-      }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "goed",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "klaar"
+      },
+      "definitief": true
     }
   },
   {
@@ -857,10 +879,10 @@
     "explanation_en": "A Cuvier's beaked whale dived 2,992 metres deep off California in 2014.",
     "explanation_nl": "Een spitssnuitdolfijn van Cuvier dook in 2014 bij Californië 2.992 meter diep.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "goedgekeurd",
       "brongetal": "2,992 m",
       "bron_geopend": true,
-      "plezier": 5,
+      "plezier": 4,
       "opmerking": "Getal staat op de Wikipedia-pagina. Nederlandse naam verbeterd: het dier heet 'dolfijn van Cuvier', niet 'Cuvier-snaveldolfijn'.",
       "gekeurd_op": "2026-12-12",
       "oud": {
@@ -876,9 +898,25 @@
       "claude_mening": {
         "eens": true,
         "oordeel": "goed",
-        "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-        "op": "2026-12-18T18:49:35Z"
-      }
+        "tekst": "Ik zou hem houden: walvissen en dolfijnen zijn ook zoogdieren, dus je kunt goed redeneren (hoe diep duikt een potvis?). Welk dier het is, staat in de uitleg.",
+        "op": "2026-12-18T19:06:27Z",
+        "voor": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "labels": []
+        }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 5
+      },
+      "eigenaar": {
+        "oordeel": "goed",
+        "opmerking": "🤔 twijfel",
+        "op": "2026-12-18",
+        "stap": "fix"
+      },
+      "definitief": false
     },
     "vorige_vraag": {
       "nl": "Hoe diep was de diepste gemeten duik van een dolfijn van Cuvier?",

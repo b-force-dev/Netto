@@ -188,7 +188,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "775 rooms 19 state rooms 1,514 doors 760 windows",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "1.514 staat letterlijk op royal.uk. Verwant aan de goedgekeurde vraag over 775 kamers; liever niet in dezelfde puzzel.",
         "gekeurd_op": "2026-12-17",
         "claude_mening": {
@@ -196,7 +196,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {
@@ -239,7 +250,7 @@
       "explanation_en": "Madrid’s Reina Sofía museum lists the canvas as 776.6 cm wide and 349.3 cm high. It takes up nearly eight metres of wall.",
       "explanation_nl": "Volgens het Reina Sofía in Madrid is het doek 776,6 cm breed en 349,3 cm hoog. Het neemt bijna acht meter muur in beslag.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Dimensiones 349,3 x 776,6 cm",
         "bron_geopend": true,
         "plezier": 3,
@@ -250,7 +261,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter breed is Picasso’s schilderij Guernica?",
@@ -432,11 +454,23 @@
         "gekeurd_op": "2026-12-17",
         "aanpassing": "De eenheid staat al bij het antwoord.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Eens: leuk weetje, maar 'Parijs 2024' en 'gram ijzer' zijn lastig te schatten. Ik zou hem weglaten.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wrm van parijs 2024 zegt niet heel veel im not sure",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: wrm van parijs 2024 zegt niet heel veel im not sure",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel gram ijzer van de Eiffeltoren zit er in elke olympische medaille van Parijs 2024?",
@@ -510,8 +544,8 @@
     },
     {
       "id": "alcatraz-prison-capacity",
-      "question_en": "How many prisoners could Alcatraz hold as a federal prison?",
-      "question_nl": "Voor hoeveel gevangenen was er plaats in de federale gevangenis op Alcatraz?",
+      "question_en": "How many prisoners could Alcatraz hold?",
+      "question_nl": "Hoeveel gevangenen konden er in Alcatraz?",
       "answer": 336,
       "unit": "gevangenen",
       "category": "geschiedenis",
@@ -531,10 +565,30 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
-      }
+          "tekst": "Korter, met een stippellijn bij Alcatraz.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "dit ken ik nite misschien stippellijn en korter /duidelijekr",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "dit ken ik nite misschien stippellijn en korter /duidelijekr",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Zin korter; stippellijn bij 'Alcatraz'."
+      },
+      "vorige_vraag": {
+        "nl": "Voor hoeveel gevangenen was er plaats in de federale gevangenis op Alcatraz?",
+        "en": "How many prisoners could Alcatraz hold as a federal prison?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "apollo-11-lunar-samples",

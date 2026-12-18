@@ -841,7 +841,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "In 1964, Bill English joined ARC",
         "bron_geopend": true,
         "plezier": 4,
@@ -864,7 +864,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Douglas Engelbart en Bill English bouwden hem van hout, met twee wieltjes eronder.",
       "explanation_en": "Douglas Engelbart and Bill English built it from wood, with two wheels underneath.",

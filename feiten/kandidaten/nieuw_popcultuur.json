@@ -74,7 +74,7 @@
       "explanation_en": "Once the house was airborne, Pixar used just 10,297 balloons in most shots.",
       "explanation_nl": "Toen het huis eenmaal in de lucht hing, gebruikte Pixar voor de meeste beelden nog maar 10.297 ballonnen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "We ended up using 10,297 for most of the floating scenes, and 20,622 when it actually lifts off.",
         "bron_geopend": true,
         "plezier": 5,
@@ -85,7 +85,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -102,7 +113,7 @@
       "explanation_en": "The song lasts 6 minutes 4 seconds; Guinness counts the intro too. In one burst Eminem fits 97 words into 15 seconds.",
       "explanation_nl": "Het nummer duurt 6 minuten en 4 seconden; Guinness telt de intro mee. In één stuk perst Eminem 97 woorden in 15 seconden.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "\"Rap God\" by Eminem (USA) packs 1,560 words into a fast and furious 6 min 4 sec",
         "bron_geopend": true,
         "plezier": 4,
@@ -117,7 +128,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel woorden telt Eminems 6 minuten en 4 seconden durende nummer ‘Rap God’, inclusief de intro?",
@@ -260,7 +282,7 @@
       "explanation_en": "‘Hello’ beat both ‘Despacito’ and ‘Shape of You’ to a billion views by nine days.",
       "explanation_nl": "‘Hello’ haalde de miljard negen dagen sneller dan zowel ‘Despacito’ als ‘Shape of You’.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Adele - Hello - 88 days",
         "bron_geopend": true,
         "plezier": 3,
@@ -271,13 +293,24 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "dalmatians-spots-film",
-      "question_en": "How many dog spots are there across all the frames of Disney’s original 101 Dalmatians?",
-      "question_nl": "Hoeveel vlekken op de honden tel je in alle filmbeeldjes van Disney’s originele 101 Dalmatiërs samen?",
+      "question_en": "How many spots were drawn for the film 101 Dalmatians?",
+      "question_nl": "Hoeveel vlekken zijn er getekend voor de film 101 Dalmatiërs?",
       "answer": 6469952,
       "unit": "vlekken",
       "category": "animatiefilm",
@@ -285,8 +318,8 @@
       "source_url": "https://d23.com/painting-of-spots-huge-job-in-producing-disneys-dalmatians/",
       "checked_on": "2026-12-17",
       "evidence_nl": "“In all, there are exactly 6,469,952 spots on the back of 101 heart-warming dogs and puppies as they appear in 113,760 frames”",
-      "explanation_en": "Pongo sports 72 spots and Perdita has 68, so even a short walk together adds up fast.",
-      "explanation_nl": "Pongo heeft 72 vlekken en Perdita 68, dus zelfs een korte wandeling samen tikt flink aan.",
+      "explanation_en": "The artists added up every spot on all 113,760 frames of the original 1961 film.",
+      "explanation_nl": "De tekenaars telden alle vlekken op alle 113.760 beeldjes van de originele film uit 1961 bij elkaar op.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "In all, there are exactly 6,469,952 spots on the back of 101 heart-warming dogs and puppies as they appear in 113,760 frames",
@@ -297,9 +330,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "tekst": "Korter gemaakt. Dat het om alle beeldjes samen gaat, staat in de uitleg.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: het is eigenlijk wel peak maar kan hij iets korte rof duidelijker of niet?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: het is eigenlijk wel peak maar kan hij iets korte rof duidelijker of niet?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Zin korter; 'alle filmbeeldjes samen' staat in de uitleg."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel vlekken op de honden tel je in alle filmbeeldjes van Disney’s originele 101 Dalmatiërs samen?",
+        "en": "How many dog spots are there across all the frames of Disney’s original 101 Dalmatians?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       }
     },
     {
@@ -482,7 +534,7 @@
       "explanation_en": "Guinness puts total attendance at 10,168,008 across the 149 shows. Swift took the show to 51 cities on five continents in less than two years.",
       "explanation_nl": "Guinness vermeldt 10.168.008 bezoeken aan de 149 shows samen. Swift trad in minder dan twee jaar op in 51 steden op vijf continenten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Taylor Swift (USA) presented her Eras Tour to 10,168,008 fans in 21 countries and 51 cities across five continents",
         "bron_geopend": true,
         "plezier": 3,
@@ -493,7 +545,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -533,7 +596,7 @@
       "explanation_en": "Pixar built a special system called Fitz to make Sulley’s fur move.",
       "explanation_nl": "Pixar bouwde speciaal voor de beweging van Sulleys vacht een systeem dat Fitz heette.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "his 2,320,413 blue hairs were all rendered in the physics engine Fitz, which Pixar created specifically to animate Sulley.",
         "bron_geopend": true,
         "plezier": 4,
@@ -544,7 +607,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

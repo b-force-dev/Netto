@@ -161,8 +161,8 @@
     },
     {
       "id": "sea-otter-daily-intake",
-      "question_en": "What percentage of its body weight does a sea otter need to eat daily?",
-      "question_nl": "Welk percentage van zijn gewicht moet een zeeotter dagelijks eten?",
+      "question_en": "What percentage of its body weight does a sea otter eat each day?",
+      "question_nl": "Hoeveel procent van zijn gewicht eet een zeeotter per dag?",
       "answer": 25,
       "unit": "procent",
       "category": "Eten en drinken",
@@ -182,9 +182,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
+          "tekst": "Ja, goed: verrassend veel, en je kunt het vergelijken met wat jij zelf eet. Zin iets simpeler gemaakt.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "JA SURE is dit goed denk je?",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "JA SURE is dit goed denk je?",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Zin simpeler."
+      },
+      "vorige_vraag": {
+        "nl": "Welk percentage van zijn gewicht moet een zeeotter dagelijks eten?",
+        "en": "What percentage of its body weight does a sea otter need to eat daily?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       }
     },
     {
@@ -262,10 +281,10 @@
       "explanation_en": "That pull would equal a person dragging six double-decker buses at once.",
       "explanation_nl": "Die trekkracht zou overeenkomen met een mens die zes dubbeldekkers tegelijk voortsleept.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "pulling 1,141 times its own body weight",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "De vraag gaat nu over de gemeten prestatie. De vergelijking met zes dubbeldekkers maakt de kracht voorstelbaar.",
         "gekeurd_op": "2026-12-17",
         "oud": {
@@ -277,7 +296,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel keer zijn eigen gewicht trok een gehoornde mestkever tijdens een proef?",

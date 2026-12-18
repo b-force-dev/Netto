@@ -171,8 +171,8 @@
     },
     {
       "id": "oud-nr1419",
-      "question_en": "How many astronauts walked on the Moon during NASA’s Apollo programme?",
-      "question_nl": "Hoeveel astronauten liepen op de maan tijdens NASA’s Apolloprogramma?",
+      "question_en": "How many people have ever walked on the Moon?",
+      "question_nl": "Hoeveel mensen hebben ooit op de maan gelopen?",
       "answer": 12,
       "unit": "astronauten",
       "category": "Sterrenkunde & ruimte",
@@ -207,12 +207,32 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): bekend getal, dus er valt weinig te schatten). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
-        }
+          "tekst": "Goed idee, zo is hij korter. Gemarkeerd als verouderend: met Artemis kunnen er weer mensen bij komen.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "ik zou er van maken hoeveel mannen hebben in totaal op maang elopen",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "ik zou er van maken hoeveel mannen hebben in totaal op maang elopen",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Korter: 'tijdens NASA's Apolloprogramma' naar de uitleg."
       },
-      "explanation_nl": "Tijdens het Apolloprogramma liepen twaalf mensen op de maan. (science.nasa.gov)",
-      "explanation_en": "Twelve people walked on the Moon during the Apollo programme. (science.nasa.gov)"
+      "explanation_nl": "Alle twaalf waren Amerikaanse mannen van het Apolloprogramma, tussen 1969 en 1972.",
+      "explanation_en": "All twelve were American men from the Apollo programme, between 1969 and 1972.",
+      "vorige_vraag": {
+        "nl": "Hoeveel astronauten liepen op de maan tijdens NASA’s Apolloprogramma?",
+        "en": "How many astronauts walked on the Moon during NASA’s Apollo programme?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
+      },
+      "veroudert": true
     },
     {
       "id": "oud-nr1420",

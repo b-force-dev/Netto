@@ -1301,7 +1301,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "12 April 1961",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Vraag en bronwaarde komen overeen.",
         "gekeurd_op": "2026-12-16",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
@@ -1318,7 +1318,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Nog een jaartal dat weinig verrast; er zijn er al veel). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Joeri Gagarin vloog op 12 april 1961 om de aarde. (en.wikipedia.org)",
       "explanation_en": "Yuri Gagarin orbited Earth on 12 April 1961. (en.wikipedia.org)"

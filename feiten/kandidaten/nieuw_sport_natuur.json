@@ -157,7 +157,7 @@
       "explanation_en": "Michael Lewis threw the ball 59.817 metres, enough to clear the halfway line from the goal line on a typical pitch.",
       "explanation_nl": "Michael Lewis gooide de bal 59,817 meter, op een doorsnee veld genoeg om vanaf de achterlijn voorbij de middenlijn te komen.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "59.817 m",
         "bron_geopend": true,
         "plezier": 3,
@@ -172,7 +172,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter vloog de bal bij de verste ingooi ooit in het mannenvoetbal?",
@@ -291,7 +302,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel centimeter hoog was de hoogste hindernis waar een paard met ruiter ooit overheen sprong?",
@@ -313,7 +335,7 @@
       "explanation_en": "At 296.009 km/h, Denise Mueller-Korenek broke both the women’s and men’s records on a Utah salt flat in 2018.",
       "explanation_nl": "Met 296,009 km/u verbeterde Denise Mueller-Korenek in 2018 op een zoutvlakte in Utah zowel het vrouwen- als het mannenrecord.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "296.009 km/h",
         "bron_geopend": true,
         "plezier": 5,
@@ -324,7 +346,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Wat is het snelheidsrecord in km/u voor een fietser die uit de wind achter een voertuig rijdt?",
@@ -377,9 +410,25 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T18:49:35Z"
-        }
+          "tekst": "Ik zou hem houden: iedereen kent sneeuw, en 31 meter verrast. De plek (Mount Rainier in de VS) staat in de uitleg.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter sneeuw viel er in de sneeuwrijkste twaalf maanden ooit gemeten op één plek?",
@@ -404,7 +453,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "524m (1,719 ft) above sea level",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "De vraag meet precies hoe hoog het water aan land kwam. De bestaande vraag gaat over snelheid op zee.",
         "gekeurd_op": "2026-12-17",
         "claude_mening": {
@@ -419,14 +468,18 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-18T18:34:56Z",
-        "aanpassing": "Klopt nu precies: het gaat om hoe hoog het water tegen de berg op kwam."
+        "aanpassing": "Klopt nu precies: het gaat om hoe hoog het water tegen de berg op kwam.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hoog was de hoogste tsunami ooit gemeten?",
@@ -475,7 +528,7 @@
       "explanation_en": "The first strike hit American park ranger Roy Sullivan in 1942 and the last came 35 years later.",
       "explanation_nl": "De Amerikaanse boswachter Roy Sullivan werd in 1942 voor het eerst getroffen en 35 jaar later voor het laatst.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "struck by lightning seven times",
         "bron_geopend": true,
         "plezier": 4,
@@ -486,7 +539,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -503,7 +567,7 @@
       "explanation_en": "That was the 2022 eruption in Tonga. The cloud reached the layer of the sky where we see shooting stars.",
       "explanation_nl": "Dat was bij de uitbarsting in Tonga in 2022. De wolk kwam tot in de luchtlaag waar we vallende sterren zien.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "57km high",
         "bron_geopend": true,
         "plezier": 4,
@@ -514,7 +578,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilometer de lucht in schoot de aswolk bij de vulkaanuitbarsting in Tonga in 2022?",
@@ -547,13 +622,24 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {
       "id": "spider-web-river",
-      "question_en": "How far can a spider stretch its web across a river?",
-      "question_nl": "Hoe ver kan een spin haar web over een rivier spannen?",
+      "question_en": "How long is the longest spider web ever found?",
+      "question_nl": "Hoe lang is het langste spinnenweb ooit gevonden?",
       "answer": 25,
       "unit": "meter",
       "category": "Natuur",
@@ -561,8 +647,8 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/longest-cobwebs",
       "checked_on": "2026-12-17",
       "evidence_nl": "The world’s longest cobwebs, spanning up to 25 m (82 ft), are woven by a newly-discovered species of Madagascan spider known as Darwin’s bark spider (Caerostris darwini).",
-      "explanation_en": "Darwin's bark spider in Madagascar stretches its threads from one riverbank to the other.",
-      "explanation_nl": "Darwins schorsspin in Madagaskar spant haar draden van de ene rivieroever naar de andere.",
+      "explanation_en": "Darwin's bark spider in Madagascar stretches a thread from one riverbank to the other and hangs its web from it.",
+      "explanation_nl": "Darwins schorsspin in Madagaskar spant een draad van de ene rivieroever naar de andere en hangt daar haar web aan.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "spanning up to 25 m",
@@ -577,14 +663,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T18:49:35Z"
-        }
+          "tekst": "Goed punt: nu gewoon het langste spinnenweb ooit. Hoe het zit met de rivier staat in de uitleg.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "wrm over een web niet gwn in totaal",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "wrm over een web niet gwn in totaal",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Gewoon het record; de rivier staat in de uitleg."
       },
       "vorige_vraag": {
-        "nl": "Hoeveel meter kan een spinnenweb boven een rivier in Madagaskar maximaal overspannen?",
-        "en": "What is the maximum span in metres of a single spider’s web across a river in Madagascar?",
-        "herschreven_op": "2026-12-18T18:49:35Z"
+        "nl": "Hoe ver kan een spin haar web over een rivier spannen?",
+        "en": "How far can a spider stretch its web across a river?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       }
     },
     {
@@ -601,7 +701,7 @@
       "explanation_en": "Ingenuity went on to scout routes for the Perseverance rover and flew on Mars for nearly three years.",
       "explanation_nl": "Ingenuity ging routes verkennen voor de Marswagen Perseverance en vloog bijna drie jaar op Mars.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "72 historic flights",
         "bron_geopend": true,
         "plezier": 5,
@@ -612,7 +712,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

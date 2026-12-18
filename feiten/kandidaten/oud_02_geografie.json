@@ -409,9 +409,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -782,7 +782,7 @@
       "explanation_nl": "Ongeveer 26% van Nederland ligt onder zeeniveau. (Wikipedia)",
       "explanation_en": "About 26% of the Netherlands lies below sea level. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "26% of which is below sea level",
         "bron_geopend": true,
         "plezier": 4,
@@ -808,7 +808,21 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): Nederlands onderwerp dat Nederlanders al kennen; voor anderen weinig haak). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar",
+          "labels": [
+            "alleen_nl"
+          ]
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Welk deel van Nederland ligt onder zeeniveau?",
@@ -819,7 +833,8 @@
         "nl": "Hoeveel procent van Nederland ligt onder zeeniveau?",
         "en": "What percentage of the Netherlands lies below sea level?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "alleen_nl": true
     },
     {
       "id": "oud-nr971",

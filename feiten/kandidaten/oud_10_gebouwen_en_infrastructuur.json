@@ -107,7 +107,7 @@
       "explanation_nl": "De CN Tower in Toronto is 553,3 meter hoog. (Wikipedia)",
       "explanation_en": "Toronto's CN Tower stands 553.3 metres tall. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "553.3-metre-high",
         "bron_geopend": true,
         "plezier": 3,
@@ -126,7 +126,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel meter hoog is de CN Tower?",
@@ -205,8 +216,8 @@
     },
     {
       "id": "oud-nr813",
-      "question_en": "How many steps are on each side of the Maya pyramid El Castillo in Mexico?",
-      "question_nl": "Hoeveel treden telt elke zijde van de Mayapiramide El Castillo in Mexico?",
+      "question_en": "How many steps are on each side of El Castillo?",
+      "question_nl": "Hoeveel treden heeft elke kant van El Castillo?",
       "answer": 91,
       "unit": "treden",
       "category": "Gebouwen en infrastructuur",
@@ -225,8 +236,8 @@
         "in_spel": true,
         "oude_waarschuwing": "geen bron"
       },
-      "explanation_nl": "Aan elke zijde liggen naar schatting 91 treden. (Wikipedia)",
-      "explanation_en": "Each side has an estimated 91 steps. (Wikipedia)",
+      "explanation_nl": "Vier kanten van 91 treden, plus het platform bovenop, maakt 365: één trede voor elke dag van het jaar.",
+      "explanation_en": "Four sides of 91 steps, plus the platform on top, makes 365: one step for each day of the year.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "approximately 91 steps",
@@ -249,10 +260,30 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
-        }
-      }
+          "tekst": "Korter, met een stippellijn. In de uitleg staat waarom het getal zo mooi is: alle treden samen zijn de dagen van een jaar.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: ik zou zin korter en stippellijn wel peak",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: ik zou zin korter en stippellijn wel peak",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "Zin korter; stippellijn bij 'El Castillo'."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel treden telt elke zijde van de Mayapiramide El Castillo in Mexico?",
+        "en": "How many steps are on each side of the Maya pyramid El Castillo in Mexico?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr248",

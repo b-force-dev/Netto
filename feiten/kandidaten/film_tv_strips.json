@@ -92,7 +92,7 @@
       "explanation_en": "The steps are grouped into six sections: the top set has seven steps, while the lower five have thirteen each.",
       "explanation_nl": "De trap bestaat uit zes delen: het bovenste deel heeft zeven treden en de vijf lagere delen hebben er elk dertien.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Rocky Steps is an informal name to the 72 stone steps leading up to the East entrance of the Philadelphia Museum of Art",
         "bron_geopend": true,
         "plezier": 4,
@@ -111,7 +111,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel stenen treden zijn de Rocky Steps in Philadelphia?",

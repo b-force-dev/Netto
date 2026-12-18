@@ -28,8 +28,8 @@
     },
     {
       "id": "nike-swoosh-fee",
-      "question_en": "How much did Nike pay for the design of its swoosh logo?",
-      "question_nl": "Hoeveel betaalde Nike voor het ontwerp van zijn swoosh-logo?",
+      "question_en": "How much did Nike pay for the design of its logo?",
+      "question_nl": "Hoeveel betaalde Nike voor het ontwerp van zijn logo?",
       "answer": 35,
       "unit": "dollar",
       "category": "Merken",
@@ -49,14 +49,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T18:49:35Z"
-        }
+          "tekst": "Gedaan: gewoon 'zijn logo'.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "gwn voor zijn ontwerp van zijn logo is misschien wel peak",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "gwn voor zijn ontwerp van zijn logo is misschien wel peak",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "'Swoosh-logo' wordt 'logo'."
       },
       "vorige_vraag": {
-        "nl": "Hoeveel dollar betaalde Nike Carolyn Davidson oorspronkelijk voor het ontwerp van het Swoosh-logo?",
-        "en": "How many dollars did Nike originally pay Carolyn Davidson to design its Swoosh logo?",
-        "herschreven_op": "2026-12-18T18:49:35Z"
+        "nl": "Hoeveel betaalde Nike voor het ontwerp van zijn swoosh-logo?",
+        "en": "How much did Nike pay for the design of its swoosh logo?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       }
     },
     {
@@ -95,7 +109,7 @@
       "explanation_en": "Their teacher kept the lyrics from the headteacher for fear she would stop the recording.",
       "explanation_nl": "Hun leraar hield de tekst voor de schooldirectrice verborgen uit angst dat ze de opname zou tegenhouden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The children's choir in the recording featured 23 students",
         "bron_geopend": true,
         "plezier": 4,
@@ -106,7 +120,18 @@
           "oordeel": "twijfel",
           "tekst": "Te klein en te specifiek: zegt de meeste spelers weinig. Jij beslist.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -123,7 +148,7 @@
       "explanation_en": "Dyson got the idea for his vacuum’s cyclone from a sawmill and started work in a coach house.",
       "explanation_nl": "Dyson haalde het idee voor de cycloon in zijn stofzuiger uit een houtzagerij en ging in een koetshuis aan de slag.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "I made about 5,127 prototypes of my vacuum before I got it right.",
         "bron_geopend": true,
         "plezier": 4,
@@ -134,7 +159,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -151,7 +187,7 @@
       "explanation_en": "Six publishers turned the story down before Potter printed it herself with black-and-white illustrations.",
       "explanation_nl": "Zes uitgevers wezen het verhaal af voordat Potter het zelf liet drukken met zwart-witillustraties.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "first published in December 1901 in a print run of 250",
         "bron_geopend": true,
         "plezier": 4,
@@ -162,7 +198,18 @@
           "oordeel": "twijfel",
           "tekst": "Te specifiek: de eerste oplage van Pieter Konijn kent bijna niemand. Jij beslist.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -179,7 +226,7 @@
       "explanation_en": "Warhol painted one canvas for every flavour of soup Campbell’s sold at the time.",
       "explanation_nl": "Warhol schilderde voor elke smaak soep die Campbell’s toen verkocht een apart doek.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The series consisted of 32 hand-painted canvases",
         "bron_geopend": true,
         "plezier": 4,
@@ -190,7 +237,18 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -444,7 +502,7 @@
       "explanation_en": "Hemingway himself said he wrote 39 versions before he was happy with the ending.",
       "explanation_nl": "Hemingway zei zelf dat hij 39 versies schreef voordat hij tevreden was met het einde.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "no fewer than 47 alternate endings",
         "bron_geopend": true,
         "plezier": 4,
@@ -455,7 +513,18 @@
           "oordeel": "twijfel",
           "tekst": "Te specifiek: een editie uit 2012 van een Hemingway-roman. Jij beslist.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -494,7 +563,7 @@
       "explanation_en": "The National Park Service compares the blocks forming one figure to the states forming one country.",
       "explanation_nl": "De Amerikaanse parkdienst vergelijkt de blokken die samen één beeld vormen met de staten die samen één land vormen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "made up of not just one stone, but 28 blocks placed together",
         "bron_geopend": true,
         "plezier": 4,
@@ -505,7 +574,18 @@
           "oordeel": "twijfel",
           "tekst": "Te specifiek: het aantal marmerblokken van het Lincolnbeeld zegt weinig. Jij beslist.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -583,7 +663,7 @@
       "explanation_en": "Pat Welsh recorded everything in nine and a half hours. Animal sounds were also used for E.T.'s voice.",
       "explanation_nl": "Pat Welsh nam alles op in negen en een half uur. Voor de stem van E.T. werden ook dierengeluiden gebruikt.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "was paid $380 by Burtt for her services",
         "bron_geopend": true,
         "plezier": 4,
@@ -594,7 +674,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoeveel dollar kreeg Pat Welsh voor het inspreken van de stem van E.T. in de originele film?",

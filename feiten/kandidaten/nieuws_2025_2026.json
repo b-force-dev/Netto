@@ -482,8 +482,8 @@
     },
     {
       "id": "artemis2-farthest",
-      "question_en": "How far from Earth did the Artemis II astronauts get?",
-      "question_nl": "Hoe ver van de aarde kwamen de astronauten van Artemis II?",
+      "question_en": "What is the farthest from Earth that people have ever been?",
+      "question_nl": "Hoe ver van de aarde zijn mensen ooit geweest?",
       "answer": 406771,
       "unit": "km",
       "category": "Ruimtevaart",
@@ -491,8 +491,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Artemis_II",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Its farthest distance from Earth was 252,756 miles (406,771 km; 219,639 nmi) at 23:02 UTC, and it surpassed Apollo 13's 248,655 miles (400,171 km; 216,075 nmi) record as the farthest crewed mission from Earth\".",
-      "explanation_en": "That was in April 2026. The crew broke Apollo 13's record of 400,171 km.",
-      "explanation_nl": "Dat was in april 2026. De bemanning verbrak het record van Apollo 13, dat 400.171 km was.",
+      "explanation_en": "That was the Artemis II crew, in April 2026. They broke Apollo 13's record of 400,171 km.",
+      "explanation_nl": "Dat waren de astronauten van Artemis II, in april 2026. Ze verbraken het record van Apollo 13, dat 400.171 km was.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Its farthest distance from Earth was 252,756 miles (406,771 km; 219,639 nmi) at 23:02 UTC, and it surpassed Apollo 13's 248,655 miles (400,171 km; 216,075 nmi) record as the farthest crewed mission from Earth",
@@ -507,24 +507,42 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 5,
-        "aanpassing": "Artemis II als maanmissie aangeduid en de dubbele afstandsaanduiding geschrapt.",
+        "aanpassing": "Vraag gaat nu over het record; Artemis II staat in de uitleg.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
-          "op": "2026-12-18T18:49:35Z"
-        }
+          "tekst": "Nog beter dan een stippellijn: de vraag gaat nu over het record zelf. Artemis II staat in de uitleg. Gemarkeerd als verouderend, want een volgende missie kan het record breken.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "misschien nog stippellijn van verste ding ooit",
+            "labels": []
+          }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "misschien nog stippellijn van verste ding ooit",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z"
       },
       "vorige_vraag": {
-        "nl": "Hoe ver kwam de maanmissie Artemis II in april 2026 maximaal van de aarde?",
-        "en": "How far from Earth did the Artemis II Moon mission get in April 2026?",
-        "herschreven_op": "2026-12-18T18:49:35Z"
+        "nl": "Hoe ver van de aarde kwamen de astronauten van Artemis II?",
+        "en": "How far from Earth did the Artemis II astronauts get?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       },
       "vorige_vraag_2": {
         "nl": "Hoe ver van de aarde was Artemis II op zijn verste punt in april 2026, in kilometer?",
         "en": "How far from Earth was Artemis II at its farthest point in April 2026, in kilometres?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "veroudert": true
     },
     {
       "id": "duplantis-630",
@@ -602,7 +620,7 @@
       "explanation_en": "That was the 2025 men's final: 5 hours and 29 minutes.",
       "explanation_nl": "Dat was de mannenfinale van 2025: 5 uur en 29 minuten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "After 5 hours and 29 minutes of play, Alcaraz defeated Sinner 4–6, 6–7(4–7), 6–4, 7–6(7–3), 7–6(10–2). It was the longest French Open final in history",
         "bron_geopend": true,
         "plezier": 4,
@@ -621,7 +639,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "Hoe lang duurde de finale van het mannenenkelspel op Roland Garros in 2025?",

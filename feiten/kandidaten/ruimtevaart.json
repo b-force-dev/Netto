@@ -660,8 +660,8 @@
     },
     {
       "id": "ruimte-mars-jaar",
-      "question_en": "How many Earth days does one year on Mars last?",
-      "question_nl": "Hoeveel Aardedagen duurt één jaar op Mars?",
+      "question_en": "How many of our days does a year on Mars last?",
+      "question_nl": "Hoeveel van onze dagen duurt een jaar op Mars?",
       "answer": 687,
       "unit": "dagen",
       "category": "Planeten",
@@ -688,9 +688,28 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): schoolboekfeit, weinig verrassing). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
-        }
+          "tekst": "'Aardedagen' is weg. 'Van onze dagen' zegt hetzelfde, maar gewoner.",
+          "op": "2026-12-18T19:06:27Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: beetje raar geformuleerd van aardedagen we haddent och ook ja hij sie gienlijk wel leuk maar doe anders gevragad",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: beetje raar geformuleerd van aardedagen we haddent och ook ja hij sie gienlijk wel leuk maar doe anders gevragad",
+          "op": "2026-12-18",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-18T19:06:27Z",
+        "aanpassing": "'Aardedagen' vervangen door 'van onze dagen'."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel Aardedagen duurt één jaar op Mars?",
+        "en": "How many Earth days does one year on Mars last?",
+        "herschreven_op": "2026-12-18T19:06:27Z"
       }
     },
     {

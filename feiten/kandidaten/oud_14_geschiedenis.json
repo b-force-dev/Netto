@@ -676,7 +676,7 @@
         "in_spel": false
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "70 years and 214 days",
         "bron_geopend": true,
         "plezier": 4,
@@ -699,7 +699,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): veel mensen weten dit al (70 jaar), dus er valt niets te schatten). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "explanation_nl": "Elizabeth II regeerde 70 jaar en 214 dagen. (en.wikipedia.org)",
       "explanation_en": "Elizabeth II reigned for 70 years and 214 days. (en.wikipedia.org)",

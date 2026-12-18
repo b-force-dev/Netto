@@ -154,7 +154,7 @@
     "checked_on": "2026-12-12",
     "source_note": "GS1 article says the pack cost 67 cents; confirmed via search snippet, page text not retrievable by direct fetch.",
     "keuring": {
-      "oordeel": "goedgekeurd",
+      "oordeel": "afgekeurd",
       "brongetal": "cost 67 cents",
       "bron_geopend": true,
       "plezier": 4,
@@ -173,7 +173,18 @@
         "oordeel": "twijfel",
         "tekst": "Leuk weetje, maar de prijs van kauwgom in 1974 is moeilijk te schatten en zegt weinig. Jij beslist.",
         "op": "2026-12-18T18:49:35Z"
-      }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "afgekeurd",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "af"
+      },
+      "definitief": false
     },
     "vorige_vraag": {
       "nl": "Wat kostte het pakje Juicy Fruit dat in 1974 als eerste werd gescand?",
@@ -1030,7 +1041,7 @@
     "explanation_en": "The International Aluminium Institute gives about 13 grams; the first cans weighed more than 80 grams.",
     "explanation_nl": "Het International Aluminium Institute noemt ongeveer 13 gram; de eerste blikjes wogen meer dan 80 gram.",
     "keuring": {
-      "oordeel": "goedgekeurd_na_aanpassing",
+      "oordeel": "afgekeurd",
       "brongetal": "about 13 grams",
       "bron_geopend": true,
       "plezier": 4,
@@ -1053,7 +1064,18 @@
         "oordeel": "goed",
         "tekst": "leuk en met aanknopingspunt.",
         "op": "2026-12-18T12:31:02Z"
-      }
+      },
+      "model_oordeel": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "plezier": 4
+      },
+      "eigenaar": {
+        "oordeel": "afgekeurd",
+        "opmerking": "",
+        "op": "2026-12-18",
+        "stap": "af"
+      },
+      "definitief": false
     },
     "vorige_vraag": {
       "nl": "Hoeveel gram weegt een leeg aluminium drankblikje van 330 ml?",

@@ -190,7 +190,7 @@
       "explanation_nl": "De opgegeven lengte is 3.940 km. (Wikipedia)",
       "explanation_en": "The listed length is 3,940 km. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "2,448 mi (3,940 km)",
         "bron_geopend": true,
         "plezier": 4,
@@ -211,12 +211,12 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "De eenheid staat al bij het antwoord en is uit de vraag gehaald.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "wat was route 66 ook alweer misschien stippellijnen",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -227,6 +227,10 @@
             "opmerking": "wat was route 66 ook alweer misschien stippellijnen",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
         }
       },
       "vorige_vraag": {
@@ -400,10 +404,10 @@
       "explanation_nl": "De 1.056.006 tegels zijn glanzend wit of mat crèmekleurig. (Wikipedia)",
       "explanation_en": "The 1,056,006 tiles are glossy white or matte cream. (Wikipedia)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "1,056,006 tiles",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Exacte telling gebruikt.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -424,8 +428,23 @@
           "oordeel": "goed",
           "tekst": "leuk en met aanknopingspunt.",
           "op": "2026-12-18T12:31:02Z"
-        }
-      }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": true
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "oud-nr218",
@@ -688,9 +707,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-18",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -1042,7 +1061,7 @@
       "explanation_nl": "De hele toren weegt 10.100 ton, inclusief het metalen geraamte. (toureiffel.paris)",
       "explanation_en": "The entire tower weighs 10,100 tonnes including its metal frame. (toureiffel.paris)",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "Total weight 10,100 tons",
         "bron_geopend": true,
         "plezier": 4,
@@ -1066,7 +1085,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel weegt de Eiffeltoren in totaal?",
@@ -1100,10 +1130,10 @@
       "explanation_nl": "De trap loopt van de begane grond tot de 160e verdieping.",
       "explanation_en": "The staircase runs from the ground floor to the 160th floor.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "2,909 stairs from the ground floor to the 160th floor",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Begin- en eindpunt toegevoegd.",
         "gekeurd_op": "2026-12-16",
         "oud": {
@@ -1123,7 +1153,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "klaar"
+        },
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "Hoeveel treden leiden van de begane grond naar de 160e verdieping van de Burj Khalifa in Dubai?",
@@ -1280,12 +1321,12 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "Vraag gaat nu over het beeld zonder voetstuk: 46 m (was 93 m).",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-18",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1297,7 +1338,11 @@
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-18T18:34:56Z"
+        "aangepast_op": "2026-12-18T18:34:56Z",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hoog is het Vrijheidsbeeld, van de grond tot de fakkel?",

@@ -694,7 +694,7 @@
       "explanation_en": "The classic 32-panel ball has 12 pentagons and 20 hexagons.",
       "explanation_nl": "De klassieke bal met 32 panelen heeft 12 vijfhoeken en 20 zeshoeken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The 32-panel ball design was joined by balls with different number of panels, as few as 4.",
         "bron_geopend": true,
         "plezier": 4,
@@ -712,7 +712,18 @@
           "oordeel": "goed",
           "tekst": "Eerder afgekeurd (Te bekend of te klein getal, weinig te schatten). Dat was te streng: prima vraag.",
           "op": "2026-12-18T10:49:45Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

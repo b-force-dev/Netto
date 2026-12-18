@@ -945,7 +945,7 @@
         "oude_waarschuwing": "geen bron"
       },
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Exit Altitude (#16670) 38,969.4 metres",
         "bron_geopend": true,
         "plezier": 5,
@@ -969,7 +969,18 @@
           "oordeel": "goed",
           "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
           "op": "2026-12-18T18:49:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-18",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "explanation_nl": "Hij stapte uit een capsule onder een heliumballon boven New Mexico en brak tijdens zijn val de geluidsbarrière.",
       "explanation_en": "He stepped out of a capsule under a helium balloon above New Mexico and broke the sound barrier as he fell.",
