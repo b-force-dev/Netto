@@ -584,8 +584,8 @@
     },
     {
       "id": "oud-nr792",
-      "question_en": "How many metres tall is the Great Pyramid of Giza?",
-      "question_nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh?",
+      "question_en": "How tall is the Great Pyramid of Giza?",
+      "question_nl": "Hoe hoog is de Grote Piramide van Gizeh?",
       "answer": 139,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -638,8 +638,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "'Nu' stond erin omdat de top eraf is: eerst was hij 146,6 meter. Dat staat nu in de uitleg en 'nu' is weg.",
-          "op": "2026-12-18T18:16:40Z",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "wrm staat er 'nu'?",
@@ -648,11 +648,16 @@
             ]
           }
         },
-        "aangepast_op": "2026-12-18T18:16:40Z",
-        "aanpassing": "'Nu' weggehaald; de oude hoogte staat in de uitleg."
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg."
       },
       "uitleg_of_foto": true,
       "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh?",
+        "en": "How many metres tall is the Great Pyramid of Giza?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel meter hoog is de Grote Piramide van Gizeh nu?",
         "en": "How many metres tall is the Great Pyramid of Giza today?",
         "herschreven_op": "2026-12-18T18:16:40Z"
@@ -1292,8 +1297,8 @@
     },
     {
       "id": "oud-nr820",
-      "question_en": "How many steps does the Eiffel Tower have to the top?",
-      "question_nl": "Hoeveel traptreden telt de Eiffeltoren naar de top?",
+      "question_en": "How many steps lead to the top of the Eiffel Tower?",
+      "question_nl": "Hoeveel treden heeft de trap naar de top van de Eiffeltoren?",
       "answer": 1665,
       "unit": "traptreden",
       "category": "Gebouwen en infrastructuur",
@@ -1339,7 +1344,20 @@
           "op": "2026-12-18",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z"
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel traptreden telt de Eiffeltoren naar de top?",
+        "en": "How many steps does the Eiffel Tower have to the top?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
       }
     }
   ]

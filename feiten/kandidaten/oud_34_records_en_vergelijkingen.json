@@ -1100,8 +1100,8 @@
     },
     {
       "id": "oud-nr69",
-      "question_en": "How many centimetres tall was the tallest woman ever?",
-      "question_nl": "Hoeveel centimeter lang was de langste vrouw ooit?",
+      "question_en": "How tall was the tallest woman ever?",
+      "question_nl": "Hoe lang was de langste vrouw ooit?",
       "answer": 246,
       "unit": "centimeter",
       "category": "Records en vergelijkingen",
@@ -1149,10 +1149,23 @@
           "op": "2026-12-18",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z"
+        }
       },
       "explanation_nl": "Zeng Jinlian was bij haar overlijden 246,3 centimeter lang. (Guinness World Records)",
-      "explanation_en": "Zeng Jinlian measured 246.3 cm at the time of her death. (Guinness World Records)"
+      "explanation_en": "Zeng Jinlian measured 246.3 cm at the time of her death. (Guinness World Records)",
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter lang was de langste vrouw ooit?",
+        "en": "How many centimetres tall was the tallest woman ever?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
+      }
     },
     {
       "id": "oud-nr455",

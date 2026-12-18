@@ -309,8 +309,8 @@
     },
     {
       "id": "oud-nr1019",
-      "question_en": "How many Allied soldiers took part in the invasion of Normandy on D-Day?",
-      "question_nl": "Hoeveel geallieerde soldaten namen op D-Day deel aan de invasie van Normandië?",
+      "question_en": "How many Allied soldiers landed in Normandy on D-Day?",
+      "question_nl": "Hoeveel soldaten landden er op D-Day in Normandië?",
       "answer": 156115,
       "unit": "soldaten",
       "category": "Geschiedenis",
@@ -361,17 +361,24 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eens, top vraag. Die 3 kwam van de snelle spelerstest (twee testspelers gaven 3 van de 5); jouw 'fantastisch' telt.",
-          "op": "2026-12-18T18:16:40Z",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z",
           "voor": {
             "oordeel": "fantastisch",
             "opmerking": "wrm maar 3 seconden dit is peak vraag",
             "labels": []
           }
-        }
+        },
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg."
       },
       "explanation_nl": "De geallieerde troepensterkte op D-Day was 156.115 soldaten, exclusief marinepersoneel. (en.wikipedia.org)",
-      "explanation_en": "Allied strength on D-Day was 156,115 soldiers, excluding naval personnel. (en.wikipedia.org)"
+      "explanation_en": "Allied strength on D-Day was 156,115 soldiers, excluding naval personnel. (en.wikipedia.org)",
+      "vorige_vraag": {
+        "nl": "Hoeveel geallieerde soldaten namen op D-Day deel aan de invasie van Normandië?",
+        "en": "How many Allied soldiers took part in the invasion of Normandy on D-Day?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
+      }
     },
     {
       "id": "oud-nr1056",

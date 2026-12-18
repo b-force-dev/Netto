@@ -249,8 +249,8 @@
     },
     {
       "id": "ship-titanic-height-bridge-32m",
-      "question_en": "How tall was the Titanic, up to the top of its funnels?",
-      "question_nl": "Hoe hoog was de Titanic, tot de top van de schoorstenen?",
+      "question_en": "How tall was the Titanic up to the top of its funnels?",
+      "question_nl": "Hoe hoog was de Titanic tot de top van zijn schoorstenen?",
       "answer": 53,
       "unit": "meter",
       "category": "Schepen",
@@ -274,12 +274,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "Tot de schoorstenen in plaats van tot de brug; antwoord 53 m (was 32 m).",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Nu tot de top van de schoorstenen: 53 meter. Dat is de hoogte die je op foto's ziet. Antwoord en bron zijn aangepast.",
-          "op": "2026-12-18T18:16:40Z",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "🤔 twijfel: wrm van de kiel tot burg kan je niet in totaal ofzo?",
@@ -293,9 +293,14 @@
           "stap": "fix"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T18:16:40Z"
+        "aangepast_op": "2026-12-18T18:27:12Z"
       },
       "vorige_vraag": {
+        "nl": "Hoe hoog was de Titanic, tot de top van de schoorstenen?",
+        "en": "How tall was the Titanic, up to the top of its funnels?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe hoog was de Titanic van de kiel tot de brug?",
         "en": "How tall was the Titanic from keel to bridge?",
         "herschreven_op": "2026-12-18T18:16:40Z"

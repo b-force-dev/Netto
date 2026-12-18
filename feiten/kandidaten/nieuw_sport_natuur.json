@@ -369,8 +369,8 @@
     },
     {
       "id": "alaska-tsunami-runup",
-      "question_en": "How high up a mountainside did the tallest tsunami ever recorded reach?",
-      "question_nl": "Hoe hoog spoelde de hoogste tsunami ooit gemeten tegen een berghelling op?",
+      "question_en": "How high was the tallest tsunami ever recorded?",
+      "question_nl": "Hoe hoog was de hoogste tsunami ooit gemeten?",
       "answer": 524,
       "unit": "meter",
       "category": "Natuur",
@@ -390,8 +390,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Dit is de hoogste tsunami ooit gemeten, maar dat stond er niet bij. Nu vraagt de vraag naar het record zelf, en Alaska en 1958 staan in de uitleg.",
-          "op": "2026-12-18T12:34:02Z",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "misschien luek maar wgaat dit over?",
@@ -405,10 +405,15 @@
           "stap": "herkeur"
         },
         "definitief": false,
-        "aangepast_op": "2026-12-18T12:34:02Z",
-        "aanpassing": "Vraag gaat nu over het record; plaats en jaar staan in de uitleg."
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg."
       },
       "vorige_vraag": {
+        "nl": "Hoe hoog spoelde de hoogste tsunami ooit gemeten tegen een berghelling op?",
+        "en": "How high up a mountainside did the tallest tsunami ever recorded reach?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Tot hoeveel meter boven zeeniveau kwam het water aan land bij de tsunami in Alaska in 1958?",
         "en": "How many metres above sea level did the 1958 tsunami in Alaska reach on shore?",
         "herschreven_op": "2026-12-18T12:34:02Z"

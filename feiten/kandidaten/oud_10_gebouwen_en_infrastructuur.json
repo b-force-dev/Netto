@@ -292,8 +292,8 @@
     },
     {
       "id": "oud-nr782",
-      "question_en": "How many kilometres of the Channel Tunnel run beneath the sea?",
-      "question_nl": "Hoeveel kilometer van de Kanaaltunnel ligt onder zee?",
+      "question_en": "How far does the Channel Tunnel run under the sea?",
+      "question_nl": "Hoe ver loopt de Kanaaltunnel onder de zee door?",
       "answer": 38,
       "unit": "kilometer",
       "category": "Gebouwen en infrastructuur",
@@ -349,8 +349,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Gedaan: stippellijn bij 'Kanaaltunnel' met 'van Engeland naar Frankrijk'.",
-          "op": "2026-12-18T18:16:40Z",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z",
           "voor": {
             "oordeel": "fantastisch",
             "opmerking": "misschien gwn effe duidelijk maken van engelsand tot frankrijk fozo",
@@ -358,9 +358,16 @@
               "stippellijn"
             ]
           }
-        }
+        },
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg."
       },
-      "uitleg_of_foto": true
+      "uitleg_of_foto": true,
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer van de Kanaaltunnel ligt onder zee?",
+        "en": "How many kilometres of the Channel Tunnel run beneath the sea?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
+      }
     },
     {
       "id": "oud-nr819",

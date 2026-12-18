@@ -665,10 +665,10 @@
     },
     {
       "id": "christ-weight",
-      "question_en": "How much does the Christ the Redeemer statue in Rio de Janeiro weigh?",
-      "question_nl": "Wat weegt het beeld Christus de Verlosser in Rio de Janeiro?",
+      "question_en": "How much does Christ the Redeemer in Rio de Janeiro weigh?",
+      "question_nl": "Hoe zwaar is het Christusbeeld in Rio de Janeiro?",
       "answer": 635,
-      "unit": "t",
+      "unit": "ton",
       "category": "Bouwwerken",
       "why_uncertain": "Het beeld is bekend van foto's, maar het gewicht van beton en speksteen is een onverwachte schaal.",
       "source_url": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
@@ -688,7 +688,7 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 4,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
@@ -699,9 +699,21 @@
           "op": "2026-12-18",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:27:12Z",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z"
+        }
       },
       "vorige_vraag": {
+        "nl": "Wat weegt het beeld Christus de Verlosser in Rio de Janeiro?",
+        "en": "How much does the Christ the Redeemer statue in Rio de Janeiro weigh?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel ton weegt het Christus de Verlosser-beeld?",
         "en": "How much does the Christ the Redeemer statue weigh, in tonnes?",
         "herschreven_op": "2026-12-17"
@@ -2288,10 +2300,10 @@
     },
     {
       "id": "shotput-weight",
-      "question_en": "How much does the shot weigh in men's shot put?",
-      "question_nl": "Wat weegt de kogel bij het kogelstoten voor mannen?",
+      "question_en": "How heavy is the shot in men's shot put?",
+      "question_nl": "Hoe zwaar is de kogel bij kogelstoten voor mannen?",
       "answer": 7260,
-      "unit": "g",
+      "unit": "gram",
       "category": "Sport",
       "why_uncertain": "De kogel lijkt zwaar, maar het exacte gewicht in grammen is een detail.",
       "source_url": "https://en.wikipedia.org/wiki/Shot_put",
@@ -2311,12 +2323,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 3,
-        "aanpassing": "De eenheid uit de vraag gehaald en de zin natuurlijker gemaakt.",
+        "aanpassing": "Zin korter en gewoner: begint met hoe hoog/lang/zwaar, details in de uitleg.",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eens, leuke vraag: iedereen kent het, maar weinig mensen weten hoe zwaar die kogel echt is.",
-          "op": "2026-12-18T18:16:40Z",
+          "tekst": "Formulering bijgewerkt zodat hij korter en gewoner leest.",
+          "op": "2026-12-18T18:27:12Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "🤔 twijfel: dit is toch eigenlijk best wel leuke vraag?",
@@ -2329,9 +2341,15 @@
           "op": "2026-12-18",
           "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "aangepast_op": "2026-12-18T18:27:12Z"
       },
       "vorige_vraag": {
+        "nl": "Wat weegt de kogel bij het kogelstoten voor mannen?",
+        "en": "How much does the shot weigh in men's shot put?",
+        "herschreven_op": "2026-12-18T18:27:12Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel gram weegt een kogel bij het kogelstoten voor mannen?",
         "en": "How much does a men's competition shot put weigh, in grams?",
         "herschreven_op": "2026-12-17"
