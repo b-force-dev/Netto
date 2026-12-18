@@ -20,6 +20,12 @@ snel verouderen (aantal manen "in 2026", inwoners, prijzen, "tot nu toe" gewonne
 dat vastligt, zoals een record dat al jaren staat of een gebeurtenis uit het verleden. Er zijn al veel
 "in welk jaar"-vragen: maak die alleen als het jaartal echt verrast.
 
+De speler moet een aanknopingspunt hebben. Niet: een onbekend persoon als onderwerp ("hoe snel rende
+Jan Jansen?"); vraag dan naar het record zelf ("hoe snel rende de snelste mens ooit?"). Ook niet:
+willekeurige maakrecords (langste hotdog, grootste kerstbal, zwaarste kaas): die zijn zo groot als de
+makers wilden, er valt niets aan te schatten. Wel goed: records met een gewone maat ernaast (langste
+huiskat, oudste kat, meeste mensen in een Mini).
+
 ## Regels per vraag
 
 - Eén korte zin, hooguit ±115 tekens, NL en EN die precies hetzelfde vragen. Geen "ongeveer, minstens,
