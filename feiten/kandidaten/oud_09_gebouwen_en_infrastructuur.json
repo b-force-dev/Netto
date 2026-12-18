@@ -1018,8 +1018,8 @@
     },
     {
       "id": "oud-nr818",
-      "question_en": "How much does the Eiffel Tower weigh in total?",
-      "question_nl": "Hoeveel weegt de Eiffeltoren in totaal?",
+      "question_en": "How much does the Eiffel Tower weigh?",
+      "question_nl": "Hoe zwaar is de Eiffeltoren?",
       "answer": 10100,
       "unit": "ton",
       "category": "Gebouwen en infrastructuur",
@@ -1064,11 +1064,16 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "vorige_vraag": {
+        "nl": "Hoeveel weegt de Eiffeltoren in totaal?",
+        "en": "How much does the Eiffel Tower weigh in total?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel ton weegt de Eiffeltoren in totaal?",
         "en": "How many tonnes does the Eiffel Tower weigh in total?",
         "herschreven_op": "2026-12-17"
@@ -1076,8 +1081,8 @@
     },
     {
       "id": "oud-nr22",
-      "question_en": "How many steps lead from ground level to the 160th floor of Dubai's Burj Khalifa?",
-      "question_nl": "Hoeveel treden leiden van de begane grond naar de 160e verdieping van de Burj Khalifa in Dubai?",
+      "question_en": "How many steps does the staircase in the Burj Khalifa have?",
+      "question_nl": "Hoeveel treden heeft de trap in de Burj Khalifa?",
       "answer": 2909,
       "unit": "treden",
       "category": "Gebouwen en infrastructuur",
@@ -1092,8 +1097,8 @@
         ],
         "in_spel": false
       },
-      "explanation_nl": "De trap van de begane grond tot de 160e verdieping telt 2.909 treden. (Wikipedia)",
-      "explanation_en": "There are 2,909 steps from ground level to the 160th floor. (Wikipedia)",
+      "explanation_nl": "De trap loopt van de begane grond tot de 160e verdieping.",
+      "explanation_en": "The staircase runs from the ground floor to the 160th floor.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "2,909 stairs from the ground floor to the 160th floor",
@@ -1116,9 +1121,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd omdat er al een vraag over hetzelfde onderwerp is. Dat was te streng: meerdere vragen over één onderwerp mag.",
-          "op": "2026-12-18T10:48:28Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel treden leiden van de begane grond naar de 160e verdieping van de Burj Khalifa in Dubai?",
+        "en": "How many steps lead from ground level to the 160th floor of Dubai's Burj Khalifa?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {

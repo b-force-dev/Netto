@@ -250,8 +250,8 @@
     },
     {
       "id": "dung-beetle-strength",
-      "question_en": "How many times its own weight did a horned dung beetle pull in a test?",
-      "question_nl": "Hoeveel keer zijn eigen gewicht trok een gehoornde mestkever tijdens een proef?",
+      "question_en": "How many times its own weight can a dung beetle pull?",
+      "question_nl": "Hoeveel keer zijn eigen gewicht kan een mestkever trekken?",
       "answer": 1141,
       "unit": "keer eigen gewicht",
       "category": "Dieren",
@@ -275,9 +275,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel keer zijn eigen gewicht trok een gehoornde mestkever tijdens een proef?",
+        "en": "How many times its own weight did a horned dung beetle pull in a test?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {

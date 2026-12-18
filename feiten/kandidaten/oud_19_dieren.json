@@ -35,8 +35,8 @@
     },
     {
       "id": "oud-nr664",
-      "question_en": "How long can a large male saltwater crocodile grow?",
-      "question_nl": "Hoe lang kan een groot mannetje van de zoutwaterkrokodil worden?",
+      "question_en": "How long can a saltwater crocodile grow?",
+      "question_nl": "Hoe lang kan een zoutwaterkrokodil worden?",
       "answer": 6,
       "unit": "meter",
       "category": "Dieren",
@@ -75,13 +75,18 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "explanation_nl": "Grote mannetjes halen 6 meter en komen zelden boven 6,3 meter. (en.wikipedia.org)",
       "explanation_en": "Large males reach 6 metres and rarely exceed 6.3 metres. (en.wikipedia.org)",
       "vorige_vraag": {
+        "nl": "Hoe lang kan een groot mannetje van de zoutwaterkrokodil worden?",
+        "en": "How long can a large male saltwater crocodile grow?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel meter lang kan een grote mannelijke zoutwaterkrokodil worden?",
         "en": "How many metres long can a large male saltwater crocodile grow?",
         "herschreven_op": "2026-12-17"
@@ -972,8 +977,8 @@
     },
     {
       "id": "oud-nr644",
-      "question_en": "How much plant matter can an adult African bush elephant eat in a day?",
-      "question_nl": "Hoeveel plantaardig voedsel kan een volwassen Afrikaanse savanneolifant per dag eten?",
+      "question_en": "How much plant food can an elephant eat in a day?",
+      "question_nl": "Hoeveel plantenvoer kan een olifant per dag eten?",
       "answer": 150,
       "unit": "kilogram",
       "category": "Dieren",
@@ -1013,13 +1018,18 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Vraagt een bovengrens ('kan', 'tot'), geen vast getal). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "explanation_nl": "Een volwassen savanneolifant kan per dag 150 kg planten eten. (en.wikipedia.org)",
       "explanation_en": "An adult African bush elephant can eat 150 kg of vegetation per day. (en.wikipedia.org)",
       "vorige_vraag": {
+        "nl": "Hoeveel plantaardig voedsel kan een volwassen Afrikaanse savanneolifant per dag eten?",
+        "en": "How much plant matter can an adult African bush elephant eat in a day?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel kilogram planten kan een volwassen Afrikaanse savanneolifant per dag eten?",
         "en": "How many kilograms of vegetation can an adult African bush elephant eat in a day?",
         "herschreven_op": "2026-12-17"

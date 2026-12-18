@@ -227,8 +227,8 @@
     },
     {
       "id": "picasso-guernica-width",
-      "question_en": "How wide is Picasso’s painting Guernica in centimetres?",
-      "question_nl": "Hoeveel centimeter breed is Picasso’s schilderij Guernica?",
+      "question_en": "How wide is Picasso's painting Guernica?",
+      "question_nl": "Hoe breed is Picasso's schilderij Guernica?",
       "answer": 777,
       "unit": "centimeter",
       "category": "kunst",
@@ -248,9 +248,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter breed is Picasso’s schilderij Guernica?",
+        "en": "How wide is Picasso’s painting Guernica in centimetres?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {

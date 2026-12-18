@@ -145,8 +145,8 @@
     },
     {
       "id": "football-throw-in",
-      "question_en": "How far in metres did the ball travel on the longest throw-in in men’s football?",
-      "question_nl": "Hoeveel meter vloog de bal bij de verste ingooi ooit in het mannenvoetbal?",
+      "question_en": "How far did the ball travel on the longest throw-in ever?",
+      "question_nl": "Hoe ver vloog de bal bij de verste ingooi ooit?",
       "answer": 60,
       "unit": "meter",
       "category": "Sport",
@@ -170,9 +170,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter vloog de bal bij de verste ingooi ooit in het mannenvoetbal?",
+        "en": "How far in metres did the ball travel on the longest throw-in in men’s football?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -263,8 +268,8 @@
     },
     {
       "id": "horse-high-jump",
-      "question_en": "How many centimetres high was the highest obstacle ever cleared by a horse with a rider?",
-      "question_nl": "Hoeveel centimeter hoog was de hoogste hindernis waar een paard met ruiter ooit overheen sprong?",
+      "question_en": "What is the world record high jump for horses?",
+      "question_nl": "Wat is het wereldrecord hoogspringen voor paarden?",
       "answer": 247,
       "unit": "centimeter",
       "category": "Sport",
@@ -284,15 +289,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter hoog was de hoogste hindernis waar een paard met ruiter ooit overheen sprong?",
+        "en": "How many centimetres high was the highest obstacle ever cleared by a horse with a rider?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
       "id": "cycling-slipstream-speed",
-      "question_en": "What is the speed record in km/h for a cyclist riding in the slipstream of a vehicle?",
-      "question_nl": "Wat is het snelheidsrecord in km/u voor een fietser die uit de wind achter een voertuig rijdt?",
+      "question_en": "What is the speed record on a bicycle, riding in the slipstream of a car?",
+      "question_nl": "Wat is het snelheidsrecord op een fiets, achter een auto uit de wind?",
       "answer": 296,
       "unit": "km/u",
       "category": "Sport",
@@ -312,9 +322,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Wat is het snelheidsrecord in km/u voor een fietser die uit de wind achter een voertuig rijdt?",
+        "en": "What is the speed record in km/h for a cyclist riding in the slipstream of a vehicle?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -341,8 +356,8 @@
     },
     {
       "id": "snowfall-twelve-months",
-      "question_en": "How many metres of snow fell in the snowiest 12 months ever recorded in one place?",
-      "question_nl": "Hoeveel meter sneeuw viel er in de sneeuwrijkste twaalf maanden ooit gemeten op één plek?",
+      "question_en": "What is the record for the most snow in one place in one year?",
+      "question_nl": "Wat is het record voor de meeste sneeuw op één plek in één jaar?",
       "answer": 31,
       "unit": "meter",
       "category": "Natuur",
@@ -362,9 +377,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter sneeuw viel er in de sneeuwrijkste twaalf maanden ooit gemeten op één plek?",
+        "en": "How many metres of snow fell in the snowiest 12 months ever recorded in one place?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -471,8 +491,8 @@
     },
     {
       "id": "volcanic-plume-height",
-      "question_en": "How many kilometres into the sky did the ash cloud from Tonga’s volcanic eruption in 2022 rise?",
-      "question_nl": "Hoeveel kilometer de lucht in schoot de aswolk bij de vulkaanuitbarsting in Tonga in 2022?",
+      "question_en": "How high did the tallest volcanic ash cloud ever recorded rise?",
+      "question_nl": "Hoe hoog kwam de hoogste aswolk ooit gemeten?",
       "answer": 57,
       "unit": "kilometer",
       "category": "Natuur",
@@ -480,8 +500,8 @@
       "source_url": "https://www.ox.ac.uk/news/2022-11-04-tonga-volcano-had-highest-plume-ever-recorded-new-study-confirms",
       "checked_on": "2026-12-17",
       "evidence_nl": "At 57km high (35 miles), the ash cloud generated by the eruption is also the first to have been observed in the mesosphere, a layer of the atmosphere more commonly associated with shooting stars.",
-      "explanation_en": "The highest volcanic plume ever recorded reached the layer of the atmosphere where we see shooting stars.",
-      "explanation_nl": "De hoogste uitbarstingswolk ooit gemeten bereikte de luchtlaag waar we vallende sterren zien.",
+      "explanation_en": "That was the 2022 eruption in Tonga. The cloud reached the layer of the sky where we see shooting stars.",
+      "explanation_nl": "Dat was bij de uitbarsting in Tonga in 2022. De wolk kwam tot in de luchtlaag waar we vallende sterren zien.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "57km high",
@@ -492,9 +512,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilometer de lucht in schoot de aswolk bij de vulkaanuitbarsting in Tonga in 2022?",
+        "en": "How many kilometres into the sky did the ash cloud from Tonga’s volcanic eruption in 2022 rise?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -527,8 +552,8 @@
     },
     {
       "id": "spider-web-river",
-      "question_en": "What is the maximum span in metres of a single spider’s web across a river in Madagascar?",
-      "question_nl": "Hoeveel meter kan een spinnenweb boven een rivier in Madagaskar maximaal overspannen?",
+      "question_en": "How far can a spider stretch its web across a river?",
+      "question_nl": "Hoe ver kan een spin haar web over een rivier spannen?",
       "answer": 25,
       "unit": "meter",
       "category": "Natuur",
@@ -536,8 +561,8 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/longest-cobwebs",
       "checked_on": "2026-12-17",
       "evidence_nl": "The world’s longest cobwebs, spanning up to 25 m (82 ft), are woven by a newly-discovered species of Madagascan spider known as Darwin’s bark spider (Caerostris darwini).",
-      "explanation_en": "In Madagascar, Darwin’s bark spider stretches its threads from one riverbank to the other.",
-      "explanation_nl": "In Madagaskar spant de spin haar draden van de ene rivieroever naar de andere.",
+      "explanation_en": "Darwin's bark spider in Madagascar stretches its threads from one riverbank to the other.",
+      "explanation_nl": "Darwins schorsspin in Madagaskar spant haar draden van de ene rivieroever naar de andere.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "spanning up to 25 m",
@@ -552,9 +577,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter kan een spinnenweb boven een rivier in Madagaskar maximaal overspannen?",
+        "en": "What is the maximum span in metres of a single spider’s web across a river in Madagascar?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {

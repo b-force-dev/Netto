@@ -482,8 +482,8 @@
     },
     {
       "id": "artemis2-farthest",
-      "question_en": "How far from Earth did the Artemis II Moon mission get in April 2026?",
-      "question_nl": "Hoe ver kwam de maanmissie Artemis II in april 2026 maximaal van de aarde?",
+      "question_en": "How far from Earth did the Artemis II astronauts get?",
+      "question_nl": "Hoe ver van de aarde kwamen de astronauten van Artemis II?",
       "answer": 406771,
       "unit": "km",
       "category": "Ruimtevaart",
@@ -491,8 +491,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Artemis_II",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"Its farthest distance from Earth was 252,756 miles (406,771 km; 219,639 nmi) at 23:02 UTC, and it surpassed Apollo 13's 248,655 miles (400,171 km; 216,075 nmi) record as the farthest crewed mission from Earth\".",
-      "explanation_en": "The crew broke the record of Apollo 13, which was 400,171 km.",
-      "explanation_nl": "De bemanning verbrak het record van Apollo 13, dat 400.171 km was.",
+      "explanation_en": "That was in April 2026. The crew broke Apollo 13's record of 400,171 km.",
+      "explanation_nl": "Dat was in april 2026. De bemanning verbrak het record van Apollo 13, dat 400.171 km was.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Its farthest distance from Earth was 252,756 miles (406,771 km; 219,639 nmi) at 23:02 UTC, and it surpassed Apollo 13's 248,655 miles (400,171 km; 216,075 nmi) record as the farthest crewed mission from Earth",
@@ -511,11 +511,16 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "vorige_vraag": {
+        "nl": "Hoe ver kwam de maanmissie Artemis II in april 2026 maximaal van de aarde?",
+        "en": "How far from Earth did the Artemis II Moon mission get in April 2026?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe ver van de aarde was Artemis II op zijn verste punt in april 2026, in kilometer?",
         "en": "How far from Earth was Artemis II at its farthest point in April 2026, in kilometres?",
         "herschreven_op": "2026-12-17"
@@ -585,8 +590,8 @@
     },
     {
       "id": "rg2025-final-minutes",
-      "question_en": "How long did the 2025 French Open men’s singles final last?",
-      "question_nl": "Hoe lang duurde de finale van het mannenenkelspel op Roland Garros in 2025?",
+      "question_en": "How long was the longest final ever at the French Open?",
+      "question_nl": "Hoe lang duurde de langste finale ooit op Roland Garros?",
       "answer": 329,
       "unit": "minuten",
       "category": "Sport",
@@ -594,8 +599,8 @@
       "source_url": "https://en.wikipedia.org/wiki/2025_French_Open_%E2%80%93_Men%27s_singles_final",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: \"After 5 hours and 29 minutes of play, Alcaraz defeated Sinner 4–6, 6–7(4–7), 6–4, 7–6(7–3), 7–6(10–2). It was the longest French Open final in history\".",
-      "explanation_en": "5 hours and 29 minutes is 329 minutes. It was the longest French Open final ever.",
-      "explanation_nl": "5 uur en 29 minuten is 329 minuten. Het was de langste finale ooit op Roland Garros.",
+      "explanation_en": "That was the 2025 men's final: 5 hours and 29 minutes.",
+      "explanation_nl": "Dat was de mannenfinale van 2025: 5 uur en 29 minuten.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "After 5 hours and 29 minutes of play, Alcaraz defeated Sinner 4–6, 6–7(4–7), 6–4, 7–6(7–3), 7–6(10–2). It was the longest French Open final in history",
@@ -614,11 +619,16 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "vorige_vraag": {
+        "nl": "Hoe lang duurde de finale van het mannenenkelspel op Roland Garros in 2025?",
+        "en": "How long did the 2025 French Open men’s singles final last?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel minuten duurde de finale van het enkelspel voor mannen op Roland Garros 2025?",
         "en": "How many minutes did the men's singles final of the 2025 French Open last?",
         "herschreven_op": "2026-12-17"

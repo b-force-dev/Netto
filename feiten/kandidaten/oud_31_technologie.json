@@ -824,8 +824,8 @@
     },
     {
       "id": "oud-nr1475",
-      "question_en": "In what year did Douglas Engelbart and Bill English build the first computer mouse prototype?",
-      "question_nl": "In welk jaar bouwden Douglas Engelbart en Bill English het eerste prototype van de computermuis?",
+      "question_en": "In what year was the first prototype of the computer mouse built?",
+      "question_nl": "In welk jaar werd het eerste prototype van de computermuis gebouwd?",
       "answer": 1964,
       "unit": "jaar",
       "category": "Technologie",
@@ -862,12 +862,17 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
-      "explanation_nl": "Bill English hielp Engelbart in 1964 met het eerste prototype. (en.wikipedia.org)",
-      "explanation_en": "Bill English helped Engelbart build the first prototype in 1964. (en.wikipedia.org)"
+      "explanation_nl": "Douglas Engelbart en Bill English bouwden hem van hout, met twee wieltjes eronder.",
+      "explanation_en": "Douglas Engelbart and Bill English built it from wood, with two wheels underneath.",
+      "vorige_vraag": {
+        "nl": "In welk jaar bouwden Douglas Engelbart en Bill English het eerste prototype van de computermuis?",
+        "en": "In what year did Douglas Engelbart and Bill English build the first computer mouse prototype?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      }
     },
     {
       "id": "oud-nr95",

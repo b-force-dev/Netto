@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "montgolfier-flight-minutes",
-      "question_en": "How long did the first free manned balloon flight last in 1783?",
-      "question_nl": "Hoe lang duurde de eerste vrije bemande ballonvlucht in 1783?",
+      "question_en": "How long did the first balloon flight with people on board last?",
+      "question_nl": "Hoe lang duurde de eerste ballonvlucht met mensen aan boord?",
       "answer": 25,
       "unit": "minuten",
       "category": "Luchtvaart",
@@ -33,11 +33,16 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "vorige_vraag": {
+        "nl": "Hoe lang duurde de eerste vrije bemande ballonvlucht in 1783?",
+        "en": "How long did the first free manned balloon flight last in 1783?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "en": "How many minutes did the first free flight of a hot-air balloon with people on board last in 1783?",
         "nl": "Hoeveel minuten duurde de eerste vrije vlucht van een heteluchtballon met mensen aan boord in 1783?",
         "herschreven_op": "2026-12-13"
@@ -200,10 +205,10 @@
         "plezier_voor_spelers": 4,
         "aanpassing": "Beroep toegevoegd en de dubbele tijdseenheid weggehaald.",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Leuk verhaal, maar weinig spelers kennen Nellie Bly. Jij beslist.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "vorige_vraag": {
@@ -2070,10 +2075,10 @@
         },
         "plezier_voor_spelers": 5,
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Mooi verhaal, maar weinig spelers kennen Aboe Simbel en het getal zegt weinig. Jij beslist.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "vorige_vraag": {

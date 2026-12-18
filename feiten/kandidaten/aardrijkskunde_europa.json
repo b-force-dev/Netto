@@ -872,8 +872,8 @@
     },
     {
       "id": "finland-meren-aantal",
-      "question_en": "How many lakes over 500 square metres does Finland have?",
-      "question_nl": "Hoeveel meren boven 500 vierkante meter telt Finland?",
+      "question_en": "How many lakes does Finland have?",
+      "question_nl": "Hoeveel meren heeft Finland?",
       "answer": 187888,
       "unit": "meren",
       "category": "meren",
@@ -881,8 +881,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Lakes_in_Finland",
       "checked_on": "2026-12-13",
       "evidence_nl": "Wikipedia: \"and 187,888 lakes larger than five ares (500 square metres / 5,382 sq.ft.)\"",
-      "explanation_en": "Finland's many lakes were left behind when the land-ice melted after the last ice age.",
-      "explanation_nl": "De vele meren van Finland bleven achter toen het landijs na de laatste ijstijd smolt.",
+      "explanation_en": "Only lakes larger than 500 square metres are counted. They were left behind when the ice sheet melted after the last ice age.",
+      "explanation_nl": "Alleen meren groter dan 500 vierkante meter tellen mee. De vele meren bleven achter toen het landijs na de laatste ijstijd smolt.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "and 187,888 lakes larger than five ares (500 square metres / 5,382 sq.ft.)",
@@ -900,9 +900,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meren boven 500 vierkante meter telt Finland?",
+        "en": "How many lakes over 500 square metres does Finland have?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {

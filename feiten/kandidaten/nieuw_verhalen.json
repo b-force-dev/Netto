@@ -635,8 +635,8 @@
     },
     {
       "id": "chile-mine-rescue-days",
-      "question_en": "How long were 33 miners trapped underground in Chile before a rescue capsule brought them up in 2010?",
-      "question_nl": "Hoe lang zaten 33 mijnwerkers in Chili in 2010 onder de grond vast tot een capsule ze omhoog bracht?",
+      "question_en": "How long were the 33 miners in Chile trapped underground in 2010?",
+      "question_nl": "Hoe lang zaten de 33 mijnwerkers in Chili in 2010 onder de grond vast?",
       "answer": 69,
       "unit": "dagen",
       "category": "Geschiedenis",
@@ -657,11 +657,16 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "vorige_vraag": {
+        "nl": "Hoe lang zaten 33 mijnwerkers in Chili in 2010 onder de grond vast tot een capsule ze omhoog bracht?",
+        "en": "How long were 33 miners trapped underground in Chile before a rescue capsule brought them up in 2010?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel dagen zaten 33 mijnwerkers in Chili in 2010 vast onder de grond voordat een capsule ze omhoog bracht?",
         "en": "How many days were 33 miners trapped underground in Chile before the rescue capsule brought them up in 2010?",
         "herschreven_op": "2026-12-17"
@@ -669,8 +674,8 @@
     },
     {
       "id": "nome-serum-sled-teams",
-      "question_en": "How many sled dog teams relayed lifesaving medicine to the Alaskan town of Nome in 1925?",
-      "question_nl": "Hoeveel hondenspannen brachten in 1925 in estafette een levensreddend medicijn naar het stadje Nome in Alaska?",
+      "question_en": "How many dog teams took part in the medicine run to Nome, the famous journey of Balto the dog?",
+      "question_nl": "Hoeveel hondenspannen deden mee aan de medicijnrace naar Nome, de beroemde tocht van de hond Balto?",
       "answer": 20,
       "unit": "hondenspannen",
       "category": "Geschiedenis",
@@ -690,9 +695,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel hondenspannen brachten in 1925 in estafette een levensreddend medicijn naar het stadje Nome in Alaska?",
+        "en": "How many sled dog teams relayed lifesaving medicine to the Alaskan town of Nome in 1925?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {

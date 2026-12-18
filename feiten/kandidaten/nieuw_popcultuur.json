@@ -90,8 +90,8 @@
     },
     {
       "id": "rap-god-words",
-      "question_en": "How many words are in Eminem’s 6-minute, 4-second song ‘Rap God’, including the intro?",
-      "question_nl": "Hoeveel woorden telt Eminems 6 minuten en 4 seconden durende nummer ‘Rap God’, inclusief de intro?",
+      "question_en": "How many words are in Eminem's song 'Rap God'?",
+      "question_nl": "Hoeveel woorden telt het nummer 'Rap God' van Eminem?",
       "answer": 1560,
       "unit": "woorden",
       "category": "muziek",
@@ -99,8 +99,8 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/112754-most-words-in-a-hit-single",
       "checked_on": "2026-12-17",
       "evidence_nl": "“\"Rap God\" by Eminem (USA) packs 1,560 words into a fast and furious 6 min 4 sec”",
-      "explanation_en": "Guinness counts 1,560 words including the intro, of which 1,460 are in the verses and choruses. In one burst, Eminem fits 97 words into just 15 seconds.",
-      "explanation_nl": "Guinness telt 1.560 woorden inclusief de intro, waarvan 1.460 in de coupletten en refreinen. In één uitbarsting perst Eminem 97 woorden in slechts 15 seconden.",
+      "explanation_en": "The song lasts 6 minutes 4 seconds; Guinness counts the intro too. In one burst Eminem fits 97 words into 15 seconds.",
+      "explanation_nl": "Het nummer duurt 6 minuten en 4 seconden; Guinness telt de intro mee. In één stuk perst Eminem 97 woorden in 15 seconden.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "brongetal": "\"Rap God\" by Eminem (USA) packs 1,560 words into a fast and furious 6 min 4 sec",
@@ -115,9 +115,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel woorden telt Eminems 6 minuten en 4 seconden durende nummer ‘Rap God’, inclusief de intro?",
+        "en": "How many words are in Eminem’s 6-minute, 4-second song ‘Rap God’, including the intro?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {

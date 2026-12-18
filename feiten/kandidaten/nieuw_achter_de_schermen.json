@@ -28,8 +28,8 @@
     },
     {
       "id": "nike-swoosh-fee",
-      "question_en": "How many dollars did Nike originally pay Carolyn Davidson to design its Swoosh logo?",
-      "question_nl": "Hoeveel dollar betaalde Nike Carolyn Davidson oorspronkelijk voor het ontwerp van het Swoosh-logo?",
+      "question_en": "How much did Nike pay for the design of its swoosh logo?",
+      "question_nl": "Hoeveel betaalde Nike voor het ontwerp van zijn swoosh-logo?",
       "answer": 35,
       "unit": "dollar",
       "category": "Merken",
@@ -37,8 +37,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Swoosh",
       "checked_on": "2026-12-18",
       "evidence_nl": "For her services, the company paid her $35 (equivalent to $278 in 2025) citing that she worked 17.5 hours on creating the Swoosh, although Davidson said that she is certain she worked more hours on the design.",
-      "explanation_en": "Nike paid for 17½ hours of work, though Davidson said she spent longer on the design.",
-      "explanation_nl": "Nike betaalde voor 17½ uur werk, al zei Davidson dat ze er langer mee bezig was.",
+      "explanation_en": "Student Carolyn Davidson was paid for 17½ hours of work in 1971. Nike later gave her shares too.",
+      "explanation_nl": "Studente Carolyn Davidson kreeg in 1971 betaald voor 17½ uur werk. Later kreeg ze van Nike ook aandelen.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "For her services, the company paid her $35",
@@ -49,9 +49,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dollar betaalde Nike Carolyn Davidson oorspronkelijk voor het ontwerp van het Swoosh-logo?",
+        "en": "How many dollars did Nike originally pay Carolyn Davidson to design its Swoosh logo?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {
@@ -97,10 +102,10 @@
         "opmerking": "Beroemd lied, aantal kinderen is te schatten en verrast.",
         "gekeurd_op": "2026-12-18",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Te klein en te specifiek: zegt de meeste spelers weinig. Jij beslist.",
+          "op": "2026-12-18T18:49:35Z"
         }
       }
     },
@@ -153,10 +158,10 @@
         "opmerking": "Net als Harry Potter: kleine eerste oplage van een wereldboek.",
         "gekeurd_op": "2026-12-18",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Te specifiek: de eerste oplage van Pieter Konijn kent bijna niemand. Jij beslist.",
+          "op": "2026-12-18T18:49:35Z"
         }
       }
     },
@@ -446,10 +451,10 @@
         "opmerking": "Beroemd schrijver, verrassend veel eindes.",
         "gekeurd_op": "2026-12-18",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Te specifiek: een editie uit 2012 van een Hemingway-roman. Jij beslist.",
+          "op": "2026-12-18T18:49:35Z"
         }
       }
     },
@@ -496,10 +501,10 @@
         "opmerking": "Bekend beeld, verrassend dat het uit blokken bestaat.",
         "gekeurd_op": "2026-12-18",
         "claude_mening": {
-          "eens": true,
-          "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "eens": false,
+          "oordeel": "twijfel",
+          "tekst": "Te specifiek: het aantal marmerblokken van het Lincolnbeeld zegt weinig. Jij beslist.",
+          "op": "2026-12-18T18:49:35Z"
         }
       }
     },
@@ -566,8 +571,8 @@
     },
     {
       "id": "et-voice-pay",
-      "question_en": "How many dollars was Pat Welsh paid to voice E.T. in the original film?",
-      "question_nl": "Hoeveel dollar kreeg Pat Welsh voor het inspreken van de stem van E.T. in de originele film?",
+      "question_en": "How much was the woman who voiced E.T. paid?",
+      "question_nl": "Hoeveel kreeg de vrouw die de stem van E.T. insprak?",
       "answer": 380,
       "unit": "dollar",
       "category": "Film",
@@ -575,8 +580,8 @@
       "source_url": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
       "checked_on": "2026-12-18",
       "evidence_nl": "She spent nine-and-a-half hours recording her part, and was paid $380 by Burtt for her services.",
-      "explanation_en": "Welsh spent nine and a half hours recording her part, and animal sounds were mixed into E.T.’s voice too.",
-      "explanation_nl": "Na negen en een half uur opnemen zat Welsh’ werk erop, maar voor de stem van E.T. waren ook dierengeluiden nodig.",
+      "explanation_en": "Pat Welsh recorded everything in nine and a half hours. Animal sounds were also used for E.T.'s voice.",
+      "explanation_nl": "Pat Welsh nam alles op in negen en een half uur. Voor de stem van E.T. werden ook dierengeluiden gebruikt.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "was paid $380 by Burtt for her services",
@@ -587,9 +592,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dollar kreeg Pat Welsh voor het inspreken van de stem van E.T. in de originele film?",
+        "en": "How many dollars was Pat Welsh paid to voice E.T. in the original film?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {

@@ -83,8 +83,8 @@
     },
     {
       "id": "oud-nr20",
-      "question_en": "How many metres high is the CN Tower?",
-      "question_nl": "Hoeveel meter hoog is de CN Tower?",
+      "question_en": "How tall is the CN Tower?",
+      "question_nl": "Hoe hoog is de CN Tower?",
       "answer": 553,
       "unit": "meter",
       "category": "Gebouwen en infrastructuur",
@@ -124,9 +124,14 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Droge maat of specificatie, weinig plezier). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter hoog is de CN Tower?",
+        "en": "How many metres high is the CN Tower?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
       }
     },
     {

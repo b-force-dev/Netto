@@ -2618,8 +2618,8 @@
     },
     {
       "id": "kola_depth",
-      "question_en": "How deep is the Kola Superdeep Borehole?",
-      "question_nl": "Hoe diep is het superdiepe boorgat op het schiereiland Kola?",
+      "question_en": "How deep is the deepest hole ever drilled?",
+      "question_nl": "Hoe diep is het diepste gat dat ooit is geboord?",
       "answer": 12262,
       "unit": "meter",
       "category": "aarde",
@@ -2644,15 +2644,22 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "vorige_vraag": {
+        "nl": "Hoe diep is het superdiepe boorgat op het schiereiland Kola?",
+        "en": "How deep is the Kola Superdeep Borehole?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel meter diep is de Kola-superdiepboring?",
         "en": "How many meters deep is the Kola Superdeep Borehole?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "explanation_nl": "Dat is het boorgat op het schiereiland Kola in Rusland. Onderaan was het rond de 180 °C.",
+      "explanation_en": "That is the Kola Superdeep Borehole in Russia. At the bottom it was around 180 °C."
     },
     {
       "id": "veryovkina_depth",
@@ -2842,8 +2849,8 @@
     },
     {
       "id": "air_density",
-      "question_en": "How much does a cubic metre of air weigh at sea level at 15 °C?",
-      "question_nl": "Hoe zwaar is een kubieke meter lucht op zeeniveau bij 15 °C?",
+      "question_en": "How much does a cubic metre of air weigh?",
+      "question_nl": "Hoe zwaar is een kubieke meter lucht?",
       "answer": 1225,
       "unit": "gram",
       "category": "natuurkunde",
@@ -2868,15 +2875,22 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "leuk en met aanknopingspunt.",
-          "op": "2026-12-18T12:31:02Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "vorige_vraag": {
+        "nl": "Hoe zwaar is een kubieke meter lucht op zeeniveau bij 15 °C?",
+        "en": "How much does a cubic metre of air weigh at sea level at 15 °C?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoeveel gram weegt een kubieke meter lucht op zeeniveau?",
         "en": "How many grams does a cubic meter of air weigh at sea level?",
         "herschreven_op": "2026-12-17"
-      }
+      },
+      "explanation_nl": "Dit geldt op zeeniveau bij 15 °C. Hoog in de bergen is lucht lichter.",
+      "explanation_en": "This is at sea level at 15 °C. High in the mountains air is lighter."
     },
     {
       "id": "earth_gravity",

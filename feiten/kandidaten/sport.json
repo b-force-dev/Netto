@@ -819,8 +819,8 @@
     },
     {
       "id": "powell-cm",
-      "question_en": "How far was the men's world record long jump?",
-      "question_nl": "Hoe ver is er bij het wereldrecord verspringen voor mannen gesprongen?",
+      "question_en": "How far is the men's long jump world record?",
+      "question_nl": "Hoe ver is het wereldrecord verspringen voor mannen?",
       "answer": 895,
       "unit": "cm",
       "category": "Sport",
@@ -848,16 +848,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eerder afgekeurd (Spelerstest (5 lezers, allemaal laag): losse sportrecord-maat, weinig plezier). Dat was te streng: prima vraag.",
-          "op": "2026-12-18T10:49:45Z"
+          "tekst": "Goed. Zin korter en gewoner gemaakt; details staan in de uitleg.",
+          "op": "2026-12-18T18:49:35Z"
         }
       },
       "vorige_vraag": {
+        "nl": "Hoe ver is er bij het wereldrecord verspringen voor mannen gesprongen?",
+        "en": "How far was the men's world record long jump?",
+        "herschreven_op": "2026-12-18T18:49:35Z"
+      },
+      "vorige_vraag_2": {
         "nl": "Hoe ver is het wereldrecord verspringen voor mannen, in centimeter?",
         "en": "How far is the men's long jump world record, in centimetres?",
         "herschreven_op": "2026-12-17"
       },
-      "vorige_vraag_2": {
+      "vorige_vraag_3": {
         "en": "How far is the men's long jump world record, unbeaten since 1991, in centimetres?",
         "nl": "Hoe ver is het wereldrecord verspringen bij de mannen, dat al sinds 1991 staat, in centimeter?",
         "herschreven_op": "2026-12-13"
