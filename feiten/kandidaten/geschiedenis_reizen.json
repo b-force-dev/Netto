@@ -995,7 +995,7 @@
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'Brasília was built in 41 months, and was officially inaugurated in 21 April 1960.'",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Brasília was built in 41 months, and was officially inaugurated in 21 April 1960",
         "bron_geopend": true,
         "plezier": 4,
@@ -1025,12 +1025,12 @@
           "plezier": 5
         },
         "eigenaar": {
-          "oordeel": "goed",
-          "opmerking": "",
-          "op": "2026-12-18",
-          "stap": "klaar"
+          "oordeel": "afgekeurd",
+          "opmerking": "Weinig spelers kennen Brasília en \"de bouw\" is vaag (de stad werd na de opening nog jaren verder gebouwd).",
+          "op": "2026-12-19",
+          "stap": "af"
         },
-        "definitief": true,
+        "definitief": false,
         "spelers": {
           "gem": 2.8,
           "kent": 2.2,
