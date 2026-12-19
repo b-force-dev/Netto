@@ -26,6 +26,11 @@ willekeurige maakrecords (langste hotdog, grootste kerstbal, zwaarste kaas): die
 makers wilden, er valt niets aan te schatten. Wel goed: records met een gewone maat ernaast (langste
 huiskat, oudste kat, meeste mensen in een Mini).
 
+Toets: kan een speler het antwoord begrenzen met iets wat hij al weet? Goed: Mozart was een wonderkind
+(dus zijn eerste symfonie schreef hij als kind), Wembley heeft 90.000 plaatsen (dus duizenden toiletten).
+Niet: details tellen van een gebouw dat de meeste spelers nooit zagen (ramen, zuilen, kroonluchters,
+palen, reliëfs): 40 of 4000 voelt dan even goed, en schatten wordt gokken.
+
 ## Regels per vraag
 
 - Eén korte zin, hooguit ±115 tekens, NL en EN die precies hetzelfde vragen. Geen "ongeveer, minstens,
