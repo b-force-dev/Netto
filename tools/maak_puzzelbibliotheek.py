@@ -70,7 +70,8 @@ EENHEDEN = {
 # Telvragen: het getelde woord, zodat ook die vragen een eenheid in het vak hebben.
 TELWOORDEN = {
     "letters": ("letters", "letters"), "regels": ("regels", "lines"), "cijfers": ("cijfers", "clues"),
-    "lanen": ("lanen", "avenues"), "treden": ("treden", "steps"), "zetten": ("zetten", "moves"),
+    "lanen": ("lanen", "avenues"), "treden": ("treden", "steps"), "traptreden": ("treden", "steps"),
+    "satellieten": ("satellieten", "satellites"), "zetten": ("zetten", "moves"),
     "vliegtuigen": ("vliegtuigen", "aircraft"), "pokémon": ("Pokémon", "Pokémon"),
     "exemplaren": ("exemplaren", "copies"), "mieren en termieten": ("insecten", "insects"),
     "groeven": ("groeven", "grooves"), "eigendommen": ("eigendommen", "properties"),

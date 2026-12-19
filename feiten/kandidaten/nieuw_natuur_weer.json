@@ -157,6 +157,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: misschien ander gebouw of opzich wel leu kmaar",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: het Empire State Building kent iedereen, en het is een gebouw dat vaak geraakt wordt omdat het zo hoog is.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: misschien ander gebouw of opzich wel leu kmaar",
+            "labels": []
+          }
         }
       }
     },
@@ -389,6 +407,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: beetje random like how",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eens: het verhaal kent bijna niemand, en voor de hoogte van een jonge vulkaan heb je geen houvast.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: beetje random like how",
+            "labels": []
+          }
         }
       }
     },
@@ -801,6 +837,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Millimeters regen kun je slecht voor je zien, en Harvey kennen weinig spelers buiten Amerika. Geen houvast.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       }
     },

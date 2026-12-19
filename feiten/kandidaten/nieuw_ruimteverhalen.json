@@ -575,8 +575,8 @@
     },
     {
       "id": "polyakov-langste-ruimtevlucht",
-      "question_en": "How many days did the longest spaceflight in history last?",
-      "question_nl": "Hoeveel dagen duurde de langste ruimtevlucht uit de geschiedenis?",
+      "question_en": "What is the longest anyone has stayed in space in one go, in days?",
+      "question_nl": "Hoeveel dagen is iemand ooit het langst achter elkaar in de ruimte geweest?",
       "answer": 437,
       "unit": "dagen",
       "category": "Ruimtevaart",
@@ -620,7 +620,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: wat was dit dan wat bedoelen ze met ruimtevlucht",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het gaat om het langst achter elkaar in de ruimte zijn (Polyakov, in ruimtestation Mir). Zo zeg je dat duidelijker. Haak: astronauten blijven meestal een half jaar.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wat was dit dan wat bedoelen ze met ruimtevlucht",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T12:33:38Z",
+        "aanpassing": "'ruimtevlucht' wordt 'achter elkaar in de ruimte'"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen duurde de langste ruimtevlucht uit de geschiedenis?",
+        "en": "How many days did the longest spaceflight in history last?",
+        "herschreven_op": "2026-12-19T12:33:38Z"
       }
     },
     {

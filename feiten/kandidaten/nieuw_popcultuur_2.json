@@ -51,6 +51,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: iedereen kent de Terminator als iemand die bijna niets zegt. Dat is precies de haak.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       }
     },
@@ -68,7 +86,7 @@
       "explanation_en": "After all that work, the team went back to the second mix.",
       "explanation_nl": "Na al dat werk koos het team toch voor de tweede mix.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Swedien mixed the song 91 times—unusual for him, since he usually mixed a song just once.",
         "bron_geopend": true,
         "plezier": 4,
@@ -106,7 +124,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Geen houvast: 5 of 500 mixen voelt even goed.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -123,7 +152,7 @@
       "explanation_en": "Jack Kerouac cut sheets of tracing paper to size and taped them together into one long scroll.",
       "explanation_nl": "Jack Kerouac knipte vellen overtrekpapier op maat en plakte ze aan elkaar tot één lange rol.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "a continuous, 120-foot (37 m) scroll of tracing paper sheets",
         "bron_geopend": true,
         "plezier": 4,
@@ -156,7 +185,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -396,7 +436,7 @@
       "explanation_en": "The filmmakers made hundreds of interchangeable heads just for Jack's facial expressions.",
       "explanation_nl": "Alleen al voor Jacks gezichtsuitdrukkingen maakten de filmmakers honderden verwisselbare hoofden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The filmmakers constructed 227 puppets to represent the characters in the movie",
         "bron_geopend": true,
         "plezier": 4,
@@ -434,7 +474,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Geen houvast voor het aantal poppen in een film.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -640,7 +691,7 @@
       "explanation_en": "The first Dutch edition of Het Achterhuis, published in 1947, had a print run of 3,036 copies and sold out quickly.",
       "explanation_nl": "De eerste druk van Het Achterhuis uit 1947 had een oplage van 3.036 exemplaren en was snel uitverkocht.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The first edition had a print run of 3,036 copies.",
         "bron_geopend": true,
         "plezier": 4,
@@ -684,7 +735,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Het dagboek ken je wel, maar voor de eerste oplage heb je geen houvast.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

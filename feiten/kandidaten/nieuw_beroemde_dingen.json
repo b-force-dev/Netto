@@ -96,7 +96,7 @@
       "explanation_en": "Half the answers are positive, five are neutral and five are negative.",
       "explanation_nl": "De helft van de antwoorden is positief, vijf zijn neutraal en vijf zijn negatief.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The 20 possible Magic 8 Ball answers were designed by Dr. Lucien Cohen",
         "bron_geopend": true,
         "plezier": 4,
@@ -129,7 +129,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -223,7 +234,7 @@
       "explanation_en": "The star designed in 2018 for the New York Christmas tree sparkles with three million crystals.",
       "explanation_nl": "De ster uit 2018 op de New Yorkse kerstboom schittert met drie miljoen kristallen.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The new star features 70 spikes and three million crystals",
         "bron_geopend": true,
         "plezier": 4,
@@ -265,7 +276,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Niemand weet hoeveel punten een ster heeft; geen houvast.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -363,7 +385,7 @@
       "explanation_en": "One gondola uses eight kinds of wood, from oak to cherry.",
       "explanation_nl": "In één gondel zitten acht soorten hout, van eikenhout tot kersenhout.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "They are made of 280 hand-made pieces using eight types of wood",
         "bron_geopend": true,
         "plezier": 4,
@@ -401,7 +423,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Geen houvast: een gondel ken je, maar het aantal delen raad je blind.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -603,7 +636,7 @@
       "explanation_en": "Until 1911 the gems for Britain’s St Edward’s Crown were hired for coronations.",
       "explanation_nl": "Tot 1911 werden de stenen voor de Britse kroningskroon van Sint-Edward gehuurd.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "permanently set with 444 precious and semi-precious stones",
         "bron_geopend": true,
         "plezier": 4,
@@ -645,13 +678,24 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Een kroon ken je wel, maar 44 of 4000 stenen voelt allebei goed.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "big-bird-height",
       "question_en": "How tall is Big Bird from Sesame Street?",
-      "question_nl": "Hoe lang is Big Bird (Pino) uit Sesamstraat?",
+      "question_nl": "Hoe lang is Big Bird uit Sesame Street?",
       "answer": 249,
       "unit": "centimeter",
       "category": "televisie",
@@ -699,7 +743,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: ik zou zeggen haal big bird en doe pipno en allen nl toch",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Pino is niet dezelfde pop: het is een eigen Nederlandse pop (de neef van Big Bird) en kleiner. 249 cm geldt alleen voor Big Bird, dus '(Pino)' moet juist weg. Een Pino-vraag zou een nieuwe bron nodig hebben.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: ik zou zeggen haal big bird en doe pipno en allen nl toch",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T12:33:38Z",
+        "aanpassing": "'(Pino)' weg: Pino is een andere pop"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang is Big Bird (Pino) uit Sesamstraat?",
+        "en": "How tall is Big Bird from Sesame Street?",
+        "herschreven_op": "2026-12-19T12:33:38Z"
       }
     },
     {

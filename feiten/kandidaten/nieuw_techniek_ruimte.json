@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "falcon-heavy-motoren",
-      "question_en": "How many engines lift the Falcon Heavy rocket off the launch pad?",
-      "question_nl": "Hoeveel motoren stuwen de Falcon Heavy bij de start omhoog?",
+      "question_en": "How many engines fire at liftoff of SpaceX's Falcon Heavy rocket?",
+      "question_nl": "Hoeveel motoren gaan aan bij de start van de Falcon Heavy-raket van SpaceX?",
       "answer": 27,
       "unit": "motoren",
       "category": "Ruimtevaart",
@@ -62,8 +62,27 @@
           "op": "2026-12-18",
           "stap": "fix"
         },
-        "definitief": false
-      }
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Falcon Heavy is de grote raket van SpaceX (Elon Musk). 'SpaceX' in de vraag zegt genoeg; met stippellijn erbij.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "wat is falcon heavy",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T12:33:38Z",
+        "aanpassing": "'raket van SpaceX' erbij"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel motoren stuwen de Falcon Heavy bij de start omhoog?",
+        "en": "How many engines lift the Falcon Heavy rocket off the launch pad?",
+        "herschreven_op": "2026-12-19T12:33:38Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "maanwagen-snelheid",
@@ -883,6 +902,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Weinig spelers kennen de Bagger 288, en 'reusachtig' zegt niet hoe groot. 1000 of 100.000 ton voelt even goed.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       }
     },

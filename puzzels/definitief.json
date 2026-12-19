@@ -24,6 +24,18 @@
     "status": "definitief"
   },
   {
+    "sleutel": "puzzel:aardrijkskunde_wereld/tafelberg-hoogte|−|dieren/dier-021|nieuw_lichaam_2/sneezing-fit-days",
+    "vragen": [
+      "aardrijkskunde_wereld/tafelberg-hoogte",
+      "dieren/dier-021",
+      "nieuw_lichaam_2/sneezing-fit-days"
+    ],
+    "operator": "−",
+    "calculation": "1086 − 110 = 976",
+    "op": "2026-12-19T08:42:19.649245+00:00",
+    "status": "definitief"
+  },
+  {
     "sleutel": "puzzel:boeken_taal/gutenbergbijbel-regels|−|nieuw_sport_natuur/spider-web-river|sport/sudoku-clues",
     "vragen": [
       "boeken_taal/gutenbergbijbel-regels",
@@ -56,7 +68,19 @@
     ],
     "operator": "−",
     "calculation": "387 − 104 = 283",
-    "op": "2026-12-18T20:51:55.546321+00:00",
+    "op": "2026-12-19T08:41:07.92057+00:00",
+    "status": "afgekeurd"
+  },
+  {
+    "sleutel": "puzzel:bouwwerken/notre-dame-tower-steps|−|oud_21_sterrenkunde_ruimte/oud-nr1435|oud_50_landbouw_en_industrie/oud-nr357",
+    "vragen": [
+      "bouwwerken/notre-dame-tower-steps",
+      "oud_21_sterrenkunde_ruimte/oud-nr1435",
+      "oud_50_landbouw_en_industrie/oud-nr357"
+    ],
+    "operator": "−",
+    "calculation": "387 − 104 = 283",
+    "op": "2026-12-19T08:41:07.920573+00:00",
     "status": "definitief"
   },
   {
@@ -69,6 +93,18 @@
     "operator": "÷",
     "calculation": "220 ÷ 11 = 20",
     "op": "2026-12-18T20:39:42.55461+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:computers_games/iphone-gewicht|−|dieren/dier-011|oud_09_gebouwen_en_infrastructuur/oud-nr352",
+    "vragen": [
+      "computers_games/iphone-gewicht",
+      "dieren/dier-011",
+      "oud_09_gebouwen_en_infrastructuur/oud-nr352"
+    ],
+    "operator": "−",
+    "calculation": "135 − 89 = 46",
+    "op": "2026-12-19T09:04:00.303257+00:00",
     "status": "definitief"
   },
   {
@@ -104,7 +140,19 @@
     ],
     "operator": "×",
     "calculation": "500 × 70 = 35000",
-    "op": "2026-12-18T21:12:41.798889+00:00",
+    "op": "2026-12-19T09:04:02.459062+00:00",
+    "status": "afgekeurd"
+  },
+  {
+    "sleutel": "puzzel:cultuur/harry-potter-first-print-run|×|oud_14_geschiedenis/oud-nr318|nieuw_dieren_eten/giant-anteater-daily-insects",
+    "vragen": [
+      "cultuur/harry-potter-first-print-run",
+      "oud_14_geschiedenis/oud-nr318",
+      "nieuw_dieren_eten/giant-anteater-daily-insects"
+    ],
+    "operator": "×",
+    "calculation": "500 × 70 = 35000",
+    "op": "2026-12-19T09:04:02.465505+00:00",
     "status": "definitief"
   },
   {
@@ -116,8 +164,8 @@
     ],
     "operator": "−",
     "calculation": "118 − 89 = 29",
-    "op": "2026-12-18T20:52:32.143205+00:00",
-    "status": "definitief"
+    "op": "2026-12-19T09:04:00.303257+00:00",
+    "status": "afgekeurd"
   },
   {
     "sleutel": "puzzel:dagelijks_leven/gbp2-weight|×|oud_35_spellen_en_speelgoed/oud-nr489|nieuw_plekken_voorwerpen/alcatraz-prison-capacity",
@@ -188,8 +236,8 @@
     ],
     "operator": "+",
     "calculation": "110 + 389 = 499",
-    "op": "2026-12-18T20:52:00.568307+00:00",
-    "status": "definitief"
+    "op": "2026-12-19T08:42:19.649246+00:00",
+    "status": "afgekeurd"
   },
   {
     "sleutel": "puzzel:dieren/dier-022|×|mensenrecords/oldest-age|oud_02_geografie/oud-nr929",
@@ -236,8 +284,8 @@
     ],
     "operator": "−",
     "calculation": "322 − 159 = 163",
-    "op": "2026-12-18T20:52:11.093367+00:00",
-    "status": "definitief"
+    "op": "2026-12-19T08:42:25.197468+00:00",
+    "status": "afgekeurd"
   },
   {
     "sleutel": "puzzel:eten_lichaam_dieren/eld-023|−|aardrijkskunde_europa/kaspische-zee-diepte|oud_29_biologie_gezondheid/oud-nr125",
@@ -344,8 +392,8 @@
     ],
     "operator": "−",
     "calculation": "1743 − 602 = 1141",
-    "op": "2026-12-18T21:12:21.637473+00:00",
-    "status": "definitief"
+    "op": "2026-12-19T09:04:01.767913+00:00",
+    "status": "afgekeurd"
   },
   {
     "sleutel": "puzzel:natuur_wetenschap/hubble_altitude|−|nieuw_gewone_dingen/ijsbolletjes-hoorntje|oud_04_geografie/oud-nr936",
@@ -405,6 +453,30 @@
     "operator": "+",
     "calculation": "19 + 12 = 31",
     "op": "2026-12-18T21:09:06.8833+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:nieuw_dieren_3/goudvis-kermis|+|oud_12_geschiedenis/oud-nr1000|nieuw_gewone_dingen/watermeloen-gewicht",
+    "vragen": [
+      "nieuw_dieren_3/goudvis-kermis",
+      "oud_12_geschiedenis/oud-nr1000",
+      "nieuw_gewone_dingen/watermeloen-gewicht"
+    ],
+    "operator": "+",
+    "calculation": "43 + 116 = 159",
+    "op": "2026-12-19T08:42:25.190868+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:nieuw_dieren_eten/dung-beetle-strength|+|nieuw_sport_natuur/alaska-tsunami-runup|oud_08_gebouwen_en_infrastructuur/oud-nr820",
+    "vragen": [
+      "nieuw_dieren_eten/dung-beetle-strength",
+      "nieuw_sport_natuur/alaska-tsunami-runup",
+      "oud_08_gebouwen_en_infrastructuur/oud-nr820"
+    ],
+    "operator": "+",
+    "calculation": "1141 + 524 = 1665",
+    "op": "2026-12-19T09:04:01.799905+00:00",
     "status": "definitief"
   },
   {

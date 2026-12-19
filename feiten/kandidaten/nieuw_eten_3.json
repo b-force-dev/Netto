@@ -56,6 +56,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Anders dan bij Mozart weet niemand dat de uitvinder een kind was, en Popsicle zegt Nederlanders weinig. Dan is 11 niet te schatten.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
         }
       }
     },
@@ -123,7 +141,7 @@
       "explanation_en": "Most shops had four varieties back then, but Dunkin’ had one for every week of the year.",
       "explanation_nl": "De meeste zaken hadden toen vier soorten, maar Dunkin’ bedacht er één voor elke week van het jaar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The original Dunkin’ location raised the stakes with 52 varieties, one for each week of the year",
         "bron_geopend": true,
         "plezier": 3,
@@ -161,7 +179,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Geen houvast: 12 of 100 soorten voelt even goed.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

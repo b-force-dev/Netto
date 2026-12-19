@@ -479,8 +479,8 @@
     },
     {
       "id": "spirit-of-australia-snelheid",
-      "question_en": "How fast is the world water speed record?",
-      "question_nl": "Hoe hard is het wereldrecord snelheid op water?",
+      "question_en": "How fast did the fastest boat ever go?",
+      "question_nl": "Hoe hard ging de snelste boot ooit?",
       "answer": 511,
       "unit": "km/u",
       "category": "Schepen",
@@ -531,7 +531,25 @@
           "op": "2026-12-18",
           "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het record is van een boot; zo zeg je het simpeler.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: iet sanders formuleren missch?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T12:33:38Z",
+        "aanpassing": "'wereldrecord snelheid op water' wordt 'de snelste boot ooit'"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe hard is het wereldrecord snelheid op water?",
+        "en": "How fast is the world water speed record?",
+        "herschreven_op": "2026-12-19T12:33:38Z"
       }
     },
     {
@@ -562,8 +580,8 @@
     },
     {
       "id": "langste-file-lyon-parijs",
-      "question_en": "How long was the longest traffic jam ever reported?",
-      "question_nl": "Hoe lang was de langste file die ooit is gemeld?",
+      "question_en": "How long was the longest traffic jam ever?",
+      "question_nl": "Hoe lang was de langste file ooit?",
       "answer": 176,
       "unit": "kilometer",
       "category": "Verkeer",
@@ -618,7 +636,25 @@
           "op": "2026-12-18",
           "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, 'die ooit is gemeld' kan weg.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: gwn langste file ooit zou ik zeggen",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T12:33:38Z",
+        "aanpassing": "korter: 'de langste file ooit'"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang was de langste file die ooit is gemeld?",
+        "en": "How long was the longest traffic jam ever reported?",
+        "herschreven_op": "2026-12-19T12:33:38Z"
       }
     },
     {
@@ -755,7 +791,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "the Tanggula Pass, the highest point on a railway in the world at 5,072 m (16,640 ft) above sea level",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "5.072 meter staat letterlijk in de bron. Je kunt redeneren (hoger dan de Alpen) en het getal verrast.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -785,7 +821,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {

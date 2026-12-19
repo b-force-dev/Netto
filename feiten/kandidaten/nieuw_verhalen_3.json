@@ -172,7 +172,7 @@
       "explanation_en": "In 2003 Blaine hung in a clear Plexiglas box on the bank of the Thames.",
       "explanation_nl": "In 2003 hing Blaine in een doorzichtige kist van plexiglas aan de oever van de Theems.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The stunt lasted 44 days, during which Blaine drank 1.2 US gallons (4.5 litres) of water per day and did not eat.",
         "bron_geopend": true,
         "plezier": 4,
@@ -205,7 +205,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -276,7 +287,7 @@
       "explanation_en": "In 1986 Voyager became the first plane to fly around the world without stopping or refuelling.",
       "explanation_nl": "De Voyager vloog in 1986 als eerste vliegtuig zonder tussenstop of bijtanken rond de wereld.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "There were 106 pounds (48 kg) of fuel remaining in the tanks",
         "bron_geopend": true,
         "plezier": 3,
@@ -318,7 +329,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Geen houvast: hoeveel brandstof is veel of weinig voor dit vliegtuig?",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -790,6 +812,28 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: denk je goeie of niet?",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed: iedereen kent een magnetron van ~15 kilo, en je weet dat de eerste apparaten groot waren. 340 kilo verrast, maar je kunt ernaar redeneren.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: denk je goeie of niet?",
+            "labels": []
+          }
         }
       }
     },

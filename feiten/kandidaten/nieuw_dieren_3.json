@@ -148,8 +148,8 @@
     },
     {
       "id": "biggen-worp-record",
-      "question_en": "How many piglets were in the largest litter ever?",
-      "question_nl": "Hoeveel biggen telde de grootste worp ooit?",
+      "question_en": "What is the most piglets one sow has given birth to at once?",
+      "question_nl": "Hoeveel biggen kreeg één zeug ooit het meest in één keer?",
       "answer": 37,
       "unit": "biggen",
       "category": "Dieren",
@@ -204,7 +204,25 @@
           "op": "2026-12-18",
           "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Worp' weg; nu staat er gewoon 'in één keer'.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: wat is een worp kan je anders zeggen",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T12:33:38Z",
+        "aanpassing": "'worp' vervangen door 'in één keer'"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel biggen telde de grootste worp ooit?",
+        "en": "How many piglets were in the largest litter ever?",
+        "herschreven_op": "2026-12-19T12:33:38Z"
       }
     },
     {
@@ -286,8 +304,8 @@
     },
     {
       "id": "uil-muis-takje",
-      "question_en": "How far away can an owl hear a mouse step on a twig?",
-      "question_nl": "Van hoe ver kan een uil een muis op een takje horen stappen?",
+      "question_en": "From how far away can an owl hear a mouse stepping on a twig?",
+      "question_nl": "Van hoe ver kan een uil een muis horen die op een takje stapt?",
       "answer": 23,
       "unit": "meter",
       "category": "Dieren",
@@ -338,7 +356,25 @@
           "op": "2026-12-18",
           "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Mooie vraag; de zin liep stroef. Nu 'een muis horen die op een takje stapt'.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Leuke vraag maar anders formuleren fo niet",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T12:33:38Z",
+        "aanpassing": "zin vloeiender"
+      },
+      "vorige_vraag": {
+        "nl": "Van hoe ver kan een uil een muis op een takje horen stappen?",
+        "en": "How far away can an owl hear a mouse step on a twig?",
+        "herschreven_op": "2026-12-19T12:33:38Z"
       }
     },
     {
@@ -624,7 +660,7 @@
     {
       "id": "sidderaal-spanning",
       "question_en": "How many volts did the strongest electric eel shock produce?",
-      "question_nl": "Hoeveel volt leverde de krachtigste schok van een sidderaal?",
+      "question_nl": "Hoeveel volt gaf de sterkste stroomstoot van een elektrische aal?",
       "answer": 860,
       "unit": "volt",
       "category": "Dieren",
@@ -675,7 +711,25 @@
           "op": "2026-12-18",
           "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Sidderaal' kent niet iedereen; 'elektrische aal' wel. Goede haak: een stopcontact geeft 230 volt.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "sorry ik weet dit onderwerp niet sidderalk?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T12:33:38Z",
+        "aanpassing": "'sidderaal' wordt 'elektrische aal', 'schok' wordt 'stroomstoot'"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel volt leverde de krachtigste schok van een sidderaal?",
+        "en": "How many volts did the strongest electric eel shock produce?",
+        "herschreven_op": "2026-12-19T12:33:38Z"
       }
     },
     {
@@ -818,8 +872,8 @@
     },
     {
       "id": "gier-vliegtuig",
-      "question_en": "At what record altitude did a vulture hit a plane?",
-      "question_nl": "Op welke recordhoogte vloog een gier tegen een vliegtuig?",
+      "question_en": "How high has a bird ever flown?",
+      "question_nl": "Hoe hoog is een vogel ooit gevlogen?",
       "answer": 11300,
       "unit": "meter",
       "category": "Dieren",
@@ -863,7 +917,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: like misschie ander swle leuk maar like idk",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het gaat om het record zelf; zo is het korter. Goede haak: een vliegtuig vliegt op zo'n 10 km.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: like misschie ander swle leuk maar like idk",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T12:33:38Z",
+        "aanpassing": "vraag naar het record zelf, vliegtuig weg"
+      },
+      "vorige_vraag": {
+        "nl": "Op welke recordhoogte vloog een gier tegen een vliegtuig?",
+        "en": "At what record altitude did a vulture hit a plane?",
+        "herschreven_op": "2026-12-19T12:33:38Z"
       }
     },
     {

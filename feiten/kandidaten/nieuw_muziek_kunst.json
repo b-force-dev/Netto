@@ -195,7 +195,7 @@
       "explanation_en": "Pavarotti holds the Guinness World Record for the most curtain calls; early in his career he already had seventeen curtain calls in one night at the Met.",
       "explanation_nl": "Pavarotti heeft het Guinness-record voor de meeste terugroepen voor het gordijn; al vroeg in zijn loopbaan kreeg hij er zeventien in één avond bij de Met.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "He also holds two Guinness World Records: one for receiving the most curtain calls (165)",
         "bron_geopend": true,
         "plezier": 4,
@@ -233,7 +233,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Leuk feit, maar 20 of 500 keer voelt even goed.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -404,7 +415,7 @@
       "explanation_en": "The saffron-coloured fabric gates lined the park paths for two weeks, from 12 to 27 February 2005.",
       "explanation_nl": "De saffraankleurige poorten stonden twee weken langs de paden van het park, van 12 tot 27 februari 2005.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "A total of 7,503 gates made of saffron-colored fabric were placed on paths in Central Park.",
         "bron_geopend": true,
         "plezier": 3,
@@ -442,7 +453,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Weinig spelers kennen dit kunstwerk; het aantal poorten raad je blind.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "uitleg_of_foto": true
     },
@@ -617,7 +639,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The Symphony No. 1 in E♭ major, K. 16, is Wolfgang Amadeus Mozart's first symphony, written in August or September 1764 at age eight.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Bron geopend; geboren januari 1756 klopt met 8 jaar. Bekende naam, klein antwoord dat verrast, redeneerbaar.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -647,6 +669,28 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "KIJKD IS leuk maar hoe moeten mensen dat weten niet ech taanknopingpunst",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Mijn advies: houden. Dat Mozart een wonderkind was, weten de meeste mensen. Dan weet je: hij was een kind, ergens tussen 5 en 12. Weet je het niet, dan is het nog steeds een leeftijd: je zit nooit duizend ernaast.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "KIJKD IS leuk maar hoe moeten mensen dat weten niet ech taanknopingpunst",
+            "labels": []
+          }
         }
       }
     },
@@ -664,7 +708,7 @@
       "explanation_en": "The 2007 sculpture For the Love of God is a platinum cast of an 18th-century skull; the diamonds weigh 1,106.18 carats together.",
       "explanation_nl": "Het beeld For the Love of God uit 2007 is een platina afgietsel van een schedel uit de achttiende eeuw; de diamanten wegen samen 1.106,18 karaat.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It consists of a platinum cast of an 18th-century human skull encrusted with 8,601 flawless diamonds",
         "bron_geopend": true,
         "plezier": 3,
@@ -702,7 +746,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Geen houvast voor het aantal diamanten op een schedel.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "uitleg_of_foto": true
     },

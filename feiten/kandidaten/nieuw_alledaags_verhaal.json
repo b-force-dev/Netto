@@ -18,7 +18,7 @@
       "explanation_en": "After protests over New Coke, the familiar taste returned in 1985 as Coca-Cola Classic.",
       "explanation_nl": "Na protesten tegen New Coke keerde de vertrouwde smaak in 1985 terug als Coca-Cola Classic.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The return of original formula Coca‑Cola on July 11, 1985, put the cap on 79 days",
         "bron_geopend": true,
         "plezier": 4,
@@ -55,7 +55,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -242,7 +253,7 @@
       "explanation_en": "In 1978 a computer salesman sent an unsolicited invitation to a demonstration over ARPANET.",
       "explanation_nl": "In 1978 stuurde een computerverkoper via ARPANET een ongevraagde uitnodiging voor een demonstratie.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It was sent to 397 email accounts on the ARPAnet",
         "bron_geopend": true,
         "plezier": 4,
@@ -280,7 +291,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Niets om naar te redeneren: 40 of 4000 voelt even goed.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

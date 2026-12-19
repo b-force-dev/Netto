@@ -46,7 +46,7 @@
       "explanation_nl": "De betonnen blaadjes zijn bekleed met marmer en staan in drie kransen van negen.",
       "uitleg_of_foto": true,
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Composed of 27 free-standing marble petals arranged into clusters of three",
         "bron_geopend": true,
         "plezier": 3,
@@ -84,7 +84,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je telt details van een gebouw dat de meeste spelers nooit zagen; er is niets om naar te redeneren, dus het wordt gokken.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -178,7 +189,7 @@
       "explanation_en": "One group of chimneys is covered in fragments of dark green bottles.",
       "explanation_nl": "Eén groep schoorstenen is bekleed met scherven van donkergroene flessen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "There are 29 chimneys located on the roof.",
         "bron_geopend": true,
         "plezier": 3,
@@ -216,7 +227,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je telt details van een gebouw dat de meeste spelers nooit zagen; er is niets om naar te redeneren, dus het wordt gokken.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -233,7 +255,7 @@
       "explanation_en": "A single hand-knotted carpet of wool and cotton covers the entire floor of the main prayer hall.",
       "explanation_nl": "Eén handgeknoopt tapijt van wol en katoen bedekt de hele vloer van de grote gebedszaal.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The weight of this carpet is 35 ton and is predominantly made from wool (originating from New Zealand and Iran).",
         "bron_geopend": true,
         "plezier": 4,
@@ -272,7 +294,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Het gewicht van een tapijt dat je nooit zag: geen houvast (de vraag zegt niet eens dat het het grootste is).",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -304,8 +337,8 @@
     },
     {
       "id": "capital-gate-helling",
-      "question_en": "At what angle was Abu Dhabi’s Capital Gate tower built to lean?",
-      "question_nl": "Hoe scheef werd de Capital Gate-toren in Abu Dhabi gebouwd?",
+      "question_en": "How far does the world's most leaning building lean?",
+      "question_nl": "Hoe scheef staat het scheefste gebouw ter wereld?",
       "answer": 18,
       "unit": "graden",
       "category": "Bouwwerken",
@@ -350,7 +383,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: is dit scheefste toren ofzo ik ken dit niet",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, het is het scheefste gebouw ter wereld (met opzet scheef gebouwd). Dan zeg je dat in de vraag; haak: Pisa helt maar 4 graden.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: is dit scheefste toren ofzo ik ken dit niet",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T12:33:38Z",
+        "aanpassing": "vraag naar het record zelf, Capital Gate weg"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe scheef werd de Capital Gate-toren in Abu Dhabi gebouwd?",
+        "en": "At what angle was Abu Dhabi’s Capital Gate tower built to lean?",
+        "herschreven_op": "2026-12-19T12:33:38Z"
       }
     },
     {
@@ -368,7 +426,7 @@
       "explanation_nl": "De raampjes met fijn traliewerk vormen samen een honingraat in de gevel van het paleis in Jaipur.",
       "uitleg_of_foto": true,
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Its five-floor exterior is akin to a honeycomb with its 953 small windows called Jharokhas decorated with intricate latticework.",
         "bron_geopend": true,
         "plezier": 3,
@@ -406,7 +464,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je telt details van een gebouw dat de meeste spelers nooit zagen; er is niets om naar te redeneren, dus het wordt gokken.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -423,7 +492,7 @@
       "explanation_en": "The underground cistern holds twelve rows of 28 marble columns each.",
       "explanation_nl": "In het ondergrondse Waterpaleis staan twaalf rijen van elk 28 marmeren zuilen.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The ceiling is supported by a forest of 336 marble columns, each 9 metres (30 ft) high, arranged in 12 rows of 28 columns each spaced 5 metres (16 ft) apart.",
         "bron_geopend": true,
         "plezier": 4,
@@ -465,7 +534,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je telt details van een gebouw dat de meeste spelers nooit zagen; er is niets om naar te redeneren, dus het wordt gokken.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -482,7 +562,7 @@
       "explanation_en": "The name of each officer killed in battle is underlined.",
       "explanation_nl": "Onder de naam van elke officier die sneuvelde staat een streep.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The inside walls of the monument list the names of 660 officers, among which are 558 French generals of the First French Empire",
         "bron_geopend": true,
         "plezier": 3,
@@ -520,7 +600,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je telt details van een gebouw dat de meeste spelers nooit zagen; er is niets om naar te redeneren, dus het wordt gokken.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -537,7 +628,7 @@
       "explanation_en": "The crystal used for the palace also went into ceiling lights and mirrors.",
       "explanation_nl": "Van het kristal voor het paleis werden naast kroonluchters ook plafondlampen en spiegels gemaakt.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Manufacturing the 480 chandeliers took two years.",
         "bron_geopend": true,
         "plezier": 4,
@@ -575,7 +666,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je telt details van een gebouw dat de meeste spelers nooit zagen; er is niets om naar te redeneren, dus het wordt gokken.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -646,7 +748,7 @@
       "explanation_en": "The tubes inside the triangular windows were switched on for the first time in September 1981.",
       "explanation_nl": "In september 1981 gingen de lichtbuizen achter de driehoekige ramen voor het eerst aan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The lighting system, consisting of 580 fluorescent tubes installed within the triangular windows of the top stories, was first illuminated in September 1981.",
         "bron_geopend": true,
         "plezier": 3,
@@ -684,7 +786,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je telt details van een gebouw dat de meeste spelers nooit zagen; er is niets om naar te redeneren, dus het wordt gokken.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -752,7 +865,7 @@
       "explanation_nl": "De smalle wenteltrap leidt naar een uitkijkplatform dat ooit het hoogste uitkijkpunt van Londen was.",
       "uitleg_of_foto": true,
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The viewing platform near the top of the Monument is reached by a narrow winding staircase of 311 steps.",
         "bron_geopend": true,
         "plezier": 3,
@@ -794,7 +907,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je weet niet hoe hoog het monument is, dus de treden raad je blind.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -811,7 +935,7 @@
       "explanation_en": "Builders drilled forty-metre piles into the sand to support the Burj Al Arab.",
       "explanation_nl": "Voor de Burj Al Arab boorden de bouwers veertig meter lange palen in het zand.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "To secure a foundation, the builders drove 230 40-metre-long (130 ft) concrete piles into the sand by drilling method.",
         "bron_geopend": true,
         "plezier": 3,
@@ -849,13 +973,24 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je telt details van een gebouw dat de meeste spelers nooit zagen; er is niets om naar te redeneren, dus het wordt gokken.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "wembley-toiletten",
-      "question_en": "How many toilets does Wembley Stadium have?",
-      "question_nl": "Hoeveel toiletten heeft het Wembley-stadion?",
+      "question_en": "How many toilets does Wembley Stadium, which holds 90,000 people, have?",
+      "question_nl": "Hoeveel wc's heeft het Wembley-stadion, waar 90.000 mensen in passen?",
       "answer": 2618,
       "unit": "toiletten",
       "category": "Bouwwerken",
@@ -899,7 +1034,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "opzich grappig evraag maaar ik ken wemlbye stadion niet is er geen adnere",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het aantal plaatsen erbij geeft de haak: 90.000 mensen, hoeveel wc's heb je dan nodig?",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "opzich grappig evraag maaar ik ken wemlbye stadion niet is er geen adnere",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T12:33:38Z",
+        "aanpassing": "aantal plaatsen erbij als aanknopingspunt"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel toiletten heeft het Wembley-stadion?",
+        "en": "How many toilets does Wembley Stadium have?",
+        "herschreven_op": "2026-12-19T12:33:38Z"
       }
     },
     {
@@ -943,7 +1103,7 @@
       "explanation_en": "Like a medieval comic book, the story in glass begins with Genesis and ends with the Apocalypse.",
       "explanation_nl": "Als in een middeleeuws stripboek begint het verhaal in het glas met Genesis en eindigt het met de Apocalyps.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "1113 scenes are presented in the stained glass windows of the Sainte-Chapelle.",
         "bron_geopend": true,
         "plezier": 3,
@@ -981,7 +1141,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je telt details van een gebouw dat de meeste spelers nooit zagen; er is niets om naar te redeneren, dus het wordt gokken.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -998,7 +1169,7 @@
       "explanation_en": "Sunlight filters through eight layers of stars to dapple the ground as it would under palm trees.",
       "explanation_nl": "Door acht lagen sterren valt het zonlicht in kleine vlekjes op de grond, net als onder palmbomen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Their structural engineers realised the \"floating dome\" from 7,850 aluminium stars of varying sizes, which tessellate over eight layers",
         "bron_geopend": true,
         "plezier": 3,
@@ -1037,7 +1208,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je telt details van een gebouw dat de meeste spelers nooit zagen; er is niets om naar te redeneren, dus het wordt gokken.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1082,7 +1264,7 @@
       "explanation_nl": "Een reeks van 160 panelen zit verborgen achter een extra muur aan de voet van de tempel.",
       "uitleg_of_foto": true,
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is decorated with 2,672 relief panels and originally 504 Buddha statues.",
         "bron_geopend": true,
         "plezier": 3,
@@ -1120,7 +1302,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Je telt details van een gebouw dat de meeste spelers nooit zagen; er is niets om naar te redeneren, dus het wordt gokken.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     }
   ]

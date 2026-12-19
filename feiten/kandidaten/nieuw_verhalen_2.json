@@ -51,6 +51,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: waarr gaat dit over",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Gandhi kent iedereen, de Zoutmars niet. Hoeveel mensen er meeliepen, raad je blind.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: waarr gaat dit over",
+            "labels": []
+          }
         }
       }
     },
@@ -438,7 +456,7 @@
       "explanation_en": "Dolly was the only lamb to reach adulthood out of 277 attempts.",
       "explanation_nl": "Van de 277 pogingen leverde alleen Dolly een lam op dat volwassen werd.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Making cloned mammals was highly inefficient in 1996; Dolly was the only lamb that survived to adulthood from 277 attempts.",
         "bron_geopend": true,
         "plezier": 4,
@@ -475,7 +493,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -660,6 +689,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "super leuk maar geen aankno",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eens met jou: wat je weet (Spelen duren ruim twee weken) leidt je juist weg van 187. Dat is een strikvraag, geen schatvraag.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "super leuk maar geen aankno",
+            "labels": []
+          }
         }
       }
     },
@@ -905,7 +952,7 @@
       "explanation_en": "During World War II the US tested a bomb designed to release live bats.",
       "explanation_nl": "De VS testten tijdens de Tweede Wereldoorlog een bom die levende vleermuizen zou loslaten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In total, each bomb carrier could hold 1,040 bats.",
         "bron_geopend": true,
         "plezier": 5,
@@ -943,7 +990,18 @@
           "oordeel": "twijfel",
           "tekst": "Geen aanknopingspunt. Geen houvast voor hoeveel vleermuizen in een bom passen.",
           "op": "2026-12-19T12:00:00Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

@@ -101,6 +101,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "maar ja wat doe je als smalrste straat im not sure",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: je weet hoe breed je schouders zijn (~45 cm). Dan kun je raden dat je er zijwaarts door moet. Het record zelf is de vraag.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "maar ja wat doe je als smalrste straat im not sure",
+            "labels": []
+          }
         }
       },
       "uitleg_of_foto": true
@@ -412,7 +430,7 @@
       "explanation_en": "Istana Nurul Iman is the largest residential palace in the world; 257 of its 1,788 rooms are bathrooms.",
       "explanation_nl": "Istana Nurul Iman is het grootste bewoonde paleis ter wereld; 257 van de 1.788 kamers zijn badkamers.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The palace contains 1,788 rooms, which includes 257 bathrooms, a banquet hall that can be expanded to accommodate up to 5,000 guests, and a mosque accommodating 1,500 people.",
         "bron_geopend": true,
         "plezier": 4,
@@ -445,7 +463,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -522,7 +551,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -710,6 +750,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "not sure",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: het vraagt naar het record zelf, en je kent de breedte van een gewone straat of snelweg.",
+          "op": "2026-12-19T12:33:38Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "not sure",
+            "labels": []
+          }
         }
       }
     },
