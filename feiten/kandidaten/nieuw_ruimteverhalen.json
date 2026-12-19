@@ -121,20 +121,20 @@
     },
     {
       "id": "glenn-leeftijd-laatste-vlucht",
-      "question_en": "How old was the oldest astronaut ever to fly on the Space Shuttle?",
-      "question_nl": "Hoe oud was de oudste astronaut die ooit met de spaceshuttle de ruimte in ging?",
-      "answer": 77,
+      "question_en": "How old was the oldest person ever to go to space?",
+      "question_nl": "Hoe oud was de oudste mens ooit in de ruimte?",
+      "answer": 90,
       "unit": "jaar",
       "category": "Ruimtevaart",
-      "why_uncertain": "Astronauten zijn meestal veel jonger, maar Glenn vloog als oudere man.",
-      "source_url": "https://en.wikipedia.org/wiki/John_Glenn",
-      "checked_on": "2026-12-18",
-      "evidence_nl": "In 1998, at age 77, Glenn flew on Space Shuttle Discovery's STS-95 mission, making him the oldest person to enter Earth orbit",
-      "explanation_en": "Glenn, the first American to orbit Earth, flew again on Space Shuttle Discovery in 1998 and became the oldest person to enter orbit.",
-      "explanation_nl": "Glenn, de eerste Amerikaan in een baan om de aarde, vloog in 1998 nog een keer mee met ruimteveer Discovery en was de oudste mens in een baan om de aarde.",
+      "why_uncertain": "Je weet dat astronauten meestal tussen de 30 en 60 zijn, maar toeristen kunnen ouder zijn.",
+      "source_url": "https://en.wikipedia.org/wiki/Ed_Dwight",
+      "checked_on": "2026-12-19",
+      "evidence_nl": "He became the oldest person to fly in space at 90 years 8 months and 10 days, surpassing William Shatner by 48 days.",
+      "explanation_en": "Ed Dwight flew to space with Blue Origin in May 2024, aged 90. Before him, William Shatner (Captain Kirk from Star Trek) held the record, also at 90.",
+      "explanation_nl": "Ed Dwight vloog in mei 2024 met Blue Origin naar de ruimte, 90 jaar oud. Daarvoor had William Shatner (Captain Kirk uit Star Trek) het record, ook 90.",
       "keuring": {
         "oordeel": "goedgekeurd",
-        "brongetal": "In 1998, at age 77, Glenn flew on Space Shuttle Discovery's STS-95 mission, making him the oldest person to enter Earth orbit",
+        "brongetal": "He became the oldest person to fly in space at 90 years 8 months and 10 days, surpassing William Shatner by 48 days.",
         "bron_geopend": true,
         "plezier": 4,
         "opmerking": "Wikipedia: \"at age 77\". Bekende held, verrassend hoge leeftijd; de leeftijd bij die vlucht staat vast.",
@@ -177,22 +177,25 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "'Oudste mens in de ruimte' blijft veranderen (nu 90, met korte toeristenvluchten). Met de spaceshuttle is het duidelijk en blijft het kloppen: John Glenn, 77. De spaceshuttle vliegt niet meer.",
-          "op": "2026-12-19T22:20:28Z",
+          "tekst": "Op jouw verzoek zonder spaceshuttle. Antwoord is nu 90 (Ed Dwight, 2024; bron nagekeken). Let op: dit record kan weer veranderen.",
+          "op": "2026-12-19T22:40:00Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "🤔 twijfel: nee ik zou dudielijker maken van in ruimte dit is onduidelijk",
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-19T22:20:28Z",
-        "aanpassing": "duidelijker"
+        "aangepast_op": "2026-12-19T22:40:00Z",
+        "aanpassing": "op verzoek eigenaar: zonder spaceshuttle, nieuw antwoord 90"
       },
       "vorige_vraag": {
-        "nl": "Hoe oud was de oudste mens die ooit rond de aarde cirkelde?",
-        "en": "How old was the oldest person ever to orbit the Earth?",
-        "herschreven_op": "2026-12-19T22:20:28Z"
-      }
+        "nl": "Hoe oud was de oudste astronaut die ooit met de spaceshuttle de ruimte in ging?",
+        "en": "How old was the oldest astronaut ever to fly on the Space Shuttle?",
+        "answer": 77,
+        "herschreven_op": "2026-12-19T22:40:00Z",
+        "op_verzoek_eigenaar": true
+      },
+      "veroudert": true
     },
     {
       "id": "shepard-oudste-maanwandelaar",
