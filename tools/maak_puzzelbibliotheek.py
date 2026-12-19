@@ -52,9 +52,8 @@ SOORTEN = {
 }
 
 
-# Eenheid naast het invoervak: (Nederlands, Engels). Alleen maten waarbij de
-# schaal ertoe doet; bij telvragen ("hoeveel treden") leest het spel de
-# eenheid zelf uit de vraagzin.
+# Eenheid naast het invoervak: (Nederlands, Engels). Maten hier, telwoorden
+# in TELWOORDEN hieronder.
 EENHEDEN = {
     "meter": ("m", "m"), "centimeter": ("cm", "cm"), "millimeter": ("mm", "mm"),
     "kilometer": ("km", "km"), "gram": ("g", "g"), "kilogram": ("kg", "kg"),
@@ -67,11 +66,35 @@ EENHEDEN = {
 }
 
 
+# Telvragen: het getelde woord, zodat ook die vragen een eenheid in het vak hebben.
+TELWOORDEN = {
+    "letters": ("letters", "letters"), "regels": ("regels", "lines"), "cijfers": ("cijfers", "clues"),
+    "lanen": ("lanen", "avenues"), "treden": ("treden", "steps"), "zetten": ("zetten", "moves"),
+    "vliegtuigen": ("vliegtuigen", "aircraft"), "pokémon": ("Pokémon", "Pokémon"),
+    "exemplaren": ("exemplaren", "copies"), "mieren en termieten": ("insecten", "insects"),
+    "groeven": ("groeven", "grooves"), "eigendommen": ("eigendommen", "properties"),
+    "gevangenen": ("gevangenen", "prisoners"), "toetsen": ("toetsen", "keys"),
+    "astronauten": ("mensen", "people"), "personen": ("mensen", "people"), "poten": ("poten", "legs"),
+    "wielen": ("wielen", "wheels"), "eilanden": ("eilanden", "islands"),
+    "verdiepingen": ("verdiepingen", "floors"), "kaarten": ("kaarten", "cards"),
+    "stations": ("stations", "stations"), "spieren": ("spieren", "muscles"),
+    "spiegels": ("spiegels", "mirrors"), "bolletjes": ("bolletjes", "scoops"),
+    "per seconde": ("flitsen", "flashes"), "puppy's": ("puppy's", "puppies"), "ogen": ("ogen", "eyes"),
+    "bijensteken": ("steken", "stings"), "apostelen": ("apostelen", "apostles"),
+    "ribben": ("ribben", "ribs"), "doelpunten": ("doelpunten", "goals"), "kamers": ("kamers", "rooms"),
+    "ingangen": ("ingangen", "entrances"), "glaspanelen": ("panelen", "panes"),
+}
+
+
 def eenheid_voor(q: dict):
-    """(nl, en) of None. Een jaartal krijgt geen eenheid."""
+    """(nl, en) voor het invoervak. Elke vraag krijgt er een."""
     if re.match(r"\s*in welk jaar", q["question_nl"], re.I):
-        return None
-    return EENHEDEN.get((q.get("unit") or "").strip().lower())
+        return ("jaartal", "year")
+    sleutel = (q.get("unit") or "").strip().lower()
+    gevonden = EENHEDEN.get(sleutel) or TELWOORDEN.get(sleutel)
+    if not gevonden:
+        print(f"LET OP: geen eenheid bekend voor '{q.get('unit')}' ({q['question_nl']}); voeg toe aan EENHEDEN of TELWOORDEN")
+    return gevonden
 
 
 def laad_vragen() -> dict:
