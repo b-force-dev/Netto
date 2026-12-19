@@ -246,7 +246,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The tiny hatchling is just over a quarter-inch long and weighs 22 milligrams",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bron geopend, 22 milligram staat er letterlijk. De grootste octopus ter wereld begint als rijstkorrel: verrassend, al is milligram een kleine eenheid.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -278,12 +278,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Coole misschien korter of zk goed",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -296,7 +296,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "korter"
+        "aanpassing": "korter",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe zwaar is een pas uitgekomen Pacifische reuzenoctopus?",
@@ -635,12 +639,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Moet kolossale erb8u?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -653,7 +657,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "korter"
+        "aanpassing": "korter",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe zwaar was de zwaarste kolossale inktvis ooit gevangen?",
@@ -884,7 +892,7 @@
     },
     {
       "id": "maanvis-gewicht",
-      "question_en": "How heavy was the heaviest ocean sunfish ever recorded?",
+      "question_en": "How heavy was the heaviest sunfish ever recorded?",
       "question_nl": "Hoe zwaar was de zwaarste maanvis ooit gemeten?",
       "answer": 2744,
       "unit": "kilogram",
@@ -940,7 +948,25 @@
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Engels nagekeken: het record is van een andere maanvissoort dan de 'ocean sunfish', dus 'sunfish' zonder 'ocean'.",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:20:28Z",
+        "aanpassing": "Engels preciezer"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe zwaar was de zwaarste maanvis ooit gemeten?",
+        "en": "How heavy was the heaviest ocean sunfish ever recorded?",
+        "herschreven_op": "2026-12-19T22:20:28Z"
       }
     },
     {
@@ -1138,7 +1164,18 @@
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {

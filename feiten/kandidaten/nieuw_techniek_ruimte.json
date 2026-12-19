@@ -18,7 +18,7 @@
       "explanation_en": "Each of the three side-by-side rocket cores has nine engines at its base.",
       "explanation_nl": "Elk van de drie raketdelen naast elkaar heeft onderaan negen motoren.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "from the 27 Merlin 1D engines",
         "bron_geopend": true,
         "plezier": 5,
@@ -57,12 +57,12 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "afgekeurd",
+          "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-19",
-          "stap": "af"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -101,7 +101,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Eugene Cernan recorded a maximum speed of 11.2 mph (18.0 km/h), giving him the (unofficial) lunar land-speed record",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Bron geeft 18,0 km/h (onofficieel record Cernan). Verrassend langzaam voor een record: goed om naar te schatten. Geen dubbel.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -137,12 +137,23 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "fantastisch",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -250,7 +261,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Allen completed the 22.2-mile (35.7 km) crossing in 2 hours and 49 minutes",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bron 35,7 km, afgerond op 36. Leuk verhaal (op spierkracht over het Kanaal) en het antwoord is af te leiden uit de breedte van het Kanaal. Plezier 3: de speler kan het vrij makkelijk raden.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -282,12 +293,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Opzich goed maar kan je niet doen hoe lang duurde het want nu is eig gwn hoe lang is kanaal",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -300,7 +311,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "andere vraag: tijd in plaats van afstand"
+        "aanpassing": "andere vraag: tijd in plaats van afstand",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe ver vloog het eerste trapvliegtuig dat het Kanaal overstak?",
@@ -408,7 +423,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "the longest surviving asset (Venera 13) lasted only 127 minutes [2] before succumbing to the extreme temperature.",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Brongetal 127 minuten in de NASA-paper (PDF geopend; Wikipedia Venera 13 zegt ook 127 min). Onbekende naam Venera 13 uit de vraag gehaald: nu de langst werkende lander op Venus, naam staat in de uitleg. Verrassend kort voor een hete planeet.",
         "gekeurd_op": "2026-12-18",
         "bron_gezien_via": "NASA-PDF uit source_url (127 minutes) en https://en.wikipedia.org/wiki/Venera_13",
@@ -449,12 +464,23 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "fantastisch",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -713,12 +739,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Ik zou doen zonder IBM somoz dat zegt niemand iets",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -731,7 +757,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "korter"
+        "aanpassing": "korter",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe zwaar was de eerste smartphone, de IBM Simon?",
@@ -797,7 +827,18 @@
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {

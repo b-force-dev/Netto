@@ -210,9 +210,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -581,7 +581,7 @@
       "explanation_en": "In 2006 Wenger packed all 87 tools into one pocketknife called The Giant.",
       "explanation_nl": "Wenger stopte in 2006 alle 87 gereedschappen in één zakmes met de naam The Giant.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In 2006, Wenger produced a knife called \"The Giant\" that included every implement the company ever made, with 87 tools and 141 different functions.",
         "bron_geopend": true,
         "plezier": 4,
@@ -616,10 +616,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Record raag anders afkeuren",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -632,6 +632,10 @@
             "opmerking": "🤔 twijfel: Record raag anders afkeuren",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },

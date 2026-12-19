@@ -623,10 +623,10 @@
       "explanation_en": "In 1982 an American dentist received an artificial heart intended to replace his own for good.",
       "explanation_nl": "Een Amerikaanse tandarts kreeg in 1982 een kunsthart dat zijn eigen hart voorgoed moest vervangen.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "In 1982, the first patient, Seattle dentist Barney Clark, lived for 112 days after the Jarvik 7 was implanted into his chest cavity",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "112 dagen gevonden (MIT Lemelson). \"Na de operatie\" toegevoegd: anders kan \"hoe lang leefde hij\" over zijn leeftijd gaan. Bekend onderwerp, redeneerbaar, matige wauw. Plezier 3.",
         "gekeurd_op": "2026-12-18",
         "oud": {
@@ -662,12 +662,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Niet gwn met een kunsthar zonder permanent?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -680,7 +680,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "korter"
+        "aanpassing": "korter",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang leefde de eerste patiënt met een permanent kunsthart na de operatie?",
@@ -812,7 +816,7 @@
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Ik zou gwn alleeb record zonder Macau toner kent niemand",
+          "opmerking": "🤔 twijfel: moet vanaf een gebouw erbij?",
           "op": "2026-12-19",
           "stap": "fix"
         },
@@ -820,11 +824,11 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eens: Macau weg, het record zelf is genoeg.",
-          "op": "2026-12-19T22:09:58Z",
+          "tekst": "'Vanaf een gebouw' moet blijven: vanaf bruggen, dammen of een helikopter is er hoger gesprongen.",
+          "op": "2026-12-19T22:20:28Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel: Ik zou gwn alleeb record zonder Macau toner kent niemand",
+            "opmerking": "🤔 twijfel: moet vanaf een gebouw erbij?",
             "labels": []
           }
         },

@@ -60,9 +60,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-19",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -250,7 +250,18 @@
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -419,7 +430,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The service stairway for the Niesenbahn funicular is listed by Guinness Book of Records as the longest stairway, with 11,674 steps and a height of 1,669 m (5,476 ft).",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "11.674 treden staat letterlijk in de bron (Guinness). 'De langste trap ter wereld' geeft houvast en het getal is een wauw. Foto helpt.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -455,12 +466,23 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "fantastisch",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       },
       "uitleg_of_foto": true
     },
@@ -698,7 +720,18 @@
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -764,8 +797,8 @@
     },
     {
       "id": "buenos-aires-breedste-laan",
-      "question_en": "How wide is the world’s widest avenue, in Buenos Aires?",
-      "question_nl": "Hoe breed is de breedste laan ter wereld, in Buenos Aires?",
+      "question_en": "How wide is the world's widest avenue?",
+      "question_nl": "Hoe breed is de breedste laan ter wereld?",
       "answer": 110,
       "unit": "meter",
       "category": "Steden en landen",
@@ -812,7 +845,7 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "🤔 twijfel: in buenos aires eweghalen>",
           "op": "2026-12-19",
           "stap": "fix"
         },
@@ -820,18 +853,25 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Houden: het is het record zelf, en je weet hoe breed een gewone snelweg is (zo'n 30 meter). Dan kun je 110 goed begrenzen.",
-          "op": "2026-12-19T22:09:58Z",
+          "tekst": "Eens: 'in Buenos Aires' weg, het record zelf is genoeg.",
+          "op": "2026-12-19T22:20:28Z",
           "voor": {
             "oordeel": "goed",
-            "opmerking": "🤔 twijfel",
+            "opmerking": "🤔 twijfel: in buenos aires eweghalen>",
             "labels": []
           }
         },
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
-        }
+        },
+        "aangepast_op": "2026-12-19T22:20:28Z",
+        "aanpassing": "korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe breed is de breedste laan ter wereld, in Buenos Aires?",
+        "en": "How wide is the world’s widest avenue, in Buenos Aires?",
+        "herschreven_op": "2026-12-19T22:20:28Z"
       }
     },
     {

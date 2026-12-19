@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "messiah-dagen",
-      "question_en": "How many days did it take to write Messiah, the work with the famous Hallelujah chorus?",
-      "question_nl": "Hoeveel dagen duurde het om de Messiah, met het beroemde Hallelujah, te schrijven?",
+      "question_en": "How many days did it take to write Messiah?",
+      "question_nl": "Hoeveel dagen duurde het om de Messiah te schrijven?",
       "answer": 24,
       "unit": "dagen",
       "category": "Muziek",
@@ -54,7 +54,7 @@
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "Zonder handel zou ik doen hoeveek dagen duurde Messias misschien zelfs met stippellijn nah ifk",
+          "opmerking": "🤔 twijfel: nu zou ik in vraag met het beroemde halleljuajh weg halen eerlijk gezegd",
           "op": "2026-12-19",
           "stap": "fix"
         },
@@ -62,21 +62,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Zonder Händel weet je niet welke Messiah. Het Hallelujah kent iedereen: dat is het aanknopingspunt. Plus een stippellijn.",
-          "op": "2026-12-19T22:09:58Z",
+          "tekst": "Eens: Hallelujah uit de zin. De stippellijn bij Messiah vertelt het al (Händel, Hallelujah).",
+          "op": "2026-12-19T22:20:28Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "Zonder handel zou ik doen hoeveek dagen duurde Messias misschien zelfs met stippellijn nah ifk",
+            "opmerking": "🤔 twijfel: nu zou ik in vraag met het beroemde halleljuajh weg halen eerlijk gezegd",
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "duidelijker"
+        "aangepast_op": "2026-12-19T22:20:28Z",
+        "aanpassing": "korter"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel dagen had Händel nodig om de Messiah te schrijven?",
-        "en": "How many days did Handel need to write Messiah?",
-        "herschreven_op": "2026-12-19T22:09:58Z"
+        "nl": "Hoeveel dagen duurde het om de Messiah, met het beroemde Hallelujah, te schrijven?",
+        "en": "How many days did it take to write Messiah, the work with the famous Hallelujah chorus?",
+        "herschreven_op": "2026-12-19T22:20:28Z"
       },
       "uitleg_of_foto": true
     },
@@ -97,7 +97,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Four of his twenty children ... Johann Sebastian and Maria Barbara had seven children ... Together they had 13 children",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "7 + 13 = 20 klopt met de bron. Bekende componist, redeneerbaar (twee huwelijken, 18e eeuw), mild wauw.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -133,12 +133,23 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "fantastisch",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -466,9 +477,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -641,12 +652,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "Not sure",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -657,6 +668,10 @@
             "opmerking": "Not sure",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -677,7 +692,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "\"Stille Nacht\" was first performed on Christmas Eve, 1818, at the Nikolauskirche",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "1818 staat vast (24 december 1818, Oberndorf). Jaartal als anker, bekend lied dat veel mensen veel ouder schatten.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -713,12 +728,23 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "fantastisch",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -1043,7 +1069,7 @@
       "explanation_en": "It was found on 7 August 1908 during an archaeological dig led by Josef Szombathy.",
       "explanation_nl": "Het werd op 7 augustus 1908 gevonden bij een opgraving onder leiding van Josef Szombathy.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The Venus of Willendorf is an 11.1-centimetre-tall (4.4 in) Venus figurine",
         "bron_geopend": true,
         "plezier": 4,
@@ -1078,10 +1104,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "Ken ik niet",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -1094,6 +1120,10 @@
             "opmerking": "Ken ik niet",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "uitleg_of_foto": true

@@ -121,8 +121,8 @@
     },
     {
       "id": "glenn-leeftijd-laatste-vlucht",
-      "question_en": "How old was the oldest person ever to orbit the Earth?",
-      "question_nl": "Hoe oud was de oudste mens die ooit rond de aarde cirkelde?",
+      "question_en": "How old was the oldest astronaut ever to fly on the Space Shuttle?",
+      "question_nl": "Hoe oud was de oudste astronaut die ooit met de spaceshuttle de ruimte in ging?",
       "answer": 77,
       "unit": "jaar",
       "category": "Ruimtevaart",
@@ -169,7 +169,7 @@
         },
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "Hoe oud is oudste persoon ooit in ruimte geweest zou koen",
+          "opmerking": "🤔 twijfel: nee ik zou dudielijker maken van in ruimte dit is onduidelijk",
           "op": "2026-12-19",
           "stap": "fix"
         },
@@ -177,21 +177,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "'Oudste mens ooit in de ruimte' verandert steeds (nu 90, korte sprongetjes met Blue Origin). 'Rond de aarde cirkelen' is nog steeds John Glenn, 77. Zo is het wel een record.",
-          "op": "2026-12-19T22:09:58Z",
+          "tekst": "'Oudste mens in de ruimte' blijft veranderen (nu 90, met korte toeristenvluchten). Met de spaceshuttle is het duidelijk en blijft het kloppen: John Glenn, 77. De spaceshuttle vliegt niet meer.",
+          "op": "2026-12-19T22:20:28Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "Hoe oud is oudste persoon ooit in ruimte geweest zou koen",
+            "opmerking": "🤔 twijfel: nee ik zou dudielijker maken van in ruimte dit is onduidelijk",
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "record"
+        "aangepast_op": "2026-12-19T22:20:28Z",
+        "aanpassing": "duidelijker"
       },
       "vorige_vraag": {
-        "nl": "Hoe oud was John Glenn bij zijn laatste vlucht de ruimte in?",
-        "en": "How old was John Glenn on his last flight into space?",
-        "herschreven_op": "2026-12-19T22:09:58Z"
+        "nl": "Hoe oud was de oudste mens die ooit rond de aarde cirkelde?",
+        "en": "How old was the oldest person ever to orbit the Earth?",
+        "herschreven_op": "2026-12-19T22:20:28Z"
       }
     },
     {
@@ -732,7 +732,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Between 1969 and 1972 six Apollo missions brought back 382 kilograms (842 pounds) of lunar rocks, core samples, pebbles, sand and dust from the lunar surface.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "NASA Curator: \"382 kilograms\". Bekend onderwerp, je kunt redeneren (zes landingen); 382 is een matige verrassing. Plezier 3.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -764,12 +764,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Niet like alle 6 of alle maakt iets meer ja yk",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -782,7 +782,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "duidelijker"
+        "aanpassing": "duidelijker",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel kilogram maangesteente brachten de zes Apollo-landingen mee terug?",

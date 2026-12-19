@@ -624,7 +624,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "a 112-mile (180.2 km) bicycle ride and a marathon 26.22-mile (42.2 km) run completed in that order",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bekend evenement, je kunt redeneren naar een schatting (uren op de fiets). 180,2 km in de bron, 180 is decimaalafronding. Twijfel 3, blijft omdat Ironman een internationaal bekend merk is.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -656,15 +656,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix",
-          "labels": [
-            "stippellijn"
-          ]
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -677,6 +674,10 @@
               "stippellijn"
             ]
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       },
       "uitleg_of_foto": true
@@ -864,7 +865,7 @@
       "explanation_en": "It took until 2008 for the Olympics to feature a longer swim than the one in the Seine.",
       "explanation_nl": "Pas in 2008 kregen de Olympische Spelen een langere zwemrace dan die in de Seine.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The 4000 metre freestyle event was held only once, and was the longest Olympic swimming event until the 10 kilometre open water event was introduced in 2008.",
         "bron_geopend": true,
         "plezier": 3,
@@ -899,10 +900,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Rare vraagopstelklibg like tot q908 en daarna ja idk",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -915,6 +916,10 @@
             "opmerking": "🤔 twijfel: Rare vraagopstelklibg like tot q908 en daarna ja idk",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       }
     }

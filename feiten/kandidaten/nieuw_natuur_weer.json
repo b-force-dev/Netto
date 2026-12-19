@@ -44,7 +44,7 @@
       "explanation_en": "In Utqiagvik, the northernmost town in the United States, the sun sets on 18 November and does not come back until 23 January.",
       "explanation_nl": "In Utqiagvik, de noordelijkste stad van de Verenigde Staten, gaat de zon op 18 november onder en komt pas op 23 januari terug.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "When the sun sets on November 18, it stays below the horizon until January 23, resulting in a polar night that lasts about 66 days.",
         "bron_geopend": true,
         "plezier": 3,
@@ -83,10 +83,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Ik zou hier record van maken en misschien ook vraag van de oppositie das toch in noorden allemaal?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -99,6 +99,10 @@
             "opmerking": "🤔 twijfel: Ik zou hier record van maken en misschien ook vraag van de oppositie das toch in noorden allemaal?",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
         }
       }
     },
@@ -214,7 +218,7 @@
       "explanation_en": "On New Year's Day 1995 a laser sensor on an oil platform in the North Sea measured it, proving that rogue waves are real and not just sailors' tales.",
       "explanation_nl": "Op nieuwjaarsdag 1995 mat een lasersensor op een booreiland in de Noordzee de golf; daarmee was bewezen dat monstergolven echt bestaan en geen zeemansverhalen zijn.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The wave, determined to be 25.6 m (84 ft) in height, was recorded on 1 January 1995 at Unit E of the Draupner platform",
         "bron_geopend": true,
         "plezier": 3,
@@ -249,10 +253,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "Dit is beetje random beetje geluk kan je niet doen hoe hoog was grootste mosntergolf gemeten met ander antw",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -265,6 +269,10 @@
             "opmerking": "Dit is beetje random beetje geluk kan je niet doen hoe hoog was grootste mosntergolf gemeten met ander antw",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       }
     },
@@ -360,7 +368,7 @@
       "explanation_en": "In the Siberian town of Verkhoyansk it has been as cold as -67.8 °C and as warm as +38.0 °C.",
       "explanation_nl": "In de Siberische stad Verchojansk is het ooit -67,8 graden geweest en ook +38,0 graden.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "yielding a temperature range of 105.8 °C (190.4 °F) based on reliable records, making it the largest temperature range in the world",
         "bron_geopend": true,
         "plezier": 4,
@@ -399,12 +407,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "Leuke vraag maar im zou korter formuleren",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -417,7 +425,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "korter"
+        "aanpassing": "korter",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel graden scheelt het tussen de laagste en hoogste temperatuur ooit op één plek gemeten?",
@@ -540,7 +552,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Highest winds 215 mph (345 km/h) (Record highest worldwide by maximum sustained wind)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Bron geeft 345 km/h metrisch (de lopende tekst zegt voor de schatting ook 346; infobox 345). Bekend onderwerp, de meeste spelers gokken 200-250, dus verrassing. Record staat sinds 2015; kan in theorie verbroken worden, maar is bijna een natuurlijke grens. Let op: schatting door vliegtuigmetingen, geen directe meting.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -576,18 +588,29 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
       "id": "silver-lake-snowfall",
-      "question_en": "What is the most snow ever to fall within 24 hours in the United States?",
-      "question_nl": "Hoeveel sneeuw viel er in de VS ooit het meest binnen 24 uur?",
+      "question_en": "What is the most snow ever to fall in one day in the United States?",
+      "question_nl": "Hoeveel sneeuw viel er in de VS ooit het meest op één dag?",
       "answer": 193,
       "unit": "centimeter",
       "category": "weer",
@@ -601,7 +624,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "A much deeper heap of snow landed in 24 hours spanning April 14 and 15, 1921 at Silver Lake in Colorado, that totalled 75.8 inches (1.9253 metres).",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bron geeft 1,9253 meter metrisch; 192,53 afgerond naar 193 (decimalen mogen). Bijna twee meter sneeuw in een dag is een beeld waar je een schatting bij kunt maken. Plezier 3: Amerikaans record, geen groot wauw.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -633,8 +656,8 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Geen duplicaat anders wel goed",
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: dan toch binnen een dag is duidelijker niet?",
           "op": "2026-12-19",
           "stap": "fix"
         },
@@ -642,21 +665,25 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Geen dubbele: de andere sneeuwvraag gaat over een heel jaar (31 meter), deze over één dag. Zin wel duidelijker.",
-          "op": "2026-12-19T22:09:58Z",
+          "tekst": "Eens: 'op één dag' is duidelijker.",
+          "op": "2026-12-19T22:20:28Z",
           "voor": {
-            "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel: Geen duplicaat anders wel goed",
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: dan toch binnen een dag is duidelijker niet?",
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "duidelijker"
+        "aangepast_op": "2026-12-19T22:20:28Z",
+        "aanpassing": "duidelijker",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel centimeter sneeuw viel er in het Amerikaanse record voor 24 uur?",
-        "en": "How many centimetres of snow fell in the American 24-hour snowfall record?",
-        "herschreven_op": "2026-12-19T22:09:58Z"
+        "nl": "Hoeveel sneeuw viel er in de VS ooit het meest binnen 24 uur?",
+        "en": "What is the most snow ever to fall within 24 hours in the United States?",
+        "herschreven_op": "2026-12-19T22:20:28Z"
       }
     },
     {
@@ -786,12 +813,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Ik snap hem maar is niet heel duideliji",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -804,7 +831,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "duidelijker"
+        "aanpassing": "duidelijker",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Op hoeveel gewone klavers met drie blaadjes groeit één klavertje vier?",

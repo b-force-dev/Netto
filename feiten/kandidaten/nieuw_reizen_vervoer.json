@@ -62,7 +62,7 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "Vet goeie vraag maar korter",
+          "opmerking": "🤔 twijfel: dan hoeft op zijn snelst er niet bji toch?",
           "op": "2026-12-19",
           "stap": "fix"
         },
@@ -70,11 +70,11 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Korter gemaakt, zelfde antwoord.",
-          "op": "2026-12-19T22:09:58Z",
+          "tekst": "'Op zijn snelst' moet blijven: normaal duurt de vlucht ongeveer anderhalve minuut. 53 seconden is het record.",
+          "op": "2026-12-19T22:20:28Z",
           "voor": {
             "oordeel": "fantastisch",
-            "opmerking": "Vet goeie vraag maar korter",
+            "opmerking": "🤔 twijfel: dan hoeft op zijn snelst er niet bji toch?",
             "labels": []
           }
         },
@@ -140,12 +140,23 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "afgekeurd",
-          "opmerking": "",
+          "oordeel": "opmerking",
+          "opmerking": "not sure ik ken het niet a",
           "op": "2026-12-19",
-          "stap": "af"
+          "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "De Lusitania kennen weinig spelers, en zonder het verhaal kun je 18 minuten niet begrenzen. De Titanic zou wel werken.",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "not sure ik ken het niet a",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -423,12 +434,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Misschien gwn van meeste aantal perrons heeft grootste station?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -441,7 +452,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "record"
+        "aanpassing": "record",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel perrons heeft het Grand Central Terminal in New York?",
@@ -509,12 +524,12 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
-          "stap": "herkeur",
+          "stap": "klaar",
           "labels": [
             "foto"
           ]
         },
-        "definitief": false
+        "definitief": true
       },
       "uitleg_of_foto": true
     },
@@ -532,7 +547,7 @@
       "explanation_en": "The Glenfinnan Viaduct, where the Hogwarts Express crosses in the Harry Potter films, is the longest concrete railway bridge in Scotland.",
       "explanation_nl": "Het viaduct van Glenfinnan, waar de Zweinsteinexpres in de Harry Potter-films overheen rijdt, is de langste betonnen spoorbrug van Schotland.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The viaduct is built from mass concrete, and has 21 semicircular spans of 50 ft.",
         "bron_geopend": true,
         "plezier": 3,
@@ -567,10 +582,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Kkende het niet",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -583,6 +598,10 @@
             "opmerking": "🤔 twijfel: Kkende het niet",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       }
     },
@@ -1053,7 +1072,7 @@
       "explanation_en": "In 1903 Horatio Nelson Jackson won a $50 bet by driving from San Francisco to New York with a mechanic and a dog named Bud, in 63 days and 12½ hours.",
       "explanation_nl": "In 1903 won Horatio Nelson Jackson een weddenschap van 50 dollar door met een monteur en de hond Bud van San Francisco naar New York te rijden, in 63 dagen en 12,5 uur.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "They arrived in New York City on July 26, 1903, 63 days, 12 hours, and 30 minutes after commencing their journey in San Francisco, in the first automobile to successfully transit the North American continent.",
         "bron_geopend": true,
         "plezier": 4,
@@ -1092,12 +1111,23 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "afgekeurd",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
-          "stap": "af"
+          "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {

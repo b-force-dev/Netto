@@ -105,8 +105,8 @@
     },
     {
       "id": "stroopgolf",
-      "question_en": "How fast did the wave of molasses sweep through Boston?",
-      "question_nl": "Hoe hard raasde de golf stroop door Boston?",
+      "question_en": "How fast did the molasses flow when a huge molasses tank burst in Boston in 1919?",
+      "question_nl": "Hoe hard stroomde de stroop toen in 1919 een enorme stroop-tank in Boston openbarstte?",
       "answer": 56,
       "unit": "kilometer per uur",
       "category": "geschiedenis",
@@ -156,12 +156,30 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
-          "opmerking": "",
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: de golf stroop idk man",
           "op": "2026-12-19",
-          "stap": "herkeur"
+          "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het verhaal: in 1919 barstte in Boston een enorme tank met stroop open, en een golf stroop spoelde door de straten. Zin legt het nu zelf uit.",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: de golf stroop idk man",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:20:28Z",
+        "aanpassing": "duidelijker"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe hard raasde de golf stroop door Boston?",
+        "en": "How fast did the wave of molasses sweep through Boston?",
+        "herschreven_op": "2026-12-19T22:20:28Z"
       }
     },
     {
@@ -444,7 +462,18 @@
           "op": "2026-12-19",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -802,8 +831,8 @@
     },
     {
       "id": "terry-fox",
-      "question_en": "How far did Terry Fox run on his prosthetic leg before cancer stopped him?",
-      "question_nl": "Hoe ver rende Terry Fox op zijn beenprothese voordat kanker hem stopte?",
+      "question_en": "How many kilometres did Terry Fox run through Canada on one leg in 143 days?",
+      "question_nl": "Hoeveel kilometer rende Terry Fox met één been in 143 dagen door Canada?",
       "answer": 5373,
       "unit": "kilometer",
       "category": "geschiedenis",
@@ -858,12 +887,30 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "afgekeurd",
-          "opmerking": "",
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: agents vinden zeer geoie vraag ik heb geen idee waar dit over gaat eerlijk gezegd?",
           "op": "2026-12-19",
-          "stap": "af"
+          "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Buiten Canada kent bijna niemand hem, dus het verhaal moet in de zin. Met '143 dagen' kun je rekenen (bijna een marathon per dag). Plus een stippellijn.",
+          "op": "2026-12-19T22:20:28Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: agents vinden zeer geoie vraag ik heb geen idee waar dit over gaat eerlijk gezegd?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:20:28Z",
+        "aanpassing": "aanknopingspunt in de zin"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe ver rende Terry Fox op zijn beenprothese voordat kanker hem stopte?",
+        "en": "How far did Terry Fox run on his prosthetic leg before cancer stopped him?",
+        "herschreven_op": "2026-12-19T22:20:28Z"
       }
     },
     {
@@ -880,7 +927,7 @@
       "explanation_en": "In 1883 people on Rodrigues thought a nearby ship was firing its guns.",
       "explanation_nl": "Op Rodrigues dachten mensen in 1883 dat er vlakbij een schip schoot.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "The third and largest explosion, at 10:02 a.m. (some sources say 9:58 a.m.), was so powerful that it was heard 3,110 km (1,930 mi) away in Perth, Western Australia, and the Indian Ocean island of Rodrigues, near Mauritius, 4,800 km (3,000 mi) away, where the blast was thought to have been cannon fire from a nearby ship.",
         "bron_geopend": true,
         "plezier": 4,
@@ -919,12 +966,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Wat is ja idk wat is idee hiervan",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -937,7 +984,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "duidelijker"
+        "aanpassing": "duidelijker",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe ver van de Krakatau hield men de knal voor kanonvuur?",

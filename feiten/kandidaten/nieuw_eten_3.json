@@ -95,7 +95,7 @@
       "explanation_en": "In Quebec, producers boil down maple sap until just one litre remains out of forty.",
       "explanation_nl": "In Québec koken ze het sap van de esdoorn in tot er van veertig liter nog maar één over is.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It takes about 40 litres of sap to make just one litre of syrup.",
         "bron_geopend": true,
         "plezier": 4,
@@ -130,10 +130,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "Is dit wel duidelijk dit is toch heel random over een sap op begrijp ik vraag niet?",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -148,7 +148,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "duidelijker"
+        "aanpassing": "duidelijker",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel sap gaat er in één liter ahornsiroop?",
