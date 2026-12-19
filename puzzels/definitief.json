@@ -212,8 +212,9 @@
     ],
     "operator": "×",
     "calculation": "21 × 24 = 504",
-    "op": "2026-12-18T21:11:00.899458+00:00",
-    "status": "definitief"
+    "op": "2026-12-19T15:00:00+00:00",
+    "status": "afgekeurd",
+    "opmerking": "Eigenaar (19-12): liever 12 mensen op de maan dan 24 naar de maan gevlogen; 24 klopt ook niet meer sinds Artemis II (april 2026)."
   },
   {
     "sleutel": "puzzel:dieren/dier-018|×|nieuw_gewone_dingen/langste-hik|natuur_wetenschap/hail_weight",
@@ -646,5 +647,18 @@
     "calculation": "1863 − 1228 = 635",
     "op": "2026-12-18T22:37:05.931343+00:00",
     "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:dieren/dier-006|+|oud_22_sterrenkunde_ruimte/oud-nr1419|nieuw_eten_3/kers-recordgewicht",
+    "vragen": [
+      "dieren/dier-006",
+      "oud_22_sterrenkunde_ruimte/oud-nr1419",
+      "nieuw_eten_3/kers-recordgewicht"
+    ],
+    "operator": "+",
+    "calculation": "21 + 12 = 33",
+    "op": "2026-12-19T15:00:00+00:00",
+    "status": "definitief",
+    "opmerking": "Op verzoek van de eigenaar (19-12): vervangt 21 × 24 = 504."
   }
 ]
