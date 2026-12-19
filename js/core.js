@@ -2126,7 +2126,9 @@
   // Nieuwe begrippen krijgen automatisch dezelfde bediening en vormgeving.
   // Voeg eventueel `aliassen` toe voor andere schrijfwijzen of de Engelse naam.
   // Zie docs/begripsuitleg.md; activering per spelmodus staat los van deze lijst.
-  const vraagBegrippen = [
+  // De volledige lijst komt uit feiten/begrippen.json (data/netto_begrippen.js,
+  // gemaakt door tools/maak_puzzelbibliotheek.py); dit is de reserve.
+  const vraagBegrippen = Array.isArray(window.NETTO_BEGRIPPEN) && window.NETTO_BEGRIPPEN.length ? window.NETTO_BEGRIPPEN : [
     { term: 'Parthenon', nl: 'Een oude Griekse tempel op de Akropolis in Athene.', en: 'An ancient Greek temple on the Acropolis in Athens.' },
     { term: 'pronghorn', aliassen: ['gaffelbok'], nl: 'Een Noord-Amerikaans hoefdier dat op een antilope lijkt.', en: 'A North American hoofed animal that looks like an antelope.' }
   ];

@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 UIT = ROOT / "data" / "netto_puzzels_definitief.js"
+BEGRIPPEN = ROOT / "data" / "netto_begrippen.js"
 
 # Onderwerpen die een speler als "weer zo'n vraag" voelt. Sterk = niet vlak na elkaar.
 ONDERWERPEN = {
@@ -216,6 +217,15 @@ def main() -> int:
     UIT.write_text(js, encoding="utf-8")
     tel = collections.Counter(p["difficulty"] for p in puzzels)
     print(f"{len(puzzels)} puzzels -> {UIT.relative_to(ROOT)} {dict(tel)}")
+
+    # Stippellijnen: dezelfde begrippen als de Vragenbank (feiten/begrippen.json).
+    begrippen = json.loads((ROOT / "feiten" / "begrippen.json").read_text(encoding="utf-8"))["begrippen"]
+    begrippen = [{k: b[k] for k in ("term", "aliassen", "nl", "en") if b.get(k)} for b in begrippen
+                 if b.get("term") and b.get("nl") and b.get("en")]
+    BEGRIPPEN.write_text(
+        "// Gegenereerd door tools/maak_puzzelbibliotheek.py uit feiten/begrippen.json.\n"
+        f"window.NETTO_BEGRIPPEN = {json.dumps(begrippen, ensure_ascii=False)};\n", encoding="utf-8")
+    print(f"{len(begrippen)} begrippen -> {BEGRIPPEN.relative_to(ROOT)}")
     return 0
 
 
