@@ -45,7 +45,7 @@
       "explanation_en": "The stone Buddha sits with his hands on his knees where three rivers meet.",
       "explanation_nl": "De stenen Boeddha zit met zijn handen op zijn knieën waar drie rivieren samenkomen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It is 71 metres (233 ft) high.",
         "bron_geopend": true,
         "plezier": 4,
@@ -78,7 +78,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "uitleg_of_foto": true
     },
@@ -160,7 +171,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Each player starts the game with a board that includes cartoon images of 24 people and their first names",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bekend spel, je kunt het bord voor je zien en tellen. Getal klopt (speciale uitgaven kunnen afwijken, standaardbord 24). Prima 3.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -190,7 +201,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -592,6 +614,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Record raag anders afkeuren",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Als record werkt hij niet: er zijn later messen met nog meer functies gemaakt, de getallen spreken elkaar tegen.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Record raag anders afkeuren",
+            "labels": []
+          }
         }
       }
     },
@@ -706,7 +746,7 @@
       "explanation_en": "Even at that height the yellow bird can ride a unicycle.",
       "explanation_nl": "Zelfs met die lengte kan de gele vogel op een eenwieler rijden.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "An eight-foot-two-inch-tall (249 cm) anthropomorphic bright yellow flightless bird",
         "bron_geopend": true,
         "plezier": 4,
@@ -745,10 +785,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: ik zou zeggen haal big bird en doe pipno en allen nl toch",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -763,7 +803,11 @@
           }
         },
         "aangepast_op": "2026-12-19T12:33:38Z",
-        "aanpassing": "'(Pino)' weg: Pino is een andere pop"
+        "aanpassing": "'(Pino)' weg: Pino is een andere pop",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang is Big Bird (Pino) uit Sesamstraat?",

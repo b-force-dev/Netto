@@ -18,7 +18,7 @@
       "explanation_en": "In 1948 Idaho dropped crates of beavers into mountain meadows to move them away from populated areas.",
       "explanation_nl": "In 1948 liet Idaho kisten met bevers boven bergweiden vallen om de dieren uit bewoond gebied te halen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "In the following days, 76 beavers were parachuted into meadows, 75 of which survived.",
         "bron_geopend": true,
         "plezier": 3,
@@ -51,7 +51,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -68,7 +79,7 @@
       "explanation_en": "In 1974 Philippe Petit crossed eight times and even lay down on the wire.",
       "explanation_nl": "Philippe Petit stak in 1974 acht keer over en ging zelfs op de kabel liggen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "He performed for 45 minutes, making eight passes along the wire",
         "bron_geopend": true,
         "plezier": 4,
@@ -101,7 +112,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -589,8 +611,8 @@
     },
     {
       "id": "eerste-blijvende-kunsthart",
-      "question_en": "How long did the first permanent artificial heart patient live after the operation?",
-      "question_nl": "Hoe lang leefde de eerste patiënt met een permanent kunsthart na de operatie?",
+      "question_en": "How many days did the first person with a permanent artificial heart live?",
+      "question_nl": "Hoeveel dagen leefde de eerste mens met een blijvend kunsthart?",
       "answer": 112,
       "unit": "dagen",
       "category": "geschiedenis",
@@ -638,7 +660,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Niet gwn met een kunsthar zonder permanent?",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Blijvend' moet blijven: eerdere kunstharten zaten er maar een paar dagen in, als brug naar een donorhart. Zonder dat woord klopt 112 niet. Wel korter gemaakt.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Niet gwn met een kunsthar zonder permanent?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang leefde de eerste patiënt met een permanent kunsthart na de operatie?",
+        "en": "How long did the first permanent artificial heart patient live after the operation?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -713,8 +760,8 @@
     },
     {
       "id": "bungeeval-macau",
-      "question_en": "How far did a bungee jumper fall from Macau Tower in the record jump?",
-      "question_nl": "Hoe ver viel een bungeejumper bij de recordsprong van de Macau Tower?",
+      "question_en": "How high was the highest bungee jump ever made from a building?",
+      "question_nl": "Hoe hoog was de hoogste bungeejump ooit vanaf een gebouw?",
       "answer": 199,
       "unit": "meter",
       "category": "geschiedenis",
@@ -762,7 +809,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Ik zou gwn alleeb record zonder Macau toner kent niemand",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens: Macau weg, het record zelf is genoeg.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Ik zou gwn alleeb record zonder Macau toner kent niemand",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe ver viel een bungeejumper bij de recordsprong van de Macau Tower?",
+        "en": "How far did a bungee jumper fall from Macau Tower in the record jump?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -819,11 +891,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: denk je goeie of niet?",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

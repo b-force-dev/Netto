@@ -18,7 +18,7 @@
       "explanation_en": "Frank Epperson left his drink outside overnight with the stirrer in it and found it frozen the next morning.",
       "explanation_nl": "Frank Epperson liet zijn drankje met het roerstaafje erin een nacht buiten staan en vond het de volgende ochtend bevroren terug.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Believe it or not, the person who invented the Popsicle® was 11-year old Frank Epperson in 1905!",
         "bron_geopend": true,
         "bron_gezien_via": "https://web.archive.org/web/2024/https://www.popsicle.com/us/en/faq.html",
@@ -58,10 +58,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -74,13 +74,17 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
         }
       }
     },
     {
       "id": "esdoornsap-siroop",
-      "question_en": "How much sap does it take to make one litre of maple syrup?",
-      "question_nl": "Hoeveel sap gaat er in één liter ahornsiroop?",
+      "question_en": "How many litres of tree sap do you boil down to make one litre of maple syrup?",
+      "question_nl": "Hoeveel liter boomsap kook je in voor één liter ahornsiroop?",
       "answer": 40,
       "unit": "liter",
       "category": "Eten en drinken",
@@ -124,7 +128,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "Is dit wel duidelijk dit is toch heel random over een sap op begrijp ik vraag niet?",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het idee: ahornsiroop is ingekookt boomsap. Uit 40 liter sap komt 1 liter siroop. Zin duidelijker gemaakt.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "Is dit wel duidelijk dit is toch heel random over een sap op begrijp ik vraag niet?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "duidelijker"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel sap gaat er in één liter ahornsiroop?",
+        "en": "How much sap does it take to make one litre of maple syrup?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -376,7 +405,7 @@
       "explanation_en": "On a Tootsie Pop, Purdue’s artificial tongue averaged 364 licks, while the volunteers got there in just 252.",
       "explanation_nl": "Bij een Tootsie Pop had de kunsttong van Purdue gemiddeld 364 likken nodig, terwijl de vrijwilligers er met 252 al waren.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "took an average of 364 licks to get to the center of a Tootsie Pop.",
         "bron_geopend": true,
         "plezier": 4,
@@ -413,7 +442,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

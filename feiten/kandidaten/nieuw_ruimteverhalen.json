@@ -121,8 +121,8 @@
     },
     {
       "id": "glenn-leeftijd-laatste-vlucht",
-      "question_en": "How old was John Glenn on his last flight into space?",
-      "question_nl": "Hoe oud was John Glenn bij zijn laatste vlucht de ruimte in?",
+      "question_en": "How old was the oldest person ever to orbit the Earth?",
+      "question_nl": "Hoe oud was de oudste mens die ooit rond de aarde cirkelde?",
       "answer": 77,
       "unit": "jaar",
       "category": "Ruimtevaart",
@@ -166,7 +166,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "Hoe oud is oudste persoon ooit in ruimte geweest zou koen",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Oudste mens ooit in de ruimte' verandert steeds (nu 90, korte sprongetjes met Blue Origin). 'Rond de aarde cirkelen' is nog steeds John Glenn, 77. Zo is het wel een record.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "Hoe oud is oudste persoon ooit in ruimte geweest zou koen",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "record"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe oud was John Glenn bij zijn laatste vlucht de ruimte in?",
+        "en": "How old was John Glenn on his last flight into space?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -210,7 +235,7 @@
       "explanation_en": "Tortillas are popular in space because you can fill and fold them without crumbs floating around the cabin.",
       "explanation_nl": "Tortilla’s zijn geliefd in de ruimte omdat je ze kunt vullen en dichtvouwen zonder dat er kruimels door de cabine zweven.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "astronauts’ menu includes foods such as macaroni and cheese, beef brisket, broccoli au gratin—and 58 tortillas.",
         "bron_geopend": true,
         "plezier": 3,
@@ -243,7 +268,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -622,12 +658,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: wat was dit dan wat bedoelen ze met ruimtevlucht",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -640,7 +676,11 @@
           }
         },
         "aangepast_op": "2026-12-19T12:33:38Z",
-        "aanpassing": "'ruimtevlucht' wordt 'achter elkaar in de ruimte'"
+        "aanpassing": "'ruimtevlucht' wordt 'achter elkaar in de ruimte'",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel dagen duurde de langste ruimtevlucht uit de geschiedenis?",
@@ -677,8 +717,8 @@
     },
     {
       "id": "apollo-maangesteente-kilo",
-      "question_en": "How many kilograms of Moon rock did the six Apollo landings bring back?",
-      "question_nl": "Hoeveel kilogram maangesteente brachten de zes Apollo-landingen mee terug?",
+      "question_en": "How many kilograms of Moon rock did the Apollo astronauts bring back in total?",
+      "question_nl": "Hoeveel kilo maansteen brachten de Apollo-astronauten in totaal mee naar de aarde?",
       "answer": 382,
       "unit": "kilogram",
       "category": "Ruimtevaart",
@@ -722,7 +762,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Niet like alle 6 of alle maakt iets meer ja yk",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens: 'in totaal' is duidelijker dan 'de zes landingen'. Zelfde antwoord.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Niet like alle 6 of alle maakt iets meer ja yk",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "duidelijker"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel kilogram maangesteente brachten de zes Apollo-landingen mee terug?",
+        "en": "How many kilograms of Moon rock did the six Apollo landings bring back?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {

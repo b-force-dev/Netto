@@ -180,7 +180,7 @@
       "explanation_en": "The 21 red and 21 yellow discs are enough to fill the entire grid.",
       "explanation_nl": "Met 21 rode en 21 gele schijfjes kun je het hele rek vullen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Includes grid, 2 legs, slider bar, 21 red discs, 21 yellow discs and instructions.",
         "bron_geopend": true,
         "plezier": 3,
@@ -213,7 +213,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -372,7 +383,7 @@
       "explanation_en": "Without a free ball you pot the black after each red, then clear all six colours in order: 147 points.",
       "explanation_nl": "Zonder vrije bal pot je na elke rode bal de zwarte en ruim je daarna alle zes kleuren in volgorde op: 147 punten.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "A maximum break in snooker (often known as a \"147\" or a \"maximum\") is achieved by potting all reds with blacks, then potting all six colours in sequence, yielding 147 points.",
         "bron_geopend": true,
         "plezier": 3,
@@ -409,7 +420,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -632,8 +654,32 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "fix",
+          "labels": [
+            "stippellijn"
+          ]
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Stippellijn bij Ironman, zonder de fietsafstand te verklappen.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "",
+            "labels": [
+              "stippellijn"
+            ]
+          }
         }
-      }
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "nba-ijzeren-man",
@@ -730,7 +776,7 @@
       "explanation_en": "In 1891, reaching the port of Brest meant the riders were only halfway through the race.",
       "explanation_nl": "In 1891 was de aankomst in de havenstad Brest pas halverwege de wielerwedstrijd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "It was originally a 1,200 km (750 mi) bicycle race in France from Paris to Brest and back to Paris in 1891.",
         "bron_geopend": true,
         "plezier": 3,
@@ -763,7 +809,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -840,6 +897,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Rare vraagopstelklibg like tot q908 en daarna ja idk",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klopt alleen met 'tot 2008' erbij (nu is 10 km langer). Dat blijft een rare zin.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Rare vraagopstelklibg like tot q908 en daarna ja idk",
+            "labels": []
+          }
         }
       }
     }

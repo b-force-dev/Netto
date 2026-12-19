@@ -192,7 +192,7 @@
       "explanation_en": "Kodak’s 1975 prototype saved a 100-by-100-pixel black-and-white photo on a cassette tape.",
       "explanation_nl": "Kodaks prototype uit 1975 schreef een zwart-witfoto van 100 bij 100 pixels op een cassettebandje.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "“It only took 50 milliseconds to capture the image, but it took 23 seconds to record it to the tape,” Sasson said in the 2015 Times article.",
         "bron_geopend": true,
         "plezier": 4,
@@ -231,10 +231,10 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-18",
-          "stap": "herkeur"
+          "op": "2026-12-19",
+          "stap": "af"
         },
         "definitief": false
       }
@@ -406,6 +406,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "Wat daar was net andere vraag van toch??",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Lijkt op de smartphonevraag, maar is een andere: eerste mobiele telefoon 785 gram, eerste smartphone 510 gram. Allebei houden, alleen niet samen in één puzzel.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "Wat daar was net andere vraag van toch??",
+            "labels": []
+          }
         }
       }
     },
@@ -570,7 +588,7 @@
       "explanation_en": "The hand-blown bulb at Livermore’s fire station lit up the fire engines at night.",
       "explanation_nl": "De mondgeblazen lamp in de brandweerkazerne van Livermore diende ’s nachts als verlichting voor de brandweerwagens.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The Livermore Centennial Light Bulb, at Firestation #6, Livermore, California, USA, has been burning since it was installed in 1901.",
         "bron_geopend": true,
         "plezier": 4,
@@ -607,7 +625,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -868,10 +897,10 @@
       "explanation_en": "In 1976 the price was $666.66: a bare circuit board that still needed a power supply, keyboard and screen.",
       "explanation_nl": "In 1976 kostte hij 666,66 dollar: een kale printplaat waar je nog voeding, toetsenbord en scherm bij moest zoeken.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "For $666.66, buyers received a simple single-board computer with 4K of RAM.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Bekend merk met een verrassend laag prijsje; je kunt redeneren. Bron: 666,66 dollar, afgerond naar 667 (alleen decimalen). \"Zonder toetsenbord\" weggehaald: bijzaak die in de uitleg staat.",
         "gekeurd_op": "2026-12-18",
         "oud": {
@@ -905,7 +934,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {

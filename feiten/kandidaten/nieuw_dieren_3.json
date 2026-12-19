@@ -160,10 +160,10 @@
       "explanation_en": "Of the piglets born on an English farm in 1993, 36 were born alive.",
       "explanation_nl": "Van de biggen die in 1993 op een Engelse boerderij werden geboren, kwamen er 36 levend ter wereld.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "A world record litter of 37 piglets was born to Sow 570",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bron geopend, 37 klopt. Engelse zin was geen echte vraag naar een getal (\"What's the record ...\"): gelijkgetrokken met de Nederlandse zin. Past bij de goedgekeurde nest-vragen van hond en kat.",
         "gekeurd_op": "2026-12-18",
         "oud": {
@@ -199,12 +199,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: wat is een worp kan je anders zeggen",
-          "op": "2026-12-18",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -217,7 +217,11 @@
           }
         },
         "aangepast_op": "2026-12-19T12:33:38Z",
-        "aanpassing": "'worp' vervangen door 'in één keer'"
+        "aanpassing": "'worp' vervangen door 'in één keer'",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel biggen telde de grootste worp ooit?",
@@ -228,7 +232,7 @@
     {
       "id": "octopus-geboorte",
       "question_en": "How heavy is a giant Pacific octopus when it hatches?",
-      "question_nl": "Hoe zwaar is een pas uitgekomen Pacifische reuzenoctopus?",
+      "question_nl": "Hoe zwaar is een reuzenoctopus als hij net uit het ei komt?",
       "answer": 22,
       "unit": "milligram",
       "category": "Dieren",
@@ -272,7 +276,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Coole misschien korter of zk goed",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Iets korter, zelfde antwoord.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Coole misschien korter of zk goed",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe zwaar is een pas uitgekomen Pacifische reuzenoctopus?",
+        "en": "How heavy is a giant Pacific octopus when it hatches?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -351,12 +380,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: Leuke vraag maar anders formuleren fo niet",
-          "op": "2026-12-18",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -369,7 +398,11 @@
           }
         },
         "aangepast_op": "2026-12-19T12:33:38Z",
-        "aanpassing": "zin vloeiender"
+        "aanpassing": "zin vloeiender",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Van hoe ver kan een uil een muis op een takje horen stappen?",
@@ -555,8 +588,8 @@
     },
     {
       "id": "inktvis-vangstgewicht",
-      "question_en": "How heavy was the heaviest colossal squid ever caught?",
-      "question_nl": "Hoe zwaar was de zwaarste kolossale inktvis ooit gevangen?",
+      "question_en": "How heavy was the heaviest squid ever caught?",
+      "question_nl": "Hoe zwaar was de zwaarste inktvis ooit gevangen?",
       "answer": 495,
       "unit": "kilogram",
       "category": "Dieren",
@@ -600,7 +633,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Moet kolossale erb8u?",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "'Kolossale' kan weg: de kolossale inktvis is de zwaarste inktvissoort, dus het antwoord blijft 495.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Moet kolossale erb8u?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe zwaar was de zwaarste kolossale inktvis ooit gevangen?",
+        "en": "How heavy was the heaviest colossal squid ever caught?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -706,12 +764,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "sorry ik weet dit onderwerp niet sidderalk?",
-          "op": "2026-12-18",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -724,7 +782,11 @@
           }
         },
         "aangepast_op": "2026-12-19T12:33:38Z",
-        "aanpassing": "'sidderaal' wordt 'elektrische aal', 'schok' wordt 'stroomstoot'"
+        "aanpassing": "'sidderaal' wordt 'elektrische aal', 'schok' wordt 'stroomstoot'",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel volt leverde de krachtigste schok van een sidderaal?",
@@ -867,7 +929,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -887,7 +960,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The highest altitude recorded for a bird is 11,300 m (37,000 ft) for a Rüppell's vulture",
         "bron_geopend": true,
-        "plezier": 5,
+        "plezier": 4,
         "opmerking": "Bron geopend, 11.300 meter klopt. Een vogel op de hoogte van een passagiersvliegtuig; sterk verhaal en je kunt redeneren vanuit vlieghoogte.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -919,12 +992,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: like misschie ander swle leuk maar like idk",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -937,7 +1010,11 @@
           }
         },
         "aangepast_op": "2026-12-19T12:33:38Z",
-        "aanpassing": "vraag naar het record zelf, vliegtuig weg"
+        "aanpassing": "vraag naar het record zelf, vliegtuig weg",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Op welke recordhoogte vloog een gier tegen een vliegtuig?",
@@ -1013,10 +1090,10 @@
       "explanation_en": "In 2022 researchers spotted a snailfish in a deep ocean trench off Japan.",
       "explanation_nl": "In 2022 zagen onderzoekers een slakdolf in een diepzeetrog bij Japan.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "observed at a depth of 8,336 metres (27,349 feet) in the western Pacific’s Izu-Ogasawara Trench",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bron geopend, 8.336 klopt. Zin gemaakt als echte \"Hoe diep\"-vraag zonder \"recorddiepte\". Je kunt redeneren vanaf de Mariana-geul (11 km); wauw dat er daar nog een vis leeft.",
         "gekeurd_op": "2026-12-18",
         "oud": {
@@ -1050,7 +1127,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {

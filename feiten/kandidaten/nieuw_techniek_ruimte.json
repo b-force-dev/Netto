@@ -18,7 +18,7 @@
       "explanation_en": "Each of the three side-by-side rocket cores has nine engines at its base.",
       "explanation_nl": "Elk van de drie raketdelen naast elkaar heeft onderaan negen motoren.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "from the 27 Merlin 1D engines",
         "bron_geopend": true,
         "plezier": 5,
@@ -57,10 +57,10 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "fantastisch",
-          "opmerking": "wat is falcon heavy",
-          "op": "2026-12-18",
-          "stap": "fix"
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -101,7 +101,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Eugene Cernan recorded a maximum speed of 11.2 mph (18.0 km/h), giving him the (unofficial) lunar land-speed record",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Bron geeft 18,0 km/h (onofficieel record Cernan). Verrassend langzaam voor een record: goed om naar te schatten. Geen dubbel.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -131,7 +131,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -175,7 +186,7 @@
       "explanation_en": "The flying boat had a wingspan of 97.51 metres and made its only flight in 1947.",
       "explanation_nl": "De vliegboot met een spanwijdte van 97,51 meter maakte in 1947 zijn enige vlucht.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Wingspan: 319 ft 11 in (97.51 m)",
         "bron_geopend": true,
         "plezier": 4,
@@ -208,22 +219,33 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "kanaal-trapvliegtuig",
-      "question_en": "How far did the first pedal-powered plane to cross the English Channel fly?",
-      "question_nl": "Hoe ver vloog het eerste trapvliegtuig dat het Kanaal overstak?",
-      "answer": 36,
-      "unit": "kilometer",
+      "question_en": "How many minutes did the first pedal-powered plane take to cross the English Channel?",
+      "question_nl": "Hoeveel minuten deed het eerste trapvliegtuig over de oversteek van het Kanaal?",
+      "answer": 169,
+      "unit": "minuten",
       "category": "Luchtvaart",
-      "why_uncertain": "De kortste afstand tussen Engeland en Frankrijk geeft een aanwijzing.",
+      "why_uncertain": "Je weet ongeveer hoe breed het Kanaal is en hoe snel je fietst; een vliegtuig op trapkracht gaat niet veel harder.",
       "source_url": "https://en.wikipedia.org/wiki/Gossamer_Albatross",
       "checked_on": "2026-12-18",
       "evidence_nl": "Allen completed the 22.2-mile (35.7 km) crossing in 2 hours and 49 minutes",
-      "explanation_en": "Bryan Allen pedalled the Gossamer Albatross from England to France in 2 hours and 49 minutes.",
-      "explanation_nl": "Bryan Allen trapte de Gossamer Albatross in 2 uur en 49 minuten van Engeland naar Frankrijk.",
+      "explanation_en": "Bryan Allen pedalled the Gossamer Albatross 36 km from England to France in 2 hours and 49 minutes: 169 minutes.",
+      "explanation_nl": "Bryan Allen trapte de Gossamer Albatross in 2 uur en 49 minuten (169 minuten) 36 km van Engeland naar Frankrijk.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "Allen completed the 22.2-mile (35.7 km) crossing in 2 hours and 49 minutes",
@@ -258,7 +280,34 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Opzich goed maar kan je niet doen hoe lang duurde het want nu is eig gwn hoe lang is kanaal",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed punt: nu vraag je eigenlijk hoe breed het Kanaal is. Omgezet naar de tijd: 2 uur en 49 minuten = 169 minuten (zelfde bron).",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Opzich goed maar kan je niet doen hoe lang duurde het want nu is eig gwn hoe lang is kanaal",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "andere vraag: tijd in plaats van afstand"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe ver vloog het eerste trapvliegtuig dat het Kanaal overstak?",
+        "en": "How far did the first pedal-powered plane to cross the English Channel fly?",
+        "herschreven_op": "2026-12-19T22:09:58Z",
+        "answer": 36,
+        "unit": "kilometer"
       }
     },
     {
@@ -356,10 +405,10 @@
       "explanation_en": "Venera 13 worked for 127 minutes on the surface before the 457 °C heat shut it down; it was built to last about 32 minutes.",
       "explanation_nl": "De Sovjetlander Venera 13 werkte 127 minuten op het oppervlak voor de hitte van 457 °C hem uitschakelde; hij was gebouwd voor ongeveer 32 minuten.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "the longest surviving asset (Venera 13) lasted only 127 minutes [2] before succumbing to the extreme temperature.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Brongetal 127 minuten in de NASA-paper (PDF geopend; Wikipedia Venera 13 zegt ook 127 min). Onbekende naam Venera 13 uit de vraag gehaald: nu de langst werkende lander op Venus, naam staat in de uitleg. Verrassend kort voor een hete planeet.",
         "gekeurd_op": "2026-12-18",
         "bron_gezien_via": "NASA-PDF uit source_url (127 minutes) en https://en.wikipedia.org/wiki/Venera_13",
@@ -394,7 +443,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -411,7 +471,7 @@
       "explanation_en": "The BelAZ 75710 is claimed to carry 450 tonnes, more than its own empty weight of 360 tonnes.",
       "explanation_nl": "De BelAZ 75710 kan meer vervoeren dan hij zelf leeg weegt, want zonder lading weegt hij 360 ton.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The 75710 is claimed to carry a 450-tonne (440-long-ton; 500-short-ton) load.",
         "bron_geopend": true,
         "plezier": 4,
@@ -448,7 +508,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -546,7 +617,7 @@
       "explanation_en": "OSIRIS-REx sent back 121.6 grams of debris in a 46-kilogram capsule.",
       "explanation_nl": "De sonde OSIRIS-REx stuurde 121,6 gram gruis terug in een capsule van 46 kilogram.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Following the successful collection of material (121.6 grams (4.29 oz))",
         "bron_geopend": true,
         "plezier": 4,
@@ -579,13 +650,24 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "ibm-simon-gewicht",
-      "question_en": "How heavy was the first smartphone, the IBM Simon?",
-      "question_nl": "Hoe zwaar was de eerste smartphone, de IBM Simon?",
+      "question_en": "How heavy was the first smartphone?",
+      "question_nl": "Hoe zwaar was de eerste smartphone?",
       "answer": 510,
       "unit": "gram",
       "category": "Apparaten",
@@ -629,7 +711,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Ik zou doen zonder IBM somoz dat zegt niemand iets",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens: IBM Simon zegt niemand iets.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Ik zou doen zonder IBM somoz dat zegt niemand iets",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe zwaar was de eerste smartphone, de IBM Simon?",
+        "en": "How heavy was the first smartphone, the IBM Simon?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -649,7 +756,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "All 155 people on board survived and were rescued by nearby boats",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bron: alle 155 inzittenden overleefden. Wereldberoemd verhaal (Sully), maar het getal zelf is makkelijk te raden uit de grootte van het vliegtuig. Plezier 3, net genoeg.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -679,7 +786,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -869,7 +987,7 @@
       "explanation_en": "When the excavator moved to another mine, the 22-kilometre trip took three weeks.",
       "explanation_nl": "Toen de graafmachine naar een andere mijn moest, duurde de rit van 22 kilometer drie weken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Weight | 13,500 t (29,800,000 lb)",
         "bron_geopend": true,
         "plezier": 4,
@@ -904,10 +1022,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -920,6 +1038,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },

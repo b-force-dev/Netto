@@ -18,7 +18,7 @@
       "explanation_en": "In the first film he says fewer than a hundred words, including the famous “I'll be back”.",
       "explanation_nl": "In de eerste film spreekt hij nog geen honderd woorden, waaronder het beroemde ‘I'll be back’.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Schwarzenegger speaks only 17 lines, and fewer than 100 words.",
         "bron_geopend": true,
         "plezier": 4,
@@ -53,10 +53,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -69,6 +69,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },

@@ -204,6 +204,19 @@
     "status": "definitief"
   },
   {
+    "sleutel": "puzzel:dieren/dier-006|+|oud_22_sterrenkunde_ruimte/oud-nr1419|nieuw_eten_3/kers-recordgewicht",
+    "vragen": [
+      "dieren/dier-006",
+      "oud_22_sterrenkunde_ruimte/oud-nr1419",
+      "nieuw_eten_3/kers-recordgewicht"
+    ],
+    "operator": "+",
+    "calculation": "21 + 12 = 33",
+    "op": "2026-12-19T15:00:00+00:00",
+    "status": "definitief",
+    "opmerking": "Op verzoek van de eigenaar (19-12): vervangt 21 × 24 = 504."
+  },
+  {
     "sleutel": "puzzel:dieren/dier-006|×|ruimtevaart/ruimte-astronauten-maan|aardrijkskunde_wereld/sydney-harbour-bridge-boog",
     "vragen": [
       "dieren/dier-006",
@@ -481,6 +494,30 @@
     "status": "definitief"
   },
   {
+    "sleutel": "puzzel:nieuw_plekken_voorwerpen/buckingham-palace-doors|−|eten_drinken_2/heaviest-strawberry-2021|oud_03_geografie/oud-N67",
+    "vragen": [
+      "nieuw_plekken_voorwerpen/buckingham-palace-doors",
+      "eten_drinken_2/heaviest-strawberry-2021",
+      "oud_03_geografie/oud-N67"
+    ],
+    "operator": "−",
+    "calculation": "1514 − 322 = 1192",
+    "op": "2026-12-19T20:40:36+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:nieuw_reizen_vervoer/hoogste-spoorlijn-tanggula|÷|aardrijkskunde_wereld/tokyo-skytree-hoogte|nieuw_muziek_kunst/mozart-eerste-symfonie-leeftijd",
+    "vragen": [
+      "nieuw_reizen_vervoer/hoogste-spoorlijn-tanggula",
+      "aardrijkskunde_wereld/tokyo-skytree-hoogte",
+      "nieuw_muziek_kunst/mozart-eerste-symfonie-leeftijd"
+    ],
+    "operator": "÷",
+    "calculation": "5072 ÷ 634 = 8",
+    "op": "2026-12-19T18:32:57+00:00",
+    "status": "definitief"
+  },
+  {
     "sleutel": "puzzel:nieuw_sport_natuur/badminton-smash-speed|×|oud_30_biologie_gezondheid/oud-nr610|eten_lichaam_dieren/eld-024",
     "vragen": [
       "nieuw_sport_natuur/badminton-smash-speed",
@@ -577,6 +614,42 @@
     "status": "definitief"
   },
   {
+    "sleutel": "puzzel:oud_20_dieren/oud-nr657|−|eten_lichaam_dieren/eld-019|oud_11_geschiedenis/oud-N38",
+    "vragen": [
+      "oud_20_dieren/oud-nr657",
+      "eten_lichaam_dieren/eld-019",
+      "oud_11_geschiedenis/oud-N38"
+    ],
+    "operator": "−",
+    "calculation": "74 − 62 = 12",
+    "op": "2026-12-19T20:40:43+00:00",
+    "status": "afgekeurd"
+  },
+  {
+    "sleutel": "puzzel:oud_22_sterrenkunde_ruimte/oud-nr1137|÷|oud_07_gebouwen_en_infrastructuur/oud-nr222|oud_19_dieren/oud-nr686",
+    "vragen": [
+      "oud_22_sterrenkunde_ruimte/oud-nr1137",
+      "oud_07_gebouwen_en_infrastructuur/oud-nr222",
+      "oud_19_dieren/oud-nr686"
+    ],
+    "operator": "÷",
+    "calculation": "100 ÷ 5 = 20",
+    "op": "2026-12-19T13:19:05+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:oud_22_sterrenkunde_ruimte/oud-nr508|÷|dieren/dier-007|oud_53_kunst_en_cultuur/oud-nr1062",
+    "vragen": [
+      "oud_22_sterrenkunde_ruimte/oud-nr508",
+      "dieren/dier-007",
+      "oud_53_kunst_en_cultuur/oud-nr1062"
+    ],
+    "operator": "÷",
+    "calculation": "1300000 ÷ 104 = 12500",
+    "op": "2026-12-19T18:34:54+00:00",
+    "status": "definitief"
+  },
+  {
     "sleutel": "puzzel:oud_22_sterrenkunde_ruimte/oud-q1439|÷|wereld_techniek/javelin-weight|nieuw_achter_de_schermen/nike-swoosh-fee",
     "vragen": [
       "oud_22_sterrenkunde_ruimte/oud-q1439",
@@ -647,18 +720,5 @@
     "calculation": "1863 − 1228 = 635",
     "op": "2026-12-18T22:37:05.931343+00:00",
     "status": "definitief"
-  },
-  {
-    "sleutel": "puzzel:dieren/dier-006|+|oud_22_sterrenkunde_ruimte/oud-nr1419|nieuw_eten_3/kers-recordgewicht",
-    "vragen": [
-      "dieren/dier-006",
-      "oud_22_sterrenkunde_ruimte/oud-nr1419",
-      "nieuw_eten_3/kers-recordgewicht"
-    ],
-    "operator": "+",
-    "calculation": "21 + 12 = 33",
-    "op": "2026-12-19T15:00:00+00:00",
-    "status": "definitief",
-    "opmerking": "Op verzoek van de eigenaar (19-12): vervangt 21 × 24 = 504."
   }
 ]

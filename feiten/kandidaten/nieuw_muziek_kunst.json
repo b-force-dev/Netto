@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "messiah-dagen",
-      "question_en": "How many days did Handel need to write Messiah?",
-      "question_nl": "Hoeveel dagen had Händel nodig om de Messiah te schrijven?",
+      "question_en": "How many days did it take to write Messiah, the work with the famous Hallelujah chorus?",
+      "question_nl": "Hoeveel dagen duurde het om de Messiah, met het beroemde Hallelujah, te schrijven?",
       "answer": 24,
       "unit": "dagen",
       "category": "Muziek",
@@ -51,8 +51,34 @@
             }
           },
           "op": "2026-12-18"
-        }
-      }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "Zonder handel zou ik doen hoeveek dagen duurde Messias misschien zelfs met stippellijn nah ifk",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zonder Händel weet je niet welke Messiah. Het Hallelujah kent iedereen: dat is het aanknopingspunt. Plus een stippellijn.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "Zonder handel zou ik doen hoeveek dagen duurde Messias misschien zelfs met stippellijn nah ifk",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "duidelijker"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen had Händel nodig om de Messiah te schrijven?",
+        "en": "How many days did Handel need to write Messiah?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "bach-kinderen",
@@ -71,7 +97,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Four of his twenty children ... Johann Sebastian and Maria Barbara had seven children ... Together they had 13 children",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "7 + 13 = 20 klopt met de bron. Bekende componist, redeneerbaar (twee huwelijken, 18e eeuw), mild wauw.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -101,7 +127,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -145,7 +182,7 @@
       "explanation_en": "On 8 December 2013 the band played ten songs in a small dome near the Carlini Base on King George Island, for about an hour.",
       "explanation_nl": "Op 8 december 2013 speelde de band tien nummers in een kleine koepel bij het Carlini-station op King George Island, een uur lang.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "was attended by 120 people, including members of nearby base's research teams and winners of a sweepstakes",
         "bron_geopend": true,
         "plezier": 4,
@@ -178,7 +215,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -261,7 +309,7 @@
       "explanation_en": "The show closed on 16 April 2023 and was, by over 3,500 performances, the longest-running show in Broadway history.",
       "explanation_nl": "De show sloot op 16 april 2023 en was, met ruim 3.500 voorstellingen verschil, de langstlopende show uit de Broadway-geschiedenis.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "By its closing date, the Broadway production had played 13,981 performances (exceeding its London counterpart by 62 performances).",
         "bron_geopend": true,
         "plezier": 3,
@@ -294,7 +342,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -398,7 +457,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -569,6 +639,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "Not sure",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: iedereen kent het schilderij, en het leuke is dat de restauratie veel langer duurde dan het schilderen zelf (een paar jaar).",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "Not sure",
+            "labels": []
+          }
         }
       }
     },
@@ -589,7 +677,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "\"Stille Nacht\" was first performed on Christmas Eve, 1818, at the Nikolauskirche",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 5,
         "opmerking": "1818 staat vast (24 december 1818, Oberndorf). Jaartal als anker, bekend lied dat veel mensen veel ouder schatten.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -619,7 +707,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -676,11 +775,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "KIJKD IS leuk maar hoe moeten mensen dat weten niet ech taanknopingpunst",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -775,7 +874,7 @@
       "explanation_en": "Iain Macmillan took the photo on 8 August 1969; McCartney later examined each of the six photographs with a magnifying glass.",
       "explanation_nl": "Iain Macmillan maakte de foto op 8 augustus 1969; McCartney bekeek later elk van de zes foto's met een vergrootglas.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "At 11:35 that morning, photographer Iain Macmillan was given ten minutes to take the photo",
         "bron_geopend": true,
         "plezier": 4,
@@ -808,7 +907,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -966,6 +1076,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "Ken ik niet",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend beeldje, en de meeste spelers hebben geen idee hoe groot het is: geen aanknopingspunt.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "Ken ik niet",
+            "labels": []
+          }
         }
       },
       "uitleg_of_foto": true

@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "westray-kortste-vlucht",
-      "question_en": "How many seconds did the fastest-ever flight on the world’s shortest scheduled route take?",
-      "question_nl": "Hoeveel seconden duurde de snelste vlucht ooit op de kortste lijnvluchtroute ter wereld?",
+      "question_en": "How many seconds did the world's shortest scheduled flight take at its fastest?",
+      "question_nl": "Hoeveel seconden duurde de kortste lijnvlucht ter wereld op zijn snelst?",
       "answer": 53,
       "unit": "seconden",
       "category": "Luchtvaart",
@@ -18,10 +18,10 @@
       "explanation_en": "The Loganair flight between the Orkney islands of Westray and Papa Westray is scheduled for under two minutes, and the fastest ever took just 53 seconds.",
       "explanation_nl": "De Loganair-vlucht tussen de Schotse eilanden Westray en Papa Westray staat voor minder dan twee minuten gepland; de snelste ooit duurde maar 53 seconden.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "The record for the fastest flight is 53 seconds.",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "53 seconden staat letterlijk in de bron (Wikipedia). Het record is de snelste vlucht op de kortste lijnroute; de oude zin kon ook de geplande 90 seconden bedoelen, dus nu duidelijker. Bekend verrassend weetje, je kunt redeneren.",
         "gekeurd_op": "2026-12-18",
         "oud": {
@@ -55,7 +55,36 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "Vet goeie vraag maar korter",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter gemaakt, zelfde antwoord.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "Vet goeie vraag maar korter",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel seconden duurde de snelste vlucht ooit op de kortste lijnvluchtroute ter wereld?",
+        "en": "How many seconds did the fastest-ever flight on the world’s shortest scheduled route take?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -72,7 +101,7 @@
       "explanation_en": "A German U-boat torpedoed the British ocean liner in 1915; a second explosion followed and she sank far faster than the Titanic, which took almost three hours.",
       "explanation_nl": "In 1915 torpedeerde een Duitse onderzeeër het Britse oceaanschip; na een tweede explosie zonk het veel sneller dan de Titanic, die er bijna drie uur over deed.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The damage caused her to sink in 18 minutes, killing 1,197 passengers and crew.",
         "bron_geopend": true,
         "plezier": 4,
@@ -105,7 +134,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -122,7 +162,7 @@
       "explanation_en": "The daredevil crashed on the landing, broke his pelvis and announced his retirement on the spot, although he did jump again later that year.",
       "explanation_nl": "De stuntman kwam hard neer bij de landing, brak zijn bekken en kondigde ter plekke zijn afscheid aan, maar sprong later dat jaar toch weer.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Knievel crashed while trying to land a jump over 13 redundant single-deck AEC Merlin buses",
         "bron_geopend": true,
         "plezier": 3,
@@ -155,7 +195,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -325,8 +376,8 @@
     },
     {
       "id": "grand-central-perrons",
-      "question_en": "How many platforms does New York’s Grand Central Terminal have?",
-      "question_nl": "Hoeveel perrons heeft het Grand Central Terminal in New York?",
+      "question_en": "How many platforms does the station with the most platforms in the world have?",
+      "question_nl": "Hoeveel perrons heeft het station met de meeste perrons ter wereld?",
       "answer": 44,
       "unit": "perrons",
       "category": "Treinen",
@@ -370,7 +421,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Misschien gwn van meeste aantal perrons heeft grootste station?",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed idee: als record is hij sterker. Grand Central heeft de meeste perrons ter wereld, dus het antwoord blijft 44.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Misschien gwn van meeste aantal perrons heeft grootste station?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "record"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel perrons heeft het Grand Central Terminal in New York?",
+        "en": "How many platforms does New York’s Grand Central Terminal have?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -387,7 +463,7 @@
       "explanation_en": "By 1914 a Model T needed only 93 minutes of production time instead of 12½ hours, and a finished car rolled off the line every three minutes.",
       "explanation_nl": "In 1914 kostte een Model T nog maar 93 minuten productietijd in plaats van 12,5 uur, en elke drie minuten rolde er een nieuwe auto van de band.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "reducing production time from 12½ hours before to 93 minutes by 1914",
         "bron_geopend": true,
         "plezier": 4,
@@ -424,8 +500,23 @@
             }
           },
           "op": "2026-12-18"
-        }
-      }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur",
+          "labels": [
+            "foto"
+          ]
+        },
+        "definitief": false
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "glenfinnan-viaduct-bogen",
@@ -474,6 +565,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Kkende het niet",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Bogen tellen van een brug die je hooguit één keer in een film zag: geen aanknopingspunt (zelfde regel als de gebouwdetails).",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Kkende het niet",
+            "labels": []
+          }
         }
       }
     },
@@ -526,12 +635,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: iet sanders formuleren missch?",
-          "op": "2026-12-18",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -544,7 +653,11 @@
           }
         },
         "aangepast_op": "2026-12-19T12:33:38Z",
-        "aanpassing": "'wereldrecord snelheid op water' wordt 'de snelste boot ooit'"
+        "aanpassing": "'wereldrecord snelheid op water' wordt 'de snelste boot ooit'",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe hard is het wereldrecord snelheid op water?",
@@ -632,11 +745,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: gwn langste file ooit zou ik zeggen",
-          "op": "2026-12-18",
-          "stap": "fix"
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -830,9 +943,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-19",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -940,7 +1053,7 @@
       "explanation_en": "In 1903 Horatio Nelson Jackson won a $50 bet by driving from San Francisco to New York with a mechanic and a dog named Bud, in 63 days and 12½ hours.",
       "explanation_nl": "In 1903 won Horatio Nelson Jackson een weddenschap van 50 dollar door met een monteur en de hond Bud van San Francisco naar New York te rijden, in 63 dagen en 12,5 uur.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "They arrived in New York City on July 26, 1903, 63 days, 12 hours, and 30 minutes after commencing their journey in San Francisco, in the first automobile to successfully transit the North American continent.",
         "bron_geopend": true,
         "plezier": 4,
@@ -973,7 +1086,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {

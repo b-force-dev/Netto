@@ -139,7 +139,7 @@
       "explanation_en": "Each outer column represents a US state from the year Lincoln died.",
       "explanation_nl": "Elke buitenzuil staat voor een Amerikaanse staat uit het jaar dat Lincoln stierf.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The 36 columns represent the states of the Union at the time of Lincoln's death; the 48 stone festoons above the columns represent the 48 states in 1922.",
         "bron_geopend": true,
         "plezier": 3,
@@ -172,7 +172,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -385,12 +396,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: is dit scheefste toren ofzo ik ken dit niet",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -403,7 +414,11 @@
           }
         },
         "aangepast_op": "2026-12-19T12:33:38Z",
-        "aanpassing": "vraag naar het record zelf, Capital Gate weg"
+        "aanpassing": "vraag naar het record zelf, Capital Gate weg",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe scheef werd de Capital Gate-toren in Abu Dhabi gebouwd?",
@@ -847,6 +862,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Kent iedereen dit?",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Geen record en veel spelers kennen de trap niet. Treden tellen van een gebouw is dezelfde soort vraag als de 28 gebouwdetails die je afkeurde.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Kent iedereen dit?",
+            "labels": []
+          }
         }
       }
     },
@@ -1001,7 +1034,7 @@
       "explanation_en": "The designers had to plan for 90,000 spectators sharing a single half-time break.",
       "explanation_nl": "De ontwerpers moesten rekening houden met 90.000 toeschouwers die tegelijk pauze hebben.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Wembley in Numbers 2,618 toilets 47 retail units 164 turnstiles",
         "bron_geopend": true,
         "plezier": 4,
@@ -1036,10 +1069,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "opzich grappig evraag maaar ik ken wemlbye stadion niet is er geen adnere",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -1054,7 +1087,11 @@
           }
         },
         "aangepast_op": "2026-12-19T12:33:38Z",
-        "aanpassing": "aantal plaatsen erbij als aanknopingspunt"
+        "aanpassing": "aantal plaatsen erbij als aanknopingspunt",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel toiletten heeft het Wembley-stadion?",

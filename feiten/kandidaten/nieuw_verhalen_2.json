@@ -18,7 +18,7 @@
       "explanation_en": "In 1930 Gandhi set out for the coast with 78 followers to make salt.",
       "explanation_nl": "Gandhi liep in 1930 met 78 medestanders naar de kust om zelf zout te winnen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On 12 March 1930, Gandhi and 78 satyagrahis, among whom were men belonging to almost every region, caste, creed, and religion of India, set out on foot for the coastal village of Dandi in Navsari district of Gujarat, 385 km from their starting point at Sabarmati Ashram.",
         "bron_geopend": true,
         "plezier": 4,
@@ -53,10 +53,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: waarr gaat dit over",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -69,6 +69,10 @@
             "opmerking": "🤔 twijfel: waarr gaat dit over",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -146,7 +150,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -163,7 +178,7 @@
       "explanation_en": "Of the 220 men due to escape through a tunnel called Harry, 76 made it out.",
       "explanation_nl": "Van de 220 mannen die door tunnel Harry wilden vluchten, haalden er 76 de andere kant.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "Ultimately used for the escape, it was discovered as the escape was in progress with only 76 of the planned 220 prisoners free.",
         "bron_geopend": true,
         "plezier": 3,
@@ -200,7 +215,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -217,7 +243,7 @@
       "explanation_en": "After the 1972 crash, two survivors crossed the mountains on foot to find help.",
       "explanation_nl": "Na de crash in 1972 trokken twee overlevenden zelf door de bergen om hulp te halen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "During the 72 days following the crash, the survivors suffered from extreme hardships, including sub-zero temperatures, exposure, starvation, and an avalanche, which led to the deaths of 13 more passengers.",
         "bron_geopend": true,
         "plezier": 4,
@@ -250,7 +276,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -267,7 +304,7 @@
       "explanation_en": "The Zond 5 tortoises lost 10 percent of their body weight but kept their appetite.",
       "explanation_nl": "De schildpadden van Zond 5 verloren 10 procent van hun gewicht maar behielden hun eetlust.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "The flying tortoises, identified as No. 22 and No. 37, had lost 10% of their body weight during the trip, but showed no loss of appetite.",
         "bron_geopend": true,
         "plezier": 4,
@@ -304,7 +341,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -348,7 +396,7 @@
       "explanation_en": "Larry Walters spent 45 minutes aloft under helium-filled weather balloons.",
       "explanation_nl": "Larry Walters zweefde 45 minuten aan weerballonnen vol helium.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "On July 2, 1982, Larry Walters (April 19, 1949 – October 6, 1993) made a 45-minute flight in a homemade aerostat made of an ordinary lawn chair and 42 helium-filled weather balloons.",
         "bron_geopend": true,
         "plezier": 5,
@@ -385,7 +433,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -656,7 +715,7 @@
       "explanation_en": "The Olympic programme stretched over more than half a year.",
       "explanation_nl": "Het programma van de Spelen strekte zich uit over meer dan een halfjaar.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "Lasting a total of 187 days (six months and four days), these were the longest games in modern Olympics history.",
         "bron_geopend": true,
         "plezier": 4,
@@ -691,10 +750,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "super leuk maar geen aankno",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -707,6 +766,10 @@
             "opmerking": "super leuk maar geen aankno",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -752,7 +815,7 @@
       "explanation_nl": "Na 143 dagen moest Fox zijn sponsorloop voor kankeronderzoek afbreken.",
       "uitleg_of_foto": true,
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "He was forced to end his run after 143 days and 5,373 kilometres (3,339 mi).",
         "bron_geopend": true,
         "plezier": 4,
@@ -789,13 +852,24 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "krakatau-knal",
-      "question_en": "How far from Krakatoa was the blast mistaken for cannon fire?",
-      "question_nl": "Hoe ver van de Krakatau hield men de knal voor kanonvuur?",
+      "question_en": "From how far away was the 1883 eruption of Krakatoa heard?",
+      "question_nl": "Van hoe ver weg hoorde men de uitbarsting van de Krakatau in 1883?",
       "answer": 4800,
       "unit": "kilometer",
       "category": "geschiedenis",
@@ -843,8 +917,34 @@
             }
           },
           "op": "2026-12-18"
-        }
-      }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Wat is ja idk wat is idee hiervan",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het idee: de knal was zo hard dat je hem nog 4800 km verderop hoorde. Dat is het hardste geluid ooit. Zin eenvoudiger, plus een stippellijn bij Krakatau.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Wat is ja idk wat is idee hiervan",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "duidelijker"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe ver van de Krakatau hield men de knal voor kanonvuur?",
+        "en": "How far from Krakatoa was the blast mistaken for cannon fire?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "luchtbrug-ethiopie",

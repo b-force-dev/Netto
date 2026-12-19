@@ -81,6 +81,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Ik zou hier record van maken en misschien ook vraag van de oppositie das toch in noorden allemaal?",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eens: veel plekken in het noorden hebben poolnacht, en de noordelijkste stad van de VS is willekeurig. Idee voor een nieuwe vraag: hoeveel dagen gaat de zon niet onder in de noordelijkste stad ter wereld.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Ik zou hier record van maken en misschien ook vraag van de oppositie das toch in noorden allemaal?",
+            "labels": []
+          }
         }
       }
     },
@@ -159,12 +177,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: misschien ander gebouw of opzich wel leu kmaar",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -175,6 +193,10 @@
             "opmerking": "🤔 twijfel: misschien ander gebouw of opzich wel leu kmaar",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -225,6 +247,24 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "Dit is beetje random beetje geluk kan je niet doen hoe hoog was grootste mosntergolf gemeten met ander antw",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eens dat 'de eerste' willekeurig is. Voor 'de hoogste golf ooit gemeten' bestaan meerdere getallen die elkaar tegenspreken. Beter weg.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "Dit is beetje random beetje geluk kan je niet doen hoe hoog was grootste mosntergolf gemeten met ander antw",
+            "labels": []
+          }
         }
       }
     },
@@ -308,8 +348,8 @@
     },
     {
       "id": "verkhoyansk-temperature-range",
-      "question_en": "How many degrees apart are the lowest and highest temperatures ever recorded in one place?",
-      "question_nl": "Hoeveel graden scheelt het tussen de laagste en hoogste temperatuur ooit op één plek gemeten?",
+      "question_en": "What is the largest temperature range ever recorded in one place?",
+      "question_nl": "Hoe groot is het grootste temperatuurverschil ooit op één plek gemeten?",
       "answer": 106,
       "unit": "graden Celsius",
       "category": "weer",
@@ -357,7 +397,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "Leuke vraag maar im zou korter formuleren",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Korter gemaakt, zelfde antwoord.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "Leuke vraag maar im zou korter formuleren",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "korter"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel graden scheelt het tussen de laagste en hoogste temperatuur ooit op één plek gemeten?",
+        "en": "How many degrees apart are the lowest and highest temperatures ever recorded in one place?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -374,7 +439,7 @@
       "explanation_en": "The Mexican volcano Parícutin appeared in 1943 in a farmer's field and erupted for nine years.",
       "explanation_nl": "De Mexicaanse vulkaan Parícutin verscheen in 1943 op het land van een boer en barstte negen jaar lang uit.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "By 1952, the eruption had left a 424-meter-high (1,391 ft) cone",
         "bron_geopend": true,
         "plezier": 4,
@@ -409,10 +474,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: beetje random like how",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -425,6 +490,10 @@
             "opmerking": "🤔 twijfel: beetje random like how",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -501,13 +570,24 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
       "id": "silver-lake-snowfall",
-      "question_en": "How many centimetres of snow fell in the American 24-hour snowfall record?",
-      "question_nl": "Hoeveel centimeter sneeuw viel er in het Amerikaanse record voor 24 uur?",
+      "question_en": "What is the most snow ever to fall within 24 hours in the United States?",
+      "question_nl": "Hoeveel sneeuw viel er in de VS ooit het meest binnen 24 uur?",
       "answer": 193,
       "unit": "centimeter",
       "category": "weer",
@@ -551,7 +631,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Geen duplicaat anders wel goed",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Geen dubbele: de andere sneeuwvraag gaat over een heel jaar (31 meter), deze over één dag. Zin wel duidelijker.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Geen duplicaat anders wel goed",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "duidelijker"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel centimeter sneeuw viel er in het Amerikaanse record voor 24 uur?",
+        "en": "How many centimetres of snow fell in the American 24-hour snowfall record?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -634,8 +739,8 @@
     },
     {
       "id": "four-leaf-clover-frequency",
-      "question_en": "How many ordinary three-leaf clovers are there for every four-leaf clover?",
-      "question_nl": "Op hoeveel gewone klavers met drie blaadjes groeit één klavertje vier?",
+      "question_en": "On average, how many three-leaf clovers are there for every four-leaf clover?",
+      "question_nl": "Op hoeveel klavertjes drie vind je gemiddeld één klavertje vier?",
       "answer": 5076,
       "unit": "klavers",
       "category": "planten",
@@ -679,7 +784,32 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: Ik snap hem maar is niet heel duideliji",
+          "op": "2026-12-19",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Zin duidelijker gemaakt, zelfde getal uit de bron.",
+          "op": "2026-12-19T22:09:58Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: Ik snap hem maar is niet heel duideliji",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-19T22:09:58Z",
+        "aanpassing": "duidelijker"
+      },
+      "vorige_vraag": {
+        "nl": "Op hoeveel gewone klavers met drie blaadjes groeit één klavertje vier?",
+        "en": "How many ordinary three-leaf clovers are there for every four-leaf clover?",
+        "herschreven_op": "2026-12-19T22:09:58Z"
       }
     },
     {
@@ -800,7 +930,7 @@
       "explanation_en": "It rained that much in about four days in Nederland, a town in Texas.",
       "explanation_nl": "Dat viel in ongeveer vier dagen in Nederland, een plaatsje in Texas.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "afgekeurd",
         "brongetal": "With peak accumulations of 60.58 in (1,539 mm) in Nederland, Texas, Harvey was the wettest tropical cyclone on record in the United States.",
         "bron_geopend": true,
         "plezier": 4,
@@ -839,10 +969,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -855,6 +985,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
         }
       }
     },

@@ -21,7 +21,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Ebenezer Place, in Wick, Caithness, Scotland, is credited by the Guinness Book of Records as being the world's shortest street at 2.06 m (6 ft 9 in).",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "2,06 meter staat letterlijk op de pagina. Iedereen verwacht een steegje van tientallen meter; ruim twee meter is een echte wauw.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -51,7 +51,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -103,12 +114,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "maar ja wat doe je als smalrste straat im not sure",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -119,6 +130,10 @@
             "opmerking": "maar ja wat doe je als smalrste straat im not sure",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       },
       "uitleg_of_foto": true
@@ -194,7 +209,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Minuit is credited with purchasing the island of Manhattan from Native Americans in exchange for traded goods valued at 60 guilders.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "60 gulden staat letterlijk in de bron (brief van Schagen, 1626). Beroemd verhaal met het bekende '24 dollar' als anker; het getal verrast. Geen dubbel in de bank gevonden.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -224,7 +239,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -268,7 +294,7 @@
       "explanation_en": "In 1759 Arthur Guinness signed a lease of 9,000 years at 45 pounds a year; the lease is no longer in effect because the brewery has since been bought.",
       "explanation_nl": "In 1759 tekende Arthur Guinness een huurcontract van 9.000 jaar voor 45 pond per jaar; het contract is niet meer van kracht omdat de brouwerij inmiddels is gekocht.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "On 31 December, he signed a 9,000-year lease at £45 per annum for the unused brewery.",
         "bron_geopend": true,
         "plezier": 4,
@@ -301,7 +327,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -359,10 +396,10 @@
         "eigenaar": {
           "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-18",
-          "stap": "herkeur"
+          "op": "2026-12-19",
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -382,7 +419,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "The service stairway for the Niesenbahn funicular is listed by Guinness Book of Records as the longest stairway, with 11,674 steps and a height of 1,669 m (5,476 ft).",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "11.674 treden staat letterlijk in de bron (Guinness). 'De langste trap ter wereld' geeft houvast en het getal is een wauw. Foto helpt.",
         "gekeurd_op": "2026-12-18",
         "spelers": {
@@ -412,7 +449,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       },
       "uitleg_of_foto": true
     },
@@ -560,9 +608,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -639,7 +687,18 @@
             }
           },
           "op": "2026-12-18"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-19",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -752,8 +811,8 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "not sure",
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
           "op": "2026-12-19",
           "stap": "fix"
         },
@@ -761,13 +820,17 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Houden: het vraagt naar het record zelf, en je kent de breedte van een gewone straat of snelweg.",
-          "op": "2026-12-19T12:33:38Z",
+          "tekst": "Houden: het is het record zelf, en je weet hoe breed een gewone snelweg is (zo'n 30 meter). Dan kun je 110 goed begrenzen.",
+          "op": "2026-12-19T22:09:58Z",
           "voor": {
-            "oordeel": "opmerking",
-            "opmerking": "not sure",
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
