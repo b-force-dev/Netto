@@ -8,7 +8,10 @@ Standaard vallen × 1, ÷ 1 en sommen met drie getallen onder 20 af. Bij optelle
 aftrekken is het kleinste getal minstens 10% van het grootste. De drie categorieën
 verschillen en de vragen delen geen belangrijk Engels woord van minstens vijf letters.
 Er mag hoogstens één jaartal (1000–2100) en één begrip of foto in zitten.
-Verouderende vragen vallen af. Minstens één vraag heeft goed of fantastisch van de
+Verouderende vragen vallen af, en vragen met "alleen NL" ook: het spel is eerst
+Engels (eigenaar, 19-12-2026; regel `engels` in `tools/puzzel_kandidaten.py`).
+Geen twee vragen van hetzelfde soort in één puzzel, zoals twee dieren of twee keer
+fruit wegen. Minstens één vraag heeft goed of fantastisch van de
 eigenaar of gemiddeld minstens 3,5 van spelers. Je kunt elke regel uitzetten.
 
 Dezelfde drie vragen staan op één kaart. A + B = C, C − A = B en C − B = A zijn
