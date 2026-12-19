@@ -1,123 +1,42 @@
 {
- "op": "2026-12-18",
- "uitleg": "Puzzels die Claude voordraagt. De eigenaar beslist in de Vragenbank (Puzzels → 🤖 Claude stelt voor).",
- "puzzels": [
-  {
-   "sleutel": "puzzel:planten/victoria_leaf|÷|geschiedenis_reizen/montgolfier-flight-minutes|nieuw_gewone_dingen/kangoeroe-sprong",
-   "som": "300 ÷ 25 = 12",
-   "vervangt": "puzzel:planten/victoria_leaf|÷|geschiedenis_reizen/montgolfier-flight-minutes|oud_30_biologie_gezondheid/oud-nr120",
-   "waarom": "Ribben kwamen twee keer voor (24 ribben en 12 paar ribben). Hier springt de rode reuzenkangoeroe 12 meter in plaats van de ribparen."
-  },
-  {
-   "sleutel": "puzzel:dieren/dier-002|+|planten/coco_de_mer_seed|oud_28_muziek/oud-nr398",
-   "som": "63 + 25 = 88",
-   "waarom": "88 pianotoetsen is het bekende anker; hond drachtig en het zwaarste zaad zijn schattingen."
-  },
-  {
-   "sleutel": "puzzel:kunst_geld/mona-lisa-height|+|nieuw_plekken_voorwerpen/liberty-index-finger|oud_25_vervoer/oud-nr97",
-   "som": "77 + 244 = 321",
-   "waarom": "Mona Lisa + vinger van het Vrijheidsbeeld = metrostations van Parijs. Mooie verhouding."
-  },
-  {
-   "sleutel": "puzzel:oud_08_gebouwen_en_infrastructuur/oud-nr18|+|oud_33_records_en_vergelijkingen/oud-nr71|wereld_techniek/titanic-people",
-   "som": "775 + 1432 = 2207",
-   "waarom": "Buckingham Palace + de zwaarste pompoen = iedereen aan boord van de Titanic. Een klassieker."
-  },
-  {
-   "sleutel": "puzzel:dieren/dier-021|+|natuur_wetenschap/peregrine_speed|huis_spullen/hs-011",
-   "som": "110 + 389 = 499",
-   "waarom": "Slechtvalk en de eerste iPhone zijn goed te schatten; de oudste walvis volgt dan vanzelf."
-  },
-  {
-   "sleutel": "puzzel:aardrijkskunde_wereld/dode-zee-diepte|−|oud_08_gebouwen_en_infrastructuur/oud-nr792|oud_22_sterrenkunde_ruimte/oud-nr511",
-   "som": "304 − 139 = 165",
-   "waarom": "Dode Zee, de piramide van Gizeh en een jaar op Neptunus. Mooi uitgebalanceerd."
-  },
-  {
-   "sleutel": "puzzel:natuur_wetenschap/hubble_altitude|−|nieuw_gewone_dingen/ijsbolletjes-hoorntje|oud_04_geografie/oud-nr936",
-   "som": "480 − 132 = 348",
-   "waarom": "Hubble, Uluru en een toren ijsbolletjes."
-  },
-  {
-   "sleutel": "puzzel:oud_33_records_en_vergelijkingen/oud-nr449|+|oud_53_kunst_en_cultuur/oud-nr345|wereld_techniek/louvre-panes",
-   "som": "156 + 517 = 673",
-   "waarom": "De zwaarste hond + Michelangelo's David = de glazen piramide van het Louvre."
-  },
-  {
-   "sleutel": "puzzel:bouwwerken/notre-dame-tower-steps|−|dieren/dier-007|oud_50_landbouw_en_industrie/oud-nr357",
-   "som": "387 − 104 = 283",
-   "waarom": "De cheeta (104) als houvast, Notre-Dame en een drachtige koe."
-  },
-  {
-   "sleutel": "puzzel:boeken_taal/sms-tekens|+|oud_12_geschiedenis/oud-N35|dieren/dier-005",
-   "som": "160 + 155 = 315",
-   "waarom": "Een sms van 160 tekens is het anker; de Berlijnse Muur en een keizerspinguïn."
-  },
-  {
-   "sleutel": "puzzel:aardrijkskunde_wereld/petronas-skybridge|−|lichaam/lic-007|oud_51_milieu_en_duurzaamheid/oud-nr52",
-   "som": "170 − 99 = 71",
-   "waarom": "71% oceaan kennen veel mensen; de loopbrug van de Petronas Towers en de tong zijn verrassend."
-  },
-  {
-   "sleutel": "puzzel:computers_games/pokemon-eerste-spellen|−|oud_51_milieu_en_duurzaamheid/oud-nr53|schepen_zeevaart/canal-panama-length-82km",
-   "som": "151 − 69 = 82",
-   "waarom": "151 Pokémon als anker voor gamers, ijs op aarde en het Panamakanaal."
-  },
-  {
-   "sleutel": "puzzel:dieren/dier-006|×|ruimtevaart/ruimte-astronauten-maan|aardrijkskunde_wereld/sydney-harbour-bridge-boog",
-   "som": "21 × 24 = 504",
-   "waarom": "Kippenei, de 24 maanreizigers als anker, en de boog van de Sydney Harbour Bridge."
-  },
-  {
-   "sleutel": "puzzel:cultuur/harry-potter-first-print-run|×|dieren/dier-017|nieuw_dieren_eten/giant-anteater-daily-insects",
-   "som": "500 × 70 = 35000",
-   "waarom": "Eerste oplage van Harry Potter × een rennende struisvogel = wat een miereneter op één dag eet."
-  },
-  {
-   "sleutel": "puzzel:lichaam/lic-006|×|nieuw_verhalen/miura-everest-age-heart-surgery|wereld_techniek/an225-mtow",
-   "som": "8 × 80 = 640",
-   "waarom": "Spieren in je tong × de oudste Everest-beklimmer = het zwaarste vliegtuig ooit."
-  },
-  {
-   "sleutel": "puzzel:dagelijks_leven/gregorian-skipped-days|×|dieren/dier-020|wereld_techniek/ingenuity-mass-g",
-   "som": "10 × 180 = 1800",
-   "waarom": "Overgeslagen kalenderdagen × het hart van een blauwe vinvis = de Mars-helikopter in gram."
-  },
-  {
-   "sleutel": "puzzel:dagelijks_leven/gbp2-weight|×|oud_35_spellen_en_speelgoed/oud-nr489|nieuw_plekken_voorwerpen/alcatraz-prison-capacity",
-   "som": "12 × 28 = 336",
-   "waarom": "Een munt van 2 pond × de straten in Monopoly = de gevangenen van Alcatraz."
-  },
-  {
-   "sleutel": "puzzel:olympische_spelen_wk/wk-sukur-seconden|+|oud_12_geschiedenis/oud-nr1004|dieren_2/kat-creme-puff-leeftijd",
-   "som": "11 + 27 = 38",
-   "waarom": "Snelste WK-goal + de jaren van Mandela in de cel = de oudste kat ooit."
-  },
-  {
-   "sleutel": "puzzel:dieren_2/giraf-tong|+|oud_25_vervoer/oud-nr574|aardrijkskunde_europa/venetie-eilanden",
-   "som": "45 + 73 = 118",
-   "waarom": "Giraffentong + de lengte van een A380 = de eilanden van Venetië."
-  },
-  {
-   "sleutel": "puzzel:nieuw_sport_natuur/deepest-tree-roots|+|oud_33_records_en_vergelijkingen/oud-nr445|oud_22_sterrenkunde_ruimte/oud-nr80",
-   "som": "120 + 123 = 243",
-   "waarom": "Diepste boomwortels + de langste huiskat = één draai van Venus in dagen."
-  },
-  {
-   "sleutel": "puzzel:mensenrecords/breath-2025|−|natuur_wetenschap/great_white|nieuw_dieren_eten/dung-beetle-strength",
-   "som": "1743 − 602 = 1141",
-   "waarom": "Adem inhouden in seconden − de grootste witte haai = hoe vaak een mestkever zijn gewicht trekt."
-  },
-  {
-   "sleutel": "puzzel:natuur_wetenschap/whale_shark|+|oud_49_filosofie_psychologie_en_relig/oud-nr757|nieuw_sport_natuur/snowfall-twelve-months",
-   "som": "19 + 12 = 31",
-   "waarom": "Walvishaai + de twaalf apostelen (anker) = het sneeuwrecord in één jaar."
-  },
-  {
-   "sleutel": "puzzel:dieren_2/blauwe-vinvis-duikduur|+|oud_26_vervoer/oud-nr99|ruimtevaart/ruimte-sputnik-diameter",
-   "som": "36 + 22 = 58",
-   "vervangt": "puzzel:lichaam/lic-001|+|oud_26_vervoer/oud-nr99|dieren_2/blauwe-vinvis-duikduur",
-   "waarom": "De testspelers vonden '% botten + A380-wielen = vinvisduik' de saaiste (3/5). Nu: vinvisduik + A380-wielen = de breedte van Spoetnik 1."
-  }
- ]
+  "op": "2026-12-18",
+  "uitleg": "Puzzels die Claude voordraagt. De eigenaar beslist in de Vragenbank (Puzzels → 🤖 Claude stelt voor).",
+  "puzzels": [
+    {
+      "sleutel": "puzzel:bouwwerken/notre-dame-tower-steps|−|oud_21_sterrenkunde_ruimte/oud-nr1435|oud_50_landbouw_en_industrie/oud-nr357",
+      "som": "387 − 104 = 283",
+      "vervangt": "puzzel:bouwwerken/notre-dame-tower-steps|−|dieren/dier-007|oud_50_landbouw_en_industrie/oud-nr357",
+      "waarom": "Twee dieren in één puzzel (cheeta en koe). Nu: de 104 satellieten die India met één raket lanceerde in plaats van de cheeta."
+    },
+    {
+      "sleutel": "puzzel:cultuur/harry-potter-first-print-run|×|oud_14_geschiedenis/oud-nr318|nieuw_dieren_eten/giant-anteater-daily-insects",
+      "som": "500 × 70 = 35000",
+      "vervangt": "puzzel:cultuur/harry-potter-first-print-run|×|dieren/dier-017|nieuw_dieren_eten/giant-anteater-daily-insects",
+      "waarom": "Twee dieren in één puzzel (struisvogel en miereneter). Nu: 70 jaar Elizabeth II in plaats van de struisvogel."
+    },
+    {
+      "sleutel": "puzzel:boeken_taal/bijbel-hoofdstukken|÷|geschiedenis_reizen/brasilia-build-months|oud_33_records_en_vergelijkingen/oud-nr447",
+      "som": "1189 ÷ 41 = 29",
+      "vervangt": "puzzel:dagelijks_leven/dime-reeds|−|dieren/dier-011|oud_33_records_en_vergelijkingen/oud-nr447",
+      "waarom": "Twee dieren in één puzzel (gaffelbok en oudste hond). Nu: hoofdstukken van de Bijbel ÷ bouwtijd van Brasília = de oudste hond."
+    },
+    {
+      "sleutel": "puzzel:aardrijkskunde_wereld/tafelberg-hoogte|−|dieren/dier-021|nieuw_lichaam_2/sneezing-fit-days",
+      "som": "1086 − 110 = 976",
+      "vervangt": "puzzel:dieren/dier-021|+|natuur_wetenschap/peregrine_speed|huis_spullen/hs-011",
+      "waarom": "Twee dieren in één puzzel (vinvis en slechtvalk). Nu: Tafelberg − de oudste vinvis = de langste niesbui."
+    },
+    {
+      "sleutel": "puzzel:nieuw_dieren_eten/dung-beetle-strength|+|nieuw_sport_natuur/alaska-tsunami-runup|oud_08_gebouwen_en_infrastructuur/oud-nr820",
+      "som": "1141 + 524 = 1665",
+      "vervangt": "puzzel:mensenrecords/breath-2025|−|natuur_wetenschap/great_white|nieuw_dieren_eten/dung-beetle-strength",
+      "waarom": "Twee dieren in één puzzel (witte haai en mestkever). Nu: mestkever + hoogste tsunami = de treden van de Eiffeltoren."
+    },
+    {
+      "sleutel": "puzzel:nieuw_dieren_3/goudvis-kermis|+|oud_12_geschiedenis/oud-nr1000|nieuw_gewone_dingen/watermeloen-gewicht",
+      "som": "43 + 116 = 159",
+      "vervangt": "puzzel:eten_drinken_2/heaviest-strawberry-2021|−|nieuw_gewone_dingen/watermeloen-gewicht|oud_10_gebouwen_en_infrastructuur/oud-nr27",
+      "waarom": "Twee keer fruit wegen in één puzzel (aardbei en watermeloen). Nu: oudste goudvis + de Honderdjarige Oorlog = de zwaarste watermeloen."
+    }
+  ]
 }
