@@ -443,8 +443,8 @@
     },
     {
       "id": "gutenbergbijbel-regels",
-      "question_en": "How many lines are on a page of the Gutenberg Bible?",
-      "question_nl": "Hoeveel regels staan er op een pagina van de Gutenbergbijbel?",
+      "question_en": "How many lines are on one page of the Gutenberg Bible?",
+      "question_nl": "Hoeveel regels staan er op één pagina van de Gutenbergbijbel?",
       "answer": 42,
       "unit": "regels",
       "category": "Drukwerk",
@@ -485,8 +485,8 @@
             ]
           }
         },
-        "aangepast_op": "2026-12-16T16:50:17Z",
-        "aanpassing": "'elke pagina' klopte niet helemaal",
+        "aangepast_op": "2026-12-19",
+        "aanpassing": "Op verzoek van de eigenaar: \"een pagina\" werd \"één pagina\".",
         "speler": {
           "a": 2,
           "b": 2,
@@ -520,13 +520,22 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "eerdere_aanpassing": {
+          "aanpassing": "'elke pagina' klopte niet helemaal",
+          "aangepast_op": "2026-12-16T16:50:17Z"
         }
       },
       "uitleg_of_foto": true,
       "vorige_vraag": {
-        "nl": "Hoeveel regels had elke pagina van de Gutenbergbijbel?",
-        "en": "How many lines did every page of the Gutenberg Bible have?",
-        "herschreven_op": "2026-12-16T16:50:17Z"
+        "nl": "Hoeveel regels staan er op een pagina van de Gutenbergbijbel?",
+        "en": "How many lines are on a page of the Gutenberg Bible?",
+        "herschreven_op": "2026-12-19",
+        "eerder": {
+          "nl": "Hoeveel regels had elke pagina van de Gutenbergbijbel?",
+          "en": "How many lines did every page of the Gutenberg Bible have?",
+          "herschreven_op": "2026-12-16T16:50:17Z"
+        }
       }
     },
     {

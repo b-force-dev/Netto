@@ -52,6 +52,28 @@ SOORTEN = {
 }
 
 
+# Eenheid naast het invoervak: (Nederlands, Engels). Alleen maten waarbij de
+# schaal ertoe doet; bij telvragen ("hoeveel treden") leest het spel de
+# eenheid zelf uit de vraagzin.
+EENHEDEN = {
+    "meter": ("m", "m"), "centimeter": ("cm", "cm"), "millimeter": ("mm", "mm"),
+    "kilometer": ("km", "km"), "gram": ("g", "g"), "kilogram": ("kg", "kg"),
+    "ton": ("ton", "tonnes"), "liter": ("liter", "litres"), "kubieke meter": ("m³", "m³"),
+    "kilometer per uur": ("km/u", "km/h"), "procent": ("%", "%"),
+    "seconden": ("sec", "sec"), "minuten": ("min", "min"), "uur": ("uur", "hours"),
+    "dagen": ("dagen", "days"), "jaar": ("jaar", "years"), "dollar": ("dollar", "dollars"),
+    "slagen per minuut": ("slagen/min", "beats/min"), "keer eigen gewicht": ("keer", "times"),
+    "miljard zenuwcellen": ("miljard", "billion"),
+}
+
+
+def eenheid_voor(q: dict):
+    """(nl, en) of None. Een jaartal krijgt geen eenheid."""
+    if re.match(r"\s*in welk jaar", q["question_nl"], re.I):
+        return None
+    return EENHEDEN.get((q.get("unit") or "").strip().lower())
+
+
 def laad_vragen() -> dict:
     vragen = {}
     for pad in sorted((ROOT / "feiten" / "kandidaten").glob("*.json")):
@@ -131,6 +153,9 @@ def main() -> int:
             review[en] = {"id": rij["vragen"][i - 1], "original": q["question_nl"],
                           "bron": q.get("source_url") or "", "uitleg": q.get("explanation_nl") or "",
                           "uitleg_en": q.get("explanation_en") or ""}
+            eenheid = eenheid_voor(q)
+            if eenheid:
+                review[en]["unit"], review[en]["unit_nl"] = eenheid[1], eenheid[0]
         for onderwerp, n in dubbel.items():
             if n > 1:
                 print(f"LET OP: {rij['calculation']} heeft {n}x '{onderwerp}' in één puzzel")

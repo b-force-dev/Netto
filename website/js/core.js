@@ -1922,7 +1922,8 @@
   // Engelse zin ontleden; lukt dat niet, dan het Nederlandse label vertalen.
   function eenheidUit(vraag) {
     const reviewed = REBUILT_DATA.daily_review?.[vraag] || REBUILT_DATA.library_review?.[vraag] || REBUILT_DATA.connection_review?.[vraag];
-    if (reviewed?.unit) return reviewed.unit;
+    // unit is Engels; unit_nl (indien aanwezig) is de Nederlandse eenheid.
+    if (reviewed?.unit) return window.NettoI18n?.language === 'en' ? reviewed.unit : (reviewed.unit_nl || reviewed.unit);
     const nederlands = nederlandseEenheid(vraag);
     if (window.NettoI18n?.language !== 'en') return nederlands;
     const tekst = String(vraag || '');
