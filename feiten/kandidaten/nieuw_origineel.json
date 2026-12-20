@@ -16,7 +16,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Bolt completed the 100m race in 41 strides, starting with smaller steps and covering an average of 2.44 metres with each one.",
       "explanation_en": "Bolt started his world-record sprint in Berlin with short steps and averaged 2.44 metres per stride.",
-      "explanation_nl": "Bij zijn wereldrecord in Berlijn begon Bolt met korte passen en kwam hij gemiddeld 2,44 meter per pas vooruit."
+      "explanation_nl": "Bij zijn wereldrecord in Berlijn begon Bolt met korte passen en kwam hij gemiddeld 2,44 meter per pas vooruit.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Bolt completed the 100m race in 41 strides, starting with smaller steps and covering an average of 2.44 metres with each one.",
+        "plezier": 5,
+        "opmerking": "Codex-proef 20-12; eigenaar vond hem in de chat leuk.",
+        "gekeurd_op": "2026-12-20"
+      }
     },
     {
       "id": "steentje-stuiteren",
@@ -30,7 +38,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most consecutive skips of a stone on water is 88 and was achieved by Kurt Steiner (USA).",
       "explanation_en": "Kurt Steiner collected and sorted more than ten thousand stones in search of the perfect flat one.",
-      "explanation_nl": "Kurt Steiner verzamelde meer dan tienduizend stenen en sorteerde ze om de perfecte platte steen te vinden."
+      "explanation_nl": "Kurt Steiner verzamelde meer dan tienduizend stenen en sorteerde ze om de perfecte platte steen te vinden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most consecutive skips of a stone on water is 88 and was achieved by Kurt Steiner (USA).",
+        "plezier": 5,
+        "opmerking": "Codex-proef 20-12; eigenaar vond hem in de chat leuk.",
+        "gekeurd_op": "2026-12-20"
+      }
     },
     {
       "id": "papegaai-blikjes",
@@ -44,7 +60,14 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most canned drinks opened by a parrot in one minute is 35.",
       "explanation_en": "Zac the macaw rode on his owner’s hand along a row of soda cans, opening them with his beak.",
-      "explanation_nl": "Ara Zac trok de blikjes met zijn snavel open terwijl zijn baasje hem op de hand langs de rij droeg."
+      "explanation_nl": "Ara Zac trok de blikjes met zijn snavel open terwijl zijn baasje hem op de hand langs de rij droeg.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most canned drinks opened by a parrot in one minute is 35.",
+        "opmerking": "Eigenaar (20-12, in de chat): afkeuren, willekeurig maakrecord.",
+        "gekeurd_op": "2026-12-20"
+      }
     },
     {
       "id": "oscars-afvalcontainer",
@@ -58,7 +81,14 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "But a few days before the Academy Awards ceremonies, 52 of the Oscars were found near a dumpster behind a strip mall in Koreatown.",
       "explanation_en": "The statuettes turned up behind a shopping centre in Los Angeles just days before the 2000 Oscars.",
-      "explanation_nl": "Een paar dagen voor de Oscaruitreiking van 2000 doken de beeldjes op achter een winkelcentrum in Los Angeles."
+      "explanation_nl": "Een paar dagen voor de Oscaruitreiking van 2000 doken de beeldjes op achter een winkelcentrum in Los Angeles.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "brongetal": "But a few days before the Academy Awards ceremonies, 52 of the Oscars were found near a dumpster behind a strip mall in Koreatown.",
+        "opmerking": "Eigenaar (20-12, in de chat): afkeuren, antwoord is 'bijna allemaal', de verrassing zit niet in het getal.",
+        "gekeurd_op": "2026-12-20"
+      }
     },
     {
       "id": "wekker-ochtend",
@@ -72,12 +102,19 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Levi Hutchins of Concord invented the first alarm clock in 1787. It only rang at 4 a.m., the time he got up.",
       "explanation_en": "In 1787 Levi Hutchins built a clock that rang only at his usual wake-up time of four in the morning.",
-      "explanation_nl": "Levi Hutchins bouwde in 1787 een wekker die alleen om vier uur ’s ochtends afging, zijn vaste opstaantijd."
+      "explanation_nl": "Levi Hutchins bouwde in 1787 een wekker die alleen om vier uur ’s ochtends afging, zijn vaste opstaantijd.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Levi Hutchins of Concord invented the first alarm clock in 1787. It only rang at 4 a.m., the time he got up.",
+        "opmerking": "Eigenaar (20-12, in de chat): afkeuren, het kan elk uur zijn (1 tot 24), niets om te schatten.",
+        "gekeurd_op": "2026-12-20"
+      }
     },
     {
       "id": "youtube-olifanten",
-      "question_en": "How long was YouTube’s first video, filmed at a zoo?",
-      "question_nl": "Hoe lang duurt de eerste YouTube-video, gefilmd in een dierentuin?",
+      "question_en": "How long is the first YouTube video ever?",
+      "question_nl": "Hoe lang duurt de eerste YouTube-video ooit?",
       "answer": 19,
       "unit": "seconden",
       "category": "techniek",
@@ -86,12 +123,26 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Captured at California's San Diego Zoo, the clip is a 19-second description of what exactly makes elephants so cool.",
       "explanation_en": "In Me at the Zoo, a visitor to San Diego Zoo explains what makes elephants so cool.",
-      "explanation_nl": "In Me at the Zoo vertelt een bezoeker van de dierentuin in San Diego wat hij zo leuk vindt aan olifanten."
+      "explanation_nl": "In Me at the Zoo vertelt een bezoeker van de dierentuin in San Diego wat hij zo leuk vindt aan olifanten.",
+      "vorige_vraag": {
+        "nl": "Hoe lang duurt de eerste YouTube-video, gefilmd in een dierentuin?",
+        "en": "How long was YouTube’s first video, filmed at a zoo?",
+        "herschreven_op": "2026-12-20T09:20:00Z",
+        "op_verzoek_eigenaar": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Captured at California's San Diego Zoo, the clip is a 19-second description of what exactly makes elephants so cool.",
+        "plezier": 4,
+        "opmerking": "Codex-proef 20-12; eigenaar vond hem in de chat leuk.",
+        "gekeurd_op": "2026-12-20"
+      }
     },
     {
       "id": "olietank-echo",
-      "question_en": "How long was the longest echo in an oil tank?",
-      "question_nl": "Hoe lang duurde de langste echo ooit in een olietank?",
+      "question_en": "How long was the longest echo ever in a man-made structure?",
+      "question_nl": "Hoe lang duurde de langste echo ooit in een bouwwerk?",
       "answer": 75,
       "unit": "seconden",
       "category": "wetenschap",
@@ -100,7 +151,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "In Professor Cox’s measurements, the reverberations lasted for a staggering total of 75 seconds, far and away exceeding the previous record of 15 seconds.",
       "explanation_en": "Sound lingered in a drained Scottish oil tank for five times as long as the previous record.",
-      "explanation_nl": "In een leeggepompte Schotse olietank galmde het geluid vijf keer zo lang na als bij het vorige record."
+      "explanation_nl": "In een leeggepompte Schotse olietank galmde het geluid vijf keer zo lang na als bij het vorige record.",
+      "vorige_vraag": {
+        "nl": "Hoe lang duurde de langste echo ooit in een olietank?",
+        "en": "How long was the longest echo in an oil tank?",
+        "herschreven_op": "2026-12-20T09:20:00Z",
+        "op_verzoek_eigenaar": true
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "In Professor Cox’s measurements, the reverberations lasted for a staggering total of 75 seconds, far and away exceeding the previous record of 15 seconds.",
+        "plezier": 4,
+        "opmerking": "Codex-proef 20-12; eigenaar vond hem in de chat leuk.",
+        "gekeurd_op": "2026-12-20"
+      }
     },
     {
       "id": "braille-scholier",
@@ -114,7 +179,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Louis Braille, a 15-year-old student at the Paris school for the blind, developed the braille system in 1824.",
       "explanation_en": "Louis Braille devised his dot system at a Paris school for blind students and later added musical notation.",
-      "explanation_nl": "Louis Braille bedacht zijn puntenschrift op een Parijse blindenschool en voegde er later muzieknoten aan toe."
+      "explanation_nl": "Louis Braille bedacht zijn puntenschrift op een Parijse blindenschool en voegde er later muzieknoten aan toe.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Louis Braille, a 15-year-old student at the Paris school for the blind, developed the braille system in 1824.",
+        "plezier": 3,
+        "opmerking": "Codex-proef 20-12; eigenaar vond hem in de chat matig maar oké.",
+        "gekeurd_op": "2026-12-20"
+      }
     },
     {
       "id": "sokken-sorteren",
@@ -128,12 +201,19 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most socks sorted in one minute is 31 pairs, achieved by Silvio Sabba (Italy), in Rodano, Italy, on 23 September 2016.",
       "explanation_en": "Italy’s Silvio Sabba beat his own world record by a single pair of socks.",
-      "explanation_nl": "De Italiaan Silvio Sabba verbeterde zijn eigen wereldrecord met precies één paar sokken."
+      "explanation_nl": "De Italiaan Silvio Sabba verbeterde zijn eigen wereldrecord met precies één paar sokken.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most socks sorted in one minute is 31 pairs, achieved by Silvio Sabba (Italy), in Rodano, Italy, on 23 September 2016.",
+        "opmerking": "Eigenaar (20-12, in de chat): afkeuren, willekeurig maakrecord.",
+        "gekeurd_op": "2026-12-20"
+      }
     },
     {
       "id": "psycho-douche",
-      "question_en": "How long did Hitchcock spend filming the Psycho shower scene?",
-      "question_nl": "Hoe lang duurden de opnamen van Hitchcocks douchescène in Psycho?",
+      "question_en": "How many days did Hitchcock spend filming Psycho’s famous shower scene?",
+      "question_nl": "Hoeveel dagen filmde Hitchcock aan de beroemde douchescène in Psycho?",
       "answer": 7,
       "unit": "dagen",
       "category": "film",
@@ -142,7 +222,22 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "It took us seven days to shoot that scene, and there were seventy camera setups for forty-five seconds of footage.",
       "explanation_en": "Hitchcock recalled using seventy camera setups for just 45 seconds of footage.",
-      "explanation_nl": "Hitchcock vertelde dat hij de camera zeventig keer liet opstellen voor maar 45 seconden film."
+      "explanation_nl": "Hitchcock vertelde dat hij de camera zeventig keer liet opstellen voor maar 45 seconden film.",
+      "vorige_vraag": {
+        "nl": "Hoe lang duurden de opnamen van Hitchcocks douchescène in Psycho?",
+        "en": "How long did Hitchcock spend filming the Psycho shower scene?",
+        "herschreven_op": "2026-12-20T09:20:00Z",
+        "op_verzoek_eigenaar": true
+      },
+      "uitleg_of_foto": true,
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It took us seven days to shoot that scene, and there were seventy camera setups for forty-five seconds of footage.",
+        "plezier": 3,
+        "opmerking": "Codex-proef 20-12; eigenaar vond hem in de chat onduidelijk; zin verduidelijkt.",
+        "gekeurd_op": "2026-12-20"
+      }
     },
     {
       "id": "achtbanen-helikopter",
@@ -156,7 +251,14 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Adam Pivak, Aaron Rye, John Kirkwood, and Philip Guarno (USA) rode 74 coasters amongst ten parks in the span of one day.",
       "explanation_en": "The four men flew between ten amusement parks by helicopter to raise money for charity.",
-      "explanation_nl": "De vier mannen vlogen per helikopter tussen tien pretparken om geld op te halen voor een goed doel."
+      "explanation_nl": "De vier mannen vlogen per helikopter tussen tien pretparken om geld op te halen voor een goed doel.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Adam Pivak, Aaron Rye, John Kirkwood, and Philip Guarno (USA) rode 74 coasters amongst ten parks in the span of one day.",
+        "opmerking": "Eigenaar (20-12, in de chat): afkeuren, willekeurig maakrecord.",
+        "gekeurd_op": "2026-12-20"
+      }
     },
     {
       "id": "rijbewijs-theorie",
@@ -170,7 +272,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "For Cha Sa-soon finally got her hands on a pass certificate, Wednesday ― on her 950th attempt.",
       "explanation_en": "The South Korean vegetable seller sat the test almost every weekday for years and finally scored exactly the 60 points she needed.",
-      "explanation_nl": "De Zuid-Koreaanse groenteverkoopster deed jarenlang op bijna elke werkdag examen en haalde uiteindelijk precies de vereiste 60 punten."
+      "explanation_nl": "De Zuid-Koreaanse groenteverkoopster deed jarenlang op bijna elke werkdag examen en haalde uiteindelijk precies de vereiste 60 punten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "For Cha Sa-soon finally got her hands on a pass certificate, Wednesday ― on her 950th attempt.",
+        "plezier": 5,
+        "opmerking": "Codex-proef 20-12; eigenaar vond hem in de chat leuk.",
+        "gekeurd_op": "2026-12-20"
+      }
     }
   ]
 }
