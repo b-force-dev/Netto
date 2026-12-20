@@ -60,7 +60,8 @@ keer lezen snapt, valt af. Hoeken die werken:
 - Open de bron echt en citeer de zin letterlijk in `evidence_nl`. Betrouwbare bron (officiële site,
   Guinness, Wikipedia met bron, encyclopedie).
 - Zoek eerst of de vraag al bestaat in `feiten/kandidaten/*.json` (ook `oud_*`, ook afgekeurde): geen
-  dubbele, ook geen ander getal over precies hetzelfde ding als dat er al 2 zijn.
+  dubbele (zelfde vraag of zelfde getal). Een ander getal over hetzelfde ding mag wel (Concorde: snelheid,
+  aantal gebouwd en lengte).
 
 ## Bestand
 

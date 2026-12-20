@@ -1746,19 +1746,19 @@
     },
     {
       "id": "concorde-length-cm",
-      "question_en": "How long was Concorde, in metres?",
-      "question_nl": "Hoe lang was de Concorde, in meter?",
+      "question_en": "How long was Concorde?",
+      "question_nl": "Hoe lang was de Concorde?",
       "answer": 62,
       "unit": "meter",
       "category": "Transport",
       "why_uncertain": "Het toestel oogt slank, maar is langer dan veel mensen denken.",
       "source_url": "https://en.wikipedia.org/wiki/Concorde",
       "checked_on": "2026-12-12",
-      "evidence_nl": "Wikipedia: 61,66 m; in hele meters 62.",
+      "evidence_nl": "Length: 202 ft 4 in (61.66 m)",
       "explanation_en": "Concorde was 61.66 metres long.",
       "explanation_nl": "De Concorde was 61,66 meter lang.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "brongetal": "Length: 202 ft 4 in (61.66 m)",
         "bron_geopend": true,
         "plezier": 4,
@@ -1781,7 +1781,9 @@
         "plezier_voor_spelers": 3,
         "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
         "opruim_reden": "De bron geeft 61,66 meter en geen 62.",
-        "opgeruimd_op": "2026-12-17"
+        "opgeruimd_op": "2026-12-17",
+        "heropend_op": "2026-12-20",
+        "heropend_reden": "Eigenaar (20-12): prima vraag. Afgekeurd om oude regels (afronden van 61,66 naar 62 mocht toen niet; max. 2 vragen per onderwerp was geen regel van de eigenaar)."
       }
     },
     {
