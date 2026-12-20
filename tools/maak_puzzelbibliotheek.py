@@ -206,7 +206,7 @@ def main() -> int:
         "  PUZZELS.forEach(p => {\n"
         "    for (let i = 1; i <= 3; i++) {\n"
         "      const foto = fotos[p['q' + i + '_label_nl']];\n"
-        "      if (foto && foto.url) { p.photo = { ...foto, vraag: i - 1 }; break; }\n"
+        "      if (foto && foto.url) { p.photo = { ...foto, vraag: i }; break; }\n"
         "    }\n"
         "  });\n"
         "  data.library = PUZZELS;\n"

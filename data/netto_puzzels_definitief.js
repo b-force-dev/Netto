@@ -9,7 +9,7 @@
   PUZZELS.forEach(p => {
     for (let i = 1; i <= 3; i++) {
       const foto = fotos[p['q' + i + '_label_nl']];
-      if (foto && foto.url) { p.photo = { ...foto, vraag: i - 1 }; break; }
+      if (foto && foto.url) { p.photo = { ...foto, vraag: i }; break; }
     }
   });
   data.library = PUZZELS;
