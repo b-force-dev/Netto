@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "verste-kopgoal",
-      "question_en": "How far out was the longest headed goal scored?",
-      "question_nl": "Van hoe ver kopte een voetballer ooit raak?",
+      "question_en": "From how far out was the longest headed goal ever scored?",
+      "question_nl": "Van hoe ver werd de verste kopgoal ooit gescoord?",
       "answer": 58,
       "unit": "meter",
       "category": "sport",
@@ -16,7 +16,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The longest headed goal scored in a competitive football (soccer) match was 58.13 m (190 ft 8.58 in), achieved by Jone Samuelsen (Norway), playing for ODD Grenland vs Tromsø Idrettslag on 25 September 2011.",
       "explanation_en": "The goalkeeper had gone up for a corner and raced back in vain.",
-      "explanation_nl": "De keeper was mee naar voren gegaan voor een hoekschop en rende tevergeefs terug."
+      "explanation_nl": "De keeper was mee naar voren gegaan voor een hoekschop en rende tevergeefs terug.",
+      "vorige_vraag": {
+        "nl": "Van hoe ver kopte een voetballer ooit raak?",
+        "en": "How far out was the longest headed goal scored?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The longest headed goal scored in a competitive football (soccer) match was 58.13 m (190 ft 8.58 in), achieved by Jone Samuelsen (Norway), playing for ODD Grenland vs Tromsø Idrettslag on 25 September 2011.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "tennis-service-snelheid",
@@ -30,12 +43,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "On 9 May 2012, Samuel Groth (Australia) served an ace recorded at 263 km/h (163.4 mph) during an ATP Challenger event in Busan, South Korea.",
       "explanation_en": "Sam Groth beat the old record twice more in the same match and still lost.",
-      "explanation_nl": "Sam Groth sloeg die wedstrijd nog twee keer harder dan het oude record en verloor toch."
+      "explanation_nl": "Sam Groth sloeg die wedstrijd nog twee keer harder dan het oude record en verloor toch.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On 9 May 2012, Samuel Groth (Australia) served an ace recorded at 263 km/h (163.4 mph) during an ATP Challenger event in Busan, South Korea.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "surfen-recordgolf",
-      "question_en": "How tall was the tallest wave anyone ever surfed?",
-      "question_nl": "Hoe hoog was de hoogste golf waarop iemand surfte?",
+      "question_en": "How tall was the tallest wave ever surfed?",
+      "question_nl": "Hoe hoog was de hoogste golf ooit gesurft?",
       "answer": 26,
       "unit": "meter",
       "category": "sport",
@@ -44,12 +65,25 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The largest wave surfed (unlimited) - male is 26.21 m (86 feet), and was achieved by Sebastian Steudtner (Germany), off the coast of Praia do Norte, Nazaré, Portugal, on 29 October 2020.",
       "explanation_en": "Germany’s Sebastian Steudtner rode this wave off the coast of Nazaré in Portugal.",
-      "explanation_nl": "De Duitser Sebastian Steudtner bedwong deze golf voor de kust van Nazaré in Portugal."
+      "explanation_nl": "De Duitser Sebastian Steudtner bedwong deze golf voor de kust van Nazaré in Portugal.",
+      "vorige_vraag": {
+        "nl": "Hoe hoog was de hoogste golf waarop iemand surfte?",
+        "en": "How tall was the tallest wave anyone ever surfed?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The largest wave surfed (unlimited) - male is 26.21 m (86 feet), and was achieved by Sebastian Steudtner (Germany), off the coast of Praia do Norte, Nazaré, Portugal, on 29 October 2020.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "vrijeworpen-reeks",
-      "question_en": "How many free throws did one basketball player make consecutively?",
-      "question_nl": "Hoeveel vrije worpen scoorde een basketballer ooit achter elkaar?",
+      "question_en": "What is the most free throws anyone has made in a row?",
+      "question_nl": "Hoeveel vrije worpen gooide iemand ooit raak achter elkaar?",
       "answer": 5221,
       "unit": "vrije worpen",
       "category": "sport",
@@ -58,7 +92,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The greatest goal-shooting demonstration has been by Ted St Martin (USA), who scored 5,221 consecutive free throws at Jacksonville, Florida, USA on 28 Apr 1996.",
       "explanation_en": "Ted St Martin made his record run in Florida in 1996.",
-      "explanation_nl": "Ted St Martin gooide zijn recordreeks in 1996 in Florida."
+      "explanation_nl": "Ted St Martin gooide zijn recordreeks in 1996 in Florida.",
+      "vorige_vraag": {
+        "nl": "Hoeveel vrije worpen scoorde een basketballer ooit achter elkaar?",
+        "en": "How many free throws did one basketball player make consecutively?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The greatest goal-shooting demonstration has been by Ted St Martin (USA), who scored 5,221 consecutive free throws at Jacksonville, Florida, USA on 28 Apr 1996.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "lenzen-oog",
@@ -72,12 +119,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "A 67-year-old woman has had 27 contact lenses removed from one eye.",
       "explanation_en": "Doctors first found a bluish clump of seventeen lenses, then another ten loose ones.",
-      "explanation_nl": "Artsen vonden eerst een blauw klompje van zeventien lenzen en daarna nog eens tien losse lenzen."
+      "explanation_nl": "Artsen vonden eerst een blauw klompje van zeventien lenzen en daarna nog eens tien losse lenzen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "A 67-year-old woman has had 27 contact lenses removed from one eye.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "mond-open",
-      "question_en": "How wide could the world record holder open his mouth?",
-      "question_nl": "Hoe ver kon de wereldrecordhouder zijn mond openen?",
+      "question_en": "How wide could the world’s biggest mouth open?",
+      "question_nl": "Hoe ver ging de grootste mond ter wereld open?",
       "answer": 10,
       "unit": "cm",
       "category": "lichaam",
@@ -86,7 +141,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The largest mouth gape belongs to Isaac Johnson (USA) and measures 10.196 cm (4.014 in) as verified in Milan, Italy, on 22 February 2022.",
       "explanation_en": "Isaac Johnson could leave a gap of just over ten centimetres between his upper and lower front teeth.",
-      "explanation_nl": "Bij Isaac Johnson zat er ruim een decimeter tussen zijn bovenste en onderste voortanden."
+      "explanation_nl": "Bij Isaac Johnson zat er ruim een decimeter tussen zijn bovenste en onderste voortanden.",
+      "vorige_vraag": {
+        "nl": "Hoe ver kon de wereldrecordhouder zijn mond openen?",
+        "en": "How wide could the world record holder open his mouth?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The largest mouth gape belongs to Isaac Johnson (USA) and measures 10.196 cm (4.014 in) as verified in Milan, Italy, on 22 February 2022.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "tweeling-keulen",
@@ -100,12 +168,26 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Die Zwillinge Liana und Leonie sind mit einem Zeitunterschied von 97 Tagen im Krankenhaus Köln-Holweide zur Welt gekommen.",
       "explanation_en": "Liana weighed 900 grams at birth and her sister arrived four days after the due date.",
-      "explanation_nl": "Liana woog bij haar geboorte 900 gram en haar zus kwam vier dagen na de uitgerekende datum."
+      "explanation_nl": "Liana woog bij haar geboorte 900 gram en haar zus kwam vier dagen na de uitgerekende datum.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Die Zwillinge Liana und Leonie sind mit einem Zeitunterschied von 97 Tagen im Krankenhaus Köln-Holweide zur Welt gekommen.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekende tweeling uit Keulen, en of 97 dagen het wereldrecord is, is niet duidelijk.",
+          "op": "2026-12-20T11:34:35Z"
+        }
+      }
     },
     {
       "id": "peuter-onderkoeling",
-      "question_en": "What record low body temperature did a toddler survive?",
-      "question_nl": "Welke recordlage lichaamstemperatuur overleefde een peuter in de vrieskou?",
+      "question_en": "What is the lowest body temperature anyone has ever survived?",
+      "question_nl": "Wat is de laagste lichaamstemperatuur die iemand ooit overleefde?",
       "answer": 12,
       "unit": "°C",
       "category": "lichaam",
@@ -114,7 +196,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The lowest recorded body temperature - measured using a rectal thermometer - was 11.8°C (53.2°F), in the case of a 27-month-old toddler known as \"Adam\", who was assessed while undergoing treatment by doctors in Kraków, Poland, on 30 November 2014.",
       "explanation_en": "The Polish toddler was found by a stream and was walking again within two weeks.",
-      "explanation_nl": "De Poolse peuter werd bij een beek gevonden en liep binnen twee weken weer rond."
+      "explanation_nl": "De Poolse peuter werd bij een beek gevonden en liep binnen twee weken weer rond.",
+      "vorige_vraag": {
+        "nl": "Welke recordlage lichaamstemperatuur overleefde een peuter in de vrieskou?",
+        "en": "What record low body temperature did a toddler survive?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The lowest recorded body temperature - measured using a rectal thermometer - was 11.8°C (53.2°F), in the case of a 27-month-old toddler known as \"Adam\", who was assessed while undergoing treatment by doctors in Kraków, Poland, on 30 November 2014.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "mars-eerste-vlucht",
@@ -128,7 +223,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "It then descended, touching back down on the surface of Mars after logging a total of 39.1 seconds of flight.",
       "explanation_en": "Ingenuity rose three metres and hovered in place for half a minute.",
-      "explanation_nl": "Ingenuity steeg drie meter op en bleef een halve minuut op dezelfde plek zweven."
+      "explanation_nl": "Ingenuity steeg drie meter op en bleef een halve minuut op dezelfde plek zweven.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It then descended, touching back down on the surface of Mars after logging a total of 39.1 seconds of flight.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "kiemen-maangrond",
@@ -142,12 +245,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "“After two days, they started to sprout!” said Anna-Lisa Paul, who is also a professor in Horticultural Sciences at the University of Florida, and who is first author on the paper.",
       "explanation_en": "On Earth, every seed the researchers planted in soil from the Apollo missions sprouted.",
-      "explanation_nl": "Op aarde ontkiemden alle zaadjes die onderzoekers in maangrond van de Apollo-missies hadden geplant."
+      "explanation_nl": "Op aarde ontkiemden alle zaadjes die onderzoekers in maangrond van de Apollo-missies hadden geplant.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "“After two days, they started to sprout!” said Anna-Lisa Paul, who is also a professor in Horticultural Sciences at the University of Florida, and who is first author on the paper.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "octopus-broedtijd",
-      "question_en": "How long did one deep-sea octopus guard her eggs continuously?",
-      "question_nl": "Hoe lang bewaakte een diepzee-octopus haar eitjes zonder onderbreking?",
+      "question_en": "How long did the octopus with the longest brooding ever guard her eggs?",
+      "question_nl": "Hoe lang broedde de octopus met de langste broedtijd ooit?",
       "answer": 53,
       "unit": "maanden",
       "category": "dieren",
@@ -156,7 +267,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "At 53 months, it is by far the longest egg-brooding period ever reported for any animal species.",
       "explanation_en": "Researchers saw the mother push crabs and shrimp away without eating them.",
-      "explanation_nl": "De onderzoekers zagen de moeder krabben en garnalen wegduwen zonder ze op te eten."
+      "explanation_nl": "De onderzoekers zagen de moeder krabben en garnalen wegduwen zonder ze op te eten.",
+      "vorige_vraag": {
+        "nl": "Hoe lang bewaakte een diepzee-octopus haar eitjes zonder onderbreking?",
+        "en": "How long did one deep-sea octopus guard her eggs continuously?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "At 53 months, it is by far the longest egg-brooding period ever reported for any animal species.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "hardste-blaf",
@@ -170,7 +294,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The loudest bark by a dog measured 113.1 dB and was produced by golden retriever Charlie, owned by Belinda Freebairn (Australia) during the Purina Bark in the Park event in Rymill Park, Adelaide, Australia, on 20 October 2012.",
       "explanation_en": "Charlie the golden retriever stood out when he joined a whole group of barking dogs.",
-      "explanation_nl": "Golden retriever Charlie viel op toen hij met een hele groep honden meeblafte."
+      "explanation_nl": "Golden retriever Charlie viel op toen hij met een hele groep honden meeblafte.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The loudest bark by a dog measured 113.1 dB and was produced by golden retriever Charlie, owned by Belinda Freebairn (Australia) during the Purina Bark in the Park event in Rymill Park, Adelaide, Australia, on 20 October 2012.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Decibellen kunnen de meeste spelers niet schatten.",
+          "op": "2026-12-20T11:34:35Z"
+        }
+      }
     },
     {
       "id": "krab-breedte",
@@ -184,7 +322,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The widest crab in captivity ever was a 3.11-m (122.5-in or 10-ft 2.5-in) giant Japanese Spider crab named \"Big Daddy\" that arrived at Sea Life Blackpool, in Lancashire, UK, in 2013.",
       "explanation_en": "Big Daddy, a Japanese spider crab, lived in an aquarium in the English seaside town of Blackpool.",
-      "explanation_nl": "De Japanse reuzenkrab Big Daddy woonde in een aquarium in de Engelse badplaats Blackpool."
+      "explanation_nl": "De Japanse reuzenkrab Big Daddy woonde in een aquarium in de Engelse badplaats Blackpool.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The widest crab in captivity ever was a 3.11-m (122.5-in or 10-ft 2.5-in) giant Japanese Spider crab named \"Big Daddy\" that arrived at Sea Life Blackpool, in Lancashire, UK, in 2013.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "anne-achterhuis",
@@ -198,7 +344,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Anne Frank spent 761 days in the Annex.",
       "explanation_en": "The people hiding above the warehouse had to keep silent once the warehouse staff started work.",
-      "explanation_nl": "Zodra de magazijnmedewerkers beneden begonnen, moesten de onderduikers muisstil zijn."
+      "explanation_nl": "Zodra de magazijnmedewerkers beneden begonnen, moesten de onderduikers muisstil zijn.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Anne Frank spent 761 days in the Annex.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "ballonvlucht-ddr",
@@ -212,7 +366,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "After 28 minutes, the balloon landed.",
       "explanation_en": "Two families huddled together on the tiny platform of their homemade balloon.",
-      "explanation_nl": "Twee gezinnen stonden dicht tegen elkaar op het kleine platform van hun zelfgemaakte ballon."
+      "explanation_nl": "Twee gezinnen stonden dicht tegen elkaar op het kleine platform van hun zelfgemaakte ballon.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "After 28 minutes, the balloon landed.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Weinig bekend verhaal; 28 minuten kun je nergens aan afmeten.",
+          "op": "2026-12-20T11:34:35Z"
+        }
+      }
     },
     {
       "id": "bliksem-duur",
@@ -226,12 +394,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "A single lightning flash that occurred over Uruguay and northern Argentina on 18 June 2020 lasted for 17.102 seconds (give or take 0.002 seconds).",
       "explanation_en": "The flash over Uruguay and Argentina lasted more than eighty times as long as an average flash.",
-      "explanation_nl": "De recordflits boven Uruguay en Argentinië duurde ruim tachtig keer zo lang als een gemiddelde flits."
+      "explanation_nl": "De recordflits boven Uruguay en Argentinië duurde ruim tachtig keer zo lang als een gemiddelde flits.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "A single lightning flash that occurred over Uruguay and northern Argentina on 18 June 2020 lasted for 17.102 seconds (give or take 0.002 seconds).",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "sneeuwdek-japan",
-      "question_en": "How deep was the deepest snow ever recorded in Japan?",
-      "question_nl": "Hoe dik was het dikste sneeuwdek ooit gemeten in Japan?",
+      "question_en": "How deep was the deepest snow cover ever measured?",
+      "question_nl": "Hoe dik was het dikste sneeuwdek ooit gemeten?",
       "answer": 12,
       "unit": "meter",
       "category": "natuur",
@@ -240,7 +416,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Ibukiyama, straddling the border of Shiga and Gifu Prefectures, holds the world record for the greatest snow cover (11.82 meters, 1927) and daily snowfall (2.3 meters, 1975).",
       "explanation_en": "In 1927, snow on Japan’s Mount Ibuki piled up deep enough to bury a house.",
-      "explanation_nl": "Op de Japanse berg Ibuki lag in 1927 genoeg sneeuw om een heel huis te bedelven."
+      "explanation_nl": "Op de Japanse berg Ibuki lag in 1927 genoeg sneeuw om een heel huis te bedelven.",
+      "vorige_vraag": {
+        "nl": "Hoe dik was het dikste sneeuwdek ooit gemeten in Japan?",
+        "en": "How deep was the deepest snow ever recorded in Japan?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Ibukiyama, straddling the border of Shiga and Gifu Prefectures, holds the world record for the greatest snow cover (11.82 meters, 1927) and daily snowfall (2.3 meters, 1975).",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "mobiel-opladen",
@@ -254,7 +443,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "It offered 30 minutes of talk-time on a single charge (which would take 10 hours!) and weighed 790 grams.",
       "explanation_en": "A full battery gave you half an hour of talk time on the Motorola DynaTAC 8000X.",
-      "explanation_nl": "Met een volle batterij kon je op de Motorola DynaTAC 8000X een halfuur bellen."
+      "explanation_nl": "Met een volle batterij kon je op de Motorola DynaTAC 8000X een halfuur bellen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It offered 30 minutes of talk-time on a single charge (which would take 10 hours!) and weighed 790 grams.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "kortste-britse-hit",
@@ -268,7 +465,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "On 17 April 2025, the 34-second movie hit “Steve’s Lava Chicken”, by US actor and comedian Jack Black (b. Thomas Black), debuted at No.77 on the UK’s Official Singles Chart.",
       "explanation_en": "Jack Black made the UK charts with a song about chicken from A Minecraft Movie.",
-      "explanation_nl": "Jack Black haalde de Britse hitlijst met een liedje over kip uit de Minecraft-film."
+      "explanation_nl": "Jack Black haalde de Britse hitlijst met een liedje over kip uit de Minecraft-film.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On 17 April 2025, the 34-second movie hit “Steve’s Lava Chicken”, by US actor and comedian Jack Black (b. Thomas Black), debuted at No.77 on the UK’s Official Singles Chart.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Nieuw record uit 2025 dat snel kan veranderen, en het liedje is weinig bekend.",
+          "op": "2026-12-20T11:34:35Z"
+        }
+      }
     },
     {
       "id": "geldautomaat-bedrag",
@@ -282,7 +493,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Customers fed their cheques into the new device in return for a shiny, new £10 note - \"quite enough for a wild weekend\" in those days, according to the Scottish-born inventor of the ATM, John Shepherd-Barron OBE.",
       "explanation_en": "In London you put a cheque into the machine and got a single banknote back.",
-      "explanation_nl": "In Londen stopte je een cheque in de automaat en kreeg je één bankbiljet terug."
+      "explanation_nl": "In Londen stopte je een cheque in de automaat en kreeg je één bankbiljet terug.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Customers fed their cheques into the new device in return for a shiny, new £10 note - \"quite enough for a wild weekend\" in those days, according to the Scottish-born inventor of the ATM, John Shepherd-Barron OBE.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "polaroid-wachttijd",
@@ -296,7 +515,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The user could tear off and throw away the negative to see their freshly developed photograph just 60 seconds after taking the shot.",
       "explanation_en": "Only then could you peel off the negative to reveal the photograph.",
-      "explanation_nl": "Pas na die wachttijd kon je het negatief eraf trekken om de foto te zien."
+      "explanation_nl": "Pas na die wachttijd kon je het negatief eraf trekken om de foto te zien.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The user could tear off and throw away the negative to see their freshly developed photograph just 60 seconds after taking the shot.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "internet-eerste-bericht",
@@ -310,7 +537,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "They succeeded in transmitting the \"l\" and the \"o\" and then the system crashed!",
       "explanation_en": "The researchers tried to send LOGIN, but the system crashed after LO.",
-      "explanation_nl": "De onderzoekers wilden LOGIN versturen, maar na LO crashte het systeem."
+      "explanation_nl": "De onderzoekers wilden LOGIN versturen, maar na LO crashte het systeem.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "They succeeded in transmitting the \"l\" and the \"o\" and then the system crashed!",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "app-store-openingsdag",
@@ -324,7 +559,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The App Store opened in July 2008 with 500 apps.",
       "explanation_en": "In July 2008 iPhone owners could start downloading apps directly to their phones.",
-      "explanation_nl": "Vanaf juli 2008 konden iPhone-gebruikers rechtstreeks op hun telefoon apps downloaden."
+      "explanation_nl": "Vanaf juli 2008 konden iPhone-gebruikers rechtstreeks op hun telefoon apps downloaden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The App Store opened in July 2008 with 500 apps.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "potter-brillen",
@@ -338,7 +581,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Daniel Radcliffe went through 160 pairs of glasses and around 70 wands during filming for the Harry Potter film series.",
       "explanation_en": "Filming took ten years and Radcliffe went through dozens of wands too.",
-      "explanation_nl": "De opnamen duurden tien jaar en Radcliffe versleet ook tientallen toverstokken."
+      "explanation_nl": "De opnamen duurden tien jaar en Radcliffe versleet ook tientallen toverstokken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Daniel Radcliffe went through 160 pairs of glasses and around 70 wands during filming for the Harry Potter film series.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "bond-koprol",
@@ -352,7 +603,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most cannon rolls in a car is seven and achieved by stuntman, Adam Kirley (UK), in an Aston Martin DBS, during filming for the 21st James Bond film, Casino Royale (2006) at Millbrook Proving Ground, Milton Keynes, UK in July 2006.",
       "explanation_en": "A stunt driver used a nitrogen cannon to send the Aston Martin rolling.",
-      "explanation_nl": "Een stuntman liet de Aston Martin met behulp van een stikstofkanon over de kop slaan."
+      "explanation_nl": "Een stuntman liet de Aston Martin met behulp van een stikstofkanon over de kop slaan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most cannon rolls in a car is seven and achieved by stuntman, Adam Kirley (UK), in an Aston Martin DBS, during filming for the 21st James Bond film, Casino Royale (2006) at Millbrook Proving Ground, Milton Keynes, UK in July 2006.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "beatles-dakconcert",
@@ -366,12 +625,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "After wild discussions, deliberating on where they should play - \"The QE2?\" \"The pyramids?\" - the band surprised passersby when they appeared unannounced on the rooftop of their Savile Row offices, playing a 42-minute set despite protests from the police",
       "explanation_en": "They kept playing on their London office roof despite protests from the police.",
-      "explanation_nl": "Ze speelden op het dak van hun Londense kantoor door terwijl de politie protesteerde."
+      "explanation_nl": "Ze speelden op het dak van hun Londense kantoor door terwijl de politie protesteerde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "After wild discussions, deliberating on where they should play - \"The QE2?\" \"The pyramids?\" - the band surprised passersby when they appeared unannounced on the rooftop of their Savile Row offices, playing a 42-minute set despite protests from the police",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "eminem-halve-minuut",
-      "question_en": "How many words does Eminem rap in Godzilla’s fastest half-minute?",
-      "question_nl": "Hoeveel woorden rapt Eminem in Godzilla’s snelste halve minuut?",
+      "question_en": "How many words does Eminem rap in half a minute of Godzilla?",
+      "question_nl": "Hoeveel woorden rapt Eminem in een halve minuut van Godzilla?",
       "answer": 225,
       "unit": "woorden",
       "category": "film, muziek en games",
@@ -380,7 +647,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "In the third verse of Eminem’s (USA, b. Marshall Mathers III) No.1 single “Godzilla”, the rapper squeezes 225 words into one 30-second segment – that’s a rapid 7.5 words per second!",
       "explanation_en": "In that part of the third verse, Eminem averages seven and a half words per second.",
-      "explanation_nl": "In dat stukje van het derde couplet rapt Eminem gemiddeld zeven en een half woord per seconde."
+      "explanation_nl": "In dat stukje van het derde couplet rapt Eminem gemiddeld zeven en een half woord per seconde.",
+      "vorige_vraag": {
+        "nl": "Hoeveel woorden rapt Eminem in Godzilla’s snelste halve minuut?",
+        "en": "How many words does Eminem rap in Godzilla’s fastest half-minute?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "In the third verse of Eminem’s (USA, b. Marshall Mathers III) No.1 single “Godzilla”, the rapper squeezes 225 words into one 30-second segment – that’s a rapid 7.5 words per second!",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "nemo-haaientanden",
@@ -394,12 +674,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "There are 202 teeth in Bruce's mouth, each individually animatable.",
       "explanation_en": "The animators could move each of Bruce’s teeth individually.",
-      "explanation_nl": "De filmmakers konden iedere tand van Bruce apart laten bewegen."
+      "explanation_nl": "De filmmakers konden iedere tand van Bruce apart laten bewegen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "There are 202 teeth in Bruce's mouth, each individually animatable.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "record-vrije-val",
-      "question_en": "How fast did the fastest skydiver fall in freefall?",
-      "question_nl": "Hoe hard viel de snelste parachutist in vrije val?",
+      "question_en": "How fast did the fastest skydiver ever fall?",
+      "question_nl": "Hoe hard viel de snelste parachutist ooit?",
       "answer": 1358,
       "unit": "km/u",
       "category": "sport",
@@ -408,7 +696,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Felix Baumgartner (Austria) fell to Earth at 1,357.6 km/h (843.6 mi/h) during the death-defying Red Bull Stratos mission above New Mexico, USA, on 14 October 2012.",
       "explanation_en": "Felix Baumgartner jumped from a balloon and broke the sound barrier in freefall.",
-      "explanation_nl": "Felix Baumgartner sprong uit een ballon en ging in vrije val door de geluidsbarrière."
+      "explanation_nl": "Felix Baumgartner sprong uit een ballon en ging in vrije val door de geluidsbarrière.",
+      "vorige_vraag": {
+        "nl": "Hoe hard viel de snelste parachutist in vrije val?",
+        "en": "How fast did the fastest skydiver fall in freefall?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Felix Baumgartner (Austria) fell to Earth at 1,357.6 km/h (843.6 mi/h) during the death-defying Red Bull Stratos mission above New Mexico, USA, on 14 October 2012.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "schaakpartij-zetten",
@@ -422,12 +723,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The Master game with most moves on record was one of 269 moves, when Ivan Nikolic' drew with Goran Arsovic' (both Yugoslavia, now Serbia and Montenegro) in a Belgrade, Yugoslavia tournament, on 17 February 1989.",
       "explanation_en": "After twenty hours and fifteen minutes of play in Belgrade, the game ended in a draw.",
-      "explanation_nl": "Na twintig uur en een kwartier schaken in Belgrado werd het remise."
+      "explanation_nl": "Na twintig uur en een kwartier schaken in Belgrado werd het remise.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The Master game with most moves on record was one of 269 moves, when Ivan Nikolic' drew with Goran Arsovic' (both Yugoslavia, now Serbia and Montenegro) in a Belgrade, Yugoslavia tournament, on 17 February 1989.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "kattentenen",
-      "question_en": "How many toes did the record-breaking cat have altogether?",
-      "question_nl": "Hoeveel tenen had de recordkat aan vier poten samen?",
+      "question_en": "How many toes did the cat with the most toes ever have?",
+      "question_nl": "Hoeveel tenen had de kat met de meeste tenen ooit?",
       "answer": 29,
       "unit": "tenen",
       "category": "dieren",
@@ -436,7 +745,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most toes on a cat is 29 and was achieved by Erebus (USA) in Kaukauna, Wisconsin, USA, as measured on 13 May 2026.",
       "explanation_en": "Erebus, an American cat, broke a record that had stood at 28 since 2002.",
-      "explanation_nl": "De Amerikaanse kat Erebus brak een record dat sinds 2002 op 28 stond."
+      "explanation_nl": "De Amerikaanse kat Erebus brak een record dat sinds 2002 op 28 stond.",
+      "vorige_vraag": {
+        "nl": "Hoeveel tenen had de recordkat aan vier poten samen?",
+        "en": "How many toes did the record-breaking cat have altogether?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most toes on a cat is 29 and was achieved by Erebus (USA) in Kaukauna, Wisconsin, USA, as measured on 13 May 2026.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "hond-naar-huis",
@@ -450,7 +772,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "What amazed them was that they had not seen their dog since he had disappeared six months earlier during a car trip in Indiana.",
       "explanation_en": "Bobbie went missing on a car trip in Indiana and turned up on his own doorstep in Oregon in the middle of winter.",
-      "explanation_nl": "Bobbie raakte tijdens een autorit in Indiana zoek en stond midden in de winter weer voor zijn eigen deur in Oregon."
+      "explanation_nl": "Bobbie raakte tijdens een autorit in Indiana zoek en stond midden in de winter weer voor zijn eigen deur in Oregon.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "What amazed them was that they had not seen their dog since he had disappeared six months earlier during a car trip in Indiana.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend verhaal; zes maanden kun je nergens aan afmeten.",
+          "op": "2026-12-20T11:34:35Z"
+        }
+      }
     },
     {
       "id": "nieuwe-tand",
@@ -464,7 +800,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The oldest person to grow a new tooth is Erna Kohane (USA, b 24 August 1921), who was confirmed to have a new tooth growing aged 92 years and 144 days, when verified in Mount Arlington, New Jersey, USA on 15 January 2014.",
       "explanation_en": "The dentist discovered the new tooth because the woman’s dentures no longer fit comfortably.",
-      "explanation_nl": "De tandarts ontdekte de nieuwe kies doordat het kunstgebit van de vrouw niet meer lekker zat."
+      "explanation_nl": "De tandarts ontdekte de nieuwe kies doordat het kunstgebit van de vrouw niet meer lekker zat.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The oldest person to grow a new tooth is Erna Kohane (USA, b 24 August 1921), who was confirmed to have a new tooth growing aged 92 years and 144 days, when verified in Mount Arlington, New Jersey, USA on 15 January 2014.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "ogen-uitpuilen",
@@ -478,12 +822,26 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The farthest eyeball pop (male) is 19 mm (0.74 in), and was achieved by Williams Martin Sanchez Lopez (Uruguay), in Melzo, Milan, Italy, on 1 March 2024.",
       "explanation_en": "Uruguay’s Williams Martin Sanchez Lopez attracted a large following with videos of his bulging eyes.",
-      "explanation_nl": "De Uruguayaan Williams Martin Sanchez Lopez trok op sociale media veel bekijks met zijn uitpuilende ogen."
+      "explanation_nl": "De Uruguayaan Williams Martin Sanchez Lopez trok op sociale media veel bekijks met zijn uitpuilende ogen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The farthest eyeball pop (male) is 19 mm (0.74 in), and was achieved by Williams Martin Sanchez Lopez (Uruguay), in Melzo, Milan, Italy, on 1 March 2024.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Raar maakrecord in millimeters, niet te schatten.",
+          "op": "2026-12-20T11:34:35Z"
+        }
+      }
     },
     {
       "id": "vliegende-vis-zweeftijd",
-      "question_en": "How long did a flying fish glide above water?",
-      "question_nl": "Hoe lang zweefde een vliegende vis ooit boven water?",
+      "question_en": "How long was the longest flight ever by a flying fish?",
+      "question_nl": "Hoe lang duurde de langste vlucht ooit van een vliegende vis?",
       "answer": 45,
       "unit": "seconden",
       "category": "dieren",
@@ -492,7 +850,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The longest documented flight by a flyingfish (from the Exocoetidae family) is 45 seconds for a fish caught on camera by a film crew from NHK (Japan) that was travelling on a ferry between Kuchinoerabujima Island and Yakushima Island in Kagoshima, Japan, in May 2008.",
       "explanation_en": "A Japanese film crew caught the record flight on camera from a ferry.",
-      "explanation_nl": "Een Japanse filmploeg legde de recordvlucht vast vanaf een veerboot."
+      "explanation_nl": "Een Japanse filmploeg legde de recordvlucht vast vanaf een veerboot.",
+      "vorige_vraag": {
+        "nl": "Hoe lang zweefde een vliegende vis ooit boven water?",
+        "en": "How long did a flying fish glide above water?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The longest documented flight by a flyingfish (from the Exocoetidae family) is 45 seconds for a fish caught on camera by a film crew from NHK (Japan) that was travelling on a ferry between Kuchinoerabujima Island and Yakushima Island in Kagoshima, Japan, in May 2008.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "maan-quarantaine",
@@ -506,7 +877,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Upon splashing down, the Apollo 11 crew underwent a 21-day quarantine.",
       "explanation_en": "NASA wanted to prevent the Apollo 11 crew from bringing an unknown disease back from the Moon.",
-      "explanation_nl": "NASA wilde voorkomen dat de bemanning van Apollo 11 een onbekende ziekte van de maan meebracht."
+      "explanation_nl": "NASA wilde voorkomen dat de bemanning van Apollo 11 een onbekende ziekte van de maan meebracht.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Upon splashing down, the Apollo 11 crew underwent a 21-day quarantine.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "ruimtekat-vlucht",
@@ -520,7 +899,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "She then spent about five minutes experiencing the weightlessness of zero-gravity, before plummeting back down to Earth at 7 g, in a space flight that lasted a total of 13 minutes.",
       "explanation_en": "Félicette, a Parisian stray, emerged unharmed from her capsule after it landed upside down.",
-      "explanation_nl": "De Parijse zwerfkat Félicette kwam ongedeerd uit de capsule die ondersteboven was geland."
+      "explanation_nl": "De Parijse zwerfkat Félicette kwam ongedeerd uit de capsule die ondersteboven was geland.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "She then spent about five minutes experiencing the weightlessness of zero-gravity, before plummeting back down to Earth at 7 g, in a space flight that lasted a total of 13 minutes.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "concorde-maanschaduw",
@@ -534,7 +921,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "With top speeds of almost 1,300 mph (Mach 2), the Concorde was able to capture an astounding 74 minutes of data, as it tracked the moon’s shadow, which was travelling at 1,354 miles per hour.",
       "explanation_en": "During the 1973 eclipse, researchers flew along with the Moon’s shadow to give themselves more time to collect data.",
-      "explanation_nl": "Tijdens de zonsverduistering van 1973 vlogen onderzoekers met de maanschaduw mee om langer te kunnen meten."
+      "explanation_nl": "Tijdens de zonsverduistering van 1973 vlogen onderzoekers met de maanschaduw mee om langer te kunnen meten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "With top speeds of almost 1,300 mph (Mach 2), the Concorde was able to capture an astounding 74 minutes of data, as it tracked the moon’s shadow, which was travelling at 1,354 miles per hour.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te ingewikkeld: je moet eerst snappen dat het om een zonsverduistering ging.",
+          "op": "2026-12-20T11:34:35Z"
+        }
+      }
     },
     {
       "id": "hawaii-regendagen",
@@ -548,7 +949,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "From 1939-40, Maunawili Ranch on the island of Oahu saw 331 straight days with measurable rain, according to Brian Brettschneider, a climatologist with the University of Alaska-Fairbanks and the Western Regional Climate Center (WRCC).",
       "explanation_en": "The streak began on a ranch on Oahu in 1939 and continued into 1940.",
-      "explanation_nl": "Op een boerderij op Oahu begon de reeks in 1939 en hield die tot in 1940 aan."
+      "explanation_nl": "Op een boerderij op Oahu begon de reeks in 1939 en hield die tot in 1940 aan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "From 1939-40, Maunawili Ranch on the island of Oahu saw 331 straight days with measurable rain, according to Brian Brettschneider, a climatologist with the University of Alaska-Fairbanks and the Western Regional Climate Center (WRCC).",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "bloem-doorsnee",
@@ -562,7 +971,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "One specimen discovered in January 2020 in a forest in West Sumatra, Indonesia, measured 111 cm (3 ft 7.7 in) across.",
       "explanation_en": "The giant flower on Sumatra had no leaves, stem or roots of its own and lived on a vine.",
-      "explanation_nl": "De reuzenbloem op Sumatra had zelf geen bladeren, stengel of wortels en groeide op een klimplant."
+      "explanation_nl": "De reuzenbloem op Sumatra had zelf geen bladeren, stengel of wortels en groeide op een klimplant.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "One specimen discovered in January 2020 in a forest in West Sumatra, Indonesia, measured 111 cm (3 ft 7.7 in) across.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "londense-smog",
@@ -576,7 +993,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The smog worsened, lasting for five days.",
       "explanation_en": "In 1952 London’s smog was so thick that pedestrians couldn’t see their own feet.",
-      "explanation_nl": "In 1952 was de Londense smog zo dik dat voetgangers hun eigen voeten niet konden zien."
+      "explanation_nl": "In 1952 was de Londense smog zo dik dat voetgangers hun eigen voeten niet konden zien.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The smog worsened, lasting for five days.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klein getal met weinig verrassing.",
+          "op": "2026-12-20T11:34:35Z"
+        }
+      }
     },
     {
       "id": "eerste-lijnvlucht-duur",
@@ -590,12 +1021,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The trip across the 21 miles of Tampa Bay took 23 minutes.",
       "explanation_en": "The first scheduled airline passenger flew across the bay to Tampa, Florida, in 1914.",
-      "explanation_nl": "In 1914 vloog de eerste passagier van een lijndienst over de baai naar Tampa in Florida."
+      "explanation_nl": "In 1914 vloog de eerste passagier van een lijndienst over de baai naar Tampa in Florida.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The trip across the 21 miles of Tampa Bay took 23 minutes.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "lift-boodschappen",
-      "question_en": "How long was a shopper trapped in a lift?",
-      "question_nl": "Hoelang zat een vrouw met boodschappen vast in een lift?",
+      "question_en": "What is the longest anyone has been trapped in a lift?",
+      "question_nl": "Hoe lang zat iemand ooit het langst vast in een lift?",
       "answer": 6,
       "unit": "dagen",
       "category": "geschiedenis",
@@ -604,7 +1043,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Kively Papajohn of Limassol, Cyprus, was, at the age of 76, trapped in her apartment block lift for six days from 28 December 1987–2 January 1988.",
       "explanation_en": "The 76-year-old woman in Cyprus rationed the fruit, vegetables and bread in her shopping bag.",
-      "explanation_nl": "De 76-jarige vrouw uit Cyprus verdeelde haar fruit, groente en brood in kleine porties."
+      "explanation_nl": "De 76-jarige vrouw uit Cyprus verdeelde haar fruit, groente en brood in kleine porties.",
+      "vorige_vraag": {
+        "nl": "Hoelang zat een vrouw met boodschappen vast in een lift?",
+        "en": "How long was a shopper trapped in a lift?",
+        "herschreven_op": "2026-12-20T11:34:35Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Kively Papajohn of Limassol, Cyprus, was, at the age of 76, trapped in her apartment block lift for six days from 28 December 1987–2 January 1988.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "mario-geheugen",
@@ -618,7 +1070,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Claro, se juntarmos a programação e os dados gráficos de Super Mario Bros., só tinham 40 KB para trabalhar.",
       "explanation_en": "The programmers had to fit both the game code and the graphics into that space.",
-      "explanation_nl": "De programmeurs moesten binnen die ruimte zowel de spelcode als alle afbeeldingen kwijt."
+      "explanation_nl": "De programmeurs moesten binnen die ruimte zowel de spelcode als alle afbeeldingen kwijt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Claro, se juntarmos a programação e os dados gráficos de Super Mario Bros., só tinham 40 KB para trabalhar.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Kilobytes kunnen de meeste spelers niet schatten.",
+          "op": "2026-12-20T11:34:35Z"
+        }
+      }
     },
     {
       "id": "nutella-hazelnoten",
@@ -632,7 +1098,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The Nutella® recipe contains 13% of hazelnuts, which means that, as an example, a Nutella® jar of 750g contains approximately 97 hazelnuts.",
       "explanation_en": "The maker says most of the hazelnuts come from Turkey.",
-      "explanation_nl": "Volgens de maker komt het grootste deel van de hazelnoten uit Turkije."
+      "explanation_nl": "Volgens de maker komt het grootste deel van de hazelnoten uit Turkije.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The Nutella® recipe contains 13% of hazelnuts, which means that, as an example, a Nutella® jar of 750g contains approximately 97 hazelnuts.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "tomaten-recordplant",
@@ -646,7 +1120,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most tomatoes harvested from a single plant in one year is 32,194.",
       "explanation_en": "The record plant at Disney World produced over half a tonne of tomatoes.",
-      "explanation_nl": "De recordplant in Disney World leverde in totaal ruim een halve ton tomaten op."
+      "explanation_nl": "De recordplant in Disney World leverde in totaal ruim een halve ton tomaten op.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most tomatoes harvested from a single plant in one year is 32,194.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "pizza-kilimanjaro",
@@ -660,7 +1142,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "It took four days for the pizza to travel from the restaurant to the top of the highest mountain in all of Africa.",
       "explanation_en": "Pizza Hut staff shared a pepperoni pizza at the summit.",
-      "explanation_nl": "Medewerkers van Pizza Hut deelden op de top een pizza met pepperoni."
+      "explanation_nl": "Medewerkers van Pizza Hut deelden op de top een pizza met pepperoni.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It took four days for the pizza to travel from the restaurant to the top of the highest mountain in all of Africa.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurige stunt: het duurde zo lang als de bezorgers wilden.",
+          "op": "2026-12-20T11:34:35Z"
+        }
+      }
     },
     {
       "id": "oreo-melk",
@@ -674,7 +1170,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Oreo cookies absorbed milk at the same rate as Nutter Butter, taking in 100 percent of their liquid weight in four seconds.",
       "explanation_en": "Researchers dipped the cookies halfway into milk and weighed them afterwards.",
-      "explanation_nl": "Wetenschappers doopten de koekjes tot halverwege in melk en wogen ze daarna."
+      "explanation_nl": "Wetenschappers doopten de koekjes tot halverwege in melk en wogen ze daarna.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Oreo cookies absorbed milk at the same rate as Nutter Butter, taking in 100 percent of their liquid weight in four seconds.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "ruimtesla",
@@ -688,7 +1192,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The crop grew for 33 days.",
       "explanation_en": "The astronauts dressed their space-grown lettuce with balsamic vinegar and olive oil.",
-      "explanation_nl": "De astronauten brachten hun ruimtesla op smaak met balsamicoazijn en olijfolie."
+      "explanation_nl": "De astronauten brachten hun ruimtesla op smaak met balsamicoazijn en olijfolie.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The crop grew for 33 days.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "papieren-vliegtuig-zweeftijd",
@@ -702,7 +1214,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The longest time flying a paper aircraft is 31.2 seconds and was achieved by Rao Chongyi, Wang Chenghao, Tang Shuai, Liu Liwen, Yang Shian, Jia Siyi, Pan Zichen (all China) in Kunshan, Jiangsu, China, on 11 February 2026",
       "explanation_en": "Some members of the Chinese team also helped set the distance record for paper aircraft.",
-      "explanation_nl": "Enkele leden van het Chinese team hielpen ook het afstandsrecord voor papieren vliegtuigjes te vestigen."
+      "explanation_nl": "Enkele leden van het Chinese team hielpen ook het afstandsrecord voor papieren vliegtuigjes te vestigen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The longest time flying a paper aircraft is 31.2 seconds and was achieved by Rao Chongyi, Wang Chenghao, Tang Shuai, Liu Liwen, Yang Shian, Jia Siyi, Pan Zichen (all China) in Kunshan, Jiangsu, China, on 11 February 2026",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     }
   ]
 }
