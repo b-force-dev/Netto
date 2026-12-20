@@ -31,9 +31,24 @@ Toets: kan een speler het antwoord begrenzen met iets wat hij al weet? Goed: Moz
 Niet: details tellen van een gebouw dat de meeste spelers nooit zagen (ramen, zuilen, kroonluchters,
 palen, reliëfs): 40 of 4000 voelt dan even goed, en schatten wordt gokken.
 
+## Laatste vragenronde (vanaf 20-12-2026): origineel én kort
+
+Doel: verrassen met hoeken die nog niet in de bank zitten (geen nieuwe "hoe zwaar is fruit X" of "in welk
+jaar"). Kort is de eis: **streef naar 8 tot 10 woorden, hooguit ±80 tekens**. Een vraag die je pas na twee
+keer lezen snapt, valt af. Hoeken die werken:
+
+- **Achter de schermen van iets wat iedereen kent:** hoe lang, hoe vaak, hoeveel opnames, hoe zwaar het
+  echte ding was (een beroemd liedje, film, spel, speelgoed, merk).
+- **Het menselijk lichaam en gewone dingen met een verrassend getal** (wel een exact getal uit de bron).
+- **Dierenrecords met een gewone maat ernaast** (zo snel als een auto, zo zwaar als een mens).
+- **De eerste versie van iets wat je nu in je zak of huis hebt** (eerste telefoon, eerste foto, eerste website).
+- **Een bekend ding in de vraag dat helpt begrenzen** ("Wembley, waar 90.000 mensen in passen").
+- **Beroemde momenten met een getal dat niemand kent maar wel kan schatten** (olifanten over de Brooklyn Bridge).
+
 ## Regels per vraag
 
-- Eén korte zin, hooguit ±115 tekens, NL en EN die precies hetzelfde vragen. Geen "ongeveer, minstens,
+- **Het antwoord is nooit 0 of 1** (een heel getal van minstens 2).
+- Eén korte zin (zie hierboven; hooguit ±115 tekens is de harde grens), NL en EN die precies hetzelfde vragen. Geen "ongeveer, minstens,
   circa / about, roughly, approximately, at least".
 - Formuleren: begin met "Hoe hoog / lang / zwaar / ver / hard" en laat de eenheid weg (die staat bij
   het antwoord). Geen vakwoorden (schoft, takes, sokkel, kiel) en geen meetdetails ("bij de snelste
