@@ -477,8 +477,8 @@
     },
     {
       "id": "mobiel-opladen",
-      "question_en": "How long did the first mobile phone take to charge?",
-      "question_nl": "Hoe lang moest het eerste mobieltje aan de oplader?",
+      "question_en": "How long did the first mobile phone charge for 30 minutes of talk?",
+      "question_nl": "Hoe lang laadde de eerste mobiel voor 30 minuten bellen?",
       "answer": 10,
       "unit": "uur",
       "category": "uitvindingen",
@@ -505,14 +505,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Houden: iedereen laadt elke dag op, dus je kunt het vergelijken; 10 uur laden voor 30 minuten bellen is grappig.",
-          "op": "2026-12-20T18:32:01Z",
+          "tekst": "Nu staat erbij waarvoor je laadde: 30 minuten bellen. 10 uur laden daarvoor is het grappige.",
+          "op": "2026-12-20T18:34:48Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "🤔 twijfel",
             "labels": []
           }
-        }
+        },
+        "aangepast_op": "2026-12-20T18:34:48Z",
+        "aanpassing": "erbij gezet waarvoor het laden was (30 minuten bellen)"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang moest het eerste mobieltje aan de oplader?",
+        "en": "How long did the first mobile phone take to charge?",
+        "herschreven_op": "2026-12-20T18:34:48Z"
       }
     },
     {
@@ -755,7 +762,7 @@
           "eens": false,
           "oordeel": "afkeuren",
           "tekst": "Het aantal tanden kiest de animatiestudio zelf; net als de Miele-test is er niets om te schatten.",
-          "op": "2026-12-20T18:32:01Z",
+          "op": "2026-12-20T18:34:48Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "🤔 twijfel",
@@ -1009,7 +1016,7 @@
           "eens": true,
           "oordeel": "goed",
           "tekst": "Houden: je kunt het begrenzen (omhoog en meteen weer omlaag, geen baan om de aarde), en 13 minuten voor een hele ruimtevlucht verrast.",
-          "op": "2026-12-20T18:32:01Z",
+          "op": "2026-12-20T18:34:48Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "🤔 twijfel",
