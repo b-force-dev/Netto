@@ -3264,13 +3264,3 @@ body:has(#screen-puzzle.active, #libraryScreen.active, #breinkrakersScreen.activ
   font-size: 0;
   padding-block: 7px 6px;
 }
-
-/* Spelerstest 20-12: het blauwe blokje met + of − leek een knop. Alleen het
-   teken tussen de lijnen, zodat het leest als een som en niet als iets om op te tikken. */
-:is(#dailyQuestionView, #libraryQuestionList) > .connector .connector-badge {
-  background: transparent;
-  color: var(--bg-main);
-  font-size: 26px;
-  width: 28px;
-}
-:is(#dailyQuestionView, #libraryQuestionList) > .connector .connector-badge.eq { color: var(--bg-dark); }
