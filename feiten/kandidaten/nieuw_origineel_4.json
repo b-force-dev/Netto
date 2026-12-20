@@ -45,12 +45,23 @@
       "explanation_en": "Sport shooter Nino Salukvadze competed at every Summer Games from Seoul in 1988 to Paris in 2024.",
       "explanation_nl": "Sportschutter Nino Salukvadze miste tussen Seoul in 1988 en Parijs in 2024 geen enkele editie van de Zomerspelen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The most consecutive Olympic appearances is 10, achieved by Nino Salukvadze (Georgia) in 1988, 1992, 1996, 2000, 2004, 2008, 2012, 2016, 2021 and 2024.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -72,7 +83,25 @@
         "brongetal": "The most aces served by an individual player in a professional tennis match is 113 by John Isner (USA) against Nicolas Mahut (France) at the 2010 Wimbledon Championships, in Wimbledon, London, UK, fro",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-20",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: 113 aces komt uit de langste tenniswedstrijd ooit (drie dagen); in de uitleg staat het verhaal. Goed te begrenzen als je weet hoeveel games een set heeft.",
+          "op": "2026-12-20T18:32:01Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -105,8 +134,8 @@
     },
     {
       "id": "botbreuken-stuntman",
-      "question_en": "How many fractures had stuntman Evel Knievel suffered through 1975?",
-      "question_nl": "Hoeveel botbreuken had motorstuntman Evel Knievel eind 1975 al opgelopen?",
+      "question_en": "How many bone fractures did stuntman Evel Knievel suffer in his life?",
+      "question_nl": "Hoeveel botbreuken liep stuntman Evel Knievel op in zijn leven?",
       "answer": 433,
       "unit": "botbreuken",
       "category": "lichaam",
@@ -122,7 +151,32 @@
         "brongetal": "Evel Knievel (USA, b. Robert Craig Knievel), the pioneer of motorcycle long jumping exhibitions, had suffered 433 bone fractures by end of 1975.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-20",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Sterk getal (433!), maar 'eind 1975' was vreemd. Guinness noemt het het record 'most broken bones in a lifetime', dus zonder jaartal.",
+          "op": "2026-12-20T18:32:01Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-20T18:32:01Z",
+        "aanpassing": "'eind 1975' weggehaald (Guinness: record voor een heel leven)"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel botbreuken had motorstuntman Evel Knievel eind 1975 al opgelopen?",
+        "en": "How many fractures had stuntman Evel Knievel suffered through 1975?",
+        "herschreven_op": "2026-12-20T18:32:01Z"
       }
     },
     {
@@ -282,12 +336,23 @@
       "explanation_en": "Carrey compared wearing the costume to being buried alive.",
       "explanation_nl": "Carrey vergeleek het dragen van het kostuum met levend begraven worden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Over the course of filming, Carrey spent 92 days in Grinch makeup and eventually became more comfortable with the process.",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -304,12 +369,23 @@
       "explanation_en": "Under the microscope, the pigment turned out to be made from ash or soot.",
       "explanation_nl": "Onder de microscoop bleek het pigment van as of roet te zijn gemaakt.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Ötzi had a total of 61 tattoos.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -380,7 +456,18 @@
         "brongetal": "The largest bunch of bananas, containing 473 individual bananas, was grown by Kabana SA and Tecorone SL (Spain) on the island of El Hierro, Canary Islands, Spain and weighed 130 kg (286 lb 9 oz) on 11",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -679,8 +766,8 @@
     },
     {
       "id": "google-schijven",
-      "question_en": "How many hard drives did Google’s first homemade server hold?",
-      "question_nl": "Hoeveel harde schijven zaten in Googles eerste zelfgebouwde server?",
+      "question_en": "How many hard drives were in Google's first server made of toy blocks?",
+      "question_nl": "Hoeveel harde schijven zaten in Googles eerste server van speelgoedblokjes?",
       "answer": 10,
       "unit": "harde schijven",
       "category": "uitvindingen",
@@ -696,7 +783,36 @@
         "brongetal": "The original server running the Google algorithm developed by engineering graduate students Larry Page and Sergey Brin, made up of ten 4-gigabyte disk drives, encased in toy building blocks, transluce",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-20",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het leuke is dat die server in speelgoedblokjes zat; dat staat nu in de vraag. Tien is klein, maar je kunt het goed begrenzen.",
+          "op": "2026-12-20T18:32:01Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-20T18:32:01Z",
+        "aanpassing": "speelgoedblokjes in de vraag (staat in de bron)"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel harde schijven zaten in Googles eerste zelfgebouwde server?",
+        "en": "How many hard drives did Google’s first homemade server hold?",
+        "herschreven_op": "2026-12-20T18:32:01Z"
       }
     },
     {
@@ -956,7 +1072,25 @@
         "brongetal": "A box containing a piece of the Duke and Duchess of Windsor's 1937 wedding cake sold at Sotheby's, New York, USA on 27 February 1998 for $29,900 (£18,163) to Benjamin and Amanda Yin of San Francisco, ",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-20",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Een veilingprijs voor één stuk taart kun je nergens aan vastknopen; je weet niet eens of het honderden of tienduizenden dollars is.",
+          "op": "2026-12-20T18:32:01Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -1028,7 +1162,25 @@
         "brongetal": "The whole drawing took 10 minutes to complete, and earned him $45.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-20",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: iedereen kent de smiley, en dat zo'n wereldberoemd plaatje maar 10 minuten werk was, is het leuke.",
+          "op": "2026-12-20T18:32:01Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -1127,7 +1279,25 @@
         "brongetal": "Surgeons at the Saveetha Dental College and Hospital in Chennai, India, operated and found 526 teeth crammed inside his mouth.",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-20",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Houden: 526 is een schokgetal, en je kunt begrenzen met wat je weet (een gewone mond heeft er 32). Bron en artsen bevestigen het getal.",
+          "op": "2026-12-20T18:32:01Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {
