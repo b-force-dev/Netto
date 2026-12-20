@@ -3251,3 +3251,8 @@ body:has(#screen-puzzle.active, #libraryScreen.active, #breinkrakersScreen.activ
   padding: 6px;
   background: #f5f5f5;
 }
+
+/* Staande foto's: bovenste deel tonen, daar zit meestal het gezicht of de top. */
+.daily-photo img.photo-portrait,
+.answer-reveal-photo img.photo-portrait { object-position: 50% 18%; }
+

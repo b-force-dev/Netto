@@ -48,6 +48,9 @@ document.addEventListener('load', event => {
   const ratio = image.naturalWidth / image.naturalHeight;
   const graphic = /(?:logo|wordmark|diagram|\.svg(?:[/.?]|$))/i.test(image.currentSrc);
   image.classList.toggle('photo-contain', graphic || ratio > 2.6);
+  // Staande foto's (portretten, torens): het onderwerp zit meestal bovenin,
+  // dus niet het midden maar het bovenste deel laten zien (Mona Lisa: gezicht).
+  image.classList.toggle('photo-portrait', !graphic && ratio < 0.9);
 }, true);
 
 // Resolve by the question itself, including minor editorial wording changes.
