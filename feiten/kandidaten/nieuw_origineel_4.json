@@ -1262,8 +1262,8 @@
     },
     {
       "id": "kaak-tandjes",
-      "question_en": "How many teeth did surgeons once remove from one child's mouth?",
-      "question_nl": "Hoeveel tanden haalden artsen ooit uit de mond van één kind?",
+      "question_en": "How many hidden teeth were found in one boy's jaw?",
+      "question_nl": "Hoeveel verborgen tandjes zaten in de kaak van één jongen?",
       "answer": 526,
       "unit": "tandjes",
       "category": "lichaam",
@@ -1290,21 +1290,21 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Nu met 'mond' zoals de bron ('526 teeth crammed inside his mouth'), zodat je kunt vergelijken met de 32 tanden van een gewone mond.",
-          "op": "2026-12-20T18:34:48Z",
+          "tekst": "Spelersagent vond 'mond' misleidend (denkt aan gewone tanden). Met 'verborgen' en 'kaak' voelt 526 eerlijk.",
+          "op": "2026-12-20T18:36:29Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "🤔 twijfel",
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-20T18:34:48Z",
-        "aanpassing": "'kaak' wordt 'mond' (zoals in de bron), zodat 32 tanden een houvast is"
+        "aangepast_op": "2026-12-20T18:36:29Z",
+        "aanpassing": "'verborgen' en 'kaak': zo snap je dat het om extra tandjes gaat (getest met een spelersagent)"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel minitandjes vonden artsen ooit in één kinderkaak?",
-        "en": "How many tiny teeth were found in one child’s jaw?",
-        "herschreven_op": "2026-12-20T18:34:48Z"
+        "nl": "Hoeveel tanden haalden artsen ooit uit de mond van één kind?",
+        "en": "How many teeth did surgeons once remove from one child's mouth?",
+        "herschreven_op": "2026-12-20T18:36:29Z"
       }
     },
     {
