@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "eigen-doelpunten-record",
-      "question_en": "What’s one football team’s own-goal record in a league match?",
-      "question_nl": "Hoeveel eigen goals maakte één voetbalteam ooit in één competitieduel?",
+      "question_en": "How many own goals did one team ever score in one football match?",
+      "question_nl": "Hoeveel eigen goals maakte één team ooit in één voetbalwedstrijd?",
       "answer": 149,
       "unit": "eigen doelpunten",
       "category": "sport",
@@ -16,7 +16,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most own goals recorded in a domestic national league match is 149 in the Madagascan League championship fixture between Stade Olympique l'Emyrne, and AS Adema at Antananarivo, Madagascar, on 31 October 2002.",
       "explanation_en": "The players kept scoring own goals to protest a referee’s decision in an earlier match.",
-      "explanation_nl": "De spelers schoten uit protest tegen een eerdere scheidsrechtersbeslissing steeds in eigen doel."
+      "explanation_nl": "De spelers schoten uit protest tegen een eerdere scheidsrechtersbeslissing steeds in eigen doel.",
+      "vorige_vraag": {
+        "nl": "Hoeveel eigen goals maakte één voetbalteam ooit in één competitieduel?",
+        "en": "What’s one football team’s own-goal record in a league match?",
+        "herschreven_op": "2026-12-20T16:23:22Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most own goals recorded in a domestic national league match is 149 in the Madagascan League championship fixture between Stade Olympique l'Emyrne, and AS Adema at Antananarivo, Madagascar, on 31 O",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "spelen-achtereen",
@@ -30,7 +43,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most consecutive Olympic appearances is 10, achieved by Nino Salukvadze (Georgia) in 1988, 1992, 1996, 2000, 2004, 2008, 2012, 2016, 2021 and 2024.",
       "explanation_en": "Sport shooter Nino Salukvadze competed at every Summer Games from Seoul in 1988 to Paris in 2024.",
-      "explanation_nl": "Sportschutter Nino Salukvadze miste tussen Seoul in 1988 en Parijs in 2024 geen enkele editie van de Zomerspelen."
+      "explanation_nl": "Sportschutter Nino Salukvadze miste tussen Seoul in 1988 en Parijs in 2024 geen enkele editie van de Zomerspelen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most consecutive Olympic appearances is 10, achieved by Nino Salukvadze (Georgia) in 1988, 1992, 1996, 2000, 2004, 2008, 2012, 2016, 2021 and 2024.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "aces-wimbledon-record",
@@ -44,7 +65,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most aces served by an individual player in a professional tennis match is 113 by John Isner (USA) against Nicolas Mahut (France) at the 2010 Wimbledon Championships, in Wimbledon, London, UK, from 22-24 June 2010.",
       "explanation_en": "John Isner’s Wimbledon match against Nicolas Mahut started on Tuesday and ended on Thursday.",
-      "explanation_nl": "De Wimbledonpartij van John Isner tegen Nicolas Mahut ging op dinsdag van start en eindigde pas op donderdag."
+      "explanation_nl": "De Wimbledonpartij van John Isner tegen Nicolas Mahut ging op dinsdag van start en eindigde pas op donderdag.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most aces served by an individual player in a professional tennis match is 113 by John Isner (USA) against Nicolas Mahut (France) at the 2010 Wimbledon Championships, in Wimbledon, London, UK, fro",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "beagle-keeper",
@@ -58,7 +87,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most balls caught by a dog with the paws in one minute is 14 and was achieved by Purin and her owner Makoto Kumagai (both Japan) in Sakura, Chiba, Japan, on 22 March 2015.",
       "explanation_en": "A Japanese beagle named Purin caught the balls with her paws as her owner threw them.",
-      "explanation_nl": "De Japanse beagle Purin ving de ballen met haar poten terwijl haar baasje ze gooide."
+      "explanation_nl": "De Japanse beagle Purin ving de ballen met haar poten terwijl haar baasje ze gooide.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most balls caught by a dog with the paws in one minute is 14 and was achieved by Purin and her owner Makoto Kumagai (both Japan) in Sakura, Chiba, Japan, on 22 March 2015.",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig maakrecord (ballen vangen met poten per minuut); geen aanknopingspunt.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "botbreuken-stuntman",
@@ -72,7 +115,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Evel Knievel (USA, b. Robert Craig Knievel), the pioneer of motorcycle long jumping exhibitions, had suffered 433 bone fractures by end of 1975.",
       "explanation_en": "By the end of 1975, motorcycle stuntman Evel Knievel had suffered more fractures than he had bones.",
-      "explanation_nl": "Motorstuntman Evel Knievel had eind 1975 al meer breuken opgelopen dan hij botten had."
+      "explanation_nl": "Motorstuntman Evel Knievel had eind 1975 al meer breuken opgelopen dan hij botten had.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Evel Knievel (USA, b. Robert Craig Knievel), the pioneer of motorcycle long jumping exhibitions, had suffered 433 bone fractures by end of 1975.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "negenling-overleefd",
@@ -86,7 +137,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "On 4 May 2021, 9 children were born to Halima Cisse (Mali) in the Ain Borja clinic in Casablanca, Morocco. This is the first known incidence of nonpulets surviving birth.",
       "explanation_en": "In 2021, Halima Cissé from Mali gave birth in Morocco to the first nonuplets known to have all survived.",
-      "explanation_nl": "Halima Cissé beviel in 2021 van de eerste negenling waarvan alle kinderen overleefden."
+      "explanation_nl": "Halima Cissé beviel in 2021 van de eerste negenling waarvan alle kinderen overleefden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On 4 May 2021, 9 children were born to Halima Cisse (Mali) in the Ain Borja clinic in Casablanca, Morocco. This is the first known incidence of nonpulets surviving birth.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "armstrong-hartslag",
@@ -100,12 +159,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "As for Armstrong, his heart was thumping 156 beats per minute according to bio-sensors.",
       "explanation_en": "Armstrong had to find a safe place to land as the fuel gauge crept towards empty.",
-      "explanation_nl": "Armstrong moest zelf een veilige landingsplek zoeken terwijl de brandstofmeter richting nul ging."
+      "explanation_nl": "Armstrong moest zelf een veilige landingsplek zoeken terwijl de brandstofmeter richting nul ging.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "As for Armstrong, his heart was thumping 156 beats per minute according to bio-sensors.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "kat-val-stoep",
-      "question_en": "How many storeys did a cat survive falling onto concrete?",
-      "question_nl": "Hoeveel verdiepingen viel een kat ooit op een betonnen stoep?",
+      "question_en": "From how many storeys did a cat fall onto concrete and survive?",
+      "question_nl": "Van hoeveel verdiepingen viel een kat op beton en overleefde?",
       "answer": 32,
       "unit": "verdiepingen",
       "category": "dieren",
@@ -114,7 +181,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The cat that free-fell 32 stories onto concrete was released after 48 hours of observation, having suffered mild pneumothorax and a chipped tooth.",
       "explanation_en": "The cat had a chipped tooth and a partially collapsed lung but went home after two days.",
-      "explanation_nl": "De kat had een beschadigde tand en een lichte klaplong en mocht na twee dagen naar huis."
+      "explanation_nl": "De kat had een beschadigde tand en een lichte klaplong en mocht na twee dagen naar huis.",
+      "vorige_vraag": {
+        "nl": "Hoeveel verdiepingen viel een kat ooit op een betonnen stoep?",
+        "en": "How many storeys did a cat survive falling onto concrete?",
+        "herschreven_op": "2026-12-20T16:23:22Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The cat that free-fell 32 stories onto concrete was released after 48 hours of observation, having suffered mild pneumothorax and a chipped tooth.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "reuzeninktvis-pupil",
@@ -128,7 +208,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "One photographed specimen of giant squid caught in February 1981 off Hawaii, USA, had a 9-cm pupil with a total eye diameter of at least 27 cm (10.6 in).",
       "explanation_en": "The pupil alone was wider than a tennis ball in the squid caught off Hawaii.",
-      "explanation_nl": "Alleen al de pupil van de bij Hawaï gevangen inktvis was breder dan een tennisbal."
+      "explanation_nl": "Alleen al de pupil van de bij Hawaï gevangen inktvis was breder dan een tennisbal.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "One photographed specimen of giant squid caught in February 1981 off Hawaii, USA, had a 9-cm pupil with a total eye diameter of at least 27 cm (10.6 in).",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eén gefotografeerd exemplaar, geen echt record; 'gefotografeerde' maakt de zin vaag.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "toto-loon",
@@ -142,7 +236,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Terry's $125 per week salary (equivalent to $2,900 in 2025), was more than that of many human actors in the film, and also more than the average working American at the time.",
       "explanation_en": "Terry the terrier earned more playing Toto than many human actors in the film.",
-      "explanation_nl": "Terriër Terry verdiende als Toto meer dan veel menselijke acteurs in de film."
+      "explanation_nl": "Terriër Terry verdiende als Toto meer dan veel menselijke acteurs in de film.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Terry's $125 per week salary (equivalent to $2,900 in 2025), was more than that of many human actors in the film, and also more than the average working American at the time.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "dinos-in-beeld",
@@ -156,7 +258,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The 127-minute film has 15 minutes of total screen time for the dinosaurs, including nine minutes of animatronics and six minutes of CGI.",
       "explanation_en": "Mechanical dinosaurs account for nine minutes and computer-generated ones for six.",
-      "explanation_nl": "Van die vijftien minuten zie je er negen mechanische dinosaurussen en zes computerdino’s."
+      "explanation_nl": "Van die vijftien minuten zie je er negen mechanische dinosaurussen en zes computerdino’s.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The 127-minute film has 15 minutes of total screen time for the dinosaurs, including nine minutes of animatronics and six minutes of CGI.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "carrey-grinch",
@@ -170,7 +280,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Over the course of filming, Carrey spent 92 days in Grinch makeup and eventually became more comfortable with the process.",
       "explanation_en": "Carrey compared wearing the costume to being buried alive.",
-      "explanation_nl": "Carrey vergeleek het dragen van het kostuum met levend begraven worden."
+      "explanation_nl": "Carrey vergeleek het dragen van het kostuum met levend begraven worden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Over the course of filming, Carrey spent 92 days in Grinch makeup and eventually became more comfortable with the process.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "ijsman-inkt",
@@ -184,7 +302,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Ötzi had a total of 61 tattoos.",
       "explanation_en": "Under the microscope, the pigment turned out to be made from ash or soot.",
-      "explanation_nl": "Onder de microscoop bleek het pigment van as of roet te zijn gemaakt."
+      "explanation_nl": "Onder de microscoop bleek het pigment van as of roet te zijn gemaakt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Ötzi had a total of 61 tattoos.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "big-ben-sneeuw",
@@ -198,12 +324,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Thus, it chimed-in the 1963 new year nine minutes late.",
       "explanation_en": "Snow and ice on the hands slowed the clock on New Year’s Eve.",
-      "explanation_nl": "Door sneeuw en ijs op de wijzers liep het uurwerk op oudejaarsavond achter."
+      "explanation_nl": "Door sneeuw en ijs op de wijzers liep het uurwerk op oudejaarsavond achter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Thus, it chimed-in the 1963 new year nine minutes late.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "luchtbrug-interval",
-      "question_en": "How often did planes arrive at the Berlin Airlift’s peak?",
-      "question_nl": "Hoe vaak landden vliegtuigen tijdens de Berlijnse luchtbrug op piekmomenten?",
+      "question_en": "Every how many seconds did a plane land during the Berlin Airlift?",
+      "question_nl": "Om de hoeveel seconden landde er een vliegtuig tijdens de Berlijnse luchtbrug?",
       "answer": 30,
       "unit": "seconden",
       "category": "geschiedenis",
@@ -212,7 +346,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "At the height of the airlift, one plane reached West Berlin every thirty seconds.",
       "explanation_en": "At the busiest point a plane arrived every half minute to supply West Berlin.",
-      "explanation_nl": "Om West-Berlijn te bevoorraden kwam er op het drukste moment elke halve minuut een vliegtuig aan."
+      "explanation_nl": "Om West-Berlijn te bevoorraden kwam er op het drukste moment elke halve minuut een vliegtuig aan.",
+      "vorige_vraag": {
+        "nl": "Hoe vaak landden vliegtuigen tijdens de Berlijnse luchtbrug op piekmomenten?",
+        "en": "How often did planes arrive at the Berlin Airlift’s peak?",
+        "herschreven_op": "2026-12-20T16:23:22Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "At the height of the airlift, one plane reached West Berlin every thirty seconds.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "recordtros-bananen",
@@ -226,7 +373,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The largest bunch of bananas, containing 473 individual bananas, was grown by Kabana SA and Tecorone SL (Spain) on the island of El Hierro, Canary Islands, Spain and weighed 130 kg (286 lb 9 oz) on 11 July 2001.",
       "explanation_en": "The whole bunch from El Hierro in the Canary Islands weighed 130 kilograms.",
-      "explanation_nl": "De tros van het Canarische eiland El Hierro woog 130 kilo."
+      "explanation_nl": "De tros van het Canarische eiland El Hierro woog 130 kilo.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The largest bunch of bananas, containing 473 individual bananas, was grown by Kabana SA and Tecorone SL (Spain) on the island of El Hierro, Canary Islands, Spain and weighed 130 kg (286 lb 9 oz) on 11",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "pepers-ruimtetaco",
@@ -240,7 +395,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "On Nov. 26, Expedition 66 Flight Engineer Mark Vande Hei harvested and with other members of the crew sampled some of the 26 chile peppers grown from four plants in the orbiting laboratory’s Advanced Plant Habitat (APH), with PH-04 also breaking the record for feeding the most astronauts from a crop grown in space.",
       "explanation_en": "The astronauts aboard the ISS ate some of their harvest on tacos.",
-      "explanation_nl": "De astronauten van het ISS aten een deel van hun oogst op taco’s."
+      "explanation_nl": "De astronauten van het ISS aten een deel van hun oogst op taco’s.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On Nov. 26, Expedition 66 Flight Engineer Mark Vande Hei harvested and with other members of the crew sampled some of the 26 chile peppers grown from four plants in the orbiting laboratory’s Advanced ",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klein oogstgetal zonder verrassing; niets om het mee te begrenzen.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "jobs-computers-order",
@@ -254,7 +423,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "After demonstrating a prototype at the Homebrew Computer Club, Jobs secured an order for 50 computers from the Byte Shop, enabling production of the Apple-1.",
       "explanation_en": "The owner of the Byte Shop insisted on fully assembled Apple I computers.",
-      "explanation_nl": "De eigenaar van de Byte Shop wilde alleen volledig gemonteerde Apple I’s."
+      "explanation_nl": "De eigenaar van de Byte Shop wilde alleen volledig gemonteerde Apple I’s.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "After demonstrating a prototype at the Homebrew Computer Club, Jobs secured an order for 50 computers from the Byte Shop, enabling production of the Apple-1.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "apollo-bliksem",
@@ -268,7 +445,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Shortly after being launched on a rainy day at Kennedy Space Center, Apollo 12 was twice struck by lightning, causing instrumentation problems but little damage.",
       "explanation_en": "The second lightning strike came just 52 seconds after liftoff.",
-      "explanation_nl": "De tweede blikseminslag kwam al 52 seconden na het opstijgen."
+      "explanation_nl": "De tweede blikseminslag kwam al 52 seconden na het opstijgen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Shortly after being launched on a rainy day at Kennedy Space Center, Apollo 12 was twice struck by lightning, causing instrumentation problems but little damage.",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klein getal (2) zonder verrassing: de bliksem is het leuke, niet het aantal.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "patent-veiligheidsspeld",
@@ -282,7 +473,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "After being issued U.S. patent #6,281 on April 10, 1849, Hunt sold the patent to W.R. Grace and Company for $400 (roughly $15,000 in 2025 dollars).",
       "explanation_en": "Walter Hunt used the proceeds to pay off a fifteen-dollar debt to a friend.",
-      "explanation_nl": "Walter Hunt betaalde van de opbrengst een schuld van vijftien dollar aan een vriend."
+      "explanation_nl": "Walter Hunt betaalde van de opbrengst een schuld van vijftien dollar aan een vriend.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "After being issued U.S. patent #6,281 on April 10, 1849, Hunt sold the patent to W.R. Grace and Company for $400 (roughly $15,000 in 2025 dollars).",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "minuut-koppen",
@@ -296,7 +495,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most touches of a football in one minute, using only the head, while keeping the ball in the air, is 341 by Gao Chong (China) on the set of Zheng Da Zong Yi - Guinness World Records Special in Beijing, China, on 3 November 2007.",
       "explanation_en": "Gao Chong kept the ball airborne for a minute using only his head.",
-      "explanation_nl": "Gao Chong hield de bal een minuut in de lucht met alleen zijn hoofd."
+      "explanation_nl": "Gao Chong hield de bal een minuut in de lucht met alleen zijn hoofd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most touches of a football in one minute, using only the head, while keeping the ball in the air, is 341 by Gao Chong (China) on the set of Zheng Da Zong Yi - Guinness World Records Special in Bei",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "rechte-hole",
@@ -310,7 +517,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The longest straight hole ever holed in one shot was, appropriately, the tenth (408m 447yd ) at Miracle Hills GC, Omaha, Nebraska, USA by Robert Mitera (b. 1944) on 7 Oct 1965.",
       "explanation_en": "In 1965 Robert Mitera aced the tenth hole at Miracle Hills in Nebraska.",
-      "explanation_nl": "Robert Mitera sloeg de bal in 1965 op de tiende hole direct in het gat."
+      "explanation_nl": "Robert Mitera sloeg de bal in 1965 op de tiende hole direct in het gat.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The longest straight hole ever holed in one shot was, appropriately, the tenth (408m 447yd ) at Miracle Hills GC, Omaha, Nebraska, USA by Robert Mitera (b. 1944) on 7 Oct 1965.",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "'Rechte hole' is golf-niche; spelers kennen het verschil niet.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "geiser-yellowstone",
@@ -324,7 +545,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "During the first few minutes of eruption, Steamboat’s jets typically exceed 90 metres (295 feet), and the tallest eruption ever measured reached a height of 137 metres (449 feet) on 19 July 2020.",
       "explanation_en": "Yellowstone’s Steamboat Geyser set this mark in July 2020.",
-      "explanation_nl": "De recorduitbarsting van de Steamboatgeiser in Yellowstone vond plaats in juli 2020."
+      "explanation_nl": "De recorduitbarsting van de Steamboatgeiser in Yellowstone vond plaats in juli 2020.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "During the first few minutes of eruption, Steamboat’s jets typically exceed 90 metres (295 feet), and the tallest eruption ever measured reached a height of 137 metres (449 feet) on 19 July 2020.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "tornadodag",
@@ -338,7 +567,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The peak activity occurred between 1AM CDT 27 April and 1AM CDT 28 April, with a total of 207 distinct tornadoes forming across the 24-hour period, according to the World Meteorological Organization.",
       "explanation_en": "During the April 2011 outbreak, this count ran from 1 a.m. to 1 a.m. the next day.",
-      "explanation_nl": "Tijdens de uitbraak van april 2011 was dit het aantal van één uur ’s nachts tot de volgende nacht."
+      "explanation_nl": "Tijdens de uitbraak van april 2011 was dit het aantal van één uur ’s nachts tot de volgende nacht.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The peak activity occurred between 1AM CDT 27 April and 1AM CDT 28 April, with a total of 207 distinct tornadoes forming across the 24-hour period, according to the World Meteorological Organization.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "tornado-overleefd",
@@ -352,7 +589,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The farthest distance survived in a tornado is 398 m (1,307 ft) achieved by Matt Suter (USA) in Missouri, USA on, 12 March 2006.",
       "explanation_en": "Matt Suter was swept from a mobile home and woke up in a field with only minor injuries.",
-      "explanation_nl": "Matt Suter werd uit een stacaravan geslingerd en kwam met lichte verwondingen bij in een veld."
+      "explanation_nl": "Matt Suter werd uit een stacaravan geslingerd en kwam met lichte verwondingen bij in een veld.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The farthest distance survived in a tornado is 398 m (1,307 ft) achieved by Matt Suter (USA) in Missouri, USA on, 12 March 2006.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "zeepbel-stuiteren",
@@ -366,7 +611,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most bounces of a soap bubble is 424 and was achieved by Su Chung-Tai (China) in Taipei, Taiwan, China, on 6 May 2021.",
       "explanation_en": "Su Chung-Tai bounced the same soap bubble hundreds of times in Taipei.",
-      "explanation_nl": "Su Chung-Tai liet in Taipei dezelfde zeepbel honderden keren stuiteren."
+      "explanation_nl": "Su Chung-Tai liet in Taipei dezelfde zeepbel honderden keren stuiteren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most bounces of a soap bubble is 424 and was achieved by Su Chung-Tai (China) in Taipei, Taiwan, China, on 6 May 2021.",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig maakrecord met een onbekende recordhouder.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "gamecontroller-knoppen",
@@ -380,7 +639,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The controller for Steel Battallion (Xbox, 2002) features 49 different inputs, including foot pedals, a gear lever, two control sticks and a button that activates the in-game windscreen wipers.",
       "explanation_en": "The Xbox controller for Steel Battalion even had a button for the windscreen wipers.",
-      "explanation_nl": "De Xbox-controller voor Steel Battalion had zelfs een knop voor de ruitenwissers."
+      "explanation_nl": "De Xbox-controller voor Steel Battalion had zelfs een knop voor de ruitenwissers.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The controller for Steel Battallion (Xbox, 2002) features 49 different inputs, including foot pedals, a gear lever, two control sticks and a button that activates the in-game windscreen wipers.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "lamp-verhuizing",
@@ -394,7 +661,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "It was deprived of electricity for only 22 minutes during the transfer, which was made in a specially designed box and with full firetruck escort.",
       "explanation_en": "The bulb travelled in a specially designed box with a fire engine escort.",
-      "explanation_nl": "De lamp reisde in een speciaal kistje onder begeleiding van brandweerwagens."
+      "explanation_nl": "De lamp reisde in een speciaal kistje onder begeleiding van brandweerwagens.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It was deprived of electricity for only 22 minutes during the transfer, which was made in a specially designed box and with full firetruck escort.",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekend verhaal, ingewikkelde zin; 22 minuten uit is niet te schatten.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "google-schijven",
@@ -408,7 +689,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The original server running the Google algorithm developed by engineering graduate students Larry Page and Sergey Brin, made up of ten 4-gigabyte disk drives, encased in toy building blocks, translucent plastic, and packing tape, 1996.",
       "explanation_en": "The students used toy bricks, clear plastic and packing tape for the case.",
-      "explanation_nl": "De studenten bouwden de behuizing van speelgoedblokjes, doorzichtig plastic en verpakkingstape."
+      "explanation_nl": "De studenten bouwden de behuizing van speelgoedblokjes, doorzichtig plastic en verpakkingstape.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The original server running the Google algorithm developed by engineering graduate students Larry Page and Sergey Brin, made up of ten 4-gigabyte disk drives, encased in toy building blocks, transluce",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "queen-video",
@@ -422,7 +711,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The video was recorded in just four hours on 10 November 1975, at a cost of £4,500.",
       "explanation_en": "The band shot the entire video on 10 November 1975 for £4,500.",
-      "explanation_nl": "De band nam de hele clip op 10 november 1975 op voor 4.500 pond."
+      "explanation_nl": "De band nam de hele clip op 10 november 1975 op voor 4.500 pond.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The video was recorded in just four hours on 10 November 1975, at a cost of £4,500.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "pannenkoek-omgooien",
@@ -436,7 +733,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most tosses of a pancake in one minute is 140 and was achieved by Brad Jolly (Australia), at Martin Place, in Sydney, New South Wales, Australia, on 21 February 2012.",
       "explanation_en": "Chef Brad Jolly tossed the pancake 150 times, but ten flips fell short of a full half-turn.",
-      "explanation_nl": "Kok Brad Jolly gooide de pannenkoek 150 keer op, maar tien keer draaide hij niet ver genoeg."
+      "explanation_nl": "Kok Brad Jolly gooide de pannenkoek 150 keer op, maar tien keer draaide hij niet ver genoeg.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most tosses of a pancake in one minute is 140 and was achieved by Brad Jolly (Australia), at Martin Place, in Sydney, New South Wales, Australia, on 21 February 2012.",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig minuutrecord; te veel van dit soort in deze portie.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "gillette-start",
@@ -450,7 +761,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Production began in 1903, when he sold a total of 51 razors and 168 blades.",
       "explanation_en": "Alongside those 168 blades, Gillette sold just 51 razors.",
-      "explanation_nl": "Naast die 168 losse mesjes verkocht Gillette maar 51 houders."
+      "explanation_nl": "Naast die 168 losse mesjes verkocht Gillette maar 51 houders.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Production began in 1903, when he sold a total of 51 razors and 168 blades.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "shuttle-tegels",
@@ -464,7 +783,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "A total of sixteen tiles were lost and 148 tiles were damaged.",
       "explanation_en": "NASA counted another 148 damaged tiles in addition to those lost.",
-      "explanation_nl": "Naast de verloren tegels telde NASA nog 148 beschadigde exemplaren."
+      "explanation_nl": "Naast de verloren tegels telde NASA nog 148 beschadigde exemplaren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "A total of sixteen tiles were lost and 148 tiles were damaged.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "cavia-kloof",
@@ -478,7 +805,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The longest jump by a guinea pig was achieved by Truffles (UK), who cleared a gap of 48 cm (18.89 in) in Rosyth, Fife, UK, on 6th April 2012.",
       "explanation_en": "Truffles first improved the record from 30 to 40 centimetres, then beat it again.",
-      "explanation_nl": "Cavia Truffles verbeterde het eigen record eerst van 30 naar 40 centimeter en daarna nog eens."
+      "explanation_nl": "Cavia Truffles verbeterde het eigen record eerst van 30 naar 40 centimeter en daarna nog eens.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The longest jump by a guinea pig was achieved by Truffles (UK), who cleared a gap of 48 cm (18.89 in) in Rosyth, Fife, UK, on 6th April 2012.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "inparkeren-achteruit",
@@ -492,7 +827,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The tightest parallel park in reverse has a space 34 cm (1 ft 1.3 in) larger than the car, and was achieved by Alastair Moffatt (UK) for Guinness World Records Day 2015 at Brooklands, Weybridge, UK, on 12 November 2015.",
       "explanation_en": "Alastair Moffatt’s parking space was just 34 centimetres longer than his car.",
-      "explanation_nl": "De parkeerplek was in totaal 34 centimeter langer dan de auto van Alastair Moffatt."
+      "explanation_nl": "De parkeerplek was in totaal 34 centimeter langer dan de auto van Alastair Moffatt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The tightest parallel park in reverse has a space 34 cm (1 ft 1.3 in) larger than the car, and was achieved by Alastair Moffatt (UK) for Guinness World Records Day 2015 at Brooklands, Weybridge, UK, o",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig maakrecord in centimeters speling; lastig voor te stellen.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "vliegreis-rond-aarde",
@@ -506,7 +855,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The 175-day journey from April to September covered over 26,345 miles (42,398 km).",
       "explanation_en": "The crews covered over 42,000 kilometres between April and September 1924.",
-      "explanation_nl": "De vliegers legden in 1924 ruim 42.000 kilometer af tussen april en september."
+      "explanation_nl": "De vliegers legden in 1924 ruim 42.000 kilometer af tussen april en september.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The 175-day journey from April to September covered over 26,345 miles (42,398 km).",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "piano-minuut",
@@ -520,7 +877,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most piano key hits in one minute is 1,030 and was achieved by Keita Hattori (Japan) in Musashino, Tokyo, Japan on 20 December 2024.",
       "explanation_en": "Keita Hattori averaged more than seventeen keystrokes per second in Tokyo.",
-      "explanation_nl": "Keita Hattori sloeg in Tokio gemiddeld meer dan zeventien keer per seconde een toets aan."
+      "explanation_nl": "Keita Hattori sloeg in Tokio gemiddeld meer dan zeventien keer per seconde een toets aan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most piano key hits in one minute is 1,030 and was achieved by Keita Hattori (Japan) in Musashino, Tokyo, Japan on 20 December 2024.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "eieren-breken",
@@ -534,7 +899,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most eggs cracked in one minute with one hand is 32 and was achieved by Ross McCurdy (USA) in Kingston, Washington, USA, on 16 June 2011.",
       "explanation_en": "The breakfast restaurant owner had to keep every bit of shell out of the bowls.",
-      "explanation_nl": "De eigenaar van een ontbijtrestaurant mocht geen stukje schaal in de kommen laten vallen."
+      "explanation_nl": "De eigenaar van een ontbijtrestaurant mocht geen stukje schaal in de kommen laten vallen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most eggs cracked in one minute with one hand is 32 and was achieved by Ross McCurdy (USA) in Kingston, Washington, USA, on 16 June 2011.",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Willekeurig minuutrecord; te veel van dit soort in deze portie.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "bitcoin-pizzas",
@@ -548,7 +927,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "A fellow user took Hanyecz up on the offer, paying $25 to order the two pizzas and receiving 10,000 bitcoins (then worth around $41) in return.",
       "explanation_en": "A programmer sent the coins to someone who ordered him two large pizzas for $25 in total.",
-      "explanation_nl": "Een programmeur stuurde de bitcoins naar iemand die voor hem twee grote pizza’s van samen 25 dollar bestelde."
+      "explanation_nl": "Een programmeur stuurde de bitcoins naar iemand die voor hem twee grote pizza’s van samen 25 dollar bestelde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "A fellow user took Hanyecz up on the offer, paying $25 to order the two pizzas and receiving 10,000 bitcoins (then worth around $41) in return.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "taart-veiling",
@@ -562,7 +949,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "A box containing a piece of the Duke and Duchess of Windsor's 1937 wedding cake sold at Sotheby's, New York, USA on 27 February 1998 for $29,900 (£18,163) to Benjamin and Amanda Yin of San Francisco, USA.",
       "explanation_en": "The slice came from the Duke and Duchess of Windsor’s 1937 wedding and went to auction in 1998.",
-      "explanation_nl": "Het stukje kwam van een Britse koninklijke bruiloft uit 1937 en ging pas in 1998 onder de hamer."
+      "explanation_nl": "Het stukje kwam van een Britse koninklijke bruiloft uit 1937 en ging pas in 1998 onder de hamer.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "A box containing a piece of the Duke and Duchess of Windsor's 1937 wedding cake sold at Sotheby's, New York, USA on 27 February 1998 for $29,900 (£18,163) to Benjamin and Amanda Yin of San Francisco, ",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "poes-levensrecord",
@@ -576,7 +971,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "A tabby cat named Dusty , born 1935, of Bonham, Texas, USA produced 420 kittens during her breeding life.",
       "explanation_en": "Dusty, a tabby from Texas, had just one kitten in her final litter.",
-      "explanation_nl": "De Texaanse poes Dusty kreeg in haar laatste nestje maar één kitten."
+      "explanation_nl": "De Texaanse poes Dusty kreeg in haar laatste nestje maar één kitten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "A tabby cat named Dusty , born 1935, of Bonham, Texas, USA produced 420 kittens during her breeding life.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "namen-kwartier",
@@ -590,7 +993,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "On 19 December 2020, memory athlete Emma Alam (Pakistan) broke the record for putting names to faces by correctly spelling and recalling 218 at the 29th World Memory Championship.",
       "explanation_en": "After the fifteen minutes Emma Alam had another 35 minutes to write the names down correctly.",
-      "explanation_nl": "Emma Alam kreeg na het kwartier nog 35 minuten om de namen correct op te schrijven."
+      "explanation_nl": "Emma Alam kreeg na het kwartier nog 35 minuten om de namen correct op te schrijven.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On 19 December 2020, memory athlete Emma Alam (Pakistan) broke the record for putting names to faces by correctly spelling and recalling 218 at the 29th World Memory Championship.",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Wedstrijdformaat (namen in 15 minuten) is willekeurig; geen aanknopingspunt.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "smiley-tekentijd",
@@ -604,12 +1021,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The whole drawing took 10 minutes to complete, and earned him $45.",
       "explanation_en": "Harvey Ball earned 45 dollars for those few lines in 1963.",
-      "explanation_nl": "Harvey Ball verdiende in 1963 met die paar lijnen 45 dollar."
+      "explanation_nl": "Harvey Ball verdiende in 1963 met die paar lijnen 45 dollar.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The whole drawing took 10 minutes to complete, and earned him $45.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "windows-opstartgeluid",
-      "question_en": "How many tunes did the Windows 95 startup composer write?",
-      "question_nl": "Hoeveel opstartdeuntjes maakte de componist voor Windows 95?",
+      "question_en": "How many startup tunes did Brian Eno write for Windows 95?",
+      "question_nl": "Hoeveel opstartdeuntjes maakte Brian Eno voor Windows 95?",
       "answer": 84,
       "unit": "versies",
       "category": "muziek",
@@ -618,7 +1043,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "In fact, I made 84 pieces.",
       "explanation_en": "Microsoft asked Brian Eno for something inspiring that lasted barely three seconds.",
-      "explanation_nl": "Microsoft vroeg Brian Eno om iets inspirerends van amper drie seconden."
+      "explanation_nl": "Microsoft vroeg Brian Eno om iets inspirerends van amper drie seconden.",
+      "vorige_vraag": {
+        "nl": "Hoeveel opstartdeuntjes maakte de componist voor Windows 95?",
+        "en": "How many tunes did the Windows 95 startup composer write?",
+        "herschreven_op": "2026-12-20T16:23:22Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "In fact, I made 84 pieces.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "indiana-rolkei",
@@ -632,7 +1070,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The giant boulder—made of fiberglass, plaster and wood—was designed to be 65 ft (20 m) wide, but this was reduced to 22 ft (6.7 m), with the resulting prop weighing 300 lb (140 kg).",
       "explanation_en": "The Raiders of the Lost Ark crew used fibreglass, plaster and wood.",
-      "explanation_nl": "De makers van Raiders of the Lost Ark gebruikten glasvezel, gips en hout."
+      "explanation_nl": "De makers van Raiders of the Lost Ark gebruikten glasvezel, gips en hout.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The giant boulder—made of fiberglass, plaster and wood—was designed to be 65 ft (20 m) wide, but this was reduced to 22 ft (6.7 m), with the resulting prop weighing 300 lb (140 kg).",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "eiffel-stelten",
@@ -646,7 +1092,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "On the 9th September, a baker from the Landes climbed the 347 steps that lead up to the first floor on stilts!",
       "explanation_en": "In 1889 the baker made it to the first floor on stilts.",
-      "explanation_nl": "De bakker haalde in 1889 op stelten de eerste verdieping."
+      "explanation_nl": "De bakker haalde in 1889 op stelten de eerste verdieping.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On the 9th September, a baker from the Landes climbed the 347 steps that lead up to the first floor on stilts!",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Onbekende bakker (Jan Jantje); traptreden naar de eerste verdieping zijn saai.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     },
     {
       "id": "kaak-tandjes",
@@ -660,7 +1120,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Surgeons at the Saveetha Dental College and Hospital in Chennai, India, operated and found 526 teeth crammed inside his mouth.",
       "explanation_en": "The tiny teeth were packed into a sac in a seven-year-old boy’s jaw.",
-      "explanation_nl": "Bij een zevenjarige jongen zaten de tandjes samen in een soort zakje in de kaak."
+      "explanation_nl": "Bij een zevenjarige jongen zaten de tandjes samen in een soort zakje in de kaak.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Surgeons at the Saveetha Dental College and Hospital in Chennai, India, operated and found 526 teeth crammed inside his mouth.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "fiets-bezetting",
@@ -674,7 +1142,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most individuals riding on a single bicycle is 19 by members of the Jago Sports Club, Java at Semerang, Java, Indonesia on 30 June 1988.",
       "explanation_en": "Members of an Indonesian sports club rode 200 metres together like this.",
-      "explanation_nl": "De leden van een Indonesische sportclub reden zo samen 200 meter."
+      "explanation_nl": "De leden van een Indonesische sportclub reden zo samen 200 meter.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most individuals riding on a single bicycle is 19 by members of the Jago Sports Club, Java at Semerang, Java, Indonesia on 30 June 1988.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "geleidehond-trap",
@@ -688,7 +1164,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "She led her owner and 30 other people down 1,463 steps out of the tower.",
       "explanation_en": "Roselle guided her owner out of the North Tower from the 78th floor.",
-      "explanation_nl": "Geleidehond Roselle bracht haar baasje vanaf de 78e verdieping van de noordelijke toren naar buiten."
+      "explanation_nl": "Geleidehond Roselle bracht haar baasje vanaf de 78e verdieping van de noordelijke toren naar buiten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "She led her owner and 30 other people down 1,463 steps out of the tower.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "water-terug-iss",
@@ -702,7 +1186,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "“We have now demonstrated that we can reach total water recovery of 98%, thanks to the brine processor.”",
       "explanation_en": "The station recovered water even from the brine left after processing urine.",
-      "explanation_nl": "Het ruimtestation won zelfs water terug uit de zoute restvloeistof van verwerkte urine."
+      "explanation_nl": "Het ruimtestation won zelfs water terug uit de zoute restvloeistof van verwerkte urine.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "“We have now demonstrated that we can reach total water recovery of 98%, thanks to the brine processor.”",
+        "plezier": 2,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Percentage vlak onder 100 is voorspelbaar; weinig verrassing.",
+          "op": "2026-12-20T16:23:22Z"
+        }
+      }
     }
   ]
 }
