@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "rood-argentijnse-wedstrijd",
-      "question_en": "How many players saw red in Argentina’s record-breaking football match?",
-      "question_nl": "Hoeveel spelers kregen ooit rood in één Argentijnse voetbalwedstrijd?",
+      "question_en": "How many players were ever sent off in one football match?",
+      "question_nl": "Hoeveel spelers kregen ooit rood in één voetbalwedstrijd?",
       "answer": 36,
       "unit": "spelers",
       "category": "sport",
@@ -16,7 +16,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The highest reported number of players sent off in a single football match is 36 in the Argentine Primera D game",
       "explanation_en": "After a brawl, the referee sent off both teams and all fourteen substitutes.",
-      "explanation_nl": "Na een vechtpartij stuurde de scheidsrechter beide elftallen én alle veertien wisselspelers weg."
+      "explanation_nl": "Na een vechtpartij stuurde de scheidsrechter beide elftallen én alle veertien wisselspelers weg.",
+      "vorige_vraag": {
+        "nl": "Hoeveel spelers kregen ooit rood in één Argentijnse voetbalwedstrijd?",
+        "en": "How many players saw red in Argentina’s record-breaking football match?",
+        "herschreven_op": "2026-12-20T11:58:39Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The highest reported number of players sent off in a single football match is 36 in the Argentine Primera D game",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "kanaal-zonder-stop",
@@ -30,7 +43,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "On 17 September 2019, ultra-swimmer Sarah Thomas (USA) swam across the English Channel four times consecutively without stopping,",
       "explanation_en": "Sarah Thomas swam for 54 hours and 10 minutes, finishing on the English beach where she started.",
-      "explanation_nl": "Sarah Thomas zwom 54 uur en 10 minuten en eindigde op het Engelse strand waar ze begon."
+      "explanation_nl": "Sarah Thomas zwom 54 uur en 10 minuten en eindigde op het Engelse strand waar ze begon.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On 17 September 2019, ultra-swimmer Sarah Thomas (USA) swam across the English Channel four times consecutively without stopping,",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "oudste-medaillewinnaar",
@@ -44,7 +65,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Oscar Swahn (Sweden, b. 20 October 1847) was 72 years 281 days old when he won a silver medal",
       "explanation_en": "Sweden’s Oscar Swahn won silver with his shooting team in Antwerp in 1920.",
-      "explanation_nl": "De Zweed Oscar Swahn won in 1920 zilver met zijn schietploeg in Antwerpen."
+      "explanation_nl": "De Zweed Oscar Swahn won in 1920 zilver met zijn schietploeg in Antwerpen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Oscar Swahn (Sweden, b. 20 October 1847) was 72 years 281 days old when he won a silver medal",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "muizenworp",
@@ -58,7 +87,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "A mouse belonging to M Ogilvie, of Blackpool, UK gave birth to a litter of 34 on the 12 February 1982, 33 of which survived.",
       "explanation_en": "Of the pups born in Blackpool, England, in 1982, 33 survived.",
-      "explanation_nl": "Van de jongen die in 1982 in het Engelse Blackpool werden geboren, overleefden er 33."
+      "explanation_nl": "Van de jongen die in 1982 in het Engelse Blackpool werden geboren, overleefden er 33.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "A mouse belonging to M Ogilvie, of Blackpool, UK gave birth to a litter of 34 on the 12 February 1982, 33 of which survived.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "oudste-reuzenpanda",
@@ -72,7 +109,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "arrived at Ocean Park Hong Kong in March 1999 and remained there until passing away on 16 October 2016 at the age of 38.",
       "explanation_en": "Jia Jia spent the last seventeen years of her life in Hong Kong.",
-      "explanation_nl": "Jia Jia bracht de laatste zeventien jaar van haar leven door in Hongkong."
+      "explanation_nl": "Jia Jia bracht de laatste zeventien jaar van haar leven door in Hongkong.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "arrived at Ocean Park Hong Kong in March 1999 and remained there until passing away on 16 October 2016 at the age of 38.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "vlo-verspringen",
@@ -86,7 +131,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "a specimen of the Common flea (Pulex irritans), allowed to leap at will, performed a long jump of 33 cm",
       "explanation_en": "In the same 1910 experiment, the flea also jumped nearly twenty centimetres high.",
-      "explanation_nl": "Bij dezelfde proef in 1910 sprong de vlo ook bijna twintig centimeter hoog."
+      "explanation_nl": "Bij dezelfde proef in 1910 sprong de vlo ook bijna twintig centimeter hoog.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "a specimen of the Common flea (Pulex irritans), allowed to leap at will, performed a long jump of 33 cm",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "laagste-rusthartslag",
@@ -100,7 +153,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The lowest resting heart beat on record is 27 bpm belonging to Martin Brady",
       "explanation_en": "During the test on Guernsey, the average gap between heartbeats was over two seconds.",
-      "explanation_nl": "Bij de meting op Guernsey zat er gemiddeld ruim twee seconden tussen twee hartslagen."
+      "explanation_nl": "Bij de meting op Guernsey zat er gemiddeld ruim twee seconden tussen twee hartslagen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The lowest resting heart beat on record is 27 bpm belonging to Martin Brady",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "langste-operatie",
@@ -114,12 +175,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most protracted operation reported lasted for 96 hours and was performed on 4-8 February 1951 in Chicago, Illinois, USA",
       "explanation_en": "The operation to remove a cyst began on 4 February 1951 and ended on 8 February.",
-      "explanation_nl": "De operatie om een cyste te verwijderen begon op 4 februari 1951 en eindigde op 8 februari."
+      "explanation_nl": "De operatie om een cyste te verwijderen begon op 4 februari 1951 en eindigde op 8 februari.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most protracted operation reported lasted for 96 hours and was performed on 4-8 February 1951 in Chicago, Illinois, USA",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "val-zonder-parachute",
-      "question_en": "What’s the highest fall anyone has survived without a parachute?",
-      "question_nl": "Van welke recordhoogte overleefde iemand een val zonder parachute?",
+      "question_en": "From how high did anyone ever survive a fall without a parachute?",
+      "question_nl": "Van hoe hoog overleefde iemand ooit een val zonder parachute?",
       "answer": 10160,
       "unit": "meter",
       "category": "lichaam",
@@ -128,7 +197,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "when she survived a fall from 10,160 m (33,333 ft)",
       "explanation_en": "Flight attendant Vesna Vulović was the sole survivor when her plane broke apart in midair in 1972.",
-      "explanation_nl": "Stewardess Vesna Vulović was de enige overlevende toen haar vliegtuig in 1972 in de lucht uiteenviel."
+      "explanation_nl": "Stewardess Vesna Vulović was de enige overlevende toen haar vliegtuig in 1972 in de lucht uiteenviel.",
+      "vorige_vraag": {
+        "nl": "Van welke recordhoogte overleefde iemand een val zonder parachute?",
+        "en": "What’s the highest fall anyone has survived without a parachute?",
+        "herschreven_op": "2026-12-20T11:58:39Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "when she survived a fall from 10,160 m (33,333 ft)",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "titanic-honden",
@@ -142,7 +224,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The ship carried at least twelve dogs, only three of which survived.",
       "explanation_en": "The dogs were all tiny and stayed in cabins with their owners.",
-      "explanation_nl": "De honden waren allemaal klein en sliepen bij hun baasjes in de hut."
+      "explanation_nl": "De honden waren allemaal klein en sliepen bij hun baasjes in de hut.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The ship carried at least twelve dogs, only three of which survived.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "toetanchamon-doodskisten",
@@ -156,12 +246,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "It had been interred in three coffins, which sat in the sarcophagus like Russian nesting dolls.",
       "explanation_en": "Embalming resins had glued the two innermost coffins together.",
-      "explanation_nl": "De twee binnenste kisten waren door de balsemhars aan elkaar vastgeplakt."
+      "explanation_nl": "De twee binnenste kisten waren door de balsemhars aan elkaar vastgeplakt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It had been interred in three coffins, which sat in the sarcophagus like Russian nesting dolls.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "lego-slijtage",
-      "question_en": "How often did two LEGO bricks click together during testing?",
-      "question_nl": "Hoe vaak klikten twee LEGO-steentjes in een slijtagetest in elkaar?",
+      "question_en": "How many times did two LEGO bricks click together before wearing out?",
+      "question_nl": "Hoe vaak klikten twee LEGO-steentjes in elkaar voordat ze sleten?",
       "answer": 37112,
       "unit": "keer",
       "category": "thuis",
@@ -170,7 +268,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "In the end, they were put together and taken apart 37,112 times.",
       "explanation_en": "A machine spent ten days snapping the bricks together and pulling them apart.",
-      "explanation_nl": "Een machine klikte de steentjes tien dagen lang in en uit elkaar."
+      "explanation_nl": "Een machine klikte de steentjes tien dagen lang in en uit elkaar.",
+      "vorige_vraag": {
+        "nl": "Hoe vaak klikten twee LEGO-steentjes in een slijtagetest in elkaar?",
+        "en": "How often did two LEGO bricks click together during testing?",
+        "herschreven_op": "2026-12-20T11:58:39Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "In the end, they were put together and taken apart 37,112 times.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "miele-wasmachinedeur",
@@ -184,7 +295,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The doors on our washing machines are opened, closed, locked and unlocked 60,000 times",
       "explanation_en": "Each cycle also includes locking and unlocking the door.",
-      "explanation_nl": "Bij elke ronde gaat de deur ook op slot en weer van het slot."
+      "explanation_nl": "Bij elke ronde gaat de deur ook op slot en weer van het slot.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The doors on our washing machines are opened, closed, locked and unlocked 60,000 times",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het getal kiest het merk zelf voor zijn test; niets om te schatten.",
+          "op": "2026-12-20T11:58:39Z"
+        }
+      }
     },
     {
       "id": "eerste-afstandsbediening",
@@ -198,12 +323,26 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The viewer used a highly directional flashlight to activate the four control functions,",
       "explanation_en": "Viewers aimed a beam of light at one of the four corners of the screen.",
-      "explanation_nl": "De kijker scheen met een lampje op een van de vier hoeken van het scherm."
+      "explanation_nl": "De kijker scheen met een lampje op een van de vier hoeken van het scherm.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The viewer used a highly directional flashlight to activate the four control functions,",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klein getal zonder verrassing.",
+          "op": "2026-12-20T11:58:39Z"
+        }
+      }
     },
     {
       "id": "ruimtewandeling-zwembad",
-      "question_en": "How long do NASA astronauts train underwater per hour spacewalking?",
-      "question_nl": "Hoelang oefenen NASA-astronauten onder water per uur ruimtewandeling?",
+      "question_en": "How many hours do astronauts train underwater per hour of spacewalk?",
+      "question_nl": "Hoeveel uur oefenen astronauten onder water per uur ruimtewandeling?",
       "answer": 7,
       "unit": "uur",
       "category": "ruimte",
@@ -212,7 +351,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "For every one hour that astronauts will spend spacewalking, they must train for seven hours in the NBL.",
       "explanation_en": "NASA has a special pool where astronauts practise in their spacesuits.",
-      "explanation_nl": "NASA heeft een speciaal zwembad waarin astronauten met hun ruimtepak aan oefenen."
+      "explanation_nl": "NASA heeft een speciaal zwembad waarin astronauten met hun ruimtepak aan oefenen.",
+      "vorige_vraag": {
+        "nl": "Hoelang oefenen NASA-astronauten onder water per uur ruimtewandeling?",
+        "en": "How long do NASA astronauts train underwater per hour spacewalking?",
+        "herschreven_op": "2026-12-20T11:58:39Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "For every one hour that astronauts will spend spacewalking, they must train for seven hours in the NBL.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "mars-eerste-fotos",
@@ -226,7 +378,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The 22 photographs taken by Mariner revealed the existence of lunar type craters upon a desert-like surface.",
       "explanation_en": "The team coloured in the first picture from Mariner 4 by hand.",
-      "explanation_nl": "Het team kleurde de eerste foto van Mariner 4 met de hand in."
+      "explanation_nl": "Het team kleurde de eerste foto van Mariner 4 met de hand in.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The 22 photographs taken by Mariner revealed the existence of lunar type craters upon a desert-like surface.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "vaakst-gestolen-schilderij",
@@ -240,7 +400,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The altarpiece has been the victim of 13 crimes and seven thefts since it was first unveiled.",
       "explanation_en": "One of the two panels stolen from the Ghent Altarpiece in 1934 is still missing.",
-      "explanation_nl": "Van de twee panelen die in 1934 uit het Gentse Lam Gods verdwenen, is er nog altijd één zoek."
+      "explanation_nl": "Van de twee panelen die in 1934 uit het Gentse Lam Gods verdwenen, is er nog altijd één zoek.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The altarpiece has been the victim of 13 crimes and seven thefts since it was first unveiled.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "pitstops-winnaar",
@@ -254,7 +422,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "It had the most Safety Car deployments with six and the most pit-stops by a winning driver, with Jenson Button entering the pit-lane six times.",
       "explanation_en": "Jenson Button won a race lasting over four hours in Canada in 2011.",
-      "explanation_nl": "Jenson Button won in 2011 in Canada een race die ruim vier uur duurde."
+      "explanation_nl": "Jenson Button won in 2011 in Canada een race die ruim vier uur duurde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It had the most Safety Car deployments with six and the most pit-stops by a winning driver, with Jenson Button entering the pit-lane six times.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Te veel Formule 1-kennis nodig; voor de meeste spelers een gok.",
+          "op": "2026-12-20T11:58:39Z"
+        }
+      }
     },
     {
       "id": "matrix-kogels",
@@ -268,7 +450,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "On an all-green soundstage in Sydney, Reeves was connected to wires and placed amid a cascading semicircle made up of 120 still cameras.",
       "explanation_en": "As Neo dodged the bullets, Keanu Reeves hung from wires and the cameras fired in sequence.",
-      "explanation_nl": "Toen Neo de kogels ontweek, hing Keanu Reeves aan kabels en gingen de camera’s na elkaar af."
+      "explanation_nl": "Toen Neo de kogels ontweek, hing Keanu Reeves aan kabels en gingen de camera’s na elkaar af.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On an all-green soundstage in Sydney, Reeves was connected to wires and placed amid a cascading semicircle made up of 120 still cameras.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "jaws-haaien",
@@ -282,7 +472,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The mold yielded three latex and rubber casts that were used in production.",
       "explanation_en": "Spielberg named the shark Bruce after his lawyer.",
-      "explanation_nl": "Spielberg noemde de haai Bruce, naar zijn advocaat."
+      "explanation_nl": "Spielberg noemde de haai Bruce, naar zijn advocaat.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The mold yielded three latex and rubber casts that were used in production.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "beatles-debuutalbum",
@@ -296,7 +494,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "With ten of the album's tracks recorded in just one day,",
       "explanation_en": "The band rushed into the studio after the success of the single Please Please Me.",
-      "explanation_nl": "De band ging in allerijl de studio in na het succes van de single Please Please Me."
+      "explanation_nl": "De band ging in allerijl de studio in na het succes van de single Please Please Me.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "With ten of the album's tracks recorded in just one day,",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "mario-hoogte",
@@ -310,7 +516,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The original Mario was a 16 X 16 pixellated image.",
       "explanation_en": "Mario’s moustache saved the designer the pixels he would have needed to draw a mouth.",
-      "explanation_nl": "Dankzij de snor hoefde de tekenaar geen pixels aan een mond te besteden."
+      "explanation_nl": "Dankzij de snor hoefde de tekenaar geen pixels aan een mond te besteden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The original Mario was a 16 X 16 pixellated image.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "mcnuggets-vormen",
@@ -324,7 +538,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Once everything is mixed, we create the four famous Chicken McNuggets® shapes—bell, boot, ball and bone.",
       "explanation_en": "McDonald’s calls the shapes the bell, the boot, the ball and the bone.",
-      "explanation_nl": "McDonald’s noemt de vormen de bel, de laars, de bal en het bot."
+      "explanation_nl": "McDonald’s noemt de vormen de bel, de laars, de bal en het bot.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Once everything is mixed, we create the four famous Chicken McNuggets® shapes—bell, boot, ball and bone.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "hamburger-grill",
@@ -338,7 +560,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "the beef patty is cooked on the grill in 42 seconds",
       "explanation_en": "The thicker Quarter Pounder patty spends 112 seconds on the grill there.",
-      "explanation_nl": "Het dikkere vlees van een Quarter Pounder ligt daar 112 seconden op de grill."
+      "explanation_nl": "Het dikkere vlees van een Quarter Pounder ligt daar 112 seconden op de grill.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "the beef patty is cooked on the grill in 42 seconds",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Alleen in Groot-Brittannië, en het verschilt per land en menu.",
+          "op": "2026-12-20T11:58:39Z"
+        }
+      }
     },
     {
       "id": "instantnoedels-wachten",
@@ -352,7 +588,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Since Chicken Ramen, a food ready to eat in just two minutes after adding hot water,",
       "explanation_en": "The Japanese inventor discovered that he could flash-fry the noodles in advance.",
-      "explanation_nl": "De Japanse uitvinder ontdekte dat hij de noedels vooraf kon frituren."
+      "explanation_nl": "De Japanse uitvinder ontdekte dat hij de noedels vooraf kon frituren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Since Chicken Ramen, a food ready to eat in just two minutes after adding hot water,",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "heinz-tomaten",
@@ -366,7 +610,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Tomatoes (148g per 100g Tomato Ketchup)",
       "explanation_en": "As water is removed, the tomatoes alone can weigh more than the finished ketchup.",
-      "explanation_nl": "Doordat er water verdwijnt, kan de tomaat alleen al meer wegen dan de uiteindelijke ketchup."
+      "explanation_nl": "Doordat er water verdwijnt, kan de tomaat alleen al meer wegen dan de uiteindelijke ketchup.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Tomatoes (148g per 100g Tomato Ketchup)",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "ijscursus",
@@ -380,7 +632,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Ben and Jerry moved to Vermont and completed a $5 correspondence course in ice cream-making from Penn State University.",
       "explanation_en": "They took the course by mail and aced the test because they could use their book.",
-      "explanation_nl": "Ze volgden de cursus per post en haalden de maximale score omdat ze hun boek bij de toets mochten gebruiken."
+      "explanation_nl": "Ze volgden de cursus per post en haalden de maximale score omdat ze hun boek bij de toets mochten gebruiken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Ben and Jerry moved to Vermont and completed a $5 correspondence course in ice cream-making from Penn State University.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "everest-op-de-top",
@@ -394,7 +654,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The pair spent only 15 minutes on top.",
       "explanation_en": "On the summit, Edmund Hillary looked for signs of two climbers who had vanished in 1924.",
-      "explanation_nl": "Edmund Hillary zocht op de top nog naar sporen van twee klimmers die in 1924 waren verdwenen."
+      "explanation_nl": "Edmund Hillary zocht op de top nog naar sporen van twee klimmers die in 1924 waren verdwenen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The pair spent only 15 minutes on top.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "nba-puntenrecord",
@@ -408,7 +676,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Wilt Chamberlain set an NBA record when he scored 100 points in 1962.",
       "explanation_en": "Wilt Chamberlain had 41 points at halftime and added another 31 in the last quarter.",
-      "explanation_nl": "Wilt Chamberlain had bij rust al 41 punten en maakte er in het laatste kwart nog 31."
+      "explanation_nl": "Wilt Chamberlain had bij rust al 41 punten en maakte er in het laatste kwart nog 31.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Wilt Chamberlain set an NBA record when he scored 100 points in 1962.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "hole-in-one-record",
@@ -422,7 +698,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most holes-in-one in a single round of golf is 3,",
       "explanation_en": "Patrick Wills set the record at a tournament celebrating the summer solstice.",
-      "explanation_nl": "Patrick Wills vestigde het record tijdens een golftoernooi rond de langste dag van het jaar."
+      "explanation_nl": "Patrick Wills vestigde het record tijdens een golftoernooi rond de langste dag van het jaar.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most holes-in-one in a single round of golf is 3,",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "goud-een-editie",
@@ -436,12 +720,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "In 2008 Phelps claimed eight gold medals, breaking the previous record of seven, set by his countryman Mark Spitz in 1972.",
       "explanation_en": "Michael Phelps won five individual events and three relays in Beijing.",
-      "explanation_nl": "Michael Phelps won in Peking vijf individuele nummers en drie estafettes."
+      "explanation_nl": "Michael Phelps won in Peking vijf individuele nummers en drie estafettes.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "In 2008 Phelps claimed eight gold medals, breaking the previous record of seven, set by his countryman Mark Spitz in 1972.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "langste-man-vader",
-      "question_en": "At what age did history’s tallest man outgrow his father?",
-      "question_nl": "Wanneer groeide de langste man ooit zijn vader voorbij?",
+      "question_en": "How old was the tallest man ever when he outgrew his father?",
+      "question_nl": "Hoe oud was de langste man ooit toen hij zijn vader voorbijgroeide?",
       "answer": 8,
       "unit": "jaar",
       "category": "lichaam",
@@ -450,7 +742,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Aged eight, he overtook his 5-ft 11-in-tall (180.3-cm) tall father, Harold F Wadlow, and towered over his four younger siblings.",
       "explanation_en": "As a child, Robert Wadlow could carry his father, who stood over 180 centimetres tall, up the stairs.",
-      "explanation_nl": "Robert Wadlow kon als kind zijn vader van ruim een meter tachtig de trap op dragen."
+      "explanation_nl": "Robert Wadlow kon als kind zijn vader van ruim een meter tachtig de trap op dragen.",
+      "vorige_vraag": {
+        "nl": "Wanneer groeide de langste man ooit zijn vader voorbij?",
+        "en": "At what age did history’s tallest man outgrow his father?",
+        "herschreven_op": "2026-12-20T11:58:39Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Aged eight, he overtook his 5-ft 11-in-tall (180.3-cm) tall father, Harold F Wadlow, and towered over his four younger siblings.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "generaties-tegelijk",
@@ -464,7 +769,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The most generations alive in a single family has been seven.",
       "explanation_en": "When the youngest was born in 1989, the oldest family member was 109.",
-      "explanation_nl": "Toen de jongste in 1989 werd geboren, was de oudste van de familie 109 jaar."
+      "explanation_nl": "Toen de jongste in 1989 werd geboren, was de oudste van de familie 109 jaar.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The most generations alive in a single family has been seven.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "esdoornblad-breedte",
@@ -478,7 +791,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The largest maple leaf measured 53 cm (20.86 in) wide and 52.2 cm (20.55 in) long",
       "explanation_en": "A family found the leaf in western Canada in December 2010.",
-      "explanation_nl": "Een gezin vond het blad in december 2010 in het westen van Canada."
+      "explanation_nl": "Een gezin vond het blad in december 2010 in het westen van Canada.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The largest maple leaf measured 53 cm (20.86 in) wide and 52.2 cm (20.55 in) long",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "porsche-elektrisch",
@@ -492,7 +813,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Range | 80 km",
       "explanation_en": "Ferdinand Porsche’s electric carriage had a top speed of 25 kilometres per hour.",
-      "explanation_nl": "De elektrische koets van Ferdinand Porsche haalde een topsnelheid van 25 kilometer per uur."
+      "explanation_nl": "De elektrische koets van Ferdinand Porsche haalde een topsnelheid van 25 kilometer per uur.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Range | 80 km",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "harde-schijf-stapel",
@@ -506,7 +835,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Model 350 RAMAC unit stored the equivalent of 3.75 megabytes of data on 50 large disks",
       "explanation_en": "The disks shared one spindle that turned 1,200 times a minute.",
-      "explanation_nl": "De schijven draaiden samen op één as met 1.200 omwentelingen per minuut."
+      "explanation_nl": "De schijven draaiden samen op één as met 1.200 omwentelingen per minuut.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Model 350 RAMAC unit stored the equivalent of 3.75 megabytes of data on 50 large disks",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "bel-levensduur",
@@ -520,7 +857,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Researchers created a gas bubble that lived for 465 days, a world record for this type of object.",
       "explanation_en": "French researchers used glycerol and tiny plastic particles to keep the bubble intact.",
-      "explanation_nl": "Franse onderzoekers gebruikten glycerol en kleine plastic deeltjes om de bel heel te houden."
+      "explanation_nl": "Franse onderzoekers gebruikten glycerol en kleine plastic deeltjes om de bel heel te houden.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Researchers created a gas bubble that lived for 465 days, a world record for this type of object.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "eiffeltoren-afbraak",
@@ -534,7 +879,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The Eiffel Tower was supposed to be destroyed only 20 years after its construction.",
       "explanation_en": "Gustave Eiffel showed that the tower could also be used for scientific research.",
-      "explanation_nl": "Gustave Eiffel liet zien dat de toren ook voor wetenschappelijk onderzoek kon dienen."
+      "explanation_nl": "Gustave Eiffel liet zien dat de toren ook voor wetenschappelijk onderzoek kon dienen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The Eiffel Tower was supposed to be destroyed only 20 years after its construction.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "ikea-matrastest",
@@ -548,7 +901,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "We simulate a 140 kg (308 lb) person rolling around in bed 50,000 times.",
       "explanation_en": "The test simulates the sleeper rolling over fifty thousand times.",
-      "explanation_nl": "In de test doet IKEA alsof die slaper zich vijftigduizend keer omdraait."
+      "explanation_nl": "In de test doet IKEA alsof die slaper zich vijftigduizend keer omdraait.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "We simulate a 140 kg (308 lb) person rolling around in bed 50,000 times.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het gewicht kiest IKEA zelf voor de test; niets om te schatten.",
+          "op": "2026-12-20T11:58:39Z"
+        }
+      }
     },
     {
       "id": "hubble-eerste-reparatie",
@@ -562,7 +929,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Astronauts Story Musgrave and Jeff Hoffman entered the shuttle cargo bay to begin the first of five spacewalks.",
       "explanation_en": "Two pairs of astronauts took turns working on the telescope.",
-      "explanation_nl": "Twee teams van elk twee astronauten wisselden elkaar af bij de reparatie."
+      "explanation_nl": "Twee teams van elk twee astronauten wisselden elkaar af bij de reparatie.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Astronauts Story Musgrave and Jeff Hoffman entered the shuttle cargo bay to begin the first of five spacewalks.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klein getal zonder verrassing.",
+          "op": "2026-12-20T11:58:39Z"
+        }
+      }
     },
     {
       "id": "harry-potter-afwijzingen",
@@ -576,7 +957,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The first manuscript was rejected by 12 publishers.",
       "explanation_en": "An eight-year-old girl was the reader who tipped the balance at the publisher that finally said yes.",
-      "explanation_nl": "Bij de uitgever die uiteindelijk ja zei, was een achtjarig meisje de beslissende lezer."
+      "explanation_nl": "Bij de uitgever die uiteindelijk ja zei, was een achtjarig meisje de beslissende lezer.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The first manuscript was rejected by 12 publishers.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "eerste-oscars-duur",
@@ -590,7 +979,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Tickets cost $5, there was no red carpet and the presentation ceremony lasted only 15 minutes.",
       "explanation_en": "Tickets cost five dollars and there was no red carpet.",
-      "explanation_nl": "Een kaartje kostte vijf dollar en er lag nog geen rode loper."
+      "explanation_nl": "Een kaartje kostte vijf dollar en er lag nog geen rode loper.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Tickets cost $5, there was no red carpet and the presentation ceremony lasted only 15 minutes.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "disneyland-openingsdag",
@@ -604,12 +1001,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "18 attractions were unveiled, many of which still thrill guests",
       "explanation_en": "The park railway and the Jungle Cruise were both there from the start.",
-      "explanation_nl": "De trein door het park en de boottocht door de jungle waren er toen al."
+      "explanation_nl": "De trein door het park en de boottocht door de jungle waren er toen al.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "18 attractions were unveiled, many of which still thrill guests",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "luchtballon-hoogterecord",
-      "question_en": "How high did the record-breaking hot-air balloon fly?",
-      "question_nl": "Hoe hoog steeg een heteluchtballon bij het wereldrecord?",
+      "question_en": "How high has a hot-air balloon ever climbed?",
+      "question_nl": "Hoe hoog steeg een heteluchtballon ooit?",
       "answer": 21027,
       "unit": "meter",
       "category": "uitvindingen",
@@ -618,7 +1023,20 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Dr Vijaypat Singhania (India) achieved the altitude record of 21,027 m (68,986 ft) in a Cameron Z-1600 hot-air balloon over Mumbai, India",
       "explanation_en": "The balloon rose far above the cruising altitude of commercial jets over Mumbai in 2005.",
-      "explanation_nl": "De ballon bereikte in 2005 boven Mumbai een hoogte waar zelfs verkeersvliegtuigen ver onder blijven."
+      "explanation_nl": "De ballon bereikte in 2005 boven Mumbai een hoogte waar zelfs verkeersvliegtuigen ver onder blijven.",
+      "vorige_vraag": {
+        "nl": "Hoe hoog steeg een heteluchtballon bij het wereldrecord?",
+        "en": "How high did the record-breaking hot-air balloon fly?",
+        "herschreven_op": "2026-12-20T11:58:39Z"
+      },
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Dr Vijaypat Singhania (India) achieved the altitude record of 21,027 m (68,986 ft) in a Cameron Z-1600 hot-air balloon over Mumbai, India",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+      }
     },
     {
       "id": "hoogste-heg",
@@ -632,7 +1050,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "It measures 540 m (1,771 ft) long and averages 30 m (98 ft) high, although its highest point is 36 m (118 ft).",
       "explanation_en": "The Scottish beech hedge was planted in 1746 to mark the edge of an estate.",
-      "explanation_nl": "De Schotse beukenhaag werd in 1746 geplant om de grens van een landgoed aan te geven."
+      "explanation_nl": "De Schotse beukenhaag werd in 1746 geplant om de grens van een landgoed aan te geven.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It measures 540 m (1,771 ft) long and averages 30 m (98 ft) high, although its highest point is 36 m (118 ft).",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "vliegenval-aanrakingen",
@@ -646,7 +1072,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Why does it take two touches to trigger the trap?",
       "explanation_en": "The fly has to touch the sensitive hairs within twenty seconds.",
-      "explanation_nl": "De vlieg moet de gevoelige haartjes binnen twintig seconden aanraken."
+      "explanation_nl": "De vlieg moet de gevoelige haartjes binnen twintig seconden aanraken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Why does it take two touches to trigger the trap?",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "hallelujah-noot",
@@ -660,7 +1094,21 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "Contenders for this title include a 19-second note by Jeff Buckley (1966-97) on his 1994 recording of Leonard Cohen’s “Hallelujah”,",
       "explanation_en": "The long note starts six minutes and eleven seconds in, on the syllable “lu”.",
-      "explanation_nl": "De lange noot begint na zes minuten en elf seconden op de lettergreep ‘lu’."
+      "explanation_nl": "De lange noot begint na zes minuten en elf seconden op de lettergreep ‘lu’.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Contenders for this title include a 19-second note by Jeff Buckley (1966-97) on his 1994 recording of Leonard Cohen’s “Hallelujah”,",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "De bron noemt Buckley alleen als 'kanshebber' voor de langste noot; geen vast record.",
+          "op": "2026-12-20T11:58:39Z"
+        }
+      }
     },
     {
       "id": "kip-zonder-kop",
@@ -674,7 +1122,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "On September 10, 1945 a Wyandotte chicken called Mike had it's head chopped off but went on to survive for 18 months.",
       "explanation_en": "The farmer fed the chicken and gave it water with an eyedropper.",
-      "explanation_nl": "De boer gaf de kip eten en water met een pipet."
+      "explanation_nl": "De boer gaf de kip eten en water met een pipet.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On September 10, 1945 a Wyandotte chicken called Mike had it's head chopped off but went on to survive for 18 months.",
+        "plezier": 5,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "jaarringen-geteld",
@@ -688,7 +1144,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The world record for the highest ring count ever found on a tree is 4,867 and belonged to a bristlecone pine",
       "explanation_en": "The pine grew so slowly that in some years it formed no visible ring.",
-      "explanation_nl": "De den groeide zo langzaam dat hij in sommige jaren geen zichtbare ring vormde."
+      "explanation_nl": "De den groeide zo langzaam dat hij in sommige jaren geen zichtbare ring vormde.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The world record for the highest ring count ever found on a tree is 4,867 and belonged to a bristlecone pine",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     },
     {
       "id": "spaceshuttle-bemanning",
@@ -702,7 +1166,15 @@
       "checked_on": "2026-12-20",
       "evidence_nl": "The largest crew numbered eight people.",
       "explanation_en": "Only two people flew aboard the shuttle on its earliest missions.",
-      "explanation_nl": "Op de eerste vluchten zaten er maar twee mensen aan boord."
+      "explanation_nl": "Op de eerste vluchten zaten er maar twee mensen aan boord.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The largest crew numbered eight people.",
+        "plezier": 4,
+        "gekeurd_op": "2026-12-20",
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+      }
     }
   ]
 }
