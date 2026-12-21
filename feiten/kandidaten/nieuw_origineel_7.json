@@ -16,7 +16,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The baby whale nurses for about 8 months, and during that time it gains 90 kg per day, or 3.75 kg per hour.",
       "explanation_en": "The calf nurses for about eight months and grows extremely fast during that time.",
-      "explanation_nl": "Het kalf zogt ongeveer acht maanden en groeit in die tijd razendsnel."
+      "explanation_nl": "Het kalf zogt ongeveer acht maanden en groeit in die tijd razendsnel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The baby whale nurses for about 8 months, and during that time it gains 90 kg per day, or 3.75 kg per hour",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Bekend dier, 90 kilo per dag verrast en je kunt van pasgeboren kalf (2-3 ton) naar toe redeneren.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "kubuskwal-ogen",
@@ -30,7 +38,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Box jellyfish have twenty four eyes distributed among their four brain-like structures.",
       "explanation_en": "Its 24 eyes are distributed among four brain-like structures.",
-      "explanation_nl": "De 24 ogen zijn verdeeld over vier hersenachtige structuren."
+      "explanation_nl": "De 24 ogen zijn verdeeld over vier hersenachtige structuren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Box jellyfish have twenty four eyes distributed among their four brain-like structures.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Een kwal met 24 ogen is een echte verrassing; een speler weet dat kwallen bijna niets hebben.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "miljoenpoot-poten",
@@ -44,7 +60,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "We discovered a new record-setting species of millipede with 1,306 legs, Eumillipes persephone, from Western Australia.",
       "explanation_en": "The record species Eumillipes persephone was discovered 60 metres deep in a drill hole in Western Australia.",
-      "explanation_nl": "De recordsoort Eumillipes persephone werd zestig meter diep in een boorgat in West-Australië ontdekt."
+      "explanation_nl": "De recordsoort Eumillipes persephone werd zestig meter diep in een boorgat in West-Australië ontdekt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "We discovered a new record-setting species of millipede with 1,306 legs, Eumillipes persephone, from Western Australia.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Nature-artikel; exact 1.306. Naam \"miljoenpoot\" geeft houvast (duizend poten?), het getal verrast.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "narwal-tanden",
@@ -58,7 +82,21 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Narwhals have two teeth in the upper jaw.",
       "explanation_en": "A narwhal has two teeth in its upper jaw; in males the left one usually grows into the long tusk.",
-      "explanation_nl": "Een narwal heeft twee tanden in de bovenkaak; bij mannetjes groeit de linker meestal uit tot de lange slagtand."
+      "explanation_nl": "Een narwal heeft twee tanden in de bovenkaak; bij mannetjes groeit de linker meestal uit tot de lange slagtand.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Narwhals have two teeth in the upper jaw.",
+        "plezier": 3,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. NOAA-citaat klopt. Antwoord 2 is klein.",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klein antwoord (2) dat een gok is tussen 1 en 2; veel spelers denken 1 (de slagtand). Zelfde soort als \"2 ijsreuzen\"; weinig wauw.",
+          "op": "2026-12-21T20:10:00Z"
+        }
+      }
     },
     {
       "id": "gordeldier-worp",
@@ -72,7 +110,21 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The four young, always of the same sex, come from a single fertilized egg.",
       "explanation_en": "The four young always come from a single fertilized egg, so they are all the same sex.",
-      "explanation_nl": "De vier jongen ontstaan altijd uit één bevruchte eicel en hebben daarom allemaal hetzelfde geslacht."
+      "explanation_nl": "De vier jongen ontstaan altijd uit één bevruchte eicel en hebben daarom allemaal hetzelfde geslacht.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The four young, always of the same sex, come from a single fertilized egg.",
+        "plezier": 3,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Bron (Texas Parks & Wildlife) gaat over het negenbandgordeldier; andere soorten werpen minder jongen. Vierlingen uit één eicel is wel een leuk verhaal.",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klein antwoord (4) en de vraag zegt niet welk gordeldier; alleen de soort uit de bron heeft altijd vierlingen. Weinig houvast, dus afraden.",
+          "op": "2026-12-21T20:10:00Z"
+        }
+      }
     },
     {
       "id": "opossum-tanden",
@@ -86,7 +138,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Opossums have 50 sharp teeth, so people also should avoid picking them up, Maureen added.",
       "explanation_en": "With fifty sharp teeth, an opossum is best left alone.",
-      "explanation_nl": "Met vijftig scherpe tanden kun je een opossum maar beter niet oppakken."
+      "explanation_nl": "Met vijftig scherpe tanden kun je een opossum maar beter niet oppakken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Opossums have 50 sharp teeth, so people also should avoid picking them up, Maureen added.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Citaat van een dierenparkmedewerker (pdza.org), maar 50 tanden voor het Virginia-opossum is algemeen bekend. Spelers weten dat mensen er 32 hebben; 50 verrast.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "gierzwaluw-lucht",
@@ -100,12 +160,20 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The common swift flies ten months on end without landing. The rest of the time, ten months, they spend in the air, migrating and hibernating south of the Sahara.",
       "explanation_en": "The swift lands only to breed and spends the rest of the year in the air, migrating and sleeping south of the Sahara.",
-      "explanation_nl": "De gierzwaluw landt alleen om te broeden en brengt de rest van het jaar vliegend door, slapend en trekkend boven Afrika."
+      "explanation_nl": "De gierzwaluw landt alleen om te broeden en brengt de rest van het jaar vliegend door, slapend en trekkend boven Afrika.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The common swift flies ten months on end without landing. The rest of the time, ten months, they spend in the air, migrating and hibernating south of the Sahara.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Lund University (2016): 10 maanden aaneen in de lucht. Bekende vogel, groot wauw-effect, en je kunt begrenzen (tussen 1 en 12).",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "fregatvogel-slaap",
-      "question_en": "How long is the average sleep phase of a flying frigatebird?",
-      "question_nl": "Hoe lang is de gemiddelde slaapfase van een vliegende fregatvogel?",
+      "question_en": "How long does one nap of a flying frigatebird last?",
+      "question_nl": "Hoe lang duurt een dutje van een vliegende fregatvogel?",
       "answer": 12,
       "unit": "seconden",
       "category": "dieren",
@@ -113,8 +181,20 @@
       "source_url": "https://www.mpg.de/10783234/frigatebirds-sleep-midflight",
       "checked_on": "2026-12-21",
       "evidence_nl": "Each sleep phase lasts for an average of just 12 seconds.",
-      "explanation_en": "The frigatebird sleeps in short bursts of twelve seconds while flying, about 42 minutes in total per day.",
-      "explanation_nl": "De fregatvogel slaapt al vliegend in korte dutjes van twaalf seconden, samen ongeveer 42 minuten per etmaal."
+      "explanation_en": "A frigatebird sleeps in bursts that last 12 seconds on average, adding up to 42 minutes in a day.",
+      "explanation_nl": "Een fregatvogel slaapt al vliegend gemiddeld 12 seconden per keer, samen 42 minuten per dag.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "bron_geopend": true,
+        "brongetal": "Episodes of sleep last on average just 12 seconds, and the longest uninterrupted stretch of sleep lasted just under six minutes.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Max Planck-bericht, 12 seconden letterlijk. Zin korter gemaakt: \"slaapfase\" is vakwoord, \"gemiddeld\" staat nu in de uitleg.",
+        "gekeurd_op": "2026-12-21",
+        "oud": {
+          "question_en": "How long is the average sleep phase of a flying frigatebird?",
+          "question_nl": "Hoe lang is de gemiddelde slaapfase van een vliegende fregatvogel?"
+        }
+      }
     },
     {
       "id": "cicade-brood-x",
@@ -128,7 +208,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Every 17 years, the underground development cycle is completed for the Brood X periodical cicada.",
       "explanation_en": "The nymph burrows into the soil after hatching and grows underground for seventeen years.",
-      "explanation_nl": "De nimf graaft zich na het uitkomen in en groeit zeventien jaar onder de grond op."
+      "explanation_nl": "De nimf graaft zich na het uitkomen in en groeit zeventien jaar onder de grond op.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Every 17 years, the underground development cycle is completed for the Brood X periodical cicada.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. USDA/ARS. 17 jaar onder de grond is een klassiek wauw-feit. \"Brood X\" is een naam zonder betekenis voor de speler, maar \"cicade\" geeft genoeg houvast.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "washington-monument-bouw",
@@ -141,8 +229,16 @@
       "source_url": "https://www.nps.gov/articles/000/wamocap.htm",
       "checked_on": "2026-12-21",
       "evidence_nl": "On a breezy December 6, 1884, the 36-year construction of the Washington Monument was completed with the placing of an 8.9 inch tall, 100-ounce pyramid of solid aluminum atop the capstone.",
-      "explanation_en": "Construction began in 1848, was halted for years and was completed on 6 December 1884.",
-      "explanation_nl": "De bouw begon in 1848, lag jaren stil en werd op 6 december 1884 voltooid."
+      "explanation_en": "Construction was completed on 6 December 1884 with a small aluminium pyramid placed on top.",
+      "explanation_nl": "De bouw werd op 6 december 1884 voltooid met een aluminium piramide op de top.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On a breezy December 6, 1884, the 36-year construction of the Washington Monument was completed with the placing of an 8.9 inch tall, 100-ounce pyramid of solid aluminum atop the capstone.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. NPS: 36 jaar letterlijk. Bekend gebouw; duur verrast. Uitleg ingekort tot wat de bron bevestigt.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "voyager-1-interstellair",
@@ -156,7 +252,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The spacecraft launched from Florida in 1977 and entered interstellar space on Aug. 25, 2012. That’s a 35-year trip.",
       "explanation_en": "Voyager 1 left Florida in 1977, flew past Jupiter and Saturn and left the heliosphere in 2012.",
-      "explanation_nl": "Voyager 1 vertrok in 1977 vanuit Florida, vloog langs Jupiter en Saturnus en verliet in 2012 de heliosfeer."
+      "explanation_nl": "Voyager 1 vertrok in 1977 vanuit Florida, vloog langs Jupiter en Saturnus en verliet in 2012 de heliosfeer.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The spacecraft launched from Florida in 1977 and entered interstellar space on Aug. 25, 2012. That’s a 35-year trip.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. NASA: \"35-year trip\" letterlijk. Mooie haak: ruimtesonde van 1977 die nu buiten het zonnestelsel vliegt.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "spaceshuttle-missies",
@@ -170,7 +274,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "From the first launch on April 12, 1981 to the final landing on July 21, 2011, NASA’s space shuttle fleet flew 135 missions, helped construct the International Space Station and inspired generations.",
       "explanation_en": "Between 1981 and 2011 the NASA fleet flew 135 missions and helped build the International Space Station.",
-      "explanation_nl": "De NASA-vloot vloog tussen 1981 en 2011 in totaal 135 missies en hielp tegelijk het internationale ruimtestation te bouwen."
+      "explanation_nl": "De NASA-vloot vloog tussen 1981 en 2011 in totaal 135 missies en hielp tegelijk het internationale ruimtestation te bouwen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "NASA’s space shuttle fleet flew 135 missions",
+        "plezier": 3,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. NASA-pagina: 135 missies. Bekend onderwerp, getal is te begrenzen (30 jaar, ruim 100), maar geen groot wauw.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "alcatraz-gevangenen",
@@ -184,7 +296,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Between 1934 and 1963, Alcatraz housed a total of 1,576 inmates; here’s a line up of a few who were considered the “worst of the worst.”",
       "explanation_en": "The federal prison on the island operated from 1934 to 1963 and housed 1,576 inmates in those years.",
-      "explanation_nl": "De federale gevangenis op het eiland was van 1934 tot 1963 in gebruik en huisvestte in die jaren 1.576 gevangenen."
+      "explanation_nl": "De federale gevangenis op het eiland was van 1934 tot 1963 in gebruik en huisvestte in die jaren 1.576 gevangenen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Between 1934 and 1963, Alcatraz housed a total of 1,576 inmates",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Golden Gate National Parks Conservancy; 1.576 letterlijk. Beroemde gevangenis, speler schat al snel veel te hoog of te laag. Staat los van de goedgekeurde vraag naar de capaciteit (336).",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "tower-bridge-bouw",
@@ -197,8 +317,22 @@
       "source_url": "https://www.towerbridge.org.uk/stories/how-was-tower-bridge-built",
       "checked_on": "2026-12-21",
       "evidence_nl": "It took eight years to build Tower Bridge, from 1886 to 1894.",
-      "explanation_en": "The bridge was built from 1886 to 1894 and remained open to river traffic during the work.",
-      "explanation_nl": "De bouw duurde van 1886 tot 1894 en de brug bleef tijdens de werkzaamheden open voor scheepvaart."
+      "explanation_en": "Construction ran from 1886 to 1894.",
+      "explanation_nl": "De bouw duurde van 1886 tot 1894.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It took eight years to build Tower Bridge, from 1886 to 1894.",
+        "plezier": 3,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Officiële site, 8 jaar letterlijk. Geen aanvullend verhaal in de uitleg (daarvoor onbevestigde zin over scheepvaart geschrapt).",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Bekend gebouw maar geen verrassing: een speler schat 5-10 en zit er dan al dichtbij. Sydney Opera House (14 jaar, was 4 gepland) is de sterkere variant.",
+          "op": "2026-12-21T20:10:00Z"
+        }
+      }
     },
     {
       "id": "sydney-opera-bouw",
@@ -212,7 +346,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Construction was expected to take four years. It took 14 years.",
       "explanation_en": "Construction was expected to take four years, but it took fourteen years.",
-      "explanation_nl": "De bouw was op vier jaar gerekend, maar duurde uiteindelijk veertien jaar."
+      "explanation_nl": "De bouw was op vier jaar gerekend, maar duurde uiteindelijk veertien jaar.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Construction was expected to take four years. It took 14 years.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Sydney Opera House-site: 14 jaar letterlijk, met het verhaal dat er 4 jaar voor gepland stond.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "concorde-dienstjaren",
@@ -226,7 +368,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "For most of the Concorde’s 27 years of service, the vast majority of the flights were along two routes: New York to London and New York to Paris.",
       "explanation_en": "Commercial service began in 1976 and ended on 24 October 2003, when Concorde was withdrawn after 27 years.",
-      "explanation_nl": "De commerciële dienst begon in 1976 en eindigde op 24 oktober 2003, toen de Concorde na 27 jaar werd teruggetrokken."
+      "explanation_nl": "De commerciële dienst begon in 1976 en eindigde op 24 oktober 2003, toen de Concorde na 27 jaar werd teruggetrokken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "to a screeching halt after only 27 years of operation on October 24, 2003",
+        "plezier": 3,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Smithsonian: \"27 years of service\" (ook \"27 years of operation, op 24 oktober 2003\" op de pagina). 1976-2003 klopt. Bekend vliegtuig, matig verrassend.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "brooklyn-bridge-bouw",
@@ -236,11 +386,21 @@
       "unit": "jaar",
       "category": "gebouwen",
       "why_uncertain": "Een hangbrug over de East River was een megaproject; hoeveel jaar duurde de bouw?",
-      "source_url": "https://www.nycgovparks.org/parks/brooklyn-bridge-park/dailyplant/19761",
+      "source_url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
       "checked_on": "2026-12-21",
-      "evidence_nl": "Construction took 13 years and $18 million; approximately 27 people died during the process.",
-      "explanation_en": "The bridge opened in 1883; about 27 workers died during the thirteen-year construction.",
-      "explanation_nl": "De brug werd in 1883 geopend; tijdens de dertien jaar durende bouw kwamen ongeveer 27 arbeiders om het leven."
+      "evidence_nl": "Numerous controversies and the novelty of the design prolonged the project over thirteen years.",
+      "explanation_en": "Construction began on 2 January 1870 and the bridge opened in 1883.",
+      "explanation_nl": "De bouw begon op 2 januari 1870 en de brug werd in 1883 geopend.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Numerous controversies and the novelty of the design prolonged the project over thirteen years. (bouw begon 2 januari 1870, opening 1883)",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
+        "plezier": 3,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. NYC Parks-link staat achter Cloudflare en liet zich niet openen; 13 jaar staat ook op Wikipedia (1870-1883). Uitleg over \"ongeveer 27 doden\" geschrapt (stond alleen in de niet-geopende bron).",
+        "gekeurd_op": "2026-12-21",
+        "oorspronkelijke_bron": "https://www.nycgovparks.org/parks/brooklyn-bridge-park/dailyplant/19761"
+      }
     },
     {
       "id": "vrijheidsbeeld-stukken",
@@ -254,7 +414,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "For its trans-Atlantic voyage aboard the frigate Isère, the Statue was reduced to 350 individual pieces and packed in 214 crates.",
       "explanation_en": "For the voyage aboard the frigate Isère, the statue was divided into 350 pieces and packed into 214 crates.",
-      "explanation_nl": "Voor de overtocht op het fregat Isère werd het beeld in 350 stukken verdeeld en in 214 kisten verpakt."
+      "explanation_nl": "Voor de overtocht op het fregat Isère werd het beeld in 350 stukken verdeeld en in 214 kisten verpakt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "the Statue was reduced to 350 individual pieces and packed in 214 crates.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Officiële site Statue of Liberty: 350 stukken letterlijk. Let op: het getal 214 kisten staat in de uitleg en is al een andere goedgekeurde vraag (nieuw_plekken_voorwerpen/statue-liberty-shipping-crates); niet samen in één puzzel zetten.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "routemaster-zitplaatsen",
@@ -268,7 +436,22 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "It is a standard 64-seat Routemaster with a 9.6 litre AEC engine and bodywork by Park Royal Vehicles.",
       "explanation_en": "The classic red London bus had 64 seats and a 9.6-litre AEC engine.",
-      "explanation_nl": "De klassieke rode Londenbus kreeg 64 zitplaatsen en een 9,6 liter AEC-motor."
+      "explanation_nl": "De klassieke rode Londenbus kreeg 64 zitplaatsen en een 9,6 liter AEC-motor.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It is a standard 64-seat Routemaster with a 9.6 litre AEC engine and bodywork by Park Royal Vehicles.",
+        "bron_gezien_via": "http://web.archive.org/web/20240701201736/https://www.ltmuseum.co.uk/collections/stories/transport/collections-close-routemaster-bus-1963",
+        "plezier": 3,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. London Transport Museum-link geeft 403 voor een script; via web.archive.org (juli 2024) het citaat letterlijk gezien. Ikoon, maar zitplaatsen van een bus is weinig verrassend.",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Bekend busje maar 64 zitplaatsen verrast niet: een speler schat 50-70 en zit er meteen dichtbij; weinig verhaal.",
+          "op": "2026-12-21T20:10:00Z"
+        }
+      }
     },
     {
       "id": "bertha-benz-rit",
@@ -282,7 +465,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "De 106 kilometer lange reis was een avontuur vol onzekerheid en uitdagingen die van het pionierstrio heel wat moed vergde.",
       "explanation_en": "In August 1888 Bertha Benz drove with her sons Eugen and Richard from Mannheim to Pforzheim in a Benz Patent-Motorwagen Type III.",
-      "explanation_nl": "In augustus 1888 reed Bertha Benz met haar zonen Eugen en Richard van Mannheim naar Pforzheim in een Benz Patent-Motorwagen Type III."
+      "explanation_nl": "In augustus 1888 reed Bertha Benz met haar zonen Eugen en Richard van Mannheim naar Pforzheim in een Benz Patent-Motorwagen Type III.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "De 106 kilometer lange reis was een avontuur vol onzekerheid en uitdagingen die van het pionierstrio heel wat moed vergde.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Mercedes-Benz-persbericht (NL): 106 kilometer letterlijk. Mooi verhaal; in 1888 106 km is lang, en je kunt begrenzen met wat je van een eerste auto weet.",
+        "gekeurd_op": "2026-12-21"
+      }
     }
   ]
 }
