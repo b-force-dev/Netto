@@ -62,11 +62,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "🤔 twijfel: dan hoeft op zijn snelst er niet bji toch?",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -140,10 +140,10 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "not sure ik ken het niet a",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -1114,9 +1114,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-19",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

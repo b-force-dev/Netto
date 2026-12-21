@@ -776,7 +776,7 @@
       "explanation_en": "The jump started 233 metres up and stopped 34 metres above the ground.",
       "explanation_nl": "De sprong begon op 233 meter hoogte en eindigde 34 meter boven de grond.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "brongetal": "The highest bungee jump from a building is 199 m (652 ft 10 in)",
         "bron_geopend": true,
         "plezier": 4,
@@ -815,12 +815,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: moet vanaf een gebouw erbij?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -833,7 +833,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:09:58Z",
-        "aanpassing": "korter"
+        "aanpassing": "korter",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe ver viel een bungeejumper bij de recordsprong van de Macau Tower?",

@@ -23,7 +23,29 @@
         "brongetal": "Bolt completed the 100m race in 41 strides, starting with smaller steps and covering an average of 2.44 metres with each one.",
         "plezier": 5,
         "opmerking": "Codex-proef 20-12; eigenaar vond hem in de chat leuk.",
-        "gekeurd_op": "2026-12-20"
+        "gekeurd_op": "2026-12-20",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -56,7 +78,18 @@
           "op": "2026-12-20",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -158,7 +191,18 @@
           "op": "2026-12-20",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -193,11 +237,22 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "opmerking": "🤔 twijfel: moet er echt in een bowuwerk bij",
+          "op": "2026-12-21",
+          "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Ja, 'in een bouwwerk' moet erbij: anders tellen grotten en kloven ook mee en klopt 75 seconden niet meer.",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: moet er echt in een bowuwerk bij",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -214,12 +269,23 @@
       "explanation_en": "Louis Braille devised his dot system at a Paris school for blind students and later added musical notation.",
       "explanation_nl": "Louis Braille bedacht zijn puntenschrift op een Parijse blindenschool en voegde er later muzieknoten aan toe.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Louis Braille, a 15-year-old student at the Paris school for the blind, developed the braille system in 1824.",
         "plezier": 3,
         "opmerking": "Codex-proef 20-12; eigenaar vond hem in de chat matig maar oké.",
-        "gekeurd_op": "2026-12-20"
+        "gekeurd_op": "2026-12-20",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -318,7 +384,7 @@
       "explanation_en": "The South Korean vegetable seller sat the test almost every weekday for years and finally scored exactly the 60 points she needed.",
       "explanation_nl": "De Zuid-Koreaanse groenteverkoopster deed jarenlang op bijna elke werkdag examen en haalde uiteindelijk precies de vereiste 60 punten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "For Cha Sa-soon finally got her hands on a pass certificate, Wednesday ― on her 950th attempt.",
         "plezier": 4,
@@ -329,10 +395,10 @@
           "plezier": 5
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "afgekeurd",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "af"
         },
         "definitief": false
       }

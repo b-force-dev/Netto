@@ -36,10 +36,21 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-20",
+          "op": "2026-12-21",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -59,9 +70,31 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "On 9 May 2012, Samuel Groth (Australia) served an ace recorded at 263 km/h (163.4 mph) during an ATP Challenger event in Busan, South Korea.",
-        "plezier": 4,
+        "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -96,10 +129,21 @@
         "eigenaar": {
           "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-20",
+          "op": "2026-12-21",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -126,7 +170,25 @@
         "brongetal": "The greatest goal-shooting demonstration has been by Ted St Martin (USA), who scored 5,221 consecutive free throws at Jacksonville, Florida, USA on 28 Apr 1996.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-21",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Record van een onbekend persoon zonder haak; 5221 is gokken. Weg.",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -143,12 +205,23 @@
       "explanation_en": "Doctors first found a bluish clump of seventeen lenses, then another ten loose ones.",
       "explanation_nl": "Artsen vonden eerst een blauw klompje van zeventien lenzen en daarna nog eens tien losse lenzen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "A 67-year-old woman has had 27 contact lenses removed from one eye.",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -173,7 +246,7 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "The largest mouth gape belongs to Isaac Johnson (USA) and measures 10.196 cm (4.014 in) as verified in Milan, Italy, on 22 February 2022.",
-        "plezier": 4,
+        "plezier": 5,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
         "model_oordeel": {
@@ -181,12 +254,23 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-20",
+          "op": "2026-12-21",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -203,7 +287,7 @@
       "explanation_en": "Liana weighed 900 grams at birth and her sister arrived four days after the due date.",
       "explanation_nl": "Liana woog bij haar geboorte 900 gram en haar zus kwam vier dagen na de uitgerekende datum.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Die Zwillinge Liana und Leonie sind mit einem Zeitunterschied von 97 Tagen im Krankenhaus Köln-Holweide zur Welt gekommen.",
         "plezier": 4,
@@ -214,7 +298,18 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekende tweeling uit Keulen, en of 97 dagen het wereldrecord is, is niet duidelijk.",
           "op": "2026-12-20T11:34:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -239,9 +334,31 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "The lowest recorded body temperature - measured using a rectal thermometer - was 11.8°C (53.2°F), in the case of a 27-month-old toddler known as \"Adam\", who was assessed while undergoing treatment by doctors in Kraków, Poland, on 30 November 2014.",
-        "plezier": 5,
+        "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -258,12 +375,23 @@
       "explanation_en": "Ingenuity rose three metres and hovered in place for half a minute.",
       "explanation_nl": "Ingenuity steeg drie meter op en bleef een halve minuut op dezelfde plek zweven.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "It then descended, touching back down on the surface of Mars after logging a total of 39.1 seconds of flight.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -285,7 +413,25 @@
         "brongetal": "“After two days, they started to sprout!” said Anna-Lisa Paul, who is also a professor in Horticultural Sciences at the University of Florida, and who is first author on the paper.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: matig klein getal",
+          "op": "2026-12-21",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Eens met je twijfel: 2 dagen is puur gokken en geen verrassing. Weg.",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: matig klein getal",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -307,12 +453,23 @@
         "herschreven_op": "2026-12-20T11:34:35Z"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "At 53 months, it is by far the longest egg-brooding period ever reported for any animal species.",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -338,9 +495,21 @@
         "claude_mening": {
           "eens": false,
           "oordeel": "afkeuren",
-          "tekst": "Decibellen kunnen de meeste spelers niet schatten.",
-          "op": "2026-12-20T11:34:35Z"
-        }
+          "tekst": "Decibellen kan bijna niemand schatten; 113 zegt een speler niets. Weg.",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-20",
+          "stap": "fix"
+        },
+        "definitief": false
       }
     },
     {
@@ -368,12 +537,23 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "afgekeurd",
-          "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "af"
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: klien antwoord",
+          "op": "2026-12-21",
+          "stap": "fix"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Record 'in gevangenschap' is erg willekeurig, en 3 meter is een klein, afgerond antwoord (bron 3,11 m). Weg.",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: klien antwoord",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -395,7 +575,29 @@
         "brongetal": "Anne Frank spent 761 days in the Annex.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -412,7 +614,7 @@
       "explanation_en": "Two families huddled together on the tiny platform of their homemade balloon.",
       "explanation_nl": "Twee gezinnen stonden dicht tegen elkaar op het kleine platform van hun zelfgemaakte ballon.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "After 28 minutes, the balloon landed.",
         "plezier": 4,
@@ -423,7 +625,18 @@
           "oordeel": "afkeuren",
           "tekst": "Weinig bekend verhaal; 28 minuten kun je nergens aan afmeten.",
           "op": "2026-12-20T11:34:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -445,7 +658,29 @@
         "brongetal": "A single lightning flash that occurred over Uruguay and northern Argentina on 18 June 2020 lasted for 17.102 seconds (give or take 0.002 seconds).",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -467,12 +702,23 @@
         "herschreven_op": "2026-12-20T11:34:35Z"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Ibukiyama, straddling the border of Shiga and Gifu Prefectures, holds the world record for the greatest snow cover (11.82 meters, 1927) and daily snowfall (2.3 meters, 1975).",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -536,7 +782,7 @@
       "explanation_en": "Jack Black made the UK charts with a song about chicken from A Minecraft Movie.",
       "explanation_nl": "Jack Black haalde de Britse hitlijst met een liedje over kip uit de Minecraft-film.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "On 17 April 2025, the 34-second movie hit “Steve’s Lava Chicken”, by US actor and comedian Jack Black (b. Thomas Black), debuted at No.77 on the UK’s Official Singles Chart.",
         "plezier": 4,
@@ -547,7 +793,18 @@
           "oordeel": "afkeuren",
           "tekst": "Nieuw record uit 2025 dat snel kan veranderen, en het liedje is weinig bekend.",
           "op": "2026-12-20T11:34:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -564,12 +821,23 @@
       "explanation_en": "In London you put a cheque into the machine and got a single banknote back.",
       "explanation_nl": "In Londen stopte je een cheque in de automaat en kreeg je één bankbiljet terug.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Customers fed their cheques into the new device in return for a shiny, new £10 note - \"quite enough for a wild weekend\" in those days, according to the Scottish-born inventor of the ATM, John Shepherd-Barron OBE.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -586,12 +854,23 @@
       "explanation_en": "Only then could you peel off the negative to reveal the photograph.",
       "explanation_nl": "Pas na die wachttijd kon je het negatief eraf trekken om de foto te zien.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The user could tear off and throw away the negative to see their freshly developed photograph just 60 seconds after taking the shot.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -608,12 +887,23 @@
       "explanation_en": "The researchers tried to send LOGIN, but the system crashed after LO.",
       "explanation_nl": "De onderzoekers wilden LOGIN versturen, maar na LO crashte het systeem.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "They succeeded in transmitting the \"l\" and the \"o\" and then the system crashed!",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -633,9 +923,31 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "The App Store opened in July 2008 with 500 apps.",
-        "plezier": 5,
+        "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -652,12 +964,23 @@
       "explanation_en": "Filming took ten years and Radcliffe went through dozens of wands too.",
       "explanation_nl": "De opnamen duurden tien jaar en Radcliffe versleet ook tientallen toverstokken.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Daniel Radcliffe went through 160 pairs of glasses and around 70 wands during filming for the Harry Potter film series.",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -674,12 +997,23 @@
       "explanation_en": "A stunt driver used a nitrogen cannon to send the Aston Martin rolling.",
       "explanation_nl": "Een stuntman liet de Aston Martin met behulp van een stikstofkanon over de kop slaan.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The most cannon rolls in a car is seven and achieved by stuntman, Adam Kirley (UK), in an Aston Martin DBS, during filming for the 21st James Bond film, Casino Royale (2006) at Millbrook Proving Ground, Milton Keynes, UK in July 2006.",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -696,18 +1030,29 @@
       "explanation_en": "They kept playing on their London office roof despite protests from the police.",
       "explanation_nl": "Ze speelden op het dak van hun Londense kantoor door terwijl de politie protesteerde.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "After wild discussions, deliberating on where they should play - \"The QE2?\" \"The pyramids?\" - the band surprised passersby when they appeared unannounced on the rooftop of their Savile Row offices, playing a 42-minute set despite protests from the police",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "eminem-halve-minuut",
-      "question_en": "How many words does Eminem rap in half a minute of Godzilla?",
-      "question_nl": "Hoeveel woorden rapt Eminem in een halve minuut van Godzilla?",
+      "question_en": "How many words does Eminem rap in half a minute of his song Godzilla?",
+      "question_nl": "Hoeveel woorden rapt Eminem in een halve minuut van zijn nummer Godzilla?",
       "answer": 225,
       "unit": "woorden",
       "category": "film, muziek en games",
@@ -718,17 +1063,41 @@
       "explanation_en": "In that part of the third verse, Eminem averages seven and a half words per second.",
       "explanation_nl": "In dat stukje van het derde couplet rapt Eminem gemiddeld zeven en een half woord per seconde.",
       "vorige_vraag": {
-        "nl": "Hoeveel woorden rapt Eminem in Godzilla’s snelste halve minuut?",
-        "en": "How many words does Eminem rap in Godzilla’s fastest half-minute?",
-        "herschreven_op": "2026-12-20T11:34:35Z"
+        "nl": "Hoeveel woorden rapt Eminem in een halve minuut van Godzilla?",
+        "en": "How many words does Eminem rap in half a minute of Godzilla?",
+        "herschreven_op": "2026-12-21T19:10:50Z"
       },
       "keuring": {
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "In the third verse of Eminem’s (USA, b. Marshall Mathers III) No.1 single “Godzilla”, the rapper squeezes 225 words into one 30-second segment – that’s a rapid 7.5 words per second!",
-        "plezier": 5,
+        "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "niet gwn in een halve minuut nah idk maar ikb en niet in deze wereld maar is dit goed zo ja wel leluk eigenlijk?",
+          "op": "2026-12-20",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Klopt met de bron: precies één stuk van 30 seconden. Leuk getal (7,5 woord per seconde). Wel 'zijn nummer' toegevoegd, anders lijkt Godzilla het monster.",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "niet gwn in een halve minuut nah idk maar ikb en niet in deze wereld maar is dit goed zo ja wel leluk eigenlijk?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-21T19:10:50Z",
+        "aanpassing": "'zijn nummer' erbij"
       }
     },
     {
@@ -745,17 +1114,17 @@
       "explanation_en": "The animators could move each of Bruce’s teeth individually.",
       "explanation_nl": "De filmmakers konden iedere tand van Bruce apart laten bewegen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "There are 202 teeth in Bruce's mouth, each individually animatable.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -768,6 +1137,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -795,7 +1168,29 @@
         "brongetal": "Felix Baumgartner (Austria) fell to Earth at 1,357.6 km/h (843.6 mi/h) during the death-defying Red Bull Stratos mission above New Mexico, USA, on 14 October 2012.",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -817,7 +1212,29 @@
         "brongetal": "The Master game with most moves on record was one of 269 moves, when Ivan Nikolic' drew with Goran Arsovic' (both Yugoslavia, now Serbia and Montenegro) in a Belgrade, Yugoslavia tournament, on 17 February 1989.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -844,7 +1261,29 @@
         "brongetal": "The most toes on a cat is 29 and was achieved by Erebus (USA) in Kaukauna, Wisconsin, USA, as measured on 13 May 2026.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -861,7 +1300,7 @@
       "explanation_en": "Bobbie went missing on a car trip in Indiana and turned up on his own doorstep in Oregon in the middle of winter.",
       "explanation_nl": "Bobbie raakte tijdens een autorit in Indiana zoek en stond midden in de winter weer voor zijn eigen deur in Oregon.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "What amazed them was that they had not seen their dog since he had disappeared six months earlier during a car trip in Indiana.",
         "plezier": 4,
@@ -872,13 +1311,24 @@
           "oordeel": "afkeuren",
           "tekst": "Onbekend verhaal; zes maanden kun je nergens aan afmeten.",
           "op": "2026-12-20T11:34:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "nieuwe-tand",
-      "question_en": "How old was the oldest person to grow a tooth?",
-      "question_nl": "Hoe oud was de oudste mens die een tand kreeg?",
+      "question_en": "How old was the oldest person to grow a new tooth?",
+      "question_nl": "Hoe oud was de oudste mens bij wie nog een nieuwe tand doorkwam?",
       "answer": 92,
       "unit": "jaar",
       "category": "lichaam",
@@ -892,9 +1342,38 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "The oldest person to grow a new tooth is Erna Kohane (USA, b 24 August 1921), who was confirmed to have a new tooth growing aged 92 years and 144 days, when verified in Mount Arlington, New Jersey, USA on 15 January 2014.",
-        "plezier": 5,
+        "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "🤔 twijfel: van melk tand naar tand of?",
+          "op": "2026-12-20",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Het gaat om een gewone nieuwe tand op hoge leeftijd, niet melktand naar volwassen tand. Zin duidelijker gemaakt.",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "🤔 twijfel: van melk tand naar tand of?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-21T19:10:50Z",
+        "aanpassing": "'nog een nieuwe tand doorkwam' in plaats van 'een tand kreeg'"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe oud was de oudste mens die een tand kreeg?",
+        "en": "How old was the oldest person to grow a tooth?",
+        "herschreven_op": "2026-12-21T19:10:50Z"
       }
     },
     {
@@ -911,7 +1390,7 @@
       "explanation_en": "Uruguay’s Williams Martin Sanchez Lopez attracted a large following with videos of his bulging eyes.",
       "explanation_nl": "De Uruguayaan Williams Martin Sanchez Lopez trok op sociale media veel bekijks met zijn uitpuilende ogen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The farthest eyeball pop (male) is 19 mm (0.74 in), and was achieved by Williams Martin Sanchez Lopez (Uruguay), in Melzo, Milan, Italy, on 1 March 2024.",
         "plezier": 4,
@@ -922,7 +1401,18 @@
           "oordeel": "afkeuren",
           "tekst": "Raar maakrecord in millimeters, niet te schatten.",
           "op": "2026-12-20T11:34:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -960,7 +1450,18 @@
           "op": "2026-12-20",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -977,12 +1478,23 @@
       "explanation_en": "NASA wanted to prevent the Apollo 11 crew from bringing an unknown disease back from the Moon.",
       "explanation_nl": "NASA wilde voorkomen dat de bemanning van Apollo 11 een onbekende ziekte van de maan meebracht.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Upon splashing down, the Apollo 11 crew underwent a 21-day quarantine.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1039,7 +1551,7 @@
       "explanation_en": "During the 1973 eclipse, researchers flew along with the Moon’s shadow to give themselves more time to collect data.",
       "explanation_nl": "Tijdens de zonsverduistering van 1973 vlogen onderzoekers met de maanschaduw mee om langer te kunnen meten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "With top speeds of almost 1,300 mph (Mach 2), the Concorde was able to capture an astounding 74 minutes of data, as it tracked the moon’s shadow, which was travelling at 1,354 miles per hour.",
         "plezier": 4,
@@ -1050,7 +1562,18 @@
           "oordeel": "afkeuren",
           "tekst": "Te ingewikkeld: je moet eerst snappen dat het om een zonsverduistering ging.",
           "op": "2026-12-20T11:34:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1070,9 +1593,31 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "From 1939-40, Maunawili Ranch on the island of Oahu saw 331 straight days with measurable rain, according to Brian Brettschneider, a climatologist with the University of Alaska-Fairbanks and the Western Regional Climate Center (WRCC).",
-        "plezier": 4,
+        "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -1092,7 +1637,7 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "One specimen discovered in January 2020 in a forest in West Sumatra, Indonesia, measured 111 cm (3 ft 7.7 in) across.",
-        "plezier": 4,
+        "plezier": 5,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "model_oordeel": {
@@ -1100,12 +1645,23 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-20",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -1122,7 +1678,7 @@
       "explanation_en": "In 1952 London’s smog was so thick that pedestrians couldn’t see their own feet.",
       "explanation_nl": "In 1952 was de Londense smog zo dik dat voetgangers hun eigen voeten niet konden zien.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The smog worsened, lasting for five days.",
         "plezier": 4,
@@ -1133,7 +1689,18 @@
           "oordeel": "afkeuren",
           "tekst": "Klein getal met weinig verrassing.",
           "op": "2026-12-20T11:34:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1166,7 +1733,18 @@
           "op": "2026-12-20",
           "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -1188,12 +1766,23 @@
         "herschreven_op": "2026-12-20T11:34:35Z"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Kively Papajohn of Limassol, Cyprus, was, at the age of 76, trapped in her apartment block lift for six days from 28 December 1987–2 January 1988.",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1210,7 +1799,7 @@
       "explanation_en": "The programmers had to fit both the game code and the graphics into that space.",
       "explanation_nl": "De programmeurs moesten binnen die ruimte zowel de spelcode als alle afbeeldingen kwijt.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Claro, se juntarmos a programação e os dados gráficos de Super Mario Bros., só tinham 40 KB para trabalhar.",
         "plezier": 4,
@@ -1221,7 +1810,18 @@
           "oordeel": "afkeuren",
           "tekst": "Kilobytes kunnen de meeste spelers niet schatten.",
           "op": "2026-12-20T11:34:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1241,9 +1841,31 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "The Nutella® recipe contains 13% of hazelnuts, which means that, as an example, a Nutella® jar of 750g contains approximately 97 hazelnuts.",
-        "plezier": 5,
+        "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -1265,7 +1887,29 @@
         "brongetal": "The most tomatoes harvested from a single plant in one year is 32,194.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -1282,7 +1926,7 @@
       "explanation_en": "Pizza Hut staff shared a pepperoni pizza at the summit.",
       "explanation_nl": "Medewerkers van Pizza Hut deelden op de top een pizza met pepperoni.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "It took four days for the pizza to travel from the restaurant to the top of the highest mountain in all of Africa.",
         "plezier": 4,
@@ -1293,7 +1937,18 @@
           "oordeel": "afkeuren",
           "tekst": "Willekeurige stunt: het duurde zo lang als de bezorgers wilden.",
           "op": "2026-12-20T11:34:35Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1310,12 +1965,23 @@
       "explanation_en": "Researchers dipped the cookies halfway into milk and weighed them afterwards.",
       "explanation_nl": "Wetenschappers doopten de koekjes tot halverwege in melk en wogen ze daarna.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Oreo cookies absorbed milk at the same rate as Nutter Butter, taking in 100 percent of their liquid weight in four seconds.",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1332,12 +1998,23 @@
       "explanation_en": "The astronauts dressed their space-grown lettuce with balsamic vinegar and olive oil.",
       "explanation_nl": "De astronauten brachten hun ruimtesla op smaak met balsamicoazijn en olijfolie.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The crop grew for 33 days.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -1359,7 +2036,29 @@
         "brongetal": "The longest time flying a paper aircraft is 31.2 seconds and was achieved by Rao Chongyi, Wang Chenghao, Tang Shuai, Liu Liwen, Yang Shian, Jia Siyi, Pan Zichen (all China) in Kunshan, Jiangsu, China, on 11 February 2026",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
-        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak."
+        "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-20",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     }
   ]

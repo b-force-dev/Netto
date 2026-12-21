@@ -168,12 +168,12 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: nee ik zou dudielijker maken van in ruimte dit is onduidelijk",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -186,7 +186,11 @@
           }
         },
         "aangepast_op": "2026-12-19T22:23:00Z",
-        "aanpassing": "op verzoek eigenaar: zonder spaceshuttle, nieuw antwoord 90"
+        "aanpassing": "op verzoek eigenaar: zonder spaceshuttle, nieuw antwoord 90",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe oud was de oudste astronaut die ooit met de spaceshuttle de ruimte in ging?",

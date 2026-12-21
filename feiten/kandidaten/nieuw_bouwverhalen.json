@@ -829,7 +829,7 @@
       "explanation_en": "A French church awaits at the top, while the square below takes its name from the Spanish embassy.",
       "explanation_nl": "Boven wacht een Franse kerk en beneden ligt het plein dat naar de Spaanse ambassade is genoemd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The monumental stairway of 135 steps is linked with the Trinità dei Monti church",
         "bron_geopend": true,
         "plezier": 3,
@@ -864,10 +864,10 @@
           "op": "2026-12-18"
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: vind ik moeilijk ik ken het zelf namelijk wel not usre",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-19",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -880,6 +880,10 @@
             "opmerking": "🤔 twijfel: vind ik moeilijk ik ken het zelf namelijk wel not usre",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
         }
       }
     },

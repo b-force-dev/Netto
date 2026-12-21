@@ -1761,7 +1761,7 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Length: 202 ft 4 in (61.66 m)",
         "bron_geopend": true,
-        "plezier": 4,
+        "plezier": 5,
         "opmerking": "Getal staat op de pagina. Een vliegtuiglengte in centimeters is gekunsteld; vraag omgezet naar meters, antwoord 62 (61,66).",
         "gekeurd_op": "2026-12-12",
         "oud": {
@@ -1783,7 +1783,29 @@
         "opruim_reden": "De bron geeft 61,66 meter en geen 62.",
         "opgeruimd_op": "2026-12-17",
         "heropend_op": "2026-12-20",
-        "heropend_reden": "Eigenaar (20-12): prima vraag. Afgekeurd om oude regels (afronden van 61,66 naar 62 mocht toen niet; max. 2 vragen per onderwerp was geen regel van de eigenaar)."
+        "heropend_reden": "Eigenaar (20-12): prima vraag. Afgekeurd om oude regels (afronden van 61,66 naar 62 mocht toen niet; max. 2 vragen per onderwerp was geen regel van de eigenaar).",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "fantastisch",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "",
+          "op": "2026-12-21T19:10:50Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
