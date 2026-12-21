@@ -18,12 +18,23 @@
       "explanation_en": "Scottish patient Angus Barbieri lived on tea, coffee, sparkling water and vitamins, dropping from 207 to 82 kilograms.",
       "explanation_nl": "De Schot Angus Barbieri leefde op thee, koffie, bruiswater en vitamines en viel af van 207 naar 82 kilo.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "A 27-year-old male patient fasted under supervision for 382 days and has subsequently maintained his normal weight.",
         "plezier": 4,
         "opmerking": "Gemaakt door Antigravity (Gemini); bron geopend, citaat letterlijk. Bekend verhaal, 382 dagen verrast enorm en je kunt er van weken naar toe redeneren.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -40,13 +51,24 @@
       "explanation_en": "Stan Larkin carried the 6-kilogram pump driving his artificial heart everywhere in a backpack until his transplant.",
       "explanation_nl": "Stan Larkin droeg de zes kilo zware pomp voor zijn kunsthart overal mee in een rugzak totdat hij een donorhart kreeg.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Haft pointed to his patient Stan Larkin, pictured above, a 25-year-old with a rare form of cardiomyopathy who lived for 555 days — outside of the hospital — using a Total Artificial Heart before receiving a heart transplant at UMHS in May.",
         "bron_gezien_via": "https://web.archive.org (archiefkopie van source_url)",
         "plezier": 3,
         "opmerking": "Gemaakt door Antigravity (Gemini); bron_url geeft 403 voor een script, citaat letterlijk gezien in de archiefkopie. Kunsthart in een rugzak is een goed beeld; antwoord lastig te schatten, daarom 3.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -66,9 +88,20 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "They transplanted the heart of 25-year-old car accident victim, Denise Darvall, into 53-year-old grocer, Louis Washkansky (who died 18 days later from pneumonia).",
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Gemaakt door Antigravity (Gemini); bron geopend, citaat letterlijk. Bekend moment, 18 dagen is verrassend kort; wel een kleine gok.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -106,14 +139,25 @@
       "explanation_en": "Swedish patient Arne Larsson received his first pacemaker in 1958 and lived another 43 years, outliving both its inventor and his surgeon.",
       "explanation_nl": "De Zweed Arne Larsson kreeg zijn eerste pacemaker in 1958 en leefde nog 43 jaar, langer dan de uitvinder én zijn chirurg.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Since his first operation, Larsson had received 26 pacemakers, according to St. Jude, based in Little Canada, Minn.",
         "bron_gezien_via": "https://www.deseret.com/2002/1/15/19631621/first-pacemaker-recipient-dies-at-86",
         "plezier": 3,
         "opmerking": "Gemaakt door Antigravity (Gemini); source_url (LA Times) geeft 404; dezelfde AP-zin gevonden bij Deseret News, Guinness zegt ook 26 (Yle noemt 22, dus de telling verschilt per bron). Aardige vraag zonder grote wauw.",
         "gekeurd_op": "2026-12-21",
-        "oorspronkelijke_bron": "https://www.latimes.com/archives/la-xpm-2002-jan-16-mn-21396-story.html"
+        "oorspronkelijke_bron": "https://www.latimes.com/archives/la-xpm-2002-jan-16-mn-21396-story.html",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -152,14 +196,25 @@
       "explanation_en": "Austrian Adam Rainer stood 118 centimetres tall at age 21 before a pituitary tumour caused him to keep growing until his death at 51.",
       "explanation_nl": "De Oostenrijker Adam Rainer was op zijn 21e slechts 118 centimeter lang, maar groeide door een tumor aan zijn hypofyse door tot zijn dood op zijn 51e.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Astonishingly, he was measured to be 234 cm (7 ft 8 in), which meant he had continued to grow since his surgery.",
         "bron_gezien_via": "https://guinnessworldrecords.com/news/2023/3/adam-rainer-the-four-foot-man-who-became-a-giant-740521",
         "plezier": 3,
         "opmerking": "Gemaakt door Antigravity (Gemini); source_url (Guinness most-variable-stature) bestaat niet meer (404-pagina); 234 cm staat letterlijk in het Guinness-artikel. Bijzonder verhaal; het getal is te begrenzen met \"langste mens ooit 2,72 m\".",
         "gekeurd_op": "2026-12-21",
-        "oorspronkelijke_bron": "https://www.guinnessworldrecords.com/world-records/most-variable-stature"
+        "oorspronkelijke_bron": "https://www.guinnessworldrecords.com/world-records/most-variable-stature",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -220,7 +275,7 @@
       "explanation_en": "According to the well-known story, Beethoven’s Ninth Symphony had to fit on one disc.",
       "explanation_nl": "Volgens het bekende verhaal moest Beethovens Negende Symfonie er in één keer op passen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Standard CDs have a diameter of 120 mm (4.7 in) and typically hold up to 74 minutes of audio",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Compact_disc",
@@ -233,7 +288,18 @@
           "tekst": "Toch houden: spelers weten ongeveer hoe lang een cd duurt; precies dat idee maakt het een goede schatvraag. Uitleg voorzichtiger over Beethoven.",
           "op": "2026-12-21T19:53:14Z"
         },
-        "oorspronkelijke_bron": "https://www.britannica.com/topic/Symphony-No-9-in-D-Minor-Op-125"
+        "oorspronkelijke_bron": "https://www.britannica.com/topic/Symphony-No-9-in-D-Minor-Op-125",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -255,7 +321,18 @@
         "brongetal": "Bulova's agency, the Blow Company, billed its client nine dollars: five for airtime and four more for “station charges.”",
         "plezier": 4,
         "opmerking": "Gemaakt door Antigravity (Gemini); bron geopend, citaat letterlijk. Iedereen verwacht duizenden dollars, het antwoord is 9: echte wauw.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -294,7 +371,7 @@
       "explanation_en": "After his British cargo ship was torpedoed in 1942, Poon Lim drifted across the Atlantic for 133 days before Brazilian fishermen rescued him.",
       "explanation_nl": "Nadat zijn Britse vrachtschip in 1942 werd getorpedeerd, dreef Poon Lim 133 dagen over de Atlantische Oceaan tot Braziliaanse vissers hem vonden.",
       "keuring": {
-        "oordeel": "goedgekeurd_na_aanpassing",
+        "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "The longest recorded survival alone on a raft is 133 days by Second Steward Poon Lim (b. Hong Kong) of the UK Merchant Navy...",
         "plezier": 4,
@@ -303,13 +380,24 @@
         "oud": {
           "question_en": "How many days did a sailor survive alone on a raft at sea?",
           "question_nl": "Hoeveel dagen overleefde een zeeman alleen op een vlot op zee?"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd_na_aanpassing",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
       "id": "hindenburg-overlevenden",
-      "question_en": "How many of the 97 people aboard survived the Hindenburg disaster?",
-      "question_nl": "Hoeveel van de 97 mensen aan boord overleefden de Hindenburg-ramp?",
+      "question_en": "How many people survived the Hindenburg disaster?",
+      "question_nl": "Hoeveel mensen overleefden de ramp met de Hindenburg?",
       "answer": 62,
       "unit": "mensen",
       "category": "Geschiedenis",
@@ -317,8 +405,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Hindenburg_disaster",
       "checked_on": "2026-12-21",
       "evidence_nl": "Though one of the most famous aerial disasters in history, the Hindenburg explosion had 62 survivors out of the 97 passengers.",
-      "explanation_en": "Because the airship was already close to the ground when it caught fire in 1937, nearly two-thirds of those aboard escaped alive.",
-      "explanation_nl": "Doordat de zeppelin in 1937 al vlak boven de grond hing toen hij vlam vatte, kon bijna twee derde van de inzittenden levend ontsnappen.",
+      "explanation_en": "Of the 97 people on board, 62 survived when the airship burned in 1937.",
+      "explanation_nl": "Van de 97 mensen aan boord overleefden er 62 de brand van de zeppelin in 1937.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
@@ -327,7 +415,32 @@
         "plezier": 3,
         "opmerking": "Gemaakt door Antigravity (Gemini); Britannica-link is niet te openen (403); 62 overlevenden van 97 staat letterlijk op Wikipedia. Mensen denken dat niemand het overleefde; wel een gok binnen 0-97.",
         "gekeurd_op": "2026-12-21",
-        "oorspronkelijke_bron": "https://www.britannica.com/unihome/one-good-fact-about-aerial-disasters"
+        "oorspronkelijke_bron": "https://www.britannica.com/unihome/one-good-fact-about-aerial-disasters",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: misschien moeilijker maken door niet uit 97 mensen ete zeggen of wle",
+          "op": "2026-12-21",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, zonder '97 mensen' is het een echte schatvraag. Het aantal aan boord staat nu in de uitleg.",
+          "op": "2026-12-21T19:54:08Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: misschien moeilijker maken door niet uit 97 mensen ete zeggen of wle",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-21T19:54:08Z",
+        "aanpassing": "'van de 97 mensen aan boord' weg"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel van de 97 mensen aan boord overleefden de Hindenburg-ramp?",
+        "en": "How many of the 97 people aboard survived the Hindenburg disaster?",
+        "herschreven_op": "2026-12-21T19:54:08Z"
       }
     },
     {
@@ -348,7 +461,7 @@
         "bron_geopend": true,
         "brongetal": "The discovery had been made at almost the same hour that Titanic sank beneath the waves 73 years earlier.",
         "bron_gezien_via": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/1985-discovery-of-rms-titanic/",
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Gemaakt door Antigravity (Gemini); source_url geeft 404 (WHOI heeft de pagina verplaatst); zin letterlijk gezien op de nieuwe WHOI-pagina. Zin is ook onhandig (\"Na hoeveel jaar op de zeebodem\").",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
@@ -357,7 +470,18 @@
           "tekst": "Toch houden: je weet 1912 en \"ergens in de jaren 80\", dus je kunt het schatten. De speler rekent, dat is het spel.",
           "op": "2026-12-21T19:53:14Z"
         },
-        "oorspronkelijke_bron": "https://www.whoi.edu/what-we-do/explore/history/1985-discovery-of-rms-titanic/"
+        "oorspronkelijke_bron": "https://www.whoi.edu/what-we-do/explore/history/1985-discovery-of-rms-titanic/",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {
@@ -380,7 +504,18 @@
         "bron_gezien_via": "https://web.archive.org (archiefkopie van source_url)",
         "plezier": 4,
         "opmerking": "Gemaakt door Antigravity (Gemini); source_url geeft nu 404; citaat letterlijk gezien in de archiefkopie. Mooi beeld: schip zinkt binnen zicht van de kade; 1.300 meter is verrassend kort.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -397,7 +532,7 @@
       "explanation_en": "Three Asscher brothers in Amsterdam spent eight months cutting the Cullinan Diamond into nine major gems, including the largest ones in the British Crown Jewels.",
       "explanation_nl": "De Amsterdamse gebroeders Asscher slepen er acht maanden lang negen grote edelstenen uit, waarvan de grootste nu in de Britse kroonjuwelen zitten.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "From the first divide, Asscher successfully realized the plan of creating nine large stones that would become part of The Crown Jewels.",
         "bron_gezien_via": "https://royalasscher.com/blogs/blog/the-cullinan",
@@ -410,7 +545,18 @@
           "tekst": "Toch houden: klein getal dat je kunt schatten. Zin klopt nu: grootste edelsteendiamant (er bestaat een grotere zwarte diamant).",
           "op": "2026-12-21T19:53:14Z"
         },
-        "oorspronkelijke_bron": "https://www.rct.uk/collection/2800279"
+        "oorspronkelijke_bron": "https://www.rct.uk/collection/2800279",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       },
       "vorige_vraag": {
         "nl": "In hoeveel grote stenen werd de grootste ruwe diamant ooit gekloofd?",
@@ -432,7 +578,7 @@
       "explanation_en": "In August 1911, museum staff assumed the empty wall meant the painting was in the Louvre’s photography studio.",
       "explanation_nl": "In augustus 1911 dachten zaalwachten dat de lege plek betekende dat het doek even bij de huisfotograaf hing.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "(some 26 hours after the theft took place)",
         "bron_gezien_via": "https://www.historyhit.com/theft-mona-lisa/",
@@ -445,7 +591,18 @@
           "tekst": "Er zijn al drie Mona Lisa-vragen in de bank (twee fantastisch, eentje afgekeurd) en bronnen verschillen (24, 26, 28 uur).",
           "op": "2026-12-21T19:50:00Z"
         },
-        "oorspronkelijke_bron": "https://www.smithsonianmag.com/arts-culture/stolen-how-the-mona-lisa-became-the-worlds-most-famous-painting-18811805/"
+        "oorspronkelijke_bron": "https://www.smithsonianmag.com/arts-culture/stolen-how-the-mona-lisa-became-the-worlds-most-famous-painting-18811805/",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -529,7 +686,7 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "Aged just 17, Malala is the youngest ever Nobel Prize laureate.",
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Gemaakt door Antigravity (Gemini); bron geopend, citaat letterlijk.",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
@@ -537,7 +694,18 @@
           "oordeel": "goed",
           "tekst": "Toch houden: \"ze was een schoolmeisje, dus 15 à 17\" is precies het redeneren dat Netto leuk maakt.",
           "op": "2026-12-21T19:53:14Z"
-        }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "klaar"
+        },
+        "definitief": true
       }
     },
     {
@@ -554,20 +722,31 @@
       "explanation_en": "George Ferris’s 1893 Chicago World’s Fair wheel had 36 wooden cars, each holding up to 60 passengers.",
       "explanation_nl": "Het reuzenrad van George Ferris voor de wereldtentoonstelling van 1893 in Chicago telde 36 cabines voor elk zestig passagiers.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "featured 36 gondolas capable of holding up to 60 people each—for a total capacity of 2,160 people.",
         "bron_gezien_via": "https://www.architecture.org/news/evolving-chicago/chicagos-ferris-wheel-story/",
         "plezier": 4,
         "opmerking": "Gemaakt door Antigravity (Gemini); Smithsonian-link geeft 403; 2.160 staat letterlijk bij Architecture.org (en bij Clickamericana: \"capacity for 2,160 people per trip\"). Bekend ding, groot getal waar je naartoe kunt rekenen (cabines x mensen).",
         "gekeurd_op": "2026-12-21",
-        "oorspronkelijke_bron": "https://www.smithsonianmag.com/history/a-salute-to-the-wheel-51838637/"
+        "oorspronkelijke_bron": "https://www.smithsonianmag.com/history/a-salute-to-the-wheel-51838637/",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
       "id": "berlijnse-muur-wachttorens",
-      "question_en": "How many observation towers stood along the 155-kilometre Berlin Wall?",
-      "question_nl": "Hoeveel wachttorens stonden er langs de 155 kilometer lange Berlijnse Muur?",
+      "question_en": "How many watchtowers stood along the Berlin Wall?",
+      "question_nl": "Hoeveel wachttorens stonden er langs de Berlijnse Muur?",
       "answer": 302,
       "unit": "wachttorens",
       "category": "Geschiedenis",
@@ -588,10 +767,29 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Toch houden: 302 hoort bij de 155 km rond West-Berlijn (186 is alleen het stuk in de stad). Met de 155 km in de vraag kun je goed schatten.",
-          "op": "2026-12-21T19:53:14Z"
+          "tekst": "Eens: goedkeuren en de 155 kilometer weg. Die staat in de uitleg.",
+          "op": "2026-12-21T19:54:08Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: ik zou goedkeuren en dan oznder 155 kilometer lange",
+            "labels": []
+          }
         },
-        "oorspronkelijke_bron": "https://www.berlin.de/en/attractions-and-sights/3560731-3104054-berlin-wall.en.html"
+        "oorspronkelijke_bron": "https://www.berlin.de/en/attractions-and-sights/3560731-3104054-berlin-wall.en.html",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: ik zou goedkeuren en dan oznder 155 kilometer lange",
+          "op": "2026-12-21",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "aangepast_op": "2026-12-21T19:54:08Z",
+        "aanpassing": "'155 kilometer lange' weg"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel wachttorens stonden er langs de 155 kilometer lange Berlijnse Muur?",
+        "en": "How many observation towers stood along the 155-kilometre Berlin Wall?",
+        "herschreven_op": "2026-12-21T19:54:08Z"
       }
     }
   ]

@@ -190,12 +190,12 @@
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: oke, doe dan record meest aantal botbreuken",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -208,7 +208,11 @@
           }
         },
         "aangepast_op": "2026-12-21T19:18:11Z",
-        "aanpassing": "als record gevraagd, zonder naam"
+        "aanpassing": "als record gevraagd, zonder naam",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel botbreuken liep stuntman Evel Knievel op in zijn leven?",
