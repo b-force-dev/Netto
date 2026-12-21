@@ -217,8 +217,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Compact_disc",
       "checked_on": "2026-12-21",
       "evidence_nl": "In the realm of technology, the audio capacity of the compact disc was set at 74 minutes in the early 1980s, purportedly to accommodate a complete recording of Beethoven's Symphony No. 9.",
-      "explanation_en": "Philips and Sony chose a 12-centimetre disc so Beethoven’s Ninth Symphony could play in full without interruption.",
-      "explanation_nl": "Philips en Sony kozen voor een schijfje van 12 centimeter zodat Beethovens Negende Symfonie er in één keer op paste.",
+      "explanation_en": "According to the well-known story, Beethoven’s Ninth Symphony had to fit on one disc.",
+      "explanation_nl": "Volgens het bekende verhaal moest Beethovens Negende Symfonie er in één keer op passen.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
@@ -228,10 +228,10 @@
         "opmerking": "Gemaakt door Antigravity (Gemini); Britannica-link is niet te openen (403); 74 minuten staat letterlijk op Wikipedia. Let op: het Beethoven-verhaal in de uitleg is een legende (\"purportedly\" in de bron).",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Iedereen kent \"74 of 80 minuten\"; een gok binnen 60-80 zonder wauw. Het Beethoven-verhaal is bovendien een legende.",
-          "op": "2026-12-21T19:50:00Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Toch houden: spelers weten ongeveer hoe lang een cd duurt; precies dat idee maakt het een goede schatvraag. Uitleg voorzichtiger over Beethoven.",
+          "op": "2026-12-21T19:53:14Z"
         },
         "oorspronkelijke_bron": "https://www.britannica.com/topic/Symphony-No-9-in-D-Minor-Op-125"
       }
@@ -352,10 +352,10 @@
         "opmerking": "Gemaakt door Antigravity (Gemini); source_url geeft 404 (WHOI heeft de pagina verplaatst); zin letterlijk gezien op de nieuwe WHOI-pagina. Zin is ook onhandig (\"Na hoeveel jaar op de zeebodem\").",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Rekensom (1985 min 1912) en Titanic zit al vol in de bank; \"In welk jaar werd het wrak gevonden?\" is de natuurlijker vraag.",
-          "op": "2026-12-21T19:50:00Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Toch houden: je weet 1912 en \"ergens in de jaren 80\", dus je kunt het schatten. De speler rekent, dat is het spel.",
+          "op": "2026-12-21T19:53:14Z"
         },
         "oorspronkelijke_bron": "https://www.whoi.edu/what-we-do/explore/history/1985-discovery-of-rms-titanic/"
       }
@@ -385,8 +385,8 @@
     },
     {
       "id": "cullinan-diamant-stenen",
-      "question_en": "Into how many large stones was the largest rough diamond ever cut?",
-      "question_nl": "In hoeveel grote stenen werd de grootste ruwe diamant ooit gekloofd?",
+      "question_en": "Into how many large stones was the largest gem diamond ever cut?",
+      "question_nl": "In hoeveel grote stenen werd de grootste edelsteendiamant ooit gekloofd?",
       "answer": 9,
       "unit": "stenen",
       "category": "Geschiedenis",
@@ -405,12 +405,17 @@
         "opmerking": "Gemaakt door Antigravity (Gemini); rct.uk geeft 403 en 503 voor een script; \"nine large stones\" gezien bij Royal Asscher. \"Grootste ruwe diamant ooit\" is bovendien discutabel (Sergio is groter).",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Klein antwoord dat een gok is (2 tot 9), Cullinan is voor de meeste spelers onbekend, en \"grootste ruwe diamant ooit\" is niet helemaal waar.",
-          "op": "2026-12-21T19:50:00Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Toch houden: klein getal dat je kunt schatten. Zin klopt nu: grootste edelsteendiamant (er bestaat een grotere zwarte diamant).",
+          "op": "2026-12-21T19:53:14Z"
         },
         "oorspronkelijke_bron": "https://www.rct.uk/collection/2800279"
+      },
+      "vorige_vraag": {
+        "nl": "In hoeveel grote stenen werd de grootste ruwe diamant ooit gekloofd?",
+        "en": "Into how many large stones was the largest rough diamond ever cut?",
+        "herschreven_op": "2026-12-21T19:53:14Z"
       }
     },
     {
@@ -528,10 +533,10 @@
         "opmerking": "Gemaakt door Antigravity (Gemini); bron geopend, citaat letterlijk.",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Ze was een schoolmeisje, dus 17 is een gok tussen 15 en 20 zonder verrassing; schoolboekfeit.",
-          "op": "2026-12-21T19:50:00Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Toch houden: \"ze was een schoolmeisje, dus 15 à 17\" is precies het redeneren dat Netto leuk maakt.",
+          "op": "2026-12-21T19:53:14Z"
         }
       }
     },
@@ -581,10 +586,10 @@
         "opmerking": "Gemaakt door Antigravity (Gemini); berlin.de-link is weg (410); 302 staat in de infobox van Wikipedia, maar de tabel eronder noemt ook \"186 Observation towers (302 in West-Berlin)\". Schatten kan wel (155 km / ~500 m).",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Bron is dubbelzinnig (186 of 302 torens) en de officiële bron is niet meer te openen; plezier hooguit 3.",
-          "op": "2026-12-21T19:50:00Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Toch houden: 302 hoort bij de 155 km rond West-Berlijn (186 is alleen het stuk in de stad). Met de 155 km in de vraag kun je goed schatten.",
+          "op": "2026-12-21T19:53:14Z"
         },
         "oorspronkelijke_bron": "https://www.berlin.de/en/attractions-and-sights/3560731-3104054-berlin-wall.en.html"
       }

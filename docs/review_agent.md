@@ -81,6 +81,7 @@ exportbestanden uit Downloads alleen met `python -I` lezen.
   haak, te veel bijna dezelfde vragen (snelheden van treinen).
 - **Wel goed:** jaartallen als anker ("In welk jaar..."), kleine antwoorden en bekende merken.
 - Twijfel tussen plezier 3 en afkeuren: afkeuren.
+- **Een idee hebben is goed, geen reden om af te keuren** (eigenaar, 21-12-2026). Kan een speler het begrenzen (Malala was een schoolmeisje, dus 15 à 17; een cd duurt ruim een uur; Titanic 1912 en gevonden in de jaren 80), dan is dat juist het spel. Keur af op wat de speler ziet, niet op de bron: hij kent de bron, de slogan of het verhaal erachter niet. "Gok tussen 15 en 20" of "rekensom" is dus geen afkeurreden; wel: getal klopt niet met de bron, of de speler heeft echt geen enkel houvast.
 - Vaste afspraken: groeven dubbeltje (118) en 25-centmunt (119) blijven, maar nooit samen in een
   puzzel; Nokia 1100 en Hubble-hoogte blijven.
 

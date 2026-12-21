@@ -84,6 +84,8 @@ Nederlander of Europeaan bekend is en een foto of uitleg nodig heeft.
 Top: een bekend ding met een verrassend getal ("Hoeveel centimeter groeit bamboe per dag?").
 Ook kleine antwoorden en bekende merken mogen (Toblerone, aantal Haribo-smaken).
 
+**Een idee hebben is goed, geen reden om af te keuren** (eigenaar, 21-12-2026). Kan een speler het begrenzen (Malala was een schoolmeisje, dus 15 à 17; een cd duurt ruim een uur; Titanic 1912 en gevonden in de jaren 80), dan is dat juist het spel. Keur af op wat de speler ziet, niet op de bron: hij kent de bron, de slogan of het verhaal erachter niet. "Gok tussen 15 en 20" of "rekensom" is dus geen afkeurreden; wel: getal klopt niet met de bron, of de speler heeft echt geen enkel houvast.
+
 **Wees streng op plezier** (eigenaar, 17-12-2026: "hoeveel atomen heeft magnesium ofzo, we zitten
 niet in een scheikundetoets"). Bronnen checken blijft goed, maar een vraag die klopt is nog geen
 goede vraag. Stel bij elke vraag twee vragen:
