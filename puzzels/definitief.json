@@ -12,6 +12,18 @@
     "status": "definitief"
   },
   {
+    "sleutel": "puzzel:aardrijkskunde_wereld/dode-zee-diepte|−|oud_33_records_en_vergelijkingen/oud-nr1300|wereld_techniek/londoneye-capsules",
+    "vragen": [
+      "aardrijkskunde_wereld/dode-zee-diepte",
+      "oud_33_records_en_vergelijkingen/oud-nr1300",
+      "wereld_techniek/londoneye-capsules"
+    ],
+    "operator": "−",
+    "calculation": "304 − 272 = 32",
+    "op": "2026-12-19T22:20:33.672Z",
+    "status": "definitief"
+  },
+  {
     "sleutel": "puzzel:aardrijkskunde_wereld/petronas-skybridge|−|lichaam/lic-007|oud_51_milieu_en_duurzaamheid/oud-nr52",
     "vragen": [
       "aardrijkskunde_wereld/petronas-skybridge",
@@ -502,7 +514,7 @@
     ],
     "operator": "−",
     "calculation": "1514 − 322 = 1192",
-    "op": "2026-12-19T20:40:36+00:00",
+    "op": "2026-12-19T20:40:36.97258+00:00",
     "status": "definitief"
   },
   {
@@ -622,7 +634,7 @@
     ],
     "operator": "−",
     "calculation": "74 − 62 = 12",
-    "op": "2026-12-19T20:40:43+00:00",
+    "op": "2026-12-19T20:40:43.947829+00:00",
     "status": "afgekeurd"
   },
   {
@@ -671,6 +683,18 @@
     "operator": "+",
     "calculation": "156 + 517 = 673",
     "op": "2026-12-18T20:52:01.666335+00:00",
+    "status": "definitief"
+  },
+  {
+    "sleutel": "puzzel:oud_41_eten_drinken/oud-nr707|−|boeken_taal/spaans-alfabet|oud_11_geschiedenis/oud-N38",
+    "vragen": [
+      "oud_41_eten_drinken/oud-nr707",
+      "boeken_taal/spaans-alfabet",
+      "oud_11_geschiedenis/oud-N38"
+    ],
+    "operator": "−",
+    "calculation": "39 − 27 = 12",
+    "op": "2026-12-19T22:20:29.862Z",
     "status": "definitief"
   },
   {

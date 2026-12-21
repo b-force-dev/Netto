@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # werkt ook met python -I
 import controleer_puzzels_definitief as puzzels  # noqa: E402
@@ -36,6 +37,15 @@ ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "feiten" / "kandidaten"
 PLEZIER = {"oke": 3, "goed": 4, "fantastisch": 5}
 DEFINITIEF = "✅ definitief"
+
+
+def tijd(op) -> datetime:
+    """ISO-tijd uit een export of bestand ('...Z', '+00:00', met of zonder fracties); leeg = heel oud."""
+    try:
+        t = datetime.fromisoformat(str(op).replace("Z", "+00:00"))
+        return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return datetime.min.replace(tzinfo=timezone.utc)
 
 
 def load(path: Path):
@@ -81,6 +91,12 @@ def main() -> int:
                 status = "definitief"
             else:
                 raise ValueError(f"Onbekend puzzeloordeel bij {key}")
+            oud = rows.get(key)
+            if oud and oud.get("status") != status and tijd(oud.get("op")) > tijd(it.get("op")):
+                # Nieuwer oordeel in het bestand (bijv. later afgekeurd op verzoek van de eigenaar,
+                # terwijl de pagina een definitieve puzzel niet meer kan afkeuren): niet terugzetten.
+                print(f"  overgeslagen (bestand is nieuwer): {key}")
+                continue
             rows[key] = {"sleutel": key, "vragen": ids, "operator": teken,
                          "calculation": puzzels.berekening(ids, teken, vragen),
                          "op": it.get("op") or "", "status": status}
