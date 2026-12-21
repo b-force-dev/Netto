@@ -16,7 +16,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "A 27-year-old male patient fasted under supervision for 382 days and has subsequently maintained his normal weight.",
       "explanation_en": "Scottish patient Angus Barbieri lived on tea, coffee, sparkling water and vitamins, dropping from 207 to 82 kilograms.",
-      "explanation_nl": "De Schot Angus Barbieri leefde op thee, koffie, bruiswater en vitamines en viel af van 207 naar 82 kilo."
+      "explanation_nl": "De Schot Angus Barbieri leefde op thee, koffie, bruiswater en vitamines en viel af van 207 naar 82 kilo.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "A 27-year-old male patient fasted under supervision for 382 days and has subsequently maintained his normal weight.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Antigravity (Gemini); bron geopend, citaat letterlijk. Bekend verhaal, 382 dagen verrast enorm en je kunt er van weken naar toe redeneren.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "larkin-kunsthart-thuis",
@@ -30,7 +38,16 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Haft pointed to his patient Stan Larkin, pictured above, a 25-year-old with a rare form of cardiomyopathy who lived for 555 days — outside of the hospital — using a Total Artificial Heart before receiving a heart transplant at UMHS in May.",
       "explanation_en": "Stan Larkin carried the 6-kilogram pump driving his artificial heart everywhere in a backpack until his transplant.",
-      "explanation_nl": "Stan Larkin droeg de zes kilo zware pomp voor zijn kunsthart overal mee in een rugzak totdat hij een donorhart kreeg."
+      "explanation_nl": "Stan Larkin droeg de zes kilo zware pomp voor zijn kunsthart overal mee in een rugzak totdat hij een donorhart kreeg.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Haft pointed to his patient Stan Larkin, pictured above, a 25-year-old with a rare form of cardiomyopathy who lived for 555 days — outside of the hospital — using a Total Artificial Heart before receiving a heart transplant at UMHS in May.",
+        "bron_gezien_via": "https://web.archive.org (archiefkopie van source_url)",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Antigravity (Gemini); bron_url geeft 403 voor een script, citaat letterlijk gezien in de archiefkopie. Kunsthart in een rugzak is een goed beeld; antwoord lastig te schatten, daarom 3.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "washkansky-harttransplantatie",
@@ -44,7 +61,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "They transplanted the heart of 25-year-old car accident victim, Denise Darvall, into 53-year-old grocer, Louis Washkansky (who died 18 days later from pneumonia).",
       "explanation_en": "Christiaan Barnard’s patient Louis Washkansky died of pneumonia because heavy medication had suppressed his immune system.",
-      "explanation_nl": "Patiënt Louis Washkansky overleed aan een longontsteking omdat zware medicijnen zijn afweer hadden platgelegd."
+      "explanation_nl": "Patiënt Louis Washkansky overleed aan een longontsteking omdat zware medicijnen zijn afweer hadden platgelegd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "They transplanted the heart of 25-year-old car accident victim, Denise Darvall, into 53-year-old grocer, Louis Washkansky (who died 18 days later from pneumonia).",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Antigravity (Gemini); bron geopend, citaat letterlijk. Bekend moment, 18 dagen is verrassend kort; wel een kleine gok.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "rogozov-blindedarm",
@@ -58,7 +83,14 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The operation itself lasted an hour and 45 minutes.",
       "explanation_en": "Trapped on an Antarctic base in 1961, Russian surgeon Leonid Rogozov operated on himself using only a local anaesthetic and a mirror.",
-      "explanation_nl": "Op een ingesneeuwde Zuidpoolbasis opereerde de Russische arts Leonid Rogozov in 1961 zichzelf met alleen een plaatselijke verdoving en een spiegel."
+      "explanation_nl": "Op een ingesneeuwde Zuidpoolbasis opereerde de Russische arts Leonid Rogozov in 1961 zichzelf met alleen een plaatselijke verdoving en een spiegel.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "bron_gezien_via": "https://rarehistoricalphotos.com/leonid-rogozov-appendix-1961/ (blog) en medicaldaily.com",
+        "opmerking": "Bron klopt niet: PMC2795759 gaat over PPAR-gamma in rattenovaria, niet over Rogozov. Zin \"an hour and 45 minutes\" staat alleen op een blog (rarehistoricalphotos); Medical Daily zegt \"nearly two hours\". Geen betrouwbare, eensluidende bron.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "larsson-pacemakers",
@@ -72,7 +104,16 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Since his first operation, Larsson had received 26 pacemakers but led an active life and appeared at many clinical meetings as an ambassador for the pacemaker industry.",
       "explanation_en": "Swedish patient Arne Larsson received his first pacemaker in 1958 and lived another 43 years, outliving both its inventor and his surgeon.",
-      "explanation_nl": "De Zweed Arne Larsson kreeg zijn eerste pacemaker in 1958 en leefde nog 43 jaar, langer dan de uitvinder én zijn chirurg."
+      "explanation_nl": "De Zweed Arne Larsson kreeg zijn eerste pacemaker in 1958 en leefde nog 43 jaar, langer dan de uitvinder én zijn chirurg.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Since his first operation, Larsson had received 26 pacemakers, according to St. Jude, based in Little Canada, Minn.",
+        "bron_gezien_via": "https://www.deseret.com/2002/1/15/19631621/first-pacemaker-recipient-dies-at-86",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Antigravity (Gemini); source_url (LA Times) geeft 404; dezelfde AP-zin gevonden bij Deseret News, Guinness zegt ook 26 (Yle noemt 22, dus de telling verschilt per bron). Aardige vraag zonder grote wauw.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "roy-sullivan-bliksem",
@@ -86,7 +127,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Ranger Roy \"Dooms\" Sullivan was struck by lightning a total of 7 times over 40 years...and lived through every single strike!",
       "explanation_en": "Virginia park ranger Roy Sullivan survived seven separate lightning strikes between 1942 and 1977 in Shenandoah National Park.",
-      "explanation_nl": "De Amerikaanse boswachter Roy Sullivan overleefde tussen 1942 en 1977 zeven afzonderlijke blikseminslagen."
+      "explanation_nl": "De Amerikaanse boswachter Roy Sullivan overleefde tussen 1942 en 1977 zeven afzonderlijke blikseminslagen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "brongetal": "it happened to him a whopping seven times. And amazingly, he survived every single strike",
+        "bron_gezien_via": "https://www.guinnessworldrecords.com/news/2023/1/incredible-story-of-man-who-survived-being-struck-by-lightning-seven-times-733932",
+        "opmerking": "Dubbel: \"most lightning strikes survived by one person\" (7) staat al in de bank en is door de eigenaar afgekeurd. Bron (nps.gov) geeft 404; Guinness bevestigt wel 7.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "adam-rainer-lengte",
@@ -100,7 +149,16 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "At the time of his death on 4 March 1950, aged 51, he measured 2.34 m (7 ft 8 in) and was the only person in medical history to have been both a dwarf and a giant.",
       "explanation_en": "Austrian Adam Rainer stood 118 centimetres tall at age 21 before a pituitary tumour caused him to keep growing until his death at 51.",
-      "explanation_nl": "De Oostenrijker Adam Rainer was op zijn 21e slechts 118 centimeter lang, maar groeide door een tumor aan zijn hypofyse door tot zijn dood op zijn 51e."
+      "explanation_nl": "De Oostenrijker Adam Rainer was op zijn 21e slechts 118 centimeter lang, maar groeide door een tumor aan zijn hypofyse door tot zijn dood op zijn 51e.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Astonishingly, he was measured to be 234 cm (7 ft 8 in), which meant he had continued to grow since his surgery.",
+        "bron_gezien_via": "https://guinnessworldrecords.com/news/2023/3/adam-rainer-the-four-foot-man-who-became-a-giant-740521",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Antigravity (Gemini); source_url (Guinness most-variable-stature) bestaat niet meer (404-pagina); 234 cm staat letterlijk in het Guinness-artikel. Bijzonder verhaal; het getal is te begrenzen met \"langste mens ooit 2,72 m\".",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "herbert-nitsch-duik",
@@ -114,7 +172,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The deepest no-limit freedive by a male is 214 m (702 ft 1.18 in), by Herbert Nitsch (Austria) in Spetses, Greece, on 14 June 2007.",
       "explanation_en": "Austrian freediver Herbert Nitsch used a weighted sled to descend and an air bag to shoot back up on a single breath in 2007.",
-      "explanation_nl": "De Oostenrijker Herbert Nitsch zakte in 2007 op één ademteug naar beneden met een zware slee en schoot met een luchtkussen weer omhoog."
+      "explanation_nl": "De Oostenrijker Herbert Nitsch zakte in 2007 op één ademteug naar beneden met een zware slee en schoot met een luchtkussen weer omhoog.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The deepest no-limit freedive (male) is 253 m (830 ft) and was achieved by Herbert Nitsch (Austria), in Santorini, Greece, on 6 June 2012.",
+        "bron_gezien_via": "https://guinnessworldrecords.com/world-records/673884-deepest-no-limit-freedive-male",
+        "opmerking": "Antwoord is achterhaald: Guinness noemt sinds 6 juni 2012 253 meter (Nitsch, Santorini) als diepste no-limit duik; 214 m uit 2007 is niet meer het record. Bronpagina geeft 404.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "benz-eerste-auto",
@@ -128,7 +194,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "16 km/h was the top speed of the Benz Patent Motor Car of 1886.",
       "explanation_en": "Carl Benz’s three-wheeled Patent Motor Car had less than one horsepower, making it slower than a modern city cyclist.",
-      "explanation_nl": "De driewielige Patent-Motorwagen van Carl Benz had nog geen één pk en ging dus minder hard dan een gewone fietser."
+      "explanation_nl": "De driewielige Patent-Motorwagen van Carl Benz had nog geen één pk en ging dus minder hard dan een gewone fietser.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "brongetal": "could reach a speed of 13-16 km/h (8-10 mph)",
+        "bron_gezien_via": "https://www.guinnessworldrecords.com/world-records/first-internal-combustion-car",
+        "opmerking": "16 km/h niet bevestigd: Mercedes-pagina geeft 404, Guinness zegt \"13-16 km/h\", Wikipedia geeft 16 én 20 km/h (en 16 geldt in Benz’ eigen tekst voor het model van 1888). Geen vast getal.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "compact-disc-speelduur",
@@ -142,11 +216,26 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "In the realm of technology, the audio capacity of the compact disc was set at 74 minutes in the early 1980s, purportedly to accommodate a complete recording of Beethoven's Symphony No. 9.",
       "explanation_en": "Philips and Sony chose a 12-centimetre disc so Beethoven’s Ninth Symphony could play in full without interruption.",
-      "explanation_nl": "Philips en Sony kozen voor een schijfje van 12 centimeter zodat Beethovens Negende Symfonie er in één keer op paste."
+      "explanation_nl": "Philips en Sony kozen voor een schijfje van 12 centimeter zodat Beethovens Negende Symfonie er in één keer op paste.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Standard CDs have a diameter of 120 mm (4.7 in) and typically hold up to 74 minutes of audio",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Compact_disc",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Antigravity (Gemini); Britannica-link is niet te openen (403); 74 minuten staat letterlijk op Wikipedia. Let op: het Beethoven-verhaal in de uitleg is een legende (\"purportedly\" in de bron).",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Iedereen kent \"74 of 80 minuten\"; een gok binnen 60-80 zonder wauw. Het Beethoven-verhaal is bovendien een legende.",
+          "op": "2026-12-21T19:50:00Z"
+        }
+      }
     },
     {
       "id": "bulova-eerste-tv-reclame",
-    "question_en": "How much did the very first paid television commercial cost?",
+      "question_en": "How much did the very first paid television commercial cost?",
       "question_nl": "Wat kostte de allereerste betaalde televisiereclame ooit?",
       "answer": 9,
       "unit": "Amerikaanse dollar",
@@ -156,7 +245,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Bulova's agency, the Blow Company, billed its client nine dollars: five for airtime and four more for “station charges.”",
       "explanation_en": "Watchmaker Bulova aired the 10-second ad before a Brooklyn Dodgers baseball game in New York on 1 July 1941.",
-      "explanation_nl": "Horlogemerk Bulova zond de tien seconden durende spot op 1 juli 1941 uit vlak voor een honkbalwedstrijd in New York."
+      "explanation_nl": "Horlogemerk Bulova zond de tien seconden durende spot op 1 juli 1941 uit vlak voor een honkbalwedstrijd in New York.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Bulova's agency, the Blow Company, billed its client nine dollars: five for airtime and four more for “station charges.”",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Antigravity (Gemini); bron geopend, citaat letterlijk. Iedereen verwacht duizenden dollars, het antwoord is 9: echte wauw.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "paris-2024-goud",
@@ -170,12 +267,20 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The first place medals for the Paris 2024 Olympics include six grams of gold plating and weigh 529 grams total, while the silver medals weigh 525 grams.",
       "explanation_en": "Olympic gold medals have been mostly silver with a thin gold coating since 1912; the 2024 medals weigh 529 grams in total.",
-      "explanation_nl": "Olympische gouden medailles bestaan sinds 1912 grotendeels uit zilver met een goudlaagje; die van Parijs wegen 529 gram in totaal."
+      "explanation_nl": "Olympische gouden medailles bestaan sinds 1912 grotendeels uit zilver met een goudlaagje; die van Parijs wegen 529 gram in totaal.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The gold medals weigh 529 grams and are not pure gold. They are made of silver and plated with 6 grams of gold.",
+        "bron_gezien_via": "https://www.nbcnews.com/news/world/paris-olympics-medals-eiffel-tower-rcna137855",
+        "opmerking": "Bron klopt (NBC News: \"plated with 6 grams of gold\"), maar de zusters over dezelfde medaille (ijzer uit de Eiffeltoren 18 g, breedte 85 mm) zijn al afgekeurd, de eigenaar vindt er genoeg medailles; 6 gram is een kleine gok.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "poon-lim-vlot",
-      "question_en": "How many days did a sailor survive alone on a raft at sea?",
-      "question_nl": "Hoeveel dagen overleefde een zeeman alleen op een vlot op zee?",
+      "question_en": "How many days did the longest solo survival on a raft at sea last?",
+      "question_nl": "Hoeveel dagen duurde de langste overleving alleen op een vlot op zee?",
       "answer": 133,
       "unit": "dagen",
       "category": "Geschiedenis",
@@ -184,7 +289,19 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The longest recorded survival alone on a raft is 133 days by Second Steward Poon Lim (b. Hong Kong) of the UK Merchant Navy...",
       "explanation_en": "After his British cargo ship was torpedoed in 1942, Poon Lim drifted across the Atlantic for 133 days before Brazilian fishermen rescued him.",
-      "explanation_nl": "Nadat zijn Britse vrachtschip in 1942 werd getorpedeerd, dreef Poon Lim 133 dagen over de Atlantische Oceaan tot Braziliaanse vissers hem vonden."
+      "explanation_nl": "Nadat zijn Britse vrachtschip in 1942 werd getorpedeerd, dreef Poon Lim 133 dagen over de Atlantische Oceaan tot Braziliaanse vissers hem vonden.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "bron_geopend": true,
+        "brongetal": "The longest recorded survival alone on a raft is 133 days by Second Steward Poon Lim (b. Hong Kong) of the UK Merchant Navy...",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Antigravity (Gemini); bron geopend, citaat letterlijk. Zin was vaag (\"een zeeman\"): nu duidelijk dat het om het record gaat. 133 dagen op een vlot is een wauw.",
+        "gekeurd_op": "2026-12-21",
+        "oud": {
+          "question_en": "How many days did a sailor survive alone on a raft at sea?",
+          "question_nl": "Hoeveel dagen overleefde een zeeman alleen op een vlot op zee?"
+        }
+      }
     },
     {
       "id": "hindenburg-overlevenden",
@@ -198,7 +315,16 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Though one of the most famous aerial disasters in history, the Hindenburg explosion had 62 survivors out of the 97 passengers.",
       "explanation_en": "Because the airship was already close to the ground when it caught fire in 1937, nearly two-thirds of those aboard escaped alive.",
-      "explanation_nl": "Doordat de zeppelin in 1937 al vlak boven de grond hing toen hij vlam vatte, kon bijna twee derde van de inzittenden levend ontsnappen."
+      "explanation_nl": "Doordat de zeppelin in 1937 al vlak boven de grond hing toen hij vlam vatte, kon bijna twee derde van de inzittenden levend ontsnappen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The accident caused 35 fatalities (13 passengers and 22 crewmen) among the 97 people on board (36 passengers and 61 crewmen)... Occupants 97, Survivors 62",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Hindenburg_disaster",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Antigravity (Gemini); Britannica-link is niet te openen (403); 62 overlevenden van 97 staat letterlijk op Wikipedia. Mensen denken dat niemand het overleefde; wel een gok binnen 0-97.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "titanic-wrak-jaren",
@@ -212,7 +338,22 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The discovery had been made at almost the same hour that Titanic sank beneath the waves 73 years earlier.",
       "explanation_en": "Oceanographer Robert Ballard’s team located the wreck in September 1985 using a towed underwater camera sled.",
-      "explanation_nl": "Onderzoeker Robert Ballard vond het wrak in september 1985 met een onbemande onderwatercamera."
+      "explanation_nl": "Onderzoeker Robert Ballard vond het wrak in september 1985 met een onbemande onderwatercamera.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The discovery had been made at almost the same hour that Titanic sank beneath the waves 73 years earlier.",
+        "bron_gezien_via": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/rms-titanic/1985-discovery-of-rms-titanic/",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Antigravity (Gemini); source_url geeft 404 (WHOI heeft de pagina verplaatst); zin letterlijk gezien op de nieuwe WHOI-pagina. Zin is ook onhandig (\"Na hoeveel jaar op de zeebodem\").",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Rekensom (1985 min 1912) en Titanic zit al vol in de bank; \"In welk jaar werd het wrak gevonden?\" is de natuurlijker vraag.",
+          "op": "2026-12-21T19:50:00Z"
+        }
+      }
     },
     {
       "id": "vasa-eerste-vaart",
@@ -226,7 +367,16 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "1,300 metres and no farther. Still within sight of the shipyard where it was built, Vasa heels to port",
       "explanation_en": "The Swedish flagship sank in Stockholm harbour in 1628 after a gust of wind tipped it over, and was raised intact 333 years later.",
-      "explanation_nl": "Het Zweedse vlaggenschip kapseisde in 1628 in de haven van Stockholm door een windvlaag en werd 333 jaar later vrijwel heel geborgen."
+      "explanation_nl": "Het Zweedse vlaggenschip kapseisde in 1628 in de haven van Stockholm door een windvlaag en werd 333 jaar later vrijwel heel geborgen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "1,300 metres and no farther. Still within sight of the shipyard where it was built, Vasa heels to port",
+        "bron_gezien_via": "https://web.archive.org (archiefkopie van source_url)",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Antigravity (Gemini); source_url geeft nu 404; citaat letterlijk gezien in de archiefkopie. Mooi beeld: schip zinkt binnen zicht van de kade; 1.300 meter is verrassend kort.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "cullinan-diamant-stenen",
@@ -240,7 +390,22 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Over eight months, three men worked for 14 hours a day to cut and polish nine large stones from the original diamond.",
       "explanation_en": "Three Asscher brothers in Amsterdam spent eight months cutting the Cullinan Diamond into nine major gems, including the largest ones in the British Crown Jewels.",
-      "explanation_nl": "De Amsterdamse gebroeders Asscher slepen er acht maanden lang negen grote edelstenen uit, waarvan de grootste nu in de Britse kroonjuwelen zitten."
+      "explanation_nl": "De Amsterdamse gebroeders Asscher slepen er acht maanden lang negen grote edelstenen uit, waarvan de grootste nu in de Britse kroonjuwelen zitten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "From the first divide, Asscher successfully realized the plan of creating nine large stones that would become part of The Crown Jewels.",
+        "bron_gezien_via": "https://royalasscher.com/blogs/blog/the-cullinan",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Antigravity (Gemini); rct.uk geeft 403 en 503 voor een script; \"nine large stones\" gezien bij Royal Asscher. \"Grootste ruwe diamant ooit\" is bovendien discutabel (Sergio is groter).",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klein antwoord dat een gok is (2 tot 9), Cullinan is voor de meeste spelers onbekend, en \"grootste ruwe diamant ooit\" is niet helemaal waar.",
+          "op": "2026-12-21T19:50:00Z"
+        }
+      }
     },
     {
       "id": "mona-lisa-vermist-uren",
@@ -254,7 +419,22 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "It would be 26 hours before someone noticed that the painting was missing.",
       "explanation_en": "In August 1911, museum staff assumed the empty wall meant the painting was in the Louvre’s photography studio.",
-      "explanation_nl": "In augustus 1911 dachten zaalwachten dat de lege plek betekende dat het doek even bij de huisfotograaf hing."
+      "explanation_nl": "In augustus 1911 dachten zaalwachten dat de lege plek betekende dat het doek even bij de huisfotograaf hing.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "(some 26 hours after the theft took place)",
+        "bron_gezien_via": "https://www.historyhit.com/theft-mona-lisa/",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Antigravity (Gemini); Smithsonian geeft 403; 26 uur gevonden bij History Hit (de zin \"26 hours before someone noticed\" van Smithsonian zelf niet gezien). Andere bronnen zeggen 24 of 28 uur.",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Er zijn al drie Mona Lisa-vragen in de bank (twee fantastisch, eentje afgekeurd) en bronnen verschillen (24, 26, 28 uur).",
+          "op": "2026-12-21T19:50:00Z"
+        }
+      }
     },
     {
       "id": "colosseum-openingsspelen",
@@ -268,7 +448,13 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The Colosseum is inaugurated in grand fashion with 100 days of games.",
       "explanation_en": "Emperor Titus opened the Flavian Amphitheatre in 80 AD with 100 days of gladiator fights, animal hunts and staged naval battles.",
-      "explanation_nl": "Keizer Titus opende het Colosseum in het jaar 80 met honderd dagen aan gladiatorengevechten, jachten en nagebootste zeeslagen."
+      "explanation_nl": "Keizer Titus opende het Colosseum in het jaar 80 met honderd dagen aan gladiatorengevechten, jachten en nagebootste zeeslagen.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "opmerking": "Geen exact getal: Wikipedia zegt \"more than a hundred days\"; 100 is een rond getal uit de oudheid. Britannica-link niet te openen.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "apollo-11-brandstof",
@@ -282,7 +468,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "When the Apollo 11 lunar module landed at 4:18 p.m EDT, only 30 seconds of fuel remained.",
       "explanation_en": "Armstrong hovered longer than planned to steer Eagle clear of a boulder-strewn crater before touching down on the Moon.",
-      "explanation_nl": "Armstrong zweefde langer door om een krater vol rotsblokken te ontwijken voordat de Eagle op de maan neerkwam."
+      "explanation_nl": "Armstrong zweefde langer door om een krater vol rotsblokken te ontwijken voordat de Eagle op de maan neerkwam.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "brongetal": "less than 30 seconds of fuel remained in the descent engine’s tank",
+        "bron_gezien_via": "https://www.guinnessworldrecords.com/world-records/88553-least-amount-of-fuel-left-on-a-moon-landing",
+        "opmerking": "Getal is een bovengrens/schatting: Guinness zegt \"less than 30 seconds\", andere bronnen noemen 15 seconden; NASA-pagina geeft 404. Geen vast getal.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "lumiere-eerste-publiek",
@@ -296,7 +490,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "...la Cinématographe Lumière \"n°1\" qui projeta les dix premiers films le 28 décembre 1895, au Grand Café à Paris, devant les 33 spectateurs de la première séance publique payante.",
       "explanation_en": "Only 33 people paid one franc each on 28 December 1895 in Paris, though long queues formed outside within days.",
-      "explanation_nl": "Op 28 december 1895 betaalden slechts 33 Parijzenaars één frank entree, maar binnen enkele dagen stonden er lange rijen voor de deur."
+      "explanation_nl": "Op 28 december 1895 betaalden slechts 33 Parijzenaars één frank entree, maar binnen enkele dagen stonden er lange rijen voor de deur.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The opening performance to an audience of 35 who had paid 1 Franc each",
+        "bron_gezien_via": "https://www.guinnessworldrecords.com/world-records/first-cinema-in-operation",
+        "opmerking": "33 niet terug te vinden: Guinness en Herodote noemen 35 betalende bezoekers; institut-lumiere.org geeft 404. Bronnen spreken elkaar tegen.",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "malala-nobelprijs",
@@ -310,7 +512,21 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Aged just 17, Malala is the youngest ever Nobel Prize laureate.",
       "explanation_en": "Malala Yousafzai won the Nobel Peace Prize in 2014 for her campaign for girls’ right to education.",
-      "explanation_nl": "Malala Yousafzai kreeg in 2014 de Nobelprijs voor de Vrede voor haar strijd voor het recht van meisjes op onderwijs."
+      "explanation_nl": "Malala Yousafzai kreeg in 2014 de Nobelprijs voor de Vrede voor haar strijd voor het recht van meisjes op onderwijs.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Aged just 17, Malala is the youngest ever Nobel Prize laureate.",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Antigravity (Gemini); bron geopend, citaat letterlijk.",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Ze was een schoolmeisje, dus 17 is een gok tussen 15 en 20 zonder verrassing; schoolboekfeit.",
+          "op": "2026-12-21T19:50:00Z"
+        }
+      }
     },
     {
       "id": "ferris-wheel-1893",
@@ -324,7 +540,16 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "revolving wheel, 250 feet in diameter and capable of carrying 2,160 persons per trip",
       "explanation_en": "George Ferris’s 1893 Chicago World’s Fair wheel had 36 wooden cars, each holding up to 60 passengers.",
-      "explanation_nl": "Het reuzenrad van George Ferris voor de wereldtentoonstelling van 1893 in Chicago telde 36 cabines voor elk zestig passagiers."
+      "explanation_nl": "Het reuzenrad van George Ferris voor de wereldtentoonstelling van 1893 in Chicago telde 36 cabines voor elk zestig passagiers.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "featured 36 gondolas capable of holding up to 60 people each—for a total capacity of 2,160 people.",
+        "bron_gezien_via": "https://www.architecture.org/news/evolving-chicago/chicagos-ferris-wheel-story/",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Antigravity (Gemini); Smithsonian-link geeft 403; 2.160 staat letterlijk bij Architecture.org (en bij Clickamericana: \"capacity for 2,160 people per trip\"). Bekend ding, groot getal waar je naartoe kunt rekenen (cabines x mensen).",
+        "gekeurd_op": "2026-12-21"
+      }
     },
     {
       "id": "berlijnse-muur-wachttorens",
@@ -338,7 +563,22 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Between July 1990 and November 1991, around 155 kilometres of the Berlin Wall, 43 kilometres of which were the inner-city border between East and West Berlin, 302 observation towers, 20 bunkers and several border crossings were gradually dismantled.",
       "explanation_en": "Along the 155-kilometre border around West Berlin stood 302 watchtowers, roughly one every 500 metres.",
-      "explanation_nl": "Langs de 155 kilometer lange grens om West-Berlijn stonden 302 wachttorens, gemiddeld ongeveer één per halve kilometer."
+      "explanation_nl": "Langs de 155 kilometer lange grens om West-Berlijn stonden 302 wachttorens, gemiddeld ongeveer één per halve kilometer.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Number of watch towers: 302 (Wikipedia, infobox Berlin Wall)",
+        "bron_gezien_via": "https://en.wikipedia.org/wiki/Berlin_Wall",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Antigravity (Gemini); berlin.de-link is weg (410); 302 staat in de infobox van Wikipedia, maar de tabel eronder noemt ook \"186 Observation towers (302 in West-Berlin)\". Schatten kan wel (155 km / ~500 m).",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Bron is dubbelzinnig (186 of 302 torens) en de officiële bron is niet meer te openen; plezier hooguit 3.",
+          "op": "2026-12-21T19:50:00Z"
+        }
+      }
     }
   ]
 }
