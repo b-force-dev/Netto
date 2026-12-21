@@ -1,0 +1,587 @@
+{
+  "theme": "origineel",
+  "checked_on": "2026-12-21",
+  "source_note": "Gemaakt door Codex gpt-6.3-astra op 21-12-2026; nog niet gekeurd.",
+  "puzzles": [],
+  "questions": [
+    {
+      "id": "galaxy-fold-half-scherm",
+      "question_en": "How many times did a robot fold the Galaxy Fold before half its screen died?",
+      "question_nl": "Hoe vaak vouwde een robot de Galaxy Fold voordat het halve scherm uitviel?",
+      "answer": 119380,
+      "unit": "keer",
+      "category": "techniek",
+      "why_uncertain": "Hoe vaak zou je een telefoon in een paar jaar openklappen?",
+      "source_url": "https://www.androidauthority.com/samsung-galaxy-fold-test-robot-1037303/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "After 119,380 folds (see 3:28:21), the Samsung foldable’s hinge lost its snap and half the screen went dead.",
+      "explanation_en": "In CNET’s test the robot kept going until the hinge jammed at 120,168 folds.",
+      "explanation_nl": "De robot van CNET ging door tot ook het scharnier vastliep, na 120.168 keer vouwen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "After 119,380 folds (see 3:28:21), the Samsung foldable’s hinge lost its snap and half the screen went dead.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron geopend: 119.380 vouwen, dan valt het halve scherm uit (daarna 120.168). Samsungs eigen 200.000 geeft houvast. Geen wauw-top, wel prima.",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "wonka-eekhoorns-training",
+      "question_en": "How long did the squirrels train for Charlie and the Chocolate Factory?",
+      "question_nl": "Hoelang trainden de eekhoorns voor Sjakie en de chocoladefabriek?",
+      "answer": 19,
+      "unit": "weken",
+      "category": "film",
+      "why_uncertain": "Een noot pakken lukt vanzelf, maar op het juiste moment en op de juiste plek?",
+      "source_url": "https://www.roalddahlmuseum.org/article/wonka-collection-cabinets/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Despite the challenge, Alexander spent 19 weeks preparing a core group of 40 real squirrels for their on-screen debut.",
+      "explanation_en": "For Tim Burton’s film, 40 real squirrels trained for the scene and mechanical doubles filled out the group.",
+      "explanation_nl": "Voor de film van Tim Burton trainden 40 echte eekhoorns en vulden mechanische dubbelgangers de groep aan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Despite the challenge, Alexander spent 19 weeks preparing a core group of 40 real squirrels for their on-screen debut.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron (Roald Dahl Museum) geopend: 19 weken. Wel een gok in weken; de eerdere eekhoornvraag (40) is al afgekeurd.",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Trainingsweken van eekhoorns zijn een gok zonder houvast; de eerdere eekhoornvraag over Wonka (40) is al afgekeurd. Matig.",
+          "op": "2026-12-21T19:55:00Z"
+        }
+      }
+    },
+    {
+      "id": "spellen-voor-angry-birds",
+      "question_en": "How many games had the studio released before Angry Birds?",
+      "question_nl": "Hoeveel spellen had de studio al uitgebracht vóór Angry Birds?",
+      "answer": 51,
+      "unit": "spellen",
+      "category": "games",
+      "why_uncertain": "Hoeveel kleine spellen kan een studio maken voordat er eentje doorbreekt?",
+      "source_url": "https://www.rovio.com/rovio-history/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "51 games later, near bankruptcy, and in need of a big hit, Rovio develops its 52nd game, Angry Birds, in eight months.",
+      "explanation_en": "Rovio was close to bankruptcy when it made its breakout hit in eight months.",
+      "explanation_nl": "Rovio was bijna failliet toen het in acht maanden zijn grote hit maakte.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "51 games later, near bankruptcy, and in need of a big hit, Rovio develops its 52nd game, Angry Birds, in eight months.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (Rovio-geschiedenis) geopend: 51 spellen later, het 52e was Angry Birds. Iedereen denkt dat Angry Birds het eerste was: verrassend en je kunt redeneren (jaren, tientallen spellen).",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "rockin-christmas-leeftijd",
+      "question_en": "How old was the singer when she recorded Rockin’ Around the Christmas Tree?",
+      "question_nl": "Hoe oud was de zangeres toen ze Rockin’ Around the Christmas Tree opnam?",
+      "answer": 13,
+      "unit": "jaar",
+      "category": "muziek",
+      "why_uncertain": "De krachtige stem op de kerstplaat klinkt veel volwassener dan je zou verwachten.",
+      "source_url": "https://ca.billboard.com/music/country/brenda-lee-interview-rockin-around-the-christmas-tree-hot-100-number-one-1235534042/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Lee, whose indomitable spirit and powerful voice, even as a child, earned her the nickname “Little Miss Dynamite,” recorded “Rockin’” when she was just 13.",
+      "explanation_en": "That same recording took Brenda Lee to the top of the US singles chart at age 78.",
+      "explanation_nl": "Brenda Lee bereikte met diezelfde opname op haar 78e de eerste plaats in de Amerikaanse hitlijst.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Lee, whose indomitable spirit and powerful voice, even as a child, earned her the nickname “Little Miss Dynamite,” recorded “Rockin’” when she was just 13.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (Billboard) geopend: \"recorded Rockin' when she was just 13\". Bekend liedje, klein verrassend getal.",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "lego-auto-topsnelheid",
+      "question_en": "How fast did LEGO’s fastest life-size car go?",
+      "question_nl": "Hoe hard reed de snelste levensgrote auto van LEGO?",
+      "answer": 111,
+      "unit": "km/u",
+      "category": "speelgoed",
+      "why_uncertain": "Hoe hard durf je met een auto van speelgoed de weg op?",
+      "source_url": "https://www.lego.com/en-au/aboutus/news/2026/june/lego-technic-koenigsegg-sadair-s-spear",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Fastest LEGO® car ever made: Life-size LEGO® Technic™ Koenigsegg Sadair’s Spear hits 111km/h at Goodwood Hill to celebrate launch of new product",
+      "explanation_en": "The test driver who set a record in the real Koenigsegg also drove the LEGO version at Goodwood.",
+      "explanation_nl": "De testrijder die met de echte Koenigsegg een record vestigde, reed ook de LEGO-versie op het parcours van Goodwood.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "hits 111km/h at Goodwood Hill",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (LEGO persbericht juni 2026) geopend: 111 km/h, meer dan dubbel het vorige record (50). Levensgrote LEGO-auto is een mooi beeld. Record kan later verbroken worden.",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "babe-biggetjes",
+      "question_en": "How many piglets shared the starring role in Babe?",
+      "question_nl": "Hoeveel biggetjes speelden samen de hoofdrol in Babe?",
+      "answer": 48,
+      "unit": "biggetjes",
+      "category": "film",
+      "why_uncertain": "Een film opnemen duurt maanden en een big blijft maar even klein.",
+      "source_url": "https://www.latimes.com/archives/la-xpm-1995-08-06-ca-31903-story.html",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Portrayed by 48 piglets, weighing roughly 16 pounds each, total weight: 768 pounds.",
+      "explanation_en": "A 1995 Los Angeles Times piece counted 48 piglets playing the one pig, weighing roughly 16 pounds each.",
+      "explanation_nl": "Een krant uit 1995 telde 48 biggetjes voor die ene big; ze wogen elk ruim 7 kilo.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "Portrayed by 48 piglets, weighing roughly 16 pounds each, total weight: 768 pounds.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (LA Times 1995) geopend: \"Portrayed by 48 piglets\". Zinnen blijven. Alleen de uitleg aangepast: de beweringen over snel groeien en opnieuw casten stonden niet in de bron.",
+        "gekeurd_op": "2026-12-21",
+        "oud": {
+          "explanation_en": "The piglets grew so quickly that the filmmakers kept having to recast their leading pig.",
+          "explanation_nl": "De biggetjes groeiden zo snel dat de filmmakers tijdens de opnamen steeds nieuwe hoofdrolspelers nodig hadden."
+        }
+      }
+    },
+    {
+      "id": "gmail-opslag-hotmail",
+      "question_en": "How many times as much storage as Hotmail did Gmail offer at launch?",
+      "question_nl": "Hoeveel keer zoveel opslagruimte als Hotmail bood Gmail bij de start?",
+      "answer": 500,
+      "unit": "keer",
+      "category": "techniek",
+      "why_uncertain": "In de tijd van kleine mailboxen was de ruimte voor bijlagen een verkoopargument.",
+      "source_url": "https://lawcat.berkeley.edu/record/1119441/files/fulltext.pdf#page=4",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "This represented 500 times the amount of the equivalent MSN/Hotmail account at the time.",
+      "explanation_en": "When Google announced a free 1 GB inbox on April 1, 2004, many people thought it was a prank.",
+      "explanation_nl": "Toen Google op 1 april 2004 een gratis mailbox van 1 GB aankondigde, dachten veel mensen aan een grap.",
+      "keuring": {
+        "oordeel": "afgekeurd",
+        "brongetal": "",
+        "bron_geopend": false,
+        "opmerking": "Bron (Berkeley-pdf) niet te openen (server geeft niets terug, ook niet via archief). Andere bronnen (CBS, Fortune) noemen 250 tot 500 keer; 500 klopt alleen tegen 2 MB. Een quotiënt, geen gemeten getal, en rond. Niet te redden.",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "minecraft-eerste-versie",
+      "question_en": "How long did one programmer spend building the first version of Minecraft?",
+      "question_nl": "Hoelang bouwde één programmeur aan de eerste versie van Minecraft?",
+      "answer": 6,
+      "unit": "dagen",
+      "category": "games",
+      "why_uncertain": "Het spel begon met één programmeur en een wereld van eenvoudige blokken.",
+      "source_url": "https://www.mentalfloss.com/fun/video-games/15-fun-facts-about-minecraft",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "The first version of Minecraft was created in just six days.",
+      "explanation_en": "Swedish programmer Markus Persson built the first version in 2009, before Minecraft grew into the best-selling game ever.",
+      "explanation_nl": "De Zweedse programmeur Markus Persson bouwde de eerste versie in 2009, lang voordat Minecraft het best verkochte spel ooit werd.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "The first version of Minecraft was created in just six days.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (Mental Floss) geopend: \"created in just six days\". Zinnen blijven. Uitleg aangepast: de data 10 en 17 mei (zeven dagen) stonden niet in de bron en botsten met \"zes dagen\".",
+        "gekeurd_op": "2026-12-21",
+        "oud": {
+          "explanation_en": "Markus Persson started building on May 10, 2009, and opened the game to the public on May 17.",
+          "explanation_nl": "Markus Persson begon op 10 mei 2009 met bouwen en op 17 mei kon iedereen het spel proberen."
+        }
+      }
+    },
+    {
+      "id": "ikea-oprichter-leeftijd",
+      "question_en": "How old was IKEA’s founder when he started the company?",
+      "question_nl": "Hoe oud was de oprichter toen hij IKEA begon?",
+      "answer": 17,
+      "unit": "jaar",
+      "category": "merken",
+      "why_uncertain": "Hoe jong kun je zijn als je een eigen winkelbedrijf begint?",
+      "source_url": "https://www.ikea.com/us/en/this-is-ikea/about-us/our-heritage-pubde78e100/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Ingvar Kamprad founded IKEA in 1943 at the age of 17, selling household goods like pens, wallets and picture frames.",
+      "explanation_en": "Ingvar Kamprad started out selling items such as pens, wallets and picture frames.",
+      "explanation_nl": "Ingvar Kamprad verkocht in het begin onder meer pennen, portemonnees en fotolijstjes.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Ingvar Kamprad founded IKEA in 1943 at the age of 17, selling household goods like pens, wallets and picture frames.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (IKEA) geopend: \"founded IKEA in 1943 at the age of 17\". Bekend merk, wauw dat de oprichter nog een tiener was.",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "digitale-camera-batterijen",
+      "question_en": "How many batteries did the first digital camera need?",
+      "question_nl": "Hoeveel batterijen had de eerste digitale camera nodig?",
+      "answer": 16,
+      "unit": "batterijen",
+      "category": "techniek",
+      "why_uncertain": "De eerste digitale camera was zo groot als een broodrooster.",
+      "source_url": "https://spectrum.ieee.org/first-digital-camera-history",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "The blue box sat atop a layer of a half dozen circuit boards and 16 AA batteries.",
+      "explanation_en": "A bank of ordinary AA batteries sat beneath the electronics in Kodak’s 1975 prototype.",
+      "explanation_nl": "Onder de elektronica van het Kodak-prototype uit 1975 zat een hele rij gewone AA-batterijen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The blue box sat atop a layer of a half dozen circuit boards and 16 AA batteries.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron (IEEE Spectrum) geopend: 16 AA-batterijen onder de elektronica. Je kunt redeneren (grootte van een broodrooster), maar het wauw-effect is bescheiden.",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "cruise-val-boven-parijs",
+      "question_en": "How many times did Tom Cruise skydive for Mission: Impossible – Fallout?",
+      "question_nl": "Hoe vaak sprong Tom Cruise uit een vliegtuig voor Mission: Impossible – Fallout?",
+      "answer": 106,
+      "unit": "sprongen",
+      "category": "film",
+      "why_uncertain": "De cameraman sprong mee en moest in de schemering precies voor zijn gezicht blijven.",
+      "source_url": "https://www.thewrap.com/tom-cruise-mission-impossible-fallout-skydive-stunt/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Between the practice jumps and the stuff we did with the cameras, Tom jumped 106 times.",
+      "explanation_en": "The count includes practice jumps for the Paris scene, filmed in the United Arab Emirates.",
+      "explanation_nl": "De oefensprongen telden mee voor de scène boven Parijs, die in de Verenigde Arabische Emiraten werd gefilmd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Between the practice jumps and the stuff we did with the cameras, Tom jumped 106 times.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (TheWrap) geopend: citaat van de regisseur, \"Tom jumped 106 times\" (oefensprongen en camerasprongen). Bekende ster, verrassend getal. Uitleg klopt met bron (Paris-scène in de VAE gefilmd).",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "old-town-road-beat",
+      "question_en": "How much did the rapper pay to lease the beat for Old Town Road?",
+      "question_nl": "Wat betaalde de rapper om de beat van Old Town Road te huren?",
+      "answer": 30,
+      "unit": "dollar",
+      "category": "muziek",
+      "why_uncertain": "Wat kan een beginnende rapper die op de vloer van zijn zus slaapt aan een beat uitgeven?",
+      "source_url": "https://www.cbsnews.com/news/lil-nas-x-old-town-road-lyrics-origins-the-line-just-comes-to-me/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Lil Nas X told King that got the idea for the lyrics while listening to the beat – which he later leased for just $30.",
+      "explanation_en": "Lil Nas X then waited another month for a Tuesday deal that got him into a studio for $20.",
+      "explanation_nl": "Lil Nas X wachtte daarna nog een maand om voor 20 dollar op een dinsdag de studio in te kunnen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Lil Nas X told King that got the idea for the lyrics while listening to the beat – which he later leased for just $30.",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Bron (CBS) geopend: beat \"leased for just $30\". Een wereldhit voor 30 dollar: echt een wauw. Gewone speler kan redeneren (beats kosten iets, maar hoeveel?).",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "pongo-vlekken",
+      "question_en": "How many spots does the dad in Disney’s 101 Dalmatians have?",
+      "question_nl": "Hoeveel vlekken heeft de vader uit Disneys 101 Dalmatiërs?",
+      "answer": 72,
+      "unit": "vlekken",
+      "category": "film",
+      "why_uncertain": "Denk aan de grootte van de zwarte vlekken op een volwassen dalmatiër.",
+      "source_url": "https://d23.com/painting-of-spots-huge-job-in-producing-disneys-dalmatians/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Pongo, the cartoon canine lead, wears 72 spots while his love, Perdita, has 68 on her coat.",
+      "explanation_en": "The artists gave Pongo four more spots than Perdita, the puppies’ mother.",
+      "explanation_nl": "De tekenaars gaven vader Pongo vier vlekken meer dan moeder Perdita.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Pongo, the cartoon canine lead, wears 72 spots while his love, Perdita, has 68 on her coat.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron (D23) geopend: Pongo draagt 72 vlekken, Perdita 68. Klopt, maar het is tellen van een detail.",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Vlekken tellen is gokken: 50 of 100 voelt even goed. Pongo wordt ook niet genoemd (\"de vader\") en de totale vlekkenvraag zit al in de bank.",
+          "op": "2026-12-21T19:55:00Z"
+        }
+      }
+    },
+    {
+      "id": "usb-stick-opslag",
+      "question_en": "How much storage did the first USB stick have?",
+      "question_nl": "Hoeveel opslagruimte had de eerste USB-stick?",
+      "answer": 8,
+      "unit": "MB",
+      "category": "techniek",
+      "why_uncertain": "De eerste sticks moesten concurreren met diskettes waarop maar een paar foto’s pasten.",
+      "source_url": "https://www.computerhistory.org/storageengine/portable-personal-storage-devices/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Under the name ThumbDrive, Trek 2000 International Ltd., Singapore introduced an 8 MB USB (Universal Serial Bus) compatible data storage device in 2000.",
+      "explanation_en": "In 2000 a Singapore company unveiled the ThumbDrive, a storage device the size of a pack of gum.",
+      "explanation_nl": "In 2000 liet een bedrijf uit Singapore de ThumbDrive zien, een geheugenstick ter grootte van een pakje kauwgom.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Under the name ThumbDrive, Trek 2000 International Ltd., Singapore introduced an 8 MB USB (Universal Serial Bus) compatible data storage device in 2000.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron (Computer History Museum) geopend: ThumbDrive, 8 MB, in 2000. De bron zegt niet letterlijk \"eerste\"; IBM bracht dat jaar ook een 8 MB-stick uit, dus het getal blijft kloppen.",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "De bron noemt de stick niet \"de eerste\". 8 MB zegt een gewone speler weinig: 2, 8 of 64 MB is een gok zonder houvast.",
+          "op": "2026-12-21T19:55:00Z"
+        }
+      }
+    },
+    {
+      "id": "barbie-eerste-kledinglijn",
+      "question_en": "How many outfits were in Barbie’s first clothing collection?",
+      "question_nl": "Uit hoeveel outfits bestond Barbies eerste kledingcollectie?",
+      "answer": 22,
+      "unit": "outfits",
+      "category": "speelgoed",
+      "why_uncertain": "Hoeveel verschillende kleren zet je naast één nieuwe pop in de speelgoedwinkel?",
+      "source_url": "https://designmuseum.org/asset/download?id=ed80e9d6-d629-4146-b742-a2b961849500#page=142",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "The original set of 22 outfits which launched alongside Barbie were designed by Charlotte Johnson, assisted by Fumiko Miyatsuka.",
+      "explanation_en": "Barbie made her debut in a striped swimsuit, but her designers already had evening gowns ready for her.",
+      "explanation_nl": "Barbie debuteerde in een gestreept badpak, maar haar ontwerpers hadden ook al avondjurken klaarliggen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The original set of 22 outfits which launched alongside Barbie were designed by Charlotte Johnson, assisted by Fumiko Miyatsuka.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron (Design Museum, pdf p. 142, via downloadlink) geopend: \"original set of 22 outfits which launched alongside Barbie\". Bekend speelgoed, prima maar geen topper.",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "draagbare-computer-gewicht",
+      "question_en": "How heavy was the first commercially successful portable computer?",
+      "question_nl": "Hoe zwaar was de eerste draagbare computer die goed verkocht?",
+      "answer": 11,
+      "unit": "kg",
+      "category": "techniek",
+      "why_uncertain": "Er moesten een heel toetsenbord en een beeldbuis mee in je handbagage.",
+      "source_url": "https://www.ricomputermuseum.org/collections-gallery/small-systems-at-ricm/osborne-i",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "It weighed 10.7 kg (23.5 lb), cost $ 1795 and ran the then-popular CP/M 2.2 operating system.",
+      "explanation_en": "The Osborne 1 weighed 10.7 kg, cost $1,795 and came out in 1981.",
+      "explanation_nl": "De Osborne 1 woog precies 10,7 kilo, kostte 1795 dollar en kwam uit in 1981.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "It weighed 10.7 kg (23.5 lb), cost $ 1795",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (Rhode Island Computer Museum) geopend: 10,7 kg, afgerond naar 11 (alleen decimalen). Zinnen blijven; uitleg aangepast: de bewering over de vliegtuigstoel stond niet in de bron. Draagbaar van 11 kilo is een wauw.",
+        "gekeurd_op": "2026-12-21",
+        "oud": {
+          "explanation_en": "The 10.7 kg Osborne 1 was advertised as the only computer that would fit under an airplane seat.",
+          "explanation_nl": "De Osborne 1 woog 10,7 kilo en werd aangeprezen als de enige computer die onder een vliegtuigstoel paste."
+        }
+      }
+    },
+    {
+      "id": "netflix-eerste-dvds",
+      "question_en": "How many DVD titles could you choose from when Netflix launched?",
+      "question_nl": "Uit hoeveel dvd-titels kon je bij de start van Netflix kiezen?",
+      "answer": 925,
+      "unit": "titels",
+      "category": "merken",
+      "why_uncertain": "Denk aan hoeveel films er in een videotheek pasten toen dvd’s nog nieuw waren.",
+      "source_url": "https://www.theguardian.com/tv-and-radio/2019/oct/08/the-last-laugh-behind-the-multimillion-dollar-deals-to-buy-old-sitcoms",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Netflix has launched with 30 employees and 925 DVD titles available to rent.",
+      "explanation_en": "In 1998 Netflix had 30 employees and sent rental DVDs through the mail.",
+      "explanation_nl": "In 1998 had Netflix dertig medewerkers en kreeg je de gehuurde dvd’s per post.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Netflix has launched with 30 employees and 925 DVD titles available to rent.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron (Guardian) geopend: \"launched with 30 employees and 925 DVD titles\". Bekend merk, getal niet rond; redeneren is lastig maar het contrast met nu is leuk.",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "elvis-hound-dog-opnames",
+      "question_en": "How many recordings did Elvis need to get Hound Dog right?",
+      "question_nl": "Hoeveel opnames had Elvis nodig om Hound Dog goed te krijgen?",
+      "answer": 31,
+      "unit": "opnames",
+      "category": "muziek",
+      "why_uncertain": "Hoe vaak kun je op één dag een kort rocknummer zingen tot het goed klinkt?",
+      "source_url": "https://villagepreservation.org/2020/07/02/elvis-is-in-the-building-june-2-1956/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "He did 31 takes alone of his song “Hound Dog” until he got it right – the song was cut the same day.",
+      "explanation_en": "The single went on sale just eleven days after that long recording session in New York.",
+      "explanation_nl": "Elf dagen na die lange opnamedag in New York lag de single al in de winkel.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "brongetal": "He did 31 takes alone of his song “Hound Dog” until he got it right – the song was cut the same day.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (Village Preservation) geopend: \"31 takes ... until he got it right\". Zin aangepast: \"before he was happy\" liet 30 of 31 open; de 31 is inclusief de goede opname. Bekend nummer, veel pogingen op één dag.",
+        "gekeurd_op": "2026-12-21",
+        "oud": {
+          "question_en": "How many recordings did Elvis make before he was happy with Hound Dog?",
+          "question_nl": "Na hoeveel opnames was Elvis tevreden over Hound Dog?"
+        }
+      }
+    },
+    {
+      "id": "buzz-lightyear-iss",
+      "question_en": "How long did a Buzz Lightyear toy actually spend in space?",
+      "question_nl": "Hoelang zweefde een Buzz Lightyear-pop echt in de ruimte?",
+      "answer": 468,
+      "unit": "dagen",
+      "category": "speelgoed",
+      "why_uncertain": "Een astronaut blijft vaak maanden aan boord, maar een pop kan langer mee.",
+      "source_url": "https://www.space.com/7304-buzz-lightyear-ticker-tape-parade-record-spaceflight.html",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Buzz Lightyear in front of the Space Shuttle Discovery after his record 468 days in space.",
+      "explanation_en": "NASA and Disney made educational videos starring the floating space ranger from Toy Story.",
+      "explanation_nl": "NASA en Disney maakten met de zwevende ruimteheld uit Toy Story lesvideo’s voor kinderen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "his record-setting 468 days in space",
+        "bron_geopend": true,
+        "plezier": 5,
+        "opmerking": "Bron (Space.com) geopend: \"record-setting 468 days in space\", een maand meer dan cosmonaut Polyakov. Toy Story-held in het echt in de ruimte: wauw.",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "ipod-liedjes-broekzak",
+      "question_en": "How many songs in your pocket did Apple promise with the first iPod?",
+      "question_nl": "Hoeveel liedjes in je zak beloofde Apple met de eerste iPod?",
+      "answer": 1000,
+      "unit": "liedjes",
+      "category": "techniek",
+      "why_uncertain": "Apple wilde laten zien hoeveel cd’s je thuis kon laten.",
+      "source_url": "https://www.apple.com/newsroom/2007/09/05Apple-Introduces-New-iPod-classic/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "“The first iPod put 1,000 songs in your pocket—this new iPod classic can put 40,000 songs in your pocket,” said Steve Jobs, Apple’s CEO.",
+      "explanation_en": "When Steve Jobs introduced the iPod classic, he promised 40,000 songs in that same pocket.",
+      "explanation_nl": "Toen Steve Jobs de iPod classic presenteerde, beloofde hij plek voor 40.000 liedjes in diezelfde zak.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "“The first iPod put 1,000 songs in your pocket—this new iPod classic can put 40,000 songs in your pocket,” said Steve Jobs, Apple’s CEO.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron (Apple, 2007) geopend: \"The first iPod put 1,000 songs in your pocket\". Klopt, maar het is de bekende slogan.",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "De vraag geeft zijn eigen antwoord weg (\"songs in your pocket\" is de slogan), het getal is rond en veel spelers kennen het of gokken 1.000.",
+          "op": "2026-12-21T19:55:00Z"
+        }
+      }
+    },
+    {
+      "id": "fedex-eerste-nacht",
+      "question_en": "How many packages did FedEx sort for 25 cities on its first night?",
+      "question_nl": "Hoeveel pakjes sorteerde FedEx de eerste nacht voor 25 steden?",
+      "answer": 186,
+      "unit": "pakjes",
+      "category": "merken",
+      "why_uncertain": "Hoeveel pakjes per stad trekt een bezorgdienst die nog niemand kent?",
+      "source_url": "https://newsroom.fedex.com/newsroom/united-states-english/fedex-absolutely-positively-celebrates-35th-anniversary",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "On April 17, 1973 Federal Express launched its first night of operations sorting 186 packages to 25 cities.",
+      "explanation_en": "The company began its first night shift on April 17, 1973, under the name Federal Express.",
+      "explanation_nl": "Op 17 april 1973 begon het bedrijf zijn eerste nachtdienst nog onder de naam Federal Express.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "On April 17, 1973 Federal Express launched its first night of operations sorting 186 packages to 25 cities.",
+        "bron_geopend": true,
+        "plezier": 4,
+        "opmerking": "Bron (FedEx) geopend: eerste nacht 17 april 1973, 186 pakjes naar 25 steden. Klein getal naast het miljoenenbedrijf van nu; \"25 steden\" in de vraag helpt te schatten.",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "big-mac-eerste-prijs",
+      "question_en": "How much did the very first Big Mac cost in the US?",
+      "question_nl": "Wat kostte de allereerste Big Mac in Amerika?",
+      "answer": 45,
+      "unit": "dollarcent",
+      "category": "merken",
+      "why_uncertain": "Een dubbele hamburger was ook in de jaren zestig duurder dan een gewone.",
+      "source_url": "https://www.history.com/this-day-in-history/april-22/big-mac-introduced",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "The price: 45 cents.",
+      "explanation_en": "A McDonald’s in Pennsylvania put the double-decker burger on the menu in 1967 to compete with Burger King.",
+      "explanation_nl": "Een McDonald’s in Pennsylvania zette de dubbele burger in 1967 op het menu om te concurreren met Burger King.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "The price: 45 cents.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron (History.com) geopend: \"The price: 45 cents.\" Je kunt redeneren (inflatie), wauw is bescheiden.",
+        "gekeurd_op": "2026-12-21"
+      }
+    },
+    {
+      "id": "walkman-koptelefoons",
+      "question_en": "How many pairs of headphones could you plug into the first Walkman at once?",
+      "question_nl": "Hoeveel koptelefoons kon je tegelijk op de eerste Walkman aansluiten?",
+      "answer": 2,
+      "unit": "koptelefoons",
+      "category": "techniek",
+      "why_uncertain": "Een draagbare cassettespeler lijkt gemaakt om in je eentje te luisteren.",
+      "source_url": "https://www.smithsonianmag.com/innovation/walkman-invention-40-years-ago-launched-cultural-revolution-180972552/",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "Sony’s boss, Akio Morita, ordered that the first Walkman include a second headset jack—so two could listen at once.",
+      "explanation_en": "Sony’s boss worried that listeners would shut themselves off and wanted a friend to be able to listen along.",
+      "explanation_nl": "De directeur van Sony was bang dat mensen zich zouden afzonderen en wilde dat een vriend kon meeluisteren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "Sony’s boss, Akio Morita, ordered that the first Walkman include a second headset jack—so two could listen at once.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron (Smithsonian) geopend: tweede koptelefoonaansluiting, \"so two could listen at once\". Klopt.",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Antwoord 2 is een muntworp (1 of 2) en \"tegelijk\" geeft het al weg. Klein gokgetal, zelfde soort als Heathrow met 2 banen.",
+          "op": "2026-12-21T19:55:00Z"
+        }
+      }
+    },
+    {
+      "id": "super-mario-muziek-noten",
+      "question_en": "How many notes could play at once in the music for Super Mario Bros.?",
+      "question_nl": "Hoeveel noten tegelijk kon je horen in de muziek van Super Mario Bros.?",
+      "answer": 3,
+      "unit": "noten",
+      "category": "games",
+      "why_uncertain": "Probeer de melodie te neuriën en luister in gedachten naar de begeleiding.",
+      "source_url": "https://www.latimes.com/entertainment-arts/story/2023-04-07/super-mario-bros-movie-music-soundtrack-score",
+      "checked_on": "2026-12-21",
+      "evidence_nl": "While tech limitations in the ’80s restricted Kondo to three notes, he only wanted to use one of them for the underground scenes.",
+      "explanation_en": "For the underground levels the composer chose just one note at a time to give the music a sense of space.",
+      "explanation_nl": "Voor de ondergrondse levels koos de componist voor één noot tegelijk om de muziek leger te laten klinken.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "brongetal": "While tech limitations in the ’80s restricted Kondo to three notes, he only wanted to use one of them for the underground scenes.",
+        "bron_geopend": true,
+        "plezier": 3,
+        "opmerking": "Bron (LA Times) geopend: \"restricted Kondo to three notes\". Klopt volgens de bron.",
+        "gekeurd_op": "2026-12-21",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klein getal (3) zonder houvast: een gewone speler weet niets van geluidskanalen. Gok tussen 1 en 5, en techniek-jargon.",
+          "op": "2026-12-21T19:55:00Z"
+        }
+      }
+    }
+  ]
+}
