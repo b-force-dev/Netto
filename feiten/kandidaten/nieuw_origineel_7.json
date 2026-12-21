@@ -91,10 +91,10 @@
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. NOAA-citaat klopt. Antwoord 2 is klein.",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Klein antwoord (2) dat een gok is tussen 1 en 2; veel spelers denken 1 (de slagtand). Zelfde soort als \"2 ijsreuzen\"; weinig wauw.",
-          "op": "2026-12-21T20:10:00Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Toch houden: iedereen denkt aan die ene lange slagtand, dus 2 tanden in totaal verrast juist.",
+          "op": "2026-12-21T20:03:53Z"
         }
       }
     },
@@ -327,10 +327,10 @@
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Officiële site, 8 jaar letterlijk. Geen aanvullend verhaal in de uitleg (daarvoor onbevestigde zin over scheepvaart geschrapt).",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Bekend gebouw maar geen verrassing: een speler schat 5-10 en zit er dan al dichtbij. Sydney Opera House (14 jaar, was 4 gepland) is de sterkere variant.",
-          "op": "2026-12-21T20:10:00Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Toch houden: je kunt het begrenzen (een grote brug in de 19e eeuw duurt jaren); dat is het spel.",
+          "op": "2026-12-21T20:03:53Z"
         }
       }
     },
@@ -426,8 +426,8 @@
     },
     {
       "id": "routemaster-zitplaatsen",
-      "question_en": "How many seats did a standard Routemaster bus have?",
-      "question_nl": "Hoeveel zitplaatsen had een standaard Routemaster-bus?",
+      "question_en": "How many seats did the classic red London double-decker have?",
+      "question_nl": "Hoeveel zitplaatsen had de klassieke rode Londense dubbeldekker?",
       "answer": 64,
       "unit": "zitplaatsen",
       "category": "vervoer",
@@ -446,11 +446,16 @@
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. London Transport Museum-link geeft 403 voor een script; via web.archive.org (juli 2024) het citaat letterlijk gezien. Ikoon, maar zitplaatsen van een bus is weinig verrassend.",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
-          "eens": false,
-          "oordeel": "afkeuren",
-          "tekst": "Bekend busje maar 64 zitplaatsen verrast niet: een speler schat 50-70 en zit er meteen dichtbij; weinig verhaal.",
-          "op": "2026-12-21T20:10:00Z"
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Toch houden: iedereen kent de rode Londense dubbeldekker en kan zitplaatsen schatten. Naam Routemaster uit de vraag (kent niet iedereen).",
+          "op": "2026-12-21T20:03:53Z"
         }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel zitplaatsen had een standaard Routemaster-bus?",
+        "en": "How many seats did a standard Routemaster bus have?",
+        "herschreven_op": "2026-12-21T20:03:53Z"
       }
     },
     {
