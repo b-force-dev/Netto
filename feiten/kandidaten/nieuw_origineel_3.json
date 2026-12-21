@@ -36,10 +36,10 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -114,9 +114,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -158,9 +158,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -201,10 +201,10 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -246,9 +246,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -289,10 +289,10 @@
         "eigenaar": {
           "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -334,9 +334,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -383,9 +383,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -426,10 +426,10 @@
         "eigenaar": {
           "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -498,16 +498,16 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "In the end, they were put together and taken apart 37,112 times.",
-        "plezier": 5,
+        "plezier": 4,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -518,6 +518,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       }
     },
@@ -698,9 +702,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -880,9 +884,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1027,11 +1031,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "moet er britse bij",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1095,16 +1099,16 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "The pair spent only 15 minutes on top.",
-        "plezier": 5,
+        "plezier": 4,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1115,6 +1119,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       }
     },
@@ -1212,9 +1220,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1254,12 +1262,12 @@
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1270,6 +1278,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -1301,9 +1313,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1378,16 +1390,16 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "Range | 80 km",
-        "plezier": 5,
+        "plezier": 4,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: opzich elu kkan kje niet doen heov er kwame erste elektrische auto?",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1398,6 +1410,10 @@
             "opmerking": "🤔 twijfel: opzich elu kkan kje niet doen heov er kwame erste elektrische auto?",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       }
     },
@@ -1415,17 +1431,17 @@
       "explanation_en": "The disks shared one spindle that turned 1,200 times a minute.",
       "explanation_nl": "De schijven draaiden samen op één as met 1.200 omwentelingen per minuut.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Model 350 RAMAC unit stored the equivalent of 3.75 megabytes of data on 50 large disks",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -1438,6 +1454,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -1613,9 +1633,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1683,12 +1703,12 @@
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1699,6 +1719,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -1734,10 +1758,10 @@
         "eigenaar": {
           "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1895,9 +1919,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1939,9 +1963,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",

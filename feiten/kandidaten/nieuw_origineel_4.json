@@ -35,11 +35,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "maar was wel expres so not sure",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -100,17 +100,17 @@
       "explanation_en": "John Isner’s Wimbledon match against Nicolas Mahut started on Tuesday and ended on Thursday.",
       "explanation_nl": "De Wimbledonpartij van John Isner tegen Nicolas Mahut ging op dinsdag van start en eindigde pas op donderdag.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The most aces served by an individual player in a professional tennis match is 113 by John Isner (USA) against Nicolas Mahut (France) at the 2010 Wimbledon Championships, in Wimbledon, London, UK, fro",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -123,6 +123,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -167,8 +171,8 @@
     },
     {
       "id": "botbreuken-stuntman",
-      "question_en": "How many bone fractures did stuntman Evel Knievel suffer in his life?",
-      "question_nl": "Hoeveel botbreuken liep stuntman Evel Knievel op in zijn leven?",
+      "question_en": "What’s the record for the most broken bones?",
+      "question_nl": "Hoeveel botbreuken telt het record voor de meeste gebroken botten?",
       "answer": 433,
       "unit": "botbreuken",
       "category": "lichaam",
@@ -176,8 +180,8 @@
       "source_url": "https://www.guinnessworldrecords.com/world-records/most-broken-bones-in-a-lifetime",
       "checked_on": "2026-12-20",
       "evidence_nl": "Evel Knievel (USA, b. Robert Craig Knievel), the pioneer of motorcycle long jumping exhibitions, had suffered 433 bone fractures by end of 1975.",
-      "explanation_en": "By the end of 1975, motorcycle stuntman Evel Knievel had suffered more fractures than he had bones.",
-      "explanation_nl": "Motorstuntman Evel Knievel had eind 1975 al meer breuken opgelopen dan hij botten had.",
+      "explanation_en": "By the end of 1975, motorcycle stuntman Evel Knievel had suffered 433 fractures, more than he had bones.",
+      "explanation_nl": "Motorstuntman Evel Knievel had eind 1975 al 433 breuken opgelopen, meer dan hij botten had.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
@@ -187,29 +191,29 @@
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
           "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-20",
+          "opmerking": "🤔 twijfel: oke, doe dan record meest aantal botbreuken",
+          "op": "2026-12-21",
           "stap": "fix"
         },
         "definitief": false,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Sterk getal (433!), maar 'eind 1975' was vreemd. Guinness noemt het het record 'most broken bones in a lifetime', dus zonder jaartal.",
-          "op": "2026-12-20T18:34:48Z",
+          "tekst": "Gedaan: nu als record gevraagd, de naam staat in de uitleg. Dat is ook juister, want de bron telt tot eind 1975 en niet zijn hele leven.",
+          "op": "2026-12-21T19:18:11Z",
           "voor": {
             "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel",
+            "opmerking": "🤔 twijfel: oke, doe dan record meest aantal botbreuken",
             "labels": []
           }
         },
-        "aangepast_op": "2026-12-20T18:32:01Z",
-        "aanpassing": "'eind 1975' weggehaald (Guinness: record voor een heel leven)"
+        "aangepast_op": "2026-12-21T19:18:11Z",
+        "aanpassing": "als record gevraagd, zonder naam"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel botbreuken had motorstuntman Evel Knievel eind 1975 al opgelopen?",
-        "en": "How many fractures had stuntman Evel Knievel suffered through 1975?",
-        "herschreven_op": "2026-12-20T18:32:01Z"
+        "nl": "Hoeveel botbreuken liep stuntman Evel Knievel op in zijn leven?",
+        "en": "How many bone fractures did stuntman Evel Knievel suffer in his life?",
+        "herschreven_op": "2026-12-21T19:18:11Z"
       }
     },
     {
@@ -240,9 +244,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -282,11 +286,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: misschie niet salgemener of not possible?",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -581,10 +585,10 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -625,10 +629,10 @@
         "eigenaar": {
           "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -800,7 +804,7 @@
       "explanation_en": "Gao Chong kept the ball airborne for a minute using only his head.",
       "explanation_nl": "Gao Chong hield de bal een minuut in de lucht met alleen zijn hoofd.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The most touches of a football in one minute, using only the head, while keeping the ball in the air, is 341 by Gao Chong (China) on the set of Zheng Da Zong Yi - Guinness World Records Special in Bei",
         "plezier": 4,
@@ -811,10 +815,10 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -895,11 +899,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "🤔 twijfel",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -941,12 +945,12 @@
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: misschien gwn binenen een dag en korter of",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -959,7 +963,11 @@
           }
         },
         "aangepast_op": "2026-12-21T19:10:50Z",
-        "aanpassing": "'op één dag' in plaats van 'binnen 24 uur'"
+        "aanpassing": "'op één dag' in plaats van 'binnen 24 uur'",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel tornado’s ontstonden ooit binnen 24 uur in de VS?",
@@ -995,9 +1003,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1064,17 +1072,17 @@
       "explanation_en": "The Xbox controller for Steel Battalion even had a button for the windscreen wipers.",
       "explanation_nl": "De Xbox-controller voor Steel Battalion had zelfs een knop voor de ruitenwissers.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The controller for Steel Battallion (Xbox, 2002) features 49 different inputs, including foot pedals, a gear lever, two control sticks and a button that activates the in-game windscreen wipers.",
         "plezier": 5,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -1087,6 +1095,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
         }
       }
     },
@@ -1143,7 +1155,7 @@
       "explanation_en": "The students used toy bricks, clear plastic and packing tape for the case.",
       "explanation_nl": "De studenten bouwden de behuizing van speelgoedblokjes, doorzichtig plastic en verpakkingstape.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The original server running the Google algorithm developed by engineering graduate students Larry Page and Sergey Brin, made up of ten 4-gigabyte disk drives, encased in toy building blocks, transluce",
         "plezier": 4,
@@ -1154,10 +1166,10 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -1346,9 +1358,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1422,12 +1434,12 @@
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1438,6 +1450,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -1468,10 +1484,10 @@
         "eigenaar": {
           "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1550,11 +1566,11 @@
         },
         "eigenaar": {
           "oordeel": "fantastisch",
-          "opmerking": "peak vraag moet programmeur erbij",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1638,11 +1654,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: vruchtsbaarste beetje raar",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1723,12 +1739,12 @@
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1739,6 +1755,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -1761,17 +1781,17 @@
         "herschreven_op": "2026-12-21T19:10:50Z"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "In fact, I made 84 pieces.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -1786,7 +1806,11 @@
           }
         },
         "aangepast_op": "2026-12-21T19:10:50Z",
-        "aanpassing": "'de componist' in plaats van de naam Brian Eno"
+        "aanpassing": "'de componist' in plaats van de naam Brian Eno",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       }
     },
     {
@@ -1878,16 +1902,16 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "Surgeons at the Saveetha Dental College and Hospital in Chennai, India, operated and found 526 teeth crammed inside his mouth.",
-        "plezier": 5,
+        "plezier": 4,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1900,7 +1924,11 @@
           }
         },
         "aangepast_op": "2026-12-20T18:36:29Z",
-        "aanpassing": "'verborgen' en 'kaak': zo snap je dat het om extra tandjes gaat (getest met een spelersagent)"
+        "aanpassing": "'verborgen' en 'kaak': zo snap je dat het om extra tandjes gaat (getest met een spelersagent)",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 5
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel tanden haalden artsen ooit uit de mond van één kind?",

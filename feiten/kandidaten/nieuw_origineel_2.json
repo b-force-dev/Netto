@@ -37,9 +37,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -81,9 +81,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -130,9 +130,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -165,17 +165,17 @@
         "herschreven_op": "2026-12-20T11:34:35Z"
       },
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The greatest goal-shooting demonstration has been by Ted St Martin (USA), who scored 5,221 consecutive free throws at Jacksonville, Florida, USA on 28 Apr 1996.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak, zin korter/duidelijker gemaakt.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -188,6 +188,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -257,9 +261,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -345,9 +349,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -408,17 +412,17 @@
       "explanation_en": "On Earth, every seed the researchers planted in soil from the Apollo missions sprouted.",
       "explanation_nl": "Op aarde ontkiemden alle zaadjes die onderzoekers in maangrond van de Apollo-missies hadden geplant.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "“After two days, they started to sprout!” said Anna-Lisa Paul, who is also a professor in Horticultural Sciences at the University of Florida, and who is first author on the paper.",
         "plezier": 4,
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: matig klein getal",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -431,6 +435,10 @@
             "opmerking": "🤔 twijfel: matig klein getal",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -486,7 +494,7 @@
       "explanation_en": "Charlie the golden retriever stood out when he joined a whole group of barking dogs.",
       "explanation_nl": "Golden retriever Charlie viel op toen hij met een hele groep honden meeblafte.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The loudest bark by a dog measured 113.1 dB and was produced by golden retriever Charlie, owned by Belinda Freebairn (Australia) during the Purina Bark in the Park event in Rymill Park, Adelaide, Australia, on 20 October 2012.",
         "plezier": 4,
@@ -504,12 +512,16 @@
           }
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       }
     },
     {
@@ -537,10 +549,10 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: klien antwoord",
+          "oordeel": "afgekeurd",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -583,10 +595,10 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -667,9 +679,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -742,12 +754,12 @@
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -760,7 +772,11 @@
           }
         },
         "aangepast_op": "2026-12-20T18:34:48Z",
-        "aanpassing": "erbij gezet waarvoor het laden was (30 minuten bellen)"
+        "aanpassing": "erbij gezet waarvoor het laden was (30 minuten bellen)",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        }
       },
       "vorige_vraag": {
         "nl": "Hoe lang moest het eerste mobieltje aan de oplader?",
@@ -933,10 +949,10 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1080,11 +1096,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "niet gwn in een halve minuut nah idk maar ikb en niet in deze wereld maar is dit goed zo ja wel leluk eigenlijk?",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1177,9 +1193,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1221,9 +1237,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1270,9 +1286,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1351,11 +1367,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: van melk tand naar tand of?",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1447,10 +1463,10 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1518,12 +1534,12 @@
         "gekeurd_op": "2026-12-20",
         "opmerking": "Gemaakt door Codex (bron geopend, citaat letterlijk); nagekeken door Claude op regels en smaak.",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel",
-          "op": "2026-12-20",
-          "stap": "fix"
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1534,6 +1550,10 @@
             "opmerking": "🤔 twijfel",
             "labels": []
           }
+        },
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
         }
       }
     },
@@ -1604,9 +1624,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1647,10 +1667,10 @@
         "eigenaar": {
           "oordeel": "fantastisch",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1730,10 +1750,10 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -1838,7 +1858,7 @@
       "explanation_en": "The maker says most of the hazelnuts come from Turkey.",
       "explanation_nl": "Volgens de maker komt het grootste deel van de hazelnoten uit Turkije.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The Nutella® recipe contains 13% of hazelnuts, which means that, as an example, a Nutella® jar of 750g contains approximately 97 hazelnuts.",
         "plezier": 4,
@@ -1849,10 +1869,10 @@
           "plezier": 5
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false,
         "claude_mening": {
@@ -1896,9 +1916,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -2044,10 +2064,10 @@
         "eigenaar": {
           "oordeel": "goed",
           "opmerking": "",
-          "op": "2026-12-20",
-          "stap": "herkeur"
+          "op": "2026-12-21",
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
