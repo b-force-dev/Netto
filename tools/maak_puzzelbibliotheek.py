@@ -64,6 +64,8 @@ EENHEDEN = {
     "dagen": ("dagen", "days"), "jaar": ("jaar", "years"), "dollar": ("dollar", "dollars"),
     "slagen per minuut": ("slagen/min", "beats/min"), "keer eigen gewicht": ("keer", "times"),
     "miljard zenuwcellen": ("miljard", "billion"),
+    "dollarcent": ("cent", "cents"), "km/u": ("km/u", "km/h"), "keer": ("keer", "times"),
+    "keer per jaar": ("keer", "times"),
 }
 
 
@@ -85,6 +87,12 @@ TELWOORDEN = {
     "bijensteken": ("steken", "stings"), "apostelen": ("apostelen", "apostles"),
     "ribben": ("ribben", "ribs"), "doelpunten": ("doelpunten", "goals"), "kamers": ("kamers", "rooms"),
     "ingangen": ("ingangen", "entrances"), "glaspanelen": ("panelen", "panes"),
+    "kinderen": ("kinderen", "children"), "bitcoins": ("bitcoins", "bitcoins"),
+    "uitgevers": ("uitgevers", "publishers"), "kittens": ("kittens", "kittens"),
+    "passen": ("passen", "strides"), "mensen": ("mensen", "people"), "woorden": ("woorden", "words"),
+    "baby’s": ("baby’s", "babies"), "pixels": ("pixels", "pixels"), "tekens": ("tekens", "characters"),
+    "honden": ("honden", "dogs"), "deuren": ("deuren", "doors"), "ballonnen": ("ballonnen", "balloons"),
+    "aardes": ("aardes", "Earths"),
 }
 
 
