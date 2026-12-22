@@ -131,5 +131,5 @@ Van 39 vragen keurde hij er 13 goed en 26 af, ook veel vragen die maker en keurd
   kunsthart, vlot op zee); bedrijfsanekdotes (FedEx, IKEA, Galaxy Fold); een leuk verhaal waarvan het getal zelf niets zegt.
 - **Toets:** laat het verhaal weg. Is "Hoeveel/hoe zwaar/hoe duur was <bekend ding>?" dan nog steeds leuk? Zo niet: weg.
   Vraag liever naar het ding zelf dan naar een voorval eromheen.
-- **Zeg duidelijk dat het om een record gaat** ("Wat is het record ..."). Anders denkt de speler dat het om een willekeurig
+- **Zeg duidelijk dat het om een record gaat** met een gewone overtreffende trap ("de langste tijd dat iemand ...", "de zwaarste ... ooit"; EN "the longest anyone has ..."). Alleen "ooit" is te vaag ("hoeveel dagen overleefde iemand ooit ..."). Anders denkt de speler dat het om een willekeurig
   geval gaat ("het kan ook 2 dagen zijn"). Records van gewone mensen in extreme situaties mogen dan wel (133 dagen op een vlot).
