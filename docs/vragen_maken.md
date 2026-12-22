@@ -101,3 +101,19 @@ Zo vielen de meeste vragen af; vermijd ze vooraf:
 - **Bekende onderwerpen met een "wauw"** scoorden het best: vleermuisbom (1.040), tuinstoel met ballonnen (42),
   gier op vlieghoogte (11.300 meter), ijsbeer die 687 kilometer zwom, Schwarzenegger met 17 regels tekst.
 - Tekens: schrijf UTF-8 (é, ë, ï, ’), geen `?` in plaats van een accent.
+
+## Lessen van de eigenaar (21-12-2026)
+
+- **Een idee hebben is goed.** De speler begrenst met wat hij al weet (de jongste Nobelprijswinnaar was een
+  schoolmeisje, dus 15 à 17). Zonder enig houvast is het puur gokken.
+- **Andere bronnen:** niet vooral Guinness of Wikipedia, ook sites van makers en musea, interviews, making-of-artikelen,
+  oude kranten, instituten. Hooguit 3 Guinness-records per set. Alleen links die je echt opende en die werken.
+- **Andere vraagvormen:** "Hoe oud was ... toen ...", "Na hoeveel pogingen ...", "In hoeveel stukken ...",
+  "Hoeveel dagen duurde het voordat ...".
+- Geen records per minuut of achter elkaar, geen records van onbekende personen of van een dier in een aquarium,
+  geen getallen die niemand zich kan voorstellen (decibel).
+- Geen onbekende naam, game of product in de vraag; de naam mag in de uitleg.
+- Geen getal in de vraag dat het antwoord weggeeft ("van de 97 mensen aan boord", "de 155 kilometer lange muur").
+- De vraag moet in het algemeen kloppen ("een gordeldier krijgt 4 jongen" geldt maar voor één soort).
+- De uitleg bevat alleen feiten die in een geopende bron staan. Verzin geen bijzin.
+- Toppers: 10.000 bitcoins voor twee pizza's, 15 minuten op de Everest-top, 37.112 keer LEGO klikken.
