@@ -120,7 +120,7 @@ Zo vielen de meeste vragen af; vermijd ze vooraf:
 
 ## Wat de eigenaar echt goedkeurt (22-12-2026, porties 5 en 6)
 
-Van 39 vragen keurde hij er 16 goed en 23 af, ook veel vragen die maker en keurder "sterkst" noemden.
+Van 39 vragen keurde hij er 13 goed en 26 af, ook veel vragen die maker en keurder "sterkst" noemden.
 
 - **Goed:** iets wat iedereen kent, recht op en neer gevraagd. Prijs van de eerste Big Mac (45 cent), snelste LEGO-auto
   (111 km/u, fantastisch), batterijen in de eerste digitale camera (16), gewicht van de eerste draagbare computer (11 kg),
