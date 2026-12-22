@@ -1,7 +1,7 @@
 {
   "theme": "origineel",
   "checked_on": "2026-12-21",
-  "source_note": "Gemaakt door Codex gpt-6.3-astra op 21-12-2026; nog niet gekeurd.",
+  "source_note": "Gemaakt door Codex gpt-6.3-astra op 21-12-2026; gekeurd op 22-12-2026.",
   "puzzles": [],
   "questions": [
     {
@@ -16,7 +16,21 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "A 50% Stake in Domino’s Pizza Was Once Traded for a Used VW Beetle",
       "explanation_en": "After eight months selling pizzas together, James traded his stake to his brother Tom for the car.",
-      "explanation_nl": "Na acht maanden samen pizza’s verkopen ruilde James zijn aandeel met zijn broer Tom voor de auto."
+      "explanation_nl": "Na acht maanden samen pizza’s verkopen ruilde James zijn aandeel met zijn broer Tom voor de auto.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "A 50% Stake in Domino’s Pizza Was Once Traded for a Used VW Beetle",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. Titel van het artikel en tekst (James ruilt zijn aandeel met zijn broer voor een Volkswagen Kever). Leuk verhaal, maar 50 is de voor de hand liggende gok.",
+        "gekeurd_op": "2026-12-22",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het verhaal is leuk, maar 50 procent is de voor de hand liggende gok (twee broers, één aandeel). Weinig verrassing in het getal; afraden.",
+          "op": "2026-12-22T18:32:48Z"
+        }
+      }
     },
     {
       "id": "oreo-ribbels",
@@ -30,12 +44,20 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Each cookie has 90 ridges.",
       "explanation_en": "Each side of the cookie also has twelve flowers, twelve dots and twelve dashes.",
-      "explanation_nl": "Op elke kant van het koekje staan ook twaalf bloemen, twaalf stippen en twaalf streepjes."
+      "explanation_nl": "Op elke kant van het koekje staan ook twaalf bloemen, twaalf stippen en twaalf streepjes.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Each cookie has 90 ridges.",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. ABC News, 90 letterlijk. Bron zegt ‘90 ridges’ zonder ‘rand’; de ribbels zitten wel langs de rand. Bekend koekje, speler kan het zich voorstellen.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "nescafe-jaarvoorraad",
-      "question_en": "How quickly did the first year’s supply of Nescafé sell out?",
-      "question_nl": "Hoe snel was de eerste jaarvoorraad Nescafé uitverkocht?",
+      "question_en": "After how many months had the first year’s supply of Nescafé sold out?",
+      "question_nl": "Na hoeveel maanden was de eerste jaarvoorraad Nescafé uitverkocht?",
       "answer": 2,
       "unit": "maanden",
       "category": "Eten & drinken",
@@ -44,7 +66,19 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The new product was an instant hit so to speak, with the yearly reserves selling out in a mere 2 months.",
       "explanation_en": "Nestlé developed the powder at the request of Brazil, which had a surplus of coffee beans.",
-      "explanation_nl": "Nestlé ontwikkelde het koffiepoeder op verzoek van Brazilië, dat met een overschot aan koffiebonen zat."
+      "explanation_nl": "Nestlé ontwikkelde het koffiepoeder op verzoek van Brazilië, dat met een overschot aan koffiebonen zat.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "bron_geopend": true,
+        "brongetal": "the yearly reserves selling out in a mere 2 months",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. Nescafé-site, 2 maanden letterlijk. Vraag ‘Hoe snel’ omgezet naar ‘Na hoeveel maanden’, zodat de eenheid duidelijk is.",
+        "gekeurd_op": "2026-12-22",
+        "oud": {
+          "question_en": "How quickly did the first year’s supply of Nescafé sell out?",
+          "question_nl": "Hoe snel was de eerste jaarvoorraad Nescafé uitverkocht?"
+        }
+      }
     },
     {
       "id": "kfc-eerste-emmer",
@@ -58,7 +92,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "began advertising a bucket meal, which had 14 pieces of chicken, mashed potatoes, and gravy.",
       "explanation_en": "The first bucket meal in 1957 also came with mashed potatoes and gravy.",
-      "explanation_nl": "Bij de eerste emmer in 1957 kreeg je ook aardappelpuree met jus."
+      "explanation_nl": "Bij de eerste emmer in 1957 kreeg je ook aardappelpuree met jus.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "began advertising a bucket meal, which had 14 pieces of chicken, mashed potatoes, and gravy",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. PR Newswire (KFC), 14 stukken letterlijk. Bekend merk, redelijk te schatten.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "coca-cola-bankkluis",
@@ -71,8 +113,16 @@
       "source_url": "https://www.coca-colacompany.com/about-us/history/coca-cola-formula-is-at-the-world-of-coca-cola",
       "checked_on": "2026-12-21",
       "evidence_nl": "returned it to Atlanta and placed it in Trust Company Bank, now SunTrust, where it remained for 86 years",
-      "explanation_en": "The recipe moved from a New York bank vault to Atlanta in 1925 after Coca-Cola paid off a loan.",
-      "explanation_nl": "Het recept verhuisde in 1925 van een bankkluis in New York naar Atlanta nadat Coca-Cola een lening had afgelost."
+      "explanation_en": "In 1925 the recipe moved from a New York bank vault to Atlanta, once the loan it secured was repaid.",
+      "explanation_nl": "In 1925 verhuisde het recept van een bankkluis in New York naar Atlanta, nadat de lening was afbetaald waarvoor het onderpand was.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "returned it to Atlanta and placed it in Trust Company Bank, now SunTrust, where it remained for 86 years",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. Coca-Cola Company, 86 jaar letterlijk. Uitleg aangepast: de lening was van Woodruff en zijn investeerders, niet van Coca-Cola zelf.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "marshmallow-kuiken",
@@ -85,8 +135,17 @@
       "source_url": "https://www.peepsbrand.com/about-us/",
       "checked_on": "2026-12-21",
       "evidence_nl": "it took 27 hours to produce one marshmallow chick by hand, with a pastry tube!",
-      "explanation_en": "Before the factory mechanized the process in 1954, bakers piped the American Peeps chicks by hand.",
-      "explanation_nl": "Tot de fabriek in 1954 machines ging gebruiken, maakten de bakkers de Amerikaanse Peeps met een spuitzak."
+      "explanation_en": "Before Just Born mechanized the process in 1954, every marshmallow chick was piped by hand with a pastry tube.",
+      "explanation_nl": "Voordat Just Born het in 1954 machinaal ging doen, werd elk marshmallowkuikentje met de hand met een spuitzak gemaakt.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "it took 27 hours to produce one marshmallow chick by hand, with a pastry tube!",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. Peeps-site, 27 uur letterlijk. Verrassend getal. Uitleg aangepast: ‘bakers’ stond niet in de bron. Voor Europeanen is de Peep minder bekend, dus uitleg of foto handig.",
+        "gekeurd_op": "2026-12-22"
+      },
+      "uitleg_of_foto": true
     },
     {
       "id": "blauwe-mms-stemming",
@@ -100,7 +159,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Blue won easily with 54 percent of the more than 10 million votes cast, beating out pink and purple.",
       "explanation_en": "In 1995 the Empire State Building lit up entirely in blue to celebrate the winner.",
-      "explanation_nl": "In 1995 lichtte het Empire State Building helemaal blauw op om de winnaar te vieren."
+      "explanation_nl": "In 1995 lichtte het Empire State Building helemaal blauw op om de winnaar te vieren.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Blue won easily with 54 percent of the more than 10 million votes cast, beating out pink and purple.",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. Deseret News 1995, 54 procent letterlijk. Leuk verhaal, je kunt het begrenzen (drie kleuren).",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "subway-startlening",
@@ -114,7 +181,15 @@
       "evidence_nl": "He was given a $1,000 loan from family friend, Dr. Peter Buck,",
       "explanation_en": "In 1965, 17-year-old Fred DeLuca opened a sandwich shop to pay for college.",
       "explanation_nl": "De 17-jarige Fred DeLuca begon in 1965 een broodjeszaak om zijn studie te betalen.",
-      "category": "Eten & drinken"
+      "category": "Eten & drinken",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "He was given a $1,000 loan from family friend, Dr. Peter Buck,",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. Subway Newsroom, 1.000 dollar letterlijk. Bekend merk, 17-jarige oprichter; speler kan begrenzen.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "tour-allereerste-etappe",
@@ -128,7 +203,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "to start the 467 km inaugural stage to Lyon.",
       "explanation_en": "In 1903, sixty riders set off from a café just outside Paris for the ride to Lyon.",
-      "explanation_nl": "In 1903 vertrokken zestig renners bij een café even buiten Parijs voor de rit naar Lyon."
+      "explanation_nl": "In 1903 vertrokken zestig renners bij een café even buiten Parijs voor de rit naar Lyon.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "to start the 467 km inaugural stage to Lyon.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. Officiële Tour-site, 467 km letterlijk. Moderne etappes zijn veel korter; verrassend.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "ali-gestolen-fiets",
@@ -142,7 +225,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "When Ali was 12 years old, his red bike was stolen, an experience that led him to Officer Joe Martin,",
       "explanation_en": "The theft of his red bike led Ali to the police officer who introduced him and his brother to boxing.",
-      "explanation_nl": "Door de diefstal van zijn rode fiets ontmoette Ali de agent die hem en zijn broer liet kennismaken met boksen."
+      "explanation_nl": "Door de diefstal van zijn rode fiets ontmoette Ali de agent die hem en zijn broer liet kennismaken met boksen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "When Ali was 12 years old, his red bike was stolen",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. Ali Center, 12 jaar letterlijk. Beroemd verhaal, speler kan begrenzen (een jongen).",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "wk-boot-italie-uruguay",
@@ -156,7 +247,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "On 4 July, after 15 days at sea, it reached Montevideo.",
       "explanation_en": "The ship left Genoa with the Romanian team and picked up France, Belgium and Brazil along the way.",
-      "explanation_nl": "Het schip vertrok met de Roemeense ploeg uit Genua en pikte onderweg ook Frankrijk, België en Brazilië op."
+      "explanation_nl": "Het schip vertrok met de Roemeense ploeg uit Genua en pikte onderweg ook Frankrijk, België en Brazilië op.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On 4 July, after 15 days at sea, it reached Montevideo.",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. FIFA, 15 dagen letterlijk (de beker zat aan boord van de Conte Verde, tussenstop in Rio inbegrepen). Een oceaanreis in 1930 is te begrenzen.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "marathon-na-operatie",
@@ -170,7 +269,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "despite just 40 days earlier having undergone an appendectomy.",
       "explanation_en": "Abebe Bikila won in shoes in Tokyo, four years after winning barefoot in Rome.",
-      "explanation_nl": "Abebe Bikila won in Tokio op schoenen, vier jaar nadat hij in Rome op blote voeten had gewonnen."
+      "explanation_nl": "Abebe Bikila won in Tokio op schoenen, vier jaar nadat hij in Rome op blote voeten had gewonnen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "despite just 40 days earlier having undergone an appendectomy.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. World Athletics, 40 dagen letterlijk (Bikila, Tokio 1964). Sterk verhaal; blindedarmoperatie versus marathon verrast.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "wimbledon-ballen-opslag",
@@ -184,7 +291,21 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "The bright yellow balls (used for first time in 1986, they were originally white) are stored at 20 degrees celsius.",
       "explanation_en": "Wimbledon used white balls until switching to bright yellow in 1986.",
-      "explanation_nl": "Wimbledon speelde tot 1986 met witte ballen en stapte toen over op felgeel."
+      "explanation_nl": "Wimbledon speelde tot 1986 met witte ballen en stapte toen over op felgeel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The bright yellow balls (used for first time in 1986, they were originally white) are stored at 20 degrees celsius.",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. Time Out, 20 graden letterlijk. Klopt, maar 20 graden is kamertemperatuur: weinig verrassing.",
+        "gekeurd_op": "2026-12-22",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klopt met de bron, maar 20 graden is gewoon kamertemperatuur: geen verrassing en geen verhaal. Afraden.",
+          "op": "2026-12-22T18:32:48Z"
+        }
+      }
     },
     {
       "id": "verspringen-mexico",
@@ -198,7 +319,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Bob Beamon’s stunning leap of 8.90m smashed the existing world long jump record by 55cm",
       "explanation_en": "Bob Beamon jumped so far at the 1968 Olympics that nobody beat his 8.90 metres until 1991.",
-      "explanation_nl": "Bob Beamon sprong op de Spelen van 1968 zo ver dat pas in 1991 iemand zijn 8,90 meter overtrof."
+      "explanation_nl": "Bob Beamon sprong op de Spelen van 1968 zo ver dat pas in 1991 iemand zijn 8,90 meter overtrof.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Bob Beamon’s stunning leap of 8.90m smashed the existing world long jump record by 55cm",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. World Athletics, 55 cm letterlijk. Beroemd moment; verrassend hoeveel.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "pele-eerste-wereldtitel",
@@ -212,7 +341,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "at the age of just 17, when he celebrated his first FIFA World Cup™ title with Brazil in Sweden",
       "explanation_en": "In Sweden in 1958, Pelé became the youngest player ever to win the World Cup.",
-      "explanation_nl": "In 1958 werd Pelé in Zweden de jongste voetballer die ooit het WK won."
+      "explanation_nl": "In 1958 werd Pelé in Zweden de jongste voetballer die ooit het WK won.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "at the age of just 17, when he celebrated his first FIFA World Cup™ title with Brazil in Sweden",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. FIFA, 17 jaar letterlijk. Bekend, speler kan begrenzen.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "marathon-hazen-team",
@@ -225,8 +362,16 @@
       "source_url": "https://www.ineos159challenge.com/news/history-is-made-as-eliud-kipchoge-becomes-first-human-to-break-the-two-hour-marathon-barrier",
       "checked_on": "2026-12-21",
       "evidence_nl": "his team of 41 pacemakers, featuring some of the best middle and long-distance runners on the planet.",
-      "explanation_en": "In Vienna, Eliud Kipchoge had 35 runners and six reserves ready to set the pace.",
-      "explanation_nl": "Voor Eliud Kipchoge stonden in Wenen 35 lopers en zes reserves klaar om het tempo aan te geven."
+      "explanation_en": "Eliud Kipchoge ran in Vienna with 41 pacemakers, some of the best middle and long-distance runners in the world.",
+      "explanation_nl": "Eliud Kipchoge liep in Wenen met 41 tempomakers, onder wie enkele van de beste middellange- en langeafstandslopers.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "his team of 41 pacemakers, featuring some of the best middle and long-distance runners on the planet.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. INEOS 1:59 Challenge, 41 letterlijk. Uitleg aangepast: ‘35 lopers en zes reserves’ stond niet in de bron. Verrassend veel.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "golf-maan-krater",
@@ -240,7 +385,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "On his third try, he hit the ball and it travelled about 24 yards, landing in a nearby crater.",
       "explanation_en": "Alan Shepard’s stiff spacesuit forced him to swing one-handed.",
-      "explanation_nl": "Door zijn stijve ruimtepak kon Alan Shepard alleen met één hand slaan."
+      "explanation_nl": "Door zijn stijve ruimtepak kon Alan Shepard alleen met één hand slaan.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "On his third try, he hit the ball and it travelled about 24 yards, landing in a nearby crater.",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. NASA, derde poging letterlijk. Klein antwoord, maar bekend verhaal en je kunt redeneren (stijf pak).",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "aldrin-reiskosten",
@@ -254,7 +407,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "NASA reimbursed him for $33.31 for his “business trip” from Houston, Texas, to the moon,",
       "explanation_en": "The $33.31 covered travel on Earth to and from Cape Kennedy.",
-      "explanation_nl": "De 33,31 dollar was voor de ritten op aarde van en naar Cape Kennedy."
+      "explanation_nl": "De 33,31 dollar was voor de ritten op aarde van en naar Cape Kennedy.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "NASA reimbursed him for $33.31 for his “business trip” from Houston, Texas, to the moon,",
+        "plezier": 5,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. Smithsonian, 33,31 dollar; antwoord 33 (decimalen afgerond). Sterk: reiskosten naar de maan, wauw.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "eerste-vrouw-ruimte-leeftijd",
@@ -268,7 +429,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Tereshkova had become the first woman in space. She was 26.",
       "explanation_en": "When she was selected, Valentina Tereshkova worked in a textile factory and went skydiving in her spare time.",
-      "explanation_nl": "Valentina Teresjkova werkte bij haar selectie in een textielfabriek en sprong in haar vrije tijd uit vliegtuigen."
+      "explanation_nl": "Valentina Teresjkova werkte bij haar selectie in een textielfabriek en sprong in haar vrije tijd uit vliegtuigen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Tereshkova had become the first woman in space. She was 26.",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. ESA, 26 letterlijk. Speler kan begrenzen.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "eerste-amerikaan-baan-terugkeer",
@@ -282,7 +451,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "At 77 years old, Glenn at the time became the oldest person to go to space.",
       "explanation_en": "John Glenn flew aboard the shuttle Discovery more than 36 years after he first orbited Earth.",
-      "explanation_nl": "John Glenn vloog ruim 36 jaar na zijn eerste rondjes om de aarde opnieuw de ruimte in met de shuttle Discovery."
+      "explanation_nl": "John Glenn vloog ruim 36 jaar na zijn eerste rondjes om de aarde opnieuw de ruimte in met de shuttle Discovery.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "At 77 years old, Glenn at the time became the oldest person to go to space.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. NASA STS-95, 77 letterlijk (John Glenn). Verrassend hoe oud. Id van de vraag klopt niet helemaal met de inhoud (cosmetisch).",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "iss-geprinte-sleutel",
@@ -296,7 +473,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Onboard the space station, the wrench took four hours to create, as the printer deposited 104 layers of plastic",
       "explanation_en": "When an engineer heard the commander needed a wrench, his team designed a test model made of 104 layers of plastic.",
-      "explanation_nl": "Toen een ingenieur hoorde dat de commandant een ratelsleutel nodig had, ontwierp zijn team een testmodel van 104 laagjes plastic."
+      "explanation_nl": "Toen een ingenieur hoorde dat de commandant een ratelsleutel nodig had, ontwierp zijn team een testmodel van 104 laagjes plastic.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Onboard the space station, the wrench took four hours to create, as the printer deposited 104 layers of plastic",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. Space.com, vier uur letterlijk. Uitleg in bron bevestigd (Chen en team hoorden dat commandant Wilmore een sleutel nodig had).",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "gagarin-luik",
@@ -310,7 +495,15 @@
       "checked_on": "2026-12-21",
       "evidence_nl": "Vostok 1 is still 7 km from the ground when the hatch of the spacecraft is released,",
       "explanation_en": "Two seconds later Yuri Gagarin ejected from his capsule and landed by his own parachute.",
-      "explanation_nl": "Twee seconden later verliet Joeri Gagarin de capsule met zijn schietstoel en landde hij aan zijn eigen parachute."
+      "explanation_nl": "Twee seconden later verliet Joeri Gagarin de capsule met zijn schietstoel en landde hij aan zijn eigen parachute.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Vostok 1 is still 7 km from the ground when the hatch of the spacecraft is released,",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. ESA, 7 km letterlijk. Klein antwoord maar goed te begrenzen (vliegtuig en parachute).",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "apollo-17-maanwagen-afstand",
@@ -323,22 +516,38 @@
       "source_url": "https://science.nasa.gov/photojournal/off-earth-driving-champs-in-kilometers/",
       "checked_on": "2026-12-21",
       "evidence_nl": "NASA's astronaut-driven Apollo 17 Lunar Roving Vehicle drove 35.89 kilometers during the Apollo 17 mission to the moon in 1972.",
-      "explanation_en": "In 1972 the astronauts drove their lunar rover 35.89 kilometres, nearly a full marathon.",
-      "explanation_nl": "In 1972 reden de astronauten met hun maanwagen 35,89 kilometer, bijna een hele marathon."
+      "explanation_en": "In 1972 the Apollo 17 astronauts drove their lunar rover 35.89 kilometres.",
+      "explanation_nl": "In 1972 reden de astronauten van Apollo 17 met hun maanwagen 35,89 kilometer.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "NASA's astronaut-driven Apollo 17 Lunar Roving Vehicle drove 35.89 kilometers during the Apollo 17 mission to the moon in 1972.",
+        "plezier": 3,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. NASA, 35,89 km; antwoord 36 (decimalen afgerond). Uitleg aangepast: ‘bijna een hele marathon’ stond niet in de bron.",
+        "gekeurd_op": "2026-12-22"
+      }
     },
     {
       "id": "apollo-10-terugkeer",
       "question_en": "How fast did Apollo 10 enter Earth’s atmosphere?",
       "question_nl": "Hoe hard vloog Apollo 10 de dampkring van de aarde in?",
       "answer": 39897,
-      "unit": "km/u",
+      "unit": "kilometer per uur",
       "category": "Ruimtevaart",
       "why_uncertain": "Om in een baan om de aarde te blijven moet je al duizenden kilometers per uur vliegen, en deze bemanning kwam van de maan.",
       "source_url": "https://www.esa.int/articles/about-us/who-we-are/history/ulf-merbold-remembering-john-young-1930-2018",
       "checked_on": "2026-12-21",
       "evidence_nl": "Stafford, Cernan and Young entered Earth’s atmosphere at a speed of 39 897 km/h, the highest speed ever reached by humans.",
       "explanation_en": "The three astronauts had rehearsed the Moon landing without setting foot on the surface.",
-      "explanation_nl": "De drie astronauten hadden bij de maan de landing geoefend zonder er voet aan de grond te zetten."
+      "explanation_nl": "De drie astronauten hadden bij de maan de landing geoefend zonder er voet aan de grond te zetten.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Stafford, Cernan and Young entered Earth’s atmosphere at a speed of 39 897 km/h, the highest speed ever reached by humans.",
+        "plezier": 4,
+        "opmerking": "Gemaakt door Codex; bron geopend, getal letterlijk gezien. ESA, 39 897 km/h letterlijk. Snelste ooit door mensen; speler kan begrenzen (ver boven een baan om de aarde). Eenheid naar ‘kilometer per uur’ voor de bank.",
+        "gekeurd_op": "2026-12-22"
+      }
     }
   ]
 }
