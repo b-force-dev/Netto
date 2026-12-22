@@ -567,7 +567,7 @@
     {
       "id": "artemis2-farthest",
       "question_en": "What is the farthest from Earth that people have ever been?",
-      "question_nl": "Hoe ver van de aarde zijn mensen ooit geweest?",
+      "question_nl": "Wat is de grootste afstand tot de aarde waarop mensen ooit waren?",
       "answer": 406771,
       "unit": "kilometer",
       "category": "Ruimtevaart",
@@ -591,12 +591,12 @@
           "reden_b": ""
         },
         "plezier_voor_spelers": 5,
-        "aanpassing": "Vraag gaat nu over het record; Artemis II staat in de uitleg.",
+        "aanpassing": "duidelijk als record gevraagd",
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Nog beter dan een stippellijn: de vraag gaat nu over het record zelf. Artemis II staat in de uitleg. Gemarkeerd als verouderend, want een volgende missie kan het record breken.",
-          "op": "2026-12-18T19:06:27Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "misschien nog stippellijn van verste ding ooit",
@@ -645,9 +645,9 @@
         }
       },
       "vorige_vraag": {
-        "nl": "Hoe ver van de aarde kwamen de astronauten van Artemis II?",
-        "en": "How far from Earth did the Artemis II astronauts get?",
-        "herschreven_op": "2026-12-18T19:06:27Z"
+        "nl": "Hoe ver van de aarde zijn mensen ooit geweest?",
+        "en": "What is the farthest from Earth that people have ever been?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       },
       "vorige_vraag_2": {
         "nl": "Hoe ver van de aarde was Artemis II op zijn verste punt in april 2026, in kilometer?",

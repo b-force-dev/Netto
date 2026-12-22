@@ -1598,8 +1598,8 @@
     },
     {
       "id": "hawaii-regendagen",
-      "question_en": "How many days in a row saw rain in Hawaii?",
-      "question_nl": "Hoeveel dagen op rij regende het ooit op Hawaï?",
+      "question_en": "How many days did Hawaii’s longest run of rain last?",
+      "question_nl": "Hoeveel dagen duurde de langste regenperiode op Hawaï?",
       "answer": 331,
       "unit": "dagen",
       "category": "natuur",
@@ -1630,14 +1630,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "fantastisch",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen op rij regende het ooit op Hawaï?",
+        "en": "How many days in a row saw rain in Hawaii?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
@@ -1890,8 +1896,8 @@
     },
     {
       "id": "tomaten-recordplant",
-      "question_en": "How many tomatoes did one plant produce in a year?",
-      "question_nl": "Hoeveel tomaten leverde één plant ooit in één jaar op?",
+      "question_en": "What’s the most tomatoes one plant has produced in a year?",
+      "question_nl": "Wat is het hoogste aantal tomaten van één plant in één jaar?",
       "answer": 32194,
       "unit": "tomaten",
       "category": "eten",
@@ -1922,14 +1928,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel tomaten leverde één plant ooit in één jaar op?",
+        "en": "How many tomatoes did one plant produce in a year?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
@@ -2039,8 +2051,8 @@
     },
     {
       "id": "papieren-vliegtuig-zweeftijd",
-      "question_en": "How long did the record-breaking paper plane stay airborne?",
-      "question_nl": "Hoe lang bleef een papieren vliegtuigje ooit in de lucht?",
+      "question_en": "How long was the longest paper plane flight ever?",
+      "question_nl": "Hoe lang duurde de langste vlucht van een papieren vliegtuigje?",
       "answer": 31,
       "unit": "seconden",
       "category": "sport",
@@ -2071,14 +2083,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang bleef een papieren vliegtuigje ooit in de lucht?",
+        "en": "How long did the record-breaking paper plane stay airborne?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     }
   ]

@@ -120,7 +120,7 @@ Zo vielen de meeste vragen af; vermijd ze vooraf:
 
 ## Wat de eigenaar echt goedkeurt (22-12-2026, porties 5 en 6)
 
-Van 39 vragen keurde hij er 16 goed en 23 af, ook veel vragen die maker en keurder "sterkst" noemden.
+Van 39 vragen keurde hij er 13 goed en 26 af, ook veel vragen die maker en keurder "sterkst" noemden.
 
 - **Goed:** iets wat iedereen kent, recht op en neer gevraagd. Prijs van de eerste Big Mac (45 cent), snelste LEGO-auto
   (111 km/u, fantastisch), batterijen in de eerste digitale camera (16), gewicht van de eerste draagbare computer (11 kg),
@@ -131,3 +131,5 @@ Van 39 vragen keurde hij er 16 goed en 23 af, ook veel vragen die maker en keurd
   kunsthart, vlot op zee); bedrijfsanekdotes (FedEx, IKEA, Galaxy Fold); een leuk verhaal waarvan het getal zelf niets zegt.
 - **Toets:** laat het verhaal weg. Is "Hoeveel/hoe zwaar/hoe duur was <bekend ding>?" dan nog steeds leuk? Zo niet: weg.
   Vraag liever naar het ding zelf dan naar een voorval eromheen.
+- **Zeg duidelijk dat het om een record gaat** met een gewone overtreffende trap ("de langste tijd dat iemand ...", "de zwaarste ... ooit"; EN "the longest anyone has ..."). Alleen "ooit" is te vaag ("hoeveel dagen overleefde iemand ooit ..."). Anders denkt de speler dat het om een willekeurig
+  geval gaat ("het kan ook 2 dagen zijn"). Records van gewone mensen in extreme situaties mogen dan wel (133 dagen op een vlot).

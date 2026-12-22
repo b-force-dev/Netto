@@ -359,8 +359,8 @@
     },
     {
       "id": "poon-lim-vlot",
-      "question_en": "How many days did the longest solo survival on a raft at sea last?",
-      "question_nl": "Hoeveel dagen duurde de langste overleving alleen op een vlot op zee?",
+      "question_en": "What’s the longest anyone has survived alone on a raft?",
+      "question_nl": "Wat is de langste tijd dat iemand alleen op een vlot overleefde?",
       "answer": 133,
       "unit": "dagen",
       "category": "Geschiedenis",
@@ -389,9 +389,26 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "af"
+          "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "aanpassing": "duidelijk als record gevraagd",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Teruggezet op jouw verzoek (22-12). \"De langste tijd\" maakt meteen duidelijk dat het om het record gaat.",
+          "op": "2026-12-22T19:05:11Z",
+          "voor": {
+            "oordeel": "afgekeurd",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen duurde de langste overleving alleen op een vlot op zee?",
+        "en": "How many days did the longest solo survival on a raft at sea last?",
+        "herschreven_op": "2026-12-22T19:05:11Z"
       }
     },
     {
@@ -742,9 +759,20 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "af"
+          "stap": "herkeur"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Teruggezet op jouw verzoek (22-12).",
+          "op": "2026-12-22T19:01:29Z",
+          "voor": {
+            "oordeel": "afgekeurd",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {

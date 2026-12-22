@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "rood-argentijnse-wedstrijd",
-      "question_en": "How many players were ever sent off in one football match?",
-      "question_nl": "Hoeveel spelers kregen ooit rood in één voetbalwedstrijd?",
+      "question_en": "What’s the most players ever sent off in one football match?",
+      "question_nl": "Wat is het hoogste aantal spelers dat rood kreeg in één voetbalwedstrijd?",
       "answer": 36,
       "unit": "spelers",
       "category": "sport",
@@ -18,9 +18,9 @@
       "explanation_en": "After a brawl, the referee sent off both teams and all fourteen substitutes.",
       "explanation_nl": "Na een vechtpartij stuurde de scheidsrechter beide elftallen én alle veertien wisselspelers weg.",
       "vorige_vraag": {
-        "nl": "Hoeveel spelers kregen ooit rood in één Argentijnse voetbalwedstrijd?",
-        "en": "How many players saw red in Argentina’s record-breaking football match?",
-        "herschreven_op": "2026-12-20T11:58:39Z"
+        "nl": "Hoeveel spelers kregen ooit rood in één voetbalwedstrijd?",
+        "en": "How many players were ever sent off in one football match?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       },
       "keuring": {
         "oordeel": "goedgekeurd",
@@ -43,14 +43,15 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
       }
     },
     {
@@ -133,7 +134,7 @@
     {
       "id": "muizenworp",
       "question_en": "How many babies were in the largest mouse litter ever?",
-      "question_nl": "Hoeveel jongen kreeg een muis ooit in één keer?",
+      "question_nl": "Hoeveel jongen telde het grootste muizennest ooit?",
       "answer": 34,
       "unit": "jongen",
       "category": "dieren",
@@ -164,14 +165,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel jongen kreeg een muis ooit in één keer?",
+        "en": "How many babies were in the largest mouse litter ever?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
@@ -221,7 +228,7 @@
     {
       "id": "vlo-verspringen",
       "question_en": "What’s the longest jump ever recorded for a flea?",
-      "question_nl": "Hoe ver kwam een vlo ooit met één sprong?",
+      "question_nl": "Hoe ver was de verste sprong van een vlo ooit?",
       "answer": 33,
       "unit": "cm",
       "category": "dieren",
@@ -252,14 +259,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe ver kwam een vlo ooit met één sprong?",
+        "en": "What’s the longest jump ever recorded for a flea?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
@@ -352,8 +365,8 @@
     },
     {
       "id": "val-zonder-parachute",
-      "question_en": "From how high did anyone ever survive a fall without a parachute?",
-      "question_nl": "Van hoe hoog overleefde iemand ooit een val zonder parachute?",
+      "question_en": "What’s the highest fall anyone has survived without a parachute?",
+      "question_nl": "Wat is de hoogste val die iemand zonder parachute overleefde?",
       "answer": 10160,
       "unit": "meter",
       "category": "lichaam",
@@ -364,9 +377,9 @@
       "explanation_en": "Flight attendant Vesna Vulović was the sole survivor when her plane broke apart in midair in 1972.",
       "explanation_nl": "Stewardess Vesna Vulović was de enige overlevende toen haar vliegtuig in 1972 in de lucht uiteenviel.",
       "vorige_vraag": {
-        "nl": "Van welke recordhoogte overleefde iemand een val zonder parachute?",
-        "en": "What’s the highest fall anyone has survived without a parachute?",
-        "herschreven_op": "2026-12-20T11:58:39Z"
+        "nl": "Van hoe hoog overleefde iemand ooit een val zonder parachute?",
+        "en": "From how high did anyone ever survive a fall without a parachute?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       },
       "keuring": {
         "oordeel": "goedgekeurd",
@@ -389,14 +402,15 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
       }
     },
     {
@@ -1194,8 +1208,8 @@
     },
     {
       "id": "goud-een-editie",
-      "question_en": "What’s one athlete’s gold medal record at a single Olympics?",
-      "question_nl": "Hoeveel keer won iemand ooit goud op dezelfde Olympische Spelen?",
+      "question_en": "What’s the most gold medals one athlete has won at a single Olympics?",
+      "question_nl": "Wat is het hoogste aantal gouden medailles van één sporter op één Spelen?",
       "answer": 8,
       "unit": "gouden medailles",
       "category": "sport",
@@ -1226,14 +1240,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel keer won iemand ooit goud op dezelfde Olympische Spelen?",
+        "en": "What’s one athlete’s gold medal record at a single Olympics?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
@@ -1287,8 +1307,8 @@
     },
     {
       "id": "generaties-tegelijk",
-      "question_en": "What’s the record for living generations in one family?",
-      "question_nl": "Hoeveel generaties van één familie leefden ooit tegelijkertijd?",
+      "question_en": "What’s the most generations of one family alive at once?",
+      "question_nl": "Wat is het hoogste aantal generaties van één familie dat tegelijk leefde?",
       "answer": 7,
       "unit": "generaties",
       "category": "lichaam",
@@ -1319,14 +1339,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel generaties van één familie leefden ooit tegelijkertijd?",
+        "en": "What’s the record for living generations in one family?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
@@ -1728,8 +1754,8 @@
     },
     {
       "id": "luchtballon-hoogterecord",
-      "question_en": "How high has a hot-air balloon ever climbed?",
-      "question_nl": "Hoe hoog steeg een heteluchtballon ooit?",
+      "question_en": "What’s the highest a hot-air balloon has ever climbed?",
+      "question_nl": "Hoe hoog kwam de hoogste vlucht ooit met een heteluchtballon?",
       "answer": 21027,
       "unit": "meter",
       "category": "uitvindingen",
@@ -1740,9 +1766,9 @@
       "explanation_en": "The balloon rose far above the cruising altitude of commercial jets over Mumbai in 2005.",
       "explanation_nl": "De ballon bereikte in 2005 boven Mumbai een hoogte waar zelfs verkeersvliegtuigen ver onder blijven.",
       "vorige_vraag": {
-        "nl": "Hoe hoog steeg een heteluchtballon bij het wereldrecord?",
-        "en": "How high did the record-breaking hot-air balloon fly?",
-        "herschreven_op": "2026-12-20T11:58:39Z"
+        "nl": "Hoe hoog steeg een heteluchtballon ooit?",
+        "en": "How high has a hot-air balloon ever climbed?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       },
       "keuring": {
         "oordeel": "goedgekeurd",
@@ -1765,14 +1791,15 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "fantastisch",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
       }
     },
     {
@@ -1893,8 +1920,8 @@
     },
     {
       "id": "kip-zonder-kop",
-      "question_en": "How long has a chicken ever survived without its head?",
-      "question_nl": "Hoelang leefde een kip ooit nog zonder kop?",
+      "question_en": "What’s the longest a chicken has lived without its head?",
+      "question_nl": "Wat is de langste tijd dat een kip zonder kop bleef leven?",
       "answer": 18,
       "unit": "maanden",
       "category": "dieren",
@@ -1925,20 +1952,26 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "fantastisch",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoelang leefde een kip ooit nog zonder kop?",
+        "en": "How long has a chicken ever survived without its head?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
       "id": "jaarringen-geteld",
       "question_en": "What’s the record for growth rings counted in one tree?",
-      "question_nl": "Hoeveel jaarringen telden onderzoekers ooit in één boom?",
+      "question_nl": "Wat is het hoogste aantal jaarringen dat ooit in één boom werd geteld?",
       "answer": 4867,
       "unit": "jaarringen",
       "category": "natuur",
@@ -1969,14 +2002,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel jaarringen telden onderzoekers ooit in één boom?",
+        "en": "What’s the record for growth rings counted in one tree?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {

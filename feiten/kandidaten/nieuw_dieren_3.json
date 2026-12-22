@@ -971,8 +971,8 @@
     },
     {
       "id": "gier-vliegtuig",
-      "question_en": "How high has a bird ever flown?",
-      "question_nl": "Hoe hoog is een vogel ooit gevlogen?",
+      "question_en": "What’s the highest a bird has ever flown?",
+      "question_nl": "Wat is de grootste hoogte waarop een vogel ooit vloog?",
       "answer": 11300,
       "unit": "meter",
       "category": "Dieren",
@@ -1027,8 +1027,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Het gaat om het record zelf; zo is het korter. Goede haak: een vliegtuig vliegt op zo'n 10 km.",
-          "op": "2026-12-19T12:33:38Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "🤔 twijfel: like misschie ander swle leuk maar like idk",
@@ -1036,16 +1036,16 @@
           }
         },
         "aangepast_op": "2026-12-19T12:33:38Z",
-        "aanpassing": "vraag naar het record zelf, vliegtuig weg",
+        "aanpassing": "duidelijk als record gevraagd",
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 5
         }
       },
       "vorige_vraag": {
-        "nl": "Op welke recordhoogte vloog een gier tegen een vliegtuig?",
-        "en": "At what record altitude did a vulture hit a plane?",
-        "herschreven_op": "2026-12-19T12:33:38Z"
+        "nl": "Hoe hoog is een vogel ooit gevlogen?",
+        "en": "How high has a bird ever flown?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
