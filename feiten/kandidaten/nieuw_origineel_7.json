@@ -286,8 +286,8 @@
     },
     {
       "id": "alcatraz-gevangenen",
-      "question_en": "How many inmates did Alcatraz ever house?",
-      "question_nl": "Hoeveel gevangenen heeft Alcatraz ooit gehuisvest?",
+      "question_en": "How many inmates did Alcatraz hold in total?",
+      "question_nl": "Hoeveel gevangenen zaten er in totaal ooit in Alcatraz?",
       "answer": 1576,
       "unit": "gevangenen",
       "category": "gebouwen",
@@ -303,7 +303,36 @@
         "brongetal": "Between 1934 and 1963, Alcatraz housed a total of 1,576 inmates",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Golden Gate National Parks Conservancy; 1.576 letterlijk. Beroemde gevangenis, speler schat al snel veel te hoog of te laag. Staat los van de goedgekeurde vraag naar de capaciteit (336).",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "missch in totaal?",
+          "op": "2026-12-21",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Gedaan: 'in totaal' staat er nu in. Zo is het verschil met de vraag hoeveel er tegelijk in konden (336) ook duidelijk.",
+          "op": "2026-12-22T18:56:50Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "missch in totaal?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-22T18:56:50Z",
+        "aanpassing": "'in totaal' erbij"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel gevangenen heeft Alcatraz ooit gehuisvest?",
+        "en": "How many inmates did Alcatraz ever house?",
+        "herschreven_op": "2026-12-22T18:56:50Z"
       }
     },
     {
@@ -421,7 +450,25 @@
         "brongetal": "the Statue was reduced to 350 individual pieces and packed in 214 crates.",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Officiële site Statue of Liberty: 350 stukken letterlijk. Let op: het getal 214 kisten staat in de uitleg en is al een andere goedgekeurde vraag (nieuw_plekken_voorwerpen/statue-liberty-shipping-crates); niet samen in één puzzel zetten.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: vraag hadden we al??? wel ander antw vlg mij",
+          "op": "2026-12-21",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Klopt, bijna dezelfde vraag is al definitief: 'In hoeveel kisten werd het Vrijheidsbeeld verscheept?' (214). Zelfde verhaal, dus deze weg.",
+          "op": "2026-12-22T18:56:50Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: vraag hadden we al??? wel ander antw vlg mij",
+            "labels": []
+          }
+        }
       }
     },
     {

@@ -99,9 +99,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -330,9 +330,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -371,7 +371,7 @@
       "explanation_en": "After his British cargo ship was torpedoed in 1942, Poon Lim drifted across the Atlantic for 133 days before Brazilian fishermen rescued him.",
       "explanation_nl": "Nadat zijn Britse vrachtschip in 1942 werd getorpedeerd, dreef Poon Lim 133 dagen over de Atlantische Oceaan tot Braziliaanse vissers hem vonden.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "The longest recorded survival alone on a raft is 133 days by Second Steward Poon Lim (b. Hong Kong) of the UK Merchant Navy...",
         "plezier": 4,
@@ -386,10 +386,10 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       }
@@ -412,17 +412,17 @@
         "bron_geopend": true,
         "brongetal": "The accident caused 35 fatalities (13 passengers and 22 crewmen) among the 97 people on board (36 passengers and 61 crewmen)... Occupants 97, Survivors 62",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Hindenburg_disaster",
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Gemaakt door Antigravity (Gemini); Britannica-link is niet te openen (403); 62 overlevenden van 97 staat letterlijk op Wikipedia. Mensen denken dat niemand het overleefde; wel een gok binnen 0-97.",
         "gekeurd_op": "2026-12-21",
         "oorspronkelijke_bron": "https://www.britannica.com/unihome/one-good-fact-about-aerial-disasters",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: misschien moeilijker maken door niet uit 97 mensen ete zeggen of wle",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -435,7 +435,11 @@
           }
         },
         "aangepast_op": "2026-12-21T19:54:08Z",
-        "aanpassing": "'van de 97 mensen aan boord' weg"
+        "aanpassing": "'van de 97 mensen aan boord' weg",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel van de 97 mensen aan boord overleefden de Hindenburg-ramp?",
@@ -498,7 +502,7 @@
       "explanation_en": "The Swedish flagship sank in Stockholm harbour in 1628 after a gust of wind tipped it over, and was raised intact 333 years later.",
       "explanation_nl": "Het Zweedse vlaggenschip kapseisde in 1628 in de haven van Stockholm door een windvlaag en werd 333 jaar later vrijwel heel geborgen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "1,300 metres and no farther. Still within sight of the shipyard where it was built, Vasa heels to port",
         "bron_gezien_via": "https://web.archive.org (archiefkopie van source_url)",
@@ -510,10 +514,10 @@
           "plezier": 4
         },
         "eigenaar": {
-          "oordeel": "goed",
+          "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       }
@@ -532,11 +536,11 @@
       "explanation_en": "Three Asscher brothers in Amsterdam spent eight months cutting the Cullinan Diamond into nine major gems, including the largest ones in the British Crown Jewels.",
       "explanation_nl": "De Amsterdamse gebroeders Asscher slepen er acht maanden lang negen grote edelstenen uit, waarvan de grootste nu in de Britse kroonjuwelen zitten.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "From the first divide, Asscher successfully realized the plan of creating nine large stones that would become part of The Crown Jewels.",
         "bron_gezien_via": "https://royalasscher.com/blogs/blog/the-cullinan",
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Gemaakt door Antigravity (Gemini); rct.uk geeft 403 en 503 voor een script; \"nine large stones\" gezien bij Royal Asscher. \"Grootste ruwe diamant ooit\" is bovendien discutabel (Sergio is groter).",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
@@ -551,12 +555,12 @@
           "plezier": 3
         },
         "eigenaar": {
-          "oordeel": "afgekeurd",
+          "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "af"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       },
       "vorige_vraag": {
         "nl": "In hoeveel grote stenen werd de grootste ruwe diamant ooit gekloofd?",
@@ -761,7 +765,7 @@
         "bron_geopend": true,
         "brongetal": "Number of watch towers: 302 (Wikipedia, infobox Berlin Wall)",
         "bron_gezien_via": "https://en.wikipedia.org/wiki/Berlin_Wall",
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Gemaakt door Antigravity (Gemini); berlin.de-link is weg (410); 302 staat in de infobox van Wikipedia, maar de tabel eronder noemt ook \"186 Observation towers (302 in West-Berlin)\". Schatten kan wel (155 km / ~500 m).",
         "gekeurd_op": "2026-12-21",
         "claude_mening": {
@@ -777,14 +781,18 @@
         },
         "oorspronkelijke_bron": "https://www.berlin.de/en/attractions-and-sights/3560731-3104054-berlin-wall.en.html",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "🤔 twijfel: ik zou goedkeuren en dan oznder 155 kilometer lange",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "aangepast_op": "2026-12-21T19:54:08Z",
-        "aanpassing": "'155 kilometer lange' weg"
+        "aanpassing": "'155 kilometer lange' weg",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Hoeveel wachttorens stonden er langs de 155 kilometer lange Berlijnse Muur?",

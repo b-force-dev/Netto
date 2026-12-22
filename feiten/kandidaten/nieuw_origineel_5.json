@@ -71,7 +71,7 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       }
@@ -170,9 +170,9 @@
           "oordeel": "fantastisch",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -265,9 +265,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -331,9 +331,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -436,7 +436,7 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       }
@@ -475,7 +475,7 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       }
@@ -494,12 +494,23 @@
       "explanation_en": "Barbie made her debut in a striped swimsuit, but her designers already had evening gowns ready for her.",
       "explanation_nl": "Barbie debuteerde in een gestreept badpak, maar haar ontwerpers hadden ook al avondjurken klaarliggen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "brongetal": "The original set of 22 outfits which launched alongside Barbie were designed by Charlotte Johnson, assisted by Fumiko Miyatsuka.",
         "bron_geopend": true,
         "plezier": 3,
         "opmerking": "Bron (Design Museum, pdf p. 142, via downloadlink) geopend: \"original set of 22 outfits which launched alongside Barbie\". Bekend speelgoed, prima maar geen topper.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-21",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -532,11 +543,11 @@
         },
         "eigenaar": {
           "oordeel": "goed",
-          "opmerking": "🤔 twijfel: 'die goed verkocht' ka je niet commerciele ofzo idk",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -574,16 +585,16 @@
         "oordeel": "goedgekeurd",
         "brongetal": "Netflix has launched with 30 employees and 925 DVD titles available to rent.",
         "bron_geopend": true,
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Bron (Guardian) geopend: \"launched with 30 employees and 925 DVD titles\". Bekend merk, getal niet rond; redeneren is lastig maar het contrast met nu is leuk.",
         "gekeurd_op": "2026-12-21",
         "eigenaar": {
-          "oordeel": "opmerking",
-          "opmerking": "kan je niet gwn aantal films ofzo",
+          "oordeel": "goed",
+          "opmerking": "",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "klaar"
         },
-        "definitief": false,
+        "definitief": true,
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
@@ -596,7 +607,11 @@
           }
         },
         "aangepast_op": "2026-12-21T19:54:08Z",
-        "aanpassing": "'films huren' in plaats van 'dvd-titels kiezen'"
+        "aanpassing": "'films huren' in plaats van 'dvd-titels kiezen'",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        }
       },
       "vorige_vraag": {
         "nl": "Uit hoeveel dvd-titels kon je bij de start van Netflix kiezen?",
@@ -708,7 +723,7 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       }
@@ -774,9 +789,9 @@
           "oordeel": "goed",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "klaar"
         },
-        "definitief": false
+        "definitief": true
       }
     },
     {
@@ -813,7 +828,7 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       }
@@ -852,7 +867,7 @@
           "oordeel": "afgekeurd",
           "opmerking": "",
           "op": "2026-12-21",
-          "stap": "herkeur"
+          "stap": "af"
         },
         "definitief": false
       }

@@ -117,3 +117,17 @@ Zo vielen de meeste vragen af; vermijd ze vooraf:
 - De vraag moet in het algemeen kloppen ("een gordeldier krijgt 4 jongen" geldt maar voor één soort).
 - De uitleg bevat alleen feiten die in een geopende bron staan. Verzin geen bijzin.
 - Toppers: 10.000 bitcoins voor twee pizza's, 15 minuten op de Everest-top, 37.112 keer LEGO klikken.
+
+## Wat de eigenaar echt goedkeurt (22-12-2026, porties 5 en 6)
+
+Van 39 vragen keurde hij er 16 goed en 23 af, ook veel vragen die maker en keurder "sterkst" noemden.
+
+- **Goed:** iets wat iedereen kent, recht op en neer gevraagd. Prijs van de eerste Big Mac (45 cent), snelste LEGO-auto
+  (111 km/u, fantastisch), batterijen in de eerste digitale camera (16), gewicht van de eerste draagbare computer (11 kg),
+  kosten van de eerste tv-reclame (9 dollar), dagen na de eerste harttransplantatie (18), overlevenden van de Hindenburg (62),
+  wachttorens langs de Berlijnse Muur (302), jongste Nobelprijswinnaar (17).
+- **Afgekeurd:** weetjes achter de schermen van film, muziek en games (Babe, Wonka, Elvis, Old Town Road, Tom Cruise,
+  Angry Birds, Mario-noten, Barbie-outfits); medische of andere curiosa over één onbekend persoon (vasten, pacemakers,
+  kunsthart, vlot op zee); bedrijfsanekdotes (FedEx, IKEA, Galaxy Fold); een leuk verhaal waarvan het getal zelf niets zegt.
+- **Toets:** laat het verhaal weg. Is "Hoeveel/hoe zwaar/hoe duur was <bekend ding>?" dan nog steeds leuk? Zo niet: weg.
+  Vraag liever naar het ding zelf dan naar een voorval eromheen.
