@@ -359,8 +359,8 @@
     },
     {
       "id": "poon-lim-vlot",
-      "question_en": "How many days did the longest solo survival on a raft at sea last?",
-      "question_nl": "Hoeveel dagen duurde de langste overleving alleen op een vlot op zee?",
+      "question_en": "What’s the record for surviving alone on a raft at sea?",
+      "question_nl": "Wat is het record alleen overleven op een vlot op zee?",
       "answer": 133,
       "unit": "dagen",
       "category": "Geschiedenis",
@@ -371,7 +371,7 @@
       "explanation_en": "After his British cargo ship was torpedoed in 1942, Poon Lim drifted across the Atlantic for 133 days before Brazilian fishermen rescued him.",
       "explanation_nl": "Nadat zijn Britse vrachtschip in 1942 werd getorpedeerd, dreef Poon Lim 133 dagen over de Atlantische Oceaan tot Braziliaanse vissers hem vonden.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd_na_aanpassing",
         "bron_geopend": true,
         "brongetal": "The longest recorded survival alone on a raft is 133 days by Second Steward Poon Lim (b. Hong Kong) of the UK Merchant Navy...",
         "plezier": 4,
@@ -391,7 +391,24 @@
           "op": "2026-12-21",
           "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "aanpassing": "duidelijk als record gevraagd",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Teruggezet op jouw verzoek (22-12). Nu is meteen duidelijk dat het om het record gaat.",
+          "op": "2026-12-22T19:01:29Z",
+          "voor": {
+            "oordeel": "afgekeurd",
+            "opmerking": "",
+            "labels": []
+          }
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel dagen duurde de langste overleving alleen op een vlot op zee?",
+        "en": "How many days did the longest solo survival on a raft at sea last?",
+        "herschreven_op": "2026-12-22T19:01:29Z"
       }
     },
     {
@@ -726,7 +743,7 @@
       "explanation_en": "George Ferris’s 1893 Chicago World’s Fair wheel had 36 wooden cars, each holding up to 60 passengers.",
       "explanation_nl": "Het reuzenrad van George Ferris voor de wereldtentoonstelling van 1893 in Chicago telde 36 cabines voor elk zestig passagiers.",
       "keuring": {
-        "oordeel": "afgekeurd",
+        "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "featured 36 gondolas capable of holding up to 60 people each—for a total capacity of 2,160 people.",
         "bron_gezien_via": "https://www.architecture.org/news/evolving-chicago/chicagos-ferris-wheel-story/",
@@ -744,7 +761,18 @@
           "op": "2026-12-21",
           "stap": "af"
         },
-        "definitief": false
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Teruggezet op jouw verzoek (22-12).",
+          "op": "2026-12-22T19:01:29Z",
+          "voor": {
+            "oordeel": "afgekeurd",
+            "opmerking": "",
+            "labels": []
+          }
+        }
       }
     },
     {
