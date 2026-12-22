@@ -1117,15 +1117,18 @@
     URL.revokeObjectURL(a.href);
   }
 
-  // ---------- tabbladen: puzzels en Daily ----------
+  // ---------- tabbladen: puzzels, Daily en Inbox (js/keuren-inbox.js) ----------
+  const inbox = window.nettoInbox({ client: () => state.client, el, toast });
   function showTab(tab) {
     state.tab = tab;
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     $('tabVragen').hidden = tab !== 'vragen';
     $('tabPuzzels').hidden = tab !== 'puzzels';
     $('tabDaily').hidden = tab !== 'daily';
+    $('tabInbox').hidden = tab !== 'inbox';
     if (tab === 'puzzels') renderPuzzles();
     if (tab === 'daily') loadDailies();
+    if (tab === 'inbox') inbox.load();
   }
 
   const hit = (text, ws) => ws.every(w => text.includes(w));
@@ -1742,6 +1745,7 @@
     renderBell();
     // Terug op het tabblad: meteen kijken of er iets nieuws is.
     document.addEventListener('visibilitychange', () => { if (!document.hidden) pollIfDue(Math.min(MIN, pollGap())); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && state.tab === 'inbox') inbox.load(true); });
     window.addEventListener('focus', () => pollIfDue(Math.min(MIN, pollGap())));
     // Opmerking: bewaren tijdens het typen (na een korte pauze) en bij verlaten.
     let noteTimer;
@@ -1789,7 +1793,9 @@
     renderDay();
     state.mine = loadLocal();
     try {
-      const [questions, db] = await Promise.all([loadQuestions(), initDb().catch(() => false)]);
+      const ready = initDb().catch(() => false);
+      ready.then(db => { if (db) inbox.load(true); });
+      const [questions, db] = await Promise.all([loadQuestions(), ready]);
       state.all = questions;
       candidates = null;
       state.useDb = db;

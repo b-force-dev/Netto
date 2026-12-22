@@ -81,7 +81,7 @@ def referenced_assets() -> list[str]:
     gaf anders een 404 op de live site.
     """
     found: list[str] = []
-    for page in ("index.html", "stats.html", "admin.html"):
+    for page in ("index.html", "stats.html", "admin.html", "keuren.html"):
         text = (ROOT / page).read_text(encoding="utf-8")
         for match in ASSET_REF.finditer(text):
             if match.group(1) not in found:
