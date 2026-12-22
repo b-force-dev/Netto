@@ -531,3 +531,49 @@ kbd {
   #pView, #pOps { flex: 1 1 auto; }
   #pView button, #pOps button { flex: 1; }
 }
+
+/* Inbox: vragen van spelers en eigen concepten */
+.tabs b, .ib-top .seg b { margin-left: 5px; font-size: 12px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ib { max-width: 760px; }
+.ib-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.ib-msg { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: #fff4e0; color: var(--doubt); font-size: 14px; line-height: 1.45; }
+.ib-msg a { color: inherit; font-weight: 650; }
+.ib-all { margin: 0 2px 12px; }
+.ib-list { display: grid; gap: 12px; }
+.ib-form, .ib-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
+.ib-form { margin-bottom: 16px; }
+.ib-card .ib-form { border: 0; padding: 0; margin: 0; }
+.ib-form label { display: block; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+/* 16px: kleiner laat een iPhone inzoomen bij het typen. */
+.ib-form :is(textarea, input) {
+  display: block; width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; font-size: 16px; line-height: 1.4; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px; background: #fbfaf7;
+}
+.ib-form textarea { resize: vertical; }
+.ib-form :is(textarea, input):focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.ib-form summary { cursor: pointer; padding: 4px 0 10px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.ib-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.ib-form .ib-err { margin: 0 0 10px; font-size: 14px; color: var(--af); }
+.ib-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ib-actions .danger { color: var(--af); border-color: var(--af); }
+.ib-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
+.ib-text { margin: 6px 0; font-size: 16px; line-height: 1.45; }
+.ib-text, .ib-card p, .ib-card li { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ib-card p { margin: 6px 0; font-size: 14px; line-height: 1.45; }
+.ib-card ol { margin: 6px 0; padding-left: 20px; display: grid; gap: 5px; line-height: 1.4; }
+.ib-card a { color: var(--accent); }
+.ib-card p.ib-text { font-size: 16px; }
+.ib-claude { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); }
+.ib-claude p { margin: 4px 0 0; }
+.ib-card .seg { margin: 12px 0 10px; }
+.ib-card .seg button { flex: 1; padding: 8px 6px; font-size: 13px; }
+@media (max-width: 520px) {
+  .tabs { width: 100%; overflow-x: auto; }
+  .tabs button { flex: auto; padding: 8px 6px; font-size: 13px; }
+  .ib { padding: 14px; }
+  .ib-top .seg { flex: 1; width: auto; }
+}
+@media (prefers-color-scheme: dark) {
+  .ib-form :is(textarea, input) { background: var(--bg); }
+  .ib-msg { background: var(--card); }
+}

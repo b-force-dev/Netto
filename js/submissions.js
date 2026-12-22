@@ -358,7 +358,10 @@
         statsCopy('Inzending ontvangen. Je krijgt bericht zodra de review klaar is.', 'Submission received. We will notify you when the review is complete.'),
         '✓', statsCopy('Inzending ontvangen', 'Submission received'));
     } catch (err) {
-      showErr(mapAuthError(err.message));
+      // De server remt te veel inzendingen (supabase/keuren_inbox.sql).
+      showErr(/submission rate limit/i.test(err.message || '')
+        ? statsCopy('Even te veel inzendingen. Je tekst blijft staan; probeer het over een uur opnieuw.', 'Too many submissions right now. Your text is kept; please try again in an hour.')
+        : mapAuthError(err.message));
     } finally {
       btn.disabled = false;
       btn.innerHTML = 'Verstuur inzending <span aria-hidden="true">→</span>';
