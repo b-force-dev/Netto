@@ -1055,8 +1055,8 @@
   },
   {
     "id": "eld-024",
-    "question_en": "How far has a bird ever flown without landing once?",
-    "question_nl": "Hoe ver vloog een vogel ooit zonder één keer te landen?",
+    "question_en": "What’s the farthest a bird has flown without landing?",
+    "question_nl": "Wat is de langste afstand die een vogel vloog zonder te landen?",
     "answer": 13560,
     "unit": "kilometer",
     "category": "animals_pets",
@@ -1086,8 +1086,8 @@
       "claude_mening": {
         "eens": true,
         "oordeel": "goed",
-        "tekst": "Het kan echt: 11 dagen vliegen zonder landen, dat is juist de verrassing. Nu als record gevraagd, de grutto staat in de uitleg.",
-        "op": "2026-12-18T10:44:20Z",
+        "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+        "op": "2026-12-22T19:11:43Z",
         "voor": {
           "oordeel": "opmerking",
           "opmerking": "beetje random maar kan wel leuk zijn maar non stop dat kan toch niet of",
@@ -1102,7 +1102,7 @@
       },
       "definitief": true,
       "aangepast_op": "2026-12-18T10:44:20Z",
-      "aanpassing": "vraag naar het record; grutto in de uitleg",
+      "aanpassing": "duidelijk als record gevraagd",
       "model_oordeel": {
         "oordeel": "goedgekeurd",
         "plezier": 5
@@ -1137,9 +1137,9 @@
       }
     },
     "vorige_vraag": {
-      "nl": "Hoe ver vloog een rosse grutto non-stop van Alaska naar Tasmanië?",
-      "en": "How far did a bar-tailed godwit fly non-stop from Alaska to Tasmania?",
-      "herschreven_op": "2026-12-18T10:44:20Z"
+      "nl": "Hoe ver vloog een vogel ooit zonder één keer te landen?",
+      "en": "How far has a bird ever flown without landing once?",
+      "herschreven_op": "2026-12-22T19:11:43Z"
     },
     "explanation_nl": "Een rosse grutto vloog in 2022 in 11 dagen van Alaska naar Tasmanië, zonder één keer te landen.",
     "explanation_en": "A bar-tailed godwit flew from Alaska to Tasmania in 11 days in 2022, without landing once."

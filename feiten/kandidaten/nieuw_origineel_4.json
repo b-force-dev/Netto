@@ -6,8 +6,8 @@
   "questions": [
     {
       "id": "eigen-doelpunten-record",
-      "question_en": "How many own goals did one team ever score in one football match?",
-      "question_nl": "Hoeveel eigen goals maakte één team ooit in één voetbalwedstrijd?",
+      "question_en": "What’s the most own goals one team has scored in a match?",
+      "question_nl": "Wat is het hoogste aantal eigen goals van één team in één wedstrijd?",
       "answer": 149,
       "unit": "eigen doelpunten",
       "category": "sport",
@@ -18,9 +18,9 @@
       "explanation_en": "The players kept scoring own goals to protest a referee’s decision in an earlier match.",
       "explanation_nl": "De spelers schoten uit protest tegen een eerdere scheidsrechtersbeslissing steeds in eigen doel.",
       "vorige_vraag": {
-        "nl": "Hoeveel eigen goals maakte één voetbalteam ooit in één competitieduel?",
-        "en": "What’s one football team’s own-goal record in a league match?",
-        "herschreven_op": "2026-12-20T16:23:22Z"
+        "nl": "Hoeveel eigen goals maakte één team ooit in één voetbalwedstrijd?",
+        "en": "How many own goals did one team ever score in one football match?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       },
       "keuring": {
         "oordeel": "goedgekeurd",
@@ -43,14 +43,15 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Dat het expres was (protest tegen de scheidsrechter) maakt het juist een leuk verhaal; dat staat in de uitleg. Houden.",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "maar was wel expres so not sure",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
       }
     },
     {
@@ -222,8 +223,8 @@
     },
     {
       "id": "negenling-overleefd",
-      "question_en": "What’s the record for babies surviving a single birth?",
-      "question_nl": "Hoeveel baby’s overleefden ooit samen één en dezelfde bevalling?",
+      "question_en": "What’s the most babies to survive a single birth?",
+      "question_nl": "Wat is het hoogste aantal baby’s dat samen één bevalling overleefde?",
       "answer": 9,
       "unit": "baby’s",
       "category": "lichaam",
@@ -254,14 +255,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "fantastisch",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel baby’s overleefden ooit samen één en dezelfde bevalling?",
+        "en": "What’s the record for babies surviving a single birth?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
@@ -931,7 +938,7 @@
     {
       "id": "tornadodag",
       "question_en": "What’s the US record for tornadoes in one day?",
-      "question_nl": "Hoeveel tornado’s ontstonden er ooit op één dag in de VS?",
+      "question_nl": "Wat is het hoogste aantal tornado’s op één dag in de VS?",
       "answer": 207,
       "unit": "tornado’s",
       "category": "natuur",
@@ -958,8 +965,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eens: 'op één dag' is korter. De 24 uur liep van 1 uur 's nachts tot 1 uur 's nachts, dus dat klopt.",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "opmerking",
             "opmerking": "🤔 twijfel: misschien gwn binenen een dag en korter of",
@@ -967,22 +974,22 @@
           }
         },
         "aangepast_op": "2026-12-21T19:10:50Z",
-        "aanpassing": "'op één dag' in plaats van 'binnen 24 uur'",
+        "aanpassing": "duidelijk als record gevraagd",
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
         }
       },
       "vorige_vraag": {
-        "nl": "Hoeveel tornado’s ontstonden ooit binnen 24 uur in de VS?",
-        "en": "What’s the US record for tornadoes in 24 hours?",
-        "herschreven_op": "2026-12-21T19:10:50Z"
+        "nl": "Hoeveel tornado’s ontstonden er ooit op één dag in de VS?",
+        "en": "What’s the US record for tornadoes in one day?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
       "id": "tornado-overleefd",
-      "question_en": "How far has anyone survived being carried by a tornado?",
-      "question_nl": "Hoe ver werd iemand ooit levend meegevoerd door een tornado?",
+      "question_en": "What’s the farthest anyone has been carried by a tornado and survived?",
+      "question_nl": "Wat is de langste afstand die iemand levend in een tornado aflegde?",
       "answer": 398,
       "unit": "meter",
       "category": "natuur",
@@ -1013,14 +1020,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe ver werd iemand ooit levend meegevoerd door een tornado?",
+        "en": "How far has anyone survived being carried by a tornado?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
@@ -1336,8 +1349,8 @@
     },
     {
       "id": "cavia-kloof",
-      "question_en": "How far did the world-record guinea pig jump?",
-      "question_nl": "Hoe ver kwam een cavia ooit met één sprong?",
+      "question_en": "What’s the longest jump ever by a guinea pig?",
+      "question_nl": "Hoe ver was de verste sprong van een cavia ooit?",
       "answer": 48,
       "unit": "centimeter",
       "category": "dieren",
@@ -1368,14 +1381,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe ver kwam een cavia ooit met één sprong?",
+        "en": "How far did the world-record guinea pig jump?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
@@ -1464,7 +1483,7 @@
     {
       "id": "piano-minuut",
       "question_en": "What’s the record for piano key strikes in one minute?",
-      "question_nl": "Hoeveel toetsaanslagen haalde een pianist ooit in één minuut?",
+      "question_nl": "Wat is het hoogste aantal toetsaanslagen op een piano in één minuut?",
       "answer": 1030,
       "unit": "aanslagen",
       "category": "muziek",
@@ -1495,14 +1514,20 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "fantastisch",
             "opmerking": "",
             "labels": []
           }
-        }
+        },
+        "aanpassing": "duidelijk als record gevraagd"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel toetsaanslagen haalde een pianist ooit in één minuut?",
+        "en": "What’s the record for piano key strikes in one minute?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {
@@ -1635,7 +1660,7 @@
     {
       "id": "poes-levensrecord",
       "question_en": "What’s the most kittens one cat has ever had?",
-      "question_nl": "Hoeveel kittens kreeg één poes ooit in haar hele leven?",
+      "question_nl": "Wat is het hoogste aantal kittens dat één poes in haar leven kreeg?",
       "answer": 420,
       "unit": "kittens",
       "category": "dieren",
@@ -1666,8 +1691,8 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Eens, 'vruchtbaarste' is een raar woord. Herschreven.",
-          "op": "2026-12-21T19:10:50Z",
+          "tekst": "Alleen de zin aangepast, zodat meteen duidelijk is dat het om het record gaat.",
+          "op": "2026-12-22T19:11:43Z",
           "voor": {
             "oordeel": "goed",
             "opmerking": "🤔 twijfel: vruchtsbaarste beetje raar",
@@ -1675,12 +1700,12 @@
           }
         },
         "aangepast_op": "2026-12-21T19:10:50Z",
-        "aanpassing": "zonder 'vruchtbaarste'"
+        "aanpassing": "duidelijk als record gevraagd"
       },
       "vorige_vraag": {
-        "nl": "Hoeveel kittens kreeg de vruchtbaarste poes ooit in totaal?",
-        "en": "How many kittens did the most prolific cat ever have?",
-        "herschreven_op": "2026-12-21T19:10:50Z"
+        "nl": "Hoeveel kittens kreeg één poes ooit in haar hele leven?",
+        "en": "What’s the most kittens one cat has ever had?",
+        "herschreven_op": "2026-12-22T19:11:43Z"
       }
     },
     {

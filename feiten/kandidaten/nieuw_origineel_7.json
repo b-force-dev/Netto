@@ -23,7 +23,18 @@
         "brongetal": "The baby whale nurses for about 8 months, and during that time it gains 90 kg per day, or 3.75 kg per hour",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Bekend dier, 90 kilo per dag verrast en je kunt van pasgeboren kalf (2-3 ton) naar toe redeneren.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-22",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -45,13 +56,24 @@
         "brongetal": "Box jellyfish have twenty four eyes distributed among their four brain-like structures.",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Een kwal met 24 ogen is een echte verrassing; een speler weet dat kwallen bijna niets hebben.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-22",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
       "id": "miljoenpoot-poten",
-      "question_en": "How many legs does the record-holding millipede have?",
-      "question_nl": "Hoeveel poten heeft de miljoenpoot met het record?",
+      "question_en": "How many legs does the leggiest animal ever found have?",
+      "question_nl": "Hoeveel poten heeft het dier met de meeste poten ooit?",
       "answer": 1306,
       "unit": "poten",
       "category": "dieren",
@@ -59,15 +81,44 @@
       "source_url": "https://www.nature.com/articles/s41598-021-02447-0",
       "checked_on": "2026-12-21",
       "evidence_nl": "We discovered a new record-setting species of millipede with 1,306 legs, Eumillipes persephone, from Western Australia.",
-      "explanation_en": "The record species Eumillipes persephone was discovered 60 metres deep in a drill hole in Western Australia.",
-      "explanation_nl": "De recordsoort Eumillipes persephone werd zestig meter diep in een boorgat in West-Australië ontdekt.",
+      "explanation_en": "It is a millipede from Western Australia.",
+      "explanation_nl": "Het is een miljoenpoot uit West-Australië.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "We discovered a new record-setting species of millipede with 1,306 legs, Eumillipes persephone, from Western Australia.",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Nature-artikel; exact 1.306. Naam \"miljoenpoot\" geeft houvast (duizend poten?), het getal verrast.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "prima vraag kan je nit doen meeste aantal poten op een dier ooit?",
+          "op": "2026-12-22",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Goed idee, veel leuker zo. Dat het een miljoenpoot is, staat in de uitleg.",
+          "op": "2026-12-22T19:11:40Z",
+          "voor": {
+            "oordeel": "goed",
+            "opmerking": "prima vraag kan je nit doen meeste aantal poten op een dier ooit?",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-22T19:11:40Z",
+        "aanpassing": "gevraagd naar het dier met de meeste poten"
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel poten heeft de miljoenpoot met het record?",
+        "en": "How many legs does the record-holding millipede have?",
+        "herschreven_op": "2026-12-22T19:11:40Z"
       }
     },
     {
@@ -145,7 +196,25 @@
         "brongetal": "Opossums have 50 sharp teeth, so people also should avoid picking them up, Maureen added.",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Citaat van een dierenparkmedewerker (pdza.org), maar 50 tanden voor het Virginia-opossum is algemeen bekend. Spelers weten dat mensen er 32 hebben; 50 verrast.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: dier ken ik niet vn naam",
+          "op": "2026-12-22",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Als je het dier niet kent, kun je ook niets schatten. Weg.",
+          "op": "2026-12-22T19:11:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: dier ken ik niet vn naam",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -167,33 +236,70 @@
         "brongetal": "The common swift flies ten months on end without landing. The rest of the time, ten months, they spend in the air, migrating and hibernating south of the Sahara.",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Lund University (2016): 10 maanden aaneen in de lucht. Bekende vogel, groot wauw-effect, en je kunt begrenzen (tussen 1 en 12).",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-22",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
       "id": "fregatvogel-slaap",
-      "question_en": "How long does one nap of a flying frigatebird last?",
-      "question_nl": "Hoe lang duurt een dutje van een vliegende fregatvogel?",
-      "answer": 12,
-      "unit": "seconden",
+      "question_en": "How long does a frigatebird sleep per day while flying?",
+      "question_nl": "Hoe lang slaapt een fregatvogel per dag als hij in de lucht is?",
+      "answer": 42,
+      "unit": "minuten",
       "category": "dieren",
       "why_uncertain": "Grote zeevogels kunnen dagenlang vliegen; hoe lang duurt één slaapje in de lucht?",
       "source_url": "https://www.mpg.de/10783234/frigatebirds-sleep-midflight",
       "checked_on": "2026-12-21",
-      "evidence_nl": "Each sleep phase lasts for an average of just 12 seconds.",
-      "explanation_en": "A frigatebird sleeps in bursts that last 12 seconds on average, adding up to 42 minutes in a day.",
-      "explanation_nl": "Een fregatvogel slaapt al vliegend gemiddeld 12 seconden per keer, samen 42 minuten per dag.",
+      "evidence_nl": "on average, they sleep just 42 minutes over a 24-hour period.",
+      "explanation_en": "This seabird sleeps on the wing in naps averaging just 12 seconds.",
+      "explanation_nl": "Deze zeevogel slaapt vliegend in dutjes van gemiddeld maar 12 seconden.",
       "keuring": {
         "oordeel": "goedgekeurd_na_aanpassing",
         "bron_geopend": true,
-        "brongetal": "Episodes of sleep last on average just 12 seconds, and the longest uninterrupted stretch of sleep lasted just under six minutes.",
+        "brongetal": "on average, they sleep just 42 minutes over a 24-hour period.",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Max Planck-bericht, 12 seconden letterlijk. Zin korter gemaakt: \"slaapfase\" is vakwoord, \"gemiddeld\" staat nu in de uitleg.",
         "gekeurd_op": "2026-12-21",
         "oud": {
           "question_en": "How long is the average sleep phase of a flying frigatebird?",
           "question_nl": "Hoe lang is de gemiddelde slaapfase van een vliegende fregatvogel?"
-        }
+        },
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel: thats carazy alleen antw staat al in secodnnen wat logisch is jmaar ja geeft het beetje weg",
+          "op": "2026-12-22",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "Eens, 'seconden' gaf het weg. Nu gaat het over de slaap per dag: 42 minuten, uit dezelfde bron. De 12 seconden staan in de uitleg.",
+          "op": "2026-12-22T19:11:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel: thats carazy alleen antw staat al in secodnnen wat logisch is jmaar ja geeft het beetje weg",
+            "labels": []
+          }
+        },
+        "aangepast_op": "2026-12-22T19:11:40Z",
+        "aanpassing": "nu slaap per dag (42 minuten) in plaats van één dutje (12 seconden)"
+      },
+      "vorige_vraag": {
+        "nl": "Hoe lang duurt een dutje van een vliegende fregatvogel?",
+        "en": "How long does one nap of a flying frigatebird last?",
+        "herschreven_op": "2026-12-22T19:11:40Z",
+        "answer": 12
       }
     },
     {
@@ -210,12 +316,23 @@
       "explanation_en": "The nymph burrows into the soil after hatching and grows underground for seventeen years.",
       "explanation_nl": "De nimf graaft zich na het uitkomen in en groeit zeventien jaar onder de grond op.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "Every 17 years, the underground development cycle is completed for the Brood X periodical cicada.",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. USDA/ARS. 17 jaar onder de grond is een klassiek wauw-feit. \"Brood X\" is een naam zonder betekenis voor de speler, maar \"cicade\" geeft genoeg houvast.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-22",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -237,7 +354,18 @@
         "brongetal": "On a breezy December 6, 1884, the 36-year construction of the Washington Monument was completed with the placing of an 8.9 inch tall, 100-ounce pyramid of solid aluminum atop the capstone.",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. NPS: 36 jaar letterlijk. Bekend gebouw; duur verrast. Uitleg ingekort tot wat de bron bevestigt.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-22",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -259,7 +387,25 @@
         "brongetal": "The spacecraft launched from Florida in 1977 and entered interstellar space on Aug. 25, 2012. That’s a 35-year trip.",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. NASA: \"35-year trip\" letterlijk. Mooie haak: ruimtesonde van 1977 die nu buiten het zonnestelsel vliegt.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-22",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "'Interstellaire ruimte' is vakjargon en de meeste spelers weten niet waar die begint. Weg.",
+          "op": "2026-12-22T19:11:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -276,12 +422,23 @@
       "explanation_en": "Between 1981 and 2011 the NASA fleet flew 135 missions and helped build the International Space Station.",
       "explanation_nl": "De NASA-vloot vloog tussen 1981 en 2011 in totaal 135 missies en hielp tegelijk het internationale ruimtestation te bouwen.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "NASA’s space shuttle fleet flew 135 missions",
         "plezier": 3,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. NASA-pagina: 135 missies. Bekend onderwerp, getal is te begrenzen (30 jaar, ruim 100), maar geen groot wauw.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-22",
+          "stap": "af"
+        },
+        "definitief": false
       }
     },
     {
@@ -312,7 +469,7 @@
           "oordeel": "goed",
           "opmerking": "missch in totaal?",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "herkeur"
         },
         "definitief": false,
         "claude_mening": {
@@ -382,7 +539,18 @@
         "brongetal": "Construction was expected to take four years. It took 14 years.",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Sydney Opera House-site: 14 jaar letterlijk, met het verhaal dat er 4 jaar voor gepland stond.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-22",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -402,9 +570,20 @@
         "oordeel": "goedgekeurd",
         "bron_geopend": true,
         "brongetal": "to a screeching halt after only 27 years of operation on October 24, 2003",
-        "plezier": 3,
+        "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Smithsonian: \"27 years of service\" (ook \"27 years of operation, op 24 oktober 2003\" op de pagina). 1976-2003 klopt. Bekend vliegtuig, matig verrassend.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 3
+        },
+        "eigenaar": {
+          "oordeel": "goed",
+          "opmerking": "",
+          "op": "2026-12-22",
+          "stap": "herkeur"
+        },
+        "definitief": false
       }
     },
     {
@@ -428,7 +607,25 @@
         "plezier": 3,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. NYC Parks-link staat achter Cloudflare en liet zich niet openen; 13 jaar staat ook op Wikipedia (1870-1883). Uitleg over \"ongeveer 27 doden\" geschrapt (stond alleen in de niet-geopende bron).",
         "gekeurd_op": "2026-12-21",
-        "oorspronkelijke_bron": "https://www.nycgovparks.org/parks/brooklyn-bridge-park/dailyplant/19761"
+        "oorspronkelijke_bron": "https://www.nycgovparks.org/parks/brooklyn-bridge-park/dailyplant/19761",
+        "eigenaar": {
+          "oordeel": "opmerking",
+          "opmerking": "🤔 twijfel",
+          "op": "2026-12-22",
+          "stap": "fix"
+        },
+        "definitief": false,
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Je hebt al bouwtijden goedgekeurd die sterker zijn (Sydney Opera House, Washington Monument). Weg.",
+          "op": "2026-12-22T19:11:40Z",
+          "voor": {
+            "oordeel": "opmerking",
+            "opmerking": "🤔 twijfel",
+            "labels": []
+          }
+        }
       }
     },
     {
@@ -455,7 +652,7 @@
           "oordeel": "opmerking",
           "opmerking": "🤔 twijfel: vraag hadden we al??? wel ander antw vlg mij",
           "op": "2026-12-21",
-          "stap": "fix"
+          "stap": "herkeur"
         },
         "definitief": false,
         "claude_mening": {
@@ -519,12 +716,23 @@
       "explanation_en": "In August 1888 Bertha Benz drove with her sons Eugen and Richard from Mannheim to Pforzheim in a Benz Patent-Motorwagen Type III.",
       "explanation_nl": "In augustus 1888 reed Bertha Benz met haar zonen Eugen en Richard van Mannheim naar Pforzheim in een Benz Patent-Motorwagen Type III.",
       "keuring": {
-        "oordeel": "goedgekeurd",
+        "oordeel": "afgekeurd",
         "bron_geopend": true,
         "brongetal": "De 106 kilometer lange reis was een avontuur vol onzekerheid en uitdagingen die van het pionierstrio heel wat moed vergde.",
         "plezier": 4,
         "opmerking": "Gemaakt door OpenCode (DeepSeek); bron geopend, citaat letterlijk aanwezig. Mercedes-Benz-persbericht (NL): 106 kilometer letterlijk. Mooi verhaal; in 1888 106 km is lang, en je kunt begrenzen met wat je van een eerste auto weet.",
-        "gekeurd_op": "2026-12-21"
+        "gekeurd_op": "2026-12-21",
+        "model_oordeel": {
+          "oordeel": "goedgekeurd",
+          "plezier": 4
+        },
+        "eigenaar": {
+          "oordeel": "afgekeurd",
+          "opmerking": "",
+          "op": "2026-12-22",
+          "stap": "af"
+        },
+        "definitief": false
       }
     }
   ]
