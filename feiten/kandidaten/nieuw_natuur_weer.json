@@ -134,8 +134,8 @@
     },
     {
       "id": "empire-state-lightning",
-      "question_en": "How many times a year is the Empire State Building hit by lightning?",
-      "question_nl": "Hoeveel keer per jaar slaat de bliksem in het Empire State Building?",
+      "question_en": "How many times a year does lightning hit the Empire State Building on average?",
+      "question_nl": "Hoeveel keer per jaar slaat de bliksem gemiddeld in het Empire State Building?",
       "answer": 25,
       "unit": "keer per jaar",
       "category": "weer",
@@ -190,18 +190,25 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Houden: het Empire State Building kent iedereen, en het is een gebouw dat vaak geraakt wordt omdat het zo hoog is.",
-          "op": "2026-12-19T12:33:38Z",
+          "tekst": "\"Gemiddeld\" toegevoegd, want dat zegt de bron (akkoord eigenaar 22-12).",
+          "op": "2026-12-22T21:27:28Z",
           "voor": {
-            "oordeel": "opmerking",
-            "opmerking": "🤔 twijfel: misschien ander gebouw of opzich wel leu kmaar",
+            "oordeel": "goed",
+            "opmerking": "",
             "labels": []
           }
         },
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 4
-        }
+        },
+        "aanpassing": "\"Gemiddeld\" toegevoegd, want dat zegt de bron (akkoord eigenaar 22-12)."
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel keer per jaar slaat de bliksem in het Empire State Building?",
+        "en": "How many times a year is the Empire State Building hit by lightning?",
+        "herschreven_op": "2026-12-22T21:27:28Z",
+        "op_verzoek_eigenaar": true
       }
     },
     {

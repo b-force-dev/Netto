@@ -142,31 +142,34 @@
     },
     {
       "id": "papieren-vliegtuig-afstand",
-      "question_en": "How many metres did a paper plane fly on the world’s longest throw?",
-      "question_nl": "Hoeveel meter vloog een papieren vliegtuigje bij de verste worp ooit?",
+      "question_en": "What’s the farthest a paper plane has ever flown?",
+      "question_nl": "Wat is de grootste afstand die een papieren vliegtuigje ooit vloog?",
       "answer": 98,
       "unit": "meter",
       "category": "alledaagse voorwerpen",
       "why_uncertain": "Je kunt zelf een vliegtuigje vouwen, maar een perfecte worp is moeilijk voor te stellen.",
-      "source_url": "https://www.guinnessworldrecords.com/news/2026/5/evolution-of-the-paper-plane-flight-and-how-far-its-actually-possible-to-throw-one",
-      "checked_on": "2026-12-17",
-      "evidence_nl": "Guinness World Records: \"That plane flew 98.43 m (322 ft 11 in) in December 2025.\"",
-      "explanation_en": "Liu Liwen’s plane flew 98.43 metres, nearly the length of a football pitch.",
-      "explanation_nl": "Het vliegtuigje van Liu Liwen vloog 98,43 meter, bijna de lengte van een voetbalveld.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/farthest-flight-by-a-paper-aircraft",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "Guinness World Records: \"The farthest flight by a paper aircraft is 98.43 m (322 ft 11 in)\"",
+      "explanation_en": "Liu Liwen’s plane flew 98.43 metres in Shanghai in December 2025.",
+      "explanation_nl": "Het vliegtuigje van Liu Liwen vloog in december 2025 in Shanghai 98,43 meter.",
       "keuring": {
-        "oordeel": "afgekeurd",
-        "brongetal": "That plane flew 98.43 m",
+        "oordeel": "goedgekeurd",
+        "brongetal": "The farthest flight by a paper aircraft is 98.43 m",
         "bron_geopend": true,
         "plezier": 4,
-        "opmerking": "98,43 m naar 98 (decimalen). Uitleg aangepast: \"in Shanghai\" stond niet in de bron en is weggehaald.",
-        "gekeurd_op": "2026-12-17",
-        "oud": {
-          "explanation_en": "Liu Liwen’s plane flew 98.43 metres in Shanghai, nearly the length of a football pitch.",
-          "explanation_nl": "Het vliegtuigje van Liu Liwen vloog in Shanghai 98,43 meter, bijna de lengte van een voetbalveld."
-        },
-        "oordeel_voor_opruimen": "goedgekeurd_na_aanpassing",
-        "opruim_reden": "De bron vermeldt 98,43 meter en geen 98.",
-        "opgeruimd_op": "2026-12-17"
+        "opmerking": "98,43 meter; decimalen mogen weg, dus 98. Teruggezet op verzoek van de eigenaar.",
+        "gekeurd_op": "2026-12-22",
+        "voorgedragen": {
+          "door": "Claude",
+          "op": "2026-12-22",
+          "reden": "Jouw idee: hoe ver vliegt een papieren vliegtuigje? Iedereen heeft er zelf een gegooid."
+        }
+      },
+      "vorige_vraag": {
+        "nl": "Hoeveel meter vloog een papieren vliegtuigje bij de verste worp ooit?",
+        "en": "How many metres did a paper plane fly on the world’s longest throw?",
+        "herschreven_op": "2026-12-22T21:27:28Z"
       }
     },
     {
