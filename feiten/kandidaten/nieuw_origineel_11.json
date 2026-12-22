@@ -1,0 +1,573 @@
+{
+  "theme": "origineel",
+  "checked_on": "2026-12-22",
+  "source_note": "Gemaakt door Claude Opus 5.6 op 22-12-2026; nog niet gekeurd.",
+  "puzzles": [],
+  "questions": [
+    {
+      "id": "caesar-messteken",
+      "question_en": "How many times was Julius Caesar stabbed when he was murdered?",
+      "question_nl": "Hoe vaak werd Julius Caesar gestoken toen hij werd vermoord?",
+      "answer": 23,
+      "unit": "messteken",
+      "category": "geschiedenis",
+      "why_uncertain": "Iedereen kent de moord, maar hoeveel steken waren het? Er was een hele groep daders.",
+      "source_url": "https://www.gutenberg.org/cache/epub/6400/pg6400.txt",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "He was stabbed with three and twenty wounds, uttering a groan only, but no cry, at the first wound",
+      "explanation_en": "According to the Roman writer Suetonius, a surgeon found that only the second wound, in the chest, was fatal.",
+      "explanation_nl": "Volgens de Romeinse schrijver Suetonius zag een arts dat alleen de tweede steek, in de borst, dodelijk was.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "bron_geopend": true,
+        "brongetal": "He was stabbed with three and twenty wounds, uttering a groan only, but no cry, at the first wound",
+        "plezier": 5,
+        "opmerking": "Beroemdste moord uit de geschiedenis, rechte vraag. Zin natuurlijker.",
+        "gekeurd_op": "2026-12-22",
+        "oud": {
+          "question_nl": "Hoeveel keer werd Julius Caesar gestoken?",
+          "question_en": "How many times was Julius Caesar stabbed?"
+        }
+      }
+    },
+    {
+      "id": "rome-openbare-toiletten",
+      "question_en": "How many public toilets did ancient Rome have?",
+      "question_nl": "Hoeveel openbare toiletten had het oude Rome?",
+      "answer": 144,
+      "unit": "toiletten",
+      "category": "geschiedenis",
+      "why_uncertain": "Rome was een enorme stad en de meeste huizen hadden geen wc; hoeveel openbare toiletten horen daarbij?",
+      "source_url": "https://imperiumromanum.pl/en/roman-society/hygiene-in-ancient-romans",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "Contemporary analyses say that in the 4th century, there were a total of 144 public latrines (foricae) located in Rome",
+      "explanation_en": "That was the count in the 4th century; only a small part of them was connected to the main sewer.",
+      "explanation_nl": "Dat was het aantal in de 4e eeuw; maar een klein deel was aangesloten op het grote riool.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Contemporary analyses say that in the 4th century, there were a total of 144 public latrines (foricae) located in Rome",
+        "plezier": 3,
+        "opmerking": "Bron klopt, getal letterlijk gezien. Smaak: afraden.",
+        "gekeurd_op": "2026-12-22",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Geen houvast: 40, 144 of 1.000 voelt even goed. De toiletten van Wembley keurde hij ook af.",
+          "op": "2026-12-22T19:28:27Z"
+        }
+      }
+    },
+    {
+      "id": "mummie-maken-dagen",
+      "question_en": "How long did it take to turn a pharaoh into a mummy?",
+      "question_nl": "Hoelang duurde het om van een farao een mummie te maken?",
+      "answer": 70,
+      "unit": "dagen",
+      "category": "geschiedenis",
+      "why_uncertain": "Drogen en inwikkelen kost tijd, maar gaat het om dagen, weken of maanden?",
+      "source_url": "https://www.pbs.org/wgbh/nova/article/making-mummies",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "Priests and embalmers in 18th-Dynasty Egypt (c. 1550-1319 B.C.) generally spent 70 days preparing a pharaoh for burial.",
+      "explanation_en": "Priests and embalmers did the work; the bodies of the poor did not get such royal treatment.",
+      "explanation_nl": "Priesters en balsemers deden het werk; arme mensen kregen niet zo'n koninklijke behandeling.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Priests and embalmers in 18th-Dynasty Egypt (c. 1550-1319 B.C.) generally spent 70 days preparing a pharaoh for burial.",
+        "plezier": 4,
+        "opmerking": "Bekend ding, goed te schatten. De bron zegt ‘generally’ 70 dagen: het vaste aantal voor farao’s.",
+        "gekeurd_op": "2026-12-22"
+      }
+    },
+    {
+      "id": "lodewijk-xiv-pruikenmakers",
+      "question_en": "How many wigmakers did King Louis XIV of France employ?",
+      "question_nl": "Hoeveel pruikenmakers had de Franse koning Lodewijk XIV in dienst?",
+      "answer": 48,
+      "unit": "pruikenmakers",
+      "category": "geschiedenis",
+      "why_uncertain": "De Zonnekoning staat bekend om zijn grote pruiken, maar hoeveel makers heeft één man nodig?",
+      "source_url": "https://www.nationalgeographic.com/premium/article/big-hair-wigs-louis-xiv-mens-fashion",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "The king employed 48 wigmakers in his retinue.",
+      "explanation_en": "Louis XIV began to lose his hair and regularly wore wigs to disguise it.",
+      "explanation_nl": "Lodewijk XIV verloor zijn haar en droeg vaak pruiken om dat te verbergen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The king employed 48 wigmakers in his retinue.",
+        "plezier": 3,
+        "opmerking": "Bron klopt, getal letterlijk gezien. Smaak: afraden.",
+        "gekeurd_op": "2026-12-22",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Weetje over het personeel van één koning; er is weinig om op te schatten.",
+          "op": "2026-12-22T19:28:27Z"
+        }
+      }
+    },
+    {
+      "id": "toetanchamon-masker-gewicht",
+      "question_en": "How heavy is Tutankhamun’s golden mask?",
+      "question_nl": "Hoe zwaar is het gouden masker van Toetanchamon?",
+      "answer": 10,
+      "unit": "kilogram",
+      "category": "geschiedenis",
+      "why_uncertain": "Goud is heel zwaar, maar het masker is hol en uit platen gemaakt.",
+      "source_url": "https://egypt-museum.com/mask-of-tutankhamun/",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "It is constructed of two sheets of gold that were hammered together and weighs 22.5 pounds (10.23 kg).",
+      "explanation_en": "The mask weighs 10.23 kilograms and was made from two sheets of gold hammered together.",
+      "explanation_nl": "Het masker weegt 10,23 kilo en is gemaakt van twee gouden platen die aan elkaar zijn gehamerd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It is constructed of two sheets of gold that were hammered together and weighs 22.5 pounds (10.23 kg).",
+        "plezier": 4,
+        "opmerking": "Een van de bekendste voorwerpen ter wereld, gewoon naar het gewicht gevraagd. 10,23 is alleen op decimalen afgerond.",
+        "gekeurd_op": "2026-12-22"
+      }
+    },
+    {
+      "id": "toetanchamon-gouden-kist-gewicht",
+      "question_en": "How much gold is in Tutankhamun’s innermost coffin?",
+      "question_nl": "Hoeveel goud zit er in de binnenste kist van Toetanchamon?",
+      "answer": 110,
+      "unit": "kilogram",
+      "category": "geschiedenis",
+      "why_uncertain": "Een kist zo groot als een mens van massief goud: is dat tientallen, honderden of duizend kilo?",
+      "source_url": "https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "the innermost coffin, though similarly inlaid, was primarily composed of 110.4 kilograms (243 lb) of solid gold.",
+      "explanation_en": "The innermost coffin contains 110.4 kilograms of solid gold; the mummy lay inside it.",
+      "explanation_nl": "De binnenste kist bestaat uit 110,4 kilo massief goud; daarin lag de mummie.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "the innermost coffin, though similarly inlaid, was primarily composed of 110.4 kilograms (243 lb) of solid gold.",
+        "plezier": 5,
+        "opmerking": "Sterk: 110 kilo massief goud. 110,4 is alleen op de decimaal afgerond. Niet samen met het masker in één puzzel.",
+        "gekeurd_op": "2026-12-22"
+      }
+    },
+    {
+      "id": "hendrik-viii-harnas-gewicht",
+      "question_en": "How heavy was King Henry VIII’s suit of armour?",
+      "question_nl": "Hoe zwaar was het harnas van koning Hendrik VIII?",
+      "answer": 43,
+      "unit": "kilogram",
+      "category": "geschiedenis",
+      "why_uncertain": "Een harnas is van staal, maar de koning moest er nog in kunnen vechten.",
+      "source_url": "https://royalarmouries.org/objects-and-stories/stories/henry-viiis-foot-combat-armour",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "The armour weighs 42.6 kilograms (approximately 96 pounds), which is twice the weight of a normal battle armour.",
+      "explanation_en": "His 1520 armour for fighting on foot weighs 42.6 kilograms, twice as much as a normal battle armour.",
+      "explanation_nl": "Zijn harnas uit 1520 voor gevechten te voet weegt 42,6 kilo, twee keer zoveel als een gewoon harnas.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The armour weighs 42.6 kilograms (approximately 96 pounds), which is twice the weight of a normal battle armour.",
+        "plezier": 3,
+        "opmerking": "Bron klopt (42,6 kilo). Smaak: afraden.",
+        "gekeurd_op": "2026-12-22",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Hij had meer harnassen, dus ‘het harnas’ is niet duidelijk, en met uitleg wordt de vraag te lang.",
+          "op": "2026-12-22T19:28:27Z"
+        }
+      }
+    },
+    {
+      "id": "hendrik-viii-lengte",
+      "question_en": "How tall was King Henry VIII of England?",
+      "question_nl": "Hoe lang was de Engelse koning Hendrik VIII?",
+      "answer": 188,
+      "unit": "centimeter",
+      "category": "geschiedenis",
+      "why_uncertain": "Hij staat bekend als dik, maar was hij in zijn tijd ook lang?",
+      "source_url": "https://royalarmouries.org/objects-and-stories/stories/henry-viiis-foot-combat-armour",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "He was 29 years old, 188 centimetres tall (six foot, two inches) and very athletic.",
+      "explanation_en": "We know this from 1520, when he was 29 and very athletic; a suit of armour that fitted him closely has survived.",
+      "explanation_nl": "Dat weten we uit 1520, toen hij 29 was en heel sportief; een harnas dat hem precies paste is bewaard gebleven.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "He was 29 years old, 188 centimetres tall (six foot, two inches) and very athletic.",
+        "plezier": 3,
+        "opmerking": "Bron klopt, getal letterlijk gezien. Smaak: afraden.",
+        "gekeurd_op": "2026-12-22",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "188 centimeter is een gewone lengte; geen verrassing.",
+          "op": "2026-12-22T19:28:27Z"
+        }
+      }
+    },
+    {
+      "id": "marie-antoinette-huwelijk-leeftijd",
+      "question_en": "How old was Marie Antoinette when she got married?",
+      "question_nl": "Hoe oud was Marie Antoinette toen ze trouwde?",
+      "answer": 14,
+      "unit": "jaar",
+      "category": "geschiedenis",
+      "why_uncertain": "Prinsessen trouwden vroeger jong, maar hoe jong precies?",
+      "source_url": "https://en.chateauversailles.fr/discover/history/key-dates/marriage-dauphin-louis-and-marie-antoinette",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "the marriage of the Duke of Berry, Dauphin of France, aged 15, to Marie-Antoinette, Archduchess of Austria, aged 14.",
+      "explanation_en": "Her husband, the future King Louis XVI, was 15; the wedding was celebrated at Versailles in 1770.",
+      "explanation_nl": "Haar man, de latere koning Lodewijk XVI, was 15; de bruiloft werd in 1770 in Versailles gevierd.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "the marriage of the Duke of Berry, Dauphin of France, aged 15, to Marie-Antoinette, Archduchess of Austria, aged 14.",
+        "plezier": 3,
+        "opmerking": "Bron klopt, getal letterlijk gezien. Smaak: afraden.",
+        "gekeurd_op": "2026-12-22",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Weetje uit het leven van één persoon; je weet al dat prinsessen jong trouwden.",
+          "op": "2026-12-22T19:28:27Z"
+        }
+      }
+    },
+    {
+      "id": "alexander-de-grote-leeftijd",
+      "question_en": "How old was Alexander the Great when he died?",
+      "question_nl": "Hoe oud was Alexander de Grote toen hij stierf?",
+      "answer": 32,
+      "unit": "jaar",
+      "category": "geschiedenis",
+      "why_uncertain": "Hij veroverde een wereldrijk, dus je denkt aan een oudere man.",
+      "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "Alexander died in the palace of Nebuchadnezzar II, in Babylon, at age 32.",
+      "explanation_en": "He died in 323 BC in the palace of Nebuchadnezzar II in Babylon.",
+      "explanation_nl": "Hij stierf in 323 voor Christus in het paleis van Nebukadnezar II in Babylon.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Alexander died in the palace of Nebuchadnezzar II, in Babylon, at age 32.",
+        "plezier": 3,
+        "opmerking": "Bron klopt, getal letterlijk gezien. Smaak: afraden.",
+        "gekeurd_op": "2026-12-22",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Schoolboekfeit: je weet het of je weet het niet.",
+          "op": "2026-12-22T19:28:27Z"
+        }
+      }
+    },
+    {
+      "id": "elizabeth-ii-premiers",
+      "question_en": "How many British prime ministers did Queen Elizabeth II have?",
+      "question_nl": "Hoeveel Britse premiers maakte koningin Elizabeth II mee als koningin?",
+      "answer": 15,
+      "unit": "premiers",
+      "category": "geschiedenis",
+      "why_uncertain": "Ze was 70 jaar koningin; hoelang blijft een premier gemiddeld zitten?",
+      "source_url": "https://www.history.co.uk/articles/queen-elizabeth-ii-and-her-prime-ministers",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "For over 70 years Queen Elizabeth II was served by 15 British Prime ministers from all political parties.",
+      "explanation_en": "The first was Winston Churchill and the last was Liz Truss.",
+      "explanation_nl": "De eerste was Winston Churchill en de laatste was Liz Truss.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "bron_geopend": true,
+        "brongetal": "For over 70 years Queen Elizabeth II was served by 15 British Prime ministers from all political parties.",
+        "plezier": 4,
+        "opmerking": "Iedereen kent haar en je kunt redeneren met 70 jaar. Zin natuurlijker.",
+        "gekeurd_op": "2026-12-22",
+        "oud": {
+          "question_en": "How many British prime ministers served Queen Elizabeth II?",
+          "question_nl": "Hoeveel Britse premiers dienden onder koningin Elizabeth II?"
+        }
+      }
+    },
+    {
+      "id": "langste-regering-koning",
+      "question_en": "How long did King Louis XIV of France reign?",
+      "question_nl": "Hoelang was Lodewijk XIV koning van Frankrijk?",
+      "answer": 72,
+      "unit": "jaar",
+      "category": "geschiedenis",
+      "why_uncertain": "Hij werd als klein kind koning en is recordhouder; Elizabeth II haalde 70 jaar.",
+      "source_url": "https://www.guinnessworldrecords.com/world-records/longest-ever-reigns",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "He ruled for 72 years, 110 days, from 14 May 1643 to 1 September 1715.",
+      "explanation_en": "It is the longest uninterrupted reign by a monarch of a sovereign state: 72 years and 110 days.",
+      "explanation_nl": "Het is de langste onafgebroken regering van een vorst van een onafhankelijk land: 72 jaar en 110 dagen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "He ruled for 72 years, 110 days, from 14 May 1643 to 1 September 1715.",
+        "plezier": 4,
+        "opmerking": "Bekende koning en een bizar lang getal. De ‘70 jaar’ van Elizabeth II is al goedgekeurd; dit is een ander getal.",
+        "gekeurd_op": "2026-12-22"
+      }
+    },
+    {
+      "id": "amundsen-voorsprong-scott",
+      "question_en": "By how many days did Amundsen beat Scott to the South Pole?",
+      "question_nl": "Hoeveel dagen was Amundsen eerder op de Zuidpool dan Scott?",
+      "answer": 34,
+      "unit": "dagen",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "De beroemde race is bekend, maar scheelde het uren, dagen of weken?",
+      "source_url": "https://en.wikipedia.org/wiki/Comparison_of_the_Amundsen_and_Scott_expeditions",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "Priority at the South Pole: Amundsen beat Scott to the South Pole by 34 days.",
+      "explanation_en": "Amundsen arrived on 14 December 1911 and Scott on 17 January 1912.",
+      "explanation_nl": "Amundsen kwam aan op 14 december 1911 en Scott op 17 januari 1912.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Priority at the South Pole: Amundsen beat Scott to the South Pole by 34 days.",
+        "plezier": 4,
+        "opmerking": "Beroemde race, en het verschil zegt zelf iets. Getal gezien op Wikipedia, ook in de dagentabel (14 december en 17 januari).",
+        "gekeurd_op": "2026-12-22"
+      }
+    },
+    {
+      "id": "eerste-zuidpoolreis-duur",
+      "question_en": "How long did the first trip to the South Pole and back take?",
+      "question_nl": "Hoelang duurde de eerste reis naar de Zuidpool en terug?",
+      "answer": 99,
+      "unit": "dagen",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "Met honden en sleeën over het ijs: weken of een half jaar?",
+      "source_url": "https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "The journey to the pole and back had taken 99 days—10 fewer than scheduled",
+      "explanation_en": "Roald Amundsen’s team was back at its base 10 days earlier than planned.",
+      "explanation_nl": "Het team van Roald Amundsen was 10 dagen eerder terug op de basis dan gepland.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "The journey to the pole and back had taken 99 days—10 fewer than scheduled",
+        "plezier": 4,
+        "opmerking": "‘De eerste ...’, recht gevraagd, goed te schatten. Lijkt op de goedgekeurde vraag over de eerste autorit door de VS. Niet samen met Amundsen en Scott in één puzzel.",
+        "gekeurd_op": "2026-12-22"
+      }
+    },
+    {
+      "id": "eerste-mensen-diepste-punt",
+      "question_en": "How long did the first people stay at the ocean’s deepest point?",
+      "question_nl": "Hoelang bleven de eerste mensen op het diepste punt van de oceaan?",
+      "answer": 20,
+      "unit": "minuten",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "Als je zo diep bent, wil je lang rondkijken; maar kon dat wel?",
+      "source_url": "https://spectrum.ieee.org/don-walsh-describes-the-trip-to-the-bottom-of-the-mariana-trench",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "It remained that way for the entire 20 minutes that the two men stayed at the nadir of the world.",
+      "explanation_en": "Don Walsh and Jacques Piccard saw little in 1960, because their landing had stirred up the silt on the ocean floor.",
+      "explanation_nl": "Don Walsh en Jacques Piccard zagen in 1960 weinig, want hun landing had het slib op de bodem opgewoeld.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It remained that way for the entire 20 minutes that the two men stayed at the nadir of the world.",
+        "plezier": 4,
+        "opmerking": "Lijkt op de topper ‘15 minuten op de Everest-top’.",
+        "gekeurd_op": "2026-12-22"
+      }
+    },
+    {
+      "id": "endurance-wrak-diepte",
+      "question_en": "How deep is the wreck of Shackleton’s ship Endurance?",
+      "question_nl": "Hoe diep ligt het wrak van Shackletons schip Endurance?",
+      "answer": 3008,
+      "unit": "meter",
+      "category": "Ontdekkingsreizen",
+      "why_uncertain": "Het schip zonk bij Antarctica en werd pas in 2022 gevonden; ligt het dieper dan de Titanic?",
+      "source_url": "https://endurance22.org/endurance-is-found",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "Endurance was found at a depth of 3008 metres in the Weddell Sea",
+      "explanation_en": "Ice crushed the ship near Antarctica in 1915; the wreck is still upright and brilliantly preserved.",
+      "explanation_nl": "IJs verbrijzelde het schip in 1915 bij Antarctica; het wrak staat nog rechtop en is schitterend bewaard.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "Endurance was found at a depth of 3008 metres in the Weddell Sea",
+        "plezier": 3,
+        "opmerking": "Bron klopt, getal letterlijk gezien. Smaak: afraden.",
+        "gekeurd_op": "2026-12-22",
+        "claude_mening": {
+          "eens": false,
+          "oordeel": "afkeuren",
+          "tekst": "Het schip is voor veel spelers onbekend; een eerdere vraag over de Endurance keurde hij ook af.",
+          "op": "2026-12-22T19:28:27Z"
+        }
+      }
+    },
+    {
+      "id": "koningin-elizabeth-eerste-email",
+      "question_en": "In what year did Queen Elizabeth II send her first email?",
+      "question_nl": "In welk jaar stuurde koningin Elizabeth II haar eerste e-mail?",
+      "answer": 1976,
+      "unit": "jaar",
+      "category": "internet",
+      "why_uncertain": "E-mail lijkt iets van de jaren 90, maar de koningin was er heel vroeg bij.",
+      "source_url": "https://internethalloffame.org/blog/2012/12/31/how-queen-england-beat-everyone-internet",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "in the process, she became one of the first heads of state to send an e-mail.",
+      "explanation_en": "On 26 March 1976 she used the username HME2, for Her Majesty, Elizabeth II.",
+      "explanation_nl": "Op 26 maart 1976 gebruikte ze de gebruikersnaam HME2, voor Her Majesty, Elizabeth II.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "in the process, she became one of the first heads of state to send an e-mail.",
+        "plezier": 4,
+        "opmerking": "Het jaartal verrast echt: iedereen denkt aan de jaren 90. Bron noemt het haar eerste koninklijke e-mail, op 26 maart 1976.",
+        "gekeurd_op": "2026-12-22"
+      }
+    },
+    {
+      "id": "websites-wereld-juni-1993",
+      "question_en": "How many websites were there in the world in June 1993?",
+      "question_nl": "Hoeveel websites waren er in juni 1993 op de hele wereld?",
+      "answer": 130,
+      "unit": "websites",
+      "category": "internet",
+      "why_uncertain": "Het web was nog heel jong; waren het er tientallen, honderden of al duizenden?",
+      "source_url": "https://www.mit.edu/~mkgray/net/web-growth-summary.html",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "6/93 130 1.5 13,000 (3,846)",
+      "explanation_en": "By January 1996 there were already 100,000 websites.",
+      "explanation_nl": "In januari 1996 waren er al 100.000 websites.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "bron_geopend": true,
+        "brongetal": "6/93 130 1.5 13,000 (3,846)",
+        "plezier": 4,
+        "opmerking": "Iedereen kent het internet en het getal is verrassend klein. Zin korter.",
+        "gekeurd_op": "2026-12-22",
+        "oud": {
+          "question_nl": "Hoeveel websites waren er op de hele wereld in juni 1993?"
+        }
+      }
+    },
+    {
+      "id": "com-adressen-eerste-jaar",
+      "question_en": "How many .com addresses were registered in the very first year?",
+      "question_nl": "Hoeveel .com-adressen werden er in het allereerste jaar geregistreerd?",
+      "answer": 6,
+      "unit": "adressen",
+      "category": "internet",
+      "why_uncertain": "Nu wil elk bedrijf een .com-adres, maar wie had dat in 1985 al nodig?",
+      "source_url": "https://www.technologydecisions.com.au/content/it-management/article/which-company-had-the-first-dot-com-domain--602549704",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "Just six companies registered a dot-com domain during 1985, and computer manufacturer Symbolics was the first",
+      "explanation_en": "The very first was symbolics.com, registered in March 1985 by a computer maker.",
+      "explanation_nl": "De allereerste was symbolics.com, in maart 1985 geregistreerd door een computermaker.",
+      "keuring": {
+        "oordeel": "goedgekeurd_na_aanpassing",
+        "bron_geopend": true,
+        "brongetal": "Just six companies registered a dot-com domain during 1985, and computer manufacturer Symbolics was the first",
+        "plezier": 4,
+        "opmerking": "Verrassend klein getal bij iets wat iedereen kent. Jaartal 1985 uit de vraag, want dat is het antwoord op een al goedgekeurde vraag.",
+        "gekeurd_op": "2026-12-22",
+        "oud": {
+          "question_en": "How many .com addresses were registered in 1985, the first year?",
+          "question_nl": "Hoeveel .com-adressen werden er in 1985 geregistreerd, het eerste jaar?",
+          "explanation_en": "The very first was symbolics.com, registered in March by a computer maker.",
+          "explanation_nl": "De allereerste was symbolics.com, in maart geregistreerd door een computermaker."
+        }
+      }
+    },
+    {
+      "id": "eerste-cameratelefoon-fotos",
+      "question_en": "How many photos could the first camera phone store?",
+      "question_nl": "Hoeveel foto’s pasten er op de eerste telefoon met camera?",
+      "answer": 20,
+      "unit": "foto’s",
+      "category": "techniek",
+      "why_uncertain": "Nu passen er duizenden foto’s op een telefoon; in 1999 was het geheugen piepklein.",
+      "source_url": "https://digitalcameraworld.com/news/26-years-old-first-ever-camera-phone-had-a-011mp-sensor-could-only-take-20-photos",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "the ability to store a maximum of 20 photos, for around $325",
+      "explanation_en": "It was the Kyocera VP-210 from Japan, launched in May 1999.",
+      "explanation_nl": "Het was de Japanse Kyocera VP-210, die in mei 1999 uitkwam.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "the ability to store a maximum of 20 photos, for around $325",
+        "plezier": 4,
+        "opmerking": "De eerste versie van iets wat iedereen in zijn zak heeft, zoals de batterijen van de eerste digitale camera.",
+        "gekeurd_op": "2026-12-22"
+      }
+    },
+    {
+      "id": "eerste-mobiele-telefoon-prijs",
+      "question_en": "How much did the first mobile phone you could buy cost?",
+      "question_nl": "Hoeveel kostte de eerste mobiele telefoon die je kon kopen?",
+      "answer": 3995,
+      "unit": "dollar",
+      "category": "techniek",
+      "why_uncertain": "Nieuwe techniek is duur; was het de prijs van een fiets of van een auto?",
+      "source_url": "https://en.wikipedia.org/wiki/Motorola_DynaTAC",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "It was priced at US$3,995 in 1984, its commercial release year",
+      "explanation_en": "The Motorola DynaTAC went on sale in 1984 and offered 30 minutes of talk time.",
+      "explanation_nl": "De Motorola DynaTAC kwam in 1984 in de winkel; je kon er 30 minuten mee bellen.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "It was priced at US$3,995 in 1984, its commercial release year",
+        "plezier": 5,
+        "opmerking": "Rechte prijsvraag over iets wat iedereen heeft. Gewicht en laadtijd van deze telefoon keurde de eigenaar al goed. Open Culture geeft ook 3.995 dollar.",
+        "gekeurd_op": "2026-12-22"
+      }
+    },
+    {
+      "id": "bellen-new-york-londen-1927",
+      "question_en": "How much did a three-minute call from New York to London cost in 1927?",
+      "question_nl": "Hoeveel kostte drie minuten bellen van New York naar Londen in 1927?",
+      "answer": 75,
+      "unit": "dollar",
+      "category": "techniek",
+      "why_uncertain": "Bellen over de oceaan was gloednieuw en dus duur, maar hoe duur?",
+      "source_url": "https://thisdayintechhistory.com/03/07/first-transatlantic-telephone-call",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "commercial service would start less than a year later on January 7, 1927 at the cost of $75 for the first three minutes.",
+      "explanation_en": "The calls crossed the ocean by radio, because phone voltages were too low for the undersea cables.",
+      "explanation_nl": "De gesprekken gingen per radio over de oceaan, want de spanning was te laag voor de zeekabels.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "commercial service would start less than a year later on January 7, 1927 at the cost of $75 for the first three minutes.",
+        "plezier": 4,
+        "opmerking": "Iets gewoons dat ooit bizar duur was.",
+        "gekeurd_op": "2026-12-22"
+      }
+    },
+    {
+      "id": "eerste-windows-prijs",
+      "question_en": "How much did the first version of Windows cost?",
+      "question_nl": "Hoeveel kostte de eerste versie van Windows?",
+      "answer": 99,
+      "unit": "dollar",
+      "category": "techniek",
+      "why_uncertain": "Software was in de jaren 80 vaak duur, en niemand kende Windows nog.",
+      "source_url": "https://www.tomshardware.com/software/windows/windows-1-01-was-launched-40-years-ago-but-it-didnt-start-well-microsoft-began-its-graphical-os-adventures-40-years-ago",
+      "checked_on": "2026-12-22",
+      "evidence_nl": "U.S. customers could purchase Microsoft’s Windows 1.01 for $99 (~$300 in today’s money) from Wednesday, November 20, 1985.",
+      "explanation_en": "Windows 1.01 went on sale in the United States on 20 November 1985.",
+      "explanation_nl": "Windows 1.01 kwam op 20 november 1985 in de Verenigde Staten in de winkel.",
+      "keuring": {
+        "oordeel": "goedgekeurd",
+        "bron_geopend": true,
+        "brongetal": "U.S. customers could purchase Microsoft’s Windows 1.01 for $99 (~$300 in today’s money) from Wednesday, November 20, 1985.",
+        "plezier": 3,
+        "opmerking": "Bekend ding, rechte prijsvraag zoals de eerste iPhone en de eerste Mac. Getal verrast minder, dus de zwakste van de aangeraden vragen.",
+        "gekeurd_op": "2026-12-22"
+      }
+    }
+  ]
+}
