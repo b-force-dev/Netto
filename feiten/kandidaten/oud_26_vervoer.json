@@ -5,8 +5,8 @@
   "questions": [
     {
       "id": "oud-nr101",
-      "question_en": "In what year was the first steam locomotive built?",
-      "question_nl": "In welk jaar werd de eerste stoomlocomotief gebouwd?",
+      "question_en": "In what year did a steam locomotive first run on rails?",
+      "question_nl": "In welk jaar reed de eerste stoomlocomotief op rails?",
       "answer": 1804,
       "unit": "jaar",
       "category": "Vervoer",
@@ -73,10 +73,28 @@
             }
           },
           "op": "2026-12-18"
+        },
+        "aangepast_op": "2026-12-22T20:04:32Z",
+        "aanpassing": "feit precies gemaakt",
+        "claude_mening": {
+          "eens": true,
+          "oordeel": "goed",
+          "tekst": "In 1802 werd er misschien al eentje gebouwd. De eerste rit op rails was zeker in 1804, dus daar vraagt hij nu naar.",
+          "op": "2026-12-22T20:04:32Z",
+          "voor": {
+            "oordeel": "fantastisch",
+            "opmerking": "",
+            "labels": []
+          }
         }
       },
-      "explanation_nl": "Richard Trevithick bouwde de locomotief in 1804. (nl.wikipedia.org)",
-      "explanation_en": "Richard Trevithick built the locomotive in 1804. (nl.wikipedia.org)"
+      "explanation_nl": "De locomotief van Richard Trevithick reed in 1804 in Wales.",
+      "explanation_en": "Richard Trevithick’s locomotive ran in Wales in 1804.",
+      "vorige_vraag": {
+        "nl": "In welk jaar werd de eerste stoomlocomotief gebouwd?",
+        "en": "In what year was the first steam locomotive built?",
+        "herschreven_op": "2026-12-22T20:04:32Z"
+      }
     },
     {
       "id": "oud-nr1495",

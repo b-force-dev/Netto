@@ -2149,8 +2149,8 @@
     },
     {
       "id": "harry-potter-first-print-run",
-      "question_en": "How many copies of the first Harry Potter book were printed the very first time?",
-      "question_nl": "Hoeveel exemplaren van het eerste Harry Potter-boek werden er de allereerste keer gedrukt?",
+      "question_en": "How many hardback copies were in the first print run of the first Harry Potter book?",
+      "question_nl": "Hoeveel exemplaren met harde kaft telde de eerste druk van het eerste Harry Potter-boek?",
       "answer": 500,
       "unit": "exemplaren",
       "category": "Boeken",
@@ -2158,8 +2158,8 @@
       "source_url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone",
       "checked_on": "2026-12-12",
       "evidence_nl": "Wikipedia: 'Bloomsbury published Philosopher's Stone with an initial print run of 500 copies in hardback, three hundred of which were distributed to libraries.'",
-      "explanation_en": "Of the 500 hardback copies, 300 went to libraries.",
-      "explanation_nl": "Van de 500 gebonden exemplaren gingen er 300 naar bibliotheken.",
+      "explanation_en": "Of those 500, 300 went to libraries. Another 5,150 copies were printed in paperback.",
+      "explanation_nl": "Van die 500 gingen er 300 naar bibliotheken. Er werden ook 5.150 paperbacks gedrukt.",
       "keuring": {
         "oordeel": "goedgekeurd",
         "brongetal": "an initial print run of 500 copies in hardback, three hundred of which were distributed to libraries",
@@ -2182,11 +2182,11 @@
         "claude_mening": {
           "eens": true,
           "oordeel": "goed",
-          "tekst": "Duidelijker: hoeveel boeken er de allereerste keer gedrukt werden.",
-          "op": "2026-12-18T10:44:20Z",
+          "tekst": "De 500 zijn alleen de boeken met harde kaft; er kwamen ook 5.150 paperbacks (Sotheby’s). Nu klopt de vraag precies.",
+          "op": "2026-12-22T20:04:32Z",
           "voor": {
-            "oordeel": "opmerking",
-            "opmerking": "wat bedeole j hiermee",
+            "oordeel": "goed",
+            "opmerking": "",
             "labels": []
           }
         },
@@ -2197,8 +2197,8 @@
           "stap": "klaar"
         },
         "definitief": true,
-        "aangepast_op": "2026-12-18T10:44:20Z",
-        "aanpassing": "'oplage' uitgelegd",
+        "aangepast_op": "2026-12-22T20:04:32Z",
+        "aanpassing": "feit precies gemaakt",
         "model_oordeel": {
           "oordeel": "goedgekeurd",
           "plezier": 5
@@ -2233,9 +2233,9 @@
         }
       },
       "vorige_vraag": {
-        "nl": "Hoe groot was de eerste oplage van Harry Potter and the Philosopher's Stone?",
-        "en": "What was the first print run of Harry Potter and the Philosopher's Stone?",
-        "herschreven_op": "2026-12-18T10:44:20Z"
+        "nl": "Hoeveel exemplaren van het eerste Harry Potter-boek werden er de allereerste keer gedrukt?",
+        "en": "How many copies of the first Harry Potter book were printed the very first time?",
+        "herschreven_op": "2026-12-22T20:04:32Z"
       }
     },
     {
