@@ -1922,7 +1922,8 @@
   // Engelse zin ontleden; lukt dat niet, dan het Nederlandse label vertalen.
   function eenheidUit(vraag) {
     const reviewed = REBUILT_DATA.daily_review?.[vraag] || REBUILT_DATA.library_review?.[vraag] || REBUILT_DATA.connection_review?.[vraag];
-    if (reviewed?.unit) return reviewed.unit;
+    // unit is Engels; unit_nl (indien aanwezig) is de Nederlandse eenheid.
+    if (reviewed?.unit) return window.NettoI18n?.language === 'en' ? reviewed.unit : (reviewed.unit_nl || reviewed.unit);
     const nederlands = nederlandseEenheid(vraag);
     if (window.NettoI18n?.language !== 'en') return nederlands;
     const tekst = String(vraag || '');
@@ -2125,7 +2126,9 @@
   // Nieuwe begrippen krijgen automatisch dezelfde bediening en vormgeving.
   // Voeg eventueel `aliassen` toe voor andere schrijfwijzen of de Engelse naam.
   // Zie docs/begripsuitleg.md; activering per spelmodus staat los van deze lijst.
-  const vraagBegrippen = [
+  // De volledige lijst komt uit feiten/begrippen.json (data/netto_begrippen.js,
+  // gemaakt door tools/maak_puzzelbibliotheek.py); dit is de reserve.
+  const vraagBegrippen = Array.isArray(window.NETTO_BEGRIPPEN) && window.NETTO_BEGRIPPEN.length ? window.NETTO_BEGRIPPEN : [
     { term: 'Parthenon', nl: 'Een oude Griekse tempel op de Akropolis in Athene.', en: 'An ancient Greek temple on the Acropolis in Athens.' },
     { term: 'pronghorn', aliassen: ['gaffelbok'], nl: 'Een Noord-Amerikaans hoefdier dat op een antilope lijkt.', en: 'A North American hoofed animal that looks like an antelope.' }
   ];
