@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { puppyGeo, dogMaterial, makeTia, concordeGeo, boltGeo, glowTexture, makeEarth, makeHalo, makeStars, toon, cloudGeo, toyDogGeo } from './models.js';
 import * as snd from './sound.js';
+import { label } from './taal.js';
 
 export const CAP = 5000;          // zoveel dingen tekenen we echt; daarboven zeggen we het eerlijk
 const CALM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -45,7 +46,7 @@ export class Stage {
     const box = this.box ??= document.querySelector('#labels'), g = this.rect;
     while (box.children.length < list.length) box.append(document.createElement('span'));
     [...box.children].forEach((e, i) => { const l = list[i]; if (!l) { e.hidden = true; return; }
-      if (e.dataset.t !== l.t) { e.dataset.t = l.t; e.innerHTML = l.t; e.hidden = false; e._w = e.offsetWidth; e._h = e.offsetHeight; } e.className = l.c || '';
+      if (e.dataset.t !== l.t) { e.dataset.t = l.t; e.innerHTML = label(l.t); e.hidden = false; e._w = e.offsetWidth; e._h = e.offsetHeight; } e.className = l.c || '';
       T.copy(l.p).project(this.cam); const x = (T.x + 1) / 2 * this.W, y = (1 - T.y) / 2 * this.H, ax = l.side ? 0 : .5; e.hidden = l.side ? false : x < g.x - 30 || x > g.x + g.w + 30 || y < g.y - 60;
       e._x = clamp(x - e._w * ax, g.x + 2, g.x + g.w - e._w - 2); e._y = clamp(y - e._h * (l.side ? .5 : 1) - (l.side ? 0 : 5), g.y + 2, g.y + g.h - e._h); e.style.transform = `translate(${e._x}px,${e._y}px)`; });
     const hit = (t, b) => t._x < b._x + b._w + 3 && b._x < t._x + t._w + 3 && t._y < b._y + b._h && b._y < t._y + t._h;

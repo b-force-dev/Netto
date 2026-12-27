@@ -4,8 +4,9 @@ import * as THREE from 'three';
 import { makeElephant, paperGeo, cameraGeo, flyerGeo, refGeo, cloudGeo, toon } from './models.js';
 import { Glows, V, clamp, ease, back, rnd, lights, calm } from './worlds.js';
 import * as snd from './sound.js';
+import { fmt } from './taal.js';
 
-const O = new THREE.Object3D(), C = new THREE.Color(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0), TAU = Math.PI * 2, io = t => t * t * (3 - 2 * t), fmt = n => n.toLocaleString('en-US');
+const O = new THREE.Object3D(), C = new THREE.Color(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0), TAU = Math.PI * 2, io = t => t * t * (3 - 2 * t);
 const mesh = (g, m = toon()) => new THREE.Mesh(g, m), flat = (c, o = {}) => new THREE.MeshBasicMaterial({ color: c, ...o });
 const boxes = (s, n, m = flat('#fff')) => { const i = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), m, n); i.frustumCulled = false; i.count = 0; for (let k = 0; k < n; k++) i.setColorAt(k, C.set('#fff')); s.add(i); return i; };
 

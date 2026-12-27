@@ -3,8 +3,9 @@ import * as THREE from 'three';
 import { saturnGeo, flyerGeo, toyDogGeo, refGeo, cloudGeo, dogMaterial, toon } from './models.js';
 import { Glows, V, clamp, ease, back, rnd, lights, calm } from './worlds.js';
 import * as snd from './sound.js';
+import { fmt } from './taal.js';
 
-const O = new THREE.Object3D(), M = new THREE.Matrix4(), C = new THREE.Color(), io = t => t * t * (3 - 2 * t), fmt = n => n.toLocaleString('en-US');
+const O = new THREE.Object3D(), M = new THREE.Matrix4(), C = new THREE.Color(), io = t => t * t * (3 - 2 * t);
 const nice = v => { const p = 10 ** Math.floor(Math.log10(v)), q = v / p; return Math.max(1, (q >= 5 ? 5 : q >= 2 ? 2 : 1) * p); };
 // Hoogtes in meters. "you" is een volwassene van ongeveer 1,75 m.
 const REFS = [['you', 1.75, 'you'], ['bus', 4.4, 'double-decker'], ['christ', 38, 'Christ the<br>Redeemer'], ['liberty', 93, 'Statue of<br>Liberty'], ['eiffel', 330, 'Eiffel Tower'], ['burj', 828, 'Burj Khalifa'], ['everest', 8849, 'Mount Everest']];

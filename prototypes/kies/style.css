@@ -78,4 +78,5 @@ body[data-tries="6"]:not([data-phase=done]) .try span{height:23px}body[data-trie
   [data-phase=done] #board{grid-template-rows:auto auto auto 1fr}[data-phase=done] #foot{align-self:end}#say b{font-size:36px;line-height:42px}[data-phase=done] #ask p{display:block;text-align:left;font-size:15px;min-height:0;align-self:start;padding:0}[data-phase=done] .f{display:block;margin-bottom:7px}
 }
 @media (min-width:860px) and (min-height:720px){header{width:520px}#board{width:520px;padding:80px 40px 40px;gap:16px}#ask p,[data-tries="2"] #ask p,[data-tries="3"] #ask p{font-size:39px}:is([data-tries="4"],[data-tries="5"],[data-tries="6"]) #ask p{font-size:32px}.num{--s:62px;height:92px;line-height:92px}.num[data-len="3"]{--s:48px}.op{margin-top:40px}:is(.fit,.bad) .op{margin-top:30px}#past{gap:6px}.try span{height:38px}.try b{font-size:22px}#ask button{height:56px}[data-phase=done] #ask p{font-size:17px}}
+@media (min-width:860px) and (max-height:719px){:is([data-tries="0"],[data-tries="1"]):lang(nl) #ask p{font-size:30px}} /* Nederlandse vragen zijn langer */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
