@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101531">
+  <title>Netto News — Miso on location</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="news.css">
+  <script defer src="studio.js"></script>
+  <script defer src="news.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand" aria-label="Netto News"><b>NETTO</b><i>NEWS</i></div>
+      <div class="controls">
+        <button id="sound" aria-label="Sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+        </button>
+        <button id="help" aria-label="How to play">?</button>
+      </div>
+    </header>
+    <div class="studio">
+      <section id="screen" aria-label="Field camera">
+        <div id="art" aria-hidden="true"></div>
+        <div class="camera"><b id="signal"></b><span></span></div>
+        <div class="strap"><b id="part"></b><strong id="headline"></strong></div>
+        <button id="miso" aria-label="Talk to Miso the reporter"></button>
+        <div id="bubble" role="status" hidden></div>
+      </section>
+      <section class="desk">
+        <div id="intro" aria-live="polite"></div>
+        <div id="equation" role="group" aria-label="The three answers make a subtraction"></div>
+        <div id="pad" aria-label="Number pad"></div>
+        <div id="copy" aria-live="polite" hidden></div>
+        <button id="next"></button>
+      </section>
+    </div>
+  </main>
+  <dialog aria-labelledby="instructions">
+    <div class="brand"><b>NETTO</b><i>NEWS</i></div>
+    <h2 id="instructions">You’re the producer!</h2>
+    <p>Send Miso three estimates. Use the number pad or your keyboard to enter whole numbers.</p>
+    <p>The real answers fit together. Subtract the puppies from the flashes to get the aircraft. Tap any box to change your guess.</p>
+    <p>Hit <b>Go live</b> to see what really happened. Miso will take it from there.</p>
+    <form method="dialog"><button>Got it</button></form>
+  </dialog>
+</body>
+</html>
