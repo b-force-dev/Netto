@@ -32,7 +32,7 @@ const full = () => g.every(Boolean), fits = () => full() && OP[P.op].calc(g) ===
 const unit = (it, n) => n === 1 && it.one || it.u, say = h => { if ($('#say').innerHTML !== h) $('#say').innerHTML = h; };
 const known = i => tries.some(t => t[i] === T[i]); // C: een getal dat precies goed was, staat vast
 const canEdit = i => phase === 'guess' || (phase === 'match' && !known(i)) || (phase === 'choose' && i !== P.hint);
-function show(key) { const w = world(key); $('#view').dataset.world = WORLD[key].css; if (stage.world !== w) { w.reset(); w.shownFor = null; stage.show(w); } return w; }
+function show(key) { const w = world(key); $('#view').dataset.world = body.dataset.world = WORLD[key].css; if (stage.world !== w) { w.reset(); w.shownFor = null; stage.show(w); } return w; }
 const mouse = () => matchMedia('(hover:hover)').matches, focusTile = i => mouse() && tiles[i].querySelector('input')?.focus({ preventScroll: true });
 function setPhase(p) { phase = p; since = performance.now(); body.dataset.phase = p; }
 function go(text, on = true, hot = false) { const b = $('#go'); b.textContent = text; b.disabled = !on; b.className = hot ? 'hot' : ''; }
@@ -147,7 +147,7 @@ async function reveal() {
 function skip() { run++; stage.clearTimers(); const f = show('end-' + P.finale); f.reset(); f.play(T, g, k => { if (k === 'done' && phase === 'done' && stage.world === f) { stage.speed = 1; f.after?.(); } }); T.forEach((x, i) => fixed(i, x, true)); result(true); stage.speed = 14; }
 function result(quick) {
   setPhase('done'); if (!quick) stage.world.after?.(); const mine = mode === 'b' ? g.map((x, i) => i === P.hint ? first[i] : x) : g, s = pct(score(mine)), d = s - pct(score(first)), about = P.items.map((it, i) => `${fmt(T[i])} ${it.is}. ${it.fact} <a href="${it.src}" target="_blank" rel="noopener">Source</a>`);
-  tiles.forEach((c, i) => { c.classList.remove('on'); c.querySelector('.q').innerHTML = `<span>${it2(i)}</span>`; lab(i, mine[i]); c.onclick = () => { at = i; tiles.forEach((x, k) => x.classList.toggle('on', k === i)); ask(about[i]); }; }); at = 0; ask(about[0]);
+  tiles.forEach((c, i) => { c.classList.remove('on'); c.querySelector('.q').innerHTML = `<span>${it2(i)}</span>`; lab(i, mine[i]); c.onclick = () => { at = i; tiles.forEach((x, k) => x.classList.toggle('on', k === i)); facts(); }; }); const facts = () => ask(about.map((a, i) => `<span class="f${i === at ? ' on' : ''}">${a}</span>`).join('')); at = 0; tiles[0].classList.add('on'); facts();
   say(`<b>${s}</b> out of 100${d ? ` <span class="${d > 0 ? 'up' : 'down'}">${Math.abs(d)} ${d > 0 ? 'better' : 'worse'} than your first guess</span>` : ''}`); go(P === PUZZLES.at(-1) ? 'Back to puzzle 1' : 'Next puzzle', true, true); const cp = $('#copy'); cp.hidden = false; cp.textContent = 'Copy result';
   cp.onclick = async () => { const rows = (mode === 'c' ? tries : [first, mine]).map(t => t.map((x, i) => BLOCK[heat(x, T[i])]).join('')).join('\n'); try { await navigator.clipboard.writeText(`Netto #${P.id}: ${s} out of 100\n${rows}`); cp.textContent = 'Copied'; } catch (e) { cp.textContent = 'Could not copy'; } };
 }

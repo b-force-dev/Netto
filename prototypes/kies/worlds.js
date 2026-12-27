@@ -40,7 +40,7 @@ export class Stage {
     };
     requestAnimationFrame(loop);
   }
-  resize() { const b = this.r.domElement.parentElement; this.W = Math.max(50, b.clientWidth); this.H = Math.max(50, b.clientHeight); const m = Math.min(18, this.H * .05); this.rect = { x: m, y: m, w: this.W - 2 * m, h: this.H - 2 * m - 12 }; this.r.setPixelRatio(this.pr); this.r.setSize(this.W, this.H, false); this.cam.aspect = this.W / this.H; }
+  resize() { const b = this.r.domElement.parentElement; this.W = Math.max(50, b.clientWidth); this.H = Math.max(50, b.clientHeight); const m = Math.min(18, this.H * .05); const L = matchMedia('(min-width:860px)').matches ? document.querySelector('#board').offsetWidth : 0; this.rect = { x: L + m, y: m, w: this.W - L - 2 * m, h: this.H - 2 * m }; this.r.setPixelRatio(this.pr); this.r.setSize(this.W, this.H, false); this.cam.aspect = this.W / this.H; }
   names(list) { // naambordjes in gewone tekst, vastgeklemd binnen het vrije stuk scherm
     const box = this.box ??= document.querySelector('#labels'), g = this.rect;
     while (box.children.length < list.length) box.append(document.createElement('span'));
