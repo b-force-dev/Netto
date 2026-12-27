@@ -259,3 +259,31 @@ export function refGeo(k) {
   if (k === 'everest') { const L = []; for (const [x, h, r] of [[0, 1, .62], [-.42, .62, .42], [.45, .7, .45]]) L.push([put(new THREE.ConeGeometry(r, h, 7), x, h / 2, -.1), '#6f7a99'], [put(new THREE.ConeGeometry(r * .42, h * .42, 7), x, h * .795, -.1, 1.02, 1.02, 1.02), '#ffffff']); return merge(L); }
   if (k === 'court') { const L = [[box(1, .004, .4615, .5, .002), '#2f7fd0']], l = (w, d, x, z) => L.push([box(w, .002, d, x, .006, z), '#ffffff']); for (const z of [-.23, .23, -.173, .173]) l(1, .006, .5, z); for (const x of [.003, .997, .231, .769]) l(.006, x > .1 && x < .9 ? .346 : .46, x, 0); l(.538, .006, .5, 0); L.push([box(.006, .042, .5, .5, .021), '#e9eefc']); return merge(L); }
 }
+
+/* ---------- olifant: losse poten, oren en slurf zodat hij kan lopen (ongeveer 1,7 hoog, neus naar +z) ---------- */
+export function makeElephant() {
+  const sp = (r, x, y, z, sx = 1, sy = 1, sz = 1) => put(new THREE.SphereGeometry(r, 22, 16), x, y, z, sx, sy, sz), G = '#93a5d6', D = '#7487bd', P = '#ffb3c4', I = '#1c1b33', mat = toon(), g = new THREE.Group(), add = (list, x = 0, y = 0, z = 0, to = g) => { const m = new THREE.Mesh(merge(list), mat); m.position.set(x, y, z); to.add(m); return m; };
+  add([[sp(.62, 0, .98, -.12, .92, .9, 1.12), G], [put(new THREE.CapsuleGeometry(.03, .34, 3, 8), 0, .92, -.86, 1, 1, 1, .3), D], [sp(.055, 0, .72, -.93), I]]);
+  const legs = [[-.3, .3], [.3, .3], [-.3, -.5], [.3, -.5]].map(([x, z]) => add([[put(new THREE.CylinderGeometry(.17, .2, .56, 16), 0, -.28, 0), D], [put(new THREE.CylinderGeometry(.205, .205, .05, 16), 0, -.55, .02), '#dfe6ff']], x, .58, z));
+  const head = add([[sp(.42, 0, 0, .1, .95, .98, .9), G], [sp(.05, -.2, .1, .44), I], [sp(.05, .2, .1, .44), I], [sp(.017, -.185, .12, .485), '#fff'], [sp(.017, .215, .12, .485), '#fff'],
+    [put(new THREE.ConeGeometry(.045, .26, 10), -.19, -.27, .44, 1, 1, 1, 2.3), '#fff6df'], [put(new THREE.ConeGeometry(.045, .26, 10), .19, -.27, .44, 1, 1, 1, 2.3), '#fff6df'], [sp(.1, -.24, -.08, .4, 1, .7, .4), P], [sp(.1, .24, -.08, .4, 1, .7, .4), P]], 0, 1.32, .52);
+  const ears = [-1, 1].map(s => add([[sp(.36, s * .3, -.03, 0, .95, 1.08, .16), G], [sp(.27, s * .3, -.04, .035, .95, 1.08, .14), P]], s * .27, .06, 0, head));
+  const seg = []; for (let i = 0, up = head, y = -.1, z = .42; i < 6; i++) { const r = .135 - i * .013, m = add([[sp(r, 0, 0, 0, 1, 1.05, 1), i % 2 ? G : '#879acd']], 0, y, z, up); seg.push(m); up = m; y = -.13; z = .035; }
+  // t = stappen, up = slurf omhoog (0..1)
+  const pose = (t, walk = 1, up = 0, now = 0) => { legs.forEach((l, i) => { l.rotation.x = Math.sin(t * Math.PI + (i === 0 || i === 3 ? 0 : Math.PI)) * .5 * walk; }); ears.forEach((e, i) => { e.rotation.y = (i ? 1 : -1) * (-.25 - Math.abs(Math.sin(now * 2.2)) * .35 - up * .3); });
+    head.rotation.set(-up * .35 + Math.sin(t * Math.PI * 2) * .05 * walk, 0, Math.sin(t * Math.PI) * .06 * walk); seg.forEach((m, i) => { m.rotation.x = i ? -.12 - up * .42 : -up * .9; m.rotation.z = Math.sin(now * 1.7 - i * .5) * .1 * (1 - up); }); g.children[0].position.y = Math.abs(Math.sin(t * Math.PI)) * .04 * walk; };
+  pose(0, 0); return { g, pose };
+}
+
+/* ---------- papieren vliegtuigje: neus naar +z, 2 lang ---------- */
+export function paperGeo() {
+  const N = [0, 0, 1.1], A = [-.72, .14, -.9], B = [.72, .14, -.9], a = [-.07, .06, -.9], b = [.07, .06, -.9], K = [0, -.32, -.85], tri = (p, c) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p.flat(), 3)); g.computeVertexNormals(); return [g, c]; };
+  return merge([tri([N, a, A], '#ffffff'), tri([N, B, b], '#ffffff'), tri([N, K, a], '#b9cdf5'), tri([N, b, K], '#d3e0fb'), tri([[-.02, .075, .9], [-.36, .115, -.89], [-.33, .118, -.89]], '#9db8ee'), tri([[.02, .075, .9], [.33, .118, -.89], [.36, .115, -.89]], '#9db8ee')]);
+}
+
+/* ---------- camera op een statief, hoogte ongeveer 1,6 ---------- */
+export function cameraGeo() {
+  const L = [[put(new THREE.BoxGeometry(.42, .46, .7), 0, 1.35, 0), '#2b2350'], [put(new THREE.CylinderGeometry(.17, .2, .3, 18), 0, 1.36, .48, 1, 1, 1, Math.PI / 2), '#17132e'], [put(new THREE.CylinderGeometry(.12, .12, .02, 18), 0, 1.36, .64, 1, 1, 1, Math.PI / 2), '#8fd6ff'], [put(new THREE.SphereGeometry(.05, 10, 8), .12, 1.63, .22), '#ff4a3d'], [put(new THREE.BoxGeometry(.05, .26, .34), -.24, 1.38, -.12), '#ffd84d']];
+  for (let i = 0; i < 3; i++) { const a = i * 2.094 + .5; L.push([put(new THREE.CylinderGeometry(.035, .035, 1.2, 8), Math.sin(a) * .24, .56, Math.cos(a) * .24, 1, 1, 1, Math.cos(a) * -.42, 0, Math.sin(a) * .42), '#5b4e8f']); }
+  return merge(L);
+}

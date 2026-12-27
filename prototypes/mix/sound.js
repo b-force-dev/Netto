@@ -34,4 +34,7 @@ export const pop = () => { if (ok('pop', .05)) tone('sine', 380, 190, .07, .16);
 export const near = p => { if (ok('near', .035)) tone('triangle', 220 * 2 ** (p * 2), 226 * 2 ** (p * 2), .06, .13); };   // hoger naarmate de som bijna klopt
 export const clunk = () => { if (!ok('clunk', .1)) return; tone('sine', 170, 46, .32, .8); hiss('bandpass', 900, 500, 1, .004, .18, .5); [523, 784, 1047].forEach((f, i) => tone('triangle', f, f, .5, .16, .05 + i * .07)); };
 export const roar = () => { if (ok('roar', 1)) { hiss('lowpass', 160, 900, .6, 1.1, 3, 1); tone('sawtooth', 44, 66, 3.6, .18); } };
+export const tock = i => { if (ok('tock', .05)) { tone('square', i % 2 ? 1150 : 1500, 700, .025, .07); hiss('bandpass', 2600, 1800, 3, .001, .03, .2); } };   // een seconde
+export const stomp = () => { if (ok('stomp', .08)) tone('sine', 105, 42, .13, .34); };
+export const trumpet = () => { if (ok('trumpet', .4)) { tone('sawtooth', 320, 760, .28, .1); tone('sawtooth', 700, 520, .5, .1, .24); tone('square', 352, 262, .5, .035, .24); } };
 export const flap = p => { if (ok('flap', .06)) { tone('square', 95 + p * 90, 100 + p * 90, .05, .07); hiss('bandpass', 700, 500, 1, .01, .06, .16); } };
