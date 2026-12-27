@@ -173,20 +173,20 @@ export function glowTexture() {
 }
 
 /* ---------- aarde ---------- */
-export function makeEarth(R) {
+export function makeEarth(R, { sea = '#1b2bc4', coast = '#3a50ee', land = '#7f98ff', clouds = 30 } = {}) {
   const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const x = c.getContext('2d');
-  x.fillStyle = '#1b2bc4'; x.fillRect(0, 0, 2048, 1024);
+  x.fillStyle = sea; x.fillRect(0, 0, 2048, 1024);
   x.lineJoin = 'round'; x.beginPath();
   for (const ring of LAND.split('|')) {
     const v = ring.split(' ').map(Number); let a = 0, b = 0;
     for (let i = 0; i < v.length; i += 2) { a += v[i]; b += v[i + 1]; const px = (a / 4 + 180) / 360 * 2048, py = (90 - b / 4) / 180 * 1024; i ? x.lineTo(px, py) : x.moveTo(px, py); }
     x.closePath();
   }
-  x.strokeStyle = '#3a50ee'; x.lineWidth = 16; x.stroke(); x.fillStyle = '#7f98ff'; x.fill();
+  x.strokeStyle = coast; x.lineWidth = 16; x.stroke(); x.fillStyle = land; x.fill();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   const group = new THREE.Group();
   group.add(new THREE.Mesh(new THREE.SphereGeometry(R, 72, 48), new THREE.MeshToonMaterial({ map: t, gradientMap: steps })));
-  const puffs = [], N = 30, one = new THREE.IcosahedronGeometry(.2, 2);
+  const puffs = [], N = clouds, one = new THREE.IcosahedronGeometry(.2, 2);
   for (let i = 0; i < N; i++) {
     const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996 + .6;
     const o = new THREE.Object3D(); o.position.set(Math.cos(a) * r, y * .85, Math.sin(a) * r).setLength(R + .16); o.lookAt(0, 0, 0); o.updateMatrix();

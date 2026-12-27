@@ -29,7 +29,7 @@ export function home() {
         </a>
       </div>
       <div class="space" aria-hidden="true">
-        <div class="twinkles">${Array.from({ length: 10 }, () => '<i></i>').join('')}</div>
+        <div class="twinkles">${Array.from({ length: 6 }, () => '<i></i>').join('')}</div>
         <canvas id="planet"></canvas>
         <div class="flat-globe">${icon('globe')}<b>+</b><b>×</b><b>=</b></div>
       </div>

@@ -58,7 +58,7 @@ body[data-page=home] #content { padding-bottom:0 }
 
 .feature {
   display:grid; grid-template-columns:46% 54%; align-items:center; min-height:340px;
-  height:clamp(340px,calc(100svh - 316px),574px); position:relative;
+  height:clamp(340px,calc(100svh - clamp(72px,10.5vh,98px) - 242px),574px); position:relative;
 }
 .feature .copy { z-index:1; position:relative; width:max-content }
 .feature .day-link {
@@ -95,10 +95,6 @@ body[data-page=home] #content { padding-bottom:0 }
 .twinkles i:nth-child(4) { top:63%; left:91%; width:18px; height:15px; background:#a5c1ff }
 .twinkles i:nth-child(5) { top:92%; left:62%; width:12px; height:12px }
 .twinkles i:nth-child(6) { top:72%; left:7%; width:9px; height:9px }
-.twinkles i:nth-child(7) { top:82%; left:28%; width:19px; height:19px; background:#93adff }
-.twinkles i:nth-child(8) { top:30%; left:94%; width:8px; height:8px }
-.twinkles i:nth-child(9) { top:85%; left:81%; width:8px; height:8px }
-.twinkles i:nth-child(10) { top:5%; left:33%; width:8px; height:8px }
 .modes { margin-top:14px }
 .modes h2 { margin-bottom:14px; font:700 18px/1.25 var(--text); letter-spacing:-.02em }
 .choices { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px }
