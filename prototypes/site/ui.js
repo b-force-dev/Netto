@@ -39,7 +39,6 @@ const paths = {
   search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
   shuffle: '<path d="M3 6h2c5.5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2.4 0 4-2.3 5-4m4-5c1.2-2 2.2-3 4-3h3m-3-3 3 3-3 3"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  sound: '<path d="M3 9v6h4l6 5V4L7 9zM16.5 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
   motion: '<path d="M3 7h8m-9 5h6m-5 5h8M14 5l7 7-7 7"/>',
   globe: '<circle cx="12" cy="12" r="9.5"/><path d="M3 12h18M12 2.5a15 15 0 0 1 0 19 15 15 0 0 1 0-19Z"/>',
   cube: '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/>',

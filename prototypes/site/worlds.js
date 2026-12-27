@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { puppyGeo, dogMaterial, makeTia, concordeGeo, boltGeo, glowTexture, makeEarth, makeHalo, makeStars, toon, cloudGeo, toyDogGeo } from './models.js';
-import * as snd from './sound.js';
 import { label } from './taal.js';
 
 export const CAP = 5000;          // zoveel dingen tekenen we echt; daarboven zeggen we het eerlijk
@@ -118,8 +117,8 @@ export class EarthWorld {
   }
   spot(i) { return this.dir((i * .7548777 + .37) % 1, (i * .5698403 + .2) % 1, 1.2); } // vaste plek per nummer
   freeze() { const n = this.rate || this.stuck.length; this.reset(); this.frozen = true; this.ghost.n = Math.min(n, 1200); this.gsize = clamp(1.6 * n ** -.27, .2, .62); }
-  add(i) { this.stuck.push(this.strike(this.spot(i), .62, 1e9, this.now)); snd.zap(rnd(i)); if (i % 6 === 0) snd.thunder(.45); }
-  poof() { if (this.ghost.n > this.stuck.length) snd.poof(); this.ghost.n = 0; }
+  add(i) { this.stuck.push(this.strike(this.spot(i), .62, 1e9, this.now)); }
+  poof() { this.ghost.n = 0; }
   update(now, dt, cam) {
     this.now = now; if (!this.frozen && !calm()) this.earth.rotation.y += dt * .035;
     const n = this.rate;
@@ -127,7 +126,6 @@ export class EarthWorld {
       this.acc += n * dt; const size = clamp(1.25 * n ** -.19, .24, 1.25), life = n > 900 ? .32 : n > 6 ? .42 : .8;
       let k = Math.floor(this.acc); this.acc -= k; this.total += k; k = Math.min(k, 260);
       for (let i = 0; i < k; i++) this.list.push(this.strike(this.dir(Math.random(), Math.random()), size, life, now - Math.random() * Math.min(dt, .03), clamp(7 / n ** .55, .05, 1)));
-      if (k) { snd.zap(Math.random()); if (n < 8 || Math.random() < .12) snd.thunder(n < 8 ? .8 : .5); }
     }
     this.list = this.list.filter(b => now - b.born < b.life);
     let j = 0, gj = 0; const gg = []; for (let i = this.stuck.length; i < this.ghost.n; i++) gg.push({ dir: this.spot(i), size: this.gsize, tilt: (rnd(i * 3.3) - .5) * .7, ghost: 1 });
@@ -210,10 +208,10 @@ export class PuppyWorld {
     this.shock = 0;
   }
   reset() { this.guess.clear(); this.real.clear(); this.ghost.clear(); this.mode = 'guess'; this.gone = false; }
-  set(n) { const o = this.guess.n; this.guess.set(n, clamp(n / 60, .15, 1.2)); if (n > o) { const k = Math.min(n - o, 9); for (let i = 0; i < k; i++) setTimeout(() => snd.squeak(), 330 + i * 70); } else if (n < o) snd.poof(); }
+  set(n) { this.guess.set(n, clamp(n / 60, .15, 1.2)); }
   freeze() { const n = this.guess.n; this.guess.set(0, .3); this.ghost.set(n, 0); this.mode = 'real'; }
-  add(i) { this.real.set(i + 1); if (i < this.ghost.n) { this.ghost.died[i] = this.now + .5; this.ghost.done[i] = 0; } snd.squeak(rnd(i)); this.bump = this.now; }
-  poof() { if (this.ghost.max > this.real.n) snd.poof(); for (let i = 0; i < this.ghost.max; i++) if (this.ghost.done[i] !== 2 && this.ghost.died[i] < 0) { this.ghost.died[i] = this.now + rnd(i) * .7; this.ghost.done[i] = 0; } this.ghost.n = 0; this.gone = true; }
+  add(i) { this.real.set(i + 1); if (i < this.ghost.n) { this.ghost.died[i] = this.now + .5; this.ghost.done[i] = 0; } this.bump = this.now; }
+  poof() { for (let i = 0; i < this.ghost.max; i++) if (this.ghost.done[i] !== 2 && this.ghost.died[i] < 0) { this.ghost.died[i] = this.now + rnd(i) * .7; this.ghost.done[i] = 0; } this.ghost.n = 0; this.gone = true; }
   update(now, dt, cam) {
     this.now = now; this.lively.value = calm() ? 0 : 1; for (const c of [this.guess, this.real, this.ghost]) c.update(now);
     const n = this.mode === 'real' ? this.real.n : this.guess.n, w = clamp(Math.log10(n + 1) / 2.2); this.shock += (w - this.shock) * .06;
@@ -259,9 +257,9 @@ export class JetWorld {
     this.cl = Array.from({ length: 90 }, (_, i) => ({ x: (rnd(i) - .5) * 150, z: rnd(i + 500) * 200, s: 1.2 + rnd(i + 900) * 1.9 })); this.warm = 0;
   }
   reset() { this.guess.clear(); this.real.clear(); this.ghost.clear(); this.mode = 'guess'; this.gone = false; }
-  set(n) { const o = this.guess.n; this.guess.set(n, clamp(n / 40, .1, 1.3)); if (n > o) snd.whoosh(1); else if (n < o) snd.poof(); }
+  set(n) { this.guess.set(n, clamp(n / 40, .1, 1.3)); }
   freeze() { const n = this.guess.n; this.guess.set(0, .3); this.ghost.set(n, 0); this.mode = 'real'; }
-  add(i) { this.real.set(i + 1); if (i < this.ghost.n) { this.ghost.died[i] = this.now + .55; this.ghost.done[i] = 0; } snd.whoosh(.8); }
+  add(i) { this.real.set(i + 1); if (i < this.ghost.n) { this.ghost.died[i] = this.now + .55; this.ghost.done[i] = 0; } }
   poof() { PuppyWorld.prototype.poof.call(this); }
   update(now, dt, cam) {
     this.now = now; for (const c of [this.guess, this.real, this.ghost]) c.update(now);

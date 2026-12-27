@@ -33,7 +33,6 @@ function keys() {
   return [...memory.keys()];
 }
 export const settings = () => ({
-  sound: true,
   motion: !matchMedia('(prefers-reduced-motion: reduce)').matches,
   worlds: true,
   ...read('options', {}),

@@ -3,7 +3,6 @@
 import * as THREE from 'three';
 import { makeElephant, paperGeo, cameraGeo, flyerGeo, refGeo, cloudGeo, toon } from './models.js';
 import { Glows, V, clamp, ease, back, rnd, lights, calm } from './worlds.js';
-import * as snd from './sound.js';
 import { fmt } from './taal.js';
 
 const O = new THREE.Object3D(), C = new THREE.Color(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0), TAU = Math.PI * 2, io = t => t * t * (3 - 2 * t);
@@ -11,11 +10,11 @@ const mesh = (g, m = toon()) => new THREE.Mesh(g, m), flat = (c, o = {}) => new 
 const boxes = (s, n, m = flat('#fff')) => { const i = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), m, n); i.frustumCulled = false; i.count = 0; for (let k = 0; k < n; k++) i.setColorAt(k, C.set('#fff')); s.add(i); return i; };
 
 /* ---------- wie beleeft de tijd? ----------
-   g = groep (neus naar +z), h = zweefhoogte, w = breedte op een balk, pose(t, bezig, nu), tick(i) en end() maken geluid, prop = wat er midden op de klok staat */
+   g = groep (neus naar +z), h = zweefhoogte, w = breedte op een balk, pose(t, bezig, nu), prop = wat er midden op de klok staat */
 export const ACTORS = {
-  elephant: () => { const e = makeElephant(); return { g: e.g, h: 0, w: 1.9, colors: ['#ffc83d', '#ffb01f'], pose: (t, on, now, joy = 0) => e.pose(t * 2, on, joy, now), tick: () => snd.stomp(), end: () => snd.trumpet(), prop: () => { const m = mesh(cameraGeo()); m.scale.setScalar(.95); return m; } }; },
-  flyer: () => { const g = new THREE.Group(), m = mesh(flyerGeo(false)); m.scale.setScalar(.2); g.add(m); return { g, h: 1, w: 2.5, colors: ['#ff7d5c', '#f2603d'], pose: (t, on, now) => { m.rotation.set(on * -.05, 0, on * Math.sin(now * 2.3) * .1); m.position.y = on * Math.sin(now * 3.1) * .07; }, tick: i => snd.flap(rnd(i)), end: () => snd.stomp() }; },
-  paper: () => { const g = new THREE.Group(), m = mesh(paperGeo(), toon({ side: THREE.DoubleSide })); m.scale.setScalar(.95); m.position.y = .3; g.add(m); return { g, h: 1.7, w: 2, colors: ['#9fd0ff', '#7dbbfb'], pose: (t, on, now) => { m.rotation.set(on * Math.sin(now * 1.3) * .16, 0, on * (Math.sin(now * .9) * .22 - .12)); m.position.y = .3 + on * Math.sin(now * 1.3 + 1.2) * .22; }, tick: () => {}, end: () => snd.pop(), prop: () => { const m = mesh(refGeo('you')); m.scale.setScalar(1.9); return m; } }; },
+  elephant: () => { const e = makeElephant(); return { g: e.g, h: 0, w: 1.9, colors: ['#ffc83d', '#ffb01f'], pose: (t, on, now, joy = 0) => e.pose(t * 2, on, joy, now), prop: () => { const m = mesh(cameraGeo()); m.scale.setScalar(.95); return m; } }; },
+  flyer: () => { const g = new THREE.Group(), m = mesh(flyerGeo(false)); m.scale.setScalar(.2); g.add(m); return { g, h: 1, w: 2.5, colors: ['#ff7d5c', '#f2603d'], pose: (t, on, now) => { m.rotation.set(on * -.05, 0, on * Math.sin(now * 2.3) * .1); m.position.y = on * Math.sin(now * 3.1) * .07; } }; },
+  paper: () => { const g = new THREE.Group(), m = mesh(paperGeo(), toon({ side: THREE.DoubleSide })); m.scale.setScalar(.95); m.position.y = .3; g.add(m); return { g, h: 1.7, w: 2, colors: ['#9fd0ff', '#7dbbfb'], pose: (t, on, now) => { m.rotation.set(on * Math.sin(now * 1.3) * .16, 0, on * (Math.sin(now * .9) * .22 - .12)); m.position.y = .3 + on * Math.sin(now * 1.3 + 1.2) * .22; }, prop: () => { const m = mesh(refGeo('you')); m.scale.setScalar(1.9); return m; } }; },
 };
 
 /* ---------- vragen: een reuzenstopwatch ----------
@@ -32,19 +31,19 @@ export class DialWorld {
     this.tiles = boxes(s, CAPN); this.act = ACTORS[kind](); this.act.g.scale.setScalar(1.22); s.add(this.act.g); this.prop = this.act.prop?.(); if (this.prop) s.add(this.prop);
     this.hand = mesh(new THREE.BoxGeometry(.07, .05, 1).translate(0, 0, .5), flat('#ff5a4a')); s.add(this.hand); this.shadow = mesh(new THREE.CircleGeometry(.55, 24).rotateX(-Math.PI / 2), flat('#000', { transparent: true, opacity: .2, depthWrite: false })); s.add(this.shadow); this.glow = new Glows(s, 40); this.reset();
   }
-  reset() { this.n = 0; this.r = null; this.gh = 0; this.el = 0; this.last = 0; this.ended = null; this.loops = 0; this.lit = -1; this.shown = 0; }
-  set(n) { if (this.el >= n || this.ended !== null) { this.el = 0; this.last = 0; this.ended = null; } if (n > this.n) snd.tick(clamp(n / 60)); else if (n < this.n) snd.pop(); this.n = n; this.loops = 0; this.lit = -1; }
-  freeze() { this.gh = this.n; this.n = 0; this.r = 0; this.el = 0; this.last = 0; this.ended = null; this.lit = -1; }
+  reset() { this.n = 0; this.r = null; this.gh = 0; this.el = 0; this.ended = null; this.lit = -1; this.shown = 0; }
+  set(n) { if (this.el >= n || this.ended !== null) { this.el = 0; this.ended = null; } this.n = n; this.lit = -1; }
+  freeze() { this.gh = this.n; this.n = 0; this.r = 0; this.el = 0; this.ended = null; this.lit = -1; }
   add(i) { this.r = i + 1; }
-  poof() { this.gh = 0; this.lit = -1; snd.poof(); }
+  poof() { this.gh = 0; this.lit = -1; }
   y(i) { return .12 + Math.max(0, i / this.lap - .3) * (this.pitch || 1.75); }
   at(i, r, out) { const a = i / this.lap * TAU; return out.set(Math.sin(a) * r, this.y(i), -Math.cos(a) * r); }
   update(now, dt, cam) {
     this.now = now; const real = this.r !== null, goal = real ? this.r : this.n, act = this.act;
     if (calm()) this.el = goal; else if (real) this.el += (this.r - this.el) * (1 - Math.exp(-dt * 12)); else if (goal && this.ended === null) this.el = Math.min(goal, this.el + dt * this.rate);
-    if (!real && goal && this.el >= goal && this.ended === null) { this.ended = now; if (!this.loops) act.end(); this.glow.add(this.at(goal, R, V()).add(V(0, .8, 0)), 3, .6, '#fff0b0', .6); }
-    if (this.ended !== null && !calm() && now - this.ended > 2.6) { this.ended = null; this.el = 0; this.last = 0; this.loops++; this.lit = -1; }
-    const whole = Math.floor(this.el + (real ? .35 : .001)); if (whole > this.last) { this.last = whole; if (!this.loops) { snd.tock(whole); act.tick(whole); } } else if (whole < this.last) this.last = whole;
+    if (!real && goal && this.el >= goal && this.ended === null) { this.ended = now; this.glow.add(this.at(goal, R, V()).add(V(0, .8, 0)), 3, .6, '#fff0b0', .6); }
+    if (this.ended !== null && !calm() && now - this.ended > 2.6) { this.ended = null; this.el = 0; this.lit = -1; }
+    const whole = Math.floor(this.el + (real ? .35 : .001));
     // tegels: gehad = fel, nog te gaan = licht, gok van de speler bij de onthulling = donker
     const N = Math.min(CAPN, Math.max(goal, this.gh)), key = `${N}/${whole}/${this.gh}`, laps = N / this.lap, pitch = 1.75 * Math.min(1, Math.sqrt(5 / Math.max(laps, .1))); if (pitch !== this.pitch) { this.pitch = pitch; this.shown = 0; } if (this.lit !== key) { const w = TAU / this.lap * R; for (let i = 0; i < N; i++) { if (i >= this.shown || this.shownKey !== this.lap) { const a = (i + .5) / this.lap * TAU; this.at(i + .5, R, O.position); O.rotation.set(0, -a, 0); O.scale.set(w * .84, .12, .78); O.updateMatrix(); this.tiles.setMatrixAt(i, O.matrix); }
         this.tiles.setColorAt(i, C.set(i < whole ? act.colors[Math.floor(i / 5) % 2] : real ? '#6d5fa8' : '#d8cdf2')); } this.shown = Math.max(this.shown, N); this.shownKey = this.lap; this.tiles.count = N; this.tiles.instanceMatrix.needsUpdate = this.tiles.instanceColor.needsUpdate = true; this.lit = key; }
@@ -67,7 +66,7 @@ export class LaneWorld {
     this.miss = mesh(new THREE.BoxGeometry(1, 1, 1), flat('#ffd84d', { transparent: true, opacity: .9, depthWrite: false })); this.post = [0, 1].map(() => mesh(new THREE.BoxGeometry(1, 1, 1), flat('#fff'))); this.head = mesh(new THREE.BoxGeometry(.05, 1, .05), flat('#ffffff', { transparent: true, opacity: .55 })); s.add(this.miss, ...this.post, this.head); this.glow = new Glows(s, 20); this.pulse = -9; this.v = [0, 0, 0]; this.cl = clouds(s, 9);
   }
   reset() { this.v = [0, 0, 0]; this.cur = null; this.ok = false; }
-  set([a, b, c]) { const o = this.v; if (b > o[1] || c > o[2]) snd.tock(b + c); else if (b < o[1] || c < o[2]) snd.pop(); this.v = [a, b, c]; this.ok = a + b === c; }
+  set([a, b, c]) { this.v = [a, b, c]; this.ok = a + b === c; }
   click() { this.pulse = this.now; }
   update(now, dt, cam) {
     const R = this.stage.rect; W = R.w > R.h * 2.4 ? 20 : 9.2; X0 = -W / 2; this.now = now; const [a, b, c] = this.v; if (!a) return; const k = calm() ? 1 : 1 - Math.exp(-dt * 14); this.cur ??= { a, b, c, s: W / Math.max(a + b, c) }; const q = this.cur; q.a = a; q.b += (b - q.b) * k; q.c += (c - q.c) * k; q.s = W / Math.max(q.a + q.b, q.c); const s = q.s, H = this.H = clamp(this.stage.rect.h / this.stage.rect.w * 10.6 - 5.4, 2.9, 4.6); this.labels = [];
@@ -110,10 +109,10 @@ export class RelayFinale {
   alt(t) { const c = this.p.c, H = this.H || 5, w = c * .055; let k = 1; for (const d of this.dips) k = Math.min(k, 1 - .84 * Math.exp(-(((t - d) / w) ** 2))); return H * k * io(clamp((c - t) / (c * .13))) + Math.sin(t / c * 38) * .18 * clamp((c - t) / c * 5); }
   update(now, dt, cam) {
     this.now = now; if (!this.p) return; const { a, b, c } = this.p, U = this.U, [A, B, D] = this.acts; this.t0 ??= now + 1.1; const t = calm() ? c : clamp((now - this.t0) * this.speed, 0, c), over = t >= c; this.H = clamp(this.stage.rect.h / this.stage.rect.w * 8.6 - 5.2, 3.2, 6.4); this.labels = [];
-    if (!this.k0 && now > this.t0 - 1) { this.k0 = 1; this.on('a', a); if (!calm()) snd.whoosh(1); }
-    const n = Math.floor(t + 1e-6); if (n > this.nc) { this.nc = n; snd.tock(n); (n <= a ? A : B).tick(n); this.on('c', n); if (n > a) { this.nb = n - a; this.on('b', n - a); } }
-    if (!this.passed && t >= a) { this.passed = 1; this.passAt = now; this.on('lift'); A.end(); this.glow.add(V(a * U, 1.4, 1), 4, .6, '#fff0b0', .8); }
-    const x = t * U, xa = a * U, xe = c * U, walkA = Math.min(x, xa); if (over && this.done === null) { this.done = now; this.on('done'); snd.clunk(); this.shake = .12; this.glow.add(V(xe, .8, 1.5), 7, .8, '#fff0b0', .7); }
+    if (!this.k0 && now > this.t0 - 1) { this.k0 = 1; this.on('a', a); }
+    const n = Math.floor(t + 1e-6); if (n > this.nc) { this.nc = n; this.on('c', n); if (n > a) { this.nb = n - a; this.on('b', n - a); } }
+    if (!this.passed && t >= a) { this.passed = 1; this.passAt = now; this.on('lift'); this.glow.add(V(a * U, 1.4, 1), 4, .6, '#fff0b0', .8); }
+    const x = t * U, xa = a * U, xe = c * U, walkA = Math.min(x, xa); if (over && this.done === null) { this.done = now; this.on('done'); this.shake = .12; this.glow.add(V(xe, .8, 1.5), 7, .8, '#fff0b0', .7); }
     // a loopt zijn stuk en geeft het stokje door; na de landing komt hij erbij staan
     if (this.done !== null) this.trot = calm() ? 1 : Math.min(1, this.trot + dt / 1.7); const tr = this.trot, home = xe - 4.6, ax = tr ? Math.max(home - 7 * (1 - ease(tr)), walkA) : walkA, joy = over && tr >= 1 ? 1 : clamp(1 - Math.abs(now - (this.passAt ?? -9) - .35) / .5);
     A.g.position.set(ax, .06, .9); A.g.rotation.y = tr >= 1 ? .75 : Math.PI / 2 - .12; A.g.scale.setScalar(1.12); A.pose(calm() ? 0 : tr && tr < 1 ? now * 2.4 : t * .8, calm() ? 0 : (t > 0 && t < a) || (tr && tr < 1) ? 1 : 0, now, joy);

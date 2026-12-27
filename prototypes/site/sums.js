@@ -2,7 +2,6 @@
 import * as THREE from 'three';
 import { puppyGeo, toyDogGeo, dogMaterial, concordeGeo, boltGeo, cloudGeo, makeEarth, makeHalo, makeStars, toon } from './models.js';
 import { Glows, V, clamp, ease, back, rnd, lights, calm, COATS } from './worlds.js';
-import * as snd from './sound.js';
 
 const UP = V(0, 1, 0), O = new THREE.Object3D(), M = new THREE.Matrix4(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 const X = V(), Y = V(), Z = V(), T = V(), T2 = V(), C = new THREE.Color(), S1 = V(), io = t => t * t * (3 - 2 * t);
@@ -11,10 +10,10 @@ const coat = i => COATS[Math.floor(rnd(i * 1.3) * COATS.length)];
 
 // Dingen die je kunt tellen. Een nieuwe puzzel voegt hier hooguit een vorm toe.
 export const THINGS = {
-  bolt: { geo: boltGeo, mat: () => new THREE.MeshBasicMaterial({ vertexColors: true }), tint: () => '#ffffff', voice: () => snd.zap(Math.random()) },
-  puppy: { geo: () => puppyGeo(false), mat: t => dogMaterial(t, { value: calm() ? 0 : .8 }), tint: coat, voice: () => snd.squeak(), size: .98, lift: 0 },
-  toydog: { geo: () => toyDogGeo(false), mat: t => dogMaterial(t, { value: calm() ? 0 : .8 }), tint: coat, voice: () => snd.squeak(), size: .98, lift: 0 },
-  jet: { geo: () => concordeGeo(false), mat: () => toon(), tint: () => '#ffffff', voice: () => snd.whoosh(.7), size: .43, lift: .35 },
+  bolt: { geo: boltGeo, mat: () => new THREE.MeshBasicMaterial({ vertexColors: true }), tint: () => '#ffffff' },
+  puppy: { geo: () => puppyGeo(false), mat: t => dogMaterial(t, { value: calm() ? 0 : .8 }), tint: coat, size: .98, lift: 0 },
+  toydog: { geo: () => toyDogGeo(false), mat: t => dogMaterial(t, { value: calm() ? 0 : .8 }), tint: coat, size: .98, lift: 0 },
+  jet: { geo: () => concordeGeo(false), mat: () => toon(), tint: () => '#ffffff', size: .43, lift: .35 },
 };
 
 /* ---------- kloppend maken met aantallen ----------
@@ -40,7 +39,7 @@ export class TrayWorld {
   }
   cell(i, o) { const r = Math.floor(i / this.cols), last = r === this.rows - 1 ? this.t - r * this.cols : this.cols; o.x = (i % this.cols - (last - 1) / 2) * CELL; o.z = ((this.rows - 1) / 2 - r) * CZ; }
   queue(k, o) { const c = this.cols + 2, r = Math.floor(k / c); o.x = (k % c - (c - 1) / 2) * 1.22; o.z = -(this.rows / 2) * CZ - 1.6 - r * 1.4; }
-  set([t, a, b]) { const more = [a > this.n[0], b > this.n[1]]; this.total(t); more.forEach((m, i) => m && this.things[i].voice()); if (a < this.n[0] || b < this.n[1]) snd.pop(); this.n = [a, b]; this.okAt = a + b === t ? this.okAt ?? this.now ?? 0 : null; }
+  set([t, a, b]) { this.total(t); this.n = [a, b]; this.okAt = a + b === t ? this.okAt ?? this.now ?? 0 : null; }
   click() { this.pulse = this.now; }
   update(now, dt, cam) {
     this.now = now; if (!this.t) return; const [a, b] = this.n, k = calm() ? 1 : 1 - Math.exp(-dt * 13), hop = clamp((now - this.pulse) / .9), inA = Math.min(a, this.t), inB = Math.min(b, this.t - inA), G = { x: 0, z: 0 }; let nb = 0;
@@ -95,8 +94,8 @@ export class FetchFinale {
   update(now, dt, cam) {
     if (!this.spots) return; this.t0 ??= now; const t = now - this.t0 + (calm() ? 20 : 0), { bolts, pups, jets } = this; let nb = 0, np = 0, nj = 0;
     const fire = (k, at, f) => { if (this.ev === k && t >= at) { this.ev++; f(); } };
-    fire(0, .15, () => { this.on('a', this.a); snd.thunder(1); }); fire(1, this.T3, () => { this.up = true; this.on('lift'); snd.thunder(.7); });
-    fire(2, this.T4 + .1, () => { this.on('done'); snd.boom(); this.shake = .22; });
+    fire(0, .15, () => { this.on('a', this.a); }); fire(1, this.T3, () => { this.up = true; this.on('lift'); });
+    fire(2, this.T4 + .1, () => { this.on('done'); this.shake = .22; });
     const boltAt = (i, k) => { const d = this.spots[i]; Y.copy(d).multiplyScalar(.75).add(UP).normalize(); X.crossVectors(Y, Z.set(0, 0, 1)).normalize(); Z.crossVectors(X, Y); return M.makeBasis(X, Y, Z).scale(S1.setScalar(this.bs * back(k))).setPosition(T.copy(d).multiplyScalar(R)); };
     let caught = 0;
     for (let i = 0; i < this.b; i++) {
@@ -114,12 +113,12 @@ export class FetchFinale {
       up.multiplyScalar(.7).add(T.set(0, .6, 0)); stand(M, pos, up, fwd, this.ps); pups.setMatrixAt(np++, M);
       if (age >= grab) { O.position.set(.62 * this.bs / this.ps * .9, .74, .86); O.rotation.set(0, 0, Math.PI / 2); O.scale.setScalar(this.bs / this.ps * .9); O.updateMatrix(); bolts.setMatrixAt(nb++, M.multiply(O.matrix)); }
     }
-    if (caught > this.caught) { snd.squeak(rnd(caught)); this.caught = caught; this.on('b', caught); }
+    if (caught > this.caught) { this.caught = caught; this.on('b', caught); }
     let turned = 0;
     for (let j = 0; j < this.c; j++) {
       const id = this.rest[j]; if (id === undefined) continue; const inn = calm() ? 1 : clamp((t - .1 - id / this.a * .8) / .3); if (!inn) continue; const own = this.T3 + j / this.c * this.spread, k = calm() ? 1 : clamp((t - own) / 1.05);
       if (k < 1) { boltAt(id, inn); if (k > 0) { const e = io(k); T.copy(this.spots[id]).multiplyScalar(R + e * .4).lerp(this.orbit(j, t, T2), e); O.position.copy(T); O.rotation.set(0, e * 9, e * 2); O.scale.setScalar(this.bs * (1 + Math.sin(k * Math.PI) * .5)); O.updateMatrix(); M.copy(O.matrix); } bolts.setMatrixAt(nb++, M); }
-      else { turned++; this.orbit(j, t, T); this.orbit(j, t, T2, .025).sub(T); const pop = calm() ? 1 : back(clamp((t - own - 1.05) / .4)); stand(M, T, V(0, .75, .8), T2.clone(), this.js * Math.max(.01, pop)); jets.setMatrixAt(nj, M); this.trail.setMatrixAt(nj++, M); if (j >= this.turned) { this.glow.add(T, 1.5, .55, '#fff0b0', .8); snd.zap(rnd(j)); snd.whoosh(.5); } }
+      else { turned++; this.orbit(j, t, T); this.orbit(j, t, T2, .025).sub(T); const pop = calm() ? 1 : back(clamp((t - own - 1.05) / .4)); stand(M, T, V(0, .75, .8), T2.clone(), this.js * Math.max(.01, pop)); jets.setMatrixAt(nj, M); this.trail.setMatrixAt(nj++, M); if (j >= this.turned) { this.glow.add(T, 1.5, .55, '#fff0b0', .8); } }
     }
     if (turned > this.turned) { this.turned = turned; this.on('c', turned); }
     for (const [m, n] of [[bolts, nb], [pups, np], [jets, nj], [this.trail, nj]]) { m.count = n; m.instanceMatrix.needsUpdate = true; }

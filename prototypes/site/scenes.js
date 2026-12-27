@@ -3,7 +3,6 @@ import { Stage, EarthWorld, PuppyWorld, JetWorld } from './worlds.js';
 import { FlightWorld, TowerWorld, StackFinale } from './lengths.js';
 import { FetchFinale } from './sums.js';
 import { DialWorld, RelayFinale } from './time.js';
-import * as snd from './sound.js';
 import { fmt } from './taal.js';
 
 export function scenes(puzzle, canvas, setColour) {
@@ -51,7 +50,6 @@ export function scenes(puzzle, canvas, setColour) {
     world.set(guesses[0]);
     await stage.wait(.9);
     world.freeze();
-    snd.poof();
     await stage.wait(.6);
     const step = Math.max(1, Math.round(n1 / 60));
     const beat = it.speed ? step / it.speed : Math.min(.45, 2.6 / (n1 / step));
@@ -59,10 +57,8 @@ export function scenes(puzzle, canvas, setColour) {
       n = Math.min(n1, n + step);
       world.add(n - 1);
       set(0, n);
-      snd.tick(n / n1);
       await stage.wait(beat);
     }
-    snd.chord(0);
     if (guesses[0] > n1) world.poof();
     say(fmt(n1) + ' ' + it.is);
     await stage.wait(1.7);
@@ -80,7 +76,6 @@ export function scenes(puzzle, canvas, setColour) {
       if (key === 'done') {
         truth.forEach((v, i) => set(i, v));
         say(beats.done);
-        snd.chord(5);
         stage.wait(1.8).then(() => { finale.after?.(); done(); });
       }
     });

@@ -2,7 +2,6 @@
 import * as THREE from 'three';
 import { saturnGeo, flyerGeo, toyDogGeo, refGeo, cloudGeo, dogMaterial, toon } from './models.js';
 import { Glows, V, clamp, ease, back, rnd, lights, calm } from './worlds.js';
-import * as snd from './sound.js';
 import { fmt } from './taal.js';
 
 const O = new THREE.Object3D(), M = new THREE.Matrix4(), C = new THREE.Color(), io = t => t * t * (3 - 2 * t);
@@ -21,10 +20,10 @@ class Scale { // gedeeld: schaal, lat en herkenbare dingen
     this.refs = {}; this.V = 0; this.labels = []; this.time = stage.time; this.n = 0; this.g = 0; this.r = null;
   }
   reset() { this.n = 0; this.g = 0; this.r = null; this.h = 0; this.V = 0; }
-  set(n) { const o = this.n; this.n = n; if (n > o) snd.whoosh(.9); else if (n < o) snd.pop(); }
+  set(n) { this.n = n; }
   freeze() { this.g = this.n; this.r = 0; }
   add(i) { this.r = i + 1; }
-  poof() { this.g = 0; snd.poof(); }
+  poof() { this.g = 0; }
   haze(cam) { const d = cam ? cam.position.distanceTo(V(0, 4, 0)) : 20; this.scene.fog.near = d * 1.3; this.scene.fog.far = d * 3.6; }
   size() { return this.r === null ? this.n : Math.max(this.r, this.g); }
   ref(list, k, m, on, dt, place) { const r = this.refs[k] ??= (() => { const x = new THREE.Mesh(refGeo(k), toon()); x.k = 0; this.scene.add(x); return x; })(); r.k += ((on ? 1 : 0) - r.k) * (calm() ? 1 : 1 - Math.exp(-dt * 9)); r.visible = r.k > .02; if (r.visible) place(r, m); return r; }
@@ -89,7 +88,7 @@ export class StackWorld extends TowerWorld {
     this.gap = box('#ff4a3d', { transparent: true, opacity: .5, depthWrite: false }); this.top = [box('#fff'), box('#fff')]; s.add(this.gap, ...this.top); this.glow = new Glows(s, 60); this.meMesh = null; this.v = [0, 0, 0]; this.pulse = -9;
   }
   reset() { super.reset(); this.v = [0, 0, 0]; this.cur = null; this.ok = false; }
-  set([a, b, c]) { const o = this.v; if (b > o[1] || c > o[2]) snd.flap(Math.random()); else if (b < o[1] || c < o[2]) snd.pop(); this.v = [a, b, c]; this.ok = a * b === c; }
+  set([a, b, c]) { this.v = [a, b, c]; this.ok = a * b === c; }
   click() { this.pulse = this.now; }
   pilot(i, x, y, s, hop = 0, rz = 0, z = 0) { // hondje op een vliegtuigje, neus omhoog (rz draait naar opzij)
     O.position.set(x, y, z + .12); O.rotation.set(-Math.PI / 2, 0, 0); O.rotation.order = 'XYZ'; O.scale.setScalar(s); O.updateMatrix(); if (rz) { M.makeRotationZ(rz); M.setPosition(x, y, z + .12); O.position.set(0, 0, 0); O.updateMatrix(); O.matrix.premultiply(M); } this.fly.setMatrixAt(i, O.matrix);
@@ -124,9 +123,9 @@ export class StackFinale extends StackWorld {
     const sw = calm() ? 1 : io(clamp((t - T.swing) / .7)), cl = calm() ? a - 1 : clamp((t - T.climb) / T.each, 0, a - 1), top = sw < 1 ? 0 : b * (1 + cl), lit = calm() || t > T.lit;
     const s = this.scaleTo(sw < .5 ? b * 10 / (.66 * W) : c * 1.14, dt, 4.5), xs = -.24 * W, xr = .2 * W, f = clamp(b * s / 7, .05, .125);
     const fire = (k, at, fn) => { if (this.ev === k && t >= at) { this.ev++; fn(); } };
-    const na = calm() ? a : Math.min(a, Math.max(0, Math.floor((t - .1) / .25) + 1)); if (na > this.na) { this.na = na; this.on('a', na); snd.squeak(rnd(na)); }
-    const nb = d >= b ? b : Math.floor(d); if (nb > this.nb) { this.nb = nb; snd.flap(nb / b); this.on('b', nb); } const nc = top >= c ? c : Math.floor(top); if (nc > this.nc && sw === 1) { this.nc = nc; snd.flap(nc / c); this.on('c', nc); }
-    fire(0, T.lit, () => { this.on('done'); snd.clunk(); this.pulse = now; this.glow.add(V(xr, 5, 1), 7, .7, '#fff0b0', .6); }); fire(1, T.go, () => { if (!calm()) { snd.roar(); this.shake = .12; } }); fire(2, T.land, () => { snd.clunk(); this.boop = now; this.glow.add(V(xr, 10.5, -8), 4, .6, '#fff0b0', .6); });
+    const na = calm() ? a : Math.min(a, Math.max(0, Math.floor((t - .1) / .25) + 1)); if (na > this.na) { this.na = na; this.on('a', na); }
+    const nb = d >= b ? b : Math.floor(d); if (nb > this.nb) { this.nb = nb; this.on('b', nb); } const nc = top >= c ? c : Math.floor(top); if (nc > this.nc && sw === 1) { this.nc = nc; this.on('c', nc); }
+    fire(0, T.lit, () => { this.on('done'); this.pulse = now; this.glow.add(V(xr, 5, 1), 7, .7, '#fff0b0', .6); }); fire(1, T.go, () => { if (!calm()) { this.shake = .12; } }); fire(2, T.land, () => { this.boop = now; this.glow.add(V(xr, 10.5, -8), 4, .6, '#fff0b0', .6); });
     // linten en piloten
     const r = d * s, ang = sw * Math.PI / 2; let k = 0; O.rotation.set(0, 0, ang); O.position.set(xs + Math.cos(ang) * r / 2, .12 + Math.sin(ang) * r / 2, -.1); O.scale.set(Math.max(.001, r), sw > .5 ? .5 : .3 + sw * .2, .12); O.updateMatrix(); this.rib.setMatrixAt(k++, O.matrix);
     for (let i = 1; i < a; i++) { const q = clamp(cl - i + 1); if (q <= 0) break; O.rotation.set(0, 0, 0); O.position.set(xs, b * s * (i + q / 2) + .12, -.1); O.scale.set(.5, Math.max(.001, b * s * q - .05), .12); O.updateMatrix(); this.rib.setMatrixAt(k++, O.matrix); }

@@ -3,7 +3,6 @@ import { t, fmt, tr } from './taal.js';
 import { fits, target, score, limit, valid, squares, shuffled, ops } from './rules.js';
 import { read, record, results, write, settings } from './store.js';
 import { drawing } from './art.js';
-import * as snd from './sound.js';
 
 const artColours = ['nebula', 'teal', 'indigo', 'marine', 'orchid', 'sunset'];
 const paintKey = (item, i) => artColours[(item.art.length + i * 2) % artColours.length];
@@ -28,7 +27,6 @@ function hold(button, getStep) {
     e.preventDefault();
     if (document.activeElement?.matches('.num')) document.activeElement.blur();
     if (e.pointerId !== undefined) button.setPointerCapture(e.pointerId);
-    snd.wake();
     on = true;
     button.classList.add('down');
     const step = getStep();
@@ -68,8 +66,6 @@ function setup(label, backLink) {
   $('#round-link').textContent = label;
   document.title = label + ' · Netto';
   document.querySelectorAll('[aria-label]').forEach(e => e.setAttribute('aria-label', tr(e.getAttribute('aria-label'))));
-  $('#snd').setAttribute('aria-pressed', snd.isOn());
-  $('#snd').onclick = () => $('#snd').setAttribute('aria-pressed', snd.toggle());
   $('#ask button:first-child').innerHTML = minus;
   $('#ask button:last-child').innerHTML = plus;
 }
@@ -139,7 +135,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   }
   const values = indices.map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
   let at = indices.includes(active?.at) ? active.at : 0;
-  let phase, when, tiles = [], complete = false, current, auto;
+  let phase, when, tiles = [], current, auto;
   const equation = () => ({ op, op2:puzzle.op2 });
   const items = () => order.map(i => puzzle.items[i]);
   const answers = () => items().map(it => it.truth);
@@ -200,7 +196,6 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     build();
     pick(at);
     save();
-    snd.pop();
   }
   function build() {
     const sign = i => i === count - 1 ? '=' : i === 1 ? op || '?' : puzzle.op2;
@@ -218,8 +213,6 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
         if (phase !== 'play') return;
         const s = field.value.replace(/[,\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(/\..*$/, '').replace(/\D/g, '').replace(/^0+/, '').slice(0, String(max).length);
         if (field.value !== s) field.value = s;
-        snd.wake();
-        snd.key(Number(s.slice(-1)) || 0);
         values[order[i]] = Number(s) || 0;
         number(i, values[order[i]], true);
         paint();
@@ -277,8 +270,6 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     } else if (!op) go(t('Kies een teken', 'Pick a sign'), false);
     else if (!ok) go(tr('Make the sum fit'), false);
     else go(tr('Final answer'));
-    if (ok && !complete) snd.clunk();
-    complete = ok;
   }
   function getStep(dir) {
     const i = at;
@@ -297,7 +288,6 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
       if (x === old) return false;
       values[order[i]] = x;
       number(i, x);
-      snd.pop();
       paint();
       save();
       return !stop;
@@ -310,7 +300,6 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   }
   function next() {
     if (performance.now() - when < 330) return;
-    snd.wake();
     if (phase === 'done') {
       if (timed) timed.next();
       else location.assign(controls(mode, key, list, puzzle).url);
@@ -375,7 +364,6 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
         current.on(i);
         current.set(i, truth[i]);
         say(items()[i].name + ' · ' + fmt(truth[i]) + ' ' + items()[i].lab);
-        snd.chord(i * 2);
         i++;
         auto = setTimeout(step, 850);
       };

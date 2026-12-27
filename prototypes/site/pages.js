@@ -61,7 +61,6 @@ function how(page) {
 function preferences(page) {
   const options = settings();
   const switches = [
-    ['sound','sound',t('Geluid','Sound'),t('Geluidseffecten tijdens het spelen','Sound effects while playing')],
     ['motion','motion',t('Animaties','Animation'),t('Beweging en de uitgebreide onthulling','Motion and the full reveal')],
     ['worlds','cube',t('3D-werelden','3D worlds'),t('Voor de startpagina en puzzels 1, 5 en 13','For the home page and puzzles 1, 5 and 13')],
   ];
@@ -97,7 +96,7 @@ function preferences(page) {
     if (input.name === 'motion') document.documentElement.dataset.motion = input.checked ? 'on' : 'off';
     $('#saved').textContent = canSave() ? t('Opgeslagen','Saved') : '';
   };
-  const dialog = $('dialog');
+  const dialog = $('dialog[aria-labelledby="confirm-title"]');
   $('#clear-data').onclick = () => { dialog.returnValue = ''; dialog.showModal(); };
   dialog.onclose = () => {
     if (dialog.returnValue === 'delete') { clearProgress(); location.reload(); }

@@ -13,7 +13,7 @@ const UI = {
   'This is my sum': 'Dit is mijn som', 'Your sum fits. Which real answer do you want to see?': 'Je som klopt. Welk echt antwoord wil je zien?', 'Final answer': 'Dit is mijn antwoord', 'That does not fit': 'Dat past niet',
   '# out of 100': '# van de 100', '# better than your own sum': '# beter dan je eigen som',
   'The sum fits': 'De som klopt', 'The sum does not fit': 'De som klopt niet',
-  'Less': 'Minder', 'More': 'Meer', 'Sound': 'Geluid', 'Your numbers': 'Je getallen', 'This game needs 3D graphics (WebGL), and this browser has it switched off.': 'Dit spel heeft 3D-beeld (WebGL) nodig, en dat staat uit in deze browser.',
+  'Less': 'Minder', 'More': 'Meer', 'Your numbers': 'Je getallen', 'This game needs 3D graphics (WebGL), and this browser has it switched off.': 'Dit spel heeft 3D-beeld (WebGL) nodig, en dat staat uit in deze browser.',
 };
 export const tr = (s, ...v) => { let k = 0; return (NL && UI[s] || s).replace(/#/g, () => v[k++]); };
 // naambordjes in het beeld
