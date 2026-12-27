@@ -1,5 +1,5 @@
-// Netto: vul een kloppende som in. Elke ingeleverde som blijft staan, met per getal een kleur en een pijl.
-// Vind alle drie de getallen in zes keer.
+// Netto: gok drie getallen, maak je eigen som kloppend, kies een echt antwoord om te zien,
+// pas de andere twee samen aan, en zie dan wat er klopt.
 import { Stage, EarthWorld, PuppyWorld, JetWorld } from './worlds.js';
 import { FlightWorld, TowerWorld, StackWorld, StackFinale } from './lengths.js';
 import { TrayWorld, FetchFinale } from './sums.js';
@@ -22,18 +22,19 @@ const OP = {
   '×': { calc: v => v[0] * v[1], solve: (i, [a, b, c]) => [c / b, c / a, a * b][i] },
   '÷': { calc: v => v[0] / v[1], solve: (i, [a, b, c]) => [b * c, a / c, a / b][i] },
 };
-const PUZZLES = translate(ALL), MAX = 99999, TRIES = 6, CLOSE = .8, $ = s => document.querySelector(s), body = document.body;
+const PUZZLES = translate(ALL), MAX = 99999, CLOSE = .8, $ = s => document.querySelector(s), body = document.body;
 const good = x => Number.isInteger(x) && x >= 1 && x <= MAX, near = (a, t) => Math.min(a, t) / Math.max(a, t), pct = x => x === 1 ? 100 : Math.min(99, Math.round(x * 100));
-const heat = (a, t) => a === t ? 2 : near(a, t) >= CLOSE ? 1 : 0, WORD = ['far off', 'close', 'right'], BLOCK = ['⬛', '🟨', '🟩'];
+const heat = (a, t) => a === t ? 2 : near(a, t) >= CLOSE ? 1 : 0, BLOCK = ['⬛', '🟨', '🟩'];
 const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>', MINUS = PLUS.replace('M12 4v16', '');
-const ARROW = up => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${up ? 'M12 21V4M5 11l7-7 7 7' : 'M12 3v17M5 13l7 7 7-7'}"/></svg>`;
-let stage, made = {}, P, T, g, tries, at = 0, run = 0, phase, tiles = [], was = false, since = 0;
+let stage, made = {}, P, T, g, first, hint = -1, pair = null, at = 0, run = 0, phase, tiles = [], was = false, since = 0;
 
 const world = k => made[WORLD[k].per ? k + P.id : k] ??= WORLD[k].make(stage, P);
 const full = () => g.every(Boolean), fits = () => full() && OP[P.op].calc(g) === g[2], score = v => v.reduce((s, x, i) => s + near(x, T[i]), 0) / 3;
 const say = h => { if ($('#say').innerHTML !== h) $('#say').innerHTML = h; };
-const known = i => tries.some(t => t[i] === T[i]), last = i => tries.length ? tries.at(-1)[i] : 0; // een getal dat goed was, staat vast
-const canEdit = i => phase === 'play' && !known(i), firstOpen = () => [0, 1, 2].find(i => !known(i)) ?? 0;
+const canEdit = i => phase === 'play' || (phase === 'fix' && i !== hint);
+// bij keer en gedeeld verraadt het grootste getal te veel: 111 kan bijna alleen 3 × 37 zijn
+const mayAsk = i => P.op === '×' ? i !== 2 : P.op === '÷' ? i !== 0 : true;
+const mine = () => g.map((x, i) => i === hint ? first[i] : x);
 function show(key) { const w = world(key); $('#view').dataset.world = body.dataset.world = WORLD[key].css; if (stage.world !== w) { w.reset(); w.shownFor = null; stage.show(w); } return w; }
 const mouse = () => matchMedia('(hover:hover)').matches, focusTile = i => mouse() && tiles[i].querySelector('input')?.focus({ preventScroll: true });
 function setPhase(p) { phase = p; since = performance.now(); body.dataset.phase = p; }
@@ -41,46 +42,52 @@ function go(text, on = true, kind = '') { const b = $('#go'); b.textContent = te
 
 /* ---------- opbouw ---------- */
 function play(p) {
-  P = p; T = p.items.map(x => x.truth); run++; stage.clearTimers(); stage.speed = 1; stage.world = null; g = [0, 0, 0]; tries = []; was = false; setPhase('play'); history.replaceState(null, '', `?${KEEP}p=${p.id}`);
-  $('#copy').hidden = true; $('#past').innerHTML = ''; body.dataset.tries = 0;
+  P = p; T = p.items.map(x => x.truth); run++; stage.clearTimers(); stage.speed = 1; stage.world = null; g = [0, 0, 0]; first = null; hint = -1; pair = null; was = false; setPhase('play'); history.replaceState(null, '', `?${KEEP}p=${p.id}`);
+  $('#copy').hidden = true;
   $('#sum').innerHTML = p.items.map((it, i) => `${i ? `<div class="op${i > 1 ? ' eq' : ''}">${i > 1 ? '=' : p.op}</div>` : ''}<section class="tile" data-i="${i}"><p id="q${i}" hidden>${it.q}</p><div class="row"><input class="num" inputmode="numeric" autocomplete="off" placeholder="?" aria-labelledby="q${i}"></div><div class="lab">${it.name}<span>${it.lab}</span></div></section>`).join('');
   tiles = [...document.querySelectorAll('.tile')];
   tiles.forEach((c, i) => {
     const inp = c.querySelector('input');
     inp.addEventListener('focus', () => { pick(i); inp.select(); });
-    inp.addEventListener('input', () => { const s = inp.value.replace(/[,\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(/\..*$/, '').replace(/\D/g, '').replace(/^0+/, '').slice(0, 5); if (inp.value !== s) inp.value = s; snd.wake(); snd.key(Number(s.slice(-1)) || 0); g[i] = Number(s) || 0; put(i, g[i], true); paint(); });
+    inp.addEventListener('input', () => { const s = inp.value.replace(/[,\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(/\..*$/, '').replace(/\D/g, '').replace(/^0+/, '').slice(0, 5); if (inp.value !== s) inp.value = s; snd.wake(); snd.key(Number(s.slice(-1)) || 0); type(i, Number(s) || 0); });
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat && !$('#go').disabled) $('#go').click(); } });
-    c.addEventListener('click', e => { if (e.target.closest('input,a') || phase !== 'play') return; if (canEdit(i)) inp.focus(); else pick(i); });
+    c.addEventListener('click', e => { if (phase === 'choose') return ask1(i); if (e.target.closest('input,a') || (phase !== 'play' && phase !== 'fix')) return; if (canEdit(i)) inp.focus(); else pick(i); });
+    c.addEventListener('keydown', e => { if (phase === 'choose' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ask1(i); } });
   });
   pick(0); focusTile(0);
 }
 function pick(i) { at = i; tiles.forEach((c, k) => c.classList.toggle('on', k === i)); ask(); paint(); }
-// het beeld hoort bij de vraag die je gekozen hebt; is het vak nog leeg, dan zie je je vorige getal
-function look() { const w = show(P.items[at].world), n = g[at] || last(at); if (w.shownFor !== n) { w.set(n); w.shownFor = n; } }
+// het beeld hoort bij de vraag die je gekozen hebt
+function look() { const w = show(P.items[at].world), n = g[at]; if (w.shownFor !== n) { w.set(n); w.shownFor = n; } }
 function put(i, n, keep) { const e = tiles[i].querySelector('.num'); if (!keep) { if ('value' in e) e.value = n || ''; else e.textContent = n ? fmt(n) : '?'; } e.dataset.len = String(n || '').length; }
 function ask(html) { $('#ask p').innerHTML = html || P.items[at].q; const e = canEdit(at); document.querySelectorAll('#ask button').forEach(b => { b.hidden = phase === 'done'; b.disabled = !e; }); }
+function type(i, n) { g[i] = n; put(i, n, true); if (phase === 'fix') { const k = 3 - hint - i, x = OP[P.op].solve(k, g); g[k] = n && good(x) ? x : 0; put(k, g[k]); } paint(); }
 
 function paint() {
-  if (phase !== 'play') return; look();
+  if (phase !== 'play' && phase !== 'fix') return; look();
   const f = full(), ok = fits(), rest = [0, 1, 2].some(i => i !== at && !g[i]);
   $('#sum').className = ok ? 'fit' : f ? 'bad' : ''; say(!f ? '' : tr(ok ? 'The sum fits' : 'The sum does not fit')); // tekst alleen voor de schermlezer
-  if (!f) { if (rest) go(tr(g[at] ? 'Next' : 'Skip'), true, g[at] ? '' : 'soft'); else go(tr('Type a number'), false); }
+  if (phase === 'fix') { if (ok) pair = [...g]; go(tr(ok ? 'Final answer' : 'That does not fit'), ok); }
+  else if (!f) { if (rest) go(tr(g[at] ? 'Next' : 'Skip'), true, g[at] ? '' : 'soft'); else go(tr('Type a number'), false); }
   else if (!ok) go(tr('Make the sum fit'), false);
-  else if (tries.some(t => t.join() === g.join())) go(tr('You tried this sum'), false);
-  else go(tr('Check: try # of #', tries.length + 1, TRIES));
+  else go(tr('This is my sum'));
   if (ok && !was) snd.clunk(); was = ok;
 }
 function next() {
   if (performance.now() - since < 450) return; // dubbelklik slaat geen stap over
   snd.wake();
-  if (phase === 'play') { if (full()) return check(); const i = [1, 2].map(k => (at + k) % 3).find(i => !g[i]); pick(i); tiles[i].querySelector('input').focus({ preventScroll: true }); }
-  else if (phase === 'reveal') skip(); else if (phase === 'done') play(PUZZLES[(PUZZLES.indexOf(P) + 1) % PUZZLES.length]);
+  if (phase === 'play') { if (full()) return choose(); const i = [1, 2].map(k => (at + k) % 3).find(i => !g[i]); pick(i); tiles[i].querySelector('input').focus({ preventScroll: true }); }
+  else if (phase === 'hint') fix(); else if (phase === 'fix') reveal(); else if (phase === 'reveal') skip(); else if (phase === 'done') play(PUZZLES[(PUZZLES.indexOf(P) + 1) % PUZZLES.length]);
 }
 
 /* ---------- plus en min ---------- */
-const target = i => { if (g.some((x, k) => k !== i && !x)) return null; const t = OP[P.op].solve(i, g); return good(t) ? t : null; };
+const target = i => { if (phase !== 'play' || g.some((x, k) => k !== i && !x)) return null; const t = OP[P.op].solve(i, g); return good(t) ? t : null; };
 function move(i, dir, k) { // vasthouden stopt bij het getal waarmee de som past
-  const old = g[i] || last(i), t = target(i); let x = Math.min(MAX, Math.max(1, old + dir * k)), stop = false;
+  if (phase === 'fix') { // de andere twee bewegen samen; sla getallen over die niet uitkomen
+    if (!fits() && pair) { g = [...pair]; [0, 1, 2].forEach(x => x !== hint && put(x, g[x])); }
+    const o = 3 - hint - i; for (let x = g[i] + dir * k, n = 0; n < 3000 && x >= 1 && x <= MAX; x += dir, n++) { const v = [...g]; v[i] = x; const y = OP[P.op].solve(o, v); if (good(y)) { g[i] = x; g[o] = y; put(i, x); put(o, y); snd.pop(); paint(); return true; } } return k > 1 ? move(i, dir, Math.floor(k / 2)) : false;
+  }
+  const old = g[i], t = target(i); let x = Math.min(MAX, Math.max(1, old + dir * k)), stop = false;
   if (old && t !== null && t !== old && (t - old) * (t - x) <= 0) { x = t; stop = true; } if (x === g[i]) return false; g[i] = x; put(i, x); snd.pop(); paint(); return !stop;
 }
 const speed = (i, dir, held) => { const t = target(i), ramp = Math.min(1, .3 + held * .8); return ramp * (t !== null && Math.sign(t - g[i]) === dir ? Math.max(6, Math.abs(t - g[i]) * 1.8) : Math.max(6, g[i] * .7)); };
@@ -92,15 +99,22 @@ function hold(b, dir) {
   b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) start(e); } });
 }
 
-/* ---------- inleveren: de som schuift omhoog en blijft staan, met kleuren en pijlen ---------- */
+/* ---------- kies een echt antwoord, en pas dan de andere twee aan ---------- */
 function fixed(i, n, isNew) { const row = tiles[i].querySelector('.row'); let e = row.querySelector('output'); if (!e) { row.innerHTML = '<output class="num" aria-live="off"></output>'; e = row.firstChild; } e.textContent = n === null ? '?' : fmt(n); e.dataset.len = String(n ?? '').length; tiles[i].classList.toggle('lock', !!isNew); if (isNew) { e.classList.remove('new'); void e.offsetWidth; e.classList.add('new'); } }
-function check() {
-  const t = [...g], id = run, old = T.map((x, i) => known(i)); tries.push(t); const n = tries.length, won = t.every((x, i) => x === T[i]);
-  $('#past').insertAdjacentHTML('beforeend', `<div class="try">${t.map((x, i) => { const h = heat(x, T[i]); return `${i ? `<i>${i > 1 ? '=' : P.op}</i>` : ''}<span class="c${h}" style="--d:${i * .22}s" data-len="${String(x).length}" role="img" aria-label="${fmt(x)}, ${tr(WORD[h])}${h < 2 ? tr(x < T[i] ? ', the real number is higher' : ', the real number is lower') : ''}"><b>${fmt(x)}</b>${h < 2 ? ARROW(x < T[i]) : ''}</span>`; }).join('')}</div>`);
-  body.dataset.tries = n; document.activeElement?.blur(); [0, 1, 2].forEach(i => setTimeout(() => id === run && snd.key(2 + heat(t[i], T[i]) * 3), 120 + i * 220));
-  if (won || n === TRIES) { setPhase('wait'); $('#sum').className = won ? 'fit' : ''; ask(); go('', false, 'gone'); stage.wait(won ? 1 : 1.3).then(() => id === run && reveal(won)); return; }
-  g = T.map((x, i) => known(i) ? x : 0); was = false; since = performance.now(); T.forEach((x, i) => { if (!known(i)) put(i, 0); else if (!old[i]) fixed(i, x, true); });
-  at = firstOpen(); pick(at); focusTile(at);
+function choose() { // jouw som staat; welk antwoord wil je zien?
+  first = [...g]; setPhase('choose'); document.activeElement?.blur(); $('#sum').className = ''; go('', false, 'gone'); ask(tr('Your sum fits. Which real answer do you want to see?')); say(tr('Your sum fits. Which real answer do you want to see?'));
+  tiles.forEach((c, i) => { c.classList.remove('on'); c.classList.toggle('no', !mayAsk(i)); c.querySelector('input').readOnly = true; if (mayAsk(i)) { c.tabIndex = 0; c.setAttribute('role', 'button'); } });
+}
+async function ask1(i) {
+  if (!mayAsk(i) || performance.now() - since < 450) return; snd.wake(); hint = i; const id = ++run, still = () => id !== run; setPhase('hint');
+  tiles.forEach(c => { c.removeAttribute('tabindex'); c.removeAttribute('role'); c.classList.remove('no'); }); go(tr('Skip'), true, 'soft'); say(P.items[i].q); lab(i, first[i]); await real(i, first[i], still); if (!still()) fix();
+}
+function fix() { // begin zo dicht mogelijk bij je eigen gokken
+  run++; stage.clearTimers(); stage.speed = 1; const h = hint, S = OP[P.op].solve; g = [...first]; g[h] = T[h]; fixed(h, T[h], true); lab(h, first[h]);
+  const [j, k] = [0, 1, 2].filter(i => i !== h), other = x => { const v = [...g]; v[j] = x; return S(k, v); }, all = h === (P.op === '+' ? 2 : P.op === '−' ? 0 : -1), // is het totaal bekend, verdeel dat dan zoals jij de twee had verdeeld
+    from = [all ? Math.round(T[h] * first[j] / (first[j] + first[k])) : first[j], Math.round(S(j, g))].find(x => x >= 1 && x <= MAX && other(x) >= 1) ?? Math.max(1, Math.round(T[h] / 2));
+  for (let d = 0; d < MAX; d++) { const x = [from - d, from + d].find(x => good(x) && good(other(x))); if (x) { g[j] = x; g[k] = other(x); break; } }
+  [j, k].forEach(i => { tiles[i].querySelector('input').readOnly = false; put(i, g[i]); }); pair = [...g]; was = true; setPhase('fix'); pick(j); focusTile(j);
 }
 
 /* ---------- de echte antwoorden ---------- */
@@ -112,25 +126,25 @@ async function real(i, mine, still) { // het echte antwoord telt op in zijn eige
   for (let n = 0; n < n1;) { n = Math.min(n1, n + step); w.add(n - 1); fixed(i, n); snd.tick(n / n1); await stage.wait(beat); if (still()) return; }
   fixed(i, n1, true); snd.chord(0); if (mine > n1) w.poof(); say(`${fmt(n1)} ${it.is}`); await stage.wait(1.7);
 }
-async function reveal(won) {
-  const id = ++run, still = () => id !== run, B = P.beats, mine = tries.at(-1); setPhase('reveal'); stage.clearTimers(); stage.speed = 1; $('#sum').className = ''; go(tr('Skip'), true, 'soft');
-  tiles.forEach((c, i) => { if (won) fixed(i, T[i], true); else { fixed(i, null); lab(i, mine[i]); } }); ask();
-  if (won) { say(`<b>${tr('Solved in #', tries.length)}</b>`); snd.chord(5); await stage.wait(1.4); } else { say(tr('The real answers')); await stage.wait(1.2); if (still()) return; await real(0, mine[0], still); } if (still()) return;
-  const f = show('end-' + P.finale), on = i => { tiles.forEach((c, k) => c.classList.toggle('on', k === i)); if (at !== i) { at = i; ask(); } }, set = (i, n) => won || fixed(i, n, n === T[i]); f.reset(); on(1); say(B.a);
-  f.play(T, mine, (k, n) => { if (still()) return;
+async function reveal() {
+  const id = ++run, still = () => id !== run, B = P.beats; setPhase('reveal'); stage.clearTimers(); stage.speed = 1; document.activeElement?.blur(); $('#sum').className = ''; go(tr('Skip'), true, 'soft');
+  tiles.forEach((c, i) => { if (i !== hint) { fixed(i, null); lab(i, g[i]); } }); ask(); say(tr('The real answers')); await stage.wait(1); if (still()) return;
+  if (hint !== 0) { await real(0, g[0], still); if (still()) return; }
+  const f = show('end-' + P.finale), on = i => { tiles.forEach((c, k) => c.classList.toggle('on', k === i)); if (at !== i) { at = i; ask(); } }, set = (i, n) => i === hint || fixed(i, n, n === T[i]); f.reset(); on(1); say(B.a);
+  f.play(T, mine(), (k, n) => { if (still()) return;
     if (k === 'b') { set(1, n); if (n === 1 && B.b) say(B.b); }
     if (k === 'lift') { say(B.lift); on(P.op === '+' ? 1 : 2); }
     if (k === 'c') { set(2, n); if (P.op === '×' && n <= T[1] + 2) { say(B.lift); on(2); } }
     if (k === 'done') { T.forEach((x, i) => fixed(i, x, true)); say(B.done); snd.chord(5); stage.wait(1.8).then(() => still() || result()); }
   });
 }
-function skip() { run++; stage.clearTimers(); const f = show('end-' + P.finale); f.reset(); f.play(T, tries.at(-1), k => { if (k === 'done' && phase === 'done' && stage.world === f) { stage.speed = 1; f.after?.(); } }); T.forEach((x, i) => fixed(i, x, true)); result(true); stage.speed = 14; }
+function skip() { run++; stage.clearTimers(); const f = show('end-' + P.finale); f.reset(); f.play(T, mine(), k => { if (k === 'done' && phase === 'done' && stage.world === f) { stage.speed = 1; f.after?.(); } }); T.forEach((x, i) => fixed(i, x, true)); result(true); stage.speed = 14; }
 function result(quick) {
-  setPhase('done'); if (!quick) stage.world.after?.(); const n = tries.length, won = tries.at(-1).every((x, i) => x === T[i]), best = pct(Math.max(...tries.map(score)));
+  setPhase('done'); if (!quick) stage.world.after?.(); const end = mine(), s = pct(score(end)), up = s - pct(score(first));
   const about = P.items.map((it, i) => `${fmt(T[i])} ${it.is}. ${it.fact} <a href="${it.src}" target="_blank" rel="noopener">${tr('Source')}</a>`), facts = i => { at = i; tiles.forEach((x, k) => x.classList.toggle('on', k === i)); ask(about.map((a, k) => `<span class="f${k === i ? ' on' : ''}">${a}</span>`).join('')); };
   tiles.forEach((c, i) => { c.onclick = () => facts(i); }); facts(0);
-  say(won ? `<b>${tr('Solved in #', n)}</b>` : `<b>${tr('Not solved')}</b><span>${tr('Closest try: # out of 100', best)}</span>`); go(tr('Next puzzle')); const cp = $('#copy'); cp.hidden = false; cp.textContent = tr('Copy result');
-  cp.onclick = async () => { const rows = tries.map(t => t.map((x, i) => BLOCK[heat(x, T[i])]).join('')).join('\n'); try { await navigator.clipboard.writeText(`Netto #${P.id} ${won ? n : 'X'}/${TRIES}\n${rows}`); cp.textContent = tr('Copied'); } catch (e) { cp.textContent = tr('Could not copy'); } };
+  say(`<b>${tr('# out of 100', s)}</b>${up > 0 ? `<span>${tr('# better than your own sum', up)}</span>` : ''}`); go(tr('Next puzzle')); const cp = $('#copy'); cp.hidden = false; cp.textContent = tr('Copy result');
+  cp.onclick = async () => { const row = end.map((x, i) => BLOCK[heat(x, T[i])]).join(''); try { await navigator.clipboard.writeText(`Netto #${P.id}: ${tr('# out of 100', s)}\n${row}`); cp.textContent = tr('Copied'); } catch (e) { cp.textContent = tr('Could not copy'); } };
 }
 
 function boot() {

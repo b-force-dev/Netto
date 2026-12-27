@@ -3,11 +3,13 @@ const DEFAULT = 'nl', asked = new URLSearchParams(location.search).get('lang');
 export const NL = (asked || DEFAULT) === 'nl', LOCALE = NL ? 'nl-NL' : 'en-US', KEEP = asked ? `lang=${NL ? 'nl' : 'en'}&` : '';
 export const fmt = n => n.toLocaleString(LOCALE, { useGrouping: 'always' });
 const UI = {
-  'Skip': 'Overslaan', 'Next': 'Volgende', 'Type a number': 'Typ een getal', 'Make the sum fit': 'Maak de som kloppend', 'You tried this sum': 'Deze som had je al', 'Check: try # of #': 'Check: poging # van #',
-  'Solved in #': 'Opgelost in #', 'Not solved': 'Niet opgelost', 'Closest try: # out of 100': 'Beste poging: # van de 100', 'The real answers': 'De echte antwoorden', 'Next puzzle': 'Volgende puzzel',
+  'Skip': 'Overslaan', 'Next': 'Volgende', 'Type a number': 'Typ een getal', 'Make the sum fit': 'Maak de som kloppend', 
+  'The real answers': 'De echte antwoorden', 'Next puzzle': 'Volgende puzzel',
   'Copy result': 'Kopieer uitslag', 'Copied': 'Gekopieerd', 'Could not copy': 'Kopiëren lukt niet', 'Source': 'Bron', 'you: #': 'jij: #',
-  'The sum fits': 'De som klopt', 'The sum does not fit': 'De som klopt niet', 'far off': 'ver weg', 'close': 'dichtbij', 'right': 'goed', ', the real number is higher': ', het echte getal is hoger', ', the real number is lower': ', het echte getal is lager',
-  'Less': 'Minder', 'More': 'Meer', 'Sound': 'Geluid', 'Your tries': 'Je pogingen', 'Your numbers': 'Je getallen', 'This game needs 3D graphics (WebGL), and this browser has it switched off.': 'Dit spel heeft 3D-beeld (WebGL) nodig, en dat staat uit in deze browser.',
+  'This is my sum': 'Dit is mijn som', 'Your sum fits. Which real answer do you want to see?': 'Je som klopt. Welk echt antwoord wil je zien?', 'Final answer': 'Dit is mijn antwoord', 'That does not fit': 'Dat past niet',
+  '# out of 100': '# van de 100', '# better than your own sum': '# beter dan je eigen som',
+  'The sum fits': 'De som klopt', 'The sum does not fit': 'De som klopt niet',
+  'Less': 'Minder', 'More': 'Meer', 'Sound': 'Geluid', 'Your numbers': 'Je getallen', 'This game needs 3D graphics (WebGL), and this browser has it switched off.': 'Dit spel heeft 3D-beeld (WebGL) nodig, en dat staat uit in deze browser.',
 };
 export const tr = (s, ...v) => { let k = 0; return (NL && UI[s] || s).replace(/#/g, () => v[k++]); };
 // naambordjes in het beeld
