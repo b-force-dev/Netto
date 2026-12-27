@@ -56,23 +56,26 @@ function play(p) {
   });
   pick(0); focusTile(0);
 }
-function pick(i) { at = i; tiles.forEach((c, k) => c.classList.toggle('on', k === i)); if (phase === 'guess') { const w = show(P.items[i].world); if (w.shownFor !== g[i] || !g[i]) { w.set(g[i]); w.shownFor = g[i]; } } ask(); paint(); }
+function pick(i) { at = i; tiles.forEach((c, k) => c.classList.toggle('on', k === i)); ask(); paint(); }
+// het beeld hoort altijd bij de vraag die je gekozen hebt, ook als je de som kloppend maakt
+function look() { const w = show(P.items[at].world); if (w.shownFor !== g[at]) { w.set(g[at]); w.shownFor = g[at]; } }
 function put(i, n, keep) { const e = tiles[i].querySelector('.num'); if (!keep) { if ('value' in e) e.value = n || ''; else e.textContent = n ? fmt(n) : '?'; } e.dataset.len = String(n || '').length; e.style.setProperty('--n', Math.max(1, String(n || '').length)); tiles[i].querySelector('.u').textContent = unit(P.items[i], n); }
 function ask(html) { $('#ask p').innerHTML = html || P.items[at].q; const e = canEdit(at); document.querySelectorAll('#ask button').forEach(b => { b.hidden = !e; }); }
 function type(i, n) { g[i] = n; put(i, n, true); if (phase === 'choose') { const k = 3 - P.hint - i, x = OP[P.op].solve(k, g); g[k] = good(x) && n ? x : 0; put(k, g[k]); } after(i); }
-function after(i) { if (phase === 'guess') { const w = show(P.items[i].world); w.set(g[i]); w.shownFor = g[i]; } fresh = false; paint(); }
+function after() { fresh = false; paint(); }
 
 function paint() {
   const f = full(), ok = fits(), c = f ? OP[P.op].calc(g) : 0, line = f ? `${fmt(g[0])} ${P.op} ${fmt(g[1])} = ${fmt(c)}` : '';
+  if (phase === 'guess' || phase === 'match' || phase === 'choose') look();
   if (phase === 'guess') {
     say(''); document.querySelectorAll('#mini button').forEach((b, i) => { b.textContent = g[i] ? fmt(g[i]) : '?'; b.classList.toggle('on', i === at); });
     go(f && mode === 'b' ? 'Show the first answer' : 'Next', !!g[at] || f);
   } else if (phase === 'match') {
-    const same = tries.some(t => t.join() === g.join()), t = target(at); $('#sum').classList.toggle('fit', ok); if (f) show('fix-' + P.fix).set(g);
+    const same = tries.some(t => t.join() === g.join()), t = target(at); $('#sum').classList.toggle('fit', ok);
     say(fresh ? 'The colours show how close you are. Change your numbers.' : !f ? 'Fill in all three numbers.' : !ok ? `${line}, not ${fmt(g[2])}. Change ${t === null ? 'another number too' : 'any number'}.` : same ? 'You already tried these numbers.' : `${line}. Your sum fits.`);
-    go(!ok ? 'Make the sum fit first' : same ? 'Change a number first' : `Check: try ${tries.length + 1} of ${TRIES}`, ok && !same, ok && !same); if (ok && !was) { snd.clunk(); stage.world.click(); } was = ok;
+    go(!ok ? 'Make the sum fit first' : same ? 'Change a number first' : `Check: try ${tries.length + 1} of ${TRIES}`, ok && !same, ok && !same); if (ok && !was) snd.clunk(); was = ok;
   } else if (phase === 'choose') {
-    const j = P.hint === 0 ? 1 : 0; if (f) { show('fix-' + P.fix).set(g); $('#slide input').value = g[j]; }
+    const j = P.hint === 0 ? 1 : 0; if (f) $('#slide input').value = g[j];
     if (ok) pair = [...g];
     say(f ? `${fmt(T[P.hint])} is right. Now set the other two. They move together.` : tiles.some(c => c.querySelector('input')?.value === '' && c.classList.contains('on')) ? 'Fill in a number.' : 'That does not fit in this sum.'); go('Final answer', ok, ok);
   }
