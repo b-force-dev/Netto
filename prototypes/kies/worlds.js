@@ -63,7 +63,7 @@ export class Stage {
     const w = this.world; if (!w) return; w.high = this.rect.h > this.rect.w * .95;
     w.update(this.now, d, this.cam);
     const v = w.view(), g = this.rect, H = this.H, tan = Math.tan(this.cam.fov * Math.PI / 360);
-    const goal = { look: v.look, dir: v.dir, d: v.fitH ? Math.max(v.fitH / (2 * tan * g.h / H), v.fitW / (2 * tan * g.w / H)) : v.R / (tan * Math.min(g.w, g.h * (v.tall || 1)) / H), cx: g.x + g.w / 2, cy: g.y + g.h / 2 };
+    const goal = { look: v.look, dir: v.dir, d: v.d ? v.d : v.fitH ? Math.max(v.fitH / (2 * tan * g.h / H), v.fitW / (2 * tan * g.w / H)) : v.R / (tan * Math.min(g.w, g.h * (v.tall || 1)) / H), cx: g.x + g.w / 2, cy: g.y + g.h / 2 };
     if (!this.cur) this.cur = { look: goal.look.clone(), dir: goal.dir.clone(), d: goal.d * (calm() ? 1 : 1.35), cx: goal.cx, cy: goal.cy };
     const k = calm() ? 1 : 1 - Math.exp(-dt * (v.snap || 3.2)), c = this.cur;
     c.look.lerp(goal.look, k); c.dir.lerp(goal.dir, k); for (const p of ['d', 'cx', 'cy']) c[p] += (goal[p] - c[p]) * k;
@@ -239,7 +239,7 @@ export const jetRows = n => Math.ceil((Math.sqrt(8 * Math.min(n, CAP) + 1) - 1) 
 
 export class JetWorld {
   constructor(stage) {
-    const s = this.scene = new THREE.Scene(); s.fog = new THREE.Fog('#a8385f', 90, 420); this.shake = 0;
+    this.stage = stage; const s = this.scene = new THREE.Scene(); s.fog = new THREE.Fog('#a8385f', 90, 420); this.shake = 0;
     lights(s, '#ffe3d0', '#c65a8a', 2.6);
     this.sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthWrite: false, depthTest: false,
       vertexShader: 'varying float h; void main(){ h = position.y*.5+.5; gl_Position = vec4(position.xy, 1., 1.); }',
@@ -271,7 +271,13 @@ export class JetWorld {
   view() {
     const n = this.mode === 'real' ? Math.max(this.real.n, this.gone ? 0 : Math.min(this.ghost.n, 45)) : this.guess.n, r = Math.max(1, jetRows(n)), d = (r - 1) * 2.75;
     const full = Math.max(2, (r - 1) * 1.075 + 1.5), R = full < 16 ? full : 16 + (full - 16) * .16, sea = clamp((full - 16) / 50);
-    return { look: V(0, 0, full < 16 ? -d * .52 : -Math.min(d * .52, R * 1.25)), dir: r === 1 ? V(-.75, .5, 1) : V(0, .78 - sea * .28, 1), R, tall: 1.3 };
+    if (r === 1) return { look: V(0, 0, 0), dir: V(-.75, .5, 1), R, tall: 1.3 };
+    // De voorste Concorde staat altijd heel in beeld: reken uit hoe ver de camera moet staan zodat neus en laatste rij net passen.
+    // Bij heel veel toestellen mag de achterkant wel uit beeld lopen, naar de horizon.
+    const g = this.stage.rect, H = this.stage.H, tan = Math.tan(this.stage.cam.fov * Math.PI / 360) * .94, tv = tan * g.h / H, tw = tan * g.w / H;
+    const up = .78 - sea * .28, s = up / Math.hypot(up, 1), c = 1 / Math.hypot(up, 1), deep = full < 16 ? d : (R - 1.5) / 1.075 * 2.75, len = deep + 4.4 + (deep * .06 + 1.3) / up; // de staarten steken omhoog
+    const share = (s - tv * c) / (2 * s), far = len / (tv * (1 / (s + tv * c) + 1 / (s - tv * c))), wide = R / tw - len * (1 - share) * c;
+    return { look: V(0, 0, 2.3 - len * share), dir: V(0, up, 1), R, d: Math.max(far, wide) };
   }
 }
 
