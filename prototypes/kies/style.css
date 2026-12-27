@@ -56,20 +56,16 @@ input.num{background:#fff;box-shadow:inset 0 0 0 2px #858bcb}input.num:focus{out
   [data-phase=done] #say{display:block;font-size:20px;min-height:0}#say b{font-size:40px;line-height:52px;padding:0 14px}[data-phase=done] #ask p{display:block;font-size:15px;letter-spacing:0}[data-phase=done] .f{display:block;margin-bottom:7px}
 }
 @media (min-width:860px) and (min-height:720px){header{width:520px}#board{width:520px;padding:92px 40px 40px;gap:20px}#ask p{font-size:33px;min-height:118px}#say{font-size:18px;line-height:24px}[data-phase=done] #ask p{font-size:17px}.num{--s:62px;height:92px;line-height:92px}.num[data-len="3"]{--s:48px}.op{margin-top:40px}#ask button{height:56px}}
-/* gokken: een vraag en de som op een regel, met jouw getal groot. De drie vakjes komen pas daarna */
-.u{display:none}
-[data-phase=guess] #sum{display:flex;align-items:baseline;justify-content:center;gap:9px;margin-bottom:30px;color:var(--fg)}
-[data-phase=guess] .op{align-self:auto;display:block;height:auto;margin:0;font-size:30px;line-height:1;color:var(--soft)}
-[data-phase=guess] .tile{position:relative;display:block;padding:0;background:none;box-shadow:none;cursor:text;animation:none}[data-phase=guess] .tile .meta{display:none}[data-phase=guess] .row{width:auto;padding:0}
-[data-phase=guess] input.num{--s:36px;width:calc(var(--n,1)*.7em + 6px);height:1.12em;font-size:var(--s);line-height:1.12em;background:none;box-shadow:none;border-radius:0;color:var(--soft);text-align:center}
-[data-phase=guess] input.num[data-len="3"]{--s:30px}[data-phase=guess] input.num[data-len="4"]{--s:24px}[data-phase=guess] input.num:is([data-len="5"],[data-len="6"]){--s:19px}
-[data-phase=guess] input.num::placeholder{color:var(--soft);opacity:1}[data-phase=guess] input.num::selection{background:var(--key)}
-[data-phase=guess] .on input.num{--s:90px;color:var(--hot);caret-color:var(--fg)}[data-phase=guess] .on input.num[data-len="3"]{--s:76px}[data-phase=guess] .on input.num[data-len="4"]{--s:56px}[data-phase=guess] .on input.num:is([data-len="5"],[data-len="6"]){--s:42px}[data-phase=guess] .on input.num::placeholder{color:var(--hot);opacity:.6}
-[data-phase=guess] .on .u{display:block;position:absolute;top:100%;left:50%;transform:translateX(-50%);font-style:normal;font-weight:700;font-size:19px;line-height:24px;white-space:nowrap}
-.tile{animation:come .45s cubic-bezier(.3,1.5,.6,1) both}.tile[data-i="1"]{animation-delay:.09s}.tile[data-i="2"]{animation-delay:.18s}@keyframes come{from{transform:translateY(24px) scale(.8);opacity:0}}
-@media (min-width:860px){[data-phase=guess] #sum{justify-content:flex-start;gap:12px;margin-bottom:36px}[data-phase=guess] .op{font-size:36px}[data-phase=guess] input.num{--s:44px}[data-phase=guess] input.num[data-len="3"]{--s:34px}[data-phase=guess] .on input.num{--s:120px}[data-phase=guess] .on input.num[data-len="3"]{--s:94px}[data-phase=guess] .on input.num[data-len="4"]{--s:70px}[data-phase=guess] .on input.num:is([data-len="5"],[data-len="6"]){--s:52px}[data-phase=guess] .on .u{font-size:22px;line-height:28px}[data-phase=guess] #say{min-height:0;margin-top:10px}}
-@media (max-width:859px) and (max-height:700px){[data-phase=guess] .on input.num{--s:68px}[data-phase=guess] .on input.num[data-len="3"]{--s:62px}[data-phase=guess] #sum{margin-bottom:26px}}
-[data-phase=guess] #sum{flex-wrap:wrap;align-content:flex-end;min-height:102px}[data-phase=guess] .on input.num:placeholder-shown{caret-color:transparent;animation:wacht 1.4s ease-in-out infinite}@keyframes wacht{50%{opacity:.45}}
-@media (min-width:860px){[data-phase=guess] #sum{min-height:135px}}@media (max-width:859px) and (max-height:700px){[data-phase=guess] #sum{min-height:77px}}
+/* gokken: een vraag tegelijk. De drie vakjes staan er altijd; alleen het gekozen vak is wit en groot */
+.u{display:none}.tile{animation:come .45s cubic-bezier(.3,1.5,.6,1) both;transition:background-color .25s}.tile[data-i="1"]{animation-delay:.07s}.tile[data-i="2"]{animation-delay:.14s}@keyframes come{from{transform:translateY(16px);opacity:0}}
+#sum{transition:grid-template-columns .22s}input.num::selection{background:#ffe48a;color:var(--ink)}
+[data-phase=guess] #sum[data-at="0"]{grid-template-columns:1.6fr 24px 1fr 24px 1fr}[data-phase=guess] #sum[data-at="1"]{grid-template-columns:1fr 24px 1.6fr 24px 1fr}[data-phase=guess] #sum[data-at="2"]{grid-template-columns:1fr 24px 1fr 24px 1.6fr}
+[data-phase=guess] .tile:not(.on){background:var(--key);color:var(--fg)}[data-phase=guess] .tile:not(.on) .lab{color:var(--fg)}[data-phase=guess] .tile:not(.on) .num{background:none;box-shadow:none}[data-phase=guess] .tile:not(.on) .num::placeholder{color:var(--fg);opacity:.75}
+[data-phase=guess] .num{--s:32px}[data-phase=guess] .num[data-len="3"]{--s:30px}[data-phase=guess] .num[data-len="4"]{--s:24px}[data-phase=guess] .num[data-len="5"]{--s:19px}
+[data-phase=guess] .on .num{--s:46px}[data-phase=guess] .on .num[data-len="4"]{--s:40px}[data-phase=guess] .on .num[data-len="5"]{--s:32px}
+#say strong{display:block;font-size:19px;line-height:25px;color:var(--fg)}[data-phase=match] #go:disabled{background:none}
+@media (min-width:860px){#say strong{font-size:24px;line-height:31px}[data-phase=match] #say{min-height:54px}[data-phase=guess] .num{--s:42px}[data-phase=guess] .num[data-len="3"]{--s:36px}[data-phase=guess] .num[data-len="4"]{--s:28px}[data-phase=guess] .num[data-len="5"]{--s:23px}[data-phase=guess] .on .num{--s:70px}[data-phase=guess] .on .num[data-len="3"]{--s:58px}[data-phase=guess] .on .num[data-len="4"]{--s:45px}[data-phase=guess] .on .num[data-len="5"]{--s:37px}[data-phase=guess] #say{min-height:54px}}
+.fit .op.eq{width:20px;justify-self:center;font-size:21px}
+@media (max-width:380px){[data-phase=guess] .on .num[data-len="4"]{--s:34px}[data-phase=guess] .on .num[data-len="5"]{--s:27px}[data-phase=guess] .tile:not(.on) .num[data-len="5"]{--s:18px}[data-phase=guess] .tile:not(.on) .lab{font-size:11px;letter-spacing:-.01em}}
 #go.soft{background:none;color:var(--fg);box-shadow:inset 0 0 0 2px var(--soft)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

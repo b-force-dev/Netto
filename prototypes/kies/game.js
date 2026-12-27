@@ -54,7 +54,7 @@ function play(p) {
   });
   pick(0); focusTile(0);
 }
-function pick(i) { at = i; tiles.forEach((c, k) => c.classList.toggle('on', k === i)); ask(); paint(); }
+function pick(i) { at = i; $('#sum').dataset.at = i; tiles.forEach((c, k) => c.classList.toggle('on', k === i)); ask(); paint(); }
 // het beeld hoort altijd bij de vraag die je gekozen hebt, ook als je de som kloppend maakt
 function look() { const w = show(P.items[at].world); if (w.shownFor !== g[at]) { w.set(g[at]); w.shownFor = g[at]; } }
 function put(i, n, keep) { const e = tiles[i].querySelector('.num'); if (!keep) { if ('value' in e) e.value = n || ''; else e.textContent = n ? fmt(n) : '?'; } e.dataset.len = String(n || '').length; e.style.setProperty('--n', Math.max(1, String(n || '').length)); tiles[i].querySelector('.u').textContent = unit(P.items[i], n); }
@@ -63,15 +63,15 @@ function type(i, n) { g[i] = n; put(i, n, true); if (phase === 'choose') { const
 function after() { fresh = false; paint(); }
 
 function paint() {
-  const f = full(), ok = fits(), c = f ? OP[P.op].calc(g) : 0, line = f ? `${fmt(g[0])} ${P.op} ${fmt(g[1])} = ${fmt(c)}` : '';
+  const f = full(), ok = fits(), c = f ? OP[P.op].calc(g) : 0, line = f ? `${fmt(g[0])} ${P.op} ${fmt(g[1])} = ${fmt(c)}` : '', turn = `Try ${tries.length + 1} of ${TRIES}`;
   if (phase === 'guess' || phase === 'match' || phase === 'choose') look();
   if (phase === 'guess') {
     say('The real answers form this sum');
     const last = f || at === 2; go(!g[at] && !last ? 'Skip for now' : last && mode === 'b' ? 'Show the first answer' : 'Next', !!g[at] || !last); $('#go').classList.toggle('soft', !g[at] && !last); // vraag 1 en 2 mag je open laten
   } else if (phase === 'match') {
     const same = tries.some(t => t.join() === g.join()), t = target(at); $('#sum').classList.toggle('fit', ok);
-    say(fresh ? 'The colours show how close you are. Change your numbers.' : !f ? `Fill in the open ${g.filter(x => !x).length > 1 ? 'numbers' : 'number'} so the sum fits.` : !ok ? `${line}, not ${fmt(g[2])}. Change ${t === null ? 'another number too' : 'any number'}.` : same ? 'You already tried these numbers.' : `${line}. Your sum fits.`);
-    go(!ok ? 'Make the sum fit first' : same ? 'Change a number first' : `Check: try ${tries.length + 1} of ${TRIES}`, ok && !same, ok && !same); if (ok && !was) snd.clunk(); was = ok;
+    say(fresh ? 'The colours show how close you are. Change your numbers.' : !f ? `Fill in the open ${g.filter(x => !x).length > 1 ? 'numbers' : 'number'} so the sum fits.` : !ok ? `<strong>${line}, not ${fmt(g[2])}</strong> Change ${t === null ? 'another number too' : 'any number'}.` : same ? 'You already tried these numbers.' : `<strong>${line}</strong> Your sum fits.`);
+    go(!ok ? `${turn}: make the sum fit` : same ? `${turn}: change a number` : `Check: try ${tries.length + 1} of ${TRIES}`, ok && !same, ok && !same); if (ok && !was) snd.clunk(); was = ok;
   } else if (phase === 'choose') {
     const j = P.hint === 0 ? 1 : 0; if (f) $('#slide input').value = g[j];
     if (ok) pair = [...g];
