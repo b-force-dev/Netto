@@ -24,6 +24,7 @@ export const names = {
   how: t('Zo speel je', 'How to play'), about: t('Over Netto', 'About Netto'), submit: t('Vraag bedenken', 'Create a question'),
 };
 const paths = {
+  menu: '<path d="M3 5.5h18M3 12h18M3 18.5h18"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   back: '<path d="M20 12H5m6-6-6 6 6 6"/>',
   next: '<path d="m9 6 6 6-6 6"/>', prev: '<path d="m15 6-6 6 6 6"/>',
@@ -60,18 +61,66 @@ export function header(page) {
   const tool = (id, label = names[id], content = icon(id), extra = '') =>
     `<a class="tool ${id} ${extra}" href="${href(id)}" aria-label="${label}" title="${label}" ${page === id ? 'aria-current="page"' : ''}>${content}</a>`;
   return `<header class="topbar"><a class="wordmark" href="${href()}" aria-label="Netto · Home">Netto</a>
-    <nav aria-label="${t('Hoofdmenu', 'Main menu')}">
+    <nav aria-label="${t('Snel naar', 'Shortcuts')}">
     ${tool('how', names.how, icon('how') + '<span>' + names.how + '</span>')}
     ${tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), icon('flame') + days, 'streak')}
     ${tool('stats')}${tool('settings')}</nav></header>`;
 }
-export const back = (page = '', label = names[page] || 'Home', args) =>
-  `<a class="subtle back" href="${href(page, args)}">${icon('back')}${label}</a>`;
+function menuContent(page) {
+  const entry = (id, glyph, label = names[id]) => {
+    const url = id === 'daily' ? href('', { daily:dateKey() }) : href(id);
+    return `<a href="${url}" ${id === page ? 'aria-current="page"' : ''}>
+      ${icon(glyph)}${label}${id === 'live' ? '<small>Demo</small>' : ''}</a>`;
+  };
+  return `<div class="drawer-head">
+      <a href="${href()}" aria-label="Netto · Home">Netto</a>
+      <button class="nav-key" aria-label="${t('Menu sluiten','Close menu')}" autofocus>${icon('exit')}</button>
+    </div>
+    <nav aria-label="${t('Hoofdmenu','Main menu')}">
+      ${entry('', 'home', 'Home')}
+      ${entry('daily', 'play', t('Daily van vandaag', 'Today’s Daily'))}
+      ${entry('calendar', 'calendar')}${entry('stats', 'stats')}
+      <h2>${t('Spelen', 'Play')}</h2>
+      ${entry('library', 'cube')}${entry('connection', 'link')}${entry('chain', 'swap')}
+      ${entry('race','clock')}${entry('live','people')}
+      <h2>${t('Meer', 'More')}</h2>
+      ${entry('how','how')}${entry('submit','pen')}${entry('settings','settings')}${entry('about','info')}
+    </nav>`;
+}
+
+// Ook op een speelbord gaat terug naar de bovenliggende pagina van de lopende ronde.
+export function navigation(page, backLink) {
+  const menu = t('Menu openen','Open menu'), back = t('Terug','Back');
+  $('header').insertAdjacentHTML('afterbegin', `<div class="nav-keys">
+    <button class="nav-key" id="nav-open" type="button" aria-label="${menu}" title="${menu}"
+      aria-haspopup="dialog" aria-expanded="false">${icon('menu')}</button>
+    ${backLink ? `<a class="nav-key" id="nav-back" href="${esc(backLink)}" aria-label="${back}" title="${back}">${icon('prev')}</a>` : ''}
+  </div>`);
+  const trigger = $('#nav-open');
+  trigger.onclick = () => {
+    const drawer = document.createElement('dialog');
+    drawer.id = 'sidebar';
+    drawer.setAttribute('aria-label', t('Hoofdmenu', 'Main menu'));
+    drawer.innerHTML = menuContent(page);
+    document.body.append(drawer);
+    drawer.querySelector('button').onclick = () => drawer.close();
+    drawer.onclick = event => {
+      if (event.target === drawer && event.clientX >= drawer.getBoundingClientRect().right) drawer.close();
+    };
+    drawer.onclose = () => {
+      trigger.setAttribute('aria-expanded', 'false');
+      drawer.remove();
+      trigger.focus({ preventScroll:true });
+    };
+    trigger.setAttribute('aria-expanded', 'true');
+    drawer.showModal();
+  };
+}
 export const action = (url, label, glyph = 'arrow', cls = 'primary') =>
   `<a class="action ${cls}" href="${url}">${label}${icon(glyph)}</a>`;
-export const title = (heading, previous, right = '') =>
-  `<div class="page-heading"><div>${back(previous)}<h1>${heading}</h1></div>${right}</div>`;
-export function setupPage(page, titleText = names[page]) {
+export const title = (heading, right = '') =>
+  `<div class="page-heading"><h1>${heading}</h1>${right}</div>`;
+export function setupPage(page, titleText = names[page], backLink = page ? href(page === 'chain' ? 'connection' : '') : null) {
   document.title = titleText ? titleText + ' · Netto' : 'Netto';
   for (const attr of ['world','phase','mode']) delete document.body.dataset[attr];
   document.querySelector('meta[name=theme-color]').content = '#0a1031';
@@ -79,6 +128,7 @@ export function setupPage(page, titleText = names[page]) {
   document.body.dataset.page = page || 'home';
   document.body.innerHTML = `<div class="shell">${header(page)}<main id="content"></main></div>
     <p class="storage-warning" role="status">${t('Opslag staat uit. Voortgang kan verloren gaan.', 'Storage is off. Progress may be lost.')}</p>`;
+  navigation(page, backLink);
   return $('#content');
 }
 export async function copy(button, text) {

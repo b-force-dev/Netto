@@ -42,7 +42,7 @@ function setup(el) {
   const header = live ? demoLabel : `<div class="filters stats-tabs tabs">
     <a href="${href('race')}" ${!demo ? 'aria-current="page"':''}>${icon('person')} Solo</a>
     <a href="${href('race',{type:'duel'})}" ${demo ? 'aria-current="page"':''}>${icon('people')} Online · demo</a></div>`;
-  el.innerHTML = title(names[page], '', header) +
+  el.innerHTML = title(names[page], header) +
     `${draft ? `<div class="resume">${action(route({run:saved.id}), seconds(saved) || live ? t('Speel verder','Resume') : t('Naar de uitslag','View result'),'arrow','quiet')}</div>` : ''}
     <div class="split match-layout">
       <form class="panel form setup-form">
@@ -123,9 +123,9 @@ function demoPanel() {
   </section>`;
 }
 function lobby(s) {
-  const el = setupPage(page);
+  const el = setupPage(page, names[page], route());
   window.scrollTo(0,0);
-  el.innerHTML = title(t('Wachtkamer','Lobby'),page,demoLabel)+
+  el.innerHTML = title(t('Wachtkamer','Lobby'),demoLabel)+
     `<div class="split"><section class="panel match-help">${badge(live ? 'live':'race')}
        <h2>${names[page]}</h2><p>${summary(s)}</p>
        <strong class="room-code">${s.code}</strong>
@@ -238,7 +238,7 @@ function run(state) {
 
 function showResult(s) {
   window.scrollTo(0,0);
-  const el = setupPage(page);
+  const el = setupPage(page, names[page], route());
   const label = live ? t('Eindstand','Final score') : t('Race voorbij','Race finished');
   const rank = demo ? demoRank(s,player).map((who,i)=>`<div class="player"><b>${i+1}</b>${who.name}
     ${who.sample ? '<small>Demo</small>':''}<strong>${who.points} p</strong></div>`).join('') : '';
@@ -253,7 +253,7 @@ function showResult(s) {
         ${it.src ? ` <a href="${it.src}" rel="noopener noreferrer" target="_blank">${t('Bron','Source')}</a>` : ''}</div>`).join('')}
     </details>`;
   }).join('');
-  el.innerHTML = title(label,page,demo ? demoLabel : action(href('stats',{mode:'race'}),names.stats,'stats','quiet')) +
+  el.innerHTML = title(label,demo ? demoLabel : action(href('stats',{mode:'race'}),names.stats,'stats','quiet')) +
     `<div class="split match-layout">
       <section class="panel match-help">
         ${badge(live ? 'live' : 'race')}

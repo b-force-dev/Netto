@@ -1,4 +1,4 @@
-import { $, href, icon, names, dateText, esc, copy } from './ui.js';
+import { $, href, icon, names, dateText, esc, copy, navigation, params } from './ui.js';
 import { t, fmt, tr } from './taal.js';
 import { fits, target, score, limit, valid, squares, shuffled, ops } from './rules.js';
 import { read, record, results, write, settings } from './store.js';
@@ -11,7 +11,7 @@ const minus = plus.replace('M12 4v16', '');
 const gameScreen = $('#game-screen').content;
 
 export function gameLink(mode, id, extra) {
-  return href('', mode === 'daily' ? { daily:id } : { p:id, mode:mode === 'library' ? '' : mode, ...extra });
+  return href('', mode === 'daily' ? { daily:id, ...extra } : { p:id, mode:mode === 'library' ? '' : mode, ...extra });
 }
 export function nextPuzzle(mode, list, from) {
   const played = new Set(results(mode).map(r => r.key));
@@ -55,17 +55,17 @@ function hold(button, getStep) {
   button.addEventListener('contextmenu', e => e.preventDefault());
 }
 
-function setup(label, backLink) {
+function setup(mode, label, backLink) {
   document.body.className = 'playing';
   document.body.dataset.phase = 'play';
   const content = gameScreen.cloneNode(true);
   delete document.body.dataset.page;
   document.body.replaceChildren(content);
   $('#brand').href = href();
-  $('#round-link').href = backLink;
   $('#round-link').textContent = label;
   document.title = label + ' · Netto';
   document.querySelectorAll('[aria-label]').forEach(e => e.setAttribute('aria-label', tr(e.getAttribute('aria-label'))));
+  navigation(mode, backLink);
   $('#ask button:first-child').innerHTML = minus;
   $('#ask button:last-child').innerHTML = plus;
 }
@@ -98,7 +98,8 @@ function controls(mode, key, list, puzzle) {
 // Eén bord voor de Daily, puzzels, verborgen verbanden, kettingen en wedstrijden.
 export async function play({ mode, key, list, puzzle, review = false, timed = null }) {
   const daily = mode === 'daily', connection = mode === 'connection';
-  const label = timed?.label || (daily ? 'Daily · ' + dateText(key) : names[mode] + ' #' + puzzle.id);
+  const gameName = { library:t('Puzzel','Puzzle'), connection:t('Verband','Connection'), chain:t('Ketting','Chain') };
+  const label = timed?.label || (daily ? 'Daily · ' + dateText(key) : gameName[mode] + ' #' + puzzle.id);
   const old = !timed && read('result.' + mode + '.' + key);
   const saved = timed?.saved || ((daily || review) && old);
   const draftKey = 'draft.' + mode + '.' + key;
@@ -106,7 +107,11 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   const max = limit(puzzle), count = puzzle.items.length;
   const indices = puzzle.items.map((_, i) => i);
   const body = document.body;
-  setup(label, timed?.back || href(daily ? 'calendar' : mode));
+  const from = params.get('from');
+  const parent = from === 'stats' ? href('stats', { mode }) : daily
+    ? from === 'calendar' ? href('calendar', { month:key.slice(0,7) }) : href()
+    : href(mode);
+  setup(mode, label, timed?.back || parent);
   body.dataset.mode = mode;
   if (timed) timed.mounted();
   const options = settings();

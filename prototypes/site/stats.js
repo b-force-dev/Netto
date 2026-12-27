@@ -32,7 +32,7 @@ function calendar(page) {
   let visible = isDate(asked + '-01') && asked <= month && asked >= earliest.slice(0,7) ? asked : month;
   const daily = byNumber(library, dailyId(today));
   const score = completed.get(today)?.score;
-  page.innerHTML = title(names.calendar, '', action(href('stats'),names.stats,'stats','quiet')) +
+  page.innerHTML = title(names.calendar, action(href('stats'),names.stats,'stats','quiet')) +
     `<div class="split calendar-wrap">
       <section class="panel month">
         <div class="month-top">
@@ -49,7 +49,7 @@ function calendar(page) {
         <section class="panel today">
           <h2>${t('Vandaag','Today')} <span>· ${dateText(today)}</span></h2>
           ${equationArt(daily)}
-          ${action(gameLink('daily',today), score == null ? t('Speel de Daily','Play today’s Daily') : t('Uitslag','Result') + ' · ' + score + '/100',score == null ? 'play' : 'arrow')}
+          ${action(gameLink('daily',today,{from:'calendar'}), score == null ? t('Speel de Daily','Play today’s Daily') : t('Uitslag','Result') + ' · ' + score + '/100',score == null ? 'play' : 'arrow')}
           <p>${t('Volgende Daily over','Next Daily in')} <span id="countdown" role="timer"></span></p>
         </section>
       </aside>
@@ -80,7 +80,7 @@ function calendar(page) {
         continue;
       }
       const label = dateText(key) + (result ? ' · ' + result.score + '/100' : '');
-      days.push(`<a href="${gameLink('daily',key)}" aria-label="${label}" title="${label}"
+      days.push(`<a href="${gameLink('daily',key,{from:'calendar'})}" aria-label="${label}" title="${label}"
         class="${result ? 'completed' : ''}" ${key===today?'aria-current="date"':''}>${n}${result ? icon(played ? 'flame':'check') : ''}</a>`);
     }
     $('#dates').innerHTML = days.join('');
@@ -100,7 +100,7 @@ function statistics(page) {
   const average = count ? Math.round(data.reduce((sum,r) => sum+r.score,0)/count) : '–';
   const peak = count ? Math.max(...data.map(r=>r.score)) : '–';
   const { current, best } = dailyStreak();
-  const goal = daily ? gameLink('daily',dateKey()) : href(mode);
+  const goal = daily ? gameLink('daily',dateKey(),{from:'stats'}) : href(mode);
   const grouped = race ? [
     [t('Races','Races'),count],
     [t('Punten','Points'), data.reduce((s,r)=>s+r.points,0)],
@@ -119,11 +119,11 @@ function statistics(page) {
   }).join('');
   const history = data.map(r => {
     const name = daily ? dateText(r.key,{day:'numeric', month:'short',year:'numeric'}) : race ? clock(r.duration) + ' · ' + fmt(r.tolerance) + '×' : '#' + r.key;
-    const url = race ? href('race',{ result:r.key }) : gameLink(mode,r.key,{review:1});
+    const url = race ? href('race',{ result:r.key }) : gameLink(mode,r.key,{review:1,from:'stats'});
     return `<a href="${url}"><span>${name}</span><strong>${race ? r.points + '/' + r.entries.length : r.score + '/100'}</strong>${icon('next')}</a>`;
   }).join('');
   const records = `<section class="panel history"><h2>${t('Uitslagen','Results')}</h2><div>${history}</div></section>`;
-  page.innerHTML = title(names.stats, '', `
+  page.innerHTML = title(names.stats, `
     <a class="action quiet" href="${href('calendar')}">${icon('flame')}${current} ${t('op rij','in a row')}${icon('next')}</a>`) +
     `<nav class="filters stats-tabs" aria-label="${t('Spelvorm','Game mode')}">${modes.map(m =>
       `<a href="${href('stats',{mode:m})}" ${m === mode?'aria-current="page"':''}>${names[m]}</a>`).join('')}</nav>

@@ -74,9 +74,8 @@ body:not([data-phase=play]) .tile{background:#fff;color:var(--ink)}body .tile.ti
 .playing header { padding-top:env(safe-area-inset-top); height:calc(46px + env(safe-area-inset-top)) }
 #round-link {
   display:flex; align-items:center; gap:5px; font-size:14px; font-weight:700; color:var(--soft);
-  text-decoration:none; min-height:40px; margin:auto; max-width:65%; line-height:1.15;
+  text-decoration:none; min-height:40px; margin-left:auto; max-width:65%; line-height:1.15; text-align:right;
 }
-#round-link::before { content:""; width:7px; height:7px; flex:none; transform:rotate(45deg); border-left:2px solid; border-bottom:2px solid; margin-right:1px }
 #board { padding-bottom:max(12px,env(safe-area-inset-bottom)) }
 #connect { grid-area:3/1/4/3; display:flex; gap:6px; justify-content:space-between; padding-bottom:4px }
 #connect button {

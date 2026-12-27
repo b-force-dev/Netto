@@ -30,7 +30,7 @@ export async function libraryPage(mode) {
   const intro = connection
     ? t('Zet de vragen op de goede plek, kies het rekenteken en laat je drie schattingen kloppen.', 'Swap the questions, pick the sign and make your three estimates fit.')
     : t('Vier vragen. Reken eerst de twee getallen onder de boog uit. Gebruik die uitkomst voor de tweede stap.', 'Four questions. Start with the two numbers under the bracket. Use that result in the second step.');
-  page.innerHTML = title(names[mode], chain ? 'connection' : '', `
+  page.innerHTML = title(names[mode], `
     <div class="page-actions">
       ${connection ? action(href('chain'), names.chain, 'link', 'quiet') : ''}
       ${next ? action(gameLink(mode, next.id), (played.size ? t('Verder met #', 'Continue #') : t('Begin bij #', 'Start with #')) + next.id, 'play') : ''}
