@@ -41,8 +41,10 @@ function go(text, on = true, hot = false) { const b = $('#go'); b.textContent = 
 function play(p) {
   P = p; T = p.items.map(x => x.truth); run++; stage.clearTimers(); stage.speed = 1; stage.world = null; g = [0, 0, 0]; first = null; tries = []; fresh = was = false; setPhase('guess'); history.replaceState(null, '', `?m=${mode}&p=${p.id}`);
   $('#count').textContent = `Puzzle ${PUZZLES.indexOf(p) + 1} of ${PUZZLES.length}`; $('#copy').hidden = $('#slide').hidden = true; $('#sum').className = '';
+  $('#mini span').innerHTML = p.items.map((it, i) => `${i ? ` ${i > 1 ? '=' : p.op} ` : ''}<button type="button" data-i="${i}" aria-label="${it.name}">?</button>`).join('');
+  document.querySelectorAll('#mini button').forEach((b, i) => b.addEventListener('click', () => { pick(i); tiles[i].querySelector('input').focus(); }));
   document.querySelectorAll('#modes button').forEach(b => { b.classList.toggle('on', b.dataset.m === mode); b.setAttribute('aria-pressed', b.dataset.m === mode); });
-  $('#sum').innerHTML = p.items.map((it, i) => `${i ? `<div class="op${i > 1 ? ' eq' : ''}">${i > 1 ? '=' : p.op}</div>` : ''}<section class="tile" data-i="${i}"><p class="q" id="q${i}">${it.q}</p><div class="row"><button type="button" data-d="-1" aria-label="Less">${MINUS}</button><input class="num" inputmode="numeric" autocomplete="off" placeholder="?" aria-labelledby="q${i}"><button type="button" data-d="1" aria-label="More">${PLUS}</button></div><div class="meta"><div class="lab">${it.name}<span>${it.lab}</span></div><div class="hist"></div></div></section>`).join('');
+  $('#sum').innerHTML = p.items.map((it, i) => `${i ? `<div class="op${i > 1 ? ' eq' : ''}">${i > 1 ? '=' : p.op}</div>` : ''}<section class="tile" data-i="${i}"><p class="q" id="q${i}">${it.q}</p><div class="row"><button type="button" data-d="-1" aria-label="Less">${MINUS}</button><input class="num" inputmode="numeric" autocomplete="off" placeholder="?" aria-labelledby="q${i}"><button type="button" data-d="1" aria-label="More">${PLUS}</button></div><i class="u">${it.u}</i><div class="meta"><div class="lab">${it.name}<span>${it.lab}</span></div><div class="hist"></div></div></section>`).join('');
   tiles = [...document.querySelectorAll('.tile')];
   tiles.forEach((c, i) => {
     const inp = c.querySelector('input');
@@ -55,7 +57,7 @@ function play(p) {
   pick(0); focusTile(0);
 }
 function pick(i) { at = i; tiles.forEach((c, k) => c.classList.toggle('on', k === i)); if (phase === 'guess') { const w = show(P.items[i].world); if (w.shownFor !== g[i] || !g[i]) { w.set(g[i]); w.shownFor = g[i]; } } ask(); paint(); }
-function put(i, n, keep) { const e = tiles[i].querySelector('.num'); if (!keep) { if ('value' in e) e.value = n || ''; else e.textContent = n ? fmt(n) : '?'; } e.dataset.len = String(n || '').length; }
+function put(i, n, keep) { const e = tiles[i].querySelector('.num'); if (!keep) { if ('value' in e) e.value = n || ''; else e.textContent = n ? fmt(n) : '?'; } e.dataset.len = String(n || '').length; e.style.setProperty('--n', Math.max(1, String(n || '').length)); tiles[i].querySelector('.u').textContent = unit(P.items[i], n); }
 function ask(html) { $('#ask p').innerHTML = html || P.items[at].q; const e = canEdit(at); document.querySelectorAll('#ask button').forEach(b => { b.hidden = !e; }); }
 function type(i, n) { g[i] = n; put(i, n, true); if (phase === 'choose') { const k = 3 - P.hint - i, x = OP[P.op].solve(k, g); g[k] = good(x) && n ? x : 0; put(k, g[k]); } after(i); }
 function after(i) { if (phase === 'guess') { const w = show(P.items[i].world); w.set(g[i]); w.shownFor = g[i]; } fresh = false; paint(); }
@@ -63,8 +65,8 @@ function after(i) { if (phase === 'guess') { const w = show(P.items[i].world); w
 function paint() {
   const f = full(), ok = fits(), c = f ? OP[P.op].calc(g) : 0, line = f ? `${fmt(g[0])} ${P.op} ${fmt(g[1])} = ${fmt(c)}` : '';
   if (phase === 'guess') {
-    say(!f ? 'Guess all three numbers. The real answers form this sum.' : ok ? `${line}. Your sum fits.` : `Your sum doesn’t fit yet: ${line}, not ${fmt(g[2])}.`);
-    go(!f ? 'Next' : mode === 'b' ? 'Show the first answer' : ok ? 'Continue' : 'Fix my sum', !!g[at] || f);
+    say(''); document.querySelectorAll('#mini button').forEach((b, i) => { b.textContent = g[i] ? fmt(g[i]) : '?'; b.classList.toggle('on', i === at); });
+    go(f && mode === 'b' ? 'Show the first answer' : 'Next', !!g[at] || f);
   } else if (phase === 'match') {
     const same = tries.some(t => t.join() === g.join()), t = target(at); $('#sum').classList.toggle('fit', ok); if (f) show('fix-' + P.fix).set(g);
     say(fresh ? 'The colours show how close you are. Change your numbers.' : !f ? 'Fill in all three numbers.' : !ok ? `${line}, not ${fmt(g[2])}. Change ${t === null ? 'another number too' : 'any number'}.` : same ? 'You already tried these numbers.' : `${line}. Your sum fits.`);
@@ -78,7 +80,7 @@ function paint() {
 function next() {
   if (performance.now() - since < 450) return; // dubbelklik slaat geen stap over
   snd.wake();
-  if (phase === 'guess') { if (!full()) { tiles[g.findIndex(x => !x)].querySelector('input').focus(); return; } first = [...g]; document.activeElement?.blur(); if (mode === 'b') hint(); else { setPhase('match'); pick(2); focusTile(2); } }
+  if (phase === 'guess') { if (!full()) { const i = g.findIndex(x => !x); pick(i); tiles[i].querySelector('input').focus({ preventScroll: true }); return; } first = [...g]; document.activeElement?.blur(); if (mode === 'b') hint(); else { setPhase('match'); pick(2); focusTile(2); } }
   else if (phase === 'match') check(); else if (phase === 'choose') reveal(); else if (phase === 'hint') choose(); else if (phase === 'reveal') skip(); else if (phase === 'done') play(PUZZLES[(PUZZLES.indexOf(P) + 1) % PUZZLES.length]);
 }
 
@@ -156,7 +158,8 @@ const it2 = i => { const it = P.items[i]; return `${it.fact} <a href="${it.src}"
 function boot() {
   try { stage = new Stage($('#c')); } catch (e) { say('This game needs 3D graphics (WebGL), and this browser has it switched off.'); return; }
   const q = new URLSearchParams(location.search); mode = q.get('m') === 'c' ? 'c' : 'b';
-  $('#go').addEventListener('click', next); $('#go').addEventListener('keydown', e => { if (e.repeat) e.preventDefault(); }); $('#snd').addEventListener('click', () => $('#snd').setAttribute('aria-pressed', snd.toggle())); $('#slide input').addEventListener('input', slid);
+  // dubbelklik: kijk naar de tijd van de klik zelf, ook als de laptop hapert
+  let lastClick = -1e4; $('#go').addEventListener('click', e => { const quick = e.detail > 1 || (e.detail && e.timeStamp - lastClick < 450); lastClick = e.timeStamp; if (!quick) next(); }); $('#go').addEventListener('keydown', e => { if (e.repeat) e.preventDefault(); }); $('#snd').addEventListener('click', () => $('#snd').setAttribute('aria-pressed', snd.toggle())); $('#slide input').addEventListener('input', slid);
   document.querySelectorAll('#ask button').forEach(b => { b.innerHTML = +b.dataset.d > 0 ? PLUS : MINUS; hold(b, () => at, +b.dataset.d); });
   document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => { if (mode !== b.dataset.m) { mode = b.dataset.m; play(P); } }));
   play(PUZZLES.find(p => p.id === Number(q.get('p'))) || PUZZLES[0]);

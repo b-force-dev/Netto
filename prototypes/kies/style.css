@@ -56,4 +56,15 @@ input.num{background:#fff;box-shadow:inset 0 0 0 2px #858bcb}input.num:focus{out
   [data-phase=done] #say{display:block;font-size:20px;min-height:0}#say b{font-size:40px;line-height:52px;padding:0 14px}[data-phase=done] #ask p{display:block;font-size:15px;letter-spacing:0}[data-phase=done] .f{display:block;margin-bottom:7px}
 }
 @media (min-width:860px) and (min-height:720px){header{width:520px}#board{width:520px;padding:92px 40px 40px;gap:20px}#ask p{font-size:33px;min-height:118px}#say{font-size:18px;line-height:24px}[data-phase=done] #ask p{font-size:17px}.num{--s:62px;height:92px;line-height:92px}.num[data-len="3"]{--s:48px}.op{margin-top:40px}#ask button{height:56px}}
+/* gokken: een vraag, een groot getal. De drie vakjes komen pas als je alles hebt ingevuld */
+.u,#mini{display:none}#say:empty{display:none}
+[data-phase=guess] :is(.op,.tile:not(.on),.tile .meta){display:none}[data-phase=guess] #sum{display:block}
+[data-phase=guess] .tile.on{flex-direction:row;align-items:baseline;justify-content:center;gap:12px;padding:0;background:none;box-shadow:none;cursor:text;color:var(--fg)}[data-phase=guess] .row{width:auto;padding:0}
+[data-phase=guess] .u{display:block;font-style:normal;font-weight:700;font-size:22px}
+[data-phase=guess] input.num{--s:88px;width:calc(var(--n,1)*.7em + 8px);height:96px;line-height:96px;background:none;box-shadow:none;border-radius:0;color:var(--hot);caret-color:var(--fg)}[data-phase=guess] input.num[data-len="4"]{--s:72px}[data-phase=guess] input.num:is([data-len="5"],[data-len="6"]){--s:58px}
+[data-phase=guess] input.num::placeholder{color:var(--hot);opacity:.55}[data-phase=guess] input.num::selection{background:var(--key)}
+[data-phase=guess] #mini{display:flex;flex-direction:column;align-items:center;flex:1 0 100%;font-weight:700;font-size:21px;line-height:30px}#mini small{font-weight:500;font-size:14px;line-height:18px;color:var(--soft)}#mini button{min-width:34px;height:34px;padding:0 5px;background:none;font-weight:700;color:var(--soft)}#mini .on{color:var(--hot);box-shadow:inset 0 -3px 0 var(--hot)}
+.tile{animation:come .45s cubic-bezier(.3,1.5,.6,1) both}.tile[data-i="1"]{animation-delay:.09s}.tile[data-i="2"]{animation-delay:.18s}[data-phase=guess] .tile{animation:none}@keyframes come{from{transform:translateY(24px) scale(.8);opacity:0}}
+@media (min-width:860px){[data-phase=guess] .tile.on{justify-content:flex-start}[data-phase=guess] input.num{--s:112px;height:118px;line-height:118px;text-align:left}[data-phase=guess] input.num[data-len="4"]{--s:92px}[data-phase=guess] input.num:is([data-len="5"],[data-len="6"]){--s:72px}[data-phase=guess] #mini{align-items:flex-start;margin-bottom:4px}[data-phase=guess] .u{font-size:26px}#mini button:first-child{margin-left:-5px}}
+@media (max-width:859px) and (max-height:700px){[data-phase=guess] input.num{--s:70px;height:72px;line-height:72px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
