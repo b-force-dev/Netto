@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1156">
+<meta name="robots" content="noindex">
+<title>Netto: your number happens</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b2bc4'/%3E%3Cpath d='M18 3 8 18h7l-2 11 11-16h-7z' fill='%23ffd84d'/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.min.js" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-world="earth" data-mode="load">
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="wipe" aria-hidden="true"></div>
+
+<svg hidden>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 1 4 14h6L8 23l12-14h-7z"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="4.6" cy="11" rx="2.5" ry="3.2"/><ellipse cx="9" cy="5.6" rx="2.6" ry="3.5"/><ellipse cx="15" cy="5.6" rx="2.6" ry="3.5"/><ellipse cx="19.4" cy="11" rx="2.5" ry="3.2"/><path d="M12 11c3.400 0 6.600 4.200 6.600 7.300 0 2-1.500 3-3.300 3-1.300 0-2.100-.6-3.300-.6s-2 .6-3.300.6c-1.800 0-3.300-1-3.300-3C5.400 15.200 8.600 11 12 11z"/></symbol>
+  <symbol id="i-jet" viewBox="0 0 24 24"><path d="M12 0c.9 1.700 1.300 4 1.300 7l1.700 4 6.500 8v2.200L13.300 20 12 24l-1.300-4-8.200 1.200V19L9 11l1.700-4c0-3 .4-5.300 1.300-7z"/></symbol>
+</svg>
+
+<div id="ui">
+  <header>
+    <span id="brand">Netto</span>
+    <button id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path class="w" d="M16 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </header>
+  <div id="head">
+    <h1 id="q">How many lightning flashes happen on Earth every second?</h1>
+    <div id="big" role="status" aria-live="polite"><b id="num"></b><span id="unit"></span></div>
+    <div id="bar" hidden><i></i><u></u><span id="sec"></span></div>
+    <p id="say" aria-live="polite"></p>
+    <div id="eqbig" aria-live="polite"></div>
+  </div>
+  <div id="gap"></div>
+  <div id="dock">
+    <div id="ask">
+      <div id="eq"></div>
+      <div id="pad"></div>
+      <button id="go" class="main" type="button"></button>
+    </div>
+    <p id="hint" hidden>Hold to speed up</p>
+    <div id="tell" hidden></div>
+    <div id="sheet" hidden></div>
+  </div>
+</div>
+<noscript>This prototype needs JavaScript.</noscript>
+<script type="module" src="game.js" onerror="document.querySelector('#say').textContent='Could not load. Check your connection and reload.'"></script>
+</body>
+</html>
