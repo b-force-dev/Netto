@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1a30">
+<meta name="robots" content="noindex">
+<title>Netto: make it true</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1a30'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-8z' fill='%23ffd93b'/%3E%3C/svg%3E">
+<link rel="preload" href="dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<header>
+  <span class="logo">NETTO</span>
+  <div id="strip" aria-label="The sum so far"></div>
+  <button id="snd" class="round" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</header>
+<main id="sky">
+  <h1 id="ask" aria-live="polite"></h1>
+  <div id="count">
+    <input id="num" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Your guess">
+    <div id="unit"></div>
+    <div id="flag"></div>
+  </div>
+</main>
+<div id="say" role="status"></div>
+<div id="slam" aria-live="polite"></div>
+<section id="panel"></section>
+<section id="result" hidden></section>
+<script src="art.js"></script>
+<script src="puzzles.js"></script>
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
