@@ -25,7 +25,7 @@ const MAX = 99999, TRIES = 3, $ = s => document.querySelector(s), body = documen
 const good = x => Number.isInteger(x) && x >= 1 && x <= MAX, near = (a, t) => Math.min(a, t) / Math.max(a, t), pct = x => x === 1 ? 100 : Math.min(99, Math.round(x * 100));
 const heat = (a, t) => { const x = near(a, t); return x === 1 ? 4 : x >= .8 ? 3 : x >= .5 ? 2 : x >= .25 ? 1 : 0; }, WORD = ['very far', 'far', 'close', 'very close', 'exact'], BLOCK = ['🟥', '🟧', '🟨', '🟩', '✅'];
 const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>', MINUS = PLUS.replace('M12 4v16', '');
-let stage, made = {}, mode = 'b', P, T, g, first, tries, at = 0, run = 0, phase, tiles = [], lim = 0, fresh = false, was = false, since = 0, pair = null;
+let stage, made = {}, mode = 'c', P, T, g, first, tries, at = 0, run = 0, phase, tiles = [], lim = 0, fresh = false, was = false, since = 0, pair = null;
 
 const world = k => made[WORLD[k].per ? k + P.id : k] ??= WORLD[k].make(stage, P);
 const full = () => g.every(Boolean), fits = () => full() && OP[P.op].calc(g) === g[2], score = v => v.reduce((s, x, i) => s + near(x, T[i]), 0) / 3;
@@ -39,9 +39,8 @@ function go(text, on = true, hot = false) { const b = $('#go'); b.textContent = 
 
 /* ---------- opbouw ---------- */
 function play(p) {
-  P = p; T = p.items.map(x => x.truth); run++; stage.clearTimers(); stage.speed = 1; stage.world = null; g = [0, 0, 0]; first = null; tries = []; fresh = was = false; setPhase('guess'); history.replaceState(null, '', `?m=${mode}&p=${p.id}`);
-  $('#count').textContent = `Puzzle ${PUZZLES.indexOf(p) + 1} of ${PUZZLES.length}`; $('#copy').hidden = $('#slide').hidden = true; $('#sum').className = '';
-  document.querySelectorAll('#modes button').forEach(b => { b.classList.toggle('on', b.dataset.m === mode); b.setAttribute('aria-pressed', b.dataset.m === mode); });
+  P = p; T = p.items.map(x => x.truth); run++; stage.clearTimers(); stage.speed = 1; stage.world = null; g = [0, 0, 0]; first = null; tries = []; fresh = was = false; setPhase('guess'); history.replaceState(null, '', `?${mode === 'b' ? 'm=b&' : ''}p=${p.id}`);
+  $('#copy').hidden = $('#slide').hidden = true; $('#sum').className = '';
   $('#sum').innerHTML = p.items.map((it, i) => `${i ? `<div class="op${i > 1 ? ' eq' : ''}">${i > 1 ? '=' : p.op}</div>` : ''}<section class="tile" data-i="${i}"><p class="q" id="q${i}">${it.q}</p><div class="row"><button type="button" data-d="-1" aria-label="Less">${MINUS}</button><input class="num" inputmode="numeric" autocomplete="off" placeholder="?" aria-labelledby="q${i}"><button type="button" data-d="1" aria-label="More">${PLUS}</button></div><i class="u">${it.u}</i><div class="meta"><div class="lab">${it.name}<span>${it.lab}</span></div><div class="hist"></div></div></section>`).join('');
   tiles = [...document.querySelectorAll('.tile')];
   tiles.forEach((c, i) => {
@@ -151,18 +150,17 @@ function skip() { run++; stage.clearTimers(); const f = show('end-' + P.finale);
 function result(quick) {
   setPhase('done'); if (!quick) stage.world.after?.(); const mine = mode === 'b' ? g.map((x, i) => i === P.hint ? first[i] : x) : g, s = pct(score(mine)), d = s - pct(score(first)), about = P.items.map((it, i) => `${fmt(T[i])} ${it.is}. ${it.fact} <a href="${it.src}" target="_blank" rel="noopener">Source</a>`);
   tiles.forEach((c, i) => { c.classList.remove('on'); c.querySelector('.q').innerHTML = `<span>${it2(i)}</span>`; lab(i, mine[i]); c.onclick = () => { at = i; tiles.forEach((x, k) => x.classList.toggle('on', k === i)); facts(); }; }); const facts = () => ask(about.map((a, i) => `<span class="f${i === at ? ' on' : ''}">${a}</span>`).join('')); at = 0; tiles[0].classList.add('on'); facts();
-  say(`<b>${s}</b> out of 100${d && first.every(Boolean) ? ` <span class="${d > 0 ? 'up' : 'down'}">${Math.abs(d)} ${d > 0 ? 'better' : 'worse'} than your first guess</span>` : ''}`); go(P === PUZZLES.at(-1) ? 'Back to puzzle 1' : 'Next puzzle', true, true); const cp = $('#copy'); cp.hidden = false; cp.textContent = 'Copy result';
+  say(`<b>${s}</b> out of 100${d && first.every(Boolean) ? ` <span class="${d > 0 ? 'up' : 'down'}">${Math.abs(d)} ${d > 0 ? 'better' : 'worse'} than your first guess</span>` : ''}`); go('Next puzzle', true, true); const cp = $('#copy'); cp.hidden = false; cp.textContent = 'Copy result';
   cp.onclick = async () => { const rows = (mode === 'c' ? tries : [first, mine]).map(t => t.map((x, i) => x ? BLOCK[heat(x, T[i])] : '⬜').join('')).join('\n'); try { await navigator.clipboard.writeText(`Netto #${P.id}: ${s} out of 100\n${rows}`); cp.textContent = 'Copied'; } catch (e) { cp.textContent = 'Could not copy'; } };
 }
 const it2 = i => { const it = P.items[i]; return `${it.fact} <a href="${it.src}" target="_blank" rel="noopener">Source</a>`; };
 
 function boot() {
   try { stage = new Stage($('#c')); } catch (e) { say('This game needs 3D graphics (WebGL), and this browser has it switched off.'); return; }
-  const q = new URLSearchParams(location.search); mode = q.get('m') === 'c' ? 'c' : 'b';
+  const q = new URLSearchParams(location.search); mode = q.get('m') === 'b' ? 'b' : 'c';
   // dubbelklik: kijk naar de tijd van de klik zelf, ook als de laptop hapert
   let lastClick = -1e4; $('#go').addEventListener('click', e => { const quick = e.detail > 1 || (e.detail && e.timeStamp - lastClick < 450); lastClick = e.timeStamp; if (!quick) next(); }); $('#go').addEventListener('keydown', e => { if (e.repeat) e.preventDefault(); }); $('#snd').addEventListener('click', () => $('#snd').setAttribute('aria-pressed', snd.toggle())); $('#slide input').addEventListener('input', slid);
   document.querySelectorAll('#ask button').forEach(b => { b.innerHTML = +b.dataset.d > 0 ? PLUS : MINUS; hold(b, () => at, +b.dataset.d); });
-  document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => { if (mode !== b.dataset.m) { mode = b.dataset.m; play(P); } }));
   play(PUZZLES.find(p => p.id === Number(q.get('p'))) || PUZZLES[0]);
 }
 boot();

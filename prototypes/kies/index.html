@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-phase="guess">
-<header><a id="brand" href="../">Netto</a><span id="count"></span><nav id="modes" aria-label="Format"><button type="button" data-m="b">B<span>: one answer</span></button><button type="button" data-m="c">C<span>: three tries</span></button></nav><button id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+<header><a id="brand" href="./">Netto</a><button id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
 <section id="view" data-world="earth" aria-label="Your numbers"><div id="stage"><canvas id="c" aria-hidden="true"></canvas><div id="labels" aria-hidden="true"></div></div></section>
 <main id="board">
   <p id="say" aria-live="polite"></p>
@@ -26,7 +26,7 @@
     <button id="copy" type="button" hidden>Copy result</button><button id="go" type="button"></button>
   </div>
 </main>
-<noscript>This prototype needs JavaScript.</noscript>
+<noscript>Netto needs JavaScript.</noscript>
 <script type="module" src="game.js" onerror="document.querySelector('#say').textContent='Could not load. Check your connection and reload.'"></script>
 </body>
 </html>
