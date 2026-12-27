@@ -3,7 +3,7 @@ import { PUZZLES } from './puzzles.js';
 import { translate, local, t } from './taal.js';
 
 const worlds = translate(PUZZLES);
-const worldArt = { 1: ['bolt', 'cat', 'plane'], 5: ['film', 'plane', 'plane'], 13: ['cat', 'plane', 'rocket'] };
+const worldArt = { 1: ['bolt', 'dog', 'jet'], 5: ['elephant', 'plane', 'paper'], 13: ['dog', 'plane', 'rocket'] };
 function unpack(p) {
   const world = !p.items && worlds.find(item => p.id === item.id);
   return {

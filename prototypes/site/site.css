@@ -258,7 +258,7 @@ body[data-page=home] #content { padding-bottom:0 }
 .mini-equation>span:nth-of-type(4) { background:linear-gradient(145deg,#cf5243,#b54156) }
 .mini-equation b { font-size:20px; font-weight:700; color:#e4e9ff }
 .mini-equation .drawing { width:70%; display:block; filter:drop-shadow(0 3px 1px #11124833) }
-.puzzle-name { font-size:15px; font-weight:600; margin-block:auto; line-height:1.28; text-wrap:pretty }
+.puzzle-name { font-size:15px; font-weight:600; margin-block:auto; line-height:1.28; text-wrap:pretty; hyphens:auto; overflow-wrap:anywhere }
 .puzzle-bottom { justify-content:space-between; padding:0 17px; border-top:1px solid #ffffff24 }
 .puzzle-bottom a { display:inline-flex; align-items:center; min-height:42px; font-size:14px; font-weight:700; gap:4px; color:#cfd9ff }
 .puzzle-bottom a:last-child { color:var(--yellow) }

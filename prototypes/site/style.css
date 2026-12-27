@@ -71,12 +71,13 @@ body:not([data-phase=play]) .tile{background:#fff;color:var(--ink)}body .tile.ti
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* De terugweg en het geluid blijven buiten het vraagvlak. */
+.playing { height:var(--available-height,100dvh) }
 .playing header { padding-top:env(safe-area-inset-top); height:calc(46px + env(safe-area-inset-top)) }
 #round-link {
   display:flex; align-items:center; gap:5px; font-size:14px; font-weight:700; color:var(--soft);
   text-decoration:none; min-height:40px; margin:auto; max-width:65%; line-height:1.15;
 }
-#round-link::before { content:'‹'; font-size:24px; line-height:1 }
+#round-link::before { content:""; width:7px; height:7px; flex:none; transform:rotate(45deg); border-left:2px solid; border-bottom:2px solid; margin-right:1px }
 #snd { margin-left:0; flex:none }
 #board { padding-bottom:max(12px,env(safe-area-inset-bottom)) }
 #connect { grid-area:3/1/4/3; display:flex; gap:6px; justify-content:space-between; padding-bottom:4px }
@@ -95,6 +96,7 @@ body:not([data-phase=play]) .tile{background:#fff;color:var(--ink)}body .tile.ti
   border-radius:6px 6px 0 0; height:4px; left:0; width:calc(50% - 17px); bottom:calc(100% + 6px); color:var(--soft);
 }
 [data-mode=chain] .op { font-size:22px }
+[data-mode=chain]:not([data-phase=play]) #sum { margin-top:12px }
 [data-mode=chain] .lab { font-size:11px }
 [data-mode=chain] .tile { padding-inline:1px }
 [data-mode=chain] .num { --s:29px }
@@ -110,6 +112,7 @@ body:not([data-phase=play]) .tile{background:#fff;color:var(--ink)}body .tile.ti
 [data-phase=done] #say span { font-size:14px; line-height:1.1; text-align:right }
 [data-phase=done] #ask p { overflow-y:auto; overscroll-behavior:contain; max-height:29svh; align-content:start; text-align:left }
 [data-phase=done] .f { overflow-wrap:anywhere; text-wrap:pretty }
+[data-phase=done].illustrated .f strong { display:block; font-size:16px; line-height:1.28; margin-bottom:4px; color:var(--hot) }
 [data-phase=done] #ask a { font-weight:700; color:var(--hot); display:inline-block; padding:1px }
 [data-phase=done] .tile:focus-visible { outline:3px solid white; outline-offset:3px }
 [data-phase=done] .lab { white-space:normal; overflow-wrap:anywhere; max-width:100% }
@@ -176,6 +179,8 @@ body:not([data-phase=play]) .tile{background:#fff;color:var(--ink)}body .tile.ti
   [data-phase=done][data-mode=chain] .num[data-len="5"] { --s:14px }
   [data-phase=done][data-mode=chain] .num[data-len="6"] { --s:12px }
   [data-phase=done] #say b { font-size:25px; letter-spacing:-.035em }
+  [data-phase=done][data-mode=chain] .lab span { word-spacing:6em; line-height:13px }
+  [data-phase=done] .num[data-len="9"] { --s:11px }
 }
 @media(max-width:380px) {
   #round-link { font-size:12px }
@@ -206,6 +211,20 @@ body:not([data-phase=play]) .tile{background:#fff;color:var(--ink)}body .tile.ti
   .playing #board { margin-block:auto }
   .playing #snd { height:35px }
   [data-phase=play] #ask p { font-size:15px }
+}
+@media(max-width:859px) {
+  .playing[data-keyboard] { overflow:auto }
+  .playing[data-keyboard] header { height:calc(38px + env(safe-area-inset-top)) }
+  [data-keyboard] #board { gap:5px; padding-block:4px }
+  [data-keyboard] #ask p, [data-keyboard] #ask p[data-size=long] { font-size:16px }
+  [data-keyboard] #ask button, [data-keyboard] #connect button { min-height:38px; height:38px }
+  [data-keyboard] #go { min-height:42px; font-size:16px }
+  [data-keyboard] .num { height:36px; line-height:36px }
+  [data-keyboard] .tile { padding-block:3px }
+  [data-keyboard] .op { margin-top:8px }
+  [data-keyboard] :is(.fit,.bad) .op { margin-top:2px }
+  [data-keyboard=short] #connect { padding:0 }
+  [data-keyboard=short] #ask p { font-size:15px }
 }
 
 /* De klok is het enige extra gegeven tijdens de race. */

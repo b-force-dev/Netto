@@ -7,6 +7,21 @@ import { home } from './home.js';
 
 document.documentElement.lang = NL ? 'nl' : 'en';
 document.documentElement.dataset.motion = settings().motion ? 'on' : 'off';
+// Ook als de browser de toetsenbordhoogte niet van 100dvh aftrekt.
+if (window.visualViewport) {
+  const fitScreen = () => {
+    const h = Math.round(visualViewport.height);
+    if (visualViewport.scale !== 1 || h >= innerHeight - 80) {
+      document.body.style.removeProperty('--available-height');
+      delete document.body.dataset.keyboard;
+      return;
+    }
+    document.body.style.setProperty('--available-height', h + 'px');
+    document.body.dataset.keyboard = h < 360 ? 'short' : 'open';
+  };
+  visualViewport.addEventListener('resize', fitScreen);
+  fitScreen();
+}
 // Ook bij terugnavigeren moet de net gespeelde puzzel als gespeeld tellen.
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 

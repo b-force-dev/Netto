@@ -14,6 +14,10 @@ const frame = box(8,15,84,72,honey,8)+box(8,10,84,72,yellow,8)+box(16,18,68,56,n
 const time = dot(50,53,41,honey)+dot(50,49,41,yellow)+dot(50,49,33,white)+line('M50 25v24l16 10',navy,6)+dot(50,49,5,red);
 const ring = '<ellipse cx="50" cy="50" rx="43" ry="15" fill="none" stroke="#bcf7ff" stroke-width="4"/>';
 const art = {
+  dog: oval(50,49,35,34,'#f3a859')+spin(18,oval(17,51,13,26,'#9b5335'))+spin(-18,oval(83,51,13,26,'#9b5335'))+oval(50,65,21,17,'#ffe0a2')+oval(51,78,7,10,'#ff7783')+dot(36,46,5,navy)+dot(64,46,5,navy)+dot(37,44,1.7)+dot(65,44,1.7)+line('M38 68q6 7 12-1 6 8 12 1M50 68v-6',navy,3)+oval(50,59,9,6,navy),
+  jet: spin(32,path('M50 3Q54 9 55 36L87 77H56L53 91H47L44 77H13L45 36Q46 9 50 3Z',ice)+path('M50 3V90H47L44 77H13L45 36Q46 9 50 3Z')+path('M19 69 44 43 40 65ZM81 69 56 43 60 65Z',white)+line('M47 29h6',navy,3)+line('M32 80v8m36-8v8',red,4)),
+  paper: path('M7 36 96 10 54 92 42 57Z')+path('M7 36 96 10 42 57Z',ice)+path('M34 51 96 10 42 57 32 77Z',blue)+path('M42 57 32 77 47 70Z',navy),
+  elephant: dot(25,41,23,lilac)+dot(75,41,23,lilac)+dot(23,43,17,'#e998bd')+dot(77,43,17,'#e998bd')+oval(50,43,28,32,ice)+path('M27 58Q23 70 17 70Q32 82 40 62ZM73 58Q77 70 83 70Q68 82 60 62Z')+dot(38,45,4,navy)+dot(62,45,4,navy)+line('M50 57v16q0 20 18 10',ice,17)+line('M45 67h9m-8 7h8','#6093d7',2),
   music: path('M33 24 83 11V66H74V30L42 38V76H33Z',honey)+path('M30 19 80 6V65H72V25L38 34V74H30Z',yellow)+oval(25,75,14,11,honey)+oval(24,72,14,11,yellow)+oval(67,66,14,11,honey)+oval(66,63,14,11,yellow)+line('M13 21v10M8 26h10',mint),
   burger: box(10,66,80,22,honey,11)+box(10,64,80,16,yellow,8)+box(7,51,86,16,'#7c3d37',8)+path('M11 49H90L69 66 44 53Z',yellow)+box(9,43,82,10,red,5)+line('M11 43q10-8 20 0t20 0 20 0 18 0',mint,9)+path('M9 39Q13 8 50 8T91 39Z',honey)+path('M11 34Q18 7 50 7T89 34Z',yellow)+line('M30 24l3-2m15-7 2 3m16 2 3 2M47 29l2-2',white,3),
   art: frame+box(18,20,64,52,ice,1)+dot(66,34,8,yellow)+path('M18 72V55l21-20 23 25 10-10 10 7v15Z',blue)+path('M18 72V56l22-8 30 24Z',mint)+line('M17 14h36',white,2),

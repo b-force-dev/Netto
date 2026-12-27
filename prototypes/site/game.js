@@ -387,11 +387,12 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     if (!scene) look();
     const html = items().map((it, k) => {
       const value = fmt(it.truth);
-      const what = it.is ? value + ' ' + it.is + '.' : it.name + ' · ' + value + (it.lab ? ' ' + it.lab : '');
+      const what = it.is ? value + ' ' + it.is + '.' : it.fact && !it.lab ? it.q : it.name + ' · ' + value + (it.lab ? ' ' + it.lab : '');
       const source = it.src ? ` <a href="${esc(it.src)}" target="_blank" rel="noopener noreferrer">${tr('Source')}</a>` : '';
       return `<span class="f${k === i ? ' on' : ''}"><strong>${esc(what)}</strong> ${esc(it.fact || it.q)}${source}</span>`;
     });
     $('#ask p').innerHTML = html.join('');
+    $('#ask p').scrollTop = 0;
   }
   function finish() {
     if (phase !== 'reveal') return;
