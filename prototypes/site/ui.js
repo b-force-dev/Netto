@@ -74,6 +74,8 @@ export const title = (heading, previous, right = '') =>
   `<div class="page-heading"><div>${back(previous)}<h1>${heading}</h1></div>${right}</div>`;
 export function setupPage(page, titleText = names[page]) {
   document.title = titleText ? titleText + ' · Netto' : 'Netto';
+  for (const attr of ['world','phase','mode']) delete document.body.dataset[attr];
+  document.querySelector('meta[name=theme-color]').content = '#0c1156';
   document.body.className = 'portal';
   document.body.dataset.page = page || 'home';
   document.body.innerHTML = `<div class="shell">${header(page)}<main id="content"></main></div>
