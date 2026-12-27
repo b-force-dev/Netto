@@ -5,7 +5,7 @@ import { label } from './taal.js';
 
 export const CAP = 5000;          // zoveel dingen tekenen we echt; daarboven zeggen we het eerlijk
 const CALM = matchMedia('(prefers-reduced-motion: reduce)');
-export const calm = () => CALM.matches;
+export const calm = () => CALM.matches || document.documentElement.dataset.motion === 'off';
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const ease = t => 1 - (1 - t) ** 3, io = t => t * t * (3 - 2 * t);

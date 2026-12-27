@@ -1,7 +1,9 @@
 // Alle geluiden worden live gemaakt met WebAudio. Pas na de eerste tik.
-let ac, out, noise, on = true, last = {};
+import { settings, configure } from './store.js';
+let ac, out, noise, on = settings().sound, last = {};
 export const isOn = () => on;
 export function wake() {
+  if (!on) return;
   if (!ac) {
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
     ac = new C(); out = ac.createDynamicsCompressor(); const v = ac.createGain(); v.gain.value = .55; out.connect(v); v.connect(ac.destination);
@@ -9,7 +11,7 @@ export function wake() {
   }
   if (on && ac.state === 'suspended') ac.resume();
 }
-export function toggle() { on = !on; wake(); if (ac) on ? ac.resume() : ac.suspend(); return on; }
+export function toggle() { on = !on; configure({ sound: on }); wake(); if (ac) on ? ac.resume() : ac.suspend(); return on; }
 const ok = (k, gap) => { if (!ac || !on || ac.state !== 'running') return false; const t = ac.currentTime; if (last[k] && t - last[k] < gap) return false; last[k] = t; return true; };
 function env(g, t, a, peak, d) { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); }
 function tone(type, f0, f1, d, peak, delay = 0) {
