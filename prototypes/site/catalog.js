@@ -1,0 +1,30 @@
+import bank from './bank/library.js';
+import { PUZZLES } from './puzzles.js';
+import { translate, local, t } from './taal.js';
+
+const worlds = translate(PUZZLES);
+const worldArt = { 1: ['bolt', 'cat', 'plane'], 5: ['film', 'plane', 'plane'], 13: ['cat', 'plane', 'rocket'] };
+function unpack(p) {
+  const world = !p.items && worlds.find(item => p.id === item.id);
+  return {
+    ...p, ...world,
+    items: (world || p).items.map((it, i) => ({
+      ...it, q: local(it.q), fact: local(it.fact), name: local(it.name) || t('Vraag ', 'Question ') + (i + 1),
+      lab: local(it.lab) || '', art: it.art || worldArt[p.id][i],
+    })),
+  };
+}
+export const library = bank.map(unpack);
+export const byNumber = (list, number) => list.find(p => p.id === Number(number));
+export const levelName = level => ({
+  easy: t('Makkelijk', 'Easy'),
+  intermediate: t('Gemiddeld', 'Medium'),
+  hard: t('Moeilijk', 'Hard'),
+  'extremely-hard': t('Extreem', 'Extreme'),
+})[level];
+export async function collection(mode) {
+  if (mode === 'connection') return (await import('./bank/connection.js')).default.map(unpack);
+  if (mode === 'chain') return (await import('./bank/chain.js')).default.map(unpack);
+  if (mode === 'race' || mode === 'live') return (await import('./bank/race.js')).default.map(unpack);
+  return library;
+}

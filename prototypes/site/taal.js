@@ -1,6 +1,10 @@
-// Taal. Engels is de hoofdtaal van Netto; dit proefadres staat voorlopig op Nederlands. ?lang=en geeft Engels.
-const DEFAULT = 'nl', asked = new URLSearchParams(location.search).get('lang');
-export const NL = (asked || DEFAULT) === 'nl', LOCALE = NL ? 'nl-NL' : 'en-US', KEEP = asked ? `lang=${NL ? 'nl' : 'en'}&` : '';
+// Een taal in de URL heeft voorrang op de voorkeur in de instellingen.
+import { read } from './store.js';
+const asked = new URLSearchParams(location.search).get('lang');
+export const NL = (asked || read('options')?.lang) !== 'en', LOCALE = NL ? 'nl-NL' : 'en-US';
+export const KEEP = asked ? `lang=${NL ? 'nl' : 'en'}&` : '';
+export const t = (nl, en) => NL ? nl : en;
+export const local = pair => Array.isArray(pair) ? t(...pair) : pair;
 export const fmt = n => n.toLocaleString(LOCALE, { useGrouping: 'always' });
 const UI = {
   'Skip': 'Overslaan', 'Next': 'Volgende', 'Type a number': 'Typ een getal', 'Make the sum fit': 'Maak de som kloppend', 
