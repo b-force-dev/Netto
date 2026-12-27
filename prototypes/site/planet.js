@@ -104,13 +104,14 @@ export function planet(canvas, animate) {
   const bolt = add(scene, boltGeo(), new THREE.MeshBasicMaterial({ vertexColors: true }), -3.64, 1.62, 3);
   bolt.rotation.set(.04, -.43, -.17);
   bolt.scale.setScalar(1.15);
-  const plus = group(3.49, -1.95, 4.5);
+  const plus = group(3.6, -1.82, 4.5);
+  plus.scale.setScalar(.85);
   for (const a of [0, Math.PI / 2]) {
-    add(plus, new THREE.BoxGeometry(1.12, .35, .3), '#ffdd40', 0, 0, 0).rotation.z = a;
+    add(plus, new THREE.BoxGeometry(1.12, .33, .3), '#9fddff', 0, 0, 0).rotation.z = a;
   }
   plus.rotation.set(.29, -.4, -.26);
-  const equal = group(-1.58, -2.96, 4.6);
-  for (const y of [-.19, .19]) add(equal, new THREE.BoxGeometry(.94, .24, .25), '#ff887a', 0, y, 0);
+  const equal = group(-1.45, -3.09, 4.6);
+  for (const y of [-.16, .16]) add(equal, new THREE.BoxGeometry(.84, .21, .22), '#bfa5ff', 0, y, 0);
   equal.rotation.set(.36, .14, -.24);
 
   let visible = false, frame, last = 0;
