@@ -41,8 +41,6 @@ function go(text, on = true, hot = false) { const b = $('#go'); b.textContent = 
 function play(p) {
   P = p; T = p.items.map(x => x.truth); run++; stage.clearTimers(); stage.speed = 1; stage.world = null; g = [0, 0, 0]; first = null; tries = []; fresh = was = false; setPhase('guess'); history.replaceState(null, '', `?m=${mode}&p=${p.id}`);
   $('#count').textContent = `Puzzle ${PUZZLES.indexOf(p) + 1} of ${PUZZLES.length}`; $('#copy').hidden = $('#slide').hidden = true; $('#sum').className = '';
-  $('#mini span').innerHTML = p.items.map((it, i) => `${i ? ` ${i > 1 ? '=' : p.op} ` : ''}<button type="button" data-i="${i}" aria-label="${it.name}">?</button>`).join('');
-  document.querySelectorAll('#mini button').forEach((b, i) => b.addEventListener('click', () => { pick(i); tiles[i].querySelector('input').focus(); }));
   document.querySelectorAll('#modes button').forEach(b => { b.classList.toggle('on', b.dataset.m === mode); b.setAttribute('aria-pressed', b.dataset.m === mode); });
   $('#sum').innerHTML = p.items.map((it, i) => `${i ? `<div class="op${i > 1 ? ' eq' : ''}">${i > 1 ? '=' : p.op}</div>` : ''}<section class="tile" data-i="${i}"><p class="q" id="q${i}">${it.q}</p><div class="row"><button type="button" data-d="-1" aria-label="Less">${MINUS}</button><input class="num" inputmode="numeric" autocomplete="off" placeholder="?" aria-labelledby="q${i}"><button type="button" data-d="1" aria-label="More">${PLUS}</button></div><i class="u">${it.u}</i><div class="meta"><div class="lab">${it.name}<span>${it.lab}</span></div><div class="hist"></div></div></section>`).join('');
   tiles = [...document.querySelectorAll('.tile')];
@@ -68,7 +66,7 @@ function paint() {
   const f = full(), ok = fits(), c = f ? OP[P.op].calc(g) : 0, line = f ? `${fmt(g[0])} ${P.op} ${fmt(g[1])} = ${fmt(c)}` : '';
   if (phase === 'guess' || phase === 'match' || phase === 'choose') look();
   if (phase === 'guess') {
-    say(''); document.querySelectorAll('#mini button').forEach((b, i) => { b.textContent = g[i] ? fmt(g[i]) : '?'; b.classList.toggle('on', i === at); });
+    say('The real answers form this sum');
     go(f && mode === 'b' ? 'Show the first answer' : 'Next', !!g[at] || f);
   } else if (phase === 'match') {
     const same = tries.some(t => t.join() === g.join()), t = target(at); $('#sum').classList.toggle('fit', ok);
