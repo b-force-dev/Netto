@@ -8,7 +8,7 @@ import { shuffled } from './rules.js';
 
 export function equationArt(p, hidden = false) {
   return `<span class="mini-equation" aria-hidden="true">${p.items.map((it, i) => {
-    const sign = i === p.items.length - 1 ? '=' : hidden ? '?' : i === 1 ? p.op : p.op2;
+    const sign = hidden ? '·' : i === p.items.length - 1 ? '=' : i === 1 ? p.op : p.op2;
     return (i ? '<b>' + sign + '</b>' : '') + '<span>' + drawing(it.art) + '</span>';
   }).join('')}</span>`;
 }
@@ -17,6 +17,7 @@ export async function libraryPage(mode) {
   const page = setupPage(mode);
   const list = await collection(mode);
   const connection = mode === 'connection', chain = mode === 'chain';
+  const previews = connection ? list.map(p => ({ ...p, items:shuffled(p.items) })) : list;
   const played = new Map(results(mode).map(r => [r.key, r]));
   const levels = [...new Set(list.map(p => p.level))];
   const filters = [
@@ -48,7 +49,7 @@ export async function libraryPage(mode) {
     <div id="grid" class="puzzle-grid"></div>`;
   function show() {
     const term = $('#search').value.toLocaleLowerCase().trim().replace(/^#/, '');
-    visible = list.filter(p => {
+    visible = previews.filter(p => {
       const match = !filter || p.level === filter || (filter === 'world' && p.finale) || (filter === 'unplayed' && !played.has(String(p.id)));
       return match && (!term || (/^\d+$/.test(term) ? String(p.id) === term :
         p.items.some(it => (it.name + ' ' + it.q).toLocaleLowerCase().includes(term))));

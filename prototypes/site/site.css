@@ -528,3 +528,84 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   .portal dialog { padding:19px }
   .portal dialog .action { font-size:16px; padding:10px 15px }
 }
+
+/* Wedstrijden en demokamers */
+.page-heading .tabs { margin:0 }
+.tabs a { display:flex; align-items:center; gap:7px }
+.tabs a .icon { width:20px; height:20px }
+.match-layout { grid-template-columns:1.04fr 1fr; align-items:stretch }
+.setup-form { gap:16px }
+.setup-form fieldset { border:none; margin:0; padding:0; min-width:0 }
+.setup-form legend { font-weight:700; color:#e4e9ff; margin:0 0 7px; padding:0 }
+.form .select-row { display:flex; gap:7px }
+.select-row label { display:grid; flex:1; position:relative }
+.select-row input { position:absolute; width:100%; height:100%; margin:0; opacity:0 }
+.select-row span { display:grid; place-items:center; background:#ffffff19; border-radius:12px; min-height:44px; font-size:16px }
+.select-row input:checked+span { color:var(--ink); background:var(--yellow) }
+.select-row input:focus-visible+span { outline:3px solid white; outline-offset:2px }
+.select-row input, .tolerance input { cursor:pointer }
+.setup-form .tolerance { grid-template-columns:1fr auto; align-items:center; row-gap:4px }
+.tolerance output { color:var(--yellow); font-weight:700 }
+.setup-form .tolerance input[type=range] { grid-column:1/-1; padding:0; margin:0; height:25px; accent-color:var(--yellow) }
+.tolerance small { grid-column:1/-1; font-weight:500; text-wrap:pretty }
+.match-help, .demo-room, .lobby, .review { display:flex; flex-direction:column; gap:15px; align-items:flex-start }
+.match-help .badge { width:86px; height:86px }
+.match-help h2 { font-size:27px }
+.match-help p { max-width:45ch }
+.match-help #best {
+  display:flex; align-items:center; gap:10px; padding:13px 15px; border-radius:13px;
+  background:#ffffff12; font-weight:700; width:100%; margin-top:auto;
+}
+.match-help #best .icon { color:var(--yellow) }
+.match-help #best b { font-size:21px; margin-left:auto; color:var(--yellow) }
+.match-help .subtle { min-height:32px }
+.demo-label { background:#143e65; color:#85ffde; border:1px solid #68f0d275; border-radius:12px; padding:6px 12px; font-weight:700; font-size:15px }
+.demo-room .room-row {
+  display:flex; align-items:center; justify-content:space-between; text-align:left; padding:13px;
+  border-radius:14px; background:#ffffff15; width:100%; gap:8px;
+}
+.room-row b { display:block; font-size:19px; color:var(--yellow); letter-spacing:.1em }
+.room-row small { display:block; margin-top:3px }
+.demo-room .form { display:flex; gap:10px; width:100%; align-items:flex-end; flex-wrap:wrap }
+#join label { flex:1; min-width:116px }
+#join input { text-transform:uppercase; font-weight:700; letter-spacing:.1em }
+#join .action { font-size:16px; padding:10px 14px; min-height:47px }
+#join-err { width:100%; color:#ffbbaa }
+#join-err:empty { display:none }
+.room-code { display:block; color:var(--yellow); font:400 36px/1.1 var(--head); letter-spacing:.15em }
+.player { display:flex; align-items:center; width:100%; min-height:45px; font-weight:700; border-bottom:1px solid #ffffff20; gap:10px }
+.player .icon:last-child, .player strong { margin-left:auto; color:var(--green) }
+.lobby .action { margin-top:auto; width:100% }
+.review details { width:100%; border-top:1px solid var(--line) }
+.review summary { padding-top:14px; font-weight:700; cursor:pointer }
+.review summary b { margin-left:12px; color:var(--light) }
+.review summary span { color:var(--yellow); float:right }
+.review-q { padding:11px 0 }
+.review-q p { font-size:15px; margin-bottom:5px }
+.review-q strong { color:var(--green) }
+.review-q a { color:var(--yellow); text-decoration:underline; margin-left:7px }
+.resume { margin:0 0 16px }
+@media(min-width:861px) and (max-height:650px) {
+  .match-layout .panel { padding:17px 22px; gap:13px }
+  .match-help .badge { width:70px; height:70px }
+  .match-help p, .demo-room p { font-size:15px }
+  .setup-form.form { gap:12px }
+  .setup-form .action { min-height:46px }
+}
+@media(max-width:850px) {
+  .match-layout { grid-template-columns:minmax(0,1fr) }
+  .match-layout .panel { padding:18px }
+  .match-help .badge { width:65px; height:65px }
+  .match-help h2 { font-size:22px }
+  .setup-form .select-row { gap:5px }
+  .select-row span { font-size:14px; min-height:42px }
+  .demo-label { font-size:13px }
+}
+@media(max-width:680px) {
+  [data-page=race] .page-heading { gap:10px }
+  .page-heading .tabs { width:100% }
+  .tabs a { flex:1; justify-content:center; padding-inline:8px }
+  .match-layout .setup-form { gap:14px }
+  .match-help .badge { width:55px; height:55px }
+  .tolerance small { font-size:13px }
+}
