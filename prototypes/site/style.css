@@ -1,0 +1,71 @@
+/* kleuren per wereld: de linkerkant (laptop) of onderkant (telefoon) heeft de kleur van de wereld */
+:root{--bg:#0c1156;--fg:#fff;--soft:#c3ccff;--hot:#FFD84A;--hotink:#14163B;--ink:#14163B;--muted:#4C519C;--yellow:#FFD84A;--key:rgba(255,255,255,.15);--head:'Archivo Black',system-ui,sans-serif;--text:'Space Grotesk',system-ui,sans-serif}
+[data-world=pups]{--bg:#ffd23f;--fg:#2b1606;--soft:#5d3506;--hot:#c9281a;--hotink:#fff;--key:rgba(90,45,0,.15)}
+[data-world=dogs]{--bg:#0f8285;--soft:#d3f3ee}[data-world=flight]{--bg:#8fd6ee;--fg:#10244a;--soft:#23406d;--hot:#c22a16;--hotink:#fff;--key:rgba(16,36,74,.14)}
+[data-world=tower]{--bg:#1465a8;--soft:#e2f2ff}[data-world=stack]{--bg:#133a8c;--soft:#cfdcff}[data-world=tray]{--bg:#141a72}[data-world=zoo]{--bg:#5b35c8;--soft:#e4dcff}[data-world=dune]{--bg:#a83f24;--soft:#ffe3d6}[data-world=sky]{--bg:#1763c7;--soft:#dbe9ff}[data-world=lanes]{--bg:#3d2a9c;--soft:#ddd5ff}[data-world=relay]{--bg:#33208f;--soft:#ddd5ff}[data-world=jets]{--bg:#4a1a5e;--soft:#ffdfe0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative;color:var(--fg);font:500 16px/1.35 var(--text);background:var(--bg);transition:background-color .3s}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation}p{margin:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+header{flex:none;display:flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 14px;z-index:3}
+#brand{font:400 21px/1 var(--head);color:var(--hot);text-decoration:none}
+
+#snd{margin-left:auto;width:42px;height:44px;background:none;display:grid;place-items:center}#snd svg{width:23px}#snd[aria-pressed=false] .w,#snd[aria-pressed=true] .x{display:none}
+
+#view{flex:1;min-height:0;display:flex}#stage{position:relative;flex:1;overflow:hidden}#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#fff}#view:is([data-world=pups],[data-world=flight]) #labels{color:var(--ink)}
+#labels span{position:absolute;left:0;top:0;font-weight:600;font-size:13px;line-height:1.15;text-align:center;white-space:nowrap;will-change:transform}#labels .tick{font-size:12px;opacity:.9}#view[data-world=tower] .tick{text-shadow:0 0 3px #14163bcc}#labels span:not(.tick):not(.pill){background:var(--ink);color:#fff;border-radius:7px;padding:3px 8px}#labels .pill{font-weight:700;font-size:14px;color:var(--ink);background:#fff;border-radius:7px;padding:2px 7px}
+#labels .dim{background:#ffffff40;color:#fff}[data-phase=done] #labels{display:none}
+
+/* het bord: vraag, eerdere sommen, de som van nu, min en plus, een knop. Effen achtergrond, dus nooit tekst over een plaatje */
+#board{flex:none;position:relative;z-index:2;background:var(--bg);transition:background-color .3s;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:8px 12px 12px}
+#board::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:26px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+#ask{display:contents}#ask p{grid-area:1/1/2/3;font-weight:700;font-size:22px;line-height:1.2;padding:4px 0 6px;text-align:center;text-wrap:balance}#ask a{color:inherit;white-space:nowrap}
+#say{grid-area:2/1/3/3;text-align:center;font-weight:600;font-size:16px;line-height:21px;min-height:21px;color:var(--soft);text-wrap:balance}
+:is([data-phase=play],[data-phase=choose],[data-phase=fix]) #say{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)} /* alleen voor de schermlezer */
+/* bij de antwoorden staat de tekst op de plek van de vraag; min en plus houden onzichtbaar hun ruimte, dus de som blijft staan */
+:is([data-phase=hint],[data-phase=reveal]) #ask p{display:none}:is([data-phase=hint],[data-phase=reveal]) #say{grid-row:1;align-self:center;font-weight:700;font-size:20px;line-height:25px;min-height:50px;display:grid;align-content:center;color:var(--fg)}:is([data-phase=choose],[data-phase=hint],[data-phase=reveal]) #ask button{visibility:hidden}
+#sum{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:4px}#sum{grid-area:4/1/5/3;color:var(--ink)}
+#ask button{grid-row:5;height:48px;border-radius:13px;background:var(--key);color:var(--fg);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}#ask button:disabled{opacity:.4;cursor:default}#ask svg{width:22px;pointer-events:none}#ask button.down{background:var(--hot);color:var(--hotink)}
+#foot{grid-area:6/1/7/3;display:flex;gap:8px}
+#go,#copy{flex:1;min-width:0;min-height:52px;padding:6px 10px;border-radius:14px;font-weight:700;font-size:18px}#go{background:var(--hot);color:var(--hotink)}#go:disabled{background:none;color:var(--soft);cursor:default}#go.soft{background:none;color:var(--fg);box-shadow:inset 0 0 0 2px var(--soft)}#go.gone{visibility:hidden}#copy{background:var(--key)}
+
+/* de som van nu */
+.op{align-self:start;margin-top:17px;height:26px;display:grid;place-items:center;color:var(--fg);font:700 26px/1 var(--text)}
+.tile{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:14px;background:var(--key);color:var(--fg);box-shadow:0 0 0 3px transparent;text-align:center;cursor:pointer;transition:background-color .2s}
+.tile.on{background:#fff;color:var(--ink);box-shadow:0 0 0 4px var(--hot)}:is(.fit,.bad) .tile{background:#fff;color:var(--ink)}
+.row{width:100%;padding:0 3px}.num{--s:37px;display:block;width:100%;min-width:0;height:52px;padding:0;border:0;border-radius:10px;background:none;text-align:center;font:400 var(--s)/52px var(--head);font-variant-numeric:tabular-nums}.num[data-len="3"]{--s:32px}.num[data-len="4"]{--s:25px}.num[data-len="5"]{--s:20px}
+input.num::placeholder{color:inherit;opacity:.65}.on input.num{box-shadow:inset 0 0 0 2px #858bcb}input.num:focus{outline:0;box-shadow:inset 0 0 0 3px var(--ink)}input.num:focus::placeholder{color:transparent}input.num::selection{background:#ffe48a;color:var(--ink)}
+.lab{font-weight:700;font-size:12.5px;line-height:15px;white-space:nowrap}.lab span{display:block;font-weight:500}
+body:not([data-phase=play]) .tile{background:#fff;color:var(--ink)}body .tile.tile.tile.lock{background:var(--yellow);color:var(--ink)}
+[data-world=pups] .tile.lock{box-shadow:0 0 0 3px var(--ink)}body:not([data-phase=done]) #board{user-select:none;-webkit-user-select:none}input.num{user-select:text;-webkit-user-select:text}
+/* kiezen welk antwoord je wilt zien */
+[data-phase=choose] .tile:not(.no){box-shadow:0 0 0 4px var(--hot);animation:kies 1.3s ease-in-out infinite}[data-phase=choose] .tile[data-i="1"]{animation-delay:.12s}[data-phase=choose] .tile[data-i="2"]{animation-delay:.24s}@keyframes kies{50%{transform:translateY(-5px)}}[data-phase=choose] .tile.no{opacity:.45;cursor:default}[data-phase=choose] input{pointer-events:none}.tile.lock.on{box-shadow:0 0 0 4px #fff}
+:is([data-world=pups],[data-world=flight]) .tile.lock.on{box-shadow:0 0 0 4px var(--ink)}
+.num.new{animation:pop .35s}@keyframes pop{from{transform:scale(1.35)}}
+/* klopt de som? de tekens tussen de vakken worden groen of rood, en = wordt een doorgestreepte = */
+:is(.fit,.bad) .op{margin:14px -5px 0;height:38px;color:#fff;box-shadow:0 -2px #fff,0 2px #fff}.fit .op{background:#0a7a55}.bad .op{background:#d3202a}.bad .op.eq{font-size:0}.bad .op.eq::after{content:'≠';font-size:26px;line-height:1;transform:translateY(-.13em)}
+
+/* uitslag: gewonnen of niet, met je pogingen als blokjes ernaast */
+[data-phase=done] #board{grid-template-columns:1fr auto;column-gap:16px}
+[data-phase=done] #say{grid-area:1/1/2/2;align-self:center;text-align:left;color:var(--fg);font-size:15px}#say b{display:block;font:400 28px/34px var(--head);color:var(--hot)}
+[data-phase=done] #sum{grid-row:2}[data-phase=done] #ask p{grid-row:3;font-weight:500;font-size:15px;line-height:1.3;padding:0;min-height:58px;display:grid;align-content:center;text-wrap:pretty}[data-phase=done] #foot{grid-row:4}.f{display:none}.f.on{display:block}
+
+@media (max-width:859px) and (max-height:700px){#board{gap:6px;padding:4px 10px 9px}#ask p{font-size:18px;padding:0 0 3px}.num{height:44px;line-height:44px;--s:30px}.num[data-len="3"]{--s:28px}.op{margin-top:14px}:is(.fit,.bad) .op{margin-top:10px}#ask button{height:42px}#go,#copy{min-height:46px}.tile{padding:5px 3px}}
+@media (max-width:380px){.lab{font-size:11.5px}}
+
+/* laptop: de wereld over het hele scherm, het bord links. De som staat vast; de vraag en je eerdere sommen staan erboven */
+@media (min-width:860px){
+  #view{position:absolute;inset:0}header{position:absolute;left:0;top:0;width:480px;height:58px;padding:0 20px 0 28px}
+  #board{position:absolute;left:0;top:0;bottom:0;width:480px;padding:58px 28px 24px;gap:12px;grid-template-rows:1fr auto auto auto auto auto}
+  #board::before{left:100%;right:auto;top:0;bottom:0;width:70px;height:auto;background:linear-gradient(90deg,var(--bg),transparent)}
+  #ask p{align-self:center;font-size:34px;line-height:1.16;padding:0 0 6px}
+  #sum{grid-template-columns:1fr 26px 1fr 26px 1fr}
+  :is([data-phase=hint],[data-phase=reveal]) #say{font-size:26px;line-height:31px}
+  .num{--s:54px;height:72px;line-height:72px}.num[data-len="3"]{--s:43px}.num[data-len="4"]{--s:32px}.num[data-len="5"]{--s:25px}.op{margin-top:30px;font-size:32px}.lab{font-size:13.5px;line-height:17px}:is(.fit,.bad) .op{height:46px;margin-top:20px}.bad .op.eq::after{font-size:32px}
+  #go,#copy{min-height:54px}
+  [data-phase=done] #board{grid-template-rows:auto auto auto 1fr}[data-phase=done] #foot{align-self:end}#say b{font-size:36px;line-height:42px}[data-phase=done] #ask p{display:block;text-align:left;font-size:15px;min-height:0;align-self:start;padding:0}[data-phase=done] .f{display:block;margin-bottom:7px}
+}
+@media (min-width:860px) and (min-height:720px){header{width:520px}#board{width:520px;padding:80px 40px 40px;gap:16px}#ask p{font-size:39px}.num{--s:62px;height:92px;line-height:92px}.num[data-len="3"]{--s:48px}.op{margin-top:40px}:is(.fit,.bad) .op{margin-top:30px}#ask button{height:56px}[data-phase=done] #ask p{font-size:17px}}
+@media (min-width:860px) and (max-height:719px){body:not([data-phase=done]):lang(nl) #ask p{font-size:30px}} /* Nederlandse vragen zijn langer */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
