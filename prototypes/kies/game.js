@@ -67,10 +67,10 @@ function paint() {
   if (phase === 'guess' || phase === 'match' || phase === 'choose') look();
   if (phase === 'guess') {
     say('The real answers form this sum');
-    go(f && mode === 'b' ? 'Show the first answer' : 'Next', !!g[at] || f);
+    const last = f || at === 2; go(!g[at] && !last ? 'Skip for now' : last && mode === 'b' ? 'Show the first answer' : 'Next', !!g[at] || !last); $('#go').classList.toggle('soft', !g[at] && !last); // vraag 1 en 2 mag je open laten
   } else if (phase === 'match') {
     const same = tries.some(t => t.join() === g.join()), t = target(at); $('#sum').classList.toggle('fit', ok);
-    say(fresh ? 'The colours show how close you are. Change your numbers.' : !f ? 'Fill in all three numbers.' : !ok ? `${line}, not ${fmt(g[2])}. Change ${t === null ? 'another number too' : 'any number'}.` : same ? 'You already tried these numbers.' : `${line}. Your sum fits.`);
+    say(fresh ? 'The colours show how close you are. Change your numbers.' : !f ? `Fill in the open ${g.filter(x => !x).length > 1 ? 'numbers' : 'number'} so the sum fits.` : !ok ? `${line}, not ${fmt(g[2])}. Change ${t === null ? 'another number too' : 'any number'}.` : same ? 'You already tried these numbers.' : `${line}. Your sum fits.`);
     go(!ok ? 'Make the sum fit first' : same ? 'Change a number first' : `Check: try ${tries.length + 1} of ${TRIES}`, ok && !same, ok && !same); if (ok && !was) snd.clunk(); was = ok;
   } else if (phase === 'choose') {
     const j = P.hint === 0 ? 1 : 0; if (f) $('#slide input').value = g[j];
@@ -81,12 +81,12 @@ function paint() {
 function next() {
   if (performance.now() - since < 450) return; // dubbelklik slaat geen stap over
   snd.wake();
-  if (phase === 'guess') { if (!full()) { const i = g.findIndex(x => !x); pick(i); tiles[i].querySelector('input').focus({ preventScroll: true }); return; } first = [...g]; document.activeElement?.blur(); if (mode === 'b') hint(); else { setPhase('match'); pick(2); focusTile(2); } }
+  if (phase === 'guess') { if (!full() && at < 2) { const i = at + 1; pick(i); tiles[i].querySelector('input').focus({ preventScroll: true }); return; } first = [...g]; document.activeElement?.blur(); if (mode === 'b') hint(); else { setPhase('match'); const open = g.findIndex(x => !x), i = open < 0 ? 2 : open; pick(i); focusTile(i); } }
   else if (phase === 'match') check(); else if (phase === 'choose') reveal(); else if (phase === 'hint') choose(); else if (phase === 'reveal') skip(); else if (phase === 'done') play(PUZZLES[(PUZZLES.indexOf(P) + 1) % PUZZLES.length]);
 }
 
 /* ---------- plus en min ---------- */
-const target = i => { if (phase !== 'match' || !full()) return null; const t = OP[P.op].solve(i, g); return good(t) ? t : null; };
+const target = i => { if (phase !== 'match' || g.some((x, k) => k !== i && !x)) return null; const t = OP[P.op].solve(i, g); return good(t) ? t : null; };
 function move(i, dir, k) {
   if (phase === 'choose' && !fits() && pair) { g = [...pair]; tiles.forEach((c, k) => k !== P.hint && put(k, g[k])); }
   const old = g[i];
@@ -107,10 +107,10 @@ function hold(b, which, dir) {
 
 /* ---------- B: het eerste echte antwoord, dan schuiven ---------- */
 function fixed(i, n, isNew) { const row = tiles[i].querySelector('.row'); let e = row.querySelector('output'); if (!e) { row.innerHTML = '<output class="num" aria-live="off"></output>'; e = row.firstChild; } e.textContent = n === null ? '?' : fmt(n); e.dataset.len = String(n ?? '').length; if (isNew) { tiles[i].classList.add('lock'); e.classList.remove('new'); void e.offsetWidth; e.classList.add('new'); } }
-const lab = (i, n) => { tiles[i].querySelector('.lab').innerHTML = `${P.items[i].name}<span>you: ${fmt(n)}</span>`; };
+const lab = (i, n) => { tiles[i].querySelector('.lab').innerHTML = `${P.items[i].name}<span>${n ? `you: ${fmt(n)}` : 'left open'}</span>`; };
 async function real(i, mine, still) { // het echte antwoord telt op in zijn eigen wereld
-  const it = P.items[i], n1 = T[i], w = show(it.world); tiles.forEach((c, k) => c.classList.toggle('on', k === i)); at = i; ask(); tiles[i].classList.remove('lock'); fixed(i, null); w.reset(); w.set(mine); say(`You guessed ${fmt(mine)} ${unit(it, mine)}`); await stage.wait(1.1); if (still()) return;
-  w.freeze(); snd.poof(); say('The real answer'); await stage.wait(.6); if (still()) return;
+  const it = P.items[i], n1 = T[i], w = show(it.world); tiles.forEach((c, k) => c.classList.toggle('on', k === i)); at = i; ask(); tiles[i].classList.remove('lock'); fixed(i, null); w.reset(); w.set(mine); if (mine) { say(`You guessed ${fmt(mine)} ${unit(it, mine)}`); await stage.wait(1.1); } if (still()) return;
+  w.freeze(); if (mine) snd.poof(); say('The real answer'); await stage.wait(.6); if (still()) return;
   const step = Math.max(1, Math.round(n1 / 60)), beat = it.speed ? step / it.speed : Math.min(.45, 2.6 / (n1 / step));
   for (let n = 0; n < n1;) { n = Math.min(n1, n + step); w.add(n - 1); fixed(i, n); snd.tick(n / n1); await stage.wait(beat); if (still()) return; }
   fixed(i, n1, true); snd.chord(0); if (mine > n1) w.poof(); say(`${fmt(n1)} ${it.is}`); lab(i, mine); await stage.wait(1.7);
@@ -119,7 +119,7 @@ async function hint() { const id = ++run, still = () => id !== run; setPhase('hi
 function choose() {
   run++; stage.clearTimers(); stage.speed = 1; const h = P.hint, S = OP[P.op].solve; g = [...first]; g[h] = T[h]; fixed(h, T[h], true); lab(h, first[h]); tiles.forEach((c, i) => i !== h && put(i, g[i]));
   const j = h === 0 ? 1 : 0, k = 3 - h - j, at0 = x => { const v = [...g]; v[j] = x; return S(k, v); }, mk = Math.round(S(j, g)); // mk: waar het andere getal precies jouw gok is
-  const own = [first[j], mk].filter(x => x >= 1 && x <= MAX && at0(x) >= 1); lim = P.op === '−' && h === 0 ? T[0] - 1 : P.op === '÷' && h === 0 ? T[0] : Math.min(MAX, Math.max(40, Math.ceil(Math.max(...own, 1) * 2)));
+  const own = [first[j], mk].filter(x => x >= 1 && x <= MAX && at0(x) >= 1); lim = P.op === '−' && h === 0 ? T[0] - 1 : P.op === '÷' && h === 0 ? T[0] : Math.min(MAX, own.length ? Math.max(40, Math.ceil(Math.max(...own) * 2)) : 100);
   while (lim > 12 && at0(lim) > MAX) lim = Math.floor(lim * .9); // de uitkomst moet ook passen
   let x0 = own.includes(first[j]) ? first[j] : own[0] ?? Math.round(lim / 2); x0 = Math.min(x0, lim); for (let d = 0; d < 2000; d++) { const x = [x0 - d, x0 + d].find(x => good(x) && good(at0(x))); if (x) { x0 = x; break; } } g[j] = x0; g[k] = at0(x0);
   tiles.forEach(c => { const e = c.querySelector('input'); if (e) e.readOnly = false; }); setPhase('choose'); $('#slide').hidden = false; const r = $('#slide input'); r.max = lim; [j, k].forEach((i, n) => put(i, g[i])); $('#copy').hidden = true;
@@ -151,8 +151,8 @@ function skip() { run++; stage.clearTimers(); const f = show('end-' + P.finale);
 function result(quick) {
   setPhase('done'); if (!quick) stage.world.after?.(); const mine = mode === 'b' ? g.map((x, i) => i === P.hint ? first[i] : x) : g, s = pct(score(mine)), d = s - pct(score(first)), about = P.items.map((it, i) => `${fmt(T[i])} ${it.is}. ${it.fact} <a href="${it.src}" target="_blank" rel="noopener">Source</a>`);
   tiles.forEach((c, i) => { c.classList.remove('on'); c.querySelector('.q').innerHTML = `<span>${it2(i)}</span>`; lab(i, mine[i]); c.onclick = () => { at = i; tiles.forEach((x, k) => x.classList.toggle('on', k === i)); facts(); }; }); const facts = () => ask(about.map((a, i) => `<span class="f${i === at ? ' on' : ''}">${a}</span>`).join('')); at = 0; tiles[0].classList.add('on'); facts();
-  say(`<b>${s}</b> out of 100${d ? ` <span class="${d > 0 ? 'up' : 'down'}">${Math.abs(d)} ${d > 0 ? 'better' : 'worse'} than your first guess</span>` : ''}`); go(P === PUZZLES.at(-1) ? 'Back to puzzle 1' : 'Next puzzle', true, true); const cp = $('#copy'); cp.hidden = false; cp.textContent = 'Copy result';
-  cp.onclick = async () => { const rows = (mode === 'c' ? tries : [first, mine]).map(t => t.map((x, i) => BLOCK[heat(x, T[i])]).join('')).join('\n'); try { await navigator.clipboard.writeText(`Netto #${P.id}: ${s} out of 100\n${rows}`); cp.textContent = 'Copied'; } catch (e) { cp.textContent = 'Could not copy'; } };
+  say(`<b>${s}</b> out of 100${d && first.every(Boolean) ? ` <span class="${d > 0 ? 'up' : 'down'}">${Math.abs(d)} ${d > 0 ? 'better' : 'worse'} than your first guess</span>` : ''}`); go(P === PUZZLES.at(-1) ? 'Back to puzzle 1' : 'Next puzzle', true, true); const cp = $('#copy'); cp.hidden = false; cp.textContent = 'Copy result';
+  cp.onclick = async () => { const rows = (mode === 'c' ? tries : [first, mine]).map(t => t.map((x, i) => x ? BLOCK[heat(x, T[i])] : '⬜').join('')).join('\n'); try { await navigator.clipboard.writeText(`Netto #${P.id}: ${s} out of 100\n${rows}`); cp.textContent = 'Copied'; } catch (e) { cp.textContent = 'Could not copy'; } };
 }
 const it2 = i => { const it = P.items[i]; return `${it.fact} <a href="${it.src}" target="_blank" rel="noopener">Source</a>`; };
 
