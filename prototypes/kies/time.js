@@ -58,7 +58,7 @@ export class DialWorld {
 }
 
 /* ---------- kloppend maken met tijd: a en dan b op de grond, c in een keer in de lucht ---------- */
-const X0 = -4.6, W = 9.2, CAPB = 420;
+const CAPB = 420; let X0 = -4.6, W = 9.2; // op een breed scherm langere banen
 export class LaneWorld {
   constructor(stage, { acts, time = {} }) {
     this.stage = stage; this.time = time; const s = this.scene = new THREE.Scene(); s.background = new THREE.Color('#3d2a9c'); s.fog = new THREE.Fog('#3d2a9c', 40, 90); lights(s, '#ffffff', '#7a63d8', 2.3); this.shake = 0; this.labels = [];
@@ -69,7 +69,7 @@ export class LaneWorld {
   set([a, b, c]) { const o = this.v; if (b > o[1] || c > o[2]) snd.tock(b + c); else if (b < o[1] || c < o[2]) snd.pop(); this.v = [a, b, c]; this.ok = a + b === c; }
   click() { this.pulse = this.now; }
   update(now, dt, cam) {
-    this.now = now; const [a, b, c] = this.v; if (!a) return; const k = calm() ? 1 : 1 - Math.exp(-dt * 14); this.cur ??= { a, b, c, s: W / Math.max(a + b, c) }; const q = this.cur; q.a = a; q.b += (b - q.b) * k; q.c += (c - q.c) * k; q.s = W / Math.max(q.a + q.b, q.c); const s = q.s, H = this.H = clamp(this.stage.rect.h / this.stage.rect.w * 10.6 - 5.4, 2.9, 4.6); this.labels = [];
+    const R = this.stage.rect; W = R.w > R.h * 2.4 ? 20 : 9.2; X0 = -W / 2; this.now = now; const [a, b, c] = this.v; if (!a) return; const k = calm() ? 1 : 1 - Math.exp(-dt * 14); this.cur ??= { a, b, c, s: W / Math.max(a + b, c) }; const q = this.cur; q.a = a; q.b += (b - q.b) * k; q.c += (c - q.c) * k; q.s = W / Math.max(q.a + q.b, q.c); const s = q.s, H = this.H = clamp(this.stage.rect.h / this.stage.rect.w * 10.6 - 5.4, 2.9, 4.6); this.labels = [];
     let m = 0; const bar = (x, y, len, n, col, tint) => { if (len < .004) return; const cut = n <= CAPB && len / n > .055 ? Math.ceil(len / s - .001) : 1; for (let i = 0; i < cut && m < CAPB * 3; i++) { const w = cut > 1 ? Math.min(s, len - i * s) : len; if (w <= .002) break; O.position.set(x + (cut > 1 ? i * s : 0) + w / 2, y, 0); O.rotation.set(0, 0, 0); O.scale.set(Math.max(.004, w - (cut > 1 ? Math.min(.05, s * .16) : 0)), .5, 1.25); O.updateMatrix(); this.tiles.setMatrixAt(m, O.matrix); this.tiles.setColorAt(m++, C.set(tint || col[Math.floor(i / 5) % 2])); } };
     const [A, B, D] = this.acts, xa = X0 + q.a * s, xb = xa + q.b * s, xc = X0 + q.c * s; bar(X0, 0, q.a * s, a, A.colors); bar(xa + .04, 0, Math.max(.01, q.b * s - .04), b, B.colors); const fit = Math.min(q.c, q.a + q.b); bar(X0, H, fit * s, c, D.colors); if (q.c > q.a + q.b + .01) bar(xb, H, xc - xb, c - a - b, D.colors, '#ff5a4a');
     this.tiles.count = m; this.tiles.instanceMatrix.needsUpdate = this.tiles.instanceColor.needsUpdate = true;
@@ -82,7 +82,7 @@ export class LaneWorld {
     const u = this.time.unit || ''; [[X0 + q.a * s / 2, 0, a, q.a], [(xa + xb) / 2, 0, b, q.b], [X0 + q.c * s / 2, H, c, q.c]].forEach(([x, y, n, w]) => this.labels.push({ p: V(x, y - .98, .6), t: `${fmt(n)}${w * s > 1.5 ? u : ''}`, c: 'pill' }));
     this.post.forEach((o, i) => { const x = i ? xc : xb; o.position.set(x, H / 2, .66); o.scale.set(this.ok ? .11 : .05, H + .9, .05); o.material.color.set(this.ok ? '#ffd84d' : '#ffffff'); o.visible = !this.ok || !i; }); this.cl.drift(now, dt); this.glow.update(now, cam);
   }
-  view() { return { look: V(0, (this.H || 3) / 2 + .55, 0), dir: V(0, .2, 1), fitH: (this.H || 3) + 4.6, fitW: 10.4, snap: 7 }; }
+  view() { return { look: V(0, (this.H || 3) / 2 + .55, 0), dir: V(0, .2, 1), fitH: (this.H || 3) + 4.6, fitW: W + 1.2, snap: 7 }; }
 }
 function clouds(s, n, col = '#8f7be8', far = -7) {
   const m = new THREE.InstancedMesh(cloudGeo(), toon({ vertexColors: false, color: col }), n); m.frustumCulled = false; s.add(m); const at = Array.from({ length: n }, (_, i) => ({ x: (i / n - .5) * 44 + rnd(i) * 3, y: 1 + rnd(i + 3) * 9, z: far - rnd(i + 7) * 8, s: .8 + rnd(i + 11) * .9 }));
