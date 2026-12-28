@@ -62,19 +62,19 @@ function height(root,kit) {
   kit.curve(lines,'#e8f2ff',Array.from({length:33},(_,i)=>{ const a=i/32*Math.PI; return [Math.cos(a)*300,1.5,-60+Math.sin(a)*330]; }),4);
   const { net }=hoop(world,kit);
   // De man staat rechtop; zijn rechterarm is los en wijst altijd naar de ring.
-  const man=group(world), skin='#b9785a', wear='#ffc83a';
+  const man=group(world), skin='#efc3a2', shirt='#fff3e2'; // Robert Wadlow liep in nette kleren
   const geo=figure({
     hip:[0,.5,0],chest:[0,.735,0],neck:[0,.845,0],face:[0,.932,.008],big:.86,turn:[-.12,.55,0],belly:.86,thick:.84,
     arms:[null,[[-.15,.62,.01],[-.14,.47,.05]]],legs:[[[.05,.285,.016],[.062,.05,.0]],[[-.045,.285,.012],[-.06,.05,-.02]]],toes:[[.4,1],[-.3,1]],
-    coat:wear,sleeve:skin,trousers:'#e2574c',shoe:'#fff3e2',skin,hands:skin,style:'short',hair:'#2e2030',cell:.0115,
-    extra:c=>c.paint([0,.15,0],[.3,.17,.3],skin,{soft:.06}).paint([0,.07,0],[.3,.022,.3],'#fff3e2',{soft:.2}),
+    coat:'#d2563c',sleeve:shirt,trousers:'#4a2f45',shoe:'#2c1a1c',skin,hands:skin,style:'short',hair:'#5a3a28',cell:.0115,
+    extra:c=>c.paint([0,.775,.085],[.026,.066,.05],shirt,{soft:.15}).paint([0,.745,.095],[.009,.07,.05],'#ffc83a',{soft:.15}),
   });
   const size=boxOf(geo).max.y;
   mesh(man,geo,matte()).scale.setScalar(1/size);
   const arm=group(man), REACH=.42, joint=[.092/size,.783/size,0];
-  const limb=new Clay(skin,.02).limb([0,0,0],[0,.18,.0],.036,.03).limb([0,.18,0],[0,.35,.0],.03,.023).ball([0,.385,.004],[.024,.034,.017],{k:.02});
+  const limb=new Clay(skin,.02).limb([0,0,0],[0,.18,.0],.038,.034,{c:shirt}).limb([0,.18,0],[0,.325,.0],.034,.029,{c:shirt,edge:.004}).limb([0,.33,0],[0,.36,.0],.023,.022).ball([0,.385,.004],[.024,.034,.017],{k:.02});
   for (let i=0; i<4; i++) limb.limb([(i-1.5)*.012,.405,.006],[(i-1.5)*.021,.446,.016],.0078,.0068,{k:.006});
-  limb.limb([-.02,.38,.01],[-.042,.408,.02],.0085,.0075,{k:.008}).ball([0,.015,0],[.046,.05,.046],{c:wear,edge:.004,k:.012});
+  limb.limb([-.02,.38,.01],[-.042,.408,.02],.0085,.0075,{k:.008}).ball([0,.015,0],[.046,.05,.046],{c:shirt,edge:.004,k:.012});
   mesh(arm,limb.build({cell:.0095,box:[-.09,-.06,-.07,.09,.47,.07],shade:.7}),matte()).scale.setScalar(1/size);
   arm.position.set(...joint);
   const ball=mesh(world,basketball(),matte({roughness:.6}));
