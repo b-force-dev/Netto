@@ -136,6 +136,11 @@ function showDailyProgress() {
 
 // Eén bord voor de Daily, puzzels, verborgen verbanden, kettingen en wedstrijden.
 export async function play({ mode, key, list, puzzle, review = false, timed = null }) {
+  const track = event => {
+    if (timed) return;
+    if (mode === 'daily') window.nettoTrack?.('daily_' + event, { mode:key === dateKey() ? 'daily' : 'archive', once:key });
+    else window.nettoTrack?.('puzzle_' + event, { mode:mode === 'library' ? 'library' : 'connection', once:puzzle.id });
+  };
   const daily = mode === 'daily', connection = mode === 'connection';
   const gameName = { library:t('Puzzel','Puzzle'), connection:t('Verband','Connection'), chain:t('Ketting','Chain') };
   const label = timed?.label || (daily ? 'Daily · ' + dateText(key) : gameName[mode] + ' #' + puzzle.id);
@@ -370,6 +375,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
       const previous = daily && read('result.daily.' + key);
       if (previous) { location.reload(); return; }
       record(mode, key, result);
+      track('finish');
     }
     reveal(result, false);
   }
@@ -501,7 +507,10 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   updatePhase('play');
   build();
   if (saved) reveal(saved, true);
-  else pick(at, matchMedia('(hover:hover)').matches);
+  else {
+    pick(at, matchMedia('(hover:hover)').matches);
+    track('start');
+  }
   if (timed) timed.ready(() => {
     if (phase !== 'play') return;
     const result = { id:puzzle.id, score:0, guesses:values.slice(), expired:true };

@@ -39,9 +39,7 @@ function setup(el) {
   const preferred = read('options.'+type,{});
   const opted = { ...sample, duration:live ? 60 : 180, tolerance:1.25, ...preferred };
   const draft = saved && !saved.finished;
-  const header = live ? demoLabel : `<div class="filters stats-tabs tabs">
-    <a href="${href('race')}" ${!demo ? 'aria-current="page"':''}>${icon('person')} Solo</a>
-    <a href="${href('race',{type:'duel'})}" ${demo ? 'aria-current="page"':''}>${icon('people')} Online · demo</a></div>`;
+  const header = demo ? demoLabel : '';
   el.innerHTML = title(names[page], header) +
     `${draft ? `<div class="resume">${action(route({run:saved.id}), seconds(saved) || live ? t('Speel verder','Resume') : t('Naar de uitslag','View result'),'arrow','quiet')}</div>` : ''}
     <div class="split match-layout">
@@ -140,6 +138,7 @@ function lobby(s) {
 
 function start(options) {
   const match = startMatch(pool,options);
+  if (!demo) window.nettoTrack?.('race_start',{ mode:'race' });
   if (!match.queue.length) return;
   write(matchKey,match);
   history.pushState(null,'',route({run:match.id}));
@@ -160,7 +159,7 @@ function run(state) {
       type, duration:state.duration, tolerance:state.tolerance, theme:state.theme, rounds:state.rounds, rivals:state.rivals,
       entries:state.entries, points:state.points, streak:state.streak,
     };
-    if (!demo) record('race',state.id,result);
+    if (!demo) { record('race',state.id,result); window.nettoTrack?.('race_finish',{ mode:'race' }); }
     else write('demo.'+type,{ ...result, id:state.id });
     write(matchKey,null);
     history.replaceState(null,'',route({result:state.id}));

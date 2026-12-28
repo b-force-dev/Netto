@@ -218,3 +218,19 @@ input.num::placeholder{color:inherit;opacity:.65}.on input.num{box-shadow:inset 
 .lab i { font-style:normal }
 .calm[data-phase=play] .lab i { display:none }
 .calm[data-phase=play] .lab span { font-weight:700 }
+
+/* Rustiger en beter leesbaar bord: duidelijke vakjes, grotere eenheden en knoppen die reageren. */
+.calm[data-phase=play] .tile { box-shadow:inset 0 0 0 1.5px #ffffff2e }
+.calm[data-phase=play] .tile.on { box-shadow:0 0 0 4px var(--hot),0 12px 26px #0003 }
+.calm[data-phase=play] .lab { font-size:14px; line-height:18px }
+.calm[data-phase=play] #go:not(:disabled):not(.soft) { box-shadow:0 8px 20px #0002, inset 0 1px #ffffff70 }
+.calm[data-phase=play] #go:disabled { background:var(--key); opacity:.85 }
+@media (hover:hover) {
+  .calm[data-phase=play] .tile:not(.on):hover { box-shadow:inset 0 0 0 2px var(--fg) }
+  [data-phase=play] #ask button:hover { filter:brightness(1.18) }
+  #go:not(:disabled):hover { filter:brightness(1.06) }
+}
+@media (min-width:860px) {
+  .calm[data-phase=play] .lab { font-size:16px; line-height:20px }
+  .calm[data-phase=play] .tile { padding-bottom:9px }
+}

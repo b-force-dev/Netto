@@ -3,13 +3,14 @@ import { asDate, dateKey, secondsToMidnight } from './rules.js';
 import { dailyStreak } from './store.js';
 
 export const $ = selector => document.querySelector(selector);
-export const params = new URLSearchParams(location.search);
+import { params } from './address.js';
+export { params };
 export const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[c]);
 export function href(page = '', args = {}) {
   const url = new URLSearchParams();
-  if (params.has('lang') || !NL) url.set('lang', NL ? 'nl' : 'en');
+  if (params.has('lang')) url.set('lang', NL ? 'nl' : 'en');
   if (page) url.set('page', page);
   for (const [k, v] of Object.entries(args)) if (v != null && v !== '') url.set(k, v);
   return url.size ? './?' + url : './';
@@ -83,7 +84,7 @@ function menuContent(page) {
   const entry = (id, glyph, label = names[id]) => {
     const url = id === 'daily' ? href('', { daily:dateKey() }) : href(id);
     return `<a href="${url}" ${id === page ? 'aria-current="page"' : ''}>
-      ${icon(glyph)}${label}${id === 'live' ? '<small>Demo</small>' : ''}</a>`;
+      ${icon(glyph)}${label}</a>`;
   };
   return `<div class="drawer-head">
       <a href="${href()}" aria-label="Netto · Home">Netto</a>
@@ -95,9 +96,9 @@ function menuContent(page) {
       ${entry('calendar', 'calendar')}${entry('stats', 'stats')}
       <h2>${t('Spelen', 'Play')}</h2>
       ${entry('library', 'cube')}${entry('connection', 'link')}${entry('chain', 'swap')}
-      ${entry('race','clock')}${entry('live','people')}
+      ${entry('race','clock')}
       <h2>${t('Meer', 'More')}</h2>
-      ${entry('how','how')}${entry('submit','pen')}${entry('settings','settings')}${entry('about','info')}
+      ${entry('how','how')}${entry('settings','settings')}${entry('about','info')}
     </nav>`;
 }
 

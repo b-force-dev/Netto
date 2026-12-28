@@ -1,6 +1,6 @@
 import { $, setupPage, title, action, href, names, icon, params, esc } from './ui.js';
 import { t } from './taal.js';
-import { collection, levelName, selection } from './catalog.js';
+import { collection, levelName, selection, picture } from './catalog.js';
 import { gameLink } from './game.js';
 import { drawing } from './art.js';
 import { results, read } from './store.js';
@@ -13,6 +13,10 @@ export function equationArt(p, hidden = false) {
   }).join('')}</span>`;
 }
 
+const photos = p => `<span class="photos" aria-hidden="true">${p.items.map((it, i) =>
+  `<img src="${picture(p.id, i)}" alt="" width="390" height="520" loading="lazy" decoding="async">`).join('')}
+  <b>${p.op}</b><b>=</b></span>`;
+
 export async function libraryPage(mode) {
   const page = setupPage(mode);
   const list = await collection(mode);
@@ -21,7 +25,7 @@ export async function libraryPage(mode) {
   const played = new Map(results(mode).map(r => [r.key, r]));
   const levels = ['easy','intermediate','hard','extremely-hard'].filter(level => list.some(p => p.level === level));
   const filters = [
-    ['', t('Alles','All')], ...(mode === 'library' ? [['world', t('3D-werelden', '3D worlds')]] : []),
+    ['', t('Alles','All')], 
     ...levels.map(level => [level, levelName(level)]), ['unplayed', t('Nog te spelen', 'Unplayed')],
   ];
   let filter = filters.some(([id]) => id === params.get('filter')) ? params.get('filter') : '';
@@ -61,9 +65,9 @@ export async function libraryPage(mode) {
       const status = result ? icon('check') + result.score + '/100' : started ? t('Verder','Continue') : levelName(p.level);
       return `<article id="puzzle-${p.id}" class="puzzle ${p.level} ${chain ? 'long' : ''}">
         <a class="open-puzzle" href="${link(p.id)}">
-          <span class="puzzle-head"><b>#${p.id}</b>${p.hasWorld ? '<span class="world-tag">' + icon('cube') + '3D</span>' : ''}
+          <span class="puzzle-head"><b>#${p.id}</b>
           <span class="puzzle-status ${result ? 'played' : ''}">${status}</span></span>
-          ${equationArt(p,connection)}
+          ${p.hasWorld ? photos(p) : equationArt(p,connection)}
           <span class="puzzle-name">${esc(short)}</span>
         </a>
         ${result ? `<div class="puzzle-bottom"><a href="${link(p.id,{review:1})}">${t('Uitslag','Result')}</a><a href="${link(p.id)}">${t('Oefenen','Practise')}${icon('next')}</a></div>` : ''}

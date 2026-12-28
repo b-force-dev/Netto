@@ -1,7 +1,7 @@
-import { t } from './taal.js';
+import { t, fmt } from './taal.js';
 import { dailyId, dateKey } from './rules.js';
-import { read, settings, results } from './store.js';
-import { byNumber, library } from './catalog.js';
+import { read, results } from './store.js';
+import { byNumber, library, picture } from './catalog.js';
 import { href, icon, names, dateText, setupPage } from './ui.js';
 import { badge } from './badges.js';
 
@@ -11,13 +11,13 @@ export function home() {
   const result = read('result.daily.' + today);
   const started = read('draft.daily.' + today);
   const cta = result ? t('Bekijk je score', 'View your score') : started ? t('Speel verder', 'Continue') : t('Speel de Daily', 'Play today’s Daily');
-  const sign = byNumber(library, dailyId(today))?.op || '+';
+  const puzzle = byNumber(library, dailyId(today));
   const played = results('library').length;
   const games = [
     ['library', played ? played + '/' + library.length + t(' gespeeld',' played') : t('Drie niveaus', 'Three levels')],
     ['connection', t('Vind de som', 'Find the sum')],
     ['race', t('Tegen de klok', 'Beat the clock')],
-    ['live', t('Lokale demo', 'Local demo')],
+    ['chain', t('Vier vragen op rij', 'Four in a row')],
   ];
   page.innerHTML = `
     <section class="feature">
@@ -29,10 +29,11 @@ export function home() {
           ${icon(result ? 'check' : 'play')}${cta}${result ? '<strong>' + result.score + '/100</strong>' : ''}
         </a>
       </div>
-      <div class="space" aria-hidden="true">
-        <canvas id="planet"></canvas>
-        <div class="hero-sum"><b>?</b><i>${sign}</i><b>?</b><i>=</i><b>?</b></div>
-      </div>
+      <a class="preview" href="${href('', { daily: today })}" aria-label="${cta}">
+        ${puzzle.items.map((it, i) => `${i ? `<i>${i === 2 ? '=' : puzzle.op}</i>` : ''}<span class="part">
+          <img src="${picture(puzzle.id, i)}" alt="" width="390" height="520" decoding="async">
+          <b>${result ? fmt(it.truth) : '?'}</b></span>`).join('')}
+      </a>
     </section>
     <section class="modes" aria-labelledby="more">
       <h2 id="more">${t('Meer spelen', 'More ways to play')}</h2>
@@ -42,13 +43,8 @@ export function home() {
         </a>`).join('')}
       </div>
     </section>
-    <footer><a href="${href('about')}">${names.about}</a><a href="${href('submit')}">${names.submit}</a>
+    <footer><a href="${href('about')}">${names.about}</a>
       <a href="${href('calendar')}">${t('Daily-archief', 'Daily archive')}</a></footer>`;
-  const options = settings();
-  if (options.worlds) {
-    import('./planet.js').then(({ planet }) => planet(document.querySelector('#planet'), options.motion))
-      .catch(() => document.querySelector('#planet').remove());
-  }
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.
   const checkDate = () => { if (!document.hidden && dateKey() !== today) location.reload(); };
   document.addEventListener('visibilitychange', checkDate);

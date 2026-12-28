@@ -1,6 +1,7 @@
 import bank from './bank/library.js';
 import { PUZZLES } from './puzzles.js';
 import { translate, local, t } from './taal.js';
+import { asset } from './address.js';
 
 const worlds = translate(PUZZLES);
 const worldArt = { 1: ['bolt', 'dog', 'jet'], 5: ['elephant', 'plane', 'paper'], 13: ['dog', 'plane', 'rocket'] };
@@ -42,6 +43,8 @@ export const library = bank.map(entry => {
   puzzle.hasWorld = Boolean(set || puzzle.finale);
   return puzzle;
 });
+// Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
+export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);
 export const byNumber = (list, number) => list.find(p => p.id === Number(number));
 
 // Zowel de bibliotheek als 'Volgende puzzel' gebruikt de gekozen selectie.

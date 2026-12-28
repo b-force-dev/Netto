@@ -3,6 +3,7 @@ import { NL, t } from './taal.js';
 import { dateKey } from './rules.js';
 import { read, write, settings, configure, clearProgress, canSave } from './store.js';
 import { drawing } from './art.js';
+import { asset, classic } from './address.js';
 
 function how(page) {
   // Voorbeeld uit data/netto_practice_puzzles.js, practice-01.
@@ -42,8 +43,8 @@ function how(page) {
       <details><summary>${t('Hoe speel ik de andere spelvormen?', 'How do the other modes work?')}</summary>
         <p>${t('Bij Zoek het verband verwissel je vragen en kies je zelf het rekenteken. Ook een omgekeerde som kan goed zijn. In Kettingen beantwoord je vier vragen en reken je van links naar rechts.',
              'In Find the connection, swap questions and choose a sign. Inverse equations work too. Chains have four questions and are evaluated from left to right.')}</p>
-        <p>${t('In de Puzzelrace probeer je zo veel mogelijk punten te halen voor de tijd om is. Online duels en Live rondes gebruiken hier lokale voorbeelden.',
-             'In Puzzle Race, score as many points as possible before time runs out. Online duels and Live Rounds use local examples here.')}</p></details>
+        <p>${t('In de Puzzelrace probeer je zo veel mogelijk punten te halen voor de tijd om is.',
+             'In Puzzle Race, score as many points as possible before time runs out.')}</p></details>
     </div>`;
   let n = 107;
   const buttons = page.querySelectorAll('.sample-tools button');
@@ -62,7 +63,7 @@ function preferences(page) {
   const options = settings();
   const switches = [
     ['motion','motion',t('Animaties','Animation'),t('Beweging en de uitgebreide onthulling','Motion and the full reveal')],
-    ['worlds','cube',t('3D-werelden','3D worlds'),t('Voor de startpagina en puzzels met het 3D-teken','For the home page and puzzles marked 3D')],
+    ['worlds','cube',t('3D-werelden','3D worlds'),t('Bewegende beelden bij de vragen','Moving pictures with the questions')],
   ];
   page.innerHTML = title(names.settings) + `
     <div class="split preferences"><section class="panel">
@@ -82,8 +83,8 @@ function preferences(page) {
     </section></div>
     <dialog aria-labelledby="confirm-title"><form method="dialog">
       <h2 id="confirm-title">${t('Voortgang wissen?', 'Clear progress?')}</h2>
-      <p>${t('Alle scores, open spellen, je reeks en je eigen vraag in dit prototype gaan verloren. Je instellingen blijven bewaard.',
-        'This will remove all scores, games in progress, your streak and your question in this prototype. Your settings will be kept.')}</p>
+      <p>${t('Alle scores, open spellen en je reeks gaan verloren. Je instellingen blijven bewaard.',
+        'This will remove all scores, games in progress and your streak. Your settings will be kept.')}</p>
       <div class="page-actions"><button class="action quiet" value="cancel" autofocus>${t('Annuleren','Cancel')}</button>
       <button class="action remove" value="delete">${t('Wissen','Delete')}</button></div>
     </form></dialog>`;
@@ -114,12 +115,13 @@ function about(page) {
         ${action(href('how'), names.how)}
       </section>
       <section class="panel about">
-        <h2>${t('Dit prototype', 'This prototype')}</h2>
-        <p>${t('De Daily wisselt om middernacht en gebruikt de 18 puzzels uit de bibliotheek. De puzzels met het 3D-teken hebben een eigen wereld.',
-          'The Daily changes at midnight and rotates through the 18 library puzzles. Puzzles with the 3D symbol have their own world.')}</p>
-        <p>${t('Je speelt lokaal. De scores blijven in je eigen browser. Online duels en Live rondes zijn demo’s. Bronlinks bij de antwoorden openen de oorspronkelijke websites.',
-          'You play locally. Scores stay in your browser. Online duels and Live Rounds are demos. Source links in the results open the original websites.')}</p>
-        <p>${t('Gemaakt met','Made with')} <a href="vendor/three.LICENSE.txt">Three.js</a>, <a href="vendor/archivo-black.OFL.txt">Archivo Black</a> ${t('en','and')} <a href="vendor/space-grotesk.OFL.txt">Space Grotesk</a>.</p>
+        <h2>${t('Goed om te weten', 'Good to know')}</h2>
+        <p>${t('Elke dag om middernacht staat er een nieuwe Daily klaar. Je hebt geen account nodig: je scores en je reeks blijven in je eigen browser.',
+          'A new Daily is ready every day at midnight. You don’t need an account: your scores and streak stay in your own browser.')}</p>
+        <p>${t('Bij elk antwoord staat de bron. Netto wordt gemaakt door B-Force.',
+          'Every answer comes with its source. Netto is made by B-Force.')}</p>
+        <p>${t('Gemaakt met','Made with')} <a href="${asset('vendor/three.LICENSE.txt')}">Three.js</a>, <a href="${asset('vendor/archivo-black.OFL.txt')}">Archivo Black</a> ${t('en','and')} <a href="${asset('vendor/space-grotesk.OFL.txt')}">Space Grotesk</a>. ${t('De foto van de Mona Lisa is rechtenvrij (C2RMF, Wikimedia Commons).','The photo of the Mona Lisa is in the public domain (C2RMF, Wikimedia Commons).')}</p>
+        <p>${t('Op zoek naar je account, de ranglijst of live rondes?','Looking for your account, the leaderboard or Live Rounds?')} <a href="${classic()}">${t('Open Netto Classic','Open Netto Classic')}</a></p>
       </section>
     </div>`;
 }
