@@ -25,6 +25,7 @@ const sets = {
   9: { palettes:['marine','nebula','sunset'], load:() => import('./mini/editions.js') },
   10: { palettes:['teal','nebula','marine'], load:() => import('./mini/athletics.js') },
   11: { palettes:['lagoon','marine','indigo'], load:() => import('./mini/water.js') },
+  12: { palettes:['nebula','sunset','teal'], load:() => import('./mini/devices.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);
