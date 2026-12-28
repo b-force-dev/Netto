@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 // Bij grote aantallen lopen de rijen de diepte in. Bereken per beeldpunt welk exemplaar
 // daar staat. Het aantal blijft exact, zonder voor iedere miniatuur geheugen te reserveren.
-export function distanceRows(root,kit,draw,{cloud=false,surface}={}) {
+export function distanceRows(root,kit,draw,{cloud=false,surface,circular=false}={}) {
   const tile=document.createElement('canvas');
   tile.width=tile.height=96;
   draw(tile.getContext('2d'));
@@ -12,7 +12,7 @@ export function distanceRows(root,kit,draw,{cloud=false,surface}={}) {
   const ranks={value:new THREE.Vector4()};
   const material=new THREE.ShaderMaterial({
     transparent:true,depthWrite:false,uniforms:{ranks,motif:{value:texture}},
-    defines:cloud ? {CLOUD:1} : {},
+    defines:cloud ? {CLOUD:1} : circular ? {CIRCULAR:1} : {},
     vertexShader:`varying vec2 v;
       void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec2 v;uniform vec4 ranks;uniform sampler2D motif;
@@ -22,6 +22,9 @@ export function distanceRows(root,kit,draw,{cloud=false,surface}={}) {
         float y=v.y*nearRows/(1.-depth);
         float available=y<1.?left:cols;
         float x=(v.x-.5)*cols/(1.-depth*.52)+available*.5;
+        #ifdef CIRCULAR
+          x=v.x*cols;
+        #endif
         #ifdef CLOUD
           float width=sqrt(max(.05,1.-pow(max(0.,(v.y-.18)*1.23),2.)));
           x=(x-available*.5)/width+available*.5+.42*mod(floor(y),2.);
