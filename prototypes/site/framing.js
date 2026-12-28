@@ -16,7 +16,8 @@ export function frameDogs(slots, count, mother, tanX, tanY) {
     disc(0, 2.65, .85, 1);
   } else {
     disc(0, -.28, -.35, 3.08);
-    disc(0, 1.65, .3, .42);
+    disc(0, 1.2, .3, .42);
+    if (count < 6) disc(.35, 1.4, -2, 1.1, .3); // de reiskoffer achter het kussen
   }
   for (let i = 0; i < count; i++) {
     const x = slots[i*3], z = slots[i*3+1];
