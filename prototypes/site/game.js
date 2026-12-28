@@ -6,7 +6,7 @@ import { drawing } from './art.js';
 import { worldColours } from './puzzles.js';
 
 const artColours = ['nebula', 'teal', 'indigo', 'marine', 'orchid', 'sunset'];
-const paintKey = (item, i) => worldColours[item.world] || artColours[(item.art.length + i * 2) % artColours.length];
+const paintKey = (item, i) => item.palette || worldColours[item.world] || artColours[(item.art.length + i * 2) % artColours.length];
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
 const minus = plus.replace('M12 4v16', '');
 const gameScreen = $('#game-screen').content;
@@ -76,7 +76,7 @@ function makeArt() {
   container.hidden = false;
   $('#c').hidden = true;
   $('#labels').hidden = true;
-  document.body.classList.add('illustrated');
+  document.body.classList.remove('story');
   return (item, i) => {
     if (shown === item) return;
     shown = item;
@@ -95,6 +95,8 @@ function controls(mode, key, list, puzzle) {
   if (!next) return { text:names[mode], url:href(mode) };
   return { text:mode === 'chain' ? t('Volgende ketting', 'Next chain') : tr('Next puzzle'), url:gameLink(mode, next.id) };
 }
+
+const sameUnit = item => item.name.toLowerCase() === item.lab.toLowerCase();
 
 function difference(guess, truth) {
   const delta = guess - truth;
@@ -225,7 +227,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
       (i ? `<div class="op ${i === count - 1 ? 'eq' : ''}">${sign(i)}</div>` : '') +
       `<section class="tile" data-i="${i}"><p class="recap-question" id="q${i}" hidden>${esc(it.q)}</p>
         <div class="row"><input class="num" inputmode="numeric" autocomplete="off" placeholder="?" aria-labelledby="q${i}"></div>
-        <div class="lab">${esc(it.name)}<span>${esc(it.lab)}</span></div></section>`).join('');
+        <div class="lab">${esc(it.name)}<span>${sameUnit(it) ? '' : esc(it.lab)}</span></div></section>`).join('');
     tiles = [...document.querySelectorAll('.tile')];
     tiles.forEach((tile, i) => {
       const field = input(i);
@@ -434,10 +436,16 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     highlight(i);
     tiles.forEach((tile, k) => tile.setAttribute('aria-pressed', k === i));
     if (!scene) look();
+    else scene.answer?.(items()[i]);
     const html = items().map((it, k) => {
       const value = fmt(it.truth);
-      const what = it.is ? value + ' ' + it.is + '.' : it.fact && !it.lab ? it.q : it.name + ' · ' + value + (it.lab ? ' ' + it.lab : '');
+      const what = it.is ? value + ' ' + it.is + '.' : it.fact && !it.lab ? it.q
+        : (sameUnit(it) ? '' : it.name + ' · ') + value + (it.lab ? ' ' + it.lab : '');
       const source = it.src ? ` <a href="${esc(it.src)}" target="_blank" rel="noopener noreferrer">${tr('Source')}</a>` : '';
+      if (!it.is && it.lab && it.fact) {
+        return `<span class="f detail${k === i ? ' on' : ''}"><strong class="fact-question">${esc(it.q)}</strong>
+          <strong class="fact-value">${esc(value + ' ' + it.lab)}</strong> ${esc(it.fact)}${source}</span>`;
+      }
       return `<span class="f${k === i ? ' on' : ''}"><strong>${esc(what)}</strong> ${esc(it.fact || it.q)}${source}</span>`;
     });
     $('#ask p').innerHTML = html.join('');
@@ -498,7 +506,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     const result = { id:puzzle.id, score:0, guesses:values.slice(), expired:true };
     if (timed.submit(result)) reveal(result, true);
   });
-  if (!puzzle.finale || !options.worlds) return;
+  if (!puzzle.hasWorld || !options.worlds) return;
   const canvas = $('#c'), view = $('#view');
   view.classList.add('loading');
   const fallback = () => {
@@ -509,14 +517,19 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     else look();
   };
   try {
-    const { scenes } = await import('./scenes.js');
+    const [{ scenes }, models] = puzzle.loadModels
+      ? await Promise.all([import('./mini/scenes.js'), puzzle.loadModels()])
+      : [await import('./scenes.js')];
     if (!canvas.isConnected || phase === 'reveal') return;
-    scene = scenes(puzzle, canvas, setColour);
+    scene = scenes(puzzle, canvas, setColour, models?.default);
     canvas.addEventListener('webglcontextlost', fallback, { once:true });
     canvas.hidden = false;
     $('#labels').hidden = false;
-    body.classList.remove('illustrated');
-    if (phase === 'done') scene.skip(current);
+    body.classList.toggle('story', Boolean(puzzle.finale));
+    if (phase === 'done') {
+      if (scene.answer) scene.answer(items()[at]);
+      else scene.skip(current);
+    }
     else look();
     requestAnimationFrame(() => { if (canvas.isConnected && scene) $('#picture').hidden = true; });
   } catch {

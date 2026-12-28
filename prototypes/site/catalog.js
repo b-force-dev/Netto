@@ -14,7 +14,20 @@ function unpack(p) {
     })),
   };
 }
-export const library = bank.map(unpack);
+// Alleen de presentatie verschilt. Tekst, oplossingen en bron blijven die van de bibliotheek.
+const sets = {
+  3: { palettes:['altitude','lagoon','summit'], load:() => import('./mini/journey.js') },
+};
+export const library = bank.map(entry => {
+  const puzzle = unpack(entry);
+  const set = sets[puzzle.id];
+  if (set) {
+    puzzle.loadModels = set.load;
+    puzzle.items.forEach((item,i) => { item.palette = set.palettes[i]; });
+  }
+  puzzle.hasWorld = Boolean(set || puzzle.finale);
+  return puzzle;
+});
 export const byNumber = (list, number) => list.find(p => p.id === Number(number));
 export const levelName = level => ({
   easy: t('Makkelijk', 'Easy'),

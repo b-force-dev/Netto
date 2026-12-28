@@ -62,7 +62,7 @@ function preferences(page) {
   const options = settings();
   const switches = [
     ['motion','motion',t('Animaties','Animation'),t('Beweging en de uitgebreide onthulling','Motion and the full reveal')],
-    ['worlds','cube',t('3D-werelden','3D worlds'),t('Voor de startpagina en puzzels 1, 5 en 13','For the home page and puzzles 1, 5 and 13')],
+    ['worlds','cube',t('3D-werelden','3D worlds'),t('Voor de startpagina en puzzels met het 3D-teken','For the home page and puzzles marked 3D')],
   ];
   page.innerHTML = title(names.settings) + `
     <div class="split preferences"><section class="panel">

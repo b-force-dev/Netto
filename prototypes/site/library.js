@@ -50,7 +50,7 @@ export async function libraryPage(mode) {
   function show() {
     const term = $('#search').value.toLocaleLowerCase().trim().replace(/^#/, '');
     visible = previews.filter(p => {
-      const match = !filter || p.level === filter || (filter === 'world' && p.finale) || (filter === 'unplayed' && !played.has(String(p.id)));
+      const match = !filter || p.level === filter || (filter === 'world' && p.hasWorld) || (filter === 'unplayed' && !played.has(String(p.id)));
       return match && (!term || (/^\d+$/.test(term) ? String(p.id) === term :
         p.items.some(it => (it.name + ' ' + it.q).toLocaleLowerCase().includes(term))));
     });
@@ -61,7 +61,7 @@ export async function libraryPage(mode) {
       const status = result ? icon('check') + result.score + '/100' : started ? t('Verder','Continue') : levelName(p.level);
       return `<article class="puzzle ${p.level} ${chain ? 'long' : ''}">
         <a class="open-puzzle" href="${gameLink(mode,p.id)}">
-          <span class="puzzle-head"><b>#${p.id}</b>${p.finale ? '<span class="world-tag">' + icon('cube') + '3D</span>' : ''}
+          <span class="puzzle-head"><b>#${p.id}</b>${p.hasWorld ? '<span class="world-tag">' + icon('cube') + '3D</span>' : ''}
           <span class="puzzle-status ${result ? 'played' : ''}">${status}</span></span>
           ${equationArt(p,connection)}
           <span class="puzzle-name">${esc(short)}</span>

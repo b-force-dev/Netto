@@ -106,6 +106,9 @@ input.num::placeholder{color:inherit;opacity:.65}.on input.num{box-shadow:inset 
 [data-world=marine] { --bg:#124891; --soft:#d8eaff }
 [data-world=orchid] { --bg:#5b237e; --soft:#f4d8ff }
 [data-world=sunset] { --bg:#932e41; --soft:#ffe6da }
+[data-world=altitude] { --bg:#1261ad; --soft:#d9ecff }
+[data-world=lagoon] { --bg:#075c78; --soft:#c8f7ff }
+[data-world=summit] { --bg:#384799; --soft:#dce7ff }
 #picture {
   position:absolute; inset:0; display:grid; place-items:center; isolation:isolate; container-type:size;
   background:radial-gradient(closest-side, #ffffff1a, transparent);

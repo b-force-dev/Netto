@@ -89,10 +89,13 @@
   [data-phase=done] output.num { font-size:min(44px,var(--s)) }
   [data-phase=done] .answer-name, [data-phase=done] .lab, .difference { font-size:15px }
   [data-phase=done] #ask p { max-height:100%; min-height:0; align-self:start; font-size:16px; line-height:1.46 }
-  [data-phase=done]:not(.illustrated) .f { display:block; padding:2px 6px 2px 15px; border-left:2px solid #ffffff20 }
-  [data-phase=done]:not(.illustrated) .f + .f { margin-top:15px }
-  [data-phase=done]:not(.illustrated) .f.on { border-color:var(--hot) }
-  [data-phase=done].illustrated .f strong { display:block; margin-bottom:5px; font-size:19px; line-height:1.2 }
+  [data-phase=done].story .f { display:block; padding:2px 6px 2px 15px; border-left:2px solid #ffffff20 }
+  [data-phase=done].story .f + .f { margin-top:15px }
+  [data-phase=done].story .f.on { border-color:var(--hot) }
+  [data-phase=done]:not(.story) .f strong { display:block; margin-bottom:5px; font-size:19px; line-height:1.2 }
+  [data-phase=done] #ask .detail { padding:2px 6px 2px 15px; border-left:2px solid var(--yellow) }
+  [data-phase=done] #ask .detail .fact-value { display:inline; font-size:inherit; margin-right:4px; color:var(--yellow) }
+  [data-phase=done] #ask .detail .fact-value::after { content:"." }
   #daily-next { font-size:16px }
   [data-phase=done] #foot button { font-size:17px; min-height:52px }
 }
@@ -112,6 +115,7 @@
 @media(max-width:859px) {
   [data-phase=done] #board { padding-inline:max(16px,calc((100vw - 460px)/2)) }
   [data-phase=done] #ask strong { display:block; margin-bottom:5px }
+  [data-phase=done] #ask .fact-question { display:none }
   [data-phase=done] #sum .row { min-height:32px; display:grid; place-items:center }
   [data-phase=done] #sum .lab { padding:0 }
   [data-phase=done][data-mode=chain] #sum .lab { font-size:11px }
