@@ -29,6 +29,7 @@ const sets = {
   14: { palettes:['indigo','summit','teal'], load:() => import('./mini/italy.js') },
   15: { palettes:['indigo','sunset','teal'], load:() => import('./mini/liberty.js') },
   16: { palettes:['marine','lagoon','orchid'], load:() => import('./mini/heights.js') },
+  17: { palettes:['nebula','marine','sunset'], load:() => import('./mini/family.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);
