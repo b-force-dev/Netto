@@ -164,7 +164,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   const values = indices.map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
   let at = indices.includes(active?.at) ? active.at : 0;
   let phase, when, tiles = [], current, auto;
-  // Onder elk vakje staat altijd de naam. De eenheid van het actieve getal staat op één vaste plek, tussen min en plus.
+  // Tijdens het spelen staat onder elk vakje altijd de eenheid; de namen komen pas bij de antwoorden.
   const calm = !timed && !connection && count === 3;
   body.classList.toggle('calm', calm);
   const equation = () => ({ op, op2:puzzle.op2 });
@@ -202,7 +202,6 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     highlight(i);
     const question = items()[i].q;
     $('#ask p').textContent = question;
-    $('#unit').textContent = calm ? items()[i].lab : '';
     $('#ask p').dataset.size = question.length > 115 ? 'long' : question.length > 78 ? 'medium' : 'short';
     paint();
     if (changed && values.some(Boolean)) save();
@@ -237,7 +236,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
       (i ? `<div class="op ${i === count - 1 ? 'eq' : ''}">${sign(i)}</div>` : '') +
       `<section class="tile" data-i="${i}"><p id="q${i}" hidden>${esc(it.q)}</p>
         <div class="row"><input class="num" inputmode="numeric" autocomplete="off" placeholder="?" aria-labelledby="q${i}"></div>
-        <div class="lab"><i>${esc(it.name)}</i><span>${calm || sameUnit(it) ? '' : esc(it.lab)}</span></div></section>`).join('');
+        <div class="lab"><i>${esc(it.name)}</i><span>${!calm && sameUnit(it) ? '' : esc(it.lab)}</span></div></section>`).join('');
     tiles = [...document.querySelectorAll('.tile')];
     tiles.forEach((tile, i) => {
       const field = input(i);
