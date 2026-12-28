@@ -1,5 +1,12 @@
 /* De menu's delen de nachtelijke hemel en de typografie van de eerste vraag. */
 :root { color-scheme: dark; --navy:#0a1031; --light:#afbcdc; --line:#323d68; --glass:#18214b; --green:#77e3c4 }
+#opening {
+  display:grid; height:100dvh; align-content:center; justify-items:center; gap:14px; color:var(--yellow);
+  font:400 36px/1 var(--head); letter-spacing:-.05em; background:radial-gradient(ellipse at 68% 28%,#1b2b72,transparent 65%) var(--navy);
+}
+#opening span { width:104px; height:3px; border-radius:3px; overflow:hidden; background:#ffffff21 }
+#opening span::after { content:""; display:block; width:45%; height:100%; background:#fff; animation:loading 1s ease-in-out infinite alternate }
+@keyframes loading { to { transform:translateX(125%) } }
 html:has(.portal) { height:auto; min-height:100%; background:var(--navy) }
 .portal {
   height:auto; min-height:100vh; min-height:100dvh; overflow:visible; display:block;

@@ -3,7 +3,6 @@ import { NL, t } from './taal.js';
 import { settings } from './store.js';
 import { dateKey, dailyId, isDate } from './rules.js';
 import { byNumber, collection } from './catalog.js';
-import { home } from './home.js';
 
 document.documentElement.lang = NL ? 'nl' : 'en';
 document.documentElement.dataset.motion = settings().motion ? 'on' : 'off';
@@ -25,6 +24,8 @@ if (window.visualViewport) {
 // Ook bij terugnavigeren moet de net gespeelde puzzel als gespeeld tellen.
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 
+const home = async () => (await import('./home.js')).home();
+
 async function route() {
   const page = params.get('page');
   if (params.has('p') || params.has('daily')) {
@@ -45,7 +46,7 @@ async function route() {
   if (['calendar','stats'].includes(page)) return (await import('./stats.js')).showProgress(page);
   if (['how','settings','about','submit'].includes(page)) return (await import('./pages.js')).showPage(page);
   if (['race','live'].includes(page)) return (await import('./match.js')).matchPage(page);
-  home();
+  return home();
 }
 
 route().catch(error => {

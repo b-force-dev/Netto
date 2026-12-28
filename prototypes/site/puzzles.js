@@ -1,4 +1,11 @@
 // Een puzzel is data. Vragen, antwoorden, feiten en bronnen komen uit data/netto_puzzels_definitief.js.
+// De eerste tekening en de 3D-wereld delen hun achtergrond.
+export const worldColours = {
+  rate:'earth', litter:'pups', fleet:'jets', dogs:'dogs', flight:'flight', tower:'tower',
+  'time-elephant':'zoo', 'time-flyer':'dune', 'time-paper':'sky',
+  relay:'relay', fetch:'earth', stack:'stack',
+};
+
 // world = hoe je het getal ziet gebeuren; fix = beeld bij kloppend maken; finale = de dingen doen de som
 export const PUZZLES = [
   {

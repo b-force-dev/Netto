@@ -4,30 +4,30 @@ import { FlightWorld, TowerWorld, StackFinale } from './lengths.js';
 import { FetchFinale } from './sums.js';
 import { DialWorld, RelayFinale } from './time.js';
 import { fmt } from './taal.js';
+import { worldColours } from './puzzles.js';
 
 export function scenes(puzzle, canvas, setColour) {
   const stage = new Stage(canvas);
   const dial = (who, bg) => () => new DialWorld(stage, who, puzzle.time, bg);
   const types = {
-    rate: ['earth', () => new EarthWorld(stage)],
-    litter: ['pups', () => new PuppyWorld(stage)],
-    fleet: ['jets', () => new JetWorld(stage)],
-    dogs: ['dogs', () => new PuppyWorld(stage, { toy: true, bg: '#0f8285' })],
-    flight: ['flight', () => new FlightWorld(stage)],
-    tower: ['tower', () => new TowerWorld(stage)],
-    'time-elephant': ['zoo', dial('elephant', '#5b35c8')],
-    'time-flyer': ['dune', dial('flyer', '#b4472a')],
-    'time-paper': ['sky', dial('paper', '#1763c7')],
-    relay: ['relay', () => new RelayFinale(stage, puzzle)],
-    fetch: ['earth', () => new FetchFinale(stage, puzzle.things)],
-    stack: ['stack', () => new StackFinale(stage)],
+    rate: () => new EarthWorld(stage),
+    litter: () => new PuppyWorld(stage),
+    fleet: () => new JetWorld(stage),
+    dogs: () => new PuppyWorld(stage, { toy: true, bg: '#0f8285' }),
+    flight: () => new FlightWorld(stage),
+    tower: () => new TowerWorld(stage),
+    'time-elephant': dial('elephant', '#5b35c8'),
+    'time-flyer': dial('flyer', '#b4472a'),
+    'time-paper': dial('paper', '#1763c7'),
+    relay: () => new RelayFinale(stage, puzzle),
+    fetch: () => new FetchFinale(stage, puzzle.things),
+    stack: () => new StackFinale(stage),
   };
   const made = new Map();
   function show(key) {
-    const [colour, make] = types[key];
-    if (!made.has(key)) made.set(key, make());
+    if (!made.has(key)) made.set(key, types[key]());
     const world = made.get(key);
-    setColour(colour);
+    setColour(worldColours[key]);
     if (stage.world !== world) {
       world.reset();
       world.shownFor = null;

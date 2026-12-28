@@ -3,9 +3,10 @@ import { t, fmt, tr } from './taal.js';
 import { fits, target, score, limit, valid, squares, shuffled, ops, dateKey } from './rules.js';
 import { read, record, results, write, settings, dailyStreak } from './store.js';
 import { drawing } from './art.js';
+import { worldColours } from './puzzles.js';
 
 const artColours = ['nebula', 'teal', 'indigo', 'marine', 'orchid', 'sunset'];
-const paintKey = (item, i) => artColours[(item.art.length + i * 2) % artColours.length];
+const paintKey = (item, i) => worldColours[item.world] || artColours[(item.art.length + i * 2) % artColours.length];
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
 const minus = plus.replace('M12 4v16', '');
 const gameScreen = $('#game-screen').content;
@@ -133,14 +134,8 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   body.dataset.mode = mode;
   if (timed) timed.mounted();
   const options = settings();
-  let scene, illustrate;
-  const fallback = () => { scene = null; illustrate = makeArt(); };
-  if (puzzle.finale && options.worlds) {
-    try {
-      const { scenes } = await import('./scenes.js');
-      scene = scenes(puzzle, $('#c'), setColour);
-    } catch { fallback(); }
-  } else fallback();
+  // De vraag is meteen speelbaar. Alleen het beeld wacht op de 3D-modellen.
+  let scene, illustrate = makeArt();
 
   const active = saved || draft;
   let order = indices.slice(), deal;
@@ -503,10 +498,30 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     const result = { id:puzzle.id, score:0, guesses:values.slice(), expired:true };
     if (timed.submit(result)) reveal(result, true);
   });
-  if (scene) $('#c').addEventListener('webglcontextlost', () => {
+  if (!puzzle.finale || !options.worlds) return;
+  const canvas = $('#c'), view = $('#view');
+  view.classList.add('loading');
+  const fallback = () => {
+    if (!canvas.isConnected) return;
     scene = null;
-    fallback();
+    illustrate = makeArt();
     if (phase === 'reveal') finish();
     else look();
-  });
+  };
+  try {
+    const { scenes } = await import('./scenes.js');
+    if (!canvas.isConnected || phase === 'reveal') return;
+    scene = scenes(puzzle, canvas, setColour);
+    canvas.addEventListener('webglcontextlost', fallback, { once:true });
+    canvas.hidden = false;
+    $('#labels').hidden = false;
+    body.classList.remove('illustrated');
+    if (phase === 'done') scene.skip(current);
+    else look();
+    requestAnimationFrame(() => { if (canvas.isConnected && scene) $('#picture').hidden = true; });
+  } catch {
+    fallback();
+  } finally {
+    view.classList.remove('loading');
+  }
 }
