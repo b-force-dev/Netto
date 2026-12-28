@@ -12,14 +12,23 @@ const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a
 export const puff = () => once('puff', () => {
   const c = new Clay('#ffffff', .2);
   for (const [x, y, z, r] of [[0, .12, 0, 1.02], [1.05, -.02, .15, .74], [-1.1, -.04, .1, .8], [.45, .5, -.1, .68], [-.5, .42, .15, .62], [.3, -.05, .75, .66], [-.5, -.08, -.65, .7], [1.85, -.16, 0, .44], [-1.9, -.16, -.1, .5]]) c.ball([x, y, z], [r, r * .78, r * .9]);
-  c.rough((x, y, z) => (noise(x * 2.1 + 9, y * 2.1 + 5, z * 2.1) - .5) * .1);
-  const g = c.build({ cell:.17, box:[-2.7, -1.1, -1.7, 2.6, 1.5, 1.8], shade:.55 }), P = g.attributes.position, K = g.attributes.color;
+  // Kleine bollen bovenop geven de bloemkoolvorm van een echte stapelwolk.
+  for (let i = 0; i < 34; i++) { const a = i * 2.39996, d = Math.sqrt((i + .5) / 34), x = Math.cos(a) * d * 1.95, z = Math.sin(a) * d * 1, top = .82 * (1 - d * d) + .12 + (noise(i * 1.7, 3, 8) - .5) * .3; c.ball([x, top, z], .24 + noise(i * 2.3, 9, 1) * .24, { k:.26 }); }
+  c.rough((x, y, z) => (noise(x * 3.4 + 9, y * 3.4 + 5, z * 3.4) - .5) * .07);
+  const g = c.build({ cell:.14, box:[-2.7, -1.1, -1.7, 2.6, 1.5, 1.8], shade:.2 }), P = g.attributes.position, K = g.attributes.color;
   // Onderkant in de schaduw en iets paarser.
   for (let i = 0; i < P.count; i++) { const t = smooth(-.75, .55, P.getY(i)); K.setXYZ(i, K.getX(i) * (.7 + .3 * t), K.getY(i) * (.66 + .34 * t), K.getZ(i) * (.8 + .2 * t)); }
   return join([[g]]);
 });
+// Wolkenverf: naar de rand toe lost de wolk op in de lucht.
+export function vapour(options) {
+  const c = new THREE.Color(options.color), m = matte({ roughness:1, transparent:true, ...options, color:c.clone().multiplyScalar(.62), emissive:c.clone().multiplyScalar(.4) }), before = m.onBeforeCompile;
+  m.onBeforeCompile = (s, r) => { before.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'diffuseColor.a *= smoothstep(0., .22, abs(dot(normalize(vNormal), normalize(vViewPosition))));\n#include <opaque_fragment>'); };
+  m.customProgramCacheKey = () => 'damp';
+  return m;
+}
 export function puffs(scene, color, n, options = {}) {
-  const m = new THREE.InstancedMesh(puff(), matte({ color, roughness:1, ...options }), n);
+  const m = new THREE.InstancedMesh(puff(), vapour({ color, ...options }), n);
   m.frustumCulled = false;
   scene.add(m);
   return m;

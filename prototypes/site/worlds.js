@@ -302,7 +302,7 @@ export class PuppyWorld {
       b.position.set(1.12, .36 * k + hop, 1.2); b.rotation.set(now * .9, now * .5, 0); this.ballSpot.visible = b.visible; this.ballSpot.position.set(1.12, .02, 1.24); this.ballSpot.scale.set(.5 * k / (1 + hop), 1, .42 * k / (1 + hop));
       const q = ease1(this.trunk, n < 6 && this.ghost.max < 6 ? 1 : 0); this.trunk.position.set(.35, 0, -2.0); this.trunk.rotation.y = -.16; this.trunk.scale.multiplyScalar(.86); this.trunkSpot.visible = this.trunk.visible; this.trunkSpot.position.set(.35, .02, -1.9); this.trunkSpot.scale.set(1.75 * q, 1, .85 * q);
     }
-    const t = this.tia; if (!t) return; t.lids.forEach(l => l.rotation.x = .02 - this.shock);
+    const t = this.tia; if (!t) return; t.lids.forEach(l => l.rotation.x = -.3 - this.shock * .7);
     if (!calm()) { t.head.rotation.y = Math.sin(now * .6) * .22; t.head.rotation.z = Math.sin(now * .43) * .06; t.head.rotation.x = .1 - this.shock * .16 + Math.sin(now * 1.3) * .03;
       const b = clamp((now - (this.bump ?? -9)) / .3); t.group.scale.set(1 + .05 * Math.sin(b * Math.PI), 1 - .07 * Math.sin(b * Math.PI), 1); }
   }
@@ -332,7 +332,7 @@ export class JetWorld {
     this.stage = stage; const s = this.scene = new THREE.Scene(); s.fog = new THREE.Fog('#c9566c', 90, 420); this.shake = 0;
     sky(s, [[0, '#ffb37e'], [.3, '#f0706a'], [.62, '#93357a'], [1, '#371a5c']], { at:[.86, .4], size:.75, power:.5, color:'#ffcf8c' });
     daylight(s, { sky:'#fdf0f4', ground:'#f0a08a', key:2.9, warm:'#fff0da', rim:'#ffb0c8', edge:2.4, from:[-5, 8, 6] });
-    this.clouds = puffs(s, '#ffc4ae', 90);
+    this.clouds = puffs(s, '#ffc6cc', 130);
     const mat = this.mat = matte(), steps = [[30, () => concorde(0)], [260, () => concorde(1)], [CAP, () => concorde(2)]], put = (i, o) => {
       let x = jet[i * 3], y = jet[i * 3 + 1], z = jet[i * 3 + 2];
       o.position.set(x, y + (calm() ? 0 : Math.sin(this.now * 1.6 + i * 1.7) * .07), z); o.rotation.set(-.03, 0, calm() ? 0 : Math.sin(this.now * 1.1 + i * 2.1) * .05); o.scale.setScalar(1); };
@@ -340,7 +340,7 @@ export class JetWorld {
     const white = () => C.set('#ffffff'); ahead(steps);
     this.guess = new Crowd(s, steps, mat, white, fly); this.real = new Crowd(s, steps, mat, white, fly);
     this.ghost = new Crowd(s, steps.slice(1), new THREE.MeshBasicMaterial({ color: '#8d2a5c' }), white, (i, t, o) => { put(i, o); return true; });
-    this.cl = Array.from({ length: 90 }, (_, i) => ({ x: (rnd(i) - .5) * 150, z: rnd(i + 500) * 200, s: 1.2 + rnd(i + 900) * 1.9 })); this.warm = 0;
+    this.cl = Array.from({ length: 130 }, (_, i) => ({ x: (rnd(i) - .5) * 170, z: rnd(i + 500) * 200, s: .8 + rnd(i + 900) ** 2 * 2.1 })); this.warm = 0;
   }
   reset() { this.guess.clear(); this.real.clear(); this.ghost.clear(); this.mode = 'guess'; this.gone = false; }
   // Eén Concorde vliegt altijd voorop, ook als er nog niets is ingevuld.
@@ -351,7 +351,7 @@ export class JetWorld {
   update(now, dt, cam) {
     this.now = now; for (const c of [this.guess, this.real, this.ghost]) c.update(now);
     const f = this.view().R, sc = Math.max(1, f / 13);
-    this.cl.forEach((c, i) => { if (!calm()) c.z -= dt * 13; if (c.z < 0) c.z += 200; const q = sc * c.s * Math.min(1, c.z / 14, (200 - c.z) / 14); O.position.set(c.x * sc, (-13 - c.s) * sc, (c.z - 168) * sc); O.rotation.set(0, i, 0); O.scale.set(q * 1.5, q, q * 1.5); O.updateMatrix(); this.clouds.setMatrixAt(i, O.matrix); });
+    this.cl.forEach((c, i) => { if (!calm()) c.z -= dt * 13; if (c.z < 0) c.z += 200; const q = sc * c.s * Math.min(1, c.z / 14, (200 - c.z) / 14); O.position.set(c.x * sc, (-17 - c.s * 2) * sc, (c.z - 168) * sc); O.rotation.set(0, i, 0); O.scale.set(q * 1.5, q * .85, q * 1.3); O.updateMatrix(); this.clouds.setMatrixAt(i, O.matrix); });
     this.clouds.instanceMatrix.needsUpdate = true; this.scene.fog.near = 30 + f * 4; this.scene.fog.far = 130 + f * 12;
   }
   view() {

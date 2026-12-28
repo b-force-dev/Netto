@@ -4,7 +4,7 @@ import { makeStars } from './models.js';
 import { pom, dogMatte } from './animals.js';
 import { saturn, flyer, makeFlyer } from './craft.js';
 import { landmark } from './landmarks.js';
-import { puff, puffs, terrain, wave, grass, moonGeo, pad, stand, shadows } from './scenery.js';
+import { puff, puffs, vapour, terrain, wave, grass, moonGeo, pad, stand, shadows } from './scenery.js';
 import { matte, daylight, sky, blot, blotGeo, blotMaterial } from './studio.js';
 import { Glows, V, clamp, ease, back, rnd, calm } from './worlds.js';
 import { fmt } from './taal.js';
@@ -49,7 +49,7 @@ export class TowerWorld extends Scale {
     this.rmat = matte(); this.rocket = new THREE.Mesh(saturn(), this.rmat); this.ghost = new THREE.Mesh(this.rocket.geometry, new THREE.MeshBasicMaterial({ color: '#2f78b4', transparent: true, opacity: .75 })); s.add(this.rocket, this.ghost);
     this.pad = new THREE.Mesh(pad(), matte()); this.pad.scale.setScalar(.95); s.add(this.pad); this.padSpot = blot(s, 1.75, 1.6, '#0d2436', .55);
     this.stand = new THREE.Mesh(stand(), matte()); this.stand.visible = false; s.add(this.stand);
-    this.clouds = [0, 1, 2, 3, 4, 5].map(i => { const c = new THREE.Mesh(puff(), this.cm ??= matte({ color: night ? '#7f9fe0' : '#ffffff', roughness: 1 })); c.position.set((rnd(i * 3 + 1) - .5) * 25, 5.4 + (i * 2.3) % 5.6, -13 - i * 2.4); c.scale.setScalar(.62 + rnd(i + 4) * .55); c.rotation.y = i * 2.2; s.add(c); return c; }); this.xr = .1; this.onePerson = true;
+    this.clouds = [0, 1, 2, 3, 4, 5].map(i => { const c = new THREE.Mesh(puff(), this.cm ??= vapour({ color: night ? '#7f9fe0' : '#ffffff' })); c.position.set((rnd(i * 3 + 1) - .5) * 25, 5.4 + (i * 2.3) % 5.6, -13 - i * 2.4); c.scale.setScalar(.62 + rnd(i + 4) * .55); c.rotation.y = i * 2.2; s.add(c); return c; }); this.xr = .1; this.onePerson = true;
   }
   units() { const g = this.stage.rect, ppu = Math.min(g.h / 11.4, g.w / 5.6); return this.Wu = clamp(g.w / ppu, 5.6, 19); }
   scaleTo(target, dt, speed = 7) { target = Math.max(target, 2.3); this.V = this.V ? toward(this.V, target, calm() ? 1 : 1 - Math.exp(-dt * speed)) : target; return this.s = 10 / this.V; }
