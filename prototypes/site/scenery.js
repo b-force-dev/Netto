@@ -34,8 +34,9 @@ export function terrain(scene, { x = 70, near = 10, far = -80, cols = 90, rows =
     const X = u * x, Z = far + (near - far) * Math.pow(v, .62);
     P.setXYZ(i, X, height(X, Z), Z);
   }
-  g.computeVertexNormals();
-  const N = g.attributes.normal;
+  // De helling komt uit de hoogte zelf, zodat twee stroken naadloos op elkaar aansluiten.
+  const N = g.attributes.normal, n = new THREE.Vector3();
+  for (let i = 0; i < P.count; i++) { const X = P.getX(i), Y = P.getY(i), Z = P.getZ(i); n.set(Y - height(X + .4, Z), .4, Y - height(X, Z + .4)).normalize(); N.setXYZ(i, n.x, n.y, n.z); }
   for (let i = 0; i < P.count; i++) { color(c, P.getX(i), P.getY(i), P.getZ(i), N.getY(i)); c.toArray(K, i * 3); }
   g.setAttribute('color', new THREE.BufferAttribute(K, 3));
   const mat = new THREE.MeshStandardMaterial({ vertexColors:true, roughness:1 });
@@ -53,6 +54,7 @@ const LAND = `float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p,
   float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
   float fine(float f){ return clamp(1.4 - length(fwidth(vLand)) * f * 2.2, 0., 1.); }`;
 const SKIN = {
+  plain:'',
   grass:`diffuseColor.rgb *= 1. + (n2(vLand * .7) - .5) * .3 + (n2(vLand * vec2(3., 1.6)) - .5) * .22 * fine(3.) + (n2(vLand * vec2(26., 9.)) - .5) * .3 * fine(26.);`,
   sand:`{ float bend = n2(vLand * .55) * 7. + n2(vLand * 1.7) * 2.; float r = sin(vLand.y * 15. + vLand.x * 3.2 + bend);
     diffuseColor.rgb *= 1. + (r * .085 + pow(max(r, 0.), 4.) * .07) * fine(3.4) * smoothstep(.12, .55, n2(vLand * .4 + 9.)) + (n2(vLand * .9) - .5) * .16 + (h2(floor(vLand * 70.)) - .5) * .07 * fine(40.); }`,
@@ -88,7 +90,7 @@ export const moonGeo = () => once('moon', () => {
     for (const [p, r] of pits) {
       const d = v.distanceTo(p) / r;
       if (d > 1.5) continue;
-      h += r * (d < 1 ? -.13 + .2 * d * d : .07 * (1 - smooth(1, 1.5, d)));
+      h += r * (d < 1 ? -.09 + .135 * d * d : .045 * (1 - smooth(1, 1.5, d)));
       dark = Math.max(dark, 1 - smooth(.55, 1, d));
     }
     const sea = smooth(.5, .66, noise(v.x * 1.9 + 4, v.y * 1.9 + 8, v.z * 1.9 + 2)), k = 1 - .17 * dark - .22 * sea;

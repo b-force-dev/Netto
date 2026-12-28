@@ -1,37 +1,47 @@
 // Tijd. Een getal is hier een aantal tikken (seconden, jaren); iets levends maakt ze een voor een mee.
 // Alles in dit bestand hangt aan "time" in de puzzel: { lap, rate, unit, speed } en aan de spelers in ACTORS.
 import * as THREE from 'three';
-import { makeElephant, paperGeo, cameraGeo, flyerGeo, refGeo, cloudGeo, toon } from './models.js';
+import { makeElephant, person } from './animals.js';
+import { makeFlyer, paper, camcorder } from './craft.js';
+import { watch, needle, tile, puffs, terrain, wave, shadows } from './scenery.js';
+import { matte, daylight, halo, sky, blot } from './studio.js';
+import { makeStars } from './models.js';
 import { Glows, V, clamp, ease, back, rnd, lights, calm } from './worlds.js';
 import { fmt } from './taal.js';
 
 const O = new THREE.Object3D(), C = new THREE.Color(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0), TAU = Math.PI * 2, io = t => t * t * (3 - 2 * t);
-const mesh = (g, m = toon()) => new THREE.Mesh(g, m), flat = (c, o = {}) => new THREE.MeshBasicMaterial({ color: c, ...o });
-const boxes = (s, n, m = flat('#fff')) => { const i = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), m, n); i.frustumCulled = false; i.count = 0; for (let k = 0; k < n; k++) i.setColorAt(k, C.set('#fff')); s.add(i); return i; };
+const mesh = (g, m = matte()) => new THREE.Mesh(g, m), flat = (c, o = {}) => new THREE.MeshBasicMaterial({ color: c, ...o });
+const boxes = (s, n, m = flat('#fff'), g = new THREE.BoxGeometry(1, 1, 1)) => { const i = new THREE.InstancedMesh(g, m, n); i.frustumCulled = false; i.count = 0; for (let k = 0; k < n; k++) i.setColorAt(k, C.set('#fff')); s.add(i); return i; };
 
 /* ---------- wie beleeft de tijd? ----------
-   g = groep (neus naar +z), h = zweefhoogte, w = breedte op een balk, pose(t, bezig, nu), prop = wat er midden op de klok staat */
+   g = groep (neus naar +z), h = zweefhoogte, w = breedte op een balk, pose(t, bezig, nu), prop = wat er midden op de klok staat,
+   rest = plek en draai zolang er nog niets is ingevuld */
 export const ACTORS = {
-  elephant: () => { const e = makeElephant(); return { g: e.g, h: 0, w: 1.9, colors: ['#ffc83d', '#ffb01f'], pose: (t, on, now, joy = 0) => e.pose(t * 2, on, joy, now), prop: () => { const m = mesh(cameraGeo()); m.scale.setScalar(.95); return m; } }; },
-  flyer: () => { const g = new THREE.Group(), m = mesh(flyerGeo(false)); m.scale.setScalar(.2); g.add(m); return { g, h: 1, w: 2.5, colors: ['#ff7d5c', '#f2603d'], pose: (t, on, now) => { m.rotation.set(on * -.05, 0, on * Math.sin(now * 2.3) * .1); m.position.y = on * Math.sin(now * 3.1) * .07; } }; },
-  paper: () => { const g = new THREE.Group(), m = mesh(paperGeo(), toon({ side: THREE.DoubleSide })); m.scale.setScalar(.95); m.position.y = .3; g.add(m); return { g, h: 1.7, w: 2, colors: ['#9fd0ff', '#7dbbfb'], pose: (t, on, now) => { m.rotation.set(on * Math.sin(now * 1.3) * .16, 0, on * (Math.sin(now * .9) * .22 - .12)); m.position.y = .3 + on * Math.sin(now * 1.3 + 1.2) * .22; }, prop: () => { const m = mesh(refGeo('you')); m.scale.setScalar(1.9); return m; } }; },
+  elephant: () => { const e = makeElephant(); return { g: e.g, h: 0, w: 1.9, foot: [1.0, 1.35], colors: ['#ffc83d', '#ffae1c'], soft: '#c9b8f2', pose: (t, on, now, joy = 0) => e.pose(t * 2, on, joy, now),
+    prop: () => { const m = mesh(camcorder()); m.scale.setScalar(.98); return m; }, aim: a => Math.PI - a, rest: { p: V(.35, .06, -2.75), yaw: .95, s: 1.42 } }; },
+  flyer: () => { const f = makeFlyer(), m = f.body; m.scale.setScalar(.21); return { g: f.g, h: 1, w: 2.5, foot: [1.25, .8], colors: ['#ff8a5e', '#f26a42'], soft: '#f2c4ad', pose: (t, on, now) => { m.rotation.set(on * -.05, 0, on * Math.sin(now * 2.3) * .1); m.position.y = on * Math.sin(now * 3.1) * .07; f.spin(now * (4 + on * 22)); },
+    rest: { p: V(0, .95, -.35), yaw: .62, s: 2.05 } }; },
+  paper: () => { const g = new THREE.Group(), m = mesh(paper()); m.scale.setScalar(.95); m.position.y = .3; g.add(m); return { g, h: 1.7, w: 2, foot: [.75, 1], colors: ['#5fb0ff', '#3d93f0'], soft: '#c4dcf7', pose: (t, on, now) => { m.rotation.set(on * Math.sin(now * 1.3) * .16, 0, on * (Math.sin(now * .9) * .22 - .12)); m.position.y = .3 + on * Math.sin(now * 1.3 + 1.2) * .22; },
+    prop: () => { const m = mesh(person('throw')); m.scale.setScalar(2.55); return m; }, aim: () => .55, rest: { p: V(.78, 2.46, .1), yaw: .95, s: .92 } }; },
 };
 
 /* ---------- vragen: een reuzenstopwatch ----------
    Elke tik is een tegel. Een rondje is `lap` tikken; daarna loopt de baan als een wenteltrap omhoog. */
 const CAPN = 5000, R = 3.05;
+const GLOW = { elephant: '#a98bff', flyer: '#ff9a5c', paper: '#6fc0ff' };
 export class DialWorld {
   constructor(stage, kind, { lap = 60, rate = 1 }, bg) {
-    this.lap = lap; this.rate = rate; const s = this.scene = new THREE.Scene(); s.background = new THREE.Color(bg); lights(s, '#ffffff', '#b9a7e8', 2.1); this.shake = 0; this.labels = [];
-    const disc = (r, y, h, c) => { const m = mesh(new THREE.CylinderGeometry(r, r, h, 72), toon({ vertexColors: false, color: c })); m.position.y = y; s.add(m); return m; };
-    disc(4.05, -.3, .5, '#2a1c5e'); disc(3.8, -.14, .3, '#fff7e4'); const knob = mesh(new THREE.CylinderGeometry(.42, .42, .5, 24).rotateX(Math.PI / 2), toon({ vertexColors: false, color: '#2a1c5e' })); knob.position.set(0, -.25, -4.35); s.add(knob);
-    this.marks = boxes(s, 60, flat('#c9b998')); for (let i = 0; i < 60; i++) { const a = i / 60 * TAU, big = i % 5 === 0; O.position.set(Math.sin(a) * 2.3, .02, -Math.cos(a) * 2.3); O.rotation.set(0, -a, 0); O.scale.set(big ? .09 : .04, .02, big ? .34 : .16); O.updateMatrix(); this.marks.setMatrixAt(i, O.matrix); } this.marks.count = 60;
-    const cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = cv.height = 512; x.font = '900 62px "Segoe UI",Roboto,Arial,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#a8946a'; for (let i = 1; i <= 4; i++) { const b = i / 4 * TAU; if (lap % 4 === 0) x.fillText(fmt(i * lap / 4), 256 + Math.sin(b) * 168, 256 - Math.cos(b) * 168); }
-    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; const face = mesh(new THREE.PlaneGeometry(5.2, 5.2).rotateX(-Math.PI / 2), flat('#fff', { map: tx, transparent: true, depthWrite: false })); face.position.y = .025; s.add(face);
-    this.tiles = boxes(s, CAPN); this.act = ACTORS[kind](); this.act.g.scale.setScalar(1.22); s.add(this.act.g); this.prop = this.act.prop?.(); if (this.prop) s.add(this.prop);
-    this.hand = mesh(new THREE.BoxGeometry(.07, .05, 1).translate(0, 0, .5), flat('#ff5a4a')); s.add(this.hand); this.shadow = mesh(new THREE.CircleGeometry(.55, 24).rotateX(-Math.PI / 2), flat('#000', { transparent: true, opacity: .2, depthWrite: false })); s.add(this.shadow); this.glow = new Glows(s, 40); this.reset();
+    this.lap = lap; this.rate = rate; const s = this.scene = new THREE.Scene(); halo(stage, s, bg, GLOW[kind], .46); daylight(s, { ground: '#8f86c4' }); this.shake = 0; this.labels = [];
+    s.add(mesh(watch())); const under = blot(s, 5.3, 5.1, '#0b0620', .5, -.7); under.position.z = .35;
+    const cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = cv.height = 1024;
+    const face = mesh(new THREE.PlaneGeometry(5.2, 5.2).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ transparent: true, depthWrite: false, roughness: .8 })); face.position.y = .012; face.renderOrder = 1; s.add(face);
+    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; face.material.map = tx;
+    const write = () => { x.clearRect(0, 0, 1024, 1024); x.font = '700 112px "Space Grotesk","Segoe UI",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#2a2f5c'; for (let i = 1; i <= 4; i++) { const b = i / 4 * TAU; if (lap % 4 === 0) x.fillText(fmt(i * lap / 4), 512 + Math.sin(b) * 366, 518 - Math.cos(b) * 366); } tx.needsUpdate = true; stage.dirty = true; };
+    write(); document.fonts?.load('700 112px "Space Grotesk"').then(write, () => {});
+    this.tw = TAU / lap * R * .86; this.tiles = boxes(s, CAPN, new THREE.MeshStandardMaterial({ roughness: .62 }), tile(this.tw, .13, .8, .8)); this.act = ACTORS[kind](); s.add(this.act.g); this.prop = this.act.prop?.(); if (this.prop) { s.add(this.prop); blot(this.prop, .5, .42, '#1c1238', .5, .012); }
+    this.hand = mesh(needle()); this.hub = mesh(new THREE.CylinderGeometry(.13, .15, .07, 28), new THREE.MeshPhongMaterial({ color: '#262a55', shininess: 60 })); this.hub.position.y = .075; s.add(this.hand, this.hub); this.shadow = blot(s, 1, 1, '#1c1238', .55); this.glow = new Glows(s, 40); this.reset();
   }
-  reset() { this.n = 0; this.r = null; this.gh = 0; this.el = 0; this.ended = null; this.lit = -1; this.shown = 0; }
+  reset() { this.n = 0; this.r = null; this.gh = 0; this.el = 0; this.ended = null; this.lit = -1; this.shown = 0; this.away = 0; }
   set(n) { if (this.el >= n || this.ended !== null) { this.el = 0; this.ended = null; } this.n = n; this.lit = -1; }
   freeze() { this.gh = this.n; this.n = 0; this.r = 0; this.el = 0; this.ended = null; this.lit = -1; }
   add(i) { this.r = i + 1; }
@@ -45,19 +55,21 @@ export class DialWorld {
     if (this.ended !== null && !calm() && now - this.ended > 2.6) { this.ended = null; this.el = 0; this.lit = -1; }
     const whole = Math.floor(this.el + (real ? .35 : .001));
     // tegels: gehad = fel, nog te gaan = licht, gok van de speler bij de onthulling = donker
-    const N = Math.min(CAPN, Math.max(goal, this.gh)), key = `${N}/${whole}/${this.gh}`, laps = N / this.lap, pitch = 1.75 * Math.min(1, Math.sqrt(5 / Math.max(laps, .1))); if (pitch !== this.pitch) { this.pitch = pitch; this.shown = 0; } if (this.lit !== key) { const w = TAU / this.lap * R; for (let i = 0; i < N; i++) { if (i >= this.shown || this.shownKey !== this.lap) { const a = (i + .5) / this.lap * TAU; this.at(i + .5, R, O.position); O.rotation.set(0, -a, 0); O.scale.set(w * .84, .12, .78); O.updateMatrix(); this.tiles.setMatrixAt(i, O.matrix); }
-        this.tiles.setColorAt(i, C.set(i < whole ? act.colors[Math.floor(i / 5) % 2] : real ? '#6d5fa8' : '#d8cdf2')); } this.shown = Math.max(this.shown, N); this.shownKey = this.lap; this.tiles.count = N; this.tiles.instanceMatrix.needsUpdate = this.tiles.instanceColor.needsUpdate = true; this.lit = key; }
+    const N = Math.min(CAPN, Math.max(goal, this.gh)), key = `${N}/${whole}/${this.gh}`, laps = N / this.lap, pitch = 1.75 * Math.min(1, Math.sqrt(5 / Math.max(laps, .1))); if (pitch !== this.pitch) { this.pitch = pitch; this.shown = 0; } if (this.lit !== key) { for (let i = 0; i < N; i++) { if (i >= this.shown || this.shownKey !== this.lap) { const a = (i + .5) / this.lap * TAU; this.at(i + .5, R, O.position); O.rotation.set(0, -a, 0); O.scale.set(1, 1, 1); O.updateMatrix(); this.tiles.setMatrixAt(i, O.matrix); }
+        this.tiles.setColorAt(i, C.set(i < whole ? act.colors[Math.floor(i / 5) % 2] : real ? '#6d5fa8' : act.soft)); } this.shown = Math.max(this.shown, N); this.shownKey = this.lap; this.tiles.count = N; this.tiles.instanceMatrix.needsUpdate = this.tiles.instanceColor.needsUpdate = true; this.lit = key; }
     // de speler loopt met de klok mee
     const e = Math.min(this.el, CAPN), a = e / this.lap * TAU, joy = this.ended !== null || (real && this.r > 0 && this.el > this.r - .05) ? 1 : 0, busy = goal && !joy ? 1 : 0; this.joy = (this.joy || 0) + (joy - (this.joy || 0)) * Math.min(1, dt * 8); this.go = (this.go || 0) + (busy - (this.go || 0)) * Math.min(1, dt * 9);
-    this.at(e, R, act.g.position); act.g.position.y += .06 + act.h * (goal ? io(clamp(Math.min(e, goal - e) / 1.6)) : 0) + (joy && act.h === 0 ? Math.abs(Math.sin(now * 7)) * .18 * this.joy : 0); act.g.rotation.y = Math.PI / 2 - a; if (act.h) act.g.rotation.z = 0; act.pose(calm() ? 0 : e, calm() ? 0 : this.go, now, this.joy);
-    this.at(e, R, this.shadow.position); this.shadow.position.y += .075; this.hand.position.set(0, .06, 0); this.hand.rotation.y = Math.PI - a; this.hand.scale.set(1, 1, 2.05); if (this.prop) { this.prop.position.set(0, .02, 0); this.prop.rotation.y = act.colors[0] === '#ffc83d' ? Math.PI - a : .1; }
+    this.at(e, R, act.g.position); act.g.position.y += .07 + act.h * (goal ? io(clamp(Math.min(e, goal - e) / 1.6)) : 0) + (joy && act.h === 0 ? Math.abs(Math.sin(now * 7)) * .18 * this.joy : 0); act.g.rotation.y = Math.PI / 2 - a; if (act.h) act.g.rotation.z = 0; act.g.scale.setScalar(1.22); act.pose(calm() ? 0 : e, calm() ? 0 : this.go, now, this.joy);
+    // zolang het vakje leeg is staat de speler mooi vooraan; bij het eerste cijfer gaat hij naar de baan
+    this.away = calm() ? +!!(goal || real) : this.away + ((goal || real ? 1 : 0) - this.away) * (1 - Math.exp(-dt * 7)); const k = io(this.away), rest = act.rest; act.g.position.lerp(rest.p, 1 - k); act.g.rotation.y += (rest.yaw - Math.PI / 2) * (1 - k); act.g.scale.setScalar(1.22 + (rest.s - 1.22) * (1 - k)); if (act.h && !goal && !calm()) act.g.position.y += Math.sin(now * 1.4) * .06 * (1 - k);
+    this.at(e, R, this.shadow.position); this.shadow.position.lerp(V(rest.p.x, 0, rest.p.z), 1 - k); this.shadow.position.y = this.y(e) * k + .02 + .06 * k; this.shadow.rotation.y = act.g.rotation.y; const high = 1 + Math.max(0, act.g.position.y - this.shadow.position.y) * .16; this.shadow.scale.set(act.foot[0] * high * act.g.scale.x / 1.22, 1, act.foot[1] * high * act.g.scale.x / 1.22); this.shadow.material.opacity = (act.h > 1 ? .4 : .55) / high ** 2; this.hand.position.set(0, .075, 0); this.hand.rotation.y = Math.PI - a; this.hand.scale.set(1.7, 1, 2.2); if (this.prop) { this.prop.position.set(0, .02, 0); if (act.h === 0) this.prop.position.set(-.55 * (1 - k), .02, .25 * (1 - k)); this.prop.rotation.y = act.aim(a); }
     this.labels = [];
     if (goal) this.labels.push({ p: act.g.position.clone().add(V(0, act.h ? 1.15 : 2.15, 0)), t: `${fmt(whole)}`, c: 'pill' }); this.glow.update(now, cam);
   }
   view() {
     const y = this.y(Math.min(CAPN, Math.max(this.n, this.gh, this.r || 0))), t = y > .9 ? y : .5;
     return { look: V(0, t * .5 + .4, .08), dir: V(0, y > 6 ? .45 : 1.02, 1),
-      fitH: 8.42 + t * (y > 6 ? .95 : .75), fitW: 9.9 + (y > 20 ? y * .1 : 0), snap: 4.5 };
+      fitH: 8.7 + t * (y > 6 ? .95 : .75), fitW: 9.7 + (y > 20 ? y * .1 : 0), snap: 4.5 };
   }
 }
 
@@ -89,17 +101,21 @@ export class LaneWorld {
   view() { return { look: V(0, (this.H || 3) / 2 + .55, 0), dir: V(0, .2, 1), fitH: (this.H || 3) + 4.6, fitW: W + 1.2, snap: 7 }; }
 }
 function clouds(s, n, col = '#8f7be8', far = -7) {
-  const m = new THREE.InstancedMesh(cloudGeo(), toon({ vertexColors: false, color: col }), n); m.frustumCulled = false; s.add(m); const at = Array.from({ length: n }, (_, i) => ({ x: (i / n - .5) * 44 + rnd(i) * 3, y: 1 + rnd(i + 3) * 9, z: far - rnd(i + 7) * 8, s: .8 + rnd(i + 11) * .9 }));
+  const m = puffs(s, col, n), at = Array.from({ length: n }, (_, i) => ({ x: (i / n - .5) * 44 + rnd(i) * 3, y: 1 + rnd(i + 3) * 9, z: far - rnd(i + 7) * 8, s: .8 + rnd(i + 11) * .9 }));
   return { m, drift(now, dt, cx = 0) { at.forEach((c, i) => { if (!calm()) c.x -= dt * .2; while (c.x < cx - 24) c.x += 48; while (c.x > cx + 24) c.x -= 48; O.position.set(c.x, c.y, c.z); O.rotation.set(0, i, 0); O.scale.setScalar(c.s); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.instanceMatrix.needsUpdate = true; } };
 }
 
 /* ---------- finale voor + : estafette. a en dan b leggen het hele stuk af, c doet het in een keer, erboven ---------- */
 export class RelayFinale {
   constructor(stage, { acts, time = {} }) {
-    this.stage = stage; this.time = time; const s = this.scene = new THREE.Scene(); s.background = new THREE.Color('#33208f'); s.fog = new THREE.Fog('#33208f', 34, 70); lights(s, '#ffffff', '#7a63d8', 2.3); this.shake = 0; this.labels = [];
-    this.ground = mesh(new THREE.PlaneGeometry(400, 60).rotateX(-Math.PI / 2), flat('#4a30b5')); this.ground.position.y = -.2; s.add(this.ground); this.tiles = boxes(s, 260); this.cl = clouds(s, 14, '#7f69dd'); this.hills = Array.from({ length: 7 }, (_, i) => { const h = mesh(new THREE.SphereGeometry(1, 28, 14), flat(i % 2 ? '#4229a8' : '#3b249c')); h.scale.set(7, 2.2 + rnd(i) * 1.6, 3); s.add(h); return h; });
-    this.acts = acts.map(k => ACTORS[k]()); this.acts.forEach(a => s.add(a.g)); this.sh = this.acts.map(() => { const m = mesh(new THREE.CircleGeometry(.6, 24).rotateX(-Math.PI / 2), flat('#1c0f5c', { transparent: true, opacity: .45, depthWrite: false })); s.add(m); return m; }); this.baton = mesh(new THREE.CapsuleGeometry(.09, .5, 4, 12).rotateZ(Math.PI / 2), flat('#ffe25c')); s.add(this.baton); this.glow = new Glows(s, 80);
-    this.gate = [0, 1, 2].map(() => mesh(new THREE.BoxGeometry(1, 1, 1), flat('#ffd84d'))); s.add(...this.gate);
+    this.stage = stage; this.time = time; const s = this.scene = new THREE.Scene(); s.fog = new THREE.Fog('#5a3fc0', 26, 62); this.shake = 0; this.labels = [];
+    sky(s, [[0, '#7a5be0'], [.42, '#5c3fc4'], [.75, '#33208f'], [1, '#1d1263']], { at: [.72, .52], size: .9, power: .38, color: '#c79bff' }); daylight(s, { ground: '#6b55c8', key: 2.7 }); this.stars = makeStars(); this.stars.material.fog = false; s.add(this.stars);
+    const loop = (x, z, f) => { const u = (x + 32) / 64; return wave(x, z, f) * (1 - u) + wave(x - 64, z, f) * u; }; // het einde lijkt precies op het begin
+    // twee stroken heuvels die om en om opschuiven, zodat het landschap eindeloos doorloopt
+    this.land = [0, 1].map(() => terrain(s, { x: 32, near: 14, far: -34, cols: 72, rows: 34, skin: 'plain', height: (x, z) => { const back = clamp((-z - 6) / 16); return -.24 + back * back * (.3 + loop(x, z, .13) * 6.4); }, color: (c, x, y, z) => c.set('#4e36b4').lerp(C.set('#7a63dc'), clamp(y / 4)).lerp(C.set('#432ba0'), clamp((-z - 2) / 9) * clamp(1 - y / 1.6) * .7) }));
+    this.tiles = boxes(s, 260, new THREE.MeshStandardMaterial({ roughness: .62 }), tile(1, .16, 1, 1, .02)); this.cl = clouds(s, 9, '#cdbcff');
+    this.acts = acts.map(k => ACTORS[k]()); this.acts.forEach(a => s.add(a.g)); this.sh = this.acts.map(() => blot(s, 1, 1, '#120a3c', .6)); this.baton = mesh(new THREE.CapsuleGeometry(.09, .5, 6, 18).rotateZ(Math.PI / 2), new THREE.MeshPhongMaterial({ color: '#ffd84d', shininess: 70 })); s.add(this.baton); this.glow = new Glows(s, 80);
+    const gold = new THREE.MeshPhongMaterial({ color: '#ffc83d', shininess: 60 }); this.gate = [0, 1, 2].map(i => mesh(i ? new THREE.CylinderGeometry(1, 1, 1, 18) : new THREE.BoxGeometry(1, 1, 1), gold)); s.add(...this.gate);
   }
   reset() { this.p = null; this.end = 0; this.cx = null; }
   after() { this.end = this.now; }
@@ -123,13 +139,13 @@ export class RelayFinale {
     // b wacht en neemt over
     const fly = calm() ? 0 : clamp((t - a) / (b * .16)) * clamp((c - t) / (b * .16)), bx = t < a ? xa + 1.5 : Math.max(xa + 1.5, x) - 1.9 * io(clamp((t - a) / (b * .8))); B.g.position.set(bx, .1 + io(fly) * (B.h ? 1.15 : 0), -.1); B.g.rotation.y = tr >= 1 ? .9 : Math.PI / 2 - .35; B.g.scale.setScalar(1.4); B.pose(t, B.h ? io(fly) : +(t > a && !over), now, 0);
     const up = over ? 0 : this.alt(t), dy = up - (this.py ?? up); this.py = up; D.g.position.set(x + .6, .12 + up, 1.5); D.g.rotation.set(0, over ? .9 : Math.PI / 2 - .2, 0); D.g.scale.setScalar(1.25); D.pose(t, over ? 0 : 1, now, 0); if (!over && dt) D.g.rotation.x = clamp(-dy / dt * .05, -.45, .45);
-    [A, B, D].forEach((o, i) => { const m = this.sh[i]; m.position.set(o.g.position.x, .075 + i * .004, o.g.position.z); m.scale.setScalar((i === 1 ? 1.6 : 1.15) / (1 + (o.g.position.y) * .18)); });
+    [A, B, D].forEach((o, i) => { const m = this.sh[i]; m.position.set(o.g.position.x, .095 + i * .004, o.g.position.z); const q = o.g.scale.x * (1 + o.g.position.y * .12); m.scale.set(o.foot[0] * q, 1, o.foot[1] * q); m.rotation.y = o.g.rotation.y; m.material.opacity = .6 / (1 + Math.max(0, o.g.position.y) * .3); });
     const bk = clamp((now - (this.passAt ?? now)) / .35); this.baton.visible = !over && bk < 1; this.baton.position.set(t < a ? ax + 1.35 : ax + 1.35 + bk * (bx - ax - 1.35), t < a ? 1.15 : 1.15 + Math.sin(bk * Math.PI) * 1.1, 1.5); this.baton.rotation.z = now * (t > 0 ? 3 : 0);
     // de baan: wat geweest is kleurt
     const vis = Math.min(260, Math.ceil(60 / U)), from = Math.max(0, Math.floor(x / U) - vis / 2); let m = 0; // de baan loopt door, zodat je het einde niet ziet aankomen
-    for (let i = from; m < vis; i++) { O.position.set((i + .5) * U, 0, .8); O.rotation.set(0, 0, 0); O.scale.set(U * .9, .12, 3.5); O.updateMatrix(); this.tiles.setMatrixAt(m, O.matrix); this.tiles.setColorAt(m++, C.set(i < t ? (i < a ? A : B).colors[Math.floor(i / 5) % 2] : '#6d52d6')); } this.tiles.count = m; this.tiles.instanceMatrix.needsUpdate = this.tiles.instanceColor.needsUpdate = true;
-    this.gate.forEach((g, i) => { g.visible = t >= a || calm(); g.position.set(xa, i ? .9 : 1.8, i ? (i === 1 ? -1 : 2.6) : .8); g.scale.set(.1, i ? 1.8 : .1, i ? .1 : 3.7); });
-    this.cx = this.cx === null || calm() ? x : this.cx + (x + (over ? -.9 : t > 0 ? .7 : .4) - this.cx) * (1 - Math.exp(-dt * 7)); const X = this.cx; this.ground.position.x = X; this.cl.drift(now, dt, X); this.hills.forEach((h, i) => { const base = i * 9; let hx = base + X * .55; hx += Math.round((X - hx) / 63) * 63; h.position.set(hx, -.6, -13); });
+    for (let i = from; m < vis; i++) { O.position.set((i + .5) * U, 0, .8); O.rotation.set(0, 0, 0); O.scale.set(U * .93, 1, 3.5); O.updateMatrix(); this.tiles.setMatrixAt(m, O.matrix); this.tiles.setColorAt(m++, C.set(i < t ? (i < a ? A : B).colors[Math.floor(i / 5) % 2] : '#9583ea')); } this.tiles.count = m; this.tiles.instanceMatrix.needsUpdate = this.tiles.instanceColor.needsUpdate = true;
+    this.gate.forEach((g, i) => { g.visible = t >= a || calm(); g.position.set(xa, i ? .9 : 1.8, i ? (i === 1 ? -1 : 2.6) : .8); i ? g.scale.set(.07, 1.8, .07) : g.scale.set(.16, .16, 3.9); });
+    this.cx = this.cx === null || calm() ? x : this.cx + (x + (over ? -.9 : t > 0 ? .7 : .4) - this.cx) * (1 - Math.exp(-dt * 7)); const X = this.cx; this.cl.drift(now, dt, X); this.stars.position.x = X; this.land.forEach((m, i) => { m.position.x = (Math.round((X - i * 64) / 128) * 128) + i * 64; });
     const u = this.time.unit || ''; if (!this.end) { this.labels.push({ p: D.g.position.clone().add(V(0, 1.15, 0)), t: `${fmt(n)}${u}`, c: 'pill' }); if (this.time.speed !== false && !over && this.speed > 1) this.labels.push({ p: V(X, -2.15, 1), t: `${this.speed}× speed`, c: 'pill dim' }); }
     if (this.end && !calm()) { const w = (now - this.end) * .8, e = ease(clamp((now - this.end) / 1.2)); D.g.position.set(X + Math.cos(w) * 2.6 * e + (1 - e) * (xe + .5 - X), .2 + 3.5 * e + Math.sin(w * 2) * .25, Math.sin(w) * 1.6 + .6); D.g.rotation.set(0, -w, 0); D.g.children[0].rotation.z = -.35 * e; this.sh[2].position.x = D.g.position.x; this.sh[2].position.z = D.g.position.z; }
     this.glow.update(now, cam);
