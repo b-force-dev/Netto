@@ -46,7 +46,7 @@ function campanile(parent,kit){
 
 // Een duif is ongeveer vijftien centimeter breed. Zoveel als er passen, zitten er op het touw.
 const BIRD=15, FLOCK=48;
-function dove() {
+export function dove() {
   const grey='#eef2fb', dark='#93a4cc', neck='#5fae9f';
   const egg=(x,y,z,a,b,c,rot)=>orb(x,y,z,a,b,c,rot,10);
   return join([
