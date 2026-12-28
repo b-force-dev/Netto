@@ -26,7 +26,7 @@
 //       .then(() => self.registration.unregister())));
 // Lokaal zonder worker testen kan met ?sw=0 achter het adres.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL_CACHE = `netto-shell-${VERSION}`;
 const ASSET_CACHE = `netto-assets-${VERSION}`;
 const OFFLINE_URL = new URL('offline.html', self.registration.scope).href;
@@ -83,7 +83,9 @@ self.addEventListener('fetch', event => {
 
   if (url.origin === self.location.origin) {
     if (url.pathname === new URL('sw.js', self.registration.scope).pathname) return;
-    if (STATIC_PATH.test(url.pathname)) event.respondWith(staleWhileRevalidate(event, true));
+    // site/ bestaat uit losse modules zonder ?v=. Oud en nieuw door elkaar gaat stuk, dus netwerk eerst.
+    if (url.pathname.startsWith(new URL('site/', self.registration.scope).pathname)) event.respondWith(assetNetworkFirst(event));
+    else if (STATIC_PATH.test(url.pathname)) event.respondWith(staleWhileRevalidate(event, true));
     return; // al het andere (HTML via fetch, manifest, ...) gaat gewoon naar het netwerk
   }
 
@@ -101,6 +103,19 @@ async function pageNetworkFirst(request) {
       status: 503,
       headers: { 'Content-Type': 'text/plain; charset=utf-8' }
     });
+  }
+}
+
+async function assetNetworkFirst(event) {
+  const cache = await caches.open(ASSET_CACHE);
+  try {
+    const response = await fetch(new Request(event.request, { cache: 'no-cache' }));
+    if (response.status === 200) event.waitUntil(cache.put(event.request, response.clone()));
+    return response;
+  } catch (error) {
+    const cached = await cache.match(event.request);
+    if (cached) return cached;
+    throw error;
   }
 }
 

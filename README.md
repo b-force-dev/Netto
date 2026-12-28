@@ -1,199 +1,71 @@
-# Netto 🧩
+<h1 align="center">Netto</h1>
 
-Een dagelijks schatspel: je schat drie feiten waarvan de antwoorden samen een som vormen (`a × b = c`). Het verband helpt je slimmer te gokken.
+<p align="center"><b>Three questions. One sum.</b><br>
+A daily guessing game about surprising numbers.</p>
 
-**Engels is de hoofdtaal** (internationale spelers); Nederlands is de tweede taal. De Daily is het hart van het spel; de andere spelvormen zijn er voor wie daarna wil doorspelen.
+<p align="center"><a href="https://b-force-dev.github.io/Netto/"><b>▶ Play Netto</b></a></p>
 
-## Spelmodi
+<p align="center"><a href="https://b-force-dev.github.io/Netto/"><img src="docs/images/home.webp" alt="The Netto homepage with today's three subjects" width="840"></a></p>
 
-| Modus | Beschrijving |
+## How it works
+
+How many lightning flashes happen on Earth every second? How many puppies were in the largest litter ever? And how many Concordes were built?
+
+You probably don't know. But the three answers always form a sum:
+
+> **lightning flashes − puppies = Concordes**
+
+So if you have a feeling for two of them, you can work out the third.
+
+1. **Guess**, one question at a time. Leave one open if you have no idea.
+2. **Make your sum fit.** You can change every number until it does.
+3. **One chance.** Lock it in and watch the real numbers appear. The closer you are, the higher your score out of 100.
+
+<p align="center"><img src="docs/images/question.webp" alt="A question about lightning, with a globe" width="840"></p>
+
+## Every number comes alive
+
+Change your guess and the picture changes with it. The rabbit outgrows its bed, the hiccup patient's beard gets longer every year, and more people climb onto the wings of the plane on the Hudson.
+
+<p align="center"><img src="docs/images/scenes.webp" alt="Six 3D scenes: a giant rabbit on a bed, the plane on the Hudson, a man with a very long beard, the Tower of Pisa, an astronaut with a beating heart, and lightning on the Empire State Building" width="840"></p>
+
+At the end you see all three side by side, with the story and the source behind each answer.
+
+<p align="center"><img src="docs/images/result.webp" alt="The result: three subjects shown as a sum" width="840"></p>
+
+## Ways to play
+
+| | |
 |---|---|
-| **Daily** | Elke dag één officiële puzzel, met streak en deelbare score. De planning en de antwoorden staan alleen in Supabase; zie `docs/audit/daily_planning_20261113.md` voor het bijvullen |
-| **Puzzels (Library)** | 112 nagekeken puzzels over vier niveaus (stand november 2026), direct speelbaar, met voortgang per niveau. Elke vraag komt in de hele set precies één keer voor |
-| **Puzzel Race** | 5 minuten, zoveel mogelijk puzzels exact oplossen — van makkelijk naar moeilijk, met directe feedback en eindscore. Ook **1v1-duel** via room-code (Supabase Realtime) |
-| **Breinkrakers** | Kettingpuzzels van 4 vragen: `a op1 b op2 c = d`, **van links naar rechts** gelezen. `2 + 3 × 4` is hier dus 20 en niet 14 |
-| **Find the Connection** | 60 puzzels waarin je het verband tussen drie vragen zoekt |
-| **Live rondes** | Groepsspel: dezelfde puzzel, dezelfde klok |
-| **Daily Archive** | Eerdere Dailies opnieuw spelen (vanaf de server, telt niet mee voor de ranglijst) |
+| **Daily** | One puzzle a day, the same for everyone, with a streak |
+| **Puzzles** | 18 puzzles on three levels, all in 3D |
+| **Connections** | Three questions in a random order. Find the order and the sum that link them |
+| **Chains** | Four questions in one longer sum |
+| **Puzzle Race** | As many puzzles as you can before the clock runs out |
 
-## Structuur
+<p align="center"><img src="docs/images/library.webp" alt="The puzzle library" width="840"></p>
 
-```
-├── index.html      ← de website
-├── admin.html      ← admin-paneel
-├── css/ · js/      ← frontend (handgeschreven)
-├── data/           ← gegenereerde puzzeldata die de browser inlaadt
-│                     netto_frontend_puzzles.js  library + daily
-│                     netto_race_pool.js         puzzels voor de race
-│                     netto_fotos.js             foto per vraag, met licentie
-│                     netto_bronnen.js           bron en bewijszin per vraag
-│                     netto_breinkrakers.js      breinkrakers
-│                     netto_translations_en.js   Engelse vertalingen
-├── vragen/         ← vragenbank (xlsx) + reviewbladen
-├── puzzels/        ← puzzelgeneratoren (maak_*.py) + hun xlsx-uitvoer
-├── fotos/          ← Commons-foto's voor de daily + de scripts eromheen
-├── supabase/       ← SQL-migraties, met de hand te draaien in de SQL Editor
-├── tools/          ← losse hulpscripts (sync_website.py, plan_dailies.py, …)
-├── docs/           ← werkafspraken tussen de agents
-└── website/        ← gegenereerde, zelfstandige kopie; nooit met de hand wijzigen
-```
+No account, no ads, in English and Dutch. It works just as well on your phone:
 
-Alles in `data/` en `website/` wordt gegenereerd. Werk in de project-root en draai
-daarna `python tools/sync_website.py`.
+<p align="center">
+  <img src="docs/images/phone-home.webp" alt="Homepage on a phone" width="250">
+  <img src="docs/images/phone-question.webp" alt="A question on a phone" width="250">
+  <img src="docs/images/phone-result.webp" alt="The result on a phone" width="250">
+</p>
 
-## Frontendmodules
+Looking for accounts, the leaderboard or live rounds? Those are in [Netto Classic](https://b-force-dev.github.io/Netto/classic.html).
 
-`js/app.js` is alleen de bootstrap. De spellogica is per verantwoordelijkheid verdeeld:
-
-- `js/core.js` — configuratie, dagelijkse puzzel, scoring, accounts en navigatie;
-- `js/puzzle-modes.js` — generieke puzzelweergave, Library en Breinkrakers;
-- `js/race.js` — solo-race, themasets en online 1v1;
-- `js/submissions.js` — vraag- en puzzelinsturingen;
-- `js/library.js` — kaarten, archief, modals en algemene pagina-acties;
-- `js/home.js` + `css/home.css` — de startpagina met het voorbeeld;
-- `js/tutorial.js` + `css/tutorial.css` — de oefenronde van 30 seconden;
-- `js/share.js` + `css/share.css` — delen van uitslagen (deelmenu, klembord);
-- `js/answer-reveal.js` + `css/answer-reveal.css` — de reveal en het resultaat;
-- `js/usage.js` — privacyvriendelijke bezoekersmeting (zie `docs/usage-measurement.md`);
-- `js/keyboard.js` — toetsenbordbediening (Enter, Esc);
-- `css/desktop.css` en `css/mobile.css` — verfijning per schermbreedte, als laatste geladen.
-
-De bestanden worden als gewone scripts in vaste volgorde geladen. Daardoor blijft de bestaande frontend zonder bundler werken.
-
-## Installeerbare app (PWA)
-
-Netto is te installeren op het beginscherm en onthoudt niets offline wat het
-niet hoort te onthouden.
-
-- `manifest.webmanifest` en `icons/` — naam, kleuren, snelkoppelingen (Daily, Race).
-  De iconen worden gemaakt uit `favicon.svg` met `python tools/maak_pwa_iconen.py`.
-- `sw.js` — service worker: HTML netwerk-eerst (offline: `offline.html`), Supabase
-  nooit aangeraakt, statische bestanden stale-while-revalidate. Alleen `VERSION`
-  ophogen als de logica verandert. Lokaal registreert hij niet, tenzij je `?sw=1`
-  achter het adres zet; `?sw=0` haalt hem en zijn caches weg (noodrem).
-- `js/pwa.js` + `css/pwa.css` — registratie, themakleur per thema, een
-  installatiehint en een agenda-herinnering (.ics of Google Agenda) onder het
-  Daily-resultaat. Geen web-push: daar is geen server voor.
-
-## Website-kopie synchroniseren
-
-Werk alleen in de project-root. Werk daarna de cacheversies en de zelfstandige kopie bij en controleer hem:
-
-```bash
-python tools/verhoog_versies.py
-python tools/sync_website.py
-python tools/sync_website.py --check
-```
-
-## Lokaal draaien
+## Run it yourself
 
 ```bash
 python -m http.server 8765
-# open http://127.0.0.1:8765
+# open http://127.0.0.1:8765/?lang=en
 ```
 
-## Puzzelbanken opnieuw genereren
+No build step: plain HTML, CSS and JavaScript with [three.js](https://threejs.org). How everything fits together is described in [docs/ontwikkelen.md](docs/ontwikkelen.md) (in Dutch).
 
-```bash
-python puzzels/maak_unieke_puzzels.py --doel puzzels --schrijf   # library + daily
-python puzzels/maak_unieke_puzzels.py --doel race --schrijf      # racepool
-python puzzels/maak_breinkrakers.py                              # breinkrakers
-python tools/controleer_puzzels.py                               # controle achteraf
-```
+## License
 
-`controleer_puzzels.py` leest de weggeschreven bestanden en niet wat de generator
-bewéért: het controleert onder meer of `a op b = c` echt uitkomt, of elke vraag
-maar in één puzzel staat en of geen puzzel twee vragen uit dezelfde kleurfamilie
-heeft. Draai hem na elke wijziging aan de puzzeldata.
+© 2026 Netto / B-Force. **All rights reserved.** You may play and share the site; reusing the code, puzzles, questions or design requires written permission. See [LICENSE](LICENSE).
 
-## Online zetten
-
-De site draait op GitHub Pages en wordt gepubliceerd door
-`.github/workflows/pages.yml` bij elke push naar `main`. Wat online gaat is
-`website/`, niet de project-root: dezelfde frontend, zonder de vragenbank, de
-generatoren en de fotominiaturen. De workflow draait eerst
-`sync_website.py --check`, dus een vergeten synchronisatie laat de bouw falen in
-plaats van stilletjes een oude versie te publiceren.
-
-Eenmalig aanzetten: **Settings -> Pages -> Source: GitHub Actions**. Tot dat
-gebeurd is faalt de publiceerstap met "Pages is not enabled".
-
-### Repo op privé zetten
-
-GitHub Pages publiceert een privérepo alleen op een betaald plan. Op het gratis
-plan geldt: repo op privé = site offline. Wil je allebei — broncode dicht, site
-open — dan zijn er twee wegen:
-
-1. **GitHub Pro** (~$4 per maand). Niets aan de opzet veranderen; de bestaande
-   workflow blijft werken.
-2. **Netlify, Vercel of Cloudflare Pages** (gratis). Die bouwen wel uit een
-   privérepo. Laat ze de map `website/` publiceren, met
-   `python3 tools/sync_website.py --check` als bouwstap. Een eerder voorbeeld
-   staat in de git-geschiedenis (`netlify.toml`, verwijderd in november 2026).
-
-Bij optie 2 verhuist de site van `berend-wt.github.io/nettoo/` naar de hoofdmap
-van het nieuwe adres. Alle paden in de frontend zijn relatief, dus dat werkt
-vanzelf, maar drie plekken noemen het adres met naam:
-
-- `index.html` — `og:url`, `og:image`, `twitter:image`
-- `js/core.js` — `GEPUBLICEERD`, waar een gedeelde score naar wijst als je
-  lokaal speelt
-
-En let op: privé zetten haalt niet weg wat al openbaar heeft gestaan. Wie de
-repo eerder kloonde, houdt die kopie.
-
-Bij een nieuw webadres hoort ook een ronde in Supabase: **Authentication ->
-URL Configuration**, het adres toevoegen bij *Redirect URLs* en desgewenst als
-*Site URL*. Zonder dat komt iedereen die zich aanmeldt of zijn wachtwoord
-vergeet op een dood linkje uit. De frontend stuurt zijn eigen adres mee
-(`eigenAdres()` in `js/core.js`), maar Supabase negeert een adres dat niet in
-die lijst staat.
-
-## Backend
-
-Auth en score-sync draaien op Supabase (`bqatnnouxkjdzvvhqbly`). De anon key in
-`js/core.js` is een publieke client key.
-
-**Spelen kan zonder account.** De dagpuzzel, de puzzels, de catalogus, de
-breinkrakers en de solo-race werken uitgelogd; scores staan dan in localStorage.
-Een account is nodig voor het leaderboard, Live Rondes (zolang anonieme logins uit staan) en het
-insturen van vragen. Online raceduels werken ook als gast. Wie inlogt stuurt zijn lokaal gespeelde dagpuzzels alsnog
-op (`stuurLokaleScoresOp` in `js/core.js`), zodat die niet verloren gaan.
-
-Accounts: e-mail + wachtwoord, minimaal 6 tekens, met wachtwoord-vergeten-flow
-en Nederlandse foutmeldingen.
-
-Twee instellingen in het Supabase-dashboard horen hierbij:
-
-- **Authentication -> Sign In / Providers -> Email**: *Confirm email* uit. Staat
-  hij aan, dan verstuurt elke registratie een mail, en de ingebouwde mailserver
-  van Supabase knijpt dat af tot een handvol per uur — daarna krijgt iedereen
-  een 429 in plaats van een account.
-- **Authentication -> Policies / Password**: minimale wachtwoordlengte 6, gelijk
-  aan wat de frontend controleert.
-
-Draai `supabase/leaderboard_controle.sql` om te zien of het scorebord alles heeft
-wat het nodig heeft; dat script eindigt met een rapport per onderdeel.
-
-## Licentie
-
-© 2026 Netto / B-Force. **Alle rechten voorbehouden.** Zie `LICENSE`.
-
-De site bezoeken, spelen en links delen mag. Kopiëren, wijzigen, hergebruiken of
-commercieel inzetten van de code, puzzels, vragen, antwoorden of vormgeving mag
-niet zonder voorafgaande schriftelijke toestemming.
-
-Twee dingen om te weten:
-
-- Deze repo staat openbaar op GitHub. Volgens de GitHub-voorwaarden (D.5) mogen
-  andere GitHub-gebruikers hem bekijken en er binnen GitHub een fork van maken.
-  Dat recht kun je met een licentie niet wegnemen; alleen met een privérepo
-  (zie hierboven).
-- Een licentie is een juridisch slot, geen technisch slot. De frontend van een
-  statische site blijft leesbaar in de browser. Bescherm dus vooral de dingen
-  die echt geld waard zijn: de antwoorden van toekomstige Dailies horen niet in
-  `data/` te staan, en RLS in Supabase moet dicht staan
-  (`supabase/controleer_rls.sql`, `supabase/lekt_de_toekomst.sql`).
-
-Afbeeldingen en bronnen van derden (bijvoorbeeld Wikimedia Commons) houden hun
-eigen licentie; zie `data/netto_fotos.js` en `data/netto_bronnen.js`.
+Three.js (MIT), Archivo Black and Space Grotesk (OFL) keep their own licenses. The Mona Lisa photo is in the public domain (C2RMF, Wikimedia Commons).

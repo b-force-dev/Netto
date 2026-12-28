@@ -116,6 +116,8 @@
     }
   }
 
+  // Vastleggen vóór createClient: een verlopen resetlink komt terug met een foutcode.
+  const resetLinkVerlopen = new URLSearchParams(window.location.hash.slice(1)).has('error_code');
   let supabaseClient = null;
   function initSupabaseClient() {
     if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
@@ -185,6 +187,16 @@
   }
   initAuthStateListener();
   window.addEventListener('load', initAuthStateListener);
+  window.addEventListener('load', () => {
+    if (!resetLinkVerlopen) return;
+    history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    document.getElementById('authLoggedInView').style.display = 'none';
+    showForgotPassword();
+    const box = document.getElementById('forgotErrorBox');
+    box.textContent = statsCopy('Deze resetlink is verlopen of al gebruikt. Vraag een nieuwe aan.', 'This reset link has expired or was already used. Request a new one.');
+    box.style.display = 'block';
+    document.getElementById('modalAuth').classList.add('active');
+  });
 
   // Datum & Actuele Dagpuzzels (12 Geverifieerde, niet-overlappende puzzels!)
   // ===== Welke dag is het voor Netto? =====
