@@ -18,6 +18,7 @@ function unpack(p) {
 const sets = {
   2: { palettes:['nebula','sunset','teal'], load:() => import('./mini/culture.js') },
   3: { palettes:['altitude','lagoon','summit'], load:() => import('./mini/journey.js') },
+  6: { palettes:['teal','orchid','marine'], load:() => import('./mini/records.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);
