@@ -1,6 +1,9 @@
+import * as THREE from 'three';
 import { rnd } from '../worlds.js';
-import { counted } from './counted.js';
-import { blot } from '../studio.js';
+import { bake } from '../craft.js';
+import { glowTexture } from '../models.js';
+import { blot, matte } from '../studio.js';
+import { glide, tamed } from './flow.js';
 
 function facade(parent,kit){
   const {group,box,rod,disc,solid}=kit;
@@ -34,36 +37,67 @@ function facade(parent,kit){
   solid(base);
 }
 
+// Vier grillige schichten van de spits (y = 0) naar de wolken (y = 1), met een paar zijtakken.
+const bolt = k => bake((g,{rod})=>{
+  let from=[0,0,0];
+  for (let i=1;i<=8;i++) {
+    const w=.115*Math.sin(i/8*Math.PI)+.02, to=[(rnd(k*41+i)-.5)*2*w,i/8,(rnd(k*17+i*3)-.5)*w];
+    rod(g,'#ffffff',from,to,.0095+.0012*i);
+    if (i===3+k%2||i===5) rod(g,'#ffffff',to,[to[0]+(rnd(k+i)>.5?1:-1)*.13,to[1]+(k%2?-.1:.09),to[2]],.006);
+    from=to;
+  }
+});
+const block = () => bake((g,{box})=>{
+  box(g,'#3d4c98',0,.5,0,1,1,1);
+  for (let j=0;j<6;j++) for (let k=0;k<4;k++) if (rnd(j*5+k)>.35) { box(g,'#ffe9a8',-.36+k*.24,.14+j*.14,.505,.13,.07,.01); box(g,'#ffe9a8',.505,.14+j*.14,-.36+k*.24,.01,.07,.13); }
+});
+
+const TIP=6.62, SIZE=.79, MAX=600;
+let shapes;
 export function storm(root,kit){
-  const {group,plate,clouds}=kit;
-  const city=group(root,0,-3.268,0);
-  facade(city,kit);
-  blot(city,2.667,1.874,'#172345',.54,-.003);
-  const cloudsRoot=group(root,0,2.617,-.608);
-  const breeze=clouds(cloudsRoot,'#838ab8',[[-2.402,-.19,0,1.168],[-1.077,.335,-.604,.928],[1.567,.356,-.183,1.277],[2.751,-.182,-.341,1.033]]);
-  const charge=group(root,0,1.493,.289);
-  charge.rotation.set(-.081,.214,0,'YXZ');
-  const spark=plate(charge,'#ffec8c',[[.058,.48],[-.261,-.02],[-.034,-.02],[-.161,-.49],[.288,.12],[.054,.12],[.267,.48]],.099,.009);
-  charge.remove(spark);
-  const arcs=counted(charge,kit,{
-    geo:spark.geometry,material:kit.flat('#ffed96'),wide:.613,maxSize:1.415,limit:350,
-    tint:i=>i%5===0?'#ffe56f':'#ffffff',
-    draw(x){
-      x.fillStyle='#ffec85';x.beginPath();x.moveTo(52,1);x.lineTo(9,53);x.lineTo(41,53);
-      x.lineTo(21,93);x.lineTo(87,39);x.lineTo(52,39);x.lineTo(84,1);x.fill();
-    },
+  shapes ??= { bolts:[0,1,2,3].map(bolt), block:block() };
+  const {group,batch,ball,solid}=kit, city=group(root,0,-3.95,0), tower=group(city);
+  tower.scale.setScalar(SIZE); facade(tower,kit);
+  blot(city,2.6,1.9,'#0b1440',.6,.01);
+  // Lage huizen eromheen geven maat en laten de toren alleen staan.
+  batch(city,shapes.block,matte(),46).update(46,(o,i)=>{
+    const a=i*2.399963, r=1.95+.36*Math.sqrt(i), x=Math.sin(a)*r*1.12, z=Math.cos(a)*r*.9;
+    o.position.set(x,0,z); o.scale.set(.52+.2*rnd(i),(.4+1.1*rnd(i+8))*(z>1?.5:1),.5+.2*rnd(i+3)); return ['#ffffff','#d5dcff','#b4bff2'][i%3];
   });
-  let active=0,progress=0;
+  const sky=group(root,0,3.5,-.2), puffs=[];
+  const grey=new THREE.MeshStandardMaterial({color:'#6a70b4',roughness:1,emissive:'#7d6cff',emissiveIntensity:0});
+  for (const [x,y,z,s] of [[-3.7,-.1,.1,1.15],[-2.2,.45,-.7,1.3],[-.6,.2,-.5,1.25],[1.0,.5,-.9,1.35],[2.35,.1,.1,1.2],[3.9,.25,-.5,1.1],[.2,.75,.35,1.05]]) {
+    const cloud=group(sky,x,y,z); cloud.scale.setScalar(s);
+    for (const [a,b,c,r] of [[0,0,0,.72],[.72,-.1,.1,.5],[-.74,-.1,0,.52],[.32,.32,-.1,.5],[-.35,.28,.12,.46],[1.18,-.18,0,.28]]) ball(cloud,grey,a,b,c,r,r*.78,r*.86);
+    puffs.push([cloud,x]);
+  }
+  const tip=group(root,0,-3.95+TIP*SIZE,0), light=new THREE.MeshBasicMaterial({color:'#ffffff'});
+  const fans=shapes.bolts.map(g=>batch(tip,g,light,MAX/4));
+  const glow=(size,color,z)=>{ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),color,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})); s.position.z=z; s.userData.size=size; tip.add(s); return s; };
+  const core=glow(1.5,'#fff3b0',.3), aura=glow(6.5,'#8f7bff',-.5);
+  let want=0, now=0, seen=0;
   return {
-    height:9.237,width:8.734,dir:[3.218,1.617,10],halo:'#b493ff',
-    set(n){active=n?1:0;arcs(n,6.507,2.93);},
+    height:8.25,width:7.0,dir:[2.6,.9,10],look:[0,0,0],halo:'#b493ff',
+    set(n){ want=tamed(n,200,MAX); if (!n) now=0; },
     update(t,dt){
-      progress+=(active-progress)*(dt?1-Math.exp(-dt*8):1);
-      breeze(t);
-      city.scale.setScalar(1-.439*progress);
-      city.position.y=-3.257-.364*progress;
-      city.rotation.y=-.09+.137*Math.sin(.411*t);
-      cloudsRoot.position.y=2.633+.498*progress+.041*Math.sin(.845*t);
+      now+=(want-now)*glide(dt,8); if (Math.abs(want-now)<.04) now=want;
+      const count=Math.ceil(now-1e-6), thick=2.5/(1+count/26)**.42, turn=t*Math.min(9,2+count*.12);
+      seen=0;
+      fans.forEach((fan,k)=>fan.update(Math.max(0,Math.ceil((count-k)/4)),(o,j)=>{
+        const i=j*4+k;
+        // Weinig inslagen staan netjes als een waaier; vaste plekken, dus niets verspringt.
+        const u=((i*.6180339+.5)%1)*2-1, lean=u*1.36, deep=(rnd(i*3+1)-.5)*.9, L=Math.min(3.9,(1.95+.5*rnd(i+2))/Math.cos(lean));
+        const phase=t?((turn-i*.618*8)%8+8)%8:9, flash=phase<.55?1-phase/.55:0; seen=Math.max(seen,flash);
+        o.rotation.set(deep*Math.cos(lean),0,-lean,'ZXY');
+        const w=thick*(1+.7*flash); o.scale.set(Math.min(L,2.2)*.75*w**.35,L,w);
+        o.scale.x=Math.max(.5,o.scale.x); return flash>.25?'#ffffff':i%3===0?'#ffe06a':i%3===1?'#fff0a6':'#d9ccff';
+      }));
+      const power=count?Math.min(1,.35+count/60):0;
+      core.visible=aura.visible=count>0;
+      core.scale.setScalar(core.userData.size*(.55+.45*power)*(1+.35*seen)); aura.scale.setScalar(aura.userData.size*(.6+.5*power)); aura.material.opacity=.35+.45*power*(.6+.4*seen);
+      grey.emissiveIntensity=.06+.32*power*(.5+.5*seen);
+      puffs.forEach(([cloud,x],i)=>{cloud.position.x=x+.16*Math.sin(t*.3+i*1.7);});
+      city.rotation.y=-.12+.05*Math.sin(t*.3);
     },
   };
 }
