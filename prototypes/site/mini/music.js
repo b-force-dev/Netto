@@ -1,10 +1,10 @@
-import { V, rnd } from '../worlds.js';
-import { compact } from './kit.js';
+import { rnd } from '../worlds.js';
+import { cake, cakeFrame, DECK } from './ages.js';
 
 const ivory='#fff7e2', black='#11142b', gold='#f5b740';
 
 // Gestileerde vleugel met open deksel, een pedaal en een blad op de lessenaar.
-export function grand(root,kit) {
+function grand(root,kit) {
   const {group,box,ball,rod,plate,disc,solid}=kit;
   const piano=group(root,0,.07,0);
   const body=group(piano);
@@ -73,17 +73,27 @@ export function grand(root,kit) {
     solid(note);
     return {note,y};
   });
-  let tempo=.9;
+  const tempo=1.19;
   return {
-    dir:[4.6,4.6,10],width:8.25,height:7.8,look:[0,.28,0],halo:'#b9a2ff',marker:V(0,-3.18,1.45),
-    set(n){tempo=.72+compact(n,18)*1.5;},
     update(t){
       piano.rotation.y=.04+Math.sin(.46*t)*.125;
-      piano.position.y=.07+.065*Math.sin(.93*t);
       notes.forEach(({note,y},i)=>{
         note.position.y=y+.2*Math.sin(t*tempo+i*1.72);
         note.rotation.y=.19+.3*Math.sin(.83*t+i);
       });
     },
+  };
+}
+
+export function firstSymphony(root,kit) {
+  const top=cake(root,kit,{cream:'#fff0cd',sponge:'#7851c5',accent:'#f5ba40',front:true});
+  const subject=kit.group(root,0,DECK+1.107,.194);
+  subject.rotation.y=-.217;
+  subject.scale.setScalar(.51);
+  const piano=grand(subject,kit);
+  return {
+    ...cakeFrame,halo:'#c4b1ff',
+    set:top.set,
+    update(t,dt){top.update(t,dt);piano.update(t);},
   };
 }

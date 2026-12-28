@@ -6,7 +6,15 @@ import { tau } from './kit.js';
 const TOP = 1.92, LEDGE = 2.68, FLOOR = -2.45, MID = FLOOR + .98, DECK = MID + .8;
 
 // Ringen op de bovenkant en op de rand eronder. Hoe meer kaarsjes, hoe dichter ze op elkaar staan.
-function slots(n) {
+function slots(n, front) {
+  // Op een taart met een breed voorwerp achterop blijven kleine aantallen vooraan zichtbaar.
+  if (front && n <= 10) {
+    const r=TOP-.2;
+    return {size:1,list:Array.from({length:n},(_,i)=>{
+      const a=.16+(i-(n-1)/2)*Math.min(.513,Math.PI/Math.max(1,n-1));
+      return [Math.sin(a)*r,DECK,Math.cos(a)*r];
+    })};
+  }
   for (const gap of [.46,.38,.31,.25,.2,.16,.13]) {
     const rings = [];
     for (let r = TOP - .2; r > 1.16; r -= gap) rings.push([r, DECK]);
@@ -29,7 +37,7 @@ function slots(n) {
   }
 }
 
-export function cake(root, kit, { cream, sponge, accent }) {
+export function cake(root, kit, { cream, sponge, accent, front=false }) {
   const { group, lathe, ball, disc, batch, solid } = kit;
   const body = group(root);
   lathe(body, '#f3f6ff', [[0,FLOOR-.28],[1.1,FLOOR-.28],[1.25,FLOOR-.14],[3.2,FLOOR-.1],[3.28,FLOOR-.02],[3.2,FLOOR+.02],[0,FLOOR+.02]], 72);
@@ -60,7 +68,7 @@ export function cake(root, kit, { cream, sponge, accent }) {
   const paint = ['#ff6d6d','#ffd34d','#62d6c3','#7ea6ff','#ffffff'];
   let want = 0, now = 0, plan = slots(0), laid = 0;
   return {
-    set(n) { want = Math.max(0, n || 0); plan = slots(want); laid = plan.list.length; now = Math.min(now, laid); if (calm()) now = laid; },
+    set(n) { want = Math.max(0, n || 0); plan = slots(want,front); laid = plan.list.length; now = Math.min(now, laid); if (calm()) now = laid; },
     update(t, dt) {
       now += (laid - now) * (1 - Math.exp(-dt * 5));
       if (laid - now < .02 || !dt) now = laid;

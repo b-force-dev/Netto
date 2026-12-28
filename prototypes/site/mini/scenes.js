@@ -38,9 +38,6 @@ export function scenes(puzzle, canvas, setColour, subjects) {
         revealed = real;
         stage.dirty = true;
         model.set?.(n,real);
-        this.labels = model.marker && n >= (model.numberFrom || 1)
-          ? [{ p:model.marker, t:fmt(n) + (item.lab ? ' ' + item.lab : ''), c:'pill' }]
-          : [];
       },
       update(now,dt) {
         const still = calm();

@@ -1,42 +1,4 @@
-import { V } from '../worlds.js';
-import { compact } from './kit.js';
 import { compare } from './compare.js';
-
-// Achterkant van een schilderij op een ezel, met een houten spieraam en een meetlat.
-export function gallery(root,kit,item) {
-  const {group,box,rod,disc,solid}=kit;
-  const tall=item.measure==='height';
-  const frame=group(root,0,.49,0),wood=group(frame);
-  const gold='#eca336',umber='#773827',oak='#c78240';
-  for(const s of [-1,1]){
-    rod(wood,umber,[s*1.52,-3.39,-.27],[s*.27,2.19,-.52],.108);
-    box(wood,gold,s*1.508,-3.322,-.283,.258,.147,.258,.03);
-  }
-  rod(wood,umber,[0,-3.41,-1.89],[0,2.57,-.56],.108);
-  box(wood,oak,0,1.3,-.48,.315,2.82,.21,.025);
-  box(wood,umber,0,-2.16,-.02,4.125,.197,.96,.04);
-  box(wood,oak,0,-2.098,.39,4.232,.177,.17,.027);
-  box(wood,umber,0,2.038,0,1.05,.26,.88,.067);
-  disc(wood,gold,0,2.078,.471,.108,.167).rotation.x=Math.PI/2;
-  paintedFrame(wood,kit);
-  solid(wood);
-  const ruler=group(frame,tall?1.978:0,tall?0:-2.531,.59);
-  if(tall)ruler.rotation.z=Math.PI/2;
-  const scale=group(ruler);
-  box(scale,'#ffd144',0,0,0,3.8,.34,.155,.026);
-  for(let i=-18;i<=18;i++){
-    const length=i%5===0?.178:.093;
-    box(scale,'#453032',i*.1,.164-length/2,.081,.017,length,.012);
-  }
-  box(scale,'#fffae6',-1.855,0,0,.15,.365,.162,.024);
-  box(scale,'#c34732',1.852,0,0,.146,.35,.163,.024);
-  solid(scale);
-  return {
-    height:7.82,width:6.42,dir:[2.93,1.87,10],marker:tall ? V(1.86,3.2,.56):V(0,-3.47,.77),
-    set(n){scale.scale.x=n ? .5+compact(n,tall?55:76) : tall?1.15:.94;},
-    update(t){frame.rotation.y=-.12+Math.sin(.53*t)*.127;},
-  };
-}
 
 function paintedFrame(wood,kit){
   const {group,box,ball,rod,disc,ring}=kit;
@@ -71,10 +33,13 @@ function paintedFrame(wood,kit){
   ring(label,'#ec5943',.29,-.15,.133,.087,.016);
 }
 
-export function panelHeight(root,kit) {
+function panel(root,kit,axis) {
   return compare(root,kit,art=>{
     paintedFrame(art,kit);
     kit.solid(art);
     art.rotation.y=-.135;
-  },{axis:'y',halo:'#ffc096',tilt:1.034});
+  },{axis,halo:'#ffc096',tilt:1.034});
 }
+
+export function panelHeight(root,kit) {return panel(root,kit,'y');}
+export function gallery(root,kit) {return panel(root,kit,'x');}
