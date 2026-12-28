@@ -31,7 +31,10 @@ export class Stage {
     this.cam = new THREE.PerspectiveCamera(36, 1, .1, 900);
     this.rect = { x: 0, y: 0, w: 1, h: 1 }; this.cur = null; this.now = 0; this.speed = 1; this.timers = [];
     this.pr = Math.min(devicePixelRatio || 1, 2); this.slow = 0; this.time = { value: 0 };
-    this.resize(); new ResizeObserver(() => this.resize()).observe(canvas.parentElement);
+    this.resize();
+    const resize = new ResizeObserver(() => this.resize());
+    resize.observe(canvas.parentElement);
+    resize.observe(document.querySelector('#board'));
     let last = performance.now();
     const loop = t => {
       requestAnimationFrame(loop); const raw = (t - last) / 1000; last = t;

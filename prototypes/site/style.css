@@ -214,7 +214,7 @@ input.num::placeholder{color:inherit;opacity:.65}.on input.num{box-shadow:inset 
 /* Dezelfde drie invoervelden komen kort onder elkaar te staan. Typen blijft mogelijk. */
 .overview #board { display:flex; flex-direction:column; gap:15px; padding-top:10px }
 .overview #ask, .overview #connect, .overview .op, .overview .lab { display:none }
-.overview #sum { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; margin-block:auto; width:100% }
+.overview #sum { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-block:auto; width:100% }
 .overview #sum .tile {
   display:flex; flex-direction:row; gap:14px; align-items:center; justify-content:space-between;
   background:var(--key); color:var(--fg); border-radius:15px; padding:13px;
@@ -249,13 +249,13 @@ input.num::placeholder{color:inherit;opacity:.65}.on input.num{box-shadow:inset 
 }
 @media(min-width:860px) and (max-height:635px) {
   .overview #board { padding-top:64px; gap:10px }
-  .overview #sum { gap:9px }
-  .overview #sum .tile { padding:12px 14px; min-height:88px }
+  .overview #sum { gap:15px }
+  .overview #sum .tile { padding:14px 16px; min-height:94px }
   .overview .recap-question { font-size:18px }
 }
 @media(max-width:859px) and (max-height:700px) {
-  .overview #board { padding-top:6px; gap:10px }
-  .overview #sum .tile { padding:10px; gap:10px; min-height:65px }
+  .overview #board { padding-top:8px; gap:14px }
+  .overview #sum .tile { padding:13px; gap:12px; min-height:70px }
   .overview .recap-question { font-size:15px }
 }
 @media(max-width:859px) and (max-height:490px) {
