@@ -29,7 +29,7 @@ function slots(n) {
   }
 }
 
-function cake(root, kit, { cream, sponge, accent }) {
+export function cake(root, kit, { cream, sponge, accent }) {
   const { group, lathe, ball, disc, batch, solid } = kit;
   const body = group(root);
   lathe(body, '#f3f6ff', [[0,FLOOR-.28],[1.1,FLOOR-.28],[1.25,FLOOR-.14],[3.2,FLOOR-.1],[3.28,FLOOR-.02],[3.2,FLOOR+.02],[0,FLOOR+.02]], 72);
@@ -86,6 +86,7 @@ function cake(root, kit, { cream, sponge, accent }) {
 }
 
 const frame = { height:7.7, width:8, dir:[1.6,3.7,10], look:[0,-.35,0], halo:'#ffb978' };
+export { DECK, frame as cakeFrame };
 
 // De oudste mens: een schommelstoel met een plaid, boven op de taart.
 function oldest(root, kit) {
