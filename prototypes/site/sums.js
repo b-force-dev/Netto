@@ -1,6 +1,9 @@
 // De reparatie en de finale. Alles wat hier staat hangt aan het rekenteken, niet aan een puzzel.
 import * as THREE from 'three';
-import { puppyGeo, toyDogGeo, dogMaterial, concordeGeo, boltGeo, cloudGeo, makeEarth, makeHalo, makeStars, toon } from './models.js';
+import { boltGeo, cloudGeo, makeEarth, makeHalo, makeStars, toon } from './models.js';
+import { puppy, pom, dogMatte } from './animals.js';
+import { concorde } from './craft.js';
+import { matte } from './studio.js';
 import { Glows, V, clamp, ease, back, rnd, lights, calm, COATS } from './worlds.js';
 
 const UP = V(0, 1, 0), O = new THREE.Object3D(), M = new THREE.Matrix4(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -11,9 +14,9 @@ const coat = i => COATS[Math.floor(rnd(i * 1.3) * COATS.length)];
 // Dingen die je kunt tellen. Een nieuwe puzzel voegt hier hooguit een vorm toe.
 export const THINGS = {
   bolt: { geo: boltGeo, mat: () => new THREE.MeshBasicMaterial({ vertexColors: true }), tint: () => '#ffffff' },
-  puppy: { geo: () => puppyGeo(false), mat: t => dogMaterial(t, { value: calm() ? 0 : .8 }), tint: coat, size: .98, lift: 0 },
-  toydog: { geo: () => toyDogGeo(false), mat: t => dogMaterial(t, { value: calm() ? 0 : .8 }), tint: coat, size: .98, lift: 0 },
-  jet: { geo: () => concordeGeo(false), mat: () => toon(), tint: () => '#ffffff', size: .43, lift: .35 },
+  puppy: { geo: () => puppy(1), mat: t => dogMatte(t, { value: calm() ? 0 : .8 }), tint: coat, size: .98, lift: 0 },
+  toydog: { geo: () => pom(1), mat: t => dogMatte(t, { value: calm() ? 0 : .8 }), tint: coat, size: .98, lift: 0 },
+  jet: { geo: () => concorde(1), mat: () => matte(), tint: () => '#ffffff', size: .43, lift: .35 },
 };
 
 /* ---------- kloppend maken met aantallen ----------
@@ -67,7 +70,7 @@ const R = 3, CAPF = 400;
 export class FetchFinale {
   constructor(stage, { total, first, second }) {
     const s = this.scene = new THREE.Scene(); s.background = new THREE.Color('#0c1156'); this.shake = 0; const time = stage.time;
-    lights(s, '#c6cfff', '#3a3f9c', 2.5); this.earth = makeEarth(R); this.earth.rotation.set(.3, -.35, 0); s.add(this.earth, makeHalo(R), makeStars());
+    lights(s, '#c6cfff', '#3a3f9c', 2.5); const warm = new THREE.DirectionalLight('#ffe2b8', 1.1); warm.position.set(-5, 4, 9); s.add(warm); this.earth = makeEarth(R); this.earth.rotation.set(.3, -.35, 0); s.add(this.earth, makeHalo(R), makeStars());
     const big = k => { const t = THINGS[k], i = new THREE.InstancedMesh(t.geo(), t.mat(time), CAPF); i.frustumCulled = false; i.count = 0; for (let j = 0; j < CAPF; j++) i.setColorAt(j, C.set(t.tint(j))); s.add(i); return i; };
     this.bolts = big(total); this.pups = big(first); this.jets = big(second); this.glow = new Glows(s, 200);
     this.trail = new THREE.InstancedMesh(new THREE.CylinderGeometry(.035, .005, 2.6, 6).rotateX(Math.PI / 2).translate(0, -.05, -3.1), new THREE.MeshBasicMaterial({ color: '#dfe6ff', transparent: true, opacity: .55 }), CAPF); this.trail.frustumCulled = false; s.add(this.trail);
@@ -111,7 +114,7 @@ export class FetchFinale {
         const hop = k > 0 && k < 1 ? Math.abs(Math.sin(k * Math.PI * 5)) * .25 : k === 0 ? Math.max(0, Math.sin((age - grab) * 9)) * .3 * Math.exp(-(age - grab) * 1.5) : 0; pos.copy(up).multiplyScalar(R + hop);
       }
       up.multiplyScalar(.7).add(T.set(0, .6, 0)); stand(M, pos, up, fwd, this.ps); pups.setMatrixAt(np++, M);
-      if (age >= grab) { O.position.set(.62 * this.bs / this.ps * .9, .74, .86); O.rotation.set(0, 0, Math.PI / 2); O.scale.setScalar(this.bs / this.ps * .9); O.updateMatrix(); bolts.setMatrixAt(nb++, M.multiply(O.matrix)); }
+      if (age >= grab) { O.position.set(.62 * this.bs / this.ps * .9, .72, .76); O.rotation.set(0, 0, Math.PI / 2); O.scale.setScalar(this.bs / this.ps * .9); O.updateMatrix(); bolts.setMatrixAt(nb++, M.multiply(O.matrix)); }
     }
     if (caught > this.caught) { this.caught = caught; this.on('b', caught); }
     let turned = 0;

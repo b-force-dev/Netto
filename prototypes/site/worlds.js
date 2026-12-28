@@ -1,5 +1,9 @@
 import * as THREE from 'three';
-import { puppyGeo, dogMaterial, makeTia, concordeGeo, boltGeo, glowTexture, makeEarth, makeHalo, makeStars, toon, cloudGeo, toyDogGeo } from './models.js';
+import { boltGeo, glowTexture, makeEarth, makeHalo, makeStars } from './models.js';
+import { puppy, pom, dogMatte, makeTia } from './animals.js';
+import { concorde } from './craft.js';
+import { basket, cushion, suitcase, puffs, shadows } from './scenery.js';
+import { matte, daylight, halo, sky, blot } from './studio.js';
 import { label } from './taal.js';
 import { frameDogs } from './framing.js';
 
@@ -91,7 +95,11 @@ export class Stage {
     for (const t of on) if (t.className === 'tick' && big.some(b => hit(t, b))) t.hidden = true;
     const kept = []; for (const t of on) if (t.className === 'tick' && !t.hidden) { if (kept.some(b => hit(t, b))) t.hidden = true; else kept.push(t); } // maatgetallen ook niet over elkaar
   }
-  show(world) { this.world = world; this.cur = null; this.dirty = true; }
+  show(world) {
+    this.world = world; this.cur = null; this.dirty = true;
+    // De achtergrond volgt de kleur van de pagina, zodat paneel en beeld altijd in elkaar overlopen.
+    world.scene?.userData.paper?.(getComputedStyle(document.body).getPropertyValue('--bg').trim());
+  }
   wait(s) { return new Promise(r => this.timers.push([this.now + s, r])); }
   clearTimers() { this.timers = []; }
   step(dt) {
@@ -179,14 +187,23 @@ export class EarthWorld {
   view() { return { look: V(0, .12, 0), dir: V(0, .1, 1), R: 3.75 }; }
 }
 
-/* ---------- menigte: puppy's of vliegtuigen, tot 5000 ---------- */
+/* ---------- menigte: puppy's of vliegtuigen, tot 5000 ----------
+   steps: [[tot zoveel stuks, vorm], ...] van gedetailleerd naar eenvoudig. Elke vorm wordt pas gemaakt als hij nodig is. */
 class Crowd {
-  constructor(scene, hi, lo, mat, tint, place, shade) {
-    if (shade) { this.sh = new THREE.InstancedMesh(new THREE.CircleGeometry(.62, 18).rotateX(-Math.PI / 2), shade, CAP); this.sh.frustumCulled = false; this.sh.count = 0; scene.add(this.sh); }
-    this.tint = tint; this.place = place; this.n = 0; this.max = 0; this.now = 0; this.hiMax = 260;
-    this.hi = new THREE.InstancedMesh(hi, mat, this.hiMax); this.lo = new THREE.InstancedMesh(lo, mat, CAP);
-    for (const m of [this.hi, this.lo]) { m.frustumCulled = false; m.count = 0; for (let i = 0; i < m.instanceMatrix.count; i++) m.setColorAt(i, tint(i)); scene.add(m); }
+  constructor(scene, steps, mat, tint, place, shade) {
+    this.scene = scene; this.steps = steps; this.mat = mat; this.tint = tint; this.place = place;
+    this.level = -1; this.meshes = []; this.n = 0; this.max = 0; this.now = 0;
+    if (shade) { this.sh = shadows(scene, CAP, ...shade.look); this.foot = shade.size; }
     this.born = new Float32Array(CAP); this.died = new Float32Array(CAP).fill(-1); this.done = new Uint8Array(CAP);
+  }
+  mesh(level) {
+    if (!this.meshes[level]) {
+      const [cap, make] = this.steps[level], m = this.meshes[level] = new THREE.InstancedMesh(make(), this.mat, cap);
+      m.frustumCulled = false; m.count = 0;
+      for (let i = 0; i < cap; i++) m.setColorAt(i, this.tint(i));
+      this.scene.add(m);
+    }
+    return this.meshes[level];
   }
   set(n, spread = .5) {
     n = Math.min(n, CAP); const add = n - this.n;
@@ -194,33 +211,37 @@ class Crowd {
     for (let i = n; i < this.n; i++) { this.died[i] = this.now + rnd(i) * spread * .6; this.done[i] = 0; }
     this.max = Math.max(this.max, this.n, n); this.n = n;
   }
-  clear() { this.n = this.max = 0; this.hi.count = this.lo.count = 0; if (this.sh) this.sh.count = 0; }
+  clear() { this.n = this.max = 0; for (const m of this.meshes) if (m) m.count = 0; if (this.sh) this.sh.count = 0; }
   dirty() { this.done.fill(0); }
   update(now) {
-    this.now = now; const low = this.max > this.hiMax, m = low ? this.lo : this.hi;
-    if (low !== this.wasLow) { this.dirty(); this.wasLow = low; (low ? this.hi : this.lo).count = 0; }
-    let top = 0, touched = false;
+    this.now = now;
+    if (!this.max) { if (this.level >= 0) { this.mesh(this.level).count = 0; if (this.sh) this.sh.count = 0; } return; }
+    const level = this.steps.findIndex(s => this.max <= s[0]);
+    if (level !== this.level) { if (this.level >= 0) this.mesh(this.level).count = 0; this.level = level; this.dirty(); }
+    const m = this.mesh(level); let top = 0, touched = false;
     for (let i = 0; i < this.max; i++) {
-      if (this.done[i]) { if (this.done[i] === 1) top = i + 1; continue; }
+      if (this.done[i]) { if (this.done[i] === 1) top = i + 1; else if (m.count <= i) m.setMatrixAt(i, ZERO); continue; }
       touched = true; let s = 1; const age = now - this.born[i];
       if (this.died[i] >= 0) { s = 1 - clamp((now - this.died[i]) / .22); if (s === 0) { this.done[i] = 2; m.setMatrixAt(i, ZERO); this.sh?.setMatrixAt(i, ZERO); continue; } s *= 1.12; }
       if (age < 0) { m.setMatrixAt(i, ZERO); this.sh?.setMatrixAt(i, ZERO); top = i + 1; continue; }
       if (this.place(i, age, O) && this.died[i] < 0) this.done[i] = 1;
       O.scale.multiplyScalar(s); O.updateMatrix(); m.setMatrixAt(i, O.matrix); top = i + 1;
-      if (this.sh) { const k = s / (1 + O.position.y * .35); O.position.y = .025 + i * 1e-6; O.rotation.x = 0; O.scale.set(k * .85, 1, k * 1.05); O.updateMatrix(); this.sh.setMatrixAt(i, O.matrix); }
+      if (this.sh) { const k = s / (1 + O.position.y * .35), yaw = O.rotation.y; O.position.y = .025 + i * 1e-6; O.rotation.set(0, yaw, 0); O.scale.set(k * this.foot[0], 1, k * this.foot[1]); O.updateMatrix(); this.sh.setMatrixAt(i, O.matrix); }
     }
     this.max = Math.max(top, this.n); m.count = this.max; if (touched) m.instanceMatrix.needsUpdate = true;
     if (this.sh) { this.sh.count = this.max; if (touched) this.sh.instanceMatrix.needsUpdate = true; }
   }
 }
+// Maak de eenvoudige vormen alvast klaar op een rustig moment, zodat typen soepel blijft.
+const ahead = steps => { const idle = window.requestIdleCallback || (f => setTimeout(f, 400)); steps.reduce((p, [, make]) => p.then(() => new Promise(r => idle(() => { make(); r(); }))), Promise.resolve()); };
 
 /* ---------- 2. het nest ---------- */
-const TOYS = ['#d98a3d', '#efe6d6', '#5b5562', '#b9764a', '#c9b08e'];
-export const COATS = ['#8391ab', '#9b5638', '#d39a5c', '#4d4f63', '#b8765a', '#a3aec2'];
+const TOYS = ['#d5843c', '#efe2cc', '#5f5a68', '#a9643c', '#cfae82'];
+export const COATS = ['#8792ac', '#8f5233', '#cf9458', '#5b5e74', '#b06f4e', '#a7b0c4'];
 const nest = (() => { // plekken rond de moeder, in een zonnebloemspiraal
   const a = new Float32Array(CAP * 3); let i = 0, j = 0;
   while (i < CAP) { const r = Math.sqrt(8.6 + j * .5), t = j * 2.399963 + 1.15; j++; const x = Math.sin(t) * r, z = Math.cos(t) * r;
-    if (z < 1 && z > -7 && Math.abs(x) < 2.1) continue; a.set([x, z + .3, (rnd(i) - .5) * 1.5 - x * .035], i * 3); i++; }
+    if (z < 1 && z > -7 && Math.abs(x) < 2.1) continue; const loose = Math.min(.24, i * .006); a.set([x + (rnd(i * 3.7) - .5) * 2 * loose, z + .3 + (rnd(i * 5.9) - .5) * 2 * loose, (rnd(i) - .5) * 1.5 - x * .035], i * 3); i++; }
   return a;
 })();
 const pack = (() => {
@@ -230,7 +251,8 @@ const pack = (() => {
   for (let i = 0; i < CAP; i++) {
     const r = Math.sqrt(i * .82 + 1.4), t = i * 2.399963 + 1.7;
     const [x,z] = front[i] || [Math.sin(t) * r, Math.cos(t) * r];
-    slots.set([x, z, (rnd(i) - .5) * 1.1 - x * .03], i * 3);
+    const loose = i < 6 ? 0 : Math.min(.26, i * .008);
+    slots.set([x + (rnd(i * 3.7) - .5) * 2 * loose, z + (rnd(i * 5.9) - .5) * 2 * loose, (rnd(i) - .5) * 1.1 - x * .03], i * 3);
   }
   return slots;
 })();
@@ -239,34 +261,48 @@ export class PuppyWorld {
   constructor(stage, o = {}) {
     this.stage = stage;
     this.o = o; const time = stage.time, bg = o.bg || '#ffd23f', mum = !o.toy;
-    const s = this.scene = new THREE.Scene(); s.background = new THREE.Color(bg); s.fog = new THREE.Fog(bg, 60, 220); this.shake = 0;
-    lights(s, '#ffffff', mum ? '#e89a2e' : '#5fa7a0', 2.1);
-    const floor = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.3, .3, 56), toon({ vertexColors: false, color: mum ? '#ff6a4d' : '#f4e3c0' })); floor.position.set(0, -.13, -.35); floor.scale.set(.8, 1, .86); s.add(floor);
-    if (mum) { this.tia = makeTia(); this.tia.group.position.set(0, .02, -.2); s.add(this.tia.group); } else { floor.scale.set(.93, 1, .93); this.ball = new THREE.Mesh(new THREE.SphereGeometry(.42, 28, 20), toon({ vertexColors: false, color: '#ff6a4d' })); s.add(this.ball); }
-    const mat = this.mat = dogMaterial(time, this.lively = { value: calm() ? 0 : 1 }), hi = mum ? puppyGeo(false) : toyDogGeo(false), lo = mum ? puppyGeo(true) : toyDogGeo(true), coats = mum ? COATS : TOYS, tint = i => C.set(coats[mum ? Math.floor(rnd(i * 1.3) * coats.length) : i % coats.length]), pup = mum ? nest : pack; this.slots = pup;
-    const put = (i, o) => { o.position.set(pup[i * 3], 0, pup[i * 3 + 1]); o.rotation.set(0, pup[i * 3 + 2], 0); o.scale.setScalar(.92 + rnd(i * 7) * .2); };
-    const shade = new THREE.MeshBasicMaterial(mum ? { color:'#e3a81c' } : { color:'#472819', transparent:true, opacity:.23, depthWrite:false });
-    const ts = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ee5b40' })); ts.position.set(0, .03, -.2); ts.scale.set(1.5, 1, 2.35); if (mum) s.add(ts);
+    const s = this.scene = new THREE.Scene(); s.fog = new THREE.Fog(bg, 60, 220); this.shake = 0;
+    halo(stage, s, bg, mum ? '#0a93b4' : '#6fe0d0', mum ? .55 : .34);
+    if (mum) daylight(s, { sky:'#fff8ea', ground:'#d9923a', key:2.7, rim:'#fff0cf', edge:1.9 });
+    else daylight(s, { ground:'#4d8f92', key:2.8, rim:'#b9fff2', edge:2.1 });
+    const mat = this.mat = dogMatte(time, this.lively = { value: calm() ? 0 : 1 });
+    if (mum) {
+      const bed = new THREE.Mesh(basket(), matte()); s.add(bed); blot(s, 3.9, 4.1, '#7a3c00', .75, -.36).position.z = -.05;
+      this.tia = makeTia(); this.tia.group.position.set(0, .02, -.3); s.add(this.tia.group);
+    } else {
+      const bed = cushion(); bed.position.z = -.2; s.add(bed); blot(s, 3.75, 3.75, '#06292c', .55, -.5).position.z = -.1;
+      this.ball = new THREE.Mesh(new THREE.SphereGeometry(.36, 32, 24), new THREE.MeshPhongMaterial({ color: '#f2b632', shininess: 60, specular: '#8a7a52' })); s.add(this.ball);
+      this.ballSpot = blot(s, .5, .4, '#1c0d10', .4);
+      this.trunk = new THREE.Mesh(suitcase(), matte()); s.add(this.trunk); this.trunkSpot = blot(s, 1.7, .8, '#1c0d10', .45);
+    }
+    const make = mum ? puppy : pom, steps = [[16, () => make(0)], [260, () => make(1)], [CAP, () => make(2)]], coats = mum ? COATS : TOYS, tint = i => C.set(coats[mum ? Math.floor(rnd(i * 1.3) * coats.length) : i % coats.length]), pup = mum ? nest : pack; this.slots = pup; ahead(steps);
+    const put = (i, o) => { o.position.set(pup[i * 3], 0, pup[i * 3 + 1]); o.rotation.set(0, pup[i * 3 + 2], 0); o.scale.setScalar(1.02 + rnd(i * 7) * .18); };
+    const shade = { look: mum ? ['#7a3c00', .8] : ['#12090e', .62], size: [.86, 1.02] };
     // gok: uit de lucht gevallen. Echt: een voor een onder moeder vandaan getuimeld.
-    this.guess = new Crowd(s, hi, lo, mat, tint, (i, t, o) => { put(i, o); if (calm() || t > .85) return true; if (!mum) { const e = ease(clamp(t / .7)); o.position.x *= 1 + (1 - e) * 1.4; o.position.z += (1 - e) * 2; o.position.y = Math.abs(Math.sin(t * 13)) * .22 * (1 - e); o.scale.multiplyScalar(clamp(t * 5)); return false; }
+    this.guess = new Crowd(s, steps, mat, tint, (i, t, o) => { put(i, o); if (calm() || t > .85) return true; if (!mum) { const e = ease(clamp(t / .7)); o.position.x *= 1 + (1 - e) * 1.4; o.position.z += (1 - e) * 2; o.position.y = Math.abs(Math.sin(t * 13)) * .22 * (1 - e); o.scale.multiplyScalar(clamp(t * 5)); return false; }
       const k = t / .42, y = k < 1 ? (1 - k * k) * 9 : Math.abs(Math.sin((t - .42) / .43 * Math.PI)) * .7; o.position.y = y; if (k >= 1) o.scale.y *= 1 - .25 * Math.max(0, 1 - (k - 1) * 5); return false; }, shade);
-    this.real = new Crowd(s, hi, lo, mat, tint, (i, t, o) => { put(i, o); if (calm() || t > .95) return true; if (!mum) { const e = ease(clamp(t / .8)); o.position.x *= 1 + (1 - e) * 2; o.position.z += (1 - e) * 3; o.position.y = Math.abs(Math.sin(t * 13)) * .25 * (1 - e); o.scale.multiplyScalar(clamp(t * 5)); return false; }
+    this.real = new Crowd(s, steps, mat, tint, (i, t, o) => { put(i, o); if (calm() || t > .95) return true; if (!mum) { const e = ease(clamp(t / .8)); o.position.x *= 1 + (1 - e) * 2; o.position.z += (1 - e) * 3; o.position.y = Math.abs(Math.sin(t * 13)) * .25 * (1 - e); o.scale.multiplyScalar(clamp(t * 5)); return false; }
       const k = clamp(t / .62), e = k; o.position.x *= e; o.position.z = -1.2 + (o.position.z + 1.2) * e; o.position.y = k < 1 ? 1.2 * (1 - k) + Math.sin(k * Math.PI) * 3.1 : Math.sin((t - .62) / .33 * Math.PI) * .45; if (k < 1) o.rotation.x = k * Math.PI * 2; o.scale.multiplyScalar(.45 + .55 * k); return false; }, shade);
-    this.ghost = new Crowd(s, hi, lo, toon(), () => C.set(mum ? '#c98f00' : '#ffffff'), (i, t, o) => { put(i, o); return true; });
-    this.ghost.hi.material = this.ghost.lo.material = new THREE.MeshBasicMaterial({ color: mum ? '#e0a400' : '#0a5a5e' });
+    this.ghost = new Crowd(s, steps.slice(1), new THREE.MeshBasicMaterial({ color: mum ? '#e0a400' : '#0a5a5e' }), () => C.set('#ffffff'), (i, t, o) => { put(i, o); return true; });
     this.shock = 0;
   }
   reset() { this.guess.clear(); this.real.clear(); this.ghost.clear(); this.mode = 'guess'; this.gone = false; }
-  set(n) { this.guess.set(n, clamp(n / 60, .15, 1.2)); }
+  // Bij een leeg vakje zit er alvast één hond met een bal op het kussen. Dat zegt niets over het antwoord.
+  set(n) { this.asked = n; this.guess.set(this.tia ? n : Math.max(1, n), clamp(n / 60, .15, 1.2)); }
   freeze() { const n = this.guess.n; this.guess.set(0, .3); this.ghost.set(n, 0); this.mode = 'real'; }
   add(i) { this.real.set(i + 1); if (i < this.ghost.n) { this.ghost.died[i] = this.now + .5; this.ghost.done[i] = 0; } this.bump = this.now; }
   poof() { for (let i = 0; i < this.ghost.max; i++) if (this.ghost.done[i] !== 2 && this.ghost.died[i] < 0) { this.ghost.died[i] = this.now + rnd(i) * .7; this.ghost.done[i] = 0; } this.ghost.n = 0; this.gone = true; }
   update(now, dt, cam) {
     this.now = now; this.lively.value = calm() ? 0 : 1; for (const c of [this.guess, this.real, this.ghost]) c.update(now);
-    const n = this.mode === 'real' ? this.real.n : this.guess.n, w = clamp(Math.log10(n + 1) / 2.2); this.shock += (w - this.shock) * .06;
+    const n = this.mode === 'real' ? this.real.n : this.guess.n, w = clamp(Math.log10(n + 1) / 2.2); this.shock += (w - this.shock) * (calm() ? 1 : .06);
     const far = cam.position.length(); this.scene.fog.near = far * 1.02; this.scene.fog.far = far * 1.55 + 4;
-    if (this.ball) { const b = this.ball, k = b.k = (b.k ?? 1) + ((n || this.mode === 'real' ? 0 : 1) - (b.k ?? 1)) * Math.min(1, dt * 12); b.visible = k > .02; b.scale.setScalar(Math.max(k, .01)); b.position.set(0, .44 + (calm() ? 0 : Math.abs(Math.sin(now * 2.6)) * .8), .3); }
-    const t = this.tia; if (!t) return; t.lids.forEach(l => l.rotation.x = .95 - 1.75 * this.shock);
+    if (this.ball) {
+      const ease1 = (o, on) => { o.k = calm() ? on : (o.k ?? on) + (on - (o.k ?? on)) * Math.min(1, dt * 12); o.visible = o.k > .02; o.scale.setScalar(Math.max(o.k, .01)); return o.k; };
+      const b = this.ball, hop = calm() ? 0 : Math.abs(Math.sin(now * 2.1)) * .34, k = ease1(b, this.asked || this.mode === 'real' ? 0 : 1);
+      b.position.set(1.12, .36 * k + hop, 1.2); b.rotation.set(now * .9, now * .5, 0); this.ballSpot.visible = b.visible; this.ballSpot.position.set(1.12, .02, 1.24); this.ballSpot.scale.set(.5 * k / (1 + hop), 1, .42 * k / (1 + hop));
+      const q = ease1(this.trunk, n < 6 && this.ghost.max < 6 ? 1 : 0); this.trunk.position.set(.35, 0, -2.0); this.trunk.rotation.y = -.16; this.trunk.scale.multiplyScalar(.86); this.trunkSpot.visible = this.trunk.visible; this.trunkSpot.position.set(.35, .02, -1.9); this.trunkSpot.scale.set(1.75 * q, 1, .85 * q);
+    }
+    const t = this.tia; if (!t) return; t.lids.forEach(l => l.rotation.x = .02 - this.shock);
     if (!calm()) { t.head.rotation.y = Math.sin(now * .6) * .22; t.head.rotation.z = Math.sin(now * .43) * .06; t.head.rotation.x = .1 - this.shock * .16 + Math.sin(now * 1.3) * .03;
       const b = clamp((now - (this.bump ?? -9)) / .3); t.group.scale.set(1 + .05 * Math.sin(b * Math.PI), 1 - .07 * Math.sin(b * Math.PI), 1); }
   }
@@ -293,27 +329,23 @@ export const jetRows = n => Math.ceil((Math.sqrt(8 * Math.min(n, CAP) + 1) - 1) 
 
 export class JetWorld {
   constructor(stage) {
-    this.stage = stage; const s = this.scene = new THREE.Scene(); s.fog = new THREE.Fog('#a8385f', 90, 420); this.shake = 0;
-    lights(s, '#ffe3d0', '#c65a8a', 2.6);
-    this.sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthWrite: false, depthTest: false,
-      vertexShader: 'varying float h; void main(){ h = position.y*.5+.5; gl_Position = vec4(position.xy, 1., 1.); }',
-      fragmentShader: 'varying float h; void main(){ vec3 a = vec3(.98,.52,.36), b = vec3(.80,.24,.36), c = vec3(.27,.12,.42); gl_FragColor = vec4(h < .5 ? mix(a,b,h*2.) : mix(b,c,h*2.-1.), 1.); }' }));
-    this.sky.frustumCulled = false;
-    this.sky.renderOrder = -1; s.add(this.sky);
-    this.clouds = new THREE.InstancedMesh(cloudGeo(), toon({ vertexColors: false, color: '#ec7a68' }), 90); this.clouds.frustumCulled = false; s.add(this.clouds);
-    const mat = this.mat = toon(), hi = concordeGeo(false), lo = concordeGeo(true), put = (i, o) => {
+    this.stage = stage; const s = this.scene = new THREE.Scene(); s.fog = new THREE.Fog('#c9566c', 90, 420); this.shake = 0;
+    sky(s, [[0, '#ffb37e'], [.3, '#f0706a'], [.62, '#93357a'], [1, '#371a5c']], { at:[.86, .4], size:.75, power:.5, color:'#ffcf8c' });
+    daylight(s, { sky:'#fdf0f4', ground:'#f0a08a', key:2.9, warm:'#fff0da', rim:'#ffb0c8', edge:2.4, from:[-5, 8, 6] });
+    this.clouds = puffs(s, '#ffc4ae', 90);
+    const mat = this.mat = matte(), steps = [[30, () => concorde(0)], [260, () => concorde(1)], [CAP, () => concorde(2)]], put = (i, o) => {
       let x = jet[i * 3], y = jet[i * 3 + 1], z = jet[i * 3 + 2];
       o.position.set(x, y + (calm() ? 0 : Math.sin(this.now * 1.6 + i * 1.7) * .07), z); o.rotation.set(-.03, 0, calm() ? 0 : Math.sin(this.now * 1.1 + i * 2.1) * .05); o.scale.setScalar(1); };
-    const fly = (i, t, o) => { put(i, o); if (calm()) return true; const k = clamp(t / 1.1), e = ease(k); o.position.z -= (1 - e) * 55; o.position.y -= (1 - e) * 5; o.position.x += Math.sin(e * Math.PI) * (i % 2 ? 3 : -3) * (1 - e); o.rotation.z += Math.sin(k * Math.PI) * (i % 2 ? -.8 : .8); return i > 300 && k >= 1; };
-    const white = () => C.set('#ffffff');
-    this.guess = new Crowd(s, hi, lo, mat, white, fly); this.real = new Crowd(s, hi, lo, mat, white, fly);
-    this.ghost = new Crowd(s, hi, lo, mat, white, (i, t, o) => { put(i, o); return true; });
-    this.ghost.hi.material = this.ghost.lo.material = new THREE.MeshBasicMaterial({ color: '#8d2a5c' });
+    const fly = (i, t, o) => { put(i, o); if (calm()) return true; if (!i && this.lead) return false; const k = clamp(t / 1.1), e = ease(k); o.position.z -= (1 - e) * 55; o.position.y -= (1 - e) * 5; o.position.x += Math.sin(e * Math.PI) * (i % 2 ? 3 : -3) * (1 - e); o.rotation.z += Math.sin(k * Math.PI) * (i % 2 ? -.8 : .8); return i > 300 && k >= 1; };
+    const white = () => C.set('#ffffff'); ahead(steps);
+    this.guess = new Crowd(s, steps, mat, white, fly); this.real = new Crowd(s, steps, mat, white, fly);
+    this.ghost = new Crowd(s, steps.slice(1), new THREE.MeshBasicMaterial({ color: '#8d2a5c' }), white, (i, t, o) => { put(i, o); return true; });
     this.cl = Array.from({ length: 90 }, (_, i) => ({ x: (rnd(i) - .5) * 150, z: rnd(i + 500) * 200, s: 1.2 + rnd(i + 900) * 1.9 })); this.warm = 0;
   }
   reset() { this.guess.clear(); this.real.clear(); this.ghost.clear(); this.mode = 'guess'; this.gone = false; }
-  set(n) { this.guess.set(n, clamp(n / 40, .1, 1.3)); }
-  freeze() { const n = this.guess.n; this.guess.set(0, .3); this.ghost.set(n, 0); this.mode = 'real'; }
+  // Eén Concorde vliegt altijd voorop, ook als er nog niets is ingevuld.
+  set(n) { this.asked = n; this.lead = true; this.guess.set(Math.max(1, n), clamp(n / 40, .1, 1.3)); }
+  freeze() { const n = this.guess.n; this.lead = false; this.guess.set(0, .3); this.ghost.set(n, 0); this.mode = 'real'; }
   add(i) { this.real.set(i + 1); if (i < this.ghost.n) { this.ghost.died[i] = this.now + .55; this.ghost.done[i] = 0; } }
   poof() { PuppyWorld.prototype.poof.call(this); }
   update(now, dt, cam) {
@@ -325,6 +357,10 @@ export class JetWorld {
   view() {
     const n = this.mode === 'real' ? Math.max(this.real.n, this.gone ? 0 : Math.min(this.ghost.n, 45)) : this.guess.n, r = Math.max(1, jetRows(n)), d = (r - 1) * 2.75;
     const R = Math.max(2, (r - 1) * 1.075 + 1.5), sea = clamp((R - 16) / 50);
+    if (!this.asked && this.mode !== 'real') { // leeg vakje: dichtbij, met een langzaam draaiende camera
+      const t = calm() ? 0 : this.now * .16;
+      return { look: V(0, .02, .05), dir: V(-.95 + Math.sin(t) * .22, .34 + Math.sin(t * .7) * .1, .9), R: 1.82, tall: 1.3 };
+    }
     if (r === 1) return { look: V(0, 0, 0), dir: V(-.75, .5, 1), R, tall: 1.3 };
     // De voorste Concorde staat altijd heel in beeld: reken uit hoe ver de camera moet staan zodat neus en laatste rij net passen.
     const g = this.stage.rect, H = this.stage.H, tan = Math.tan(this.stage.cam.fov * Math.PI / 360) * .91, tv = tan * g.h / H, tw = tan * g.w / H;
