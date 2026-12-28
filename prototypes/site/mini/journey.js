@@ -3,9 +3,6 @@ import { V, rnd } from '../worlds.js';
 import { compact, tau } from './kit.js';
 import { distanceRows } from './counted.js';
 import { cake, cakeFrame, DECK } from './ages.js';
-import { landmark } from '../landmarks.js';
-import { matte } from '../studio.js';
-import { makeGlobe } from '../globe.js';
 
 // Een aluminium klapstoel met gestreepte zitting en een veldfles aan de leuning.
 function chair(g, { group,box,rod,disc,curve }) {
@@ -133,13 +130,15 @@ function balloons(root,kit) {
 // Dwarsdoorsnede met twee krijtkusten, een varend schip en een trein onder de zee.
 function tunnel(root,kit) {
   const {group,box,ball,rod,plate,disc,clouds,solid}=kit;
-  const world = group(root), track=group(world), banks=[], waves=[];
+  const world=group(root), track=group(world), banks=[], waves=[];
   const basalt='#394865', rock='#edc89b', white='#f9f4e4', water='#26bfe9';
   box(track,basalt,0,-1.34,0,1,.43,2.38,.05);
   box(track,'#1c2948',0,-.7,-.54,1,.96,1.26);
   box(track,'#527999',0,-.13,0,1,.17,2.33,.034);
   box(track,'#107aa2',0,.3,0,1,.75,2.3,.04);
   box(track,water,0,.678,0,1,.08,2.35,.032);
+  box(track,'#1da5c8',0,.526,1.15,1,.194,.028);
+  box(track,'#176689',0,.017,1.15,1,.136,.028);
   for(const z of [.35,.96])box(track,'#b4d3e2',0,-1.08,z,1,.06,.062);
   for(let i=0;i<32;i++)box(track,basalt,(i-15.5)/32,-1.138,.65,.012,.06,.97);
   solid(track);
@@ -153,11 +152,37 @@ function tunnel(root,kit) {
     box(coast,basalt,0,-1.34,0,1.35,.43,2.38,.08);
     box(coast,'#244261',0,-.63,-.52,1.25,1.24,1.32,.08);
     box(coast,rock,0,.48,0,1.28,1.25,2.37,.13);
+    box(coast,'#f8e6c6',0,.776,1.179,1.24,.099,.034,.012);
+    box(coast,'#c89467',0,.279,1.179,1.24,.052,.034,.012);
     box(coast,'#60bd79',0,1.1,0,1.34,.19,2.4,.09);
-    for(let i=0;i<3;i++){
-      const x=sign*(i===0?-.3:.2),z=(i-1)*.66, h=i===1?.7:.46;
+    // De twee oevers zijn ook in het klein uit elkaar te houden.
+    if(sign<0){
+      const tower=group(coast,-.09,1.174,.31);
+      disc(tower,'#455979',0,.073,0,.415,.146,.367);
+      for(let j=0;j<4;j++){
+        disc(tower,j%2?'#ee4f3d':white,0,.29+j*.285,0,.34-j*.038,.285,.302-j*.038);
+      }
+      box(tower,'#244261',0,.321,.315,.142,.292,.061,.028);
+      disc(tower,'#304361',0,1.318,0,.319,.092);
+      disc(tower,'#ffcb51',0,1.509,0,.2,.292);
+      for(const x of [-.167,.167])box(tower,'#334467',x,1.511,.124,.044,.314,.048);
+      disc(tower,'#ee4f3d',0,1.763,0,.313,.208,.035);
+      ball(tower,'#304361',0,1.9,0,.064);
+    }else{
+      const cottage=group(coast,.11,1.177,.39);
+      cottage.rotation.y=-.23;
+      plate(cottage,white,[[-.421,0],[.421,0],[.421,.522],[0,.907],[-.421,.522]],.704,.018);
+      for(const side of [-1,1]){
+        box(cottage,'#d94c3e',side*.234,.711,0,.695,.118,.872,.027).rotation.z=-side*.739;
+      }
+      box(cottage,'#b1674a',.258,.881,-.166,.149,.493,.152,.025);
+      box(cottage,'#194263',-.174,.206,.36,.19,.418,.034,.023);
+      box(cottage,'#2677a2',.167,.314,.365,.182,.183,.034,.022);
+    }
+    for(let i=0;i<2;i++){
+      const x=sign*(i===0?-.3:.244),z=i?-.808:-.428,h=i?.984:.673;
       disc(coast,'#85502a',x,1.29,z,.047,.24);
-      disc(coast,'#188274',x,1.37+h*.42,z,.22,h,0,8);
+      disc(coast,'#188274',x,1.37+h*.42,z,.252,h,0,8);
     }
     const arch=plate(coast,'#97acc6',[[-.7,-1.18],[-.7,-.15],[-.51,.02],[.51,.02],[.7,-.15],[.7,-1.18],[.48,-1.18],[.48,-.64],[.36,-.39],[.16,-.28],[-.16,-.28],[-.36,-.39],[-.48,-.64],[-.48,-1.18]],.14,.025);
     arch.position.z=1.14;
@@ -165,7 +190,7 @@ function tunnel(root,kit) {
     for(let i=0;i<2;i++)ball(coast,'#ffd66b',i?-.59:.59,-.33,1.27,.05);
     solid(coast);
   }
-  const boat=group(world,-.3,.76,-.07);
+  const boat=group(world,-.3,.737,-.2);
   plate(boat,'#ef4e38',[[-.97,.29],[-.78,0],[.73,0],[1,.29]],.51,.035);
   box(boat,'#203264',0,.34,.25,1.89,.1,.07,.025);
   box(boat,white,-.1,.5,.24,1.14,.3,.49,.034);
@@ -185,63 +210,39 @@ function tunnel(root,kit) {
     for(const x of [-.29,.29])disc(car,'#101d35',x,-.185,.14,.075,.08).rotation.x=Math.PI/2;
   }
   solid(train);
-  const drift=clouds(root,'#8dc1ec',[[-2.8,2.28,-2,.75],[2.5,2.49,-1.5,.57]]);
-  // Eén verlichte steen per onderzeese kilometer, ook op een heel lange wand.
-  const lamp=document.createElement('canvas');
-  lamp.width=64;lamp.height=32;
-  const x=lamp.getContext('2d');
-  x.fillStyle=basalt;x.fillRect(0,0,64,32);
-  x.fillStyle='#ffcc54';x.fillRect(7,4,50,24);
-  x.fillStyle='#fff1bc';x.fillRect(9,7,46,15);
-  const bulbs=new THREE.CanvasTexture(lamp);
-  bulbs.wrapS=THREE.RepeatWrapping;
-  bulbs.colorSpace=THREE.SRGBColorSpace;
-  const line=kit.mesh(track,new THREE.PlaneGeometry(1,.119),new THREE.MeshBasicMaterial({map:bulbs}),0,-1.326,1.193);
-  const references=new Map();
-  // De hoogten staan ook in lengths.js, de gemiddelde aarddiameter staat in bank/chain.js.
-  function scaleObject(key){
-    if(references.has(key))return references.get(key);
-    const model=group(root);
-    if(key==='earth'){
-      const globe=makeGlobe(.5,{amount:7800});
-      globe.group.position.y=.5;
-      model.add(globe.group);
-      globe.turn.rotation.y=.35;
-    }else{
-      const mesh=kit.mesh(model,landmark(key),matte());
-      mesh.rotation.y=key==='everest'?-.081:.315;
-    }
-    const bounds=new THREE.Box3().setFromObject(model,true);
-    const size=bounds.getSize(V()),mid=bounds.getCenter(V());
-    const ref={model,w:key==='earth'?1:size.x,h:key==='earth'?1:size.y,mid};
-    references.set(key,ref);
-    return ref;
-  }
-  let length=0,comparison;
+  // De lijn loopt precies van portaal tot portaal. Elke kilometer krijgt een lamp,
+  // elke vijfde een grotere. Op zeer lange trajecten vloeien ze samen tot één lichtstrook.
+  const route=group(world,0,-1.34,1.207);
+  const gold=kit.flat('#ffca45');
+  const bar=box(route,gold,0,0,0,1,.042,.022);
+  const ends=Array.from({length:2},()=>box(route,gold,0,0,0,.057,.244,.04,.019));
+  const cap=128;
+  const lights=kit.batch(route,new THREE.CircleGeometry(1,12),kit.flat('#ffffff'),cap);
+  const drift=clouds(world,'#b3d9f8',[[-1.07,2.52,-2,.59],[1.54,2.36,-1.84,.438]]);
+  let length=0;
   return {
-    dir:[1.981,3.68,10],width:10.866,height:7.366,look:[0,.27,0],halo:'#66dfff',
+    dir:[1.18,3.44,10],width:10.73,height:6.16,look:[0,.54,0],halo:'#66dfff',
     set(n){
-      length=n ? 2.64+4.164*compact(n,35) : 4.65;
+      // De kusten schuiven uit elkaar. Schip, trein en vuurtoren houden hun formaat.
+      length=n ? 2.45+4.49*compact(n,19) : 5.86;
       track.scale.x=length;
-      banks.forEach((g,i)=>{g.position.x=(i?1:-1)*(length/2+.63);});
-      line.visible=n>0;
-      bulbs.repeat.x=n||1;
-      if(comparison)comparison.model.visible=false;
-      if(!n){world.scale.setScalar(1.11);world.position.x=0;return;}
-      const [key,km]=n<7?['burj',.828]:n<2200?['everest',8.849]:['earth',12742];
-      comparison=scaleObject(key);
-      const {model,w,h,mid}=comparison;
-      const units=length*km/n/h,span=units*w,coast=length+2.61,gap=.943;
-      const fit=Math.min(9.335/(coast+gap+span),5.583/(h*units));
-      world.scale.setScalar(fit);
-      world.position.x=(span+gap)*fit*.5;
-      model.visible=true;
-      model.scale.setScalar(fit*units);
-      model.position.set((-(coast+gap)*.5-mid.x*units)*fit,-Math.min(1.55,h*units*.5)*fit,0);
+      banks[0].position.x=-length/2-.63;
+      banks[1].position.x= length/2+.63;
+      route.visible=n>0;
+      bar.scale.set(length,n>cap ? 2.45 : 1,1);
+      ends[0].position.x=-length/2;
+      ends[1].position.x= length/2;
+      lights.update(n<=cap ? n : 0,(o,i)=>{
+        const five=(i+1)%5===0;
+        o.position.set(length*((i+.5)/n-.5),0,.025);
+        const radius=five ? .113 : .063;
+        o.scale.set(Math.min(radius,length*.383/n),radius,1);
+        return five?'#ffffff':'#ffdf78';
+      });
     },
     update(t){
       drift(t);
-      boat.position.y=.79+.045*Math.sin(t*2.7);
+      boat.position.y=.736+.03*Math.sin(t*2.7);
       boat.position.x=Math.sin(t*.47)*(length/2-1.1);
       boat.rotation.z=Math.sin(t*2.2)*.048;
       train.position.x=(length/2-.74)*Math.sin(t*1.14-.42);
