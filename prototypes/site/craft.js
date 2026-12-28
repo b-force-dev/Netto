@@ -20,7 +20,7 @@ export function bake(build, extra = []) {
 }
 
 /* Een huid over een reeks doorsneden (elk een gesloten lus van punten). */
-function loft(rings, { caps = true, color = null } = {}) {
+export function loft(rings, { caps = true, color = null } = {}) {
   const n = rings[0].length, pos = rings.flat(2), idx = [], R = rings.length;
   for (let i = 0; i < R - 1; i++) for (let j = 0; j < n; j++) {
     const a = i*n + j, b = i*n + (j+1) % n, c = a + n, d = b + n;
