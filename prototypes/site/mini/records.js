@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { V } from '../worlds.js';
+import { lenses, calendars, weights } from './pieces.js';
 import { compact, tau } from './kit.js';
 
 // Twee grote facetogen en, afhankelijk van de schatting, de stippen op de kop.
@@ -41,12 +41,16 @@ function honeybee(root,kit) {
       if(i===2)ball(body,gold,s*.753,-1.005,z-.132,.122,.212,.149);
     }
   }
-  for(let i=0;i<18;i++){
-    const a=2.4*i,r=Math.sqrt(i)*.111;
+  for(let i=0;i<9;i++){
+    const a=2.4*i,r=.493;
     const x=i<3?[0,-.198,.198][i]:Math.cos(a)*r;
     const z=i<3?[.244,-.022,-.022][i]:Math.sin(a)*r;
     const y=.009+.84*Math.sqrt(1-(x/.88)**2-(z/.784)**2);
-    dots.push(ball(bee,shine,x,y,1.23+z,.092));
+    const eye=group(bee,x,y,1.23+z);
+    ball(eye,'#ffb634',0,0,0,.113,.087,.113);
+    ball(eye,shine,0,.047,.021,.082,.088,.081);
+    ball(eye,'#e5f7ff',-.021,.111,.063,.029);
+    dots.push(eye);
   }
   solid(body);
   const comb=group(root,0,-1.58,-.15);
@@ -62,20 +66,31 @@ function honeybee(root,kit) {
     if(i===1||i===4)ball(cell,'#ffb32a',0,.159,0,.5,.21,.53);
   }
   solid(comb);
-  let turned=0;
+  const field=group(root,0,-1.647,.36);
+  field.rotation.set(-.42,.313,0,'YXZ');
+  const many=lenses(field,kit);
+  let turned=0,aim=0,lift=0;
   return {
-    height:7.6,width:8,dir:[3.35,5.8,10],marker:V(0,2.916,.22),halo:'#89ffcf',
+    height:7.6,width:8,dir:[3.35,5.8,10],halo:'#89ffcf',
     set(n,real){
-      eyes[0].visible=n!==1;
-      dots.forEach((m,i)=>{m.visible=i<n-2;});
-      turned=real ? .38 : -.32;
+      const onHead=n>0&&n<=11;
+      eyes[0].visible=onHead&&n>1;
+      eyes[1].visible=onHead;
+      dots.forEach((m,i)=>{m.visible=onHead&&i<n-2;});
+      many(n>11?n:0,6.553,2.54);
+      aim=n>11?1:0;
+      turned=onHead?(real?.35:.126):-1.557;
     },
-    update(t){
-      bee.position.y=.57+.148*Math.sin(2.55*t);
+    update(t,dt){
+      lift+=(aim-lift)*(dt?1-Math.exp(-dt*9):1);
+      const k=1.109-.452*lift;
+      bee.scale.setScalar(k);comb.scale.setScalar(k);
+      bee.position.y=.57+1.204*lift+.148*Math.sin(2.55*t);
       bee.rotation.y=turned+.143*Math.sin(.82*t);
       bee.rotation.x=-.11+.056*Math.sin(1.48*t);
       wings.forEach((wing,i)=>{wing.rotation.z=(i?1:-1)*(.46+.245*Math.sin(15*t));});
       comb.rotation.y=Math.sin(.35*t)*.089;
+      comb.position.y=-1.613+1.942*lift;
     },
   };
 }
@@ -118,16 +133,21 @@ function hiccups(root,kit) {
   ball(pointer,dark,0,0,.045,.174,.174,.073);
   ball(pointer,gold,0,0,.106,.08,.08,.042);
   solid(body);solid(pointer);
-  let angle=0;
+  const leaves=group(root,0,-1.821,.148);
+  leaves.rotation.set(-.139,-.289,0,'YXZ');
+  const years=calendars(leaves,kit);
+  let aim=0,progress=0;
   return {
-    height:7.46,width:6.62,dir:[-2.95,1.46,10],look:[0,.19,0],marker:V(0,-2.962,.72),halo:'#ceacff',
-    set(n){angle=-tau*(n ? compact(n,50) : .138);},
-    update(t){
+    height:7.46,width:7.92,dir:[-2.95,1.46,10],look:[0,.19,0],halo:'#ceacff',
+    set(n){years(n,6.712,2.533);aim=n?1:0;},
+    update(t,dt){
+      progress+=(aim-progress)*(dt?1-Math.exp(-dt*8):1);
       const jump=Math.pow(Math.max(0,Math.sin(t*2.9)),22);
-      watch.position.y=-.17+.074*Math.sin(1.34*t)+.126*jump;
+      watch.scale.setScalar(1.099-.456*progress);
+      watch.position.y=-.246+1.393*progress+.061*Math.sin(1.34*t)+.126*jump;
       watch.rotation.y=.082*Math.sin(t*.65);
       watch.rotation.z=-.131+.049*jump;
-      pointer.rotation.z=angle-.061*jump;
+      pointer.rotation.z=-.717-.061*jump;
     },
   };
 }
@@ -136,7 +156,8 @@ function hiccups(root,kit) {
 function oven(root,kit) {
   const {group,box,ball,disc,rod,solid}=kit;
   const steel='#bbced6',shadow='#435575',ink='#192541',cream='#fff1cb',red='#f45239';
-  const base=group(root,0,-2.14,0);
+  const machine=group(root);
+  const base=group(machine,0,-2.14,0);
   box(base,'#9b302f',0,-.157,0,4.52,.539,3.015,.171);
   for(const s of [-1,1])for(const side of [-1,1])box(base,ink,s*1.83,-.43,side*1.16,.459,.181,.423,.064);
   const gauge=group(base,0,-.159,1.538);
@@ -149,10 +170,10 @@ function oven(root,kit) {
     mark.rotation.z=-a;
   }
   solid(base);
-  const arm=group(root,0,-2.299,1.721);
+  const arm=group(machine,0,-2.299,1.721);
   rod(arm,red,[0,-.061,0],[0,.334,0],.024);
   ball(arm,ink,0,0,.026,.072,.072,.05);
-  const unit=group(root,0,0,0);
+  const unit=group(machine,0,0,0);
   box(unit,red,0,-1.62,0,4.74,.217,3.157,.081);
   box(unit,shadow,0,-1.721,0,4.29,.307,2.77,.061);
   box(unit,steel,0,.61,0,3.758,4.042,2.738,.197);
@@ -180,12 +201,22 @@ function oven(root,kit) {
     box(unit,shadow,1.878,1.488+i*.141,.017,.024,.066,1.71);
   }
   solid(unit);
-  let weight=0;
+  const tray=group(root,0,-1.809,.266);
+  tray.rotation.set(-.115,.384,0,'YXZ');
+  const kilos=weights(tray,kit);
+  let weight=0,aim=0,progress=0;
   return {
-    height:8.55,width:7.85,dir:[4.13,2.56,10],marker:V(0,2.947,0),halo:'#82def4',
-    set(n){weight=compact(n,310);},
-    update(t){
-      root.rotation.y=.048+.097*Math.sin(.53*t);
+    height:8.55,width:8.217,dir:[4.13,2.56,10],halo:'#82def4',
+    set(n){
+      weight=compact(n,310);
+      kilos(n,7.143,3.223);
+      aim=n?1:0;
+    },
+    update(t,dt){
+      progress+=(aim-progress)*(dt?1-Math.exp(-dt*8):1);
+      machine.rotation.y=.048+.097*Math.sin(.53*t);
+      machine.scale.setScalar(.977-.472*progress);
+      machine.position.y=1.837*progress;
       unit.position.y=-.278*weight;
       arm.rotation.z=1.931-3.862*weight+.015*Math.sin(t*5);
     },
