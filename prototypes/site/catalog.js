@@ -20,6 +20,7 @@ const sets = {
   3: { palettes:['altitude','lagoon','summit'], load:() => import('./mini/journey.js') },
   4: { palettes:['teal','indigo','orchid'], load:() => import('./mini/years.js') },
   6: { palettes:['teal','orchid','marine'], load:() => import('./mini/records.js') },
+  7: { palettes:['sunset','teal','marine'], load:() => import('./mini/sizes.js') },
   8: { palettes:['sunset','lagoon','indigo'], load:() => import('./mini/ages.js') },
 };
 export const library = bank.map(entry => {

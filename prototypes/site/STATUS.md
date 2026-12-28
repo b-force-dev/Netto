@@ -1,9 +1,7 @@
 # Netto · site
 
-- Lokaal in NL en EN: start, zijmenu, terugknop, kalender, reeks, 18 stille puzzels (3D bij #1–6, #8 en #13), 60 verbanden, 138 kettingen en solorace met 179 puzzels. Ook statistieken, instellingen en uitleg.
-- 3D van #1, #5 en #13 vernieuwd: modellen in `animals.js`, `craft.js` en `landmarks.js`, landschap in `scenery.js`, licht en schaduw in `studio.js`, gereedschap in `clay.js`. Een leeg vakje toont altijd een gevuld beeld zonder hint.
-- De som blijft altijd naast elkaar, zonder los overzicht. Onder elk vakje staat één klein woord: de maat bij het actieve getal, de naam bij de andere (keuze eigenaar, 28-12). De Daily roteert lokaal en toont per antwoord het verschil, je reeks en de tijd tot middernacht.
-- Online race en Live rondes zijn lokale demo’s met voorbeeldspelers. Eigen vragen blijven concepten. Geen accounts of serverkoppelingen.
-- Getest op 1280×585, 360×640 en 390×844, inclusief 18 Daily-uitslagen, invoer tijdens laden, 2D-terugval en hervatten. Kadrering van dieren, vliegtuigen en eindscènes tot 1920×1080 gecontroleerd. Tien gerichte tests en beide Daily-tests geslaagd.
-- Startscherm en bliksemvraag delen één wereldbol (`globe.js`): donkere zee, land in punten, stadslichtjes. Geen hond, raket of tekenfilmwolken meer op de start.
-- In #4 telt de schotklok echte seconden, de muur turft de jaren en de kat deelt de taart van #8. Op 390×844 en 1280×585 bekeken met lege, kleine, middelgrote en zeer grote invoer, daarna uitgespeeld. Bij extreme schattingen passen niet alle kaarsjes op de taart.
+- Lokaal in NL en EN werken start, zijmenu, terugknop, kalender, reeks, 18 stille puzzels (3D bij #1–8 en #13), 60 verbanden, 138 kettingen en solorace met 179 puzzels. Ook statistieken, instellingen en uitleg.
+- De som blijft naast elkaar. Per vakje staat één woord, de maat bij het actieve getal en de naam bij de andere. De Daily toont ook het verschil, de reeks en de tijd tot middernacht.
+- Het startscherm en #1 delen de wereldbol. #4 gebruikt echte seconden, turfstreepjes en de taart van #8. In #7 groeit elk onderwerp naast één vergelijking. Bij extreme schattingen passen niet alle kaarsjes op de taart.
+- Online race en Live rondes zijn lokale demo’s. Eigen vragen blijven concepten. Geen accounts of serverkoppelingen.
+- Getest op 1280×585, 390×844 en 360×640 met laden, 2D-terugval, hervatten en 18 Daily-uitslagen. #4 en #7 op laptop en 390×844 bekeken met lege, kleine, middelgrote en zeer grote invoer en uitgespeeld. Tien lokale tests en beide Daily-tests geslaagd.
