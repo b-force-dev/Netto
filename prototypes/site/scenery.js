@@ -251,7 +251,7 @@ export const needle = () => once('needle', () => {
   return join([[g, '#e8432f', { gloss:.35 }]]);
 });
 
-/* ---------- lanceerplatform en modelvoet ---------- */
+/* ---------- lanceerplatform ---------- */
 export const pad = () => once('pad', () => bake((g, { box, disc, rod }) => {
   disc(g, '#8e97a6', 0, -.02, 0, 1.18, .14, 1.12, 48);
   disc(g, '#c9d0da', 0, .055, 0, 1.08, .05, 1.05, 48);
@@ -259,13 +259,6 @@ export const pad = () => once('pad', () => bake((g, { box, disc, rod }) => {
   disc(g, '#4c5464', 0, .084, 0, .62, .008, .62, 40);
   for (let i = 0; i < 4; i++) { const a = i / 4 * tau + tau / 8; box(g, '#d8483a', Math.sin(a) * .74, .15, Math.cos(a) * .74, .1, .16, .1, .02); rod(g, '#e9edf3', [Math.sin(a) * .74, .22, Math.cos(a) * .74], [Math.sin(a) * .56, .3, Math.cos(a) * .56], .025); }
 }));
-export const stand = () => once('stand', () => bake((g, { box, disc }) => {
-  disc(g, '#5c3220', 0, .07, 0, 1.2, .14, 1.16, 48);
-  shine(disc(g, '#8a4f2e', 0, .2, 0, 1.08, .14, 1.02, 48), .3);
-  shine(disc(g, '#e9b348', 0, .285, 0, .74, .04, .72, 40), .6);
-  shine(box(g, '#e9b348', 0, .2, 1.05, .56, .1, .05, .015), .6);
-}));
-
 export const shadows = (scene, n, color, opacity) => {
   const m = new THREE.InstancedMesh(blotGeo(), blotMaterial(color, opacity), n);
   m.frustumCulled = false;

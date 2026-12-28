@@ -4,7 +4,7 @@ import { makeStars } from './models.js';
 import { pom, dogMatte } from './animals.js';
 import { saturn, flyer, makeFlyer } from './craft.js';
 import { landmark } from './landmarks.js';
-import { puff, puffs, vapour, terrain, wave, grass, moonGeo, pad, stand, shadows } from './scenery.js';
+import { puff, puffs, vapour, terrain, wave, grass, moonGeo, pad, shadows } from './scenery.js';
 import { matte, daylight, sky, blot, blotGeo, blotMaterial } from './studio.js';
 import { Glows, V, clamp, ease, back, rnd, calm } from './worlds.js';
 import { fmt } from './taal.js';
@@ -38,7 +38,7 @@ class Scale { // gedeeld: schaal, lat en herkenbare dingen
 }
 
 /* ---------- staand: raket naast de Eiffeltoren ---------- */
-const MODEL = 1.95; // hoogte van het schaalmodel in een leeg vakje
+const MODEL = 1.95; // rekenhoogte in een leeg vakje; er staat dan niets naast om de raket mee te vergelijken
 export class TowerWorld extends Scale {
   constructor(stage, night) {
     super(stage, night ? '#1c4490' : '#9fd4f2', '#e6f5ff', night ? { sky: '#bccdff', ground: '#2f4684', key: 2.7, warm: '#fff0d2', rim: '#79b0ff', edge: 3 } : { ground: '#8fae86' }); const s = this.scene;
@@ -48,27 +48,30 @@ export class TowerWorld extends Scale {
     this.land = terrain(s, { x: 62, near: 9, far: -72, height: (x, z) => { const b = clamp((-z - 4.5) / 30); return -.02 + b * (wave(x, z, .055) * 9.5 - 1.2) * (b > 0 ? 1 : 0) + clamp((-z - 4.5) / 6) * wave(x, z, .3) * .5; }, color: (c, x, y, z) => c.set(deep).lerp(C.set(grass), clamp(.25 + wave(x + 4, z, .22) * .95)).lerp(C.set(far), clamp((-z - 8) / 55) ** .8) });
     this.rmat = matte(); this.rocket = new THREE.Mesh(saturn(), this.rmat); this.ghost = new THREE.Mesh(this.rocket.geometry, new THREE.MeshBasicMaterial({ color: '#2f78b4', transparent: true, opacity: .75 })); s.add(this.rocket, this.ghost);
     this.pad = new THREE.Mesh(pad(), matte()); this.pad.scale.setScalar(.95); s.add(this.pad); this.padSpot = blot(s, 1.75, 1.6, '#0d2436', .55);
-    this.stand = new THREE.Mesh(stand(), matte()); this.stand.visible = false; s.add(this.stand);
+    this.steam = puffs(s, night ? '#8fa9e4' : '#ffffff', 9); this.steam.visible = false;
     this.clouds = [0, 1, 2, 3, 4, 5].map(i => { const c = new THREE.Mesh(puff(), this.cm ??= vapour({ color: night ? '#7f9fe0' : '#ffffff' })); c.position.set((rnd(i * 3 + 1) - .5) * 25, 5.4 + (i * 2.3) % 5.6, -13 - i * 2.4); c.scale.setScalar(.62 + rnd(i + 4) * .55); c.rotation.y = i * 2.2; s.add(c); return c; }); this.xr = .1; this.onePerson = true;
   }
   units() { const g = this.stage.rect, ppu = Math.min(g.h / 11.4, g.w / 5.6); return this.Wu = clamp(g.w / ppu, 5.6, 19); }
   scaleTo(target, dt, speed = 7) { target = Math.max(target, 2.3); this.V = this.V ? toward(this.V, target, calm() ? 1 : 1 - Math.exp(-dt * speed)) : target; return this.s = 10 / this.V; }
   ruler(W) { if (!this.size()) { this.ticks.count = 0; return; } const step = nice(this.V / 3.2), x = -W / 2 + .12; let k = 0; O.rotation.set(0, 0, 0); for (let i = 0; i * step / 5 <= this.V * 1.02 && k < 40; i++) { const big = i % 5 === 0; O.position.set(x + (big ? .22 : .1), i * step / 5 * this.s, 0); O.scale.set(big ? .44 : .2, .035, .03); O.updateMatrix(); this.ticks.setMatrixAt(k++, O.matrix); if (big && i) this.labels.push({ p: V(x + .5, i * step / 5 * this.s, 0), t: fmt(i / 5 * step), c: 'tick', side: 1 }); } this.ticks.count = k; this.ticks.instanceMatrix.needsUpdate = true; }
-  landmarks(W, dt, xs, only) {
-    const fit = REFS.filter(r => r[1] <= this.V * (r[0] === 'bus' ? .3 : .985) && (r[0] !== 'you' || !this.n)), big = fit[fit.length - 1], sec = only ? null : fit.slice(0, -1).reverse().find(r => r[1] >= this.V * .09 && r[1] < this.V * .7);
+  landmarks(W, dt, xs, only, none) {
+    const fit = REFS.filter(r => !none && r[1] <= this.V * (r[0] === 'bus' ? .3 : .985) && (r[0] !== 'you' || !this.n)), big = fit[fit.length - 1], sec = only ? null : fit.slice(0, -1).reverse().find(r => r[1] >= this.V * .09 && r[1] < this.V * .7);
     for (const r of REFS) { const w = r === big ? 0 : r === sec ? 1 : -1, wide = r[0] === 'everest';
       this.ref(REFS, r[0], r[1], w >= 0, dt, (m, h) => { if (w >= 0) m.x = xs[w]; m.position.set(m.x * W, 0, wide ? -5.5 : -.6); m.scale.setScalar(Math.max(.001, h * this.s * m.k)); m.rotation.y = r[0] === 'bus' ? .9 : r[0] === 'eiffel' || r[0] === 'christ' || r[0] === 'liberty' ? .35 : r[0] === 'you' ? .3 : 0; });
       if (w >= 0) this.labels.push({ p: V(xs[w] * W, Math.max(.3, r[1] * this.s), wide ? -5.5 : -.6), t: `${r[2]}${r[1] > 5 ? `<br>${fmt(r[1])} m` : ''}` }); }
   }
   me(W, dt) { this.meMesh ??= (() => { const x = new THREE.Mesh(landmark('you'), matte()); blot(x, .24, .2, '#0d2030', .5, .012); x.rotation.y = .3; this.scene.add(x); return x; })(); const h = 1.75 * this.s; this.meMesh.visible = !!this.n && h < 9; this.meMesh.position.set(this.xr * W - Math.max(.75, Math.min(this.h, this.V) * this.s * .12 + .15) - h * .2, 0, .8); this.meMesh.scale.setScalar(Math.max(h, .001)); if (this.n && h > .25 && h < 9) this.labels.push({ p: V(this.xr * W - Math.max(.75, Math.min(this.h, this.V) * this.s * .12 + .15) - h * .2, h, .8), t: 'you' }); }
   update(now, dt, cam) {
-    this.now = now; this.haze(cam); const W = this.units(), n = this.size(); const empty = !n && this.r === null; // leeg vakje: een schaalmodel op een houten voet, zonder lat
+    this.now = now; this.haze(cam); const W = this.units(), n = this.size(); const empty = this.empty = !n && this.r === null; // leeg vakje: alleen de raket, midden in beeld, zonder lat of iets om mee te vergelijken
+    this.aside ??= empty ? 0 : 1; this.aside += ((empty ? 0 : 1) - this.aside) * (calm() ? 1 : 1 - Math.exp(-dt * 8)); this.xr = .1 * this.aside;
     this.h ||= MODEL; this.h = toward(this.h, n || MODEL, calm() ? 1 : 1 - Math.exp(-dt * 8)); this.scaleTo(this.h * 1.07, dt, 11); this.labels = [];
-    const main = this.r === null ? this.h : this.r, foot = empty ? .29 : .1; this.rocket.visible = main > .5 || n > 0; this.rocket.scale.setScalar(Math.max(.001, main * this.s)); this.rocket.position.set(this.xr * W, foot, 0); this.rocket.rotation.y = calm() ? .5 : now * .25; this.stand.visible = empty; this.stand.position.set(this.xr * W, 0, 0); this.pad.visible = !empty;
+    const main = this.r === null ? this.h : this.r, foot = .1; this.rocket.visible = main > .5 || n > 0; this.rocket.scale.setScalar(Math.max(.001, main * this.s)); this.rocket.position.set(this.xr * W, foot, 0); this.rocket.rotation.y = calm() ? .5 : now * .25;
     this.ghost.visible = this.g > 0; this.ghost.scale.setScalar(Math.max(.001, this.g * this.s)); this.ghost.position.set(this.xr * W, 0, -.8); this.pad.position.set(this.xr * W, .04, 0); this.padSpot.position.set(this.xr * W, .012, .1);
-    this.ruler(W); this.landmarks(W, dt, [-.23, .37]); this.me(W, dt); if (!calm()) this.clouds.forEach((c, i) => { c.position.x += dt * .15; if (c.position.x > 13) c.position.x = -13; });
+    this.ruler(W); this.landmarks(W, dt, [-.23, .37], false, empty); this.damp(now); this.me(W, dt); if (!calm()) this.clouds.forEach((c, i) => { c.position.x += dt * .15; if (c.position.x > 13) c.position.x = -13; });
   }
-  view() { return { look: V(0, 4.75, 0), dir: V(0, .09, 1), fitH: 11.4, fitW: 5.6, snap: 9 }; }
+  // koude damp rond de motoren, zolang de raket alleen in beeld staat
+  damp(now) { const k = 1 - this.aside; this.steam.visible = k > .02; for (let i = 0; i < 9; i++) { const u = calm() ? .5 : (now * .16 + i / 9) % 1, a = i * 2.4; O.position.set(Math.cos(a) * (.9 + u * 1.5), .12 + u * .3, Math.sin(a) * (.7 + u * .6) - .1); O.rotation.set(0, a, 0); O.scale.setScalar(k * .42 * Math.sin(u * Math.PI)); O.updateMatrix(); this.steam.setMatrixAt(i, O.matrix); } this.steam.instanceMatrix.needsUpdate = true; }
+  view() { return this.empty ? { look: V(0, 5, 0), dir: V(0, .03, 1), fitH: 12.4, fitW: 5.6, snap: 7 } : { look: V(0, 4.75, 0), dir: V(0, .09, 1), fitH: 11.4, fitW: 5.6, snap: 9 }; }
 }
 
 /* ---------- liggend: een vlucht over het zand ---------- */
@@ -100,7 +103,7 @@ export class FlightWorld extends Scale {
     this.ref(null, 'you', 1.75, 1.75 * s > .1 && !this.empty, dt, (m, h) => { m.position.set(x0 - .4, 0, .1); m.rotation.y = .6; m.scale.setScalar(h * s); }); if (1.75 * s > .3 && !this.empty) this.labels.push({ p: V(x0 - .4, 1.75 * s, .1), t: 'you' });
   }
   view() {
-    if (this.empty) return { look: V(-4.55, .42, .1), dir: V(1.05, .36, 1), fitH: 3.5, fitW: 5.9, snap: 5 };
+    if (this.empty) return { look: V(-4.6, .5, .1), dir: V(1.05, .36, 1), fitH: 3, fitW: 4.9, snap: 5 };
     return this.stage.rect.h > this.stage.rect.w * .6 ? { look: V(0, .8, -.1), dir: V(.8, .62, 1), fitH: 6.4, fitW: 9.2, snap: 9 } : { look: V(0, .55, .7), dir: V(.12, .5, 1), fitH: 6.4, fitW: 10.4, snap: 9 };
   }
 }

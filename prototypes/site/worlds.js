@@ -307,6 +307,7 @@ export class PuppyWorld {
       const b = clamp((now - (this.bump ?? -9)) / .3); t.group.scale.set(1 + .05 * Math.sin(b * Math.PI), 1 - .07 * Math.sin(b * Math.PI), 1); }
   }
   view() {
+    if (!this.tia && !this.asked && this.mode !== 'real') return { look:V(.32, .8, -.1), dir:V(0, .4, 1), fitH:2.9, fitW:3.7, snap:5 }; // leeg vakje: één hond van dichtbij
     const n = this.mode === 'real' ? Math.max(this.real.n, this.gone ? 0 : this.ghost.n) : this.guess.n;
     const { rect, H, cam } = this.stage;
     if (this.frame?.rect !== rect || this.frame.n !== n) {
