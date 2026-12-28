@@ -67,7 +67,7 @@ export function species(parent, geo, spots, { sway=0, glow=0, material={}, body=
   const paint=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7,...material});
   paint.onBeforeCompile=sh=>{
     Object.assign(sh.uniforms,{amount,swell,time});
-    sh.vertexShader='attribute float order;uniform float amount,swell,time;\n'+head+sh.vertexShader
+    sh.vertexShader='attribute float order;uniform float amount,swell,time;\n'+head+'\n'+sh.vertexShader
       .replace('#include <begin_vertex>',`#include <begin_vertex>
         float born=clamp(amount-order,0.,1.);
         ${body}
