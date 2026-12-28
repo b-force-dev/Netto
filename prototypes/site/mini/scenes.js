@@ -6,7 +6,7 @@ import { tools } from './kit.js';
 
 // Eén renderer per puzzel. Alleen een vraag die de speler opent krijgt een model.
 export function scenes(puzzle, canvas, setColour, subjects) {
-  const stage = new Stage(canvas);
+  const stage = new Stage(canvas, 30);
   const made = new Map(), kit = tools(), glow = glowTexture();
 
   function create(item) {
@@ -30,12 +30,13 @@ export function scenes(puzzle, canvas, setColour, subjects) {
     const view = { look,dir,fitW:model.width || 8,fitH:model.height || 8,snap:6 };
     let shown = null, revealed = false;
     return {
-      scene, labels:[],
+      scene, labels:[], still:true,
       view:() => view,
       set(n, real) {
         if (shown === n && revealed === real) return;
         shown = n;
         revealed = real;
+        stage.dirty = true;
         model.set?.(n,real);
         this.labels = model.marker && n >= (model.numberFrom || 1)
           ? [{ p:model.marker, t:fmt(n) + (item.lab ? ' ' + item.lab : ''), c:'pill' }]

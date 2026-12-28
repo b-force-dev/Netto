@@ -26,30 +26,64 @@ function stand(m, pos, up, fwd, s) {
 
 /* ---------- toneel ---------- */
 export class Stage {
-  constructor(canvas) {
+  constructor(canvas, fps = 60) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.cam = new THREE.PerspectiveCamera(36, 1, .1, 900);
     this.rect = { x: 0, y: 0, w: 1, h: 1 }; this.cur = null; this.now = 0; this.speed = 1; this.timers = [];
     this.pr = Math.min(devicePixelRatio || 1, 2); this.slow = 0; this.time = { value: 0 };
     this.resize();
-    const resize = new ResizeObserver(() => this.resize());
+    const resize = new ResizeObserver(() => { if (canvas.isConnected) this.resize(); });
     resize.observe(canvas.parentElement);
     resize.observe(document.querySelector('#board'));
-    let last = performance.now();
+    const interval = 1000 / fps;
+    let last = performance.now() - interval;
     const loop = t => {
-      requestAnimationFrame(loop); const raw = (t - last) / 1000; last = t;
-      this.slow = raw > .034 ? this.slow + 1 : Math.max(0, this.slow - 2);
+      if (!canvas.isConnected || canvas.hidden) {
+        resize.disconnect();
+        this.clearTimers();
+        this.r.dispose();
+        return;
+      }
+      requestAnimationFrame(loop);
+      if (!this.dirty && t - last < interval - 1) return;
+      // Een stil model hoeft zonder beweging pas na nieuwe invoer weer te tekenen.
+      if (!this.dirty && this.world?.still && !this.timers.length && calm()) { last = t; return; }
+      const raw = Math.max(0, (t - last) / 1000);
+      last = t;
+      this.dirty = false;
+      this.slow = raw > Math.max(.034, interval * .0014) ? this.slow + 1 : Math.max(0, this.slow - 2);
       if (this.slow > 45 && this.pr > 1) { this.pr = Math.max(1, this.pr - .35); this.slow = 0; this.resize(); }
       this.step(Math.min(raw, .1));
     };
     requestAnimationFrame(loop);
   }
-  resize() { const b = this.r.domElement.parentElement; this.W = Math.max(50, b.clientWidth); this.H = Math.max(50, b.clientHeight); const m = Math.min(18, this.H * .05); const L = matchMedia('(min-width:860px)').matches ? document.querySelector('#board').offsetWidth : 0; this.rect = { x: L + m, y: m, w: this.W - L - 2 * m, h: this.H - 2 * m }; this.r.setPixelRatio(this.pr); this.r.setSize(this.W, this.H, false); this.cam.aspect = this.W / this.H; }
+  resize() {
+    const parent = this.r.domElement.parentElement;
+    const width = Math.max(50, parent.clientWidth), height = Math.max(50, parent.clientHeight);
+    const pad = Math.min(18, height * .05);
+    const left = matchMedia('(min-width:860px)').matches ? document.querySelector('#board').offsetWidth : 0;
+    if (this.W === width && this.H === height && this.rect.x === left + pad && this.r.getPixelRatio() === this.pr) return;
+    this.rect = { x:left + pad, y:pad, w:width - left - 2 * pad, h:height - 2 * pad };
+    if (this.r.getPixelRatio() !== this.pr) this.r.setPixelRatio(this.pr);
+    if (this.W !== width || this.H !== height) this.r.setSize(width, height, false);
+    this.W = width;
+    this.H = height;
+    this.cam.aspect = width / height;
+    this.dirty = true;
+    this.box?.querySelectorAll('span').forEach(el => { delete el.dataset.t; });
+  }
   names(list) { // naambordjes in gewone tekst, vastgeklemd binnen het vrije stuk scherm
     const box = this.box ??= document.querySelector('#labels'), g = this.rect;
     while (box.children.length < list.length) box.append(document.createElement('span'));
     [...box.children].forEach((e, i) => { const l = list[i]; if (!l) { e.hidden = true; return; }
-      if (e.dataset.t !== l.t) { e.dataset.t = l.t; e.innerHTML = label(l.t); e.hidden = false; e._w = e.offsetWidth; e._h = e.offsetHeight; } e.className = l.c || '';
+      if (e.dataset.t !== l.t || e.className !== (l.c || '')) {
+        e.className = l.c || '';
+        e.dataset.t = l.t;
+        e.innerHTML = label(l.t);
+        e.hidden = false;
+        e._w = e.offsetWidth;
+        e._h = e.offsetHeight;
+      }
       T.copy(l.p).project(this.cam); const x = (T.x + 1) / 2 * this.W, y = (1 - T.y) / 2 * this.H, ax = l.side ? 0 : .5; e.hidden = l.side ? false : x < g.x - 30 || x > g.x + g.w + 30 || y < g.y - 60;
       e._x = clamp(x - e._w * ax, g.x + 2, g.x + g.w - e._w - 2); e._y = clamp(y - e._h * (l.side ? .5 : 1) - (l.side ? 0 : 5), g.y + 2, g.y + g.h - e._h); e.style.transform = `translate(${e._x}px,${e._y}px)`; });
     const hit = (t, b) => t._x < b._x + b._w + 3 && b._x < t._x + t._w + 3 && t._y < b._y + b._h && b._y < t._y + t._h;
@@ -57,7 +91,7 @@ export class Stage {
     for (const t of on) if (t.className === 'tick' && big.some(b => hit(t, b))) t.hidden = true;
     const kept = []; for (const t of on) if (t.className === 'tick' && !t.hidden) { if (kept.some(b => hit(t, b))) t.hidden = true; else kept.push(t); } // maatgetallen ook niet over elkaar
   }
-  show(world) { this.world = world; this.cur = null; }
+  show(world) { this.world = world; this.cur = null; this.dirty = true; }
   wait(s) { return new Promise(r => this.timers.push([this.now + s, r])); }
   clearTimers() { this.timers = []; }
   step(dt) {
