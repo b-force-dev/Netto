@@ -214,10 +214,14 @@ input.num::placeholder{color:inherit;opacity:.65}.on input.num{box-shadow:inset 
   #end-match { width:38px }
 }
 
-/* Eén klein woord per vakje. De vraag van het actieve getal staat er al groot boven. */
+/* Onder elk vakje altijd de naam; de eenheid op één vaste plek tussen min en plus. */
 .lab i { font-style:normal }
-.calm[data-phase=play] .lab { min-height:15px }
-.calm[data-phase=play] .lab :is(i,span) { display:none }
-.calm[data-phase=play] .tile.on .lab span { display:block }
-.calm[data-phase=play] .tile:not(.on):has(input:not(:placeholder-shown)) .lab i { display:block }
-@media(min-width:860px) { .calm[data-phase=play] .lab { min-height:17px } }
+#unit { display:none }
+.calm[data-phase=play] .lab span { display:none }
+.calm[data-phase=play] #unit {
+  display:block; grid-area:5/1/6/3; place-self:center; width:104px; text-align:center;
+  font-weight:700; font-size:15px; line-height:1.15; pointer-events:none;
+}
+.calm #ask button:first-child { grid-column:1; margin-right:50px }
+.calm #ask button:last-child { grid-column:2; margin-left:50px }
+@media(min-width:860px) { .calm[data-phase=play] #unit { width:116px; font-size:17px } .calm #ask button:first-child { margin-right:56px } .calm #ask button:last-child { margin-left:56px } }

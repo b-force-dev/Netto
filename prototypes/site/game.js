@@ -104,9 +104,6 @@ const listOptions = () => params.get('from') === 'list'
 const returnToList = (mode,id) => href(mode,listOptions()) + (params.get('from') === 'list' ? '#puzzle-' + id : '');
 
 // Een echte maat, zoals km of seconden. 'In één nest' is dat niet; dan staat er gewoon de naam.
-const measure = /\/|^(cent|sec|min|uur|uren|hour|dag|day|we[e]?k|maand|month|jaar|year|m$|km|cm|mm|meter|metre|kilo|gram|kg|ton|liter|litre|graden|degree|°|euro|dollar|€|\$|%|procent|percent|mijl|mile)/i;
-// Eén los woord ('ogen', 'kittens') zegt wat je telt. 'gered' of 'ooit gebouwd' niet; dan staat de naam er.
-const unit = it => measure.test(it.lab) || (/^\S+$/.test(it.lab) && !/^(gered|rescued|saved|survived|built)$/i.test(it.lab)) ? it.lab : it.name;
 const sameUnit = item => item.name.toLowerCase() === item.lab.toLowerCase();
 
 function difference(guess, truth) {
@@ -167,7 +164,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   const values = indices.map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
   let at = indices.includes(active?.at) ? active.at : 0;
   let phase, when, tiles = [], current, auto;
-  // Eén klein woord per vakje: de maat bij het actieve getal (of de naam als er geen maat is), de naam bij de andere ingevulde.
+  // Onder elk vakje staat altijd de naam. De eenheid van het actieve getal staat op één vaste plek, tussen min en plus.
   const calm = !timed && !connection && count === 3;
   body.classList.toggle('calm', calm);
   const equation = () => ({ op, op2:puzzle.op2 });
@@ -205,6 +202,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     highlight(i);
     const question = items()[i].q;
     $('#ask p').textContent = question;
+    $('#unit').textContent = calm ? items()[i].lab : '';
     $('#ask p').dataset.size = question.length > 115 ? 'long' : question.length > 78 ? 'medium' : 'short';
     paint();
     if (changed && values.some(Boolean)) save();
@@ -239,7 +237,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
       (i ? `<div class="op ${i === count - 1 ? 'eq' : ''}">${sign(i)}</div>` : '') +
       `<section class="tile" data-i="${i}"><p id="q${i}" hidden>${esc(it.q)}</p>
         <div class="row"><input class="num" inputmode="numeric" autocomplete="off" placeholder="?" aria-labelledby="q${i}"></div>
-        <div class="lab"><i>${esc(it.name)}</i><span>${calm ? esc(unit(it)) : sameUnit(it) ? '' : esc(it.lab)}</span></div></section>`).join('');
+        <div class="lab"><i>${esc(it.name)}</i><span>${calm || sameUnit(it) ? '' : esc(it.lab)}</span></div></section>`).join('');
     tiles = [...document.querySelectorAll('.tile')];
     tiles.forEach((tile, i) => {
       const field = input(i);
