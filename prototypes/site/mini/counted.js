@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 // Bij grote aantallen lopen de rijen de diepte in. Bereken per beeldpunt welk exemplaar
 // daar staat. Het aantal blijft exact, zonder voor iedere miniatuur geheugen te reserveren.
-export function distanceRows(root,kit,draw,{cloud=false}={}) {
+export function distanceRows(root,kit,draw,{cloud=false,surface}={}) {
   const tile=document.createElement('canvas');
   tile.width=tile.height=96;
   draw(tile.getContext('2d'));
@@ -40,10 +40,10 @@ export function distanceRows(root,kit,draw,{cloud=false}={}) {
         #include <colorspace_fragment>
       }`,
   });
-  const sheet=kit.mesh(root,new THREE.PlaneGeometry(1,1),material);
+  const sheet=kit.mesh(root,surface || new THREE.PlaneGeometry(1,1),material);
   return (n,w,h,columns,wide)=>{
     const rows=Math.ceil(n/columns);
-    sheet.scale.set(w,h,1);
+    if(!surface)sheet.scale.set(w,h,1);
     ranks.value.set(columns,rows,h*wide*columns/w,n%columns||columns);
   };
 }

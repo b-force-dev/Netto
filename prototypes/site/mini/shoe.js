@@ -4,8 +4,8 @@ import { matte } from '../studio.js';
 import { tau } from './kit.js';
 
 // Dwarsdoorsneden van hiel tot neus. De zool volgt de kromming van de wreef.
-export function trainer(parent,kit) {
-  const cream='#fff3d4',navy='#202342',blue='#244fb1',mint='#55ceb9',coral='#f65239';
+export function trainer(parent,kit,{upper='#244fb1',stripe='#55ceb9',trim='#f65239'}={}) {
+  const cream='#fff3d4',navy='#202342',blue=upper,mint=stripe,coral=trim;
   const bands=[];
   const profile=[
     [-2.64,.15,.23,1.63],[-2.55,.1,.59,1.85],[-2.36,.06,.798,1.947],
