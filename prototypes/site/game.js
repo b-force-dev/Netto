@@ -159,6 +159,8 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   const values = indices.map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
   let at = indices.includes(active?.at) ? active.at : 0;
   let phase, when, tiles = [], current, auto;
+  // Eén overzicht per gewone ronde. Bij spelen tegen de klok gaat de tijd direct naar de som.
+  let seen = Boolean(timed || count !== 3 || draft?.seen), overview = false, recapTimer;
   const equation = () => ({ op, op2:puzzle.op2 });
   const items = () => order.map(i => puzzle.items[i]);
   const answers = () => items().map(it => it.truth);
@@ -168,7 +170,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   const save = () => {
     if (phase !== 'play') return;
     if (timed) timed.save({ guesses:values, at });
-    else write(draftKey, { order, deal, op, guesses:values, at });
+    else write(draftKey, { order, deal, op, guesses:values, at, seen });
   };
   function say(text) {
     if ($('#say').textContent !== text) $('#say').textContent = text;
@@ -190,11 +192,13 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     tiles.forEach((c, k) => c.classList.toggle('on', k === i));
   }
   function pick(i, focus = false) {
+    const changed = i !== at;
     highlight(i);
     const question = items()[i].q;
     $('#ask p').textContent = question;
     $('#ask p').dataset.size = question.length > 115 ? 'long' : question.length > 78 ? 'medium' : 'short';
     paint();
+    if (changed && values.some(Boolean)) save();
     if (focus) input(i).focus({ preventScroll:true });
   }
   function number(i, value, keep = false) {
@@ -224,7 +228,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     const sign = i => i === count - 1 ? '=' : i === 1 ? op || '?' : puzzle.op2;
     $('#sum').innerHTML = items().map((it, i) =>
       (i ? `<div class="op ${i === count - 1 ? 'eq' : ''}">${sign(i)}</div>` : '') +
-      `<section class="tile" data-i="${i}"><p id="q${i}" hidden>${esc(it.q)}</p>
+      `<section class="tile" data-i="${i}"><p class="recap-question" id="q${i}" hidden>${esc(it.q)}</p>
         <div class="row"><input class="num" inputmode="numeric" autocomplete="off" placeholder="?" aria-labelledby="q${i}"></div>
         <div class="lab">${esc(it.name)}<span>${esc(it.lab)}</span></div></section>`).join('');
     tiles = [...document.querySelectorAll('.tile')];
@@ -248,6 +252,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
       });
       tile.addEventListener('click', e => {
         if (phase === 'done') return facts(i);
+        if (overview) closeOverview();
         if (phase === 'play' && e.target !== field) field.focus({ preventScroll:true });
       });
       tile.addEventListener('keydown', e => {
@@ -280,11 +285,46 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
       }
     };
   }
+  function closeOverview() {
+    if (!overview) return;
+    overview = false;
+    clearTimeout(recapTimer);
+    body.classList.remove('overview');
+    for (const tile of tiles) tile.querySelector('.recap-question').hidden = true;
+    when = performance.now();
+    paint();
+  }
+  function openOverview() {
+    if (phase !== 'play' || seen || !values.every(Boolean)) return;
+    // Een vastgehouden plus of min mag het laatste antwoord nog veranderen.
+    if ($('#ask .down')) {
+      recapTimer = setTimeout(openOverview, 450);
+      return;
+    }
+    seen = overview = true;
+    clearTimeout(recapTimer);
+    save();
+    body.classList.add('overview');
+    for (const tile of tiles) tile.querySelector('.recap-question').hidden = false;
+    $('#sum').className = '';
+    go(t('Verder','Continue'), true, 'soft');
+    say(items().map((it,i) => it.q + ' ' + fmt(g()[i])).join(' · '));
+    when = performance.now();
+    recapTimer = setTimeout(closeOverview, 3200);
+  }
   function paint() {
     if (phase !== 'play') return;
+    if (overview) return closeOverview();
+    clearTimeout(recapTimer);
     look();
     const filled = values.every(Boolean), ok = filled && fits(equation(), g());
     const rest = g().some((x, i) => i !== at && !x);
+    if (filled && !seen) {
+      $('#sum').className = '';
+      go(t('Verder','Continue'));
+      recapTimer = setTimeout(openOverview, 800);
+      return;
+    }
     $('#sum').className = ok ? 'fit' : filled && op ? 'bad' : '';
     say(!filled ? '' : tr(ok ? 'The sum fits' : 'The sum does not fit'));
     if (!filled) {
@@ -330,6 +370,8 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
       scene?.skip(current);
       finish();
     } else if (phase === 'play') {
+      if (overview) return closeOverview();
+      if (!seen && values.every(Boolean)) return openOverview();
       if (fits(equation(), g())) return submit();
       const next = indices.map(k => (at + k + 1) % count).find(i => !g()[i]);
       if (next != null) pick(next, true);
@@ -448,6 +490,9 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     next();
   };
   $('#go').onkeydown = e => { if (e.repeat) e.preventDefault(); };
+  $('#board').addEventListener('keydown', e => {
+    if (overview && e.key === 'Escape') { e.preventDefault(); closeOverview(); }
+  });
   for (const b of document.querySelectorAll('#ask button')) hold(b, () => getStep(+b.dataset.d));
   updatePhase('play');
   build();
