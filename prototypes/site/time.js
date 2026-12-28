@@ -54,7 +54,11 @@ export class DialWorld {
     this.labels = [];
     if (goal) this.labels.push({ p: act.g.position.clone().add(V(0, act.h ? 1.15 : 2.15, 0)), t: `${fmt(whole)}`, c: 'pill' }); this.glow.update(now, cam);
   }
-  view() { const y = this.y(Math.min(CAPN, Math.max(this.n, this.gh, this.r || 0))), t = y > .9 ? y : .5; return { look: V(0, t * .5 + .55, -.1), dir: V(0, y > 6 ? .45 : 1.02, 1), fitH: 7.7 + t * (y > 6 ? .95 : .75), fitW: 9.2 + (y > 20 ? y * .1 : 0), snap: 4.5 }; }
+  view() {
+    const y = this.y(Math.min(CAPN, Math.max(this.n, this.gh, this.r || 0))), t = y > .9 ? y : .5;
+    return { look: V(0, t * .5 + .4, .08), dir: V(0, y > 6 ? .45 : 1.02, 1),
+      fitH: 8.42 + t * (y > 6 ? .95 : .75), fitW: 9.9 + (y > 20 ? y * .1 : 0), snap: 4.5 };
+  }
 }
 
 /* ---------- kloppend maken met tijd: a en dan b op de grond, c in een keer in de lucht ---------- */
@@ -130,5 +134,9 @@ export class RelayFinale {
     if (this.end && !calm()) { const w = (now - this.end) * .8, e = ease(clamp((now - this.end) / 1.2)); D.g.position.set(X + Math.cos(w) * 2.6 * e + (1 - e) * (xe + .5 - X), .2 + 3.5 * e + Math.sin(w * 2) * .25, Math.sin(w) * 1.6 + .6); D.g.rotation.set(0, -w, 0); D.g.children[0].rotation.z = -.35 * e; this.sh[2].position.x = D.g.position.x; this.sh[2].position.z = D.g.position.z; }
     this.glow.update(now, cam);
   }
-  view() { const H = this.H || 5, X = this.cx || 0; return this.end ? { look: V(X, 2, 0), dir: V(0, .16, 1), fitH: 6.2, fitW: 8.2, snap: 3 } : { look: V(X, H / 2 + .55, 0), dir: V(0, .16, 1), fitH: H + 5.2, fitW: 8.4, snap: 30 }; }
+  view() {
+    const H = this.H || 5, X = this.cx || 0;
+    if (this.end) return { look: V(X - (calm() ? 2.1 : .38), 2, 0), dir: V(0, .16, 1), fitH: 6.7, fitW: 10.3, snap: 3 };
+    return { look: V(X, H / 2 + .55, 0), dir: V(0, .16, 1), fitH: H + 5.2, fitW: 8.4, snap: 30 };
+  }
 }

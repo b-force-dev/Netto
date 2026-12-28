@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { puppyGeo, dogMaterial, makeTia, concordeGeo, boltGeo, glowTexture, makeEarth, makeHalo, makeStars, toon, cloudGeo, toyDogGeo } from './models.js';
 import { label } from './taal.js';
+import { frameDogs } from './framing.js';
 
 export const CAP = 5000;          // zoveel dingen tekenen we echt; daarboven zeggen we het eerlijk
 const CALM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -185,19 +186,30 @@ const nest = (() => { // plekken rond de moeder, in een zonnebloemspiraal
     if (z < 1 && z > -7 && Math.abs(x) < 2.1) continue; a.set([x, z + .3, (rnd(i) - .5) * 1.5 - x * .035], i * 3); i++; }
   return a;
 })();
-const pack = (() => { const a = new Float32Array(CAP * 3); for (let i = 0; i < CAP; i++) { const r = Math.sqrt(i * .52 + .22), t = i * 2.399963 + 1.7; a.set([Math.sin(t) * r * 1.25, Math.cos(t) * r * 1.25, (rnd(i) - .5) * 1.1 - Math.sin(t) * r * .03], i * 3); } return a; })();
-const pupR = (n, pup) => n ? Math.hypot(pup[(Math.min(n, CAP) - 1) * 3], pup[(Math.min(n, CAP) - 1) * 3 + 1]) : 2.4;
+const pack = (() => {
+  const slots = new Float32Array(CAP * 3);
+  // De eerste honden staan naast elkaar, ook als je van voren kijkt.
+  const front = [[0,.82],[-1.28,-.48],[1.28,-.48],[-1.68,1.08],[1.68,1.08],[0,-1.69]];
+  for (let i = 0; i < CAP; i++) {
+    const r = Math.sqrt(i * .82 + 1.4), t = i * 2.399963 + 1.7;
+    const [x,z] = front[i] || [Math.sin(t) * r, Math.cos(t) * r];
+    slots.set([x, z, (rnd(i) - .5) * 1.1 - x * .03], i * 3);
+  }
+  return slots;
+})();
 
 export class PuppyWorld {
   constructor(stage, o = {}) {
+    this.stage = stage;
     this.o = o; const time = stage.time, bg = o.bg || '#ffd23f', mum = !o.toy;
     const s = this.scene = new THREE.Scene(); s.background = new THREE.Color(bg); s.fog = new THREE.Fog(bg, 60, 220); this.shake = 0;
     lights(s, '#ffffff', mum ? '#e89a2e' : '#5fa7a0', 2.1);
     const floor = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.3, .3, 56), toon({ vertexColors: false, color: mum ? '#ff6a4d' : '#f4e3c0' })); floor.position.set(0, -.13, -.35); floor.scale.set(.8, 1, .86); s.add(floor);
-    if (mum) { this.tia = makeTia(); this.tia.group.position.set(0, .02, -.2); s.add(this.tia.group); } else { floor.scale.set(1.15, 1, 1.15); this.ball = new THREE.Mesh(new THREE.SphereGeometry(.42, 28, 20), toon({ vertexColors: false, color: '#ff6a4d' })); s.add(this.ball); }
+    if (mum) { this.tia = makeTia(); this.tia.group.position.set(0, .02, -.2); s.add(this.tia.group); } else { floor.scale.set(.93, 1, .93); this.ball = new THREE.Mesh(new THREE.SphereGeometry(.42, 28, 20), toon({ vertexColors: false, color: '#ff6a4d' })); s.add(this.ball); }
     const mat = this.mat = dogMaterial(time, this.lively = { value: calm() ? 0 : 1 }), hi = mum ? puppyGeo(false) : toyDogGeo(false), lo = mum ? puppyGeo(true) : toyDogGeo(true), coats = mum ? COATS : TOYS, tint = i => C.set(coats[mum ? Math.floor(rnd(i * 1.3) * coats.length) : i % coats.length]), pup = mum ? nest : pack; this.slots = pup;
     const put = (i, o) => { o.position.set(pup[i * 3], 0, pup[i * 3 + 1]); o.rotation.set(0, pup[i * 3 + 2], 0); o.scale.setScalar(.92 + rnd(i * 7) * .2); };
-    const shade = new THREE.MeshBasicMaterial({ color: mum ? '#e3a81c' : '#0b5f62' }), ts = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ee5b40' })); ts.position.set(0, .03, -.2); ts.scale.set(1.5, 1, 2.35); if (mum) s.add(ts);
+    const shade = new THREE.MeshBasicMaterial(mum ? { color:'#e3a81c' } : { color:'#472819', transparent:true, opacity:.23, depthWrite:false });
+    const ts = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ee5b40' })); ts.position.set(0, .03, -.2); ts.scale.set(1.5, 1, 2.35); if (mum) s.add(ts);
     // gok: uit de lucht gevallen. Echt: een voor een onder moeder vandaan getuimeld.
     this.guess = new Crowd(s, hi, lo, mat, tint, (i, t, o) => { put(i, o); if (calm() || t > .85) return true; if (!mum) { const e = ease(clamp(t / .7)); o.position.x *= 1 + (1 - e) * 1.4; o.position.z += (1 - e) * 2; o.position.y = Math.abs(Math.sin(t * 13)) * .22 * (1 - e); o.scale.multiplyScalar(clamp(t * 5)); return false; }
       const k = t / .42, y = k < 1 ? (1 - k * k) * 9 : Math.abs(Math.sin((t - .42) / .43 * Math.PI)) * .7; o.position.y = y; if (k >= 1) o.scale.y *= 1 - .25 * Math.max(0, 1 - (k - 1) * 5); return false; }, shade);
@@ -222,8 +234,14 @@ export class PuppyWorld {
       const b = clamp((now - (this.bump ?? -9)) / .3); t.group.scale.set(1 + .05 * Math.sin(b * Math.PI), 1 - .07 * Math.sin(b * Math.PI), 1); }
   }
   view() {
-    const n = this.mode === 'real' ? Math.max(this.real.n, this.gone ? 0 : Math.min(this.ghost.n, 60)) : this.guess.n, full = Math.max(this.tia ? 2.9 : 2.3, pupR(n, this.slots) + .75), r = full < 11 ? full : 11 + (full - 11) * .3, sea = clamp((full - 11) / 25);
-    return { look: V(0, r < 6 ? .75 : .2, r < 6 ? .2 : 0), dir: V(0, (r < 6 ? .5 : .72) + (this.high ? (r < 4 ? .12 : .42) * (1 - sea) : 0) - sea * .3, 1), R: r * (this.high ? .97 : 1), tall: this.high ? 1 : 1.35 };
+    const n = this.mode === 'real' ? Math.max(this.real.n, this.gone ? 0 : this.ghost.n) : this.guess.n;
+    const { rect, H, cam } = this.stage;
+    if (this.frame?.rect !== rect || this.frame.n !== n) {
+      const tan = Math.tan(cam.fov * Math.PI / 360) * .94 / H;
+      const { y, z, slope, d } = frameDogs(this.slots, n, !!this.tia, tan * rect.w, tan * rect.h);
+      this.frame = { rect, n, look:V(0, y, z), dir:V(0, slope, 1), d, snap:6 };
+    }
+    return this.frame;
   }
 }
 
@@ -269,14 +287,13 @@ export class JetWorld {
   }
   view() {
     const n = this.mode === 'real' ? Math.max(this.real.n, this.gone ? 0 : Math.min(this.ghost.n, 45)) : this.guess.n, r = Math.max(1, jetRows(n)), d = (r - 1) * 2.75;
-    const full = Math.max(2, (r - 1) * 1.075 + 1.5), R = full < 16 ? full : 16 + (full - 16) * .16, sea = clamp((full - 16) / 50);
+    const R = Math.max(2, (r - 1) * 1.075 + 1.5), sea = clamp((R - 16) / 50);
     if (r === 1) return { look: V(0, 0, 0), dir: V(-.75, .5, 1), R, tall: 1.3 };
     // De voorste Concorde staat altijd heel in beeld: reken uit hoe ver de camera moet staan zodat neus en laatste rij net passen.
-    // Bij heel veel toestellen mag de achterkant wel uit beeld lopen, naar de horizon.
-    const g = this.stage.rect, H = this.stage.H, tan = Math.tan(this.stage.cam.fov * Math.PI / 360) * .94, tv = tan * g.h / H, tw = tan * g.w / H;
-    const up = .78 - sea * .28, s = up / Math.hypot(up, 1), c = 1 / Math.hypot(up, 1), deep = full < 16 ? d : (R - 1.5) / 1.075 * 2.75, len = deep + 4.4 + (deep * .06 + 1.3) / up; // de staarten steken omhoog
+    const g = this.stage.rect, H = this.stage.H, tan = Math.tan(this.stage.cam.fov * Math.PI / 360) * .91, tv = tan * g.h / H, tw = tan * g.w / H;
+    const up = .78 - sea * .28, s = up / Math.hypot(up, 1), c = 1 / Math.hypot(up, 1), len = d + 4.4 + (d * .06 + 1.3) / up;
     const share = (s - tv * c) / (2 * s), far = len / (tv * (1 / (s + tv * c) + 1 / (s - tv * c))), wide = R / tw - len * (1 - share) * c;
-    return { look: V(0, 0, 2.3 - len * share), dir: V(0, up, 1), R, d: Math.max(far, wide) };
+    return { look: V(0, 0, 2.3 - len * share), dir: V(0, up, 1), R, d: Math.max(far, wide), snap:6 };
   }
 }
 

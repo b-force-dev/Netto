@@ -142,5 +142,9 @@ export class StackFinale extends StackWorld {
     const ns = go ? 40 : 0; for (let i = 0; i < ns; i++) { const e = go - i * .035; if (e <= 0) { this.smoke.setMatrixAt(i, M.makeScale(0, 0, 0)); continue; } const q = rnd(i) * 6.28, l = ease(clamp(e / 2.2)); O.position.set(xr + Math.cos(q) * l * 2.6, .1 + l * .7 * rnd(i + 9), Math.sin(q) * l * 1.6 - .3); O.rotation.set(0, i, 0); O.scale.setScalar(.7 * l * clamp((4.5 - e) / 1.5)); O.updateMatrix(); this.smoke.setMatrixAt(i, O.matrix); } this.smoke.count = ns; this.smoke.instanceMatrix.needsUpdate = true;
     [0, 1].forEach(i => { this.top[i].visible = lit && y < .3 && !this.end && i === 0; this.top[i].position.set((xs + xr) / 2, c * s + .12, .2); this.top[i].scale.set(xr - xs + 1.7, .09, .05); this.top[i].material.color.set('#ffd84d'); }); this.ghost.visible = this.gap.visible = false; this.ticks.count = 0; this.glow.update(now, cam);
   }
-  view() { if (this.end) return { look: V(this.mx, 9.7, -9), dir: V(0, .02, 1), fitH: 5.8, fitW: 6.8, snap: 2.6 }; return { look: V(0, 4.75, 0), dir: V(0, .09, 1), fitH: 11.4, fitW: 5.6, snap: 9 }; }
+  view() {
+    // Richt de camera op de baan van de piloten, voor de maan.
+    if (this.end) return { look: V(this.mx, 9.24, -7.6), dir: V(0, .02, 1), fitH: 6.4, fitW: 7.6, snap: 2.6 };
+    return { look: V(0, 4.75, 0), dir: V(0, .09, 1), fitH: 11.4, fitW: 5.6, snap: 9 };
+  }
 }

@@ -6,6 +6,7 @@ import { runInNewContext } from 'node:vm';
 import { dailyId, shiftDay, isDate, streak, target, fits, limit, score, squares, racePoint, heat, secondsToMidnight } from '../rules.js';
 import { course, startMatch, addEntry, advance, themes } from '../course.js';
 import { PUZZLES } from '../puzzles.js';
+import { frameDogs } from '../framing.js';
 import library from '../bank/library.js';
 import connection from '../bank/connection.js';
 import race from '../bank/race.js';
@@ -117,6 +118,24 @@ test('De huidige reeks blijft tot lokale middernacht geldig, ook bij dubbelingen
   assert.deepEqual(streak(keys,'2027-01-02'),{current:0,best:3});
   assert.deepEqual(streak(keys,'2027-01-03'),{current:1,best:3});
   assert.deepEqual(streak([],'2027-01-01'),{current:0,best:0});
+});
+
+test('Het beeldkader houdt de honden in beeld als de laatste niet de buitenste is', () => {
+  const slots = [6.4, 1, 0, -4.1, 2.5, 0, 0, 6, 0, .5, .2, 0];
+  for (const [w, h] of [[764,549], [1164,544], [1364,1044], [332,252], [354,420]]) {
+    const ty = Math.tan(Math.PI / 10) * .9, tx = ty * w / h;
+    const { y, z, slope, d } = frameDogs(slots, slots.length / 3, true, tx, ty);
+    const cos = 1 / Math.hypot(slope, 1), sin = slope * cos;
+    for (let i=0; i<slots.length; i+=3) {
+      for (const height of [0,1.7]) {
+        const dy = height - y, dz = slots[i+1] - z;
+        const depth = d - dy * sin - dz * cos;
+        assert.ok(depth > 0);
+        assert.ok(Math.abs(slots[i]) + .72 < depth * tx);
+        assert.ok(Math.abs(dy * cos - dz * sin) < depth * ty);
+      }
+    }
+  }
 });
 
 test('Thema’s leveren speelbare rondes zonder herhaling', () => {

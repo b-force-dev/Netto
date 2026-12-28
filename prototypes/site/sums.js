@@ -124,5 +124,9 @@ export class FetchFinale {
     for (const [m, n] of [[bolts, nb], [pups, np], [jets, nj], [this.trail, nj]]) { m.count = n; m.instanceMatrix.needsUpdate = true; }
     if (!calm()) this.earth.rotation.y += dt * .02; this.glow.update(now, cam);
   }
-  view() { return { look: V(0, .15, 0), dir: V(0, .72, 1), R: this.up ? 4.3 + ((this.rings || 1) - 1) * (this.rings > 3 ? .3 : .62) : 3.45, tall: 1.05, snap: 2.2 }; }
+  view() {
+    // De buitenste vleugel en de baan aan de voorkant liggen dichter bij de camera.
+    const radius = 4.7 + ((this.rings || 1) - 1) * (this.rings > 3 ? .3 : .7);
+    return { look: V(0, this.up ? -.25 : .16, 0), dir: V(0, .72, 1), R: this.up ? radius : 4, snap: 2.7 };
+  }
 }
