@@ -28,8 +28,8 @@ function sculptMan() {
     .ball([.86,2.16,0],[.14,.24,.17],{both:true,k:.06}).ball([0,2.1,.95],[.22,.21,.24],{c:'#ee9477',k:.06,edge:.08})
     .ball([.33,2.5,.66],[.25,.09,.14],{both:true,k:.09})
     .ball([0,1.77,.82],[.14,.13,.12],{cut:true,k:.05});
-  const parts = [[c.build({cell:.06,box:[-1.6,FLOOR-.05,-.9,1.75,1.75,1.85],floor:FLOOR,shade:.7})],
-    [h.build({cell:.048,box:[-1.1,1.2,-.85,1.1,3.25,1.3],shade:.55})],
+  const parts = [[c.build({cell:.078,box:[-1.6,FLOOR-.05,-.9,1.75,1.75,1.85],floor:FLOOR,shade:.7})],
+    [h.build({cell:.058,box:[-1.1,1.2,-.85,1.1,3.25,1.3],shade:.55})],
     [orb(0,1.78,.73,.13,.12,.05),'#5b1f29']];
   for (const s of [-1,1]) {
     parts.push([orb(s*.31,2.3,.745,.165,.185,.12,undefined,18),'#ffffff',{gloss:.7}],
@@ -49,14 +49,14 @@ function sculptHair() {
   }
   c.ball([0,2.42,-.66],[.55,.42,.22]);
   c.rough((x,y,z)=>(noise(x*11,y*4,z*11)-.5)*.06);
-  return join([[c.build({cell:.045,box:[-1.1,1.7,-1.05,1.1,3,1.1],shade:.6})]]);
+  return join([[c.build({cell:.062,box:[-1.1,1.7,-1.05,1.1,3,1.1],shade:.6})]]);
 }
 function sculptWhiskers() {
   const c = new Clay('#ffffff',.09);
   c.tube([[.03,1.93,1.02],[.3,1.88,.96],[.52,1.74,.78],[.62,1.86,.68]],[.12,.14,.09,.03],{both:true})
     .tube([[.76,2.2,.18],[.68,1.86,.42],[.42,1.6,.62],[0,1.52,.74]],[.09,.17,.21,.24],{both:true});
   c.rough((x,y,z)=>(noise(x*13,y*5,z*13)-.5)*.06);
-  return join([[c.build({cell:.045,box:[-1,1.15,-.05,1,2.4,1.3],shade:.6})]]);
+  return join([[c.build({cell:.055,box:[-1,1.15,-.05,1,2.4,1.3],shade:.6})]]);
 }
 
 // De weg van de baard: van de kin over de knieën, dan in lussen om de kruk. Later komt er een laag bovenop.
@@ -70,7 +70,7 @@ function route() {
   return new THREE.CatmullRomCurve3(list,false,'centripetal');
 }
 function makeBeard() {
-  const path=route(), steps=1150, sides=12, total=Math.min(LONG,path.getLength());
+  const path=route(), steps=900, sides=10, total=Math.min(LONG,path.getLength());
   path.arcLengthDivisions=1600; path.updateArcLengths();
   const pos=[],nor=[],clr=[],mid=[],along=[],idx=[],frames=[];
   const T=V(),O=V(),B=V(),N=V();
