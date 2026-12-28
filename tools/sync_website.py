@@ -18,6 +18,7 @@ ASSET_REF = re.compile(r'(?:src|href)="((?:css|js|data)/[^"?#]+\.(?:css|js))')
 # Only browser/runtime files belong in the mirror. Source work happens in ROOT.
 MIRROR_FILES = (
     "index.html",
+    "classic.html",
     "404.html",
     "admin.html",
     "keuren.html",
@@ -73,6 +74,16 @@ MIRROR_DIRS = (
     "icons",  # PNG-iconen van de app, gemaakt door tools/maak_pwa_iconen.py
 )
 
+# De site zelf, met alle submappen. Tests horen niet online.
+SITE_DIR = "site"
+SITE_SKIP = ("tests/",)
+
+
+def site_files(root: Path) -> list[str]:
+    base = root / SITE_DIR
+    found = (path.relative_to(base).as_posix() for path in sorted(base.rglob("*")) if path.is_file())
+    return [f"{SITE_DIR}/{name}" for name in found if not name.startswith(SITE_SKIP)]
+
 
 def referenced_assets() -> list[str]:
     """Lokale css/js/data-bestanden waar de pagina's naar verwijzen.
@@ -81,7 +92,7 @@ def referenced_assets() -> list[str]:
     gaf anders een 404 op de live site.
     """
     found: list[str] = []
-    for page in ("index.html", "stats.html", "admin.html", "keuren.html"):
+    for page in ("index.html", "classic.html", "stats.html", "admin.html", "keuren.html"):
         text = (ROOT / page).read_text(encoding="utf-8")
         for match in ASSET_REF.finditer(text):
             if match.group(1) not in found:
@@ -99,7 +110,7 @@ def mirrored_files() -> tuple[str, ...]:
         for path in sorted(source_dir.iterdir()):
             if path.is_file():
                 files.append(f"{relative_dir}/{path.name}")
-    return tuple(files)
+    return tuple(files + site_files(ROOT))
 
 
 def digest(path: Path) -> str:
@@ -118,6 +129,11 @@ def differing_files() -> list[str]:
     return different
 
 
+def leftovers() -> list[str]:
+    """Bestanden in website/site die niet meer in site/ staan."""
+    return [name for name in site_files(WEBSITE) if not (ROOT / name).is_file()]
+
+
 def sync() -> list[str]:
     changed = differing_files()
     for relative in changed:
@@ -125,6 +141,9 @@ def sync() -> list[str]:
         target = WEBSITE / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
+    for relative in leftovers():
+        (WEBSITE / relative).unlink()
+        changed.append(relative)
     return changed
 
 
@@ -137,7 +156,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    changed = differing_files() if args.check else sync()
+    changed = differing_files() + leftovers() if args.check else sync()
     if changed:
         action = "Out of sync" if args.check else "Synchronized"
         print(f"{action}: {', '.join(changed)}")

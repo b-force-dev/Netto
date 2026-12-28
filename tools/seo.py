@@ -42,8 +42,7 @@ NOSCRIPT_RE = re.compile(re.escape(NOSCRIPT_BEGIN) + r".*?" + re.escape(NOSCRIPT
 # Routes die in de sitemap komen: de blijvende pagina's, geen losse puzzels of datums.
 # Volgorde = volgorde in de sitemap. Elke route staat ook in PAGES hieronder.
 SITEMAP_ROUTES = (
-    "", "daily", "how-to-play", "puzzles", "connections", "race", "live-rounds",
-    "daily-archive", "leaderboard", "submit-question", "about",
+    "", "daily", "how-to-play", "puzzles", "connections", "race", "daily-archive", "about",
 )
 
 # Zoekwoorden staan in gewone zinnen, niet als lijstje: ze zijn bedoeld voor mensen.
@@ -58,7 +57,7 @@ PAGES: dict[str, dict] = {
         "h1": "Netto: a daily estimation game",
         "body": [
             "Every day Netto gives you three trivia questions that each have a number as their answer. The answers are linked by a simple calculation, such as 8 × 11 = 88. Estimate all three, use the connection as a clue and try to stay close to the real answers.",
-            "Play the Daily, replay the archive, race the clock in the Puzzle Race or challenge friends in Live Rounds.",
+            "Play the Daily, catch up on earlier days or race the clock in the Puzzle Race.",
         ],
     },
     "daily": {
@@ -69,21 +68,21 @@ PAGES: dict[str, dict] = {
             "Speel de Netto Daily van vandaag: schat drie feiten, gebruik het verband ertussen en deel je score. Elke dag één nieuwe puzzel.",
         ),
         "h1": "Today's Daily",
-        "body": ["One new estimation puzzle every day: three questions, one connection. A new Daily appears at midnight London time."],
+        "body": ["One new estimation puzzle every day: three questions, one connection. A new Daily appears at midnight."],
     },
     "how-to-play": {
         "title": ("How to play Netto – rules of the daily estimation game",
                   "Zo speel je Netto – de regels van het dagelijkse schatspel"),
         "description": (
-            "Learn how Netto works: estimate three answers, use the equation between them as a clue and keep your score factor low. Rules and scoring explained.",
-            "Zo werkt Netto: schat drie antwoorden, gebruik de formule ertussen als aanwijzing en houd je factor laag. Spelregels en puntentelling uitgelegd.",
+            "Learn how Netto works: estimate three answers, make the sum fit and get as close as you can. Rules and scoring explained.",
+            "Zo werkt Netto: schat drie antwoorden, maak de som kloppend en kom zo dichtbij mogelijk. Spelregels en puntentelling uitgelegd.",
         ),
         "h1": "How to play Netto",
         "body": [
-            "Estimate three answers. Use the equation as an extra clue. The lowest factor wins.",
+            "Estimate three answers, make the sum fit and get as close as you can.",
             "1. Estimate all three answers. Enter your best estimate for each question. You do not need to know the exact answer.",
             "2. Check the connection. The first two answers combine to make the third, for example 8 × 11 = 88. Use an answer you trust to check the other two.",
-            "3. Keep your factor low. An exact answer scores 1.00×. If you are twice too high or too low, you score 2.00×. Your final score is the average of all three.",
+            "3. Submit once. An exact answer is worth 100. If you are twice too high or too low, it is worth 50. Your score is the average of all three.",
         ],
         "faq": [
             ("How do you play Netto?",
@@ -91,18 +90,18 @@ PAGES: dict[str, dict] = {
             ("What is the connection between the three answers?",
              "The first two answers combine to make the third, for example 8 × 11 = 88. Use an answer you trust to check the other two."),
             ("How is the score calculated?",
-             "Your score is a factor. An exact answer scores 1.00×. If you are twice too high or too low, you score 2.00×. Your final score is the average of the three, and the lowest factor wins."),
+             "For each question the smaller number is divided by the larger one. An exact answer is worth 100, and an answer that is twice too high or too low is worth 50. Your score is the average of the three."),
         ],
     },
     "puzzles": {
-        "title": ("Estimation puzzles in four difficulty levels | Netto",
-                  "Schatpuzzels in vier niveaus | Netto"),
+        "title": ("Estimation puzzles with 3D pictures | Netto",
+                  "Schatpuzzels met 3D-beelden | Netto"),
         "description": (
-            "Browse Netto's library of estimation puzzles in four difficulty levels, from easy to extremely hard. Every question appears exactly once.",
-            "Blader door de puzzelbibliotheek van Netto in vier niveaus, van makkelijk tot extreem moeilijk. Elke vraag komt precies één keer voor.",
+            "Browse Netto's estimation puzzles. Every question comes with a 3D picture that moves along with your guess.",
+            "Blader door de schatpuzzels van Netto. Bij elke vraag hoort een 3D-beeld dat meebeweegt met je gok.",
         ),
         "h1": "Estimation puzzles",
-        "body": ["Pick a puzzle in one of four difficulty levels: easy, intermediate, hard and extremely hard."],
+        "body": ["Pick a puzzle. Every question comes with a 3D picture that moves along with your guess."],
     },
     "connections": {
         "title": ("Find the Connection – number chain puzzles | Netto",
@@ -118,11 +117,11 @@ PAGES: dict[str, dict] = {
         "title": ("Puzzle Race – solve estimation puzzles against the clock | Netto",
                   "Puzzelrace – los schatpuzzels op tegen de klok | Netto"),
         "description": (
-            "Race the clock in Netto's Puzzle Race: solve as many estimation puzzles as you can in five minutes, on your own or in a 1v1 duel.",
-            "Race tegen de klok in de Puzzelrace van Netto: los in vijf minuten zoveel mogelijk schatpuzzels op, alleen of in een duel tegen een tegenstander.",
+            "Race the clock in Netto's Puzzle Race: solve as many estimation puzzles as you can before the time runs out.",
+            "Race tegen de klok in de Puzzelrace van Netto: los zoveel mogelijk schatpuzzels op voordat de tijd om is.",
         ),
         "h1": "Puzzle Race",
-        "body": ["Race the clock. Solve as many puzzles as you can in five minutes, on your own or against an opponent."],
+        "body": ["Race the clock. Solve as many puzzles as you can before the time runs out."],
     },
     "live-rounds": {
         "title": ("Live Rounds – multiplayer estimation game | Netto",
@@ -199,6 +198,10 @@ def page_url(route: str) -> str:
 def meta_for(route: str) -> dict:
     """Alle gegevens van één route: tekst, of hij geïndexeerd mag worden en welke JSON-LD erbij hoort."""
     home = PAGES[""]
+    if route == "classic" or route.startswith("classic/"):
+        # De vorige versie blijft bereikbaar, maar hoort niet in zoekresultaten.
+        page = {**home, "title": ("Netto Classic", "Netto Classic"), "h1": "Netto Classic", "body": [], "index": False}
+        return page
     if route in PAGES:
         page = dict(PAGES[route])
         page["index"] = True
@@ -259,7 +262,7 @@ def json_ld(route: str, page: dict) -> list[dict]:
             "applicationCategory": "GameApplication",
             "gamePlatform": "Web browser",
             "operatingSystem": "Any",
-            "playMode": ["SinglePlayer", "MultiPlayer"],
+            "playMode": "SinglePlayer",
             "inLanguage": ["en", "nl"],
             "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
@@ -328,7 +331,7 @@ def head_block(route: str) -> str:
 
 NAV_LINKS = (
     ("daily", "Today's Daily"), ("how-to-play", "How to play"), ("puzzles", "Puzzles"),
-    ("connections", "Find the Connection"), ("race", "Puzzle Race"), ("live-rounds", "Live Rounds"),
+    ("connections", "Find the Connection"), ("race", "Puzzle Race"),
     ("about", "About Netto"),
 )
 
@@ -378,7 +381,11 @@ def not_found_page(source: str) -> str:
 
 
 # Bestanden in de project-root waarvan het seo-gedeelte met `--bron-bijwerken` wordt beheerd.
-SOURCE_FILES = {"index.html": lambda source: apply_seo(source, ""), "404.html": not_found_page}
+SOURCE_FILES = {
+    "index.html": lambda source: apply_seo(source, ""),
+    "classic.html": lambda source: apply_seo(source, "classic"),
+    "404.html": not_found_page,
+}
 
 
 def update_sources(check: bool) -> int:

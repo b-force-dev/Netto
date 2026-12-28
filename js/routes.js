@@ -1,12 +1,14 @@
 // Eén route per spelscherm; de gepubliceerde routepagina's laden dezelfde app.
 (function () {
   const scriptUrl = document.currentScript?.src;
-  const base = new URL('../', scriptUrl || location.href);
+  const root = new URL('../', scriptUrl || location.href);
+  // Deze app is Netto Classic en woont onder classic/; css, js en foto's staan in de root.
+  const base = new URL('classic/', root);
   // History navigation changes location.pathname. Keep relative runtime assets
   // anchored to the app root, just like generated deep-link pages already do.
   if (!document.querySelector('base[href]')) {
     const assetBase = document.createElement('base');
-    assetBase.href = base.href;
+    assetBase.href = root.href;
     document.head.prepend(assetBase);
   }
   let restoring = false;

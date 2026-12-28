@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Netto · daily estimation game",
   "short_name": "Netto",
-  "description": "Estimate three facts, find the link. A new puzzle every day.",
+  "description": "Three questions, one sum. A new puzzle every day.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./?source=pwa",
@@ -22,14 +22,14 @@
       "name": "Daily",
       "short_name": "Daily",
       "description": "Play today's Daily",
-      "url": "./?screen=daily&source=shortcut",
+      "url": "./?daily=&source=shortcut",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Puzzle Race",
       "short_name": "Race",
-      "description": "Five minutes, as many puzzles as you can",
-      "url": "./?screen=race&source=shortcut",
+      "description": "As many puzzles as you can before time runs out",
+      "url": "./?page=race&source=shortcut",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]

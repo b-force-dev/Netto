@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import date, timedelta
+from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -53,40 +55,78 @@ def connection(puzzle: dict) -> bool:
     return len(families) == 1
 
 
-def routes(data: dict) -> dict[str, str]:
-    items = {name: "index.html" for name in SCREENS}
+# Adressen van de site zelf, met de instelling die site/address.js uitleest.
+SITE_ROUTES = {
+    "daily": "daily=", "daily-archive": "page=calendar", "puzzles": "page=library",
+    "connections": "page=connection", "connections/chains": "page=chain", "race": "page=race",
+    "settings": "page=settings", "how-to-play": "page=how", "about": "page=about",
+}
+# Onderdelen die alleen in Netto Classic bestaan. Oude links sturen door.
+MOVED = ("live-rounds", "race/online", "leaderboard", "submit-question", "photo-credits", "openaec")
+
+
+def bank_numbers(name: str) -> list[int]:
+    source = (ROOT / f"site/bank/{name}.js").read_text(encoding="utf-8")
+    return sorted({int(n) for n in re.findall(r'(?:^|[{,\s])"?id"?\s*:\s*(\d+)', source)})
+
+
+def site_routes() -> dict[str, str]:
+    items = dict(SITE_ROUTES)
+    for name, route, mode in (("library", "puzzles", ""), ("connection", "connections", "&mode=connection"), ("chain", "connections/chains", "&mode=chain")):
+        for number in bank_numbers(name):
+            items[f"{route}/{number}"] = f"p={number}{mode}"
+    day, last = date(2026, 12, 11), date.today() + timedelta(days=366)
+    while day <= last:
+        items[f"daily/{day.strftime('%y-%m-%d')}"] = f"daily={day.isoformat()}"
+        day += timedelta(days=1)
+    return items
+
+
+def classic_routes(data: dict) -> dict[str, str]:
+    items = {name: "classic.html" for name in SCREENS}
     items["stats"] = "stats.html"
-    items["admin"] = "admin.html"
     for puzzle in data["library"]:
         number = int(puzzle["number"])
-        items[f"puzzles/{number}"] = "index.html"
+        items[f"puzzles/{number}"] = "classic.html"
     for puzzle in data.get('connection', data['library']):
         number = int(puzzle['number'])
         if connection(puzzle):
-            items[f"connections/{number}"] = "index.html"
+            items[f"connections/{number}"] = "classic.html"
     chain_source = (ROOT / "data/netto_breinkrakers.js").read_text(encoding="utf-8")
     chains = json.loads(chain_source.split("window.NETTO_BREINKRAKERS =", 1)[1].strip().rstrip(";"))
     for puzzle in chains:
-        items[f"connections/chains/{int(puzzle['number'])}"] = "index.html"
+        items[f"connections/chains/{int(puzzle['number'])}"] = "classic.html"
     # Ook nog niet gepubliceerde dagpuzzels kunnen uit de database komen.
     first = min((date.fromisoformat(puzzle["date"]) for puzzle in data["daily"]), default=date(2026, 9, 21))
     last = date.today() + timedelta(days=366)
     day = first
     while day <= last:
-        items[f"daily/{day.strftime('%y-%m-%d')}"] = "index.html"
+        items[f"daily/{day.strftime('%y-%m-%d')}"] = "classic.html"
         day += timedelta(days=1)
-    return items
+    return {"classic": "classic.html", **{f"classic/{route}": filename for route, filename in items.items()}}
 
 
-def make_entry(source: str, route: str, filename: str = "index.html") -> str:
+def moved_page(route: str) -> str:
+    base = "../" * (route.count("/") + 1)
+    target = f"{base}classic/{route}/"
+    return (
+        f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<title>Netto Classic</title>\n'
+        f'<meta name="robots" content="noindex, follow">\n'
+        f'<script>location.replace({json.dumps(target)} + location.search + location.hash)</script>\n'
+        f'</head>\n<body><a href="{target}">Netto Classic</a></body>\n</html>\n'
+    )
+
+
+def make_entry(source: str, route: str, filename: str = "index.html", setting: str = "") -> str:
     depth = route.count("/") + 1
     base = "../" * depth
     if "<head>" not in source:
         raise ValueError("De HTML-pagina heeft geen head-element")
-    if filename == "index.html":
+    if filename in ("index.html", "classic.html"):
         source = seo.apply_seo(source, route)
     eol = "\r\n" if "\r\n" in source else "\n"
-    return source.replace("<head>", f'<head>{eol}<base href="{base}">', 1)
+    extra = f'{eol}<meta name="netto-route" content="{escape(setting, quote=True)}">' if setting else ""
+    return source.replace("<head>", f'<head>{eol}<base href="{base}">{extra}', 1)
 
 
 def read(path: Path) -> str:
@@ -107,20 +147,25 @@ def main() -> None:
     if not (site / "index.html").is_file():
         parser.error(f"Geen Netto-site gevonden in {site}")
     data = puzzles()
-    entries = routes(data)
-    originals = {name: read(site / name) for name in set(entries.values())}
+    own = site_routes()
+    entries = {**classic_routes(data), "stats": "stats.html", "admin": "admin.html"}
+    originals = {name: read(site / name) for name in {"index.html", *entries.values()}}
+    for route, setting in own.items():
+        write(site / route / "index.html", make_entry(originals["index.html"], route, setting=setting))
+    for route in MOVED:
+        write(site / route / "index.html", moved_page(route))
     for route, filename in entries.items():
         write(site / route / "index.html", make_entry(originals[filename], route, filename))
     # De startpagina krijgt dezelfde gegenereerde kop als de andere routes.
     write(site / "index.html", seo.apply_seo(originals["index.html"], ""))
-    missing = [route for route in seo.SITEMAP_ROUTES if route and route not in entries]
+    missing = [route for route in seo.SITEMAP_ROUTES if route and route not in own]
     if missing:
         raise SystemExit(f"Sitemap noemt routes die niet bestaan: {', '.join(missing)}")
     write(site / "sitemap.xml", seo.sitemap())
     write(site / "robots.txt", seo.robots())
     if (site / "404.html").is_file():
         write(site / "404.html", seo.not_found_page(read(site / "404.html")))
-    print(f"{len(entries)} routepagina's, sitemap.xml en robots.txt gemaakt in {site}")
+    print(f"{len(own) + len(MOVED) + len(entries)} routepagina's, sitemap.xml en robots.txt gemaakt in {site}")
 
 
 if __name__ == "__main__":
