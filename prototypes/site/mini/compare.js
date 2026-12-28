@@ -45,8 +45,9 @@ function subject(root,kit,build,axis) {
   return {stand,move,w:size.x,h:size.y,d:size.z,unit:size[axis]};
 }
 
-export function compare(root,kit,build,{axis='x',halo='#7fb5ff',tilt=1.68}={}) {
+export function compare(root,kit,build,{axis='x',halo='#7fb5ff',tilt=1.68,unit}={}) {
   const main=subject(root,kit,build,axis);
+  if(unit)main.unit=unit;
   const references=new Map();
   function getRef(key,cm,axis) {
     if(!references.has(key)) {

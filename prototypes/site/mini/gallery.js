@@ -1,45 +1,35 @@
+import * as THREE from 'three';
 import { compare } from './compare.js';
 
-function paintedFrame(wood,kit){
-  const {group,box,ball,rod,disc,ring}=kit;
-  const gold='#eca336',bright='#ffe28b',umber='#773827',oak='#c78240',linen='#e6d3ac';
-  box(wood,linen,0,0,-.013,2.93,3.98,.166,.024);
-  for(const s of [-1,1]){
-    const x=1.45*s,y=1.93*s;
-    box(wood,umber,x,0,0,.251,4.074,.44,.037);
-    box(wood,umber,0,y,0,3.12,.25,.449,.037);
-    box(wood,gold,x,0,.213,.224,4.066,.138,.039);
-    box(wood,gold,0,y,.213,3.07,.23,.139,.04);
-    box(wood,bright,x,0,.29,.035,3.94,.04,.019);
-    box(wood,bright,0,y,.29,2.96,.038,.04,.02);
-    box(wood,oak,s*1.16,0,.145,.27,3.55,.14,.026);
-    box(wood,oak,0,1.64*s,.145,2.12,.253,.14,.019);
-    for(const sign of [-1,1]){
-      const head=box(wood,bright,x,sign*1.94,.25,.264,.264,.127,.037);
-      head.rotation.z=Math.PI/4;
-      ball(wood,umber,x,sign*1.94,.317,.055);
-      box(wood,umber,x*.78,sign*1.59,.22,.52,.094,.084,.013).rotation.z=-sign*s*.79;
+// Leonardo da Vinci, Mona Lisa (rechtenvrij), foto C2RMF via Wikimedia Commons. Laden vóór het model, zodat de lijst nooit leeg is.
+const photo = await new THREE.TextureLoader().loadAsync(new URL('../pics/mona-lisa.webp', import.meta.url).href).catch(() => null);
+if (photo) { photo.colorSpace = THREE.SRGBColorSpace; photo.anisotropy = 8; }
+const W = 2.45, H = W * 77 / 53;
+
+function painting(art,{box,ball,mesh}) {
+  const gold='#d9982f',bright='#ffd982',umber='#5d3420';
+  box(art,umber,0,0,-.09,W+.62,H+.62,.2,.05);
+  // Een trapvormig profiel van buiten naar binnen, zodat het licht er langs valt.
+  for (const [out,wide,z,deep,color] of [[.31,.13,.06,.26,gold],[.2,.16,.03,.2,'#b87420'],[.075,.09,.05,.22,bright]]) {
+    for (const s of [-1,1]) {
+      box(art,color,s*(W/2+out-wide/2),0,z,wide,H+out*2,deep,.035);
+      box(art,color,0,s*(H/2+out-wide/2),z,W+out*2-wide,wide,deep,.035);
     }
   }
-  for(const s of [-1,1]){
-    rod(wood,'#594031',[s*1.16,.52,.29],[0,1.19,.33],.025);
-    ring(wood,bright,1.16*s,.539,.274,.087,.028);
+  for (const s of [-1,1]) for (const r of [-1,1]) {
+    const corner=box(art,bright,s*(W/2+.17),r*(H/2+.17),.15,.25,.25,.13,.04);
+    corner.rotation.z=Math.PI/4;
+    ball(art,gold,s*(W/2+.17),r*(H/2+.17),.22,.07);
   }
-  const label=group(wood,-.51,-1.02,.09);
-  label.rotation.z=-.055;
-  box(label,'#fff4d5',0,0,0,.737,.478,.02);
-  for(let i=0;i<3;i++)box(label,umber,-.039,.089-i*.104,.012,i===2?.32:.49,.019,.016);
-  disc(label,'#d33a2d',.29,-.15,.077,.139,.085,.139,13).rotation.x=Math.PI/2;
-  ring(label,'#ec5943',.29,-.15,.133,.087,.016);
+  const canvas=mesh(art,new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial(photo ? { map:photo } : { color:'#6b5a35' }),0,0,.03);
+  canvas.castShadow=canvas.receiveShadow=false;
 }
 
-function panel(root,kit,axis) {
-  return compare(root,kit,art=>{
-    paintedFrame(art,kit);
-    kit.solid(art);
-    art.rotation.y=-.135;
-  },{axis,halo:'#ffc096',tilt:1.034});
-}
+// De maat in de vraag is die van het schilderij zelf, zonder de lijst.
+const panel = (root,kit,axis) => compare(root,kit,art=>{
+  painting(art,kit);
+  art.rotation.y=-.12;
+},{axis,halo:'#ffc096',tilt:.9,unit:axis === 'y' ? H : W});
 
-export function panelHeight(root,kit) {return panel(root,kit,'y');}
-export function gallery(root,kit) {return panel(root,kit,'x');}
+export const panelHeight = (root,kit) => panel(root,kit,'y');
+export const gallery = (root,kit) => panel(root,kit,'x');
