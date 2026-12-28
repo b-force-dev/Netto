@@ -23,7 +23,13 @@ So if you have a feeling for two of them, you can work out the third.
 
 <p align="center"><img src="docs/images/question.webp" alt="A question about lightning, with a globe" width="840"></p>
 
-The picture belongs to the number: change your guess and the candles, tally marks or lightning flashes change with it. At the end you see all three side by side, with the story and the source behind each answer.
+## Every number comes alive
+
+Change your guess and the picture changes with it. The rabbit outgrows its bed, the hiccup patient's beard gets longer every year, and more people climb onto the wings of the plane on the Hudson.
+
+<p align="center"><img src="docs/images/scenes.webp" alt="Six 3D scenes: a giant rabbit on a bed, the plane on the Hudson, a man with a very long beard, the Tower of Pisa, an astronaut with a beating heart, and lightning on the Empire State Building" width="840"></p>
+
+At the end you see all three side by side, with the story and the source behind each answer.
 
 <p align="center"><img src="docs/images/result.webp" alt="The result: three subjects shown as a sum" width="840"></p>
 
