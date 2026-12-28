@@ -1,12 +1,8 @@
 import { bake, shine } from '../craft.js';
 import { matte } from '../studio.js';
 import { compare } from './compare.js';
-import { giantRabbit } from './pets.js';
+import { rabbit } from './rabbit.js';
 import { panelHeight } from './gallery.js';
-
-function rabbit(root,kit) {
-  return compare(root,kit,art=>giantRabbit(art,kit),{axis:'x',tilt:1.946,halo:'#96f4d0'});
-}
 
 // In Wick heeft het korte stuk straat één bistrodeur. De trottoirband loopt over de hele lengte.
 function corner(root,kit) {
