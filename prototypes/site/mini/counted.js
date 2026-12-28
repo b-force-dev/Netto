@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 // Bij grote aantallen lopen de rijen de diepte in. Bereken per beeldpunt welk exemplaar
 // daar staat. Het aantal blijft exact, zonder voor iedere miniatuur geheugen te reserveren.
-function distanceRows(root,kit,draw) {
+export function distanceRows(root,kit,draw,{cloud=false}={}) {
   const tile=document.createElement('canvas');
   tile.width=tile.height=96;
   draw(tile.getContext('2d'));
@@ -12,6 +12,7 @@ function distanceRows(root,kit,draw) {
   const ranks={value:new THREE.Vector4()};
   const material=new THREE.ShaderMaterial({
     transparent:true,depthWrite:false,uniforms:{ranks,motif:{value:texture}},
+    defines:cloud ? {CLOUD:1} : {},
     vertexShader:`varying vec2 v;
       void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec2 v;uniform vec4 ranks;uniform sampler2D motif;
@@ -21,12 +22,21 @@ function distanceRows(root,kit,draw) {
         float y=v.y*nearRows/(1.-depth);
         float available=y<1.?left:cols;
         float x=(v.x-.5)*cols/(1.-depth*.52)+available*.5;
+        #ifdef CLOUD
+          float width=sqrt(max(.05,1.-pow(max(0.,(v.y-.18)*1.23),2.)));
+          x=(x-available*.5)/width+available*.5+.42*mod(floor(y),2.);
+        #endif
         vec4 icon=texture2D(motif,vec2(x,y));
         float a=1.-smoothstep(.29,1.,depth);
         a*=1.-smoothstep(.39,1.28,fwidth(y))*.94;
         if(x<0.||x>=available||y>=rows)discard;
         float tint=fract(19.272*floor(x)+8.154*floor(y));
-        gl_FragColor=vec4(icon.rgb*mix(vec3(.79,.71,.65),vec3(1.,.98,.97),tint),icon.a*a);
+        #ifdef CLOUD
+          vec3 pigment=.58+.42*cos(6.283*(tint+vec3(.08,.38,.72)));
+        #else
+          vec3 pigment=mix(vec3(.79,.71,.65),vec3(1.,.98,.97),tint);
+        #endif
+        gl_FragColor=vec4(icon.rgb*pigment,icon.a*a);
         #include <colorspace_fragment>
       }`,
   });
