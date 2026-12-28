@@ -298,6 +298,11 @@ body[data-page=home] #content { padding-bottom:0 }
   .intro { font-size:16px; margin:2px 0 18px }
   .library-tools { display:grid; grid-template-columns:1fr auto; gap:10px; margin:0 }
   .library-tools .filters { grid-column:1/-1 }
+  .library-tools .filters:has(> :nth-child(6)) {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch;
+  }
+  .library-tools .filters button { padding-inline:6px; line-height:1.15 }
+  [data-page=connection] .library-tools .filters button { flex:auto }
   .filters { gap:5px }
   .filters button { font-size:13px; padding:9px 10px; min-height:39px; border-radius:11px }
   .library-tools .subtle { font-size:14px; grid-column:2; justify-self:end }

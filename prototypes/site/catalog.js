@@ -31,6 +31,19 @@ export const library = bank.map(entry => {
   return puzzle;
 });
 export const byNumber = (list, number) => list.find(p => p.id === Number(number));
+
+// Zowel de bibliotheek als 'Volgende puzzel' gebruikt de gekozen selectie.
+export function selection(list, {filter, q}, played) {
+  const term = (q || '').toLocaleLowerCase().trim().replace(/^#/, '');
+  const number = /^\d+$/.test(term) ? Number(term) : null;
+  return list.filter(p => {
+    if (filter === 'world' && !p.hasWorld) return false;
+    if (filter === 'unplayed' && played?.has(String(p.id))) return false;
+    if (filter && !['world','unplayed'].includes(filter) && p.level !== filter) return false;
+    if (number !== null) return p.id === number;
+    return !term || p.items.some(it => (it.name + ' ' + it.q).toLocaleLowerCase().includes(term));
+  });
+}
 export const levelName = level => ({
   easy: t('Makkelijk', 'Easy'),
   intermediate: t('Gemiddeld', 'Medium'),

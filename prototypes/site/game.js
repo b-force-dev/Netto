@@ -4,6 +4,7 @@ import { fits, target, score, limit, valid, squares, shuffled, ops, dateKey } fr
 import { read, record, results, write, settings, dailyStreak } from './store.js';
 import { drawing } from './art.js';
 import { worldColours } from './puzzles.js';
+import { selection } from './catalog.js';
 
 const artColours = ['nebula', 'teal', 'indigo', 'marine', 'orchid', 'sunset'];
 const paintKey = (item, i) => item.palette || worldColours[item.world] || artColours[(item.art.length + i * 2) % artColours.length];
@@ -90,11 +91,17 @@ function setColour(colour) {
 }
 
 function controls(mode, key, list, puzzle) {
-  const next = nextPuzzle(mode, list, puzzle.id);
   if (mode === 'daily') return { text: t('Mijn Daily’s', 'My Dailies'), url:href('calendar', { month:key.slice(0,7) }) };
-  if (!next) return { text:names[mode], url:href(mode) };
-  return { text:mode === 'chain' ? t('Volgende ketting', 'Next chain') : tr('Next puzzle'), url:gameLink(mode, next.id) };
+  const view = listOptions();
+  const next = nextPuzzle(mode, selection(list,view), puzzle.id);
+  if (!next) return { text:names[mode], url:returnToList(mode,puzzle.id) };
+  const extra = params.get('from') === 'list' ? { from:'list', ...view } : {};
+  return { text:mode === 'chain' ? t('Volgende ketting', 'Next chain') : tr('Next puzzle'), url:gameLink(mode, next.id, extra) };
 }
+
+const listOptions = () => params.get('from') === 'list'
+  ? { filter:params.get('filter'), q:params.get('q')?.slice(0,100) } : {};
+const returnToList = (mode,id) => href(mode,listOptions()) + (params.get('from') === 'list' ? '#puzzle-' + id : '');
 
 const sameUnit = item => item.name.toLowerCase() === item.lab.toLowerCase();
 
@@ -131,7 +138,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   const from = params.get('from');
   const parent = from === 'stats' ? href('stats', { mode }) : daily
     ? from === 'calendar' ? href('calendar', { month:key.slice(0,7) }) : href()
-    : href(mode);
+    : returnToList(mode,puzzle.id);
   setup(mode, label, timed?.back || parent);
   body.dataset.mode = mode;
   if (timed) timed.mounted();
@@ -359,6 +366,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     return step;
   }
   function next() {
+    if (phase === 'play' && overview) return closeOverview();
     if (performance.now() - when < 330) return;
     if (phase === 'done') {
       if (timed) timed.next();
@@ -367,7 +375,6 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
       scene?.skip(current);
       finish();
     } else if (phase === 'play') {
-      if (overview) return closeOverview();
       if (!seen && values.every(Boolean)) return openOverview();
       if (fits(equation(), g())) return submit();
       const next = indices.map(k => (at + k + 1) % count).find(i => !g()[i]);
