@@ -533,7 +533,9 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     const [{ scenes }, models] = puzzle.loadModels
       ? await Promise.all([import('./mini/scenes.js'), puzzle.loadModels()])
       : [await import('./scenes.js')];
-    if (!canvas.isConnected || phase === 'reveal') return;
+    // Wie al antwoordt terwijl het beeld nog laadt, krijgt de scène zodra de onthulling klaar is.
+    while (canvas.isConnected && phase === 'reveal') await new Promise(done => setTimeout(done, 150));
+    if (!canvas.isConnected) return;
     scene = scenes(puzzle, canvas, setColour, models?.default);
     canvas.addEventListener('webglcontextlost', fallback, { once:true });
     canvas.hidden = false;
