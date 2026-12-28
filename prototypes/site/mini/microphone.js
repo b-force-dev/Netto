@@ -1,6 +1,8 @@
-import * as THREE from 'three';
-import { blot } from '../studio.js';
+import { bake, shine } from '../craft.js';
+import { blot, matte } from '../studio.js';
+import { rnd } from '../worlds.js';
 import { tau } from './kit.js';
+import { glide, tamed } from './flow.js';
 
 // Losse studiomic met metalen rooster en gekruiste elastieken in de ophanging.
 function capsule(root,kit){
@@ -42,64 +44,43 @@ function capsule(root,kit){
   return mic;
 }
 
-// De opgave gaat over een halve minuut. Verdeel één blokje per woord gelijkmatig
-// over dertig seconden. De lichte strook doorloopt de volle dertig seconden.
-function meter(root,kit){
-  const {group,box,mesh,solid}=kit;
-  const panel=group(root,0,-1.991,.318);
-  panel.rotation.set(-.164,.164,0,'YXZ');
-  const casework=group(panel);
-  box(casework,'#12203a',0,0,-.093,6.94,1.99,.19,.102);
-  box(casework,'#202e55',0,0,-.159,7.043,2.089,.172,.082);
-  solid(casework);
-  const total={value:0},cursor={value:0};
-  const ink=new THREE.ShaderMaterial({
-    uniforms:{total,cursor},
-    vertexShader:`varying vec2 v;
-      void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec2 v;uniform float total;uniform float cursor;
-      void main(){
-        float cols=min(30.,total),span=min(1.,cols*.108),u=(v.x-.5)/span+.5;
-        float column=floor(u*cols),rows=ceil(total/cols);
-        float here=floor((column+1.)*total/cols)-floor(column*total/cols);
-        float nearRows=min(10.,rows),last=(1.-nearRows/rows)*v.y;
-        float y=v.y*nearRows/(1.-last);
-        float soft=1.-smoothstep(.48,1.,last);
-        float s=fract(u*cols),r=fract(y);
-        if(u<0.||u>=1.||y>=here||s<.094||s>.906||r<.094||r>.906)discard;
-        vec3 col=mix(vec3(.073,.765,.643),vec3(.385,.827,1.),v.y);
-        if(mod(floor(y)+1.,5.)==0.)col=vec3(.967,.696,.142);
-        if(cursor>=0.&&column==floor(cursor*cols))col=vec3(1.,.817,.402);
-        gl_FragColor=vec4(col*soft,1.);
-        #include <colorspace_fragment>
-      }`,
-  });
-  const tile=mesh(panel,new THREE.PlaneGeometry(6.609,1.618),ink,0,0,.053);
-  let start=0;
+// Elk staafje is één woord, zonder leesbare tekst. Ze wervelen in het echte tempo om de microfoon:
+// alle woorden komen in dertig seconden precies één keer voorbij.
+const WORDS=1500, LOW=-2.75, HIGH=3.9;
+function whirl(root,kit) {
+  const bars=kit.batch(root,bake((g,{box})=>{ shine(box(g,'#ffffff',0,0,0,1,.26,.13,.06),.35); }),matte(),WORDS);
+  const paint=['#ffd23f','#ffffff','#4fe3ff','#ff6fae','#ffd23f','#8dffc9','#ffffff'];
+  let want=0, now=0, flow=0;
   return {
-    set(n){
-      panel.visible=n>0;
-      total.value=n;start=performance.now();
-      tile.scale.y=Math.min(1,.211*Math.ceil(n/30)+Math.max(0,1-n/11)*.483);
+    set(n) { want=tamed(n,700,WORDS); if (!n) now=0; },
+    update(t,dt) {
+      now+=(want-now)*glide(dt,6); if (Math.abs(want-now)<.04) now=want;
+      const n=now, size=1.34/Math.sqrt(1+n/95), step=.8*size, turns=Math.max(.8,n*step/(tau*2.55));
+      flow+=dt*Math.min(14,want/30);
+      const whole=Math.floor(flow), part=flow-whole;
+      bars.update(Math.ceil(n-1e-6),(o,i)=>{
+        const q=Math.min(1,(i+part)/Math.max(n,1)), a=.25+turns*tau*q**.86, r=1.32+2.55*q, word=((i-whole)%997+997)%997;
+        const low=1.7*6/(n+6), y=LOW+low+(HIGH-low)*q**1.12;
+        o.position.set(Math.sin(a)*r,y+.1*Math.sin(a*2+t*.8),Math.cos(a)*r);
+        o.rotation.set(0,a,-.04);
+        const least=.25+.65*8/(n+8), ends=Math.min(1,q*n*.7+least,(1-q)*n*.7+least);
+        o.scale.set(size*(.36+.44*rnd(word))*ends,size*ends,size*ends);
+        return paint[word%paint.length];
+      });
     },
-    update(t){cursor.value=t?Math.min(1,(performance.now()-start)/30000):-1;},
   };
 }
 
 export function microphone(root,kit) {
-  const mic=capsule(root,kit),measure=meter(root,kit);
-  const shadow=blot(root,2.961,1.85,'#1b1638',.514,-3.176);
-  let aim=0,progress=0;
+  const mic=capsule(root,kit), words=whirl(root,kit);
+  const shadow=blot(root,2.4,1.7,'#1b1638',.5,-3.35);
   return {
-    height:7.604,width:8.83,dir:[1.559,1.779,10],halo:'#92c4ff',
-    set(n){measure.set(n);aim=n?1:0;},
-    update(t,dt){
-      progress+=(aim-progress)*(dt?1-Math.exp(-dt*8):1);
-      mic.position.set(-.428+.15*progress,.19+1.062*progress+.048*Math.sin(t*1.516),-.167);
-      mic.scale.setScalar(1.084-.388*progress);
-      mic.rotation.set(.064,.217+.196*Math.sin(t*.611),-.242);
-      measure.update(t);
-      shadow.material.opacity=.514*(1-progress);
+    height:7.7,width:7.4,dir:[.6,3.1,10],look:[0,-.1,0],halo:'#92c4ff',
+    set:words.set,
+    update(t,dt) {
+      mic.position.set(0,.1+.05*Math.sin(t*1.5),0); mic.scale.setScalar(1.08);
+      mic.rotation.set(.04,.25+.15*Math.sin(t*.6),-.13+.03*Math.sin(t*.9));
+      words.update(t,dt); shadow.material.opacity=.5;
     },
   };
 }
