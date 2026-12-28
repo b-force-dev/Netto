@@ -112,6 +112,16 @@ function difference(guess, truth) {
   return fmt(Math.abs(delta)) + (delta < 0 ? t(' te laag', ' too low') : t(' te hoog', ' too high'));
 }
 
+function countUp(el, goal) {
+  const start = performance.now();
+  const step = now => {
+    const k = Math.min(1, Math.max(0, now - start) / 900);
+    el.textContent = Math.round(goal * (1 - (1 - k) ** 3));
+    if (k < 1 && el.isConnected) requestAnimationFrame(step);
+  };
+  step(start);
+}
+
 function showDailyProgress() {
   const days = dailyStreak().current;
   const streak = t(days === 1 ? '1 dag op rij' : days + ' dagen op rij', days + '-day streak');
@@ -178,8 +188,9 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     if (timed) timed.save({ guesses:values, at });
     else write(draftKey, { order, deal, op, guesses:values, at });
   };
-  function say(text) {
-    if ($('#say').textContent !== text) $('#say').textContent = text;
+  function say(text, extra = '') {
+    const html = esc(text) + (extra && `<small>${esc(extra)}</small>`);
+    if ($('#say').innerHTML !== html) $('#say').innerHTML = html;
   }
   function go(text, enabled = true, cls = '') {
     const button = $('#go');
@@ -380,47 +391,64 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     });
     const truth = answers();
     current = {
-      result, guesses:g(), truth, say, done:finish,
-      on(i) { highlight(i); if (!scene) look(); },
+      result, items:items(), op, guesses:g(), truth, say, done:finish,
+      on(i) { highlight(i); say(items()[i].name); if (!scene) look(); },
       set: (i, n) => fix(i, n, n === truth[i]),
+      land(i) {
+        const it = items()[i];
+        fix(i, truth[i], true);
+        say((sameUnit(it) ? '' : it.name + ' · ') + fmt(truth[i]) + (it.lab ? ' ' + it.lab : ''), difference(g()[i], truth[i]));
+      },
+      close() {
+        tiles.forEach(tile => tile.classList.remove('on'));
+        $('#sum').className = 'whole';
+        say(tr('The sum fits'));
+      },
     };
-    if (instant || !options.motion) {
+    // In een race loopt de klok door, dus daar staan de antwoorden er meteen.
+    current.fresh = !instant && !timed && options.motion;
+    if (!current.fresh) {
       scene?.skip(current);
       finish();
     } else if (scene) scene.reveal(current);
-    else if (timed) finish();
     else {
       let i = 0;
       const step = () => {
         if (phase !== 'reveal') return;
         if (i === count) return finish();
         current.on(i);
-        current.set(i, truth[i]);
-        say(items()[i].name + ' · ' + fmt(truth[i]) + ' ' + items()[i].lab);
+        current.land(i);
         i++;
-        auto = setTimeout(step, 850);
+        auto = setTimeout(step, 1500);
       };
       auto = setTimeout(step, 450);
     }
   }
   function facts(i) {
-    highlight(i);
-    tiles.forEach((tile, k) => tile.setAttribute('aria-pressed', k === i));
+    // Nog niets gekozen: alle drie even groot in beeld. Nog eens tikken zet dat terug.
+    const all = i < 0 || Boolean(scene?.together) && tiles[i].getAttribute('aria-pressed') === 'true';
+    highlight(Math.max(0, i));
+    tiles.forEach((tile, k) => {
+      // Op een telefoon past één uitleg tegelijk, dus daar is altijd te zien bij welk getal die hoort.
+      tile.classList.toggle('on', k === at && (!all || !matchMedia('(min-width:860px)').matches));
+      tile.setAttribute('aria-pressed', k === i && !all);
+    });
     if (!scene) look();
-    else scene.answer?.(items()[i]);
+    else scene.together?.(current, all ? -1 : i);
     const html = items().map((it, k) => {
+      const fact = it.src ? it.fact?.replace(/\s*\((Wikipedia|Guinness World Records|[\w-]+(\.[\w-]+)+)\)\s*$/, '') : it.fact; // de bron staat er al als link achter
       const value = fmt(it.truth);
       const what = it.is ? value + ' ' + it.is + '.' : it.fact && !it.lab ? it.q
-        : (sameUnit(it) ? '' : it.name + ' · ') + value + (it.lab ? ' ' + it.lab : '');
+        : (sameUnit(it) ? '' : it.name + ' · ') + value + (it.lab ? ' ' + it.lab : '') + '.';
       const source = it.src ? ` <a href="${esc(it.src)}" target="_blank" rel="noopener noreferrer">${tr('Source')}</a>` : '';
-      if (!it.is && it.lab && it.fact) {
-        return `<span class="f detail${k === i ? ' on' : ''}"><strong class="fact-question">${esc(it.q)}</strong>
-          <strong class="fact-value">${esc(value + ' ' + it.lab)}</strong> ${esc(it.fact)}${source}</span>`;
+      // Bij een verborgen verband heten de vragen A, B en C; daar hoort de hele vraag erbij.
+      if (connection && it.lab && it.fact) {
+        return `<span class="f${k === at ? ' on' : ''}"><strong>${esc(it.q)} ${esc(value + ' ' + it.lab)}.</strong> ${esc(fact)}${source}</span>`;
       }
-      return `<span class="f${k === i ? ' on' : ''}"><strong>${esc(what)}</strong> ${esc(it.fact || it.q)}${source}</span>`;
+      return `<span class="f${k === at ? ' on' : ''}"><strong>${esc(what)}</strong> ${esc(fact || it.q)}${source}</span>`;
     });
     $('#ask p').innerHTML = html.join('');
-    $('#ask p').scrollTop = 0;
+    $('#ask p').scrollTop = all ? 0 : $('#ask .f.on').offsetTop - $('#ask p').offsetTop;
   }
   function finish() {
     if (phase !== 'reveal') return;
@@ -428,15 +456,20 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     updatePhase('done');
     const { result, truth, guesses } = current;
     const verdict = connection ? result.found ? t('Verband gevonden', 'Connection found') : t('Ander verband', 'Different connection') : '';
+    const praise = result.score === 100 ? t('Perfect', 'Perfect') : result.score >= 90 ? t('Bijna perfect', 'Nearly perfect')
+      : result.score >= 80 ? t('Heel dichtbij', 'Very close') : result.score >= 60 ? t('Goed geschat', 'Good guess')
+        : result.score >= 40 ? t('Niet gek', 'Not bad') : t('Dat was een lastige', 'That was a tough one');
     const summary = tr('# out of 100', result.score);
-    $('#say').innerHTML = `<b aria-label="${summary}">${result.score}<small> / 100</small></b>${verdict ? '<span>' + verdict + '</span>' : ''}`;
+    $('#say').innerHTML = `<b aria-label="${summary}"><i>${result.score}</i><small> / 100</small></b><span>${verdict || praise}</span>`;
+    if (current.fresh) countUp($('#say i'), result.score);
+    body.classList.toggle('fresh', Boolean(current.fresh));
     if (daily) showDailyProgress();
     tiles.forEach((tile, i) => {
       fix(i, truth[i]);
       tile.insertAdjacentHTML('afterbegin', `<b class="answer-name">${esc(items()[i].name)}</b>`);
       tile.querySelector('.lab').textContent = tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
-      const error = daily ? difference(guesses[i], truth[i]) : '';
-      if (daily) {
+      const error = guesses[i] ? difference(guesses[i], truth[i]) : '';
+      if (error) {
         const detail = document.createElement('span');
         detail.className = 'difference' + (guesses[i] === truth[i] ? ' exact' : '');
         detail.textContent = error;
@@ -452,7 +485,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     cp.innerHTML = icon('copy') + '<span>' + tr('Copy result') + '</span>';
     cp.setAttribute('aria-label', tr('Copy result'));
     cp.onclick = () => copy(cp, `Netto · ${label} · ${summary}\n${squares(guesses, truth)}${verdict ? '\n' + verdict : ''}`);
-    facts(0);
+    facts(-1);
     go(timed ? timed.action : controls(mode, key, list, puzzle).text);
     if (timed) timed.after(result);
   }
@@ -476,6 +509,9 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   });
   if (!puzzle.hasWorld || !options.worlds) return;
   const canvas = $('#c'), view = $('#view');
+  view.onclick = e => {
+    if (phase === 'done' && scene?.partAt) facts(scene.partAt(e.clientX));
+  };
   view.classList.add('loading');
   const fallback = () => {
     if (!canvas.isConnected) return;
@@ -495,8 +531,10 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     $('#labels').hidden = false;
     body.classList.toggle('story', Boolean(puzzle.finale));
     if (phase === 'done') {
-      if (scene.answer) scene.answer(items()[at]);
-      else scene.skip(current);
+      scene.skip(current);
+      // Op de telefoon of laptop kan er al een getal gekozen zijn voordat het beeld klaar was.
+      const chosen = tiles.findIndex(tile => tile.getAttribute('aria-pressed') === 'true');
+      if (chosen >= 0) scene.together?.(current, chosen);
     }
     else look();
     requestAnimationFrame(() => { if (canvas.isConnected && scene) $('#picture').hidden = true; });

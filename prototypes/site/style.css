@@ -41,7 +41,7 @@ input.num::placeholder{color:inherit;opacity:.65}.on input.num{box-shadow:inset 
 /* kiezen welk antwoord je wilt zien */
 [data-phase=choose] .tile:not(.no){box-shadow:0 0 0 4px var(--hot);animation:kies 1.3s ease-in-out infinite}[data-phase=choose] .tile[data-i="1"]{animation-delay:.12s}[data-phase=choose] .tile[data-i="2"]{animation-delay:.24s}@keyframes kies{50%{transform:translateY(-5px)}}[data-phase=choose] .tile.no{opacity:.45;cursor:default}[data-phase=choose] input{pointer-events:none}.tile.lock.on{box-shadow:0 0 0 4px #fff}
 :is([data-world=pups],[data-world=flight]) .tile.lock.on{box-shadow:0 0 0 4px var(--ink)}
-.num.new{animation:pop .35s}@keyframes pop{from{transform:scale(1.35)}}
+.num.new{animation:pop .45s}@keyframes pop{from{transform:scale(1.35)}}
 /* klopt de som? de tekens tussen de vakken worden groen of rood, en = wordt een doorgestreepte = */
 :is(.fit,.bad) .op{margin:14px -5px 0;height:38px;color:#fff;box-shadow:0 -2px #fff,0 2px #fff}.fit .op{background:#0a7a55}.bad .op{background:#d3202a}.bad .op.eq{font-size:0}.bad .op.eq::after{content:'≠';font-size:26px;line-height:1;transform:translateY(-.13em)}
 

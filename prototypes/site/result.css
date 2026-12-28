@@ -89,13 +89,9 @@
   [data-phase=done] output.num { font-size:min(44px,var(--s)) }
   [data-phase=done] .answer-name, [data-phase=done] .lab, .difference { font-size:15px }
   [data-phase=done] #ask p { max-height:100%; min-height:0; align-self:start; font-size:16px; line-height:1.46 }
-  [data-phase=done].story .f { display:block; padding:2px 6px 2px 15px; border-left:2px solid #ffffff20 }
-  [data-phase=done].story .f + .f { margin-top:15px }
-  [data-phase=done].story .f.on { border-color:var(--hot) }
-  [data-phase=done]:not(.story) .f strong { display:block; margin-bottom:5px; font-size:19px; line-height:1.2 }
-  [data-phase=done] #ask .detail { padding:2px 6px 2px 15px; border-left:2px solid var(--yellow) }
-  [data-phase=done] #ask .detail .fact-value { display:inline; font-size:inherit; margin-right:4px; color:var(--yellow) }
-  [data-phase=done] #ask .detail .fact-value::after { content:"." }
+  [data-phase=done] .f { display:block; padding:2px 6px 2px 15px; border-left:2px solid #ffffff20 }
+  [data-phase=done] .f + .f { margin-top:15px }
+  [data-phase=done]:has(.tile.on) .f.on { border-color:var(--hot) }
   #daily-next { font-size:16px }
   [data-phase=done] #foot button { font-size:17px; min-height:52px }
 }
@@ -115,7 +111,6 @@
 @media(max-width:859px) {
   [data-phase=done] #board { padding-inline:max(16px,calc((100vw - 460px)/2)) }
   [data-phase=done] #ask strong { display:block; margin-bottom:5px }
-  [data-phase=done] #ask .fact-question { display:none }
   [data-phase=done] #sum .row { min-height:32px; display:grid; place-items:center }
   [data-phase=done] #sum .lab { padding:0 }
   [data-phase=done][data-mode=chain] #sum .lab { font-size:11px }
@@ -145,3 +140,23 @@
   [data-phase=done] .answer-name, [data-phase=done] .lab, .difference { font-size:11.5px }
   [data-phase=done] #sum { gap:5px; grid-template-columns:repeat(2,minmax(0,1fr) 16px) minmax(0,1fr) }
 }
+
+/* Tijdens het onthullen: onder het antwoord hoeveel je ernaast zat. */
+[data-phase=reveal] #say small { display:block; font-size:.78em; font-weight:600; color:var(--soft); animation:rise .35s both }
+[data-phase=reveal] .whole .tile { animation:beat .5s both }
+[data-phase=reveal] .whole .tile:nth-of-type(2) { animation-delay:.1s }
+[data-phase=reveal] .whole .tile:nth-of-type(3) { animation-delay:.2s }
+[data-phase=done] #say i { font-style:normal }
+.fresh[data-phase=done] :is(.f, .difference, #daily-next) { animation:rise .45s both }
+.fresh[data-phase=done] .f:nth-child(2) { animation-delay:.12s }
+.fresh[data-phase=done] .f:nth-child(3) { animation-delay:.24s }
+@keyframes rise { from { opacity:0; transform:translateY(8px) } }
+@keyframes beat { 45% { transform:scale(1.07) } }
+
+/* De som in beeld: de tekens staan op de grens tussen twee dingen. */
+#signs b {
+  position:absolute; left:0; top:0; width:52px; height:52px; border-radius:50%; display:grid; place-items:center;
+  background:#fff; color:var(--ink); font:700 32px/1 var(--text); box-shadow:0 3px 14px #0005; pointer-events:none;
+}
+[data-phase=done] #view { cursor:pointer }
+@media (max-width:859px) { #signs b { width:34px; height:34px; font-size:22px } }

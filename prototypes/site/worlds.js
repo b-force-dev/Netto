@@ -107,7 +107,9 @@ export class Stage {
     const d = dt * this.speed; this.now += d; this.time.value = this.now;
     const due = this.timers.filter(t => t[0] <= this.now);
     if (due.length) { this.timers = this.timers.filter(t => t[0] > this.now); due.forEach(t => t[1]()); }
-    const w = this.world; if (!w) return; w.high = this.rect.h > this.rect.w * .95;
+    const w = this.world; if (!w) return;
+    if (w.draw) return w.draw(this, d); // meerdere beelden naast elkaar
+    w.high = this.rect.h > this.rect.w * .95;
     w.update(this.now, d, this.cam);
     const v = w.view(), g = this.rect, H = this.H, tan = Math.tan(this.cam.fov * Math.PI / 360);
     const goal = { look: v.look, dir: v.dir, d: v.d ? v.d : v.fitH ? Math.max(v.fitH / (2 * tan * g.h / H), v.fitW / (2 * tan * g.w / H)) : v.R / (tan * Math.min(g.w, g.h * (v.tall || 1)) / H), cx: g.x + g.w / 2, cy: g.y + g.h / 2 };
