@@ -29,20 +29,25 @@ function chair(g, { group,box,rod,disc,curve }) {
 }
 
 function balloons(root,kit) {
-  const {group,batch,gloss,clouds}=kit;
+  const {group,batch,gloss,clouds,solid}=kit;
   const air = group(root), bunch = group(air,0,1.87,-.08);
-  chair(air,kit);
+  const seat=group(air);
+  chair(seat,kit);
+  solid(seat);
   const palette=['#ff5147','#ffbd27','#36d6dc','#f9f0d7','#ff725a','#5975ff','#b586ff'];
-  const geo=new THREE.SphereGeometry(1,20,16);
-  const p=geo.attributes.position;
-  for(let i=0;i<p.count;i++){
-    const w=1+.14*p.getY(i);
-    p.setX(i,p.getX(i)*w);
-    p.setZ(i,p.getZ(i)*w);
+  function balloonGeo(segments) {
+    const geo=new THREE.SphereGeometry(1,segments,segments-2);
+    const p=geo.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const w=1+.14*p.getY(i);
+      p.setX(i,p.getX(i)*w);
+      p.setZ(i,p.getZ(i)*w);
+    }
+    geo.computeVertexNormals();
+    return geo;
   }
-  geo.computeVertexNormals();
-  const cap=500;
-  const orbs=batch(bunch,geo,gloss('#ffffff',47),cap);
+  const cap=500,large=balloonGeo(18),small=balloonGeo(9);
+  const orbs=batch(bunch,large,gloss('#ffffff',47),cap);
   const knots=batch(bunch,new THREE.ConeGeometry(.1,.18,7), '#ffffff',cap);
   const lines=batch(air,new THREE.CylinderGeometry(1,1,1,4),'#f6eadf',96);
   const drift=clouds(root,'#b3d4ff',[[-3.4,.14,-2,.87],[3.7,1.14,-2.4,.6],[2.5,-2.43,-1.9,.94],[-3.9,2.4,-3,.4]]);
@@ -50,6 +55,7 @@ function balloons(root,kit) {
   function set(n) {
     const count=Math.min(cap,n||9);
     const scale=1.28/Math.pow(count+.9,.395);
+    orbs.mesh.geometry=count>80 ? small : large;
     const points=[];
     orbs.update(count,(o,i)=>{
       const h=1-2*(i+.5)/count;
@@ -78,6 +84,7 @@ function balloons(root,kit) {
   }
   return {
     set,dir:[3.35,1.9,9],look:[0,.28,0],height:7.45,width:6.25,halo:'#9eeaff',
+    marker:V(0,-3.22,.81),numberFrom:cap+1,
     update(t){
       drift(t);
       air.position.y=Math.sin(t*1.35)*.13;
@@ -89,7 +96,7 @@ function balloons(root,kit) {
 
 // Dwarsdoorsnede met twee krijtkusten, een varend schip en een trein onder de zee.
 function tunnel(root,kit) {
-  const {group,box,ball,rod,plate,disc,clouds}=kit;
+  const {group,box,ball,rod,plate,disc,clouds,solid}=kit;
   const cut = group(root), track=group(cut), banks=[], waves=[];
   const basalt='#394865', rock='#edc89b', white='#f9f4e4', water='#26bfe9';
   box(track,basalt,0,-1.34,0,1,.43,2.38,.05);
@@ -99,6 +106,7 @@ function tunnel(root,kit) {
   box(track,water,0,.678,0,1,.08,2.35,.032);
   for(const z of [.35,.96])box(track,'#b4d3e2',0,-1.08,z,1,.06,.062);
   for(let i=0;i<32;i++)box(track,basalt,(i-15.5)/32,-1.138,.65,.012,.06,.97);
+  solid(track);
   for(let i=0;i<10;i++){
     const wave=box(track,'#bcf7ff',(rnd(i)-.5)*.81,.73,(rnd(i+165)-.5)*1.95,.04+.075*rnd(i+92),.02,.04);
     waves.push(wave);
@@ -119,6 +127,7 @@ function tunnel(root,kit) {
     arch.position.z=1.14;
     box(coast,basalt,sign*.59,-.84,.93,.22,.93,.29);
     for(let i=0;i<2;i++)ball(coast,'#ffd66b',i?-.59:.59,-.33,1.27,.05);
+    solid(coast);
   }
   const boat=group(root,-.3,.76,-.07);
   plate(boat,'#ef4e38',[[-.97,.29],[-.78,0],[.73,0],[1,.29]],.51,.035);
@@ -129,6 +138,7 @@ function tunnel(root,kit) {
   box(boat,'#ed4e38',-.64,.81,.19,.19,.34,.28,.026);
   rod(boat,white,[.34,.59,.14],[.34,1.32,.14],.022);
   rod(boat,white,[.11,1.11,.14],[.52,1.11,.14],.022);
+  solid(boat);
   const train=group(root,0,-.83,.66);
   for(let part=0;part<2;part++){
     const car=group(train,(part-.5)*.94,0,0);
@@ -138,10 +148,11 @@ function tunnel(root,kit) {
     for(let j=0;j<4;j++)box(car,white,(j-1.5)*.18,.056,.215,.03,.13,.025);
     for(const x of [-.29,.29])disc(car,'#101d35',x,-.185,.14,.075,.08).rotation.x=Math.PI/2;
   }
+  solid(train);
   const drift=clouds(root,'#8dc1ec',[[-2.8,2.28,-2,.75],[2.5,2.49,-1.5,.57]]);
   let length=0;
   return {
-    dir:[2.5,3.8,10],width:9.55,height:7.3,look:[0,.27,0],marker:V(0,-2.44,1),halo:'#66dfff',
+    dir:[2.5,3.8,10],width:10.15,height:7.3,look:[0,.27,0],marker:V(0,-2.86,1),halo:'#66dfff',
     set(n){
       length=n ? 2.6+3.75*compact(n,35) : 4.65;
       track.scale.x=length;
@@ -193,7 +204,7 @@ function peak(parent,{mesh},x,y,z,r,h,seed) {
 }
 
 function mountain(root,kit) {
-  const {group,disc,rod,plate,ball,clouds}=kit;
+  const {group,disc,rod,plate,ball,clouds,solid}=kit;
   const hill=group(root);
   disc(hill,'#3b5f98',0,-2.14,0,2.38,.54,3.04,18);
   disc(hill,'#d7eaff',0,-1.84,0,3.05,.17,3.01,18);
@@ -201,14 +212,16 @@ function mountain(root,kit) {
   peak(hill,kit,-1.84,-1.77,-.3,1.42,2.76,7);
   peak(hill,kit,1.66,-1.77,-.65,1.52,2.57,5);
   peak(hill,kit,1,-1.77,1.11,1.31,1.35,22);
+  const forest=group(hill);
   for(let i=0;i<23;i++){
     const a=.19+rnd(i+312)*2.92, d=2.18+.59*rnd(i+.12);
-    const tree=group(hill,Math.cos(a)*d,-1.78,Math.sin(a)*d);
+    const tree=group(forest,Math.cos(a)*d,-1.78,Math.sin(a)*d);
     tree.scale.setScalar(.66+.72*rnd(i+140));
     disc(tree,'#166978',0,.23,0,.175,.42,0,7);
     disc(tree,'#389eaa',0,.4,0,.145,.36,0,7);
     disc(tree,'#ddf8ff',0,.52,0,.08,.19,0,7);
   }
+  solid(forest);
   const flag=group(hill,.012,2.27,-.26);
   rod(flag,'#384767',[0,0,0],[0,1.03,0],.033);
   ball(flag,'#ffd12a',0,1.035,0,.058);

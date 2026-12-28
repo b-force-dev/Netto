@@ -37,12 +37,13 @@ export function scenes(puzzle, canvas, setColour, subjects) {
         shown = n;
         revealed = real;
         model.set?.(n,real);
+        this.labels = model.marker && n >= (model.numberFrom || 1)
+          ? [{ p:model.marker, t:fmt(n) + (item.lab ? ' ' + item.lab : ''), c:'pill' }]
+          : [];
       },
       update(now,dt) {
         const still = calm();
         model.update?.(still ? 0 : now, still ? 0 : dt);
-        if (!model.marker || !shown) return;
-        this.labels = [{ p:model.marker, t:fmt(shown) + (item.lab ? ' ' + item.lab : ''), c:'pill' }];
       },
     };
   }
@@ -54,7 +55,6 @@ export function scenes(puzzle, canvas, setColour, subjects) {
       stage.show(world);
     }
     world.set(n,real);
-    if (!n) world.labels = [];
   }
   function answer(item) { show(item,item.truth,true); }
   async function reveal({guesses,truth,on,say,set,done}) {

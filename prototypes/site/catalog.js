@@ -16,6 +16,7 @@ function unpack(p) {
 }
 // Alleen de presentatie verschilt. Tekst, oplossingen en bron blijven die van de bibliotheek.
 const sets = {
+  2: { palettes:['nebula','sunset','teal'], load:() => import('./mini/culture.js') },
   3: { palettes:['altitude','lagoon','summit'], load:() => import('./mini/journey.js') },
 };
 export const library = bank.map(entry => {

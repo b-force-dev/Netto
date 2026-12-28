@@ -5,7 +5,7 @@ import { LAND } from './land.js';
 const col = h => new THREE.Color(h);
 
 // Voegt losse vormen samen tot een vorm, met kleur en "deel" (staart, kop) per punt.
-function merge(list) {
+export function merge(list) {
   const pos = [], nor = [], clr = [], part = [], idx = [];
   for (const [g, color, p = 0] of list) {
     const base = pos.length / 3, P = g.attributes.position, N = g.attributes.normal;

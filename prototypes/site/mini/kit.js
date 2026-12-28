@@ -1,6 +1,7 @@
 // Kleine 3D-modellen in meters van het eigen lokale assenstelsel, met de voorkant naar +z.
 import * as THREE from 'three';
 import { V } from '../worlds.js';
+import { merge } from '../models.js';
 
 export const tau = 2 * Math.PI;
 export const compact = (value, scale) => value / (value + scale);
@@ -47,7 +48,8 @@ export function tools() {
     return mesh(parent,geo,color,x,y,z);
   }
   function ball(parent,color,x,y,z,rx,ry=rx,rz=rx) {
-    const m = mesh(parent,geometry('sphere',()=>new THREE.SphereGeometry(1,24,16)),color,x,y,z);
+    const segments = Math.max(rx,ry,rz) < .22 ? 12 : 24;
+    const m = mesh(parent,geometry('sphere'+segments,()=>new THREE.SphereGeometry(1,segments,segments*2/3)),color,x,y,z);
     m.scale.set(rx,ry,rz);
     return m;
   }
@@ -75,6 +77,27 @@ export function tools() {
     const geo=new THREE.ExtrudeGeometry(shape,{depth:thick,bevelEnabled:edge>0,bevelSize:edge,bevelThickness:edge,bevelSegments:2});
     geo.translate(0,0,-thick/2);
     return mesh(parent,geo,color);
+  }
+
+  // Voeg vaste, matte onderdelen samen vóór de eerste render.
+  const matte = new THREE.MeshStandardMaterial({vertexColors:true,roughness:.74});
+  function solid(parent) {
+    const list = [];
+    function collect(node,frame) {
+      node.updateMatrix();
+      const local = new THREE.Matrix4().multiplyMatrices(frame,node.matrix);
+      if (node.isMesh) list.push([node.geometry.clone().applyMatrix4(local), node.material.color]);
+      for (const child of node.children) collect(child,local);
+    }
+    const origin = new THREE.Matrix4();
+    for (const child of parent.children) collect(child,origin);
+    parent.clear();
+    if (list.length) mesh(parent,merge(list),matte);
+    return parent;
+  }
+  function lathe(parent,color,profile,sides=48) {
+    const points = profile.map(([x,y])=>new THREE.Vector2(x,y));
+    return mesh(parent,new THREE.LatheGeometry(points,sides),color);
   }
 
   // Gelijke voorwerpen delen één tekenopdracht, ook als het er honderden zijn.
@@ -108,9 +131,10 @@ export function tools() {
       for(const [x,y,r] of [[-.66,-.05,.44],[-.18,.08,.67],[.42,.03,.48],[.75,-.09,.27]]) {
         ball(cloud,color,x,y,0,r,r*.75,r*.8);
       }
+      solid(cloud);
       return t=>{cloud.position.x=x+Math.sin(t*.25+i)*.26;};
     });
     return t=>life.forEach(fn=>fn(t));
   }
-  return { group,mesh,ball,box,disc,ring,rod,curve,plate,flat,gloss,batch,clouds };
+  return { group,mesh,ball,box,disc,ring,rod,curve,plate,flat,gloss,batch,clouds,solid,lathe };
 }
