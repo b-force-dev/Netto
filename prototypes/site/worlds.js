@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { puppyGeo, dogMaterial, makeTia, concordeGeo, boltGeo, glowTexture, makeEarth, makeHalo, makeStars, toon, cloudGeo, toyDogGeo } from './models.js';
+import { makeGlobe } from './globe.js';
 import { label } from './taal.js';
 import { frameDogs } from './framing.js';
 
@@ -136,7 +137,7 @@ export class EarthWorld {
   constructor(stage) {
     this.kind = 'rate'; this.scene = new THREE.Scene(); this.scene.background = C.set('#0c1156').clone(); this.shake = 0;
     lights(this.scene, '#b9c4ff', '#2a2f8a');
-    this.earth = makeEarth(R); this.earth.rotation.set(.18, -1.35, 0); this.scene.add(this.earth, makeHalo(R), this.stars = makeStars());
+    const globe = makeGlobe(R); globe.group.rotation.x = .18; this.earth = globe.turn; this.earth.rotation.y = -1.35; this.scene.add(globe.group, this.stars = makeStars());
     this.bolts = new THREE.InstancedMesh(boltGeo(), new THREE.MeshBasicMaterial({ vertexColors: true }), 3000);
     this.bolts.frustumCulled = false; this.bolts.count = 0; this.scene.add(this.bolts);
     this.ghosts = new THREE.InstancedMesh(boltGeo(), new THREE.MeshBasicMaterial({ color: '#4a5fe8' }), 1200); this.ghosts.frustumCulled = false; this.ghosts.count = 0; this.scene.add(this.ghosts); this.ghost = { n: 0 };
@@ -165,6 +166,8 @@ export class EarthWorld {
       let k = Math.floor(this.acc); this.acc -= k; this.total += k; k = Math.min(k, 260);
       for (let i = 0; i < k; i++) this.list.push(this.strike(this.dir(Math.random(), Math.random()), size, life, now - Math.random() * Math.min(dt, .03), clamp(7 / n ** .55, .05, 1)));
     }
+    // Zonder getal zie je af en toe één flits, zodat het onderwerp er al staat.
+    if (!n && !this.frozen && !calm() && !this.stuck.length && now > (this.hint || 0)) { this.hint = now + 1.7; this.list.push(this.strike(this.dir(Math.random() * .6, Math.random()), 1.25, .8, now)); }
     this.list = this.list.filter(b => now - b.born < b.life);
     let j = 0, gj = 0; const gg = []; for (let i = this.stuck.length; i < this.ghost.n; i++) gg.push({ dir: this.spot(i), size: this.gsize, tilt: (rnd(i * 3.3) - .5) * .7, ghost: 1 });
     for (const b of [...this.stuck, ...this.list, ...gg]) {

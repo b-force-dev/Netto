@@ -105,6 +105,8 @@ const returnToList = (mode,id) => href(mode,listOptions()) + (params.get('from')
 
 // Een echte maat, zoals km of seconden. 'In één nest' is dat niet; dan staat er gewoon de naam.
 const measure = /\/|^(cent|sec|min|uur|uren|hour|dag|day|we[e]?k|maand|month|jaar|year|m$|km|cm|mm|meter|metre|kilo|gram|kg|ton|liter|litre|graden|degree|°|euro|dollar|€|\$|%|procent|percent|mijl|mile)/i;
+// Eén los woord ('ogen', 'kittens') zegt wat je telt. 'gered' of 'ooit gebouwd' niet; dan staat de naam er.
+const unit = it => measure.test(it.lab) || (/^\S+$/.test(it.lab) && !/^(gered|rescued|saved|survived|built)$/i.test(it.lab)) ? it.lab : it.name;
 const sameUnit = item => item.name.toLowerCase() === item.lab.toLowerCase();
 
 function difference(guess, truth) {
@@ -237,7 +239,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
       (i ? `<div class="op ${i === count - 1 ? 'eq' : ''}">${sign(i)}</div>` : '') +
       `<section class="tile" data-i="${i}"><p id="q${i}" hidden>${esc(it.q)}</p>
         <div class="row"><input class="num" inputmode="numeric" autocomplete="off" placeholder="?" aria-labelledby="q${i}"></div>
-        <div class="lab"><i>${esc(it.name)}</i><span>${calm ? esc(measure.test(it.lab) ? it.lab : it.name) : sameUnit(it) ? '' : esc(it.lab)}</span></div></section>`).join('');
+        <div class="lab"><i>${esc(it.name)}</i><span>${calm ? esc(unit(it)) : sameUnit(it) ? '' : esc(it.lab)}</span></div></section>`).join('');
     tiles = [...document.querySelectorAll('.tile')];
     tiles.forEach((tile, i) => {
       const field = input(i);

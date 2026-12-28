@@ -1,7 +1,7 @@
 import { t } from './taal.js';
-import { dateKey } from './rules.js';
+import { dailyId, dateKey } from './rules.js';
 import { read, settings, results } from './store.js';
-import { library } from './catalog.js';
+import { byNumber, library } from './catalog.js';
 import { href, icon, names, dateText, setupPage } from './ui.js';
 import { badge } from './badges.js';
 
@@ -11,6 +11,7 @@ export function home() {
   const result = read('result.daily.' + today);
   const started = read('draft.daily.' + today);
   const cta = result ? t('Bekijk je score', 'View your score') : started ? t('Speel verder', 'Continue') : t('Speel de Daily', 'Play today’s Daily');
+  const sign = byNumber(library, dailyId(today))?.op || '+';
   const played = results('library').length;
   const games = [
     ['library', played ? played + '/' + library.length + t(' gespeeld',' played') : t('Drie niveaus', 'Three levels')],
@@ -29,9 +30,8 @@ export function home() {
         </a>
       </div>
       <div class="space" aria-hidden="true">
-        <div class="twinkles">${Array.from({ length: 6 }, () => '<i></i>').join('')}</div>
         <canvas id="planet"></canvas>
-        <div class="flat-globe">${icon('globe')}<b>+</b><b>×</b><b>=</b></div>
+        <div class="hero-sum"><b>?</b><i>${sign}</i><b>?</b><i>=</i><b>?</b></div>
       </div>
     </section>
     <section class="modes" aria-labelledby="more">

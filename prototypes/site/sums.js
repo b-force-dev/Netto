@@ -1,6 +1,7 @@
 // De reparatie en de finale. Alles wat hier staat hangt aan het rekenteken, niet aan een puzzel.
 import * as THREE from 'three';
 import { puppyGeo, toyDogGeo, dogMaterial, concordeGeo, boltGeo, cloudGeo, makeEarth, makeHalo, makeStars, toon } from './models.js';
+import { makeGlobe } from './globe.js';
 import { Glows, V, clamp, ease, back, rnd, lights, calm, COATS } from './worlds.js';
 
 const UP = V(0, 1, 0), O = new THREE.Object3D(), M = new THREE.Matrix4(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -67,7 +68,7 @@ const R = 3, CAPF = 400;
 export class FetchFinale {
   constructor(stage, { total, first, second }) {
     const s = this.scene = new THREE.Scene(); s.background = new THREE.Color('#0c1156'); this.shake = 0; const time = stage.time;
-    lights(s, '#c6cfff', '#3a3f9c', 2.5); this.earth = makeEarth(R); this.earth.rotation.set(.3, -.35, 0); s.add(this.earth, makeHalo(R), makeStars());
+    lights(s, '#c6cfff', '#3a3f9c', 2.5); this.globe = makeGlobe(R); this.globe.group.rotation.x = .3; this.earth = this.globe.turn; this.earth.rotation.y = -.35; s.add(this.globe.group, makeStars());
     const big = k => { const t = THINGS[k], i = new THREE.InstancedMesh(t.geo(), t.mat(time), CAPF); i.frustumCulled = false; i.count = 0; for (let j = 0; j < CAPF; j++) i.setColorAt(j, C.set(t.tint(j))); s.add(i); return i; };
     this.bolts = big(total); this.pups = big(first); this.jets = big(second); this.glow = new Glows(s, 200);
     this.trail = new THREE.InstancedMesh(new THREE.CylinderGeometry(.035, .005, 2.6, 6).rotateX(Math.PI / 2).translate(0, -.05, -3.1), new THREE.MeshBasicMaterial({ color: '#dfe6ff', transparent: true, opacity: .55 }), CAPF); this.trail.frustumCulled = false; s.add(this.trail);
