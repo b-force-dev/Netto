@@ -214,65 +214,10 @@ input.num::placeholder{color:inherit;opacity:.65}.on input.num{box-shadow:inset 
   #end-match { width:38px }
 }
 
-/* Dezelfde drie invoervelden komen kort onder elkaar te staan. Typen blijft mogelijk. */
-.overview #board { display:flex; flex-direction:column; gap:15px; padding-top:10px }
-.overview #ask, .overview #connect, .overview .op, .overview .lab { display:none }
-.overview #sum { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-block:auto; width:100% }
-.overview #sum .tile {
-  display:flex; flex-direction:row; gap:14px; align-items:center; justify-content:space-between;
-  background:var(--key); color:var(--fg); border-radius:15px; padding:13px;
-  min-height:74px; text-align:left; box-shadow:none;
-}
-.overview .recap-question {
-  font-size:16px; font-weight:600; line-height:1.28; text-wrap:pretty; overflow-wrap:anywhere; hyphens:auto;
-}
-.overview .row {
-  flex:none; width:70px; padding:0; border-radius:10px; background:white; color:var(--ink);
-  overflow:hidden;
-}
-.overview .tile.on .row { background:var(--hot); color:var(--hotink) }
-.overview .row input.num { font:700 29px/44px var(--text); height:44px; letter-spacing:-.04em; box-shadow:none }
-.overview .row input.num:focus-visible { box-shadow:inset 0 0 0 2px var(--ink) }
-.overview .row input.num[data-len="4"] { font-size:23px }
-.overview .row input.num[data-len="5"] { font-size:18px }
-.overview #go { position:relative; overflow:hidden; box-shadow:inset 0 0 0 1px var(--key); background:var(--key) }
-.overview #go::after {
-  content:""; position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--hot);
-  transform-origin:left; animation:recap-time 3.2s linear both;
-}
-@keyframes recap-time { to { transform:scaleX(0) } }
-@media(min-width:860px) {
-  .overview #board { padding-top:72px }
-  .overview #sum { gap:13px }
-  .overview #sum .tile { min-height:100px; padding:16px; gap:14px }
-  .overview .row { width:82px }
-  .overview .row input.num { height:60px; font-size:34px }
-  .overview .row input.num[data-len="5"] { font-size:23px }
-  .overview .recap-question { font-size:19px; line-height:1.25 }
-}
-@media(min-width:860px) and (max-height:635px) {
-  .overview #board { padding-top:64px; gap:10px }
-  .overview #sum { gap:15px }
-  .overview #sum .tile { padding:14px 16px; min-height:94px }
-  .overview .recap-question { font-size:18px }
-}
-@media(max-width:859px) and (max-height:700px) {
-  .overview #board { padding-top:8px; gap:14px }
-  .overview #sum .tile { padding:13px; gap:12px; min-height:70px }
-  .overview .recap-question { font-size:15px }
-}
-@media(max-width:859px) and (max-height:490px) {
-  .overview #board { gap:6px }
-  .overview #sum { gap:5px }
-  .overview #sum .tile { min-height:44px; padding:6px 9px }
-  .overview .recap-question { font-size:14px; line-height:1.15 }
-  .overview .row input.num { height:37px; font-size:24px }
-}
-@media(max-width:859px) {
-  .overview[data-keyboard] #sum { gap:5px }
-  .overview[data-keyboard] #sum .tile { min-height:42px; padding:6px 9px }
-  .overview[data-keyboard] .recap-question { font-size:14px; line-height:1.15 }
-  .overview[data-keyboard] .row input.num { height:36px }
-}
-@media(prefers-reduced-motion:reduce) { .overview #go::after { display:none } }
-[data-motion=off] .overview #go::after { display:none }
+/* Eén klein woord per vakje. De vraag van het actieve getal staat er al groot boven. */
+.lab i { font-style:normal }
+.calm[data-phase=play] .lab { min-height:15px }
+.calm[data-phase=play] .lab :is(i,span) { display:none }
+.calm[data-phase=play] .tile.on .lab span { display:block }
+.calm[data-phase=play] .tile:not(.on):has(input:not(:placeholder-shown)) .lab i { display:block }
+@media(min-width:860px) { .calm[data-phase=play] .lab { min-height:17px } }
