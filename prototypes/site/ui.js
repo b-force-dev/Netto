@@ -1,5 +1,5 @@
 import { NL, LOCALE, t } from './taal.js';
-import { asDate, dateKey } from './rules.js';
+import { asDate, dateKey, secondsToMidnight } from './rules.js';
 import { dailyStreak } from './store.js';
 
 export const $ = selector => document.querySelector(selector);
@@ -17,6 +17,19 @@ export function href(page = '', args = {}) {
 export const dateText = (key = dateKey(), options = { day: 'numeric', month: 'long' }) =>
   asDate(key).toLocaleDateString(LOCALE, options);
 export const clock = seconds => [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
+
+export function nextDaily(timer, onNewDay) {
+  const today = dateKey();
+  function update() {
+    if (!timer.isConnected) return;
+    const now = new Date();
+    if (dateKey(now) !== today) return onNewDay();
+    const seconds = secondsToMidnight(now);
+    timer.textContent = String(Math.floor(seconds / 3600)).padStart(2, '0') + ':' + clock(seconds % 3600);
+    setTimeout(update, 1000 - now.getMilliseconds());
+  }
+  update();
+}
 export const names = {
   library: t('Puzzels', 'Puzzles'), daily: 'Daily', connection: t('Zoek het verband', 'Find the connection'),
   chain: t('Kettingen', 'Chains'), race: t('Puzzelrace', 'Puzzle Race'), live: t('Live rondes', 'Live Rounds'),

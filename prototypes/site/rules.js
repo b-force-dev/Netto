@@ -55,6 +55,10 @@ export function dateKey(d = new Date()) {
 export const asDate = key => new Date(key + 'T12:00:00');
 export const isDate = key => /^\d{4}-\d{2}-\d{2}$/.test(key) && dateKey(asDate(key)) === key;
 export const dayIndex = key => Date.parse(key + 'T00:00:00Z') / 86400000;
+export function secondsToMidnight(now = new Date()) {
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return Math.ceil((next - now) / 1000);
+}
 export function shiftDay(key, n) {
   const d = asDate(key);
   d.setDate(d.getDate() + n);

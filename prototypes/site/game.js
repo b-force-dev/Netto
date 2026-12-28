@@ -1,7 +1,7 @@
-import { $, href, icon, names, dateText, esc, copy, navigation, params } from './ui.js';
+import { $, href, icon, names, dateText, esc, copy, navigation, params, nextDaily } from './ui.js';
 import { t, fmt, tr } from './taal.js';
-import { fits, target, score, limit, valid, squares, shuffled, ops } from './rules.js';
-import { read, record, results, write, settings } from './store.js';
+import { fits, target, score, limit, valid, squares, shuffled, ops, dateKey } from './rules.js';
+import { read, record, results, write, settings, dailyStreak } from './store.js';
 import { drawing } from './art.js';
 
 const artColours = ['nebula', 'teal', 'indigo', 'marine', 'orchid', 'sunset'];
@@ -93,6 +93,24 @@ function controls(mode, key, list, puzzle) {
   if (mode === 'daily') return { text: t('Mijn Daily’s', 'My Dailies'), url:href('calendar', { month:key.slice(0,7) }) };
   if (!next) return { text:names[mode], url:href(mode) };
   return { text:mode === 'chain' ? t('Volgende ketting', 'Next chain') : tr('Next puzzle'), url:gameLink(mode, next.id) };
+}
+
+function difference(guess, truth) {
+  const delta = guess - truth;
+  if (!delta) return t('Precies goed', 'Exact');
+  return fmt(Math.abs(delta)) + (delta < 0 ? t(' te laag', ' too low') : t(' te hoog', ' too high'));
+}
+
+function showDailyProgress() {
+  const days = dailyStreak().current;
+  const streak = t(days === 1 ? '1 dag op rij' : days + ' dagen op rij', days + '-day streak');
+  $('#say').insertAdjacentHTML('beforeend', `<span class="result-streak">${icon('flame')}${streak}</span>`);
+  $('#foot').insertAdjacentHTML('beforebegin', `<p id="daily-next">
+    ${icon('clock')}${t('Volgende Daily over', 'Next Daily in')} <span role="timer" id="countdown"></span>
+  </p>`);
+  nextDaily($('#countdown'), () => {
+    $('#daily-next').innerHTML = `<a href="${gameLink('daily', dateKey())}">${t('Speel de nieuwe Daily', 'Play the new Daily')}${icon('arrow')}</a>`;
+  });
 }
 
 // Eén bord voor de Daily, puzzels, verborgen verbanden, kettingen en wedstrijden.
@@ -377,6 +395,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   }
   function facts(i) {
     highlight(i);
+    tiles.forEach((tile, k) => tile.setAttribute('aria-pressed', k === i));
     if (!scene) look();
     const html = items().map((it, k) => {
       const value = fmt(it.truth);
@@ -394,17 +413,28 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     const { result, truth, guesses } = current;
     const verdict = connection ? result.found ? t('Verband gevonden', 'Connection found') : t('Ander verband', 'Different connection') : '';
     const summary = tr('# out of 100', result.score);
-    $('#say').innerHTML = `<b>${summary}</b>${verdict ? '<span>' + verdict + '</span>' : ''}`;
+    $('#say').innerHTML = `<b aria-label="${summary}">${result.score}<small> / 100</small></b>${verdict ? '<span>' + verdict + '</span>' : ''}`;
+    if (daily) showDailyProgress();
     tiles.forEach((tile, i) => {
-      fix(i, truth[i], true);
+      fix(i, truth[i]);
+      tile.insertAdjacentHTML('afterbegin', `<b class="answer-name">${esc(items()[i].name)}</b>`);
+      tile.querySelector('.lab').textContent = tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
+      const error = daily ? difference(guesses[i], truth[i]) : '';
+      if (daily) {
+        const detail = document.createElement('span');
+        detail.className = 'difference' + (guesses[i] === truth[i] ? ' exact' : '');
+        detail.textContent = error;
+        tile.append(detail);
+      }
       tile.tabIndex = 0;
       tile.setAttribute('role','button');
-      tile.setAttribute('aria-label', items()[i].q + ' ' + fmt(truth[i]) + ', ' + tr('you: #', fmt(guesses[i])));
+      tile.setAttribute('aria-label', [items()[i].q, fmt(truth[i]), tr('you: #', fmt(guesses[i])), error].filter(Boolean).join(' · '));
     });
     document.querySelectorAll('#ask button').forEach(button => { button.hidden = true; });
     const cp = $('#copy');
     cp.hidden = Boolean(timed);
-    cp.textContent = tr('Copy result');
+    cp.innerHTML = icon('copy') + '<span>' + tr('Copy result') + '</span>';
+    cp.setAttribute('aria-label', tr('Copy result'));
     cp.onclick = () => copy(cp, `Netto · ${label} · ${summary}\n${squares(guesses, truth)}${verdict ? '\n' + verdict : ''}`);
     facts(0);
     go(timed ? timed.action : controls(mode, key, list, puzzle).text);

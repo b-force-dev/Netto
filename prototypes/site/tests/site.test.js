@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { dailyId, shiftDay, isDate, streak, target, fits, limit, score, squares, racePoint, heat } from '../rules.js';
+import { dailyId, shiftDay, isDate, streak, target, fits, limit, score, squares, racePoint, heat, secondsToMidnight } from '../rules.js';
 import { course, startMatch, addEntry, advance, themes } from '../course.js';
 import { PUZZLES } from '../puzzles.js';
 import library from '../bank/library.js';
@@ -97,6 +97,18 @@ test('De Daily roteert zonder herhaling en de kalender verwerkt maand- en jaargr
   assert.equal(isDate('2026-12-00'),false);
   assert.equal(shiftDay('2026-12-31',1),'2027-01-01');
   assert.equal(shiftDay('2024-03-01',-1),'2024-02-29');
+});
+
+test('De volgende Daily begint om lokale middernacht, ook bij de jaar- en zomerwisseling', () => {
+  assert.equal(secondsToMidnight(new Date(2026, 11, 31, 23, 59, 59, 950)), 1);
+  assert.equal(secondsToMidnight(new Date(2027, 0, 1, 0, 0, 0)), 86400);
+  for (const month of [2, 9]) {
+    const start = new Date(2026, month, month === 2 ? 29 : 25);
+    const midnight = new Date(start.getTime() + secondsToMidnight(start) * 1000);
+    assert.equal(midnight.getDate(), start.getDate() + 1);
+    assert.equal(midnight.getHours(), 0);
+    assert.equal(midnight.getMinutes(), 0);
+  }
 });
 
 test('De huidige reeks blijft tot lokale middernacht geldig, ook bij dubbelingen', () => {

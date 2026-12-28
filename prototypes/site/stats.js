@@ -1,4 +1,4 @@
-import { $, setupPage, title, action, href, names, icon, params, dateText, clock, copy } from './ui.js';
+import { $, setupPage, title, action, href, names, icon, params, dateText, clock, copy, nextDaily } from './ui.js';
 import { LOCALE, t, fmt } from './taal.js';
 import { dateKey, asDate, isDate, shiftDay, dailyId } from './rules.js';
 import { results, dailyStreak, dailyDays } from './store.js';
@@ -9,17 +9,6 @@ import { equationArt } from './library.js';
 function tiles(data) {
   return `<div class="numbers">${data.map(([label, value, glyph]) =>
     `<div><span>${glyph ? icon(glyph) : ''}${label}</span><b>${value}</b></div>`).join('')}</div>`;
-}
-function nextDaily(today) {
-  const update = () => {
-    if (dateKey() !== today) { location.reload(); return; }
-    const now = new Date();
-    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    const seconds = Math.ceil((next - now) / 1000);
-    $('#countdown').textContent = String(Math.floor(seconds / 3600)).padStart(2,'0') + ':' + clock(seconds % 3600);
-  };
-  update();
-  setInterval(update, 1000);
 }
 
 function calendar(page) {
@@ -88,7 +77,7 @@ function calendar(page) {
   $('#prev').onclick = () => move(-1);
   $('#next').onclick = () => move(1);
   render();
-  nextDaily(today);
+  nextDaily($('#countdown'), () => location.reload());
 }
 
 function statistics(page) {
