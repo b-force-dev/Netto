@@ -15,7 +15,7 @@ const rise=(x,z)=>{
   const y=-.27*Math.max(0,Math.abs(u)-.75)**1.42*(u<0?1.15:1)-w*(Math.sqrt(v*v+.3)-.548)+.5*Math.exp(-((x+2.45)**2+(z+.7)**2)*.8), rough=Math.min(1,Math.hypot(x,z)/2.4);
   return y+rough*((noise(x*.9+7,2,z*.9)-.5)*.75+(noise(x*2.6+3,5,z*2.6)-.5)*.3+(noise(x*7,1,z*7)-.5)*.07)+.035*Math.sin(x*3+z)*(1-rough);
 };
-function massif(w,h,cols,rows,height,tint) {
+export function massif(w,h,cols,rows,height,tint) {
   const g=new THREE.PlaneGeometry(w,h,cols,rows).rotateX(-Math.PI/2), p=g.attributes.position, clr=new Float32Array(p.count*3), c=new THREE.Color();
   for (let i=0;i<p.count;i++) p.setY(i,height(p.getX(i),p.getZ(i)));
   g.computeVertexNormals(); const n=g.attributes.normal;
@@ -23,9 +23,9 @@ function massif(w,h,cols,rows,height,tint) {
   g.setAttribute('color',new THREE.BufferAttribute(clr,3)); return g;
 }
 const summit=()=>massif(15,11,130,100,rise,()=>'#ffffff');
-const peak=seed=>massif(8,5,70,46,(x,z)=>{ const a=Math.atan2(x,z), r=Math.hypot(x*.62,z)*(1+.2*Math.sin(a*4+seed)+.1*Math.sin(a*9+seed*2)); return 2.9*Math.max(0,1-r/2.4)**1.15+(noise(x*2+seed,1,z*2)-.5)*.35; },()=>'#ffffff');
+export const peak=seed=>massif(8,5,70,46,(x,z)=>{ const a=Math.atan2(x,z), r=Math.hypot(x*.62,z)*(1+.2*Math.sin(a*4+seed)+.1*Math.sin(a*9+seed*2)); return 2.9*Math.max(0,1-r/2.4)**1.15+(noise(x*2+seed,1,z*2)-.5)*.35; },()=>'#ffffff');
 /* Sneeuw op de vlakke stukken en gelaagd gesteente waar het steil is, per beeldpunt berekend zodat de randen scherp blijven. */
-function alpine(steep) {
+export function alpine(steep) {
   const m=new THREE.MeshStandardMaterial({ roughness:.8 });
   m.onBeforeCompile=sh=>{
     sh.vertexShader='varying vec3 vAt,vUp;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position; vUp=normal;');
