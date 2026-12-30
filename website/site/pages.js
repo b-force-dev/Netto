@@ -1,10 +1,12 @@
-import { $, setupPage, title, action, href, names, icon } from './ui.js';
+import { $, setupPage, title, action, href, names, params } from './ui.js';
 import { t } from './taal.js';
 import { dateKey } from './rules.js';
 import { settings, configure, clearProgress, canSave } from './store.js';
 import { asset } from './address.js';
 
 function how(page) {
+  // Wie een uitdaging kreeg en eerst de uitleg leest, gaat daarna verder met diezelfde uitdaging.
+  const vs = params.get('vs');
   const steps = [
     t('Schat voor elke vraag een heel getal.', 'Estimate a whole number for each question.'),
     t('Pas je drie antwoorden aan tot de som klopt.', 'Adjust your three answers until the equation works.'),
@@ -21,7 +23,7 @@ function how(page) {
           <strong id="feedback" aria-live="polite"></strong>
           <button aria-label="${t('Eén meer','Add one')}">+</button></div>
       </section>
-      ${action(href('',{daily:dateKey()}),t('Speel de Daily','Play the Daily'),'play')}
+      ${action(vs ? href('', { vs }) : href('', { daily:dateKey() }), t('Speel de Daily','Play the Daily'), 'play')}
     </div>
     <div class="questions">
       <details><summary>${t('Hoe werkt mijn score?', 'How is my score calculated?')}</summary><p>
@@ -51,10 +53,11 @@ function preferences(page) {
   const switches = [
     ['motion',t('Animaties','Animations')],
     ['worlds',t('3D-werelden','3D worlds')],
+    ['calculator',t('Rekenmachine','Calculator'),t('Rekent uit met welk getal je som klopt.','Works out which number makes your sum fit.')],
   ];
   page.innerHTML = title(names.settings) + `
     <div class="preferences">
-      ${switches.map(([key,label]) => `<label class="setting">${label}
+      ${switches.map(([key,label,about]) => `<label class="setting"><span>${label}${about ? `<small>${about}</small>` : ''}</span>
         <input type="checkbox" role="switch" name="${key}" ${options[key] ? 'checked':''}></label>`).join('')}
     </div>
     <p role="status" id="saved"></p>

@@ -44,6 +44,7 @@ body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height
 #foot{grid-area:6/1/7/3;display:flex;gap:10px;min-width:0}
 #go,#copy{flex:1;min-width:0;min-height:58px;padding:8px 16px;border-radius:58px;font-weight:700;font-size:19px;line-height:1.12;transition:background-color .16s,color .16s,transform .16s}
 #go{background:var(--fg);color:var(--bg)}#go.soft,#copy{background:var(--key);color:var(--fg)}
+#go:has(.icon){display:flex;align-items:center;justify-content:center;gap:9px}#go .icon{width:22px;height:22px;flex:none}
 #go:disabled{background:none;color:var(--soft);cursor:default}
 #go:enabled:active{transform:scale(.985)}
 

@@ -35,12 +35,13 @@ function keys() {
 export const settings = () => ({
   motion: !matchMedia('(prefers-reduced-motion: reduce)').matches,
   worlds: true,
+  calculator: true,
   ...read('options', {}),
 });
 export const configure = change => write('options', { ...settings(), ...change });
 export function clearProgress() {
   // De plek op de ranglijst blijft. Daar kun je je naam zelf weghalen.
-  for (const k of keys()) if (!['options', 'player', 'name'].includes(k)) write(k, null);
+  for (const k of keys()) if (!['options', 'player', 'name', 'sent'].includes(k)) write(k, null);
 }
 export function record(mode, key, result) {
   const path = 'result.' + mode + '.' + key;

@@ -4,6 +4,7 @@ import { read, settings } from './store.js';
 import { byNumber, library, loadScenes } from './catalog.js';
 import { worldColours } from './puzzles.js';
 import { asset } from './address.js';
+import { resend } from './others.js';
 import { href, icon, names, dateText, params, setupPage } from './ui.js';
 
 // Het startscherm toont elke dag het mooiste beeld uit de Daily: per puzzel het nummer van de vraag.
@@ -36,8 +37,9 @@ export function home() {
         : t('Schat drie getallen die samen één som vormen.', 'Guess three numbers that make one sum.')}</p>
       <div class="start"><a class="play" href="${href('', { daily: day, vs: friend?.score })}">
         ${icon(result ? 'check' : 'play')}${cta}${result ? '<b>' + result.score + '/100</b>' : ''}</a>
-        <a class="how-link" href="${href('how')}">${names.how}</a></div>
+        <a class="how-link" href="${href('how', { vs:friend && params.get('vs') })}">${names.how}</a></div>
     </section>`;
+  resend();
   showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.
   const checkDate = () => { if (!document.hidden && dateKey() !== today) location.reload(); };

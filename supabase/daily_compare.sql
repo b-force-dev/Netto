@@ -10,14 +10,18 @@ create table if not exists netto_private.daily_results (
   puzzle smallint not null,
   g1 integer not null, g2 integer not null, g3 integer not null,
   score smallint not null check (score between 0 and 100),
+  -- Gespeeld op de dag zelf, volgens de klok van de speler. Ingehaalde dagen tellen niet voor de ranglijst.
+  on_time boolean not null,
   created_at timestamptz not null default now(),
   primary key (day, player)
 );
+create index if not exists daily_results_player on netto_private.daily_results (player, day);
+create index if not exists daily_results_created on netto_private.daily_results (created_at);
 alter table netto_private.daily_results enable row level security;
 revoke all on netto_private.daily_results from anon, authenticated;
 
 create or replace function public.netto_daily_compare(
-  p_day date, p_player uuid, p_puzzle integer, p_g1 integer, p_g2 integer, p_g3 integer, p_score integer
+  p_day date, p_player uuid, p_puzzle integer, p_g1 integer, p_g2 integer, p_g3 integer, p_score integer, p_offset integer
 ) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare mine smallint;
 begin
@@ -25,13 +29,20 @@ begin
   if p_day is null or p_player is null or p_day < date '2026-12-27' or p_day > (now() at time zone 'utc')::date + 1
     or p_puzzle not between 1 and 9999 or p_score not between 0 and 100
     or least(p_g1, p_g2, p_g3) < 1 or greatest(p_g1, p_g2, p_g3) > 999999999
-    or num_nulls(p_puzzle, p_g1, p_g2, p_g3, p_score) > 0 then
+    -- Minuten die de klok van de speler voorloopt op UTC.
+    or p_offset not between -720 and 840
+    or num_nulls(p_puzzle, p_g1, p_g2, p_g3, p_score, p_offset) > 0 then
     raise exception 'Invalid result.' using errcode = '22023';
   end if;
   -- Alleen de eerste uitslag telt.
-  insert into netto_private.daily_results(day, player, puzzle, g1, g2, g3, score)
-    values (p_day, p_player, p_puzzle, p_g1, p_g2, p_g3, p_score) on conflict do nothing;
+  insert into netto_private.daily_results(day, player, puzzle, g1, g2, g3, score, on_time)
+    select p_day, p_player, p_puzzle, p_g1, p_g2, p_g3, p_score,
+      (now() at time zone 'utc' + make_interval(mins => p_offset))::date = p_day
+    -- Rem tegen iemand die de lijst volstuurt met verzonnen spelers.
+    where (select count(*) from (select from netto_private.daily_results where created_at > now() - interval '1 hour' limit 5000) recent) < 5000
+    on conflict do nothing;
   select score into mine from netto_private.daily_results where day = p_day and player = p_player;
+  if mine is null then return null; end if;
   return (
     select jsonb_build_object(
       'players', count(*),
@@ -47,8 +58,8 @@ begin
         percentile_disc(.5) within group (order by g3)))
     from netto_private.daily_results where day = p_day and puzzle = p_puzzle);
 end $$;
-revoke all on function public.netto_daily_compare(date,uuid,integer,integer,integer,integer,integer) from public;
-grant execute on function public.netto_daily_compare(date,uuid,integer,integer,integer,integer,integer) to anon, authenticated;
+revoke all on function public.netto_daily_compare(date,uuid,integer,integer,integer,integer,integer,integer) from public;
+grant execute on function public.netto_daily_compare(date,uuid,integer,integer,integer,integer,integer,integer) to anon, authenticated;
 
 -- De ranglijst. Een naam weghalen: update netto_private.daily_names set hidden = true where name = '…';
 create table if not exists netto_private.daily_names (
@@ -89,12 +100,9 @@ end $$;
 create or replace function public.netto_leaderboard(p_day date, p_player uuid)
 returns jsonb language sql stable security definer set search_path = '' as $$
   with played as (
-    -- Alleen op de dag zelf gespeeld, waar ter wereld ook. Ingehaalde dagen tellen niet mee.
     select r.day, r.player, r.score, r.created_at, n.name
     from netto_private.daily_results r join netto_private.daily_names n using (player)
-    where not n.hidden and r.day between p_day - 400 and p_day
-      and r.created_at >= (r.day::timestamp at time zone 'utc') - interval '14 hours'
-      and r.created_at < (r.day::timestamp at time zone 'utc') + interval '36 hours'
+    where not n.hidden and r.on_time and r.day between p_day - 400 and p_day
   ), today as (
     select rank() over (order by score desc) as place, row_number() over (order by score desc, created_at, player) as line,
       name, score::integer as value, player = p_player as you

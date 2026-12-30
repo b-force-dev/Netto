@@ -131,11 +131,13 @@ function showOthers(data, mine) {
 }
 
 function countUp(el, goal) {
-  const start = performance.now();
+  const start = performance.now(), say = $('#say');
+  say.ariaBusy = 'true'; // een schermlezer noemt alleen de eindscore
   const step = now => {
     const k = Math.min(1, Math.max(0, now - start) / 900);
     el.textContent = Math.round(goal * (1 - (1 - k) ** 3));
     if (k < 1 && el.isConnected) requestAnimationFrame(step);
+    else say.ariaBusy = 'false';
   };
   step(start);
 }
@@ -146,7 +148,7 @@ function showDailyProgress() {
   if (days) $('#say').insertAdjacentHTML('beforeend', `<span class="result-streak">${icon('flame')}${streak}</span>`);
   $('#foot').insertAdjacentHTML('beforebegin', `<p id="daily-next">
     ${icon('clock')}${t('Volgende Daily over', 'Next Daily in')} <span role="timer" id="countdown"></span>
-    ${online() ? `<a href="${href('leaderboard')}">${icon('trophy')}${names.leaderboard}</a>` : ''}
+    ${online() ? `<a href="${href('leaderboard', { from:'daily' })}">${icon('trophy')}${names.leaderboard}</a>` : ''}
   </p>`);
   nextDaily($('#countdown'), () => {
     $('#daily-next').innerHTML = `<a href="${gameLink(dateKey())}">${t('Speel de nieuwe Daily', 'Play the new Daily')}${icon('arrow')}</a>`;
@@ -169,7 +171,7 @@ export async function play(key, puzzle) {
   const active = saved || read(draftKey);
   const values = [0, 1, 2].map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
   let at = [0, 1, 2].includes(active?.at) ? active.at : 0;
-  let phase, when, tiles = [], current, auto;
+  let phase, when, tiles = [], current, auto, offer = null;
   let scene, illustrate = makeArt(puzzle);
   const items = puzzle.items, truth = items.map(it => it.truth);
   const input = i => tiles[i].querySelector('input');
@@ -235,17 +237,20 @@ export async function play(key, puzzle) {
       field.addEventListener('focus', () => { pick(i); field.select(); });
       field.addEventListener('input', () => {
         if (phase !== 'play') return;
-        const s = field.value.replace(/[,\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(/\..*$/, '').replace(/\D/g, '').replace(/^0+/, '').slice(0, String(max).length);
+        const digits = field.value.replace(/[,\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(/\..*$/, '').replace(/\D/g, '').replace(/^0+/, '');
+        const s = digits.slice(0, String(max).length);
         if (field.value !== s) field.value = s;
         values[i] = Number(s) || 0;
         number(i, values[i], true);
         paint();
+        if (s !== digits) say(tr('Up to #', fmt(max)));
         save();
       });
       field.addEventListener('keydown', e => {
         if (e.key !== 'Enter' || e.isComposing) return;
         e.preventDefault();
-        if (!e.repeat && !$('#go').disabled) $('#go').click();
+        // Enter vervangt nooit je eigen getal door dat van de rekenmachine.
+        if (!e.repeat && !offer && !$('#go').disabled) $('#go').click();
       });
       tile.addEventListener('click', e => {
         if (phase === 'done') return facts(i);
@@ -261,13 +266,20 @@ export async function play(key, puzzle) {
     look();
     const filled = values.every(Boolean), ok = filled && fits(puzzle, values);
     const rest = values.some((x, i) => i !== at && !x);
+    // De rekenmachine: met welk getal in dit vakje klopt de som?
+    const goal = ok || !options.calculator ? null : target(puzzle, values, at);
+    offer = valid(goal, max) ? goal : null;
     $('#sum').className = ok ? 'fit' : filled ? 'bad' : '';
     say(!filled ? '' : tr(ok ? 'The sum fits' : 'The sum does not fit'));
     if (!filled) {
-      if (rest) go(tr(values[at] ? 'Next' : 'Skip'), true, values[at] ? '' : 'soft');
+      if (rest) go(tr('Next'), true, values[at] ? '' : 'soft');
       else go(tr('Type a number'), false);
     } else if (!ok) go(tr('Make the sum fit'), false);
     else go(tr('Final answer'));
+    if (offer) {
+      go('', true, 'soft');
+      $('#go').innerHTML = icon('calculator') + tr(filled ? 'Change to #' : 'Fill in #', fmt(offer));
+    }
   }
   function getStep(dir) {
     const i = at;
@@ -304,6 +316,14 @@ export async function play(key, puzzle) {
       finish();
     } else if (phase === 'play') {
       if (fits(puzzle, values)) return submit();
+      if (offer) {
+        values[at] = offer;
+        number(at, offer);
+        paint();
+        save();
+        when = performance.now() + 500; // een dubbele tik levert niet meteen in
+        return;
+      }
       const next = [1, 2, 3].map(k => (at + k) % 3).find(i => !values[i]);
       if (next != null) pick(next, true);
     }

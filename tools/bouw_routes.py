@@ -20,85 +20,41 @@ import seo  # noqa: E402  (zoekmachinegegevens en het enige site-adres)
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data/netto_frontend_puzzles.js"
-SCREENS = (
-    "daily", "daily-archive", "puzzles", "connections", "race", "live-rounds",
-    "race/online", "leaderboard", "settings", "how-to-play",
-    "submit-question", "about", "photo-credits", "openaec",
-)
-
-
-def puzzles() -> dict:
-    raw = DATA.read_text(encoding="utf-8").strip()
-    return json.loads(raw.split("window.NETTO_REBUILT_PUZZLES =", 1)[1].strip().rstrip(";"))
-
-
-def connection(puzzle: dict) -> bool:
-    answers = [puzzle.get(f"q{i}_answer") for i in (1, 2, 3)]
-    if any(not isinstance(a, int) or a <= 0 for a in answers) or len(set(answers)) != 3:
-        return False
-    if not all(puzzle.get(f"q{i}_label") for i in (1, 2, 3)):
-        return False
-    families = set()
-    for a in answers:
-        for b in answers:
-            if a == b:
-                continue
-            for c in answers:
-                if c in (a, b):
-                    continue
-                if a + b == c or a - b == c:
-                    families.add("sum")
-                if a * b == c or a == b * c:
-                    families.add("product")
-    return len(families) == 1
-
 
 # Adressen van de site zelf, met de instelling die site/address.js uitleest.
 SITE_ROUTES = {
     "daily": "daily=", "daily-archive": "page=calendar", "leaderboard": "page=leaderboard",
-    "settings": "page=settings", "how-to-play": "page=how", "about": "page=about",
+    "stats": "page=stats", "settings": "page=settings", "how-to-play": "page=how", "about": "page=about",
 }
-GONE = ("classic/puzzles", "classic/connections", "classic/race")
-# Onderdelen die alleen in Netto Classic bestaan. Oude links sturen door.
-MOVED = ("live-rounds", "race/online", "submit-question", "photo-credits", "openaec")
+# Netto Classic is dicht sinds december 2026. Oude links openen de startpagina;
+# die stuurt links uit wachtwoordmails door naar de admin. De losse puzzelnummers
+# van Classic vangt 404.html op.
+MOVED_FILES = ("classic.html", "stats.html")
+MOVED = (
+    "classic", "puzzles", "connections", "connections/chains", "race", "race/online", "live-rounds",
+    "submit-question", "photo-credits", "openaec",
+)
+CLASSIC_START, SITE_START = date(2026, 9, 21), date(2026, 12, 27)
+
+
+def days(first: date, last: date) -> list[date]:
+    return [first + timedelta(days=n) for n in range((last - first).days + 1)]
 
 
 def site_routes() -> dict[str, str]:
     items = dict(SITE_ROUTES)
-    day, last = date(2026, 12, 27), date.today() + timedelta(days=366)
-    while day <= last:
+    for day in days(SITE_START, date.today() + timedelta(days=366)):
         items[f"daily/{day.strftime('%y-%m-%d')}"] = f"daily={day.isoformat()}"
-        day += timedelta(days=1)
     return items
 
 
-def classic_routes(data: dict) -> dict[str, str]:
-    items = {name: "classic.html" for name in SCREENS}
-    items["stats"] = "stats.html"
-    for puzzle in data["library"]:
-        number = int(puzzle["number"])
-        items[f"puzzles/{number}"] = "classic.html"
-    for puzzle in data.get('connection', data['library']):
-        number = int(puzzle['number'])
-        if connection(puzzle):
-            items[f"connections/{number}"] = "classic.html"
-    chain_source = (ROOT / "data/netto_breinkrakers.js").read_text(encoding="utf-8")
-    chains = json.loads(chain_source.split("window.NETTO_BREINKRAKERS =", 1)[1].strip().rstrip(";"))
-    for puzzle in chains:
-        items[f"connections/chains/{int(puzzle['number'])}"] = "classic.html"
-    # Ook nog niet gepubliceerde dagpuzzels kunnen uit de database komen.
-    first = min((date.fromisoformat(puzzle["date"]) for puzzle in data["daily"]), default=date(2026, 9, 21))
-    last = date.today() + timedelta(days=366)
-    day = first
-    while day <= last:
-        items[f"daily/{day.strftime('%y-%m-%d')}"] = "classic.html"
-        day += timedelta(days=1)
-    return {"classic": "classic.html", **{f"classic/{route}": filename for route, filename in items.items()}}
+def moved_routes() -> list[str]:
+    old = [f"daily/{day.strftime('%y-%m-%d')}" for day in days(CLASSIC_START, SITE_START - timedelta(days=1))]
+    return [*MOVED, *old]
 
 
-def moved_page(route: str, target: str) -> str:
-    target = "../" * (route.count("/") + 1) + target
+def moved_page(depth: int) -> str:
+    target = "../" * depth or "./"
     return (
         f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<title>Netto</title>\n'
         f'<meta name="robots" content="noindex, follow">\n'
@@ -107,12 +63,12 @@ def moved_page(route: str, target: str) -> str:
     )
 
 
-def make_entry(source: str, route: str, filename: str = "index.html", setting: str = "") -> str:
+def make_entry(source: str, route: str, setting: str = "") -> str:
     depth = route.count("/") + 1
     base = "../" * depth
     if "<head>" not in source:
         raise ValueError("De HTML-pagina heeft geen head-element")
-    if filename in ("index.html", "classic.html"):
+    if route != "admin":
         source = seo.apply_seo(source, route)
     eol = "\r\n" if "\r\n" in source else "\n"
     extra = f'{eol}<meta name="netto-route" content="{escape(setting, quote=True)}">' if setting else ""
@@ -136,23 +92,18 @@ def main() -> None:
     site = args.site.resolve()
     if not (site / "index.html").is_file():
         parser.error(f"Geen Netto-site gevonden in {site}")
-    data = puzzles()
     own = site_routes()
-    entries = {**classic_routes(data), "stats": "stats.html", "admin": "admin.html"}
-    originals = {name: read(site / name) for name in {"index.html", *entries.values()}}
+    moved = moved_routes()
+    home = read(site / "index.html")
     for route, setting in own.items():
-        write(site / route / "index.html", make_entry(originals["index.html"], route, setting=setting))
-    for route in MOVED:
-        write(site / route / "index.html", moved_page(route, f"classic/{route}/"))
-    # Netto is sinds december 2026 alleen de Daily: oude links naar andere spelvormen openen de startpagina.
-    gone = [name.removeprefix("classic/") for name in entries if name.startswith(GONE)]
-    gone = [route for route in gone if route not in MOVED]
-    for route in gone:
-        write(site / route / "index.html", moved_page(route, ""))
-    for route, filename in entries.items():
-        write(site / route / "index.html", make_entry(originals[filename], route, filename))
+        write(site / route / "index.html", make_entry(home, route, setting))
+    write(site / "admin/index.html", make_entry(read(site / "admin.html"), "admin"))
+    for route in moved:
+        write(site / route / "index.html", moved_page(route.count("/") + 1))
+    for name in MOVED_FILES:
+        write(site / name, moved_page(0))
     # De startpagina krijgt dezelfde gegenereerde kop als de andere routes.
-    write(site / "index.html", seo.apply_seo(originals["index.html"], ""))
+    write(site / "index.html", seo.apply_seo(home, ""))
     missing = [route for route in seo.SITEMAP_ROUTES if route and route not in own]
     if missing:
         raise SystemExit(f"Sitemap noemt routes die niet bestaan: {', '.join(missing)}")
@@ -160,7 +111,7 @@ def main() -> None:
     write(site / "robots.txt", seo.robots())
     if (site / "404.html").is_file():
         write(site / "404.html", seo.not_found_page(read(site / "404.html")))
-    print(f"{len(own) + len(MOVED) + len(gone) + len(entries)} routepagina's, sitemap.xml en robots.txt gemaakt in {site}")
+    print(f"{len(own) + len(moved) + len(MOVED_FILES) + 1} routepagina's, sitemap.xml en robots.txt gemaakt in {site}")
 
 
 if __name__ == "__main__":

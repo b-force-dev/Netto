@@ -1,4 +1,4 @@
-import { $, setupPage, href, icon, names, dateText, esc } from './ui.js';
+import { $, setupPage, href, icon, names, dateText, esc, params } from './ui.js';
 import { t, fmt } from './taal.js';
 import { dateKey } from './rules.js';
 import { read } from './store.js';
@@ -8,8 +8,10 @@ import { gameLink } from './game.js';
 const first = 10;
 
 export async function showBoard() {
-  const page = setupPage('leaderboard'), today = dateKey(), result = read('result.daily.' + today);
-  let data = null, tab = 'today', all = false;
+  // Wie van de uitslag komt, gaat met de terugknop daar ook weer heen.
+  const fromResult = params.get('from') === 'daily' && read('result.daily.' + dateKey());
+  const page = setupPage('leaderboard', names.leaderboard, fromResult ? gameLink(dateKey()) : href()), today = dateKey(), result = read('result.daily.' + today);
+  let data = null, tab = 'today', all = false, latest = 0;
   page.innerHTML = `<div class="stage ranking">
     <section class="lead">
       <p class="date">${dateText(today, { weekday:'long', month:'long', day:'numeric' })}</p>
@@ -89,8 +91,11 @@ export async function showBoard() {
     if ($('#all-ranks')) $('#all-ranks').onclick = () => { all = true; list(); };
   }
   async function load() {
-    data = await board(today);
-    if (page.isConnected) { list(); place(); }
+    const nr = ++latest, answer = await board(today);
+    if (nr !== latest || !page.isConnected) return;
+    data = answer;
+    list();
+    place();
   }
   page.querySelectorAll('.tabs button').forEach(button => {
     button.onclick = () => {

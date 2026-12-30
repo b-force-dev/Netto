@@ -5,7 +5,7 @@ Draaien (vóór sync_website.py):  python tools/verhoog_versies.py
 
 Een browser bewaart css/js lang. Zonder een hoger ?v=-nummer ziet een speler
 na een update de oude bestanden. Dit script vergelijkt elk lokaal bestand waar
-index.html, stats.html en admin.html naar verwijzen met de kopie in website/
+index.html, admin.html en keuren.html naar verwijzen met de kopie in website/
 (de laatst gepubliceerde stand). Is het bestand gewijzigd of nieuw, dan krijgt
 het op alle pagina's hetzelfde, hogere nummer.
 """
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WEBSITE = ROOT / "website"
-PAGES = ("index.html", "classic.html", "stats.html", "admin.html", "keuren.html")
+PAGES = ("index.html", "admin.html", "keuren.html")
 REF = re.compile(r'(?P<attr>src|href)="(?P<path>(?:css|js|data)/[^"?#]+\.(?:css|js))(?:\?v=(?P<v>\d+))?"')
 
 
