@@ -2,7 +2,7 @@ import { $, setupPage, title, action, href, names, icon } from './ui.js';
 import { t } from './taal.js';
 import { dateKey } from './rules.js';
 import { settings, configure, clearProgress, canSave } from './store.js';
-import { asset, classic } from './address.js';
+import { asset } from './address.js';
 
 function how(page) {
   const steps = [
@@ -91,8 +91,7 @@ function about(page) {
         'How many months are in a year? How many squares are on a tic-tac-toe board? In Netto, three answers like these form one equation.')}</p>
       <p>${t('Elke nacht om twaalf uur verschijnt een nieuwe Daily. Na afloop zie je de bron bij elk antwoord.',
         'A new Daily arrives at midnight. After you play, you can check the source for each answer.')}</p>
-      <div class="page-actions">${action(href('how'), names.how)}
-        <a class="subtle" href="${classic()}">Netto Classic ${icon('arrow')}</a></div>
+      <div class="page-actions">${action(href('how'), names.how)}</div>
       <details><summary>${t('Makers en licenties','Credits and licenses')}</summary>
         <p>${t('Netto is gemaakt door B-Force.', 'Netto is made by B-Force.')}</p>
         <p>${t('Gemaakt met','Made with')} <a href="${asset('vendor/three.LICENSE.txt')}">Three.js</a>, <a href="${asset('vendor/archivo-black.OFL.txt')}">Archivo Black</a> ${t('en','and')} <a href="${asset('vendor/space-grotesk.OFL.txt')}">Space Grotesk</a>. ${t('De foto van de Mona Lisa is rechtenvrij (C2RMF, Wikimedia Commons).','The photo of the Mona Lisa is in the public domain (C2RMF, Wikimedia Commons).')}</p>

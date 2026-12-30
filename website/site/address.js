@@ -7,5 +7,3 @@ export const params = new URLSearchParams(['page', 'daily'].some(key => asked.ha
 for (const [key, value] of asked) if (key !== 'screen') params.set(key, value);
 // Alles van deze site staat naast dit bestand, ook als de pagina zelf een map hoger staat.
 export const asset = path => new URL(path, import.meta.url).href;
-// De site met accounts, ranglijst en live rondes.
-export const classic = (screen = '') => 'classic.html' + (screen && '?screen=' + screen);
