@@ -9,7 +9,7 @@ const photo = await new THREE.TextureLoader().loadAsync(new URL('../pics/mona-li
 if (photo) { photo.colorSpace = THREE.SRGBColorSpace; photo.anisotropy = 8; }
 const W = 2.45, H = W * 77 / 53;
 
-function painting(art,{box,ball,mesh}) {
+function painting(art,{box,ball,mesh,sign},signs) {
   const gold='#d9982f',bright='#ffd982',umber='#5d3420';
   box(art,umber,0,0,-.09,W+.62,H+.62,.2,.05);
   // Een trapvormig profiel van buiten naar binnen, zodat het licht er langs valt.
@@ -22,7 +22,9 @@ function painting(art,{box,ball,mesh}) {
   for (const s of [-1,1]) for (const r of [-1,1]) {
     const corner=box(art,bright,s*(W/2+.17),r*(H/2+.17),.15,.25,.25,.13,.04);
     corner.rotation.z=Math.PI/4;
-    ball(art,gold,s*(W/2+.17),r*(H/2+.17),.22,.07);
+    // Op het startscherm staat op elke hoek een rekenteken.
+    if (signs) sign(art,umber,'+×−='[(1-r)+(s+1)/2],s*(W/2+.17),r*(H/2+.17),.225,.17,.03);
+    else ball(art,gold,s*(W/2+.17),r*(H/2+.17),.22,.07);
   }
   const canvas=mesh(art,new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial(photo ? { map:photo } : { color:'#6b5a35' }),0,0,.03);
   canvas.castShadow=canvas.receiveShadow=false;
@@ -95,12 +97,12 @@ const lamp=()=>bake((g,{curve,rod,box})=>{
 const OUT=.31, DOWN=(H/2+OUT)/H;
 /* Een museumzaal. De maat in de vraag is die van het schilderij zelf, zonder de lijst.
    Wand en vloer zijn alleen decor en passen zich aan; de bezoeker blijft altijd 172 cm. */
-function room(root,kit,axis,paint) {
+function room(root,kit,axis,paint,signs) {
   const {group,box,mesh}=kit;
   const view={width:7.6,height:7.6,dir:[1.7,1.15,10],look:[0,0,0],halo:'#ffc096'};
   const all=group(root),frame=framing(all,view.dir,7.25,7.2),walk=follow(),skin=matte();
   const art=group(all);
-  painting(art,kit);
+  painting(art,kit,signs);
   mesh(art,lamp(),skin);
   const hall=group(all);
   const wall=box(hall,paint.wall,0,.5,-.5,1,1,1), dado=box(hall,paint.dado,0,.5,.5,1,1,1), rail=box(hall,paint.trim,0,.5,.5,1,1,1);
@@ -175,4 +177,4 @@ function parquet() {
 }
 
 export const panelHeight = (root,kit) => room(root,kit,'y',{ wall:'#1f5a6b', dado:'#164554', trim:'#e9dcc0', light:'#ffd9a0' });
-export const gallery = (root,kit) => room(root,kit,'x',{ wall:'#7d2f4a', dado:'#612039', trim:'#f0dfc0', light:'#ffce9a' });
+export const gallery = (root,kit,item) => room(root,kit,'x',{ wall:'#7d2f4a', dado:'#612039', trim:'#f0dfc0', light:'#ffce9a' },item.signs);

@@ -112,8 +112,8 @@ function stones(parent,kit) {
     gems.update(n,(o,i)=>{pose(o,i,false);return tint[(i+2*Math.floor(i/cols))%5];});
   };
 }
-function crown(root,kit) {
-  const {group,ball,rod,disc,lathe,ring,curve,plate,solid}=kit;
+function crown(root,kit,item) {
+  const {sign,group,ball,rod,disc,lathe,ring,curve,plate,solid}=kit;
   const display=group(root,0,-.316,0),body=group(display);
   const gold='#eca725',bright='#ffd66b',red='#a82148',wine='#680d2f',ink='#301f46';
   lathe(body,red,[[0,-.474],[1.813,-.423],[2.013,-.179],[2.146,.23],[2.081,.614],[1.896,.962],[1.478,1.253],[.949,1.362],[.41,1.225],[0,1.166]],72);
@@ -136,6 +136,11 @@ function crown(root,kit) {
   }
   disc(body,gold,0,-.788,0,1.883,1.176,1.893,72);
   disc(body,ink,0,-.788,0,1.894,.996,1.898,72);
+  // Op het startscherm sieren rekentekens de band, tussen de bogen in.
+  if(item.signs)for(let i=0;i<8;i++){
+    const a=tau*(i+.5)/8;
+    sign(body,bright,'×÷+−'[i%4],Math.sin(a)*1.9,-.79,Math.cos(a)*1.9,.42,.07).rotation.y=a;
+  }
   for(const y of [-1.367,-.219]){
     ring(body,bright,0,y,0,1.896,.092).rotation.x=Math.PI/2;
     ring(body,gold,0,y-.078,0,1.864,.049).rotation.x=Math.PI/2;

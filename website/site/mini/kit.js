@@ -136,5 +136,18 @@ export function tools() {
     });
     return t=>life.forEach(fn=>fn(t));
   }
-  return { group,mesh,ball,box,disc,ring,rod,curve,plate,flat,gloss,batch,clouds,solid,lathe };
+  // Een klein rekenteken als reliëf, met de voorkant naar +z. Alleen voor het startscherm.
+  function sign(parent,color,mark,x,y,z,size,deep=size*.2) {
+    const g=group(parent,x,y,z), w=size*.22;
+    const bar=(dy,turn)=>{ box(g,color,0,dy,0,size,w,deep,w*.2).rotation.z=turn; };
+    if (mark==='=') { bar(size*.21,0); bar(-size*.21,0); }
+    else if (mark==='×') { bar(0,Math.PI/4); bar(0,-Math.PI/4); }
+    else {
+      bar(0,0);
+      if (mark==='+') bar(0,Math.PI/2);
+      if (mark==='÷') for (const s of [-1,1]) ball(g,color,0,s*size*.33,0,w*.62,w*.62,deep/2);
+    }
+    return g;
+  }
+  return { sign,group,mesh,ball,box,disc,ring,rod,curve,plate,flat,gloss,batch,clouds,solid,lathe };
 }

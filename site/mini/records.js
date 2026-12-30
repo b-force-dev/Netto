@@ -7,8 +7,8 @@ import { hiccups } from './beard.js';
 import { oven } from './oven.js';
 
 // Twee grote facetogen en, afhankelijk van de schatting, de stippen op de kop.
-function honeybee(root,kit) {
-  const {group,ball,rod,disc,lathe,curve,gloss,solid}=kit;
+function honeybee(root,kit,item) {
+  const {sign,group,ball,rod,disc,lathe,curve,gloss,solid}=kit;
   const bee=group(root,0,.49,0),body=group(bee);
   const gold='#eca720',ink='#302234';
   const abdomen=group(body,0,-.18,-.3);
@@ -67,6 +67,8 @@ function honeybee(root,kit) {
     disc(cell,'#ffc347',0,.028,0,.868,.16,.868,6);
     disc(cell,'#d6680d',0,.119,0,.67,.029,.67,6);
     disc(cell,'#eb8b19',0,.14,0,.574,.024,.574,6);
+    const mark=item.signs&&{0:'+',5:'×'}[i];
+    if(mark){ const m=sign(cell,'#ffd873',mark,0,.17,0,.62,.09); m.rotation.set(-Math.PI/2,0,-.2); }
     if(i===1||i===4)ball(cell,'#ffb32a',0,.159,0,.5,.21,.53);
   }
   solid(comb);
