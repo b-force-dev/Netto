@@ -1,5 +1,5 @@
 // De wijsvinger van het Vrijheidsbeeld. Zonder getal staat het hele beeld er; met een getal alleen haar koperen hand,
-// met ernaast wat er op die maat bij hoort: lieveheersbeestje, souvenir, meeuw, bezoeker, boom en ten slotte het beeld zelf.
+// met erop wat er op die maat bij past: lieveheersbeestje, souvenir, meeuw, bezoeker, boom en ten slotte het beeld zelf.
 import * as THREE from 'three';
 import { rnd, V, clamp } from '../worlds.js';
 import { Clay, join, orb, noise, wire } from '../clay.js';
@@ -7,6 +7,7 @@ import { matte, blot, blotTexture } from '../studio.js';
 import { figure } from './people.js';
 import { tau } from './kit.js';
 import { ground, mood } from './growth.js';
+import { guests } from './guests.js';
 import { follow, smooth } from './diorama.js';
 
 const col=c=>new THREE.Color(c);
@@ -90,7 +91,7 @@ function pedestal() {
   list.push(g(.40,.026,-.500),g(.46,.030,-.528),g(.56,.078,-.582)); return join(list);
 }
 
-// ---- Wat ernaast staat, op ware grootte ----
+// ---- Wie er op de hand zit of staat, op ware grootte ----
 const beetle=()=>{ const f=new Clay('#d8261c',.05); f.ball([0,.42,-.05],[.50,.40,.60]); const g=f.build({cell:.045,box:[-.6,-.05,-.75,.6,.95,.7],shade:.5}), P=g.attributes.position, C=g.attributes.color, dots=[[.27,.12],[.33,-.28],[.14,-.52],[0,.40]]; for (let i=0; i<P.count; i++) { const x=Math.abs(P.getX(i)), z=P.getZ(i), d=Math.min(...dots.map(([a,b])=>Math.hypot(x-a,z-b)/.12)); if (d<1||x<.018) C.setXYZ(i,.02,.015,.02); }
   return join([[g,null,{gloss:.85}],[orb(0,.33,.56,.27,.22,.20),'#15121a',{gloss:.7}],[orb(0,.28,.74,.15,.13,.10),'#15121a',{gloss:.7}],...[-1,1].flatMap(s=>[[orb(s*.17,.42,.66,.07,.06,.05),'#fff5e6'],[wire([[s*.07,.34,.80],[s*.15,.42,.95],[s*.22,.40,1.02]],.014,5),'#15121a'],...[-.35,.0,.32].map(z=>[wire([[s*.36,.22,z],[s*.58,.20,z*1.15],[s*.68,.0,z*1.3]],.028,5),'#15121a'])])]); };
 function gull() {
@@ -99,7 +100,8 @@ function gull() {
   const list=[[f.build({cell:.021,box:[-.26,.28,-.72,.26,1.0,.42],shade:.6})]]; const b=new Clay('#f2b22c',.02); b.limb([0,.85,.34],[0,.845,.44],.030,.022).limb([0,.845,.44],[0,.815,.468],.020,.009).ball([0,.822,.435],[.012,.012,.02],{c:'#cf3b25'}); list.push([b.build({cell:.011,box:[-.06,.77,.30,.06,.91,.50],shade:.3}),null,{gloss:.4}]);
   for (const s of [-1,1]) list.push([orb(s*.070,.885,.285,.013,.015,.015),'#15120f',{gloss:1}],[wire([[s*.065,.38,.0],[s*.07,.20,-.02],[s*.07,.01,.02]],.014,6),'#e89a7e'],[orb(s*.07,.012,.06,.055,.010,.07),'#e89a7e']); return join(list);
 }
-const visitor=()=>figure({ coat:'#ef6a4c',trousers:'#2f3a5c',style:'bun',hair:'#4a2a1e',skin:'#cf9670',shoe:'#f3ece0',turn:[-.34,.55,0],arms:[[[.19,.82,.06],[.13,1.0,.17]],[[-.2,.70,.02],[-.21,.55,.05]]] });
+// De bezoeker leunt met een hand tegen de vinger en zwaait met de andere.
+const visitor=()=>figure({ coat:'#ef6a4c',trousers:'#2f3a5c',style:'bun',hair:'#4a2a1e',skin:'#cf9670',shoe:'#f3ece0',turn:[-.30,-.35,0],arms:[[[.2,.71,.06],[.31,.77,.02]],[[-.185,.84,.05],[-.21,.98,.1]]] });
 function tree() {
   const f=new Clay('#4d8a3a',.10), list=[], balls=[]; for (let i=0; i<26; i++) { const h=(i+.5)/26, a=i*2.4, r=.30*Math.sin(Math.PI*(.12+.80*h))**.8; balls.push([Math.sin(a)*r,.38+.56*h,Math.cos(a)*r,.105+.045*rnd(i)]); f.ball(balls[i].slice(0,3),balls[i][3]); }
   list.push([f.build({cell:.034,box:[-.56,.18,-.56,.56,1.14,.56],shade:1})]);
@@ -113,8 +115,17 @@ function tree() {
 }
 const LADY=1+BASE;
 const statue=()=>join([[shapes.lady],[shapes.base]]);
-// cm = echte hoogte, half = halve breedte t.o.v. de hoogte, side = links of rechts, y = draaiing.
-const ROW=[{cm:.7,make:beetle,half:.75,side:1,y:-.9},{cm:10,make:()=>statue().scale(1/LADY,1/LADY,1/LADY).translate(0,BASE/LADY,0),half:.20,side:-1,y:.1,metal:.4},{cm:42,make:gull,half:.35,side:1,y:-.85},{cm:170,make:visitor,half:.20,side:-1,y:.45},{cm:1200,make:tree,half:.46,side:1,y:0,both:true},{cm:4600*LADY,make:()=>statue().scale(1/LADY,1/LADY,1/LADY).translate(0,BASE/LADY,0),half:.20,side:-1,y:.25,metal:.4}];
+// Op de top van de vinger of op de knokkels ernaast.
+const TIP=[.29,1.95,-.01], KNUCKLE=[.0,1.135,.10];
+const mini=()=>statue().scale(1/LADY,1/LADY,1/LADY).translate(0,BASE/LADY,0);
+const ON=[
+  { upto:7, cm:.7, make:beetle, at:TIP, y:-.9 },
+  { upto:25, cm:10, make:mini, at:KNUCKLE, y:.1 },
+  { upto:100, cm:42, make:gull, at:KNUCKLE, y:-.85 },
+  { upto:1000, cm:170, make:visitor, at:KNUCKLE, y:.1 },
+  { upto:6000, cm:1200, make:tree, at:KNUCKLE, y:0 },
+  { upto:Infinity, cm:4600*LADY, make:mini, at:KNUCKLE, y:.25 },
+];
 
 let shapes;
 export function finger(root,kit,item) {
@@ -125,25 +136,18 @@ export function finger(root,kit,item) {
   // Het hele beeld: alleen zolang er nog niets is ingevuld.
   const BIG=4.12, whole=group(floor), figureAt=group(whole,0,BASE*BIG,0); figureAt.scale.setScalar(BIG); mesh(figureAt,shapes.lady,copper(.115,1)); mesh(figureAt,shapes.base,matte({roughness:.9})); blot(whole,1.9,1.5,'#1d0a35',.6,.01);
   if (item.signs) { for (const [m,x] of [['+',-.085],['×',0],['=',.085]]) { const q=sign(figureAt,'#8d7350',m,x,-.375,.166,.050,.012); q.rotation.x=-.09; } }
-  const world=group(floor), stand=group(world,0,.83,0); let made=false; const items=ROW.map(r=>({...r}));
+  const world=group(floor), stand=group(world,0,.83,0); const pick=guests(stand,kit,ON); let made=false;
   const make=()=>{ made=true; shapes.hand??=hand(); shapes.plinth??=plinth(); mesh(stand,shapes.hand,copper(.36)); mesh(stand,shapes.plinth,matte({roughness:.9})); blot(world,1.45,1.2,'#1d0a35',.65,.006); };
   // Wolken hangen op een echte hoogte van zeshonderd meter.
   const mist=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:blotTexture(),color:'#f6eaff',transparent:true,depthWrite:false,opacity:.5}),84); mist.frustumCulled=false; world.add(mist); const O=new THREE.Object3D();
-  const size=follow(6); let some=false, fit=0, mid=0;
+  const size=follow(6); let some=false, fit=0;
   return {
     height:7.4,width:5.7,dir:[-.5,1.5,10],look:[0,.05,0],halo:'#d79bff',
-    set(n) { some=!!n; if (some&&!made) make(); whole.visible=!some; world.visible=some; size.set(n?Math.min(n,400000):0); },
+    set(n) { some=!!n; if (some&&!made) make(); pick.set(n?Math.min(n,400000):0); whole.visible=!some; world.visible=some; size.set(n?Math.min(n,400000):0); },
     update(t,dt) {
       whole.rotation.y=.10+.13*Math.sin(t*.4); if (!some) { fit=0; return; }
-      const n=size.step(dt), k=dt&&fit?1-Math.exp(-dt*8):1; let l=-.84, r=.84, tall=2.86;
-      for (const q of items) {
-        const ratio=q.cm/n, on=ratio>.022&&ratio<2.3; if (on&&!q.g) { q.g=group(world); const g=q.make(); g.computeBoundingBox(); q.h=g.boundingBox.max.y-Math.max(0,g.boundingBox.min.y); mesh(q.g,g,matte({roughness:q.metal?.62:.78,side:q.both?THREE.DoubleSide:THREE.FrontSide})).rotation.y=q.y; blot(q.g,q.half*1.3,q.half*1.0,'#1d0a35',.5,.004); }
-        if (!q.g) continue; q.g.visible=on; if (!on) continue;
-        // Wat te groot is, schuift opzij het beeld uit; het wordt nooit kleiner dan echt.
-        const away=smooth(2.0,2.3,ratio), x=1.0+q.half*ratio*1.05+away*5, z=.60+.10*Math.min(1,ratio); q.g.position.set(q.side*x,0,z); q.g.scale.setScalar(ratio/q.h); q.g.rotation.y=.04*Math.sin(t*.8+q.cm);
-        const w=1-away, edge=x+q.half*ratio; if (q.side>0) r=Math.max(r,.84+(edge-.84)*w); else l=Math.min(l,-.84-(edge-.84)*w); tall=Math.max(tall,ratio*1.03*w);
-      }
-      const goal=Math.min(5.95/tall,5.2/(r-l)), at=-(l+r)/2; fit+=(goal-fit)*k; mid+=(at-mid)*k; world.scale.setScalar(fit); world.position.x=mid*fit; world.position.y=.22+Math.max(0,(5.95-tall*fit)*.32);
+      const n=size.step(dt), k=dt&&fit?1-Math.exp(-dt*8):1, tall=Math.max(2.86,pick.step(k,t)+.83);
+      fit+=(5.95/tall-fit)*k; world.scale.setScalar(fit); world.position.x=-.12*fit; world.position.y=.12;
       stand.rotation.y=-.16+.12*Math.sin(t*.4);
       const high=60000/n, see=smooth(2.7,1.9,high); mist.count=see>.01?84:0; mist.material.opacity=.5*see;
       for (let i=0; i<mist.count; i++) { const c=i%7, j=(i/7|0), a=Math.PI+(c-3)*.62+.12*Math.sin(t*.1+c), R=1.0+.45*rnd(c+2), q=rnd(i+40)*2-1; O.position.set(Math.sin(a)*R+q*.55,high+.12+.55*rnd(c+9)+.16*rnd(j+3+c)-.05*q*q,Math.cos(a)*R*.8); O.scale.set(.75*(1.1-.6*q*q),.34*(1.1-.6*q*q),1); O.updateMatrix(); mist.setMatrixAt(i,O.matrix); } mist.instanceMatrix.needsUpdate=true;

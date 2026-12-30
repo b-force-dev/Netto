@@ -1,13 +1,12 @@
-// De eerste druk wervelt als een windhoos uit een oude hutkoffer. Elk exemplaar is een los boek; een sneeuwuil kijkt toe.
+// De eerste druk wervelt als een windhoos uit een oude hutkoffer. Elk exemplaar is een los boek.
 import * as THREE from 'three';
 import { rnd, V, clamp } from '../worlds.js';
-import { Clay, join, orb, noise } from '../clay.js';
+import { join, orb, noise } from '../clay.js';
 import { matte, blot, blotTexture } from '../studio.js';
 import { tau } from './kit.js';
 import { mood, ground, follow } from './growth.js';
 import { smooth } from './diorama.js';
 import { tamed } from './flow.js';
-import { furred, brush } from './coat.js';
 
 const EXACT=1000, MOST=6000, FINE=700;
 const col=c=>new THREE.Color(c);
@@ -89,30 +88,9 @@ function lidOf() {
   return join(list);
 }
 
-// Sneeuwuil: wit, met donkere streepjes op rug en borst, gele ogen en een warme halsring van veren.
-function owl(part) {
-  const f=new Clay('#fbfaf6',.10), head=part==='head', C=[0,0,0], bar=[.16,.13,.13];
-  if (head) f.ball([0,.03,-.01],[.325,.30,.30]).ball([.118,-.01,.185],[.155,.175,.10],{both:true,k:.05}).ball([0,-.17,.04],[.27,.15,.23]).ball([.125,.105,.262],[.125,.045,.075],{both:true,k:.05,rot:[.2,.3,.30]}).ball([.122,.01,.300],[.056,.056,.05],{both:true,cut:true,k:.02});
-  else {
-    f.ball([0,.50,0],[.385,.50,.36]).ball([0,.86,0],[.29,.22,.27]).ball([0,.28,-.02],[.33,.28,.32]);
-    f.ball([.35,.52,-.08],[.10,.46,.27],{both:true,k:.03,rot:[.20,0,.08]}).limb([.30,.25,-.24],[.16,-.06,-.46],.12,.04,{both:true,k:.05}).ball([.15,.09,.13],[.115,.13,.125],{both:true});
-  }
-  const g=f.build({cell:head?.020:.026,box:head?[-.42,-.40,-.40,.42,.40,.44]:[-.56,-.16,-.60,.56,1.12,.46],shade:.55});
-  // Elke veer een donker streepje, om en om; het gezicht en de poten blijven wit.
-  brush(g,(x,y,z,c)=>{
-    const a=Math.atan2(x,z), wing=!head&&Math.abs(x)>.30, row=y*(head?15:wing?8.5:10), k=Math.floor(row), t=row-k, q=Math.abs(((a*(head?5:wing?4.2:5)+k*.5+.13*noise(k,a*3,1))%1+1)%1-.5)*2;
-    let d=smooth(.38,.12,Math.abs(t-.45+.30*q*q))*smooth(.85,.45,q)*(.55+.8*noise(x*5+2,y*5,z*5)); d*=head?smooth(.10,-.02,z)*.8+.5*smooth(.17,.26,y):wing?1:.75*smooth(.98,.82,y)*smooth(.16,.28,y); for (let i=0; i<3; i++) c[i]=c[i]*(1-d)+bar[i]*d;
-    if (!head) return y<.05?.45:1; const e=Math.hypot(Math.abs(x)-.122,y-.01); return z>.1?.18+.5*smooth(.08,.24,e):.9; });
-  if (!head) return { skin:g, rest:join([-1,1].flatMap(s=>[.08,.15,.22].map(x=>[orb(s*(x+(x-.15)*.45),-.015,.30,.018,.03,.05,[.45,0,0],8),'#2a2320',{gloss:.6}]))) };
-  const list=[];
-  for (const s of [-1,1]) list.push([orb(s*.122,.01,.268,.062,.062,.058,undefined,18),'#241812',{gloss:.5}],[orb(s*.122,.01,.279,.054,.054,.056,undefined,20),'#ffbe1a',{gloss:.95}],[orb(s*.119,.01,.316,.031,.031,.022,undefined,16),'#0c0808',{gloss:1}],[orb(s*.119+.014,.028,.336,.009,.009,.006,undefined,8),'#ffffff']);
-  const beak=new Clay('#2f2a28',.03); beak.ball([0,-.06,.29],[.032,.05,.05]).limb([0,-.07,.322],[0,-.125,.318],.026,.007); list.push([beak.build({cell:.010,box:[-.07,-.16,.20,.07,.03,.39],shade:.4}),null,{gloss:.6}]);
-  return { skin:g, rest:join(list) };
-}
-
 let shapes;
 export function firstPrint(root,kit) {
-  shapes ??= { fine:volume(true),chest:chest(),lid:lidOf(),body:owl('body'),head:owl('head') };
+  shapes ??= { fine:volume(true),chest:chest(),lid:lidOf() };
   mood(root,{sky:1.15,key:2.5,rim:2.7,groundColor:'#a0672f',keyColor:'#ffeccb',rimColor:'#a9b6ff',from:[-5,8,8]});
   const { group,mesh }=kit, floor=group(root,0,-3.2,0), dark=col('#2c2183'), light=col('#4a39ad'), warm=col('#e08a4a'), tone=col('#000');
   ground(floor,{rx:8,rz:5.5,fade:.75,color:(x,z)=>tone.copy(dark).lerp(light,noise(x,2,z)).lerp(warm,.45*Math.exp(-(x*x+z*z*1.6)/6))});
@@ -122,8 +100,6 @@ export function firstPrint(root,kit) {
   const fire=new THREE.Mesh(new THREE.PlaneGeometry(2*W-.16,2*D-.16).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#ffcf7a'})); fire.position.y=T-.30; trunk.add(fire);
   const lamp=new THREE.PointLight('#ffb95a',16,8,1.6); lamp.position.set(0,T+.5,0); trunk.add(lamp);
   const beam=new THREE.Sprite(new THREE.SpriteMaterial({map:blotTexture(),color:'#ffb046',transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false})); beam.position.set(0,T+.35,0); beam.scale.set(4.6,2.9,1); trunk.add(beam);
-  const bird=group(trunk,1.16,T+.04,D-.12); bird.scale.setScalar(1.12); bird.rotation.y=-.3; const head=group(bird,0,1.10,.03), eye=matte({roughness:.8});
-  for (const [g,q,long] of [[bird,shapes.body,.055],[head,shapes.head,.042]]) { furred(g,q.skin,{long,fine:46,layers:9,comb:[0,-1,.1],root:.74}); mesh(g,q.rest,eye); }
   const wind=group(floor,0,T-.1,0), u={amount:{value:0},time:{value:0},high:{value:1},wide:{value:1},size:{value:1},few:{value:1}}, near=flight(wind,shapes.fine,0,FINE,u); let rest=null;
   const sparks=kit.batch(floor,new THREE.OctahedronGeometry(1,0),kit.flat('#ffe08a'),46), copies=follow(5);
   return {
@@ -133,7 +109,6 @@ export function firstPrint(root,kit) {
       const n=copies.step(dt), g=Math.log10(Math.max(1,n)), k=clamp(g/3.2); if (n>FINE&&!rest) rest=flight(wind,volume(false),FINE,MOST,u);
       near(n); rest?.(n); const high=2.0+3.1*smooth(0,.95,k), wide=1.0+2.1*smooth(.1,1,k);
       u.amount.value=n; u.time.value=t; u.high.value=high; u.wide.value=wide; u.few.value=1-smooth(4,24,n); u.size.value=Math.min(.86,1.62*Math.sqrt(high*wide*1.15/(n+1.5)));
-      head.rotation.set(-.16+.05*Math.sin(t*.7),-.35+.45*Math.sin(t*.31),.10*Math.sin(t*.43)); bird.scale.y=1.12*(1+.008*Math.sin(t*1.7));
       beam.material.opacity=.55+.07*Math.sin(t*1.3);
       sparks.update(46,(o,i)=>{ const q=(rnd(i)+t*(.05+.05*rnd(i+5)))%1, a=i*2.4+t*.35, r=.3+2*q*(.4+rnd(i+9)); o.position.set(Math.sin(a)*r,T+q*5,Math.cos(a)*r*.7); o.rotation.y=t+i; o.scale.setScalar(.045*Math.sin(Math.PI*q)*(.5+rnd(i+2))); });
     },
