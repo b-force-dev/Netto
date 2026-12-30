@@ -1,5 +1,6 @@
 /* Alle pagina's delen het blauw, de letters en de zachte vlakken van het startscherm. */
 :root { color-scheme:dark; --blue:#124891; --light:#cfe1fa; --line:#ffffff2b; --tile:#ffffff1c; --tile-on:#ffffff33; --field:#0d3875; --green:#8df2d0 }
+body:has(#opening) { --bg:var(--blue); transition:none }
 #opening {
   display:grid; height:100dvh; align-content:center; justify-items:center; gap:14px; color:#fff;
   font:400 36px/1 var(--head); letter-spacing:-.05em; background:var(--blue);
@@ -403,8 +404,8 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
 }
 
 /* Uitleg, voorkeuren en lokaal kladblok */
-:is([data-page=settings],[data-page=submit],[data-page=about]) #content { max-width:680px; margin:clamp(16px,6vh,72px) auto 0 }
-[data-page=how] #content { max-width:980px; margin:clamp(12px,4vh,50px) auto 0 }
+:is([data-page=settings],[data-page=submit],[data-page=about]) #content { max-width:680px; margin:clamp(12px,4vh,50px) 0 0 }
+[data-page=how] #content { margin-top:clamp(12px,4vh,50px) }
 .instructions { grid-template-columns:1fr 1fr; gap:26px 6%; align-items:center }
 .steps { padding:0; list-style:none; display:grid; gap:20px; counter-reset:step }
 .steps li { display:flex; align-items:baseline; gap:17px; font-size:clamp(18px,1.5vw,21px); line-height:1.4; text-wrap:pretty }
@@ -490,7 +491,7 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   [data-page=stats] .stats-body { margin-top:15px }
 }
 @media(max-width:850px) {
-  [data-page=how] #content { max-width:590px }
+  :is([data-page=how],[data-page=settings],[data-page=submit],[data-page=about]) #content { max-width:none }
   .instructions { grid-template-columns:1fr; gap:18px }
   .example { grid-area:auto; padding:18px }
   .sample { margin:15px 0; font-size:clamp(29px,9vw,44px) }

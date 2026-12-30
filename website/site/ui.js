@@ -137,7 +137,7 @@ export const title = (heading, right = '') =>
 export function setupPage(page, titleText = names[page], backLink = page ? href(page === 'chain' ? 'connection' : '') : null) {
   document.title = titleText ? titleText + ' · Netto' : 'Netto';
   for (const attr of ['world','phase','mode']) delete document.body.dataset[attr];
-  document.querySelector('meta[name=theme-color]').content = '#0a1031';
+  document.querySelector('meta[name=theme-color]').content = '#124891';
   document.body.className = 'portal';
   document.body.dataset.page = page || 'home';
   document.body.innerHTML = `<div class="shell">${header(page)}<main id="content"></main></div>
