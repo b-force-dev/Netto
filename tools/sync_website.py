@@ -16,61 +16,22 @@ WEBSITE = ROOT / "website"
 ASSET_REF = re.compile(r'(?:src|href)="((?:css|js|data)/[^"?#]+\.(?:css|js))')
 
 # Only browser/runtime files belong in the mirror. Source work happens in ROOT.
-MIRROR_FILES = (
-    "index.html",
-    "classic.html",
+PAGES = ("index.html", "admin.html", "keuren.html")
+MIRROR_FILES = PAGES + (
     "404.html",
-    "admin.html",
-    "keuren.html",
-    "css/keuren.css",
-    "js/keuren.js",
-    "stats.html",
     "favicon.svg",
-    "og-image.png",
+    "og-image.jpg",
     # Installeerbare app: manifest, service worker (moet in de root staan om de
     # hele site te beslaan), offline-pagina en het icoon voor iOS.
     "manifest.webmanifest",
     "sw.js",
     "offline.html",
     "apple-touch-icon.png",
-    "css/styles.css",
-    "css/refinement.css",
-    "css/answer-reveal.css",
-    "css/live-rounds.css",
-    "css/admin.css",
-    "css/stats-page.css",
-    "css/puzzle-library.css",
-    "data/netto_breinkrakers.js",
-    "css/vindbaarheid.css",
-    "css/pwa.css",
-    "js/core.js",
-    "js/answer-reveal.js",
-    "js/question-context.js",
-    "js/puzzle-modes.js",
-    "js/find-connection.js",
-    "js/race.js",
-    "js/live-rounds.js",
-    "js/submissions.js",
-    "js/library.js",
-    "js/app.js",
-    "js/site-navigation.js",
-    "js/routes.js",
-    "js/stats-page.js",
-    "js/i18n.js",
-    "js/daily-photos.js",
-    "js/photo-credits.js",
-    "js/pwa.js",
-    "data/netto_translations_en.js",
-    "data/netto_bronnen.js",
-    "data/netto_bronnen_en.js",
-    "data/netto_frontend_puzzles.js",
-    "data/netto_race_pool.js",
+    "_headers",  # beveiligingsregels voor Cloudflare; GitHub Pages doet er niets mee
 )
 
-# Mappen waarvan de volledige inhoud mee moet. De daily gebruikt alle foto's uit
-# fotos/assets, dus een handmatige bestandslijst raakt hier gegarandeerd achter.
+# Mappen waarvan de volledige inhoud mee moet.
 MIRROR_DIRS = (
-    "fotos/assets",
     "icons",  # PNG-iconen van de app, gemaakt door tools/maak_pwa_iconen.py
 )
 
@@ -92,7 +53,7 @@ def referenced_assets() -> list[str]:
     gaf anders een 404 op de live site.
     """
     found: list[str] = []
-    for page in ("index.html", "classic.html", "stats.html", "admin.html", "keuren.html"):
+    for page in PAGES:
         text = (ROOT / page).read_text(encoding="utf-8")
         for match in ASSET_REF.finditer(text):
             if match.group(1) not in found:
@@ -130,8 +91,10 @@ def differing_files() -> list[str]:
 
 
 def leftovers() -> list[str]:
-    """Bestanden in website/site die niet meer in site/ staan."""
-    return [name for name in site_files(WEBSITE) if not (ROOT / name).is_file()]
+    """Bestanden in website/ die niet meer bij de site horen."""
+    wanted = set(mirrored_files())
+    found = (path.relative_to(WEBSITE).as_posix() for path in sorted(WEBSITE.rglob("*")) if path.is_file())
+    return [name for name in found if name not in wanted]
 
 
 def sync() -> list[str]:

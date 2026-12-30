@@ -35,11 +35,13 @@ function keys() {
 export const settings = () => ({
   motion: !matchMedia('(prefers-reduced-motion: reduce)').matches,
   worlds: true,
+  calculator: true,
   ...read('options', {}),
 });
 export const configure = change => write('options', { ...settings(), ...change });
 export function clearProgress() {
-  for (const k of keys()) if (k !== 'options') write(k, null);
+  // De plek op de ranglijst blijft. Daar kun je je naam zelf weghalen.
+  for (const k of keys()) if (!['options', 'player', 'name', 'sent'].includes(k)) write(k, null);
 }
 export function record(mode, key, result) {
   const path = 'result.' + mode + '.' + key;
@@ -50,7 +52,7 @@ export function results(mode) {
   const start = 'result.' + mode + '.';
   return keys().filter(k => k.startsWith(start)).map(k => ({
     ...read(k), key: k.slice(start.length),
-  })).filter(r => Number.isFinite(r.when) && (mode === 'race' || Number.isFinite(r.score)))
+  })).filter(r => Number.isFinite(r.when) && Number.isFinite(r.score))
     .sort((a, b) => b.when - a.when);
 }
 export const dailyDays = () => results('daily').filter(r => isDate(r.key) && r.key === dateKey(new Date(r.when))).map(r => r.key);

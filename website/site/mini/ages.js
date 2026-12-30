@@ -7,13 +7,15 @@ const TOP = 1.92, LEDGE = 2.68, FLOOR = -2.45, MID = FLOOR + .98, DECK = MID + .
 
 // Ringen op de bovenkant en op de rand eronder. Hoe meer kaarsjes, hoe dichter ze op elkaar staan.
 function slots(n, front) {
+  // Bij kleine aantallen staat de helft op de bovenkant en de helft op de rand eronder.
+  const above = n < 3 ? n : Math.ceil(n / 2);
   // Op een taart met een breed voorwerp achterop blijven kleine aantallen vooraan zichtbaar.
   if (front && n <= 10) {
-    const r=TOP-.2;
-    return {size:1,list:Array.from({length:n},(_,i)=>{
-      const a=.16+(i-(n-1)/2)*Math.min(.513,Math.PI/Math.max(1,n-1));
-      return [Math.sin(a)*r,DECK,Math.cos(a)*r];
-    })};
+    const arc=(count,r,y,step)=>Array.from({length:count},(_,i)=>{
+      const a=.16+(i-(count-1)/2)*step;
+      return [Math.sin(a)*r,y,Math.cos(a)*r];
+    });
+    return {size:1,list:[...arc(above,TOP-.2,DECK,.5),...arc(n-above,LEDGE-.36,MID,.42)]};
   }
   for (const gap of [.46,.38,.31,.25,.2,.16,.13]) {
     const rings = [];
@@ -23,10 +25,10 @@ function slots(n, front) {
     const total = room.reduce((a, b) => a + b, 0);
     if (total < n && gap > .13) continue;
     let left = Math.min(n, total), space = total;
-    const list = [], few = left <= room[0];
+    const list = [], few = left <= room[0], rim = rings.findIndex(([, y]) => y === MID);
     rings.forEach(([r, y], k) => {
-      // Weinig kaarsjes staan in één ring; meer worden eerlijk over de ringen verdeeld.
-      const here = few ? (k ? 0 : left) : Math.round(left * room[k] / space);
+      // Weinig kaarsjes staan in één ring per laag; meer worden eerlijk over de ringen verdeeld.
+      const here = few ? (k ? k === rim ? left - above : 0 : above) : Math.round(left * room[k] / space);
       if (!few) { left -= here; space -= room[k]; }
       for (let i = 0; i < here; i++) {
         const a = tau * i / here + k * 1.3 + .35;
@@ -183,7 +185,7 @@ function goldfish(root, kit) {
 }
 
 // Neptunus loopt één keer rond de zon. Elk aardje op zijn baan is één jaar bij ons.
-function neptune(root, kit) {
+function neptune(root, kit, item) {
   const { group, ball, flat, batch, mesh } = kit;
   const all = group(root);
   all.rotation.x = .1;
@@ -200,7 +202,7 @@ function neptune(root, kit) {
   const small = new THREE.SphereGeometry(1, 16, 12);
   mesh(earth, small, new THREE.MeshStandardMaterial({ map:planetSkin(['#2b6df0','#2b6df0'], true), roughness:.7 })).scale.setScalar(.17);
   const giant = group(all);
-  const skin = mesh(giant, new THREE.SphereGeometry(.88, 48, 32), new THREE.MeshStandardMaterial({ map:planetSkin(['#2749c9','#3f74ee','#5d98ff','#3a6be6','#2f58d8','#4c86f7','#274bc4']), roughness:.62 }));
+  const skin = mesh(giant, new THREE.SphereGeometry(.88, 48, 32), new THREE.MeshStandardMaterial({ map:planetSkin(['#2749c9','#3f74ee','#5d98ff','#3a6be6','#2f58d8','#4c86f7','#274bc4'], false, item.signs), roughness:.62 }));
   giant.rotation.z = .42;
   const beads = batch(all, new THREE.SphereGeometry(1, 12, 9), new THREE.MeshStandardMaterial({ map:planetSkin(['#2b6df0','#2b6df0'], true), roughness:.7 }), 900);
   const start = .62;
@@ -237,10 +239,12 @@ function disc() {
   x.fillRect(0, 0, 128, 128);
   return new THREE.CanvasTexture(c);
 }
-function planetSkin(bands, land) {
+function planetSkin(bands, land, signs) {
   const c = document.createElement('canvas');
-  c.width = 256; c.height = 128;
+  const k = signs ? 4 : 1;
+  c.width = 256 * k; c.height = 128 * k;
   const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128);
+  x.scale(k, k);
   bands.forEach((color, i) => g.addColorStop(i / (bands.length - 1), color));
   x.fillStyle = g;
   x.fillRect(0, 0, 256, 128);
@@ -254,6 +258,16 @@ function planetSkin(bands, land) {
     for (let i = 0; i < 9; i++) { x.beginPath(); x.ellipse((i * 67) % 256, 20 + (i * 37) % 90, 26, 1.8, 0, 0, tau); x.fill(); }
     x.globalAlpha = .55; x.fillStyle = '#1c36a0';
     x.beginPath(); x.ellipse(96, 78, 17, 8, 0, 0, tau); x.fill();
+  }
+  // Op het startscherm drijven de witte wolken van Neptunus als rekentekens voorbij.
+  if (signs) {
+    x.globalAlpha = .5; x.strokeStyle = '#dcebff'; x.lineCap = 'round'; x.lineWidth = 3.4;
+    const bar = (a, b, u, v) => { x.beginPath(); x.moveTo(a - u, b - v); x.lineTo(a + u, b + v); x.stroke(); };
+    for (const a of [0, 128]) {
+      bar(a + 22, 60, 8, 0); bar(a + 22, 60, 0, 8);
+      bar(a + 64, 46, 8, 0); bar(a + 64, 54, 8, 0);
+      bar(a + 106, 62, 6, 6); bar(a + 106, 62, 6, -6);
+    }
   }
   const map = new THREE.CanvasTexture(c);
   map.colorSpace = THREE.SRGBColorSpace;

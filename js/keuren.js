@@ -1800,7 +1800,13 @@
       candidates = null;
       state.useDb = db;
       const badge = $('storeBadge');
-      badge.textContent = db ? 'Bewaard in database' : 'Alleen in deze browser';
+      badge.textContent = db ? 'Bewaard in database' : '';
+      if (!db) {
+        const login = document.createElement('a');
+        login.href = 'admin.html';
+        login.textContent = 'Niet ingelogd: log in om te bewaren';
+        badge.append(login);
+      }
       badge.classList.toggle('local', !db);
       badge.title = db ? 'Ingelogd als admin; oordelen gaan naar Supabase.' : 'Niet ingelogd: oordelen blijven in deze browser. Log in via Admin.';
       headSha = loadedSha;

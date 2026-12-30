@@ -15,12 +15,11 @@ function unpack(p) {
     })),
   };
 }
-// Alleen de presentatie verschilt. Tekst, oplossingen en bron blijven die van de bibliotheek.
 const sets = {
   2: { palettes:['nebula','sunset','teal'], load:() => import('./mini/culture.js') },
   3: { palettes:['altitude','lagoon','summit'], load:() => import('./mini/journey.js') },
   4: { palettes:['teal','indigo','orchid'], load:() => import('./mini/years.js') },
-  6: { palettes:['teal','orchid','marine'], load:() => import('./mini/records.js') },
+  6: { palettes:['nebula','orchid','marine'], load:() => import('./mini/records.js') },
   7: { palettes:['sunset','teal','marine'], load:() => import('./mini/sizes.js') },
   8: { palettes:['sunset','lagoon','indigo'], load:() => import('./mini/ages.js') },
   9: { palettes:['marine','nebula','sunset'], load:() => import('./mini/editions.js') },
@@ -32,6 +31,18 @@ const sets = {
   16: { palettes:['marine','lagoon','orchid'], load:() => import('./mini/heights.js') },
   17: { palettes:['nebula','marine','sunset'], load:() => import('./mini/family.js') },
   18: { palettes:['nebula','indigo','orchid'], load:() => import('./mini/nursery.js') },
+  19: { palettes:['sunset','lagoon','nebula'], load:() => import('./mini/eggs.js') },
+  20: { palettes:['indigo','sunset','marine'], load:() => import('./mini/storms.js') },
+  21: { palettes:['orchid','summit','teal'], load:() => import('./mini/survivors.js') },
+  22: { palettes:['lagoon','nebula','altitude'], load:() => import('./mini/speeds.js') },
+  23: { palettes:['marine','summit','orchid'], load:() => import('./mini/blooms.js') },
+  24: { palettes:['sunset','lagoon','indigo'], load:() => import('./mini/bargains.js') },
+  25: { palettes:['marine','sunset','teal'], load:() => import('./mini/stretch.js') },
+  26: { palettes:['nebula','altitude','summit'], load:() => import('./mini/titans.js') },
+  27: { palettes:['sunset','indigo','teal'], load:() => import('./mini/aloft.js') },
+  28: { palettes:['sunset','orchid','marine'], load:() => import('./mini/sparks.js') },
+  29: { palettes:['indigo','lagoon','sunset'], load:() => import('./mini/days.js') },
+  30: { palettes:['nebula','altitude','teal'], load:() => import('./mini/night.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);
@@ -40,9 +51,12 @@ export const library = bank.map(entry => {
     puzzle.loadModels = set.load;
     puzzle.items.forEach((item,i) => { item.palette = set.palettes[i]; });
   }
-  puzzle.hasWorld = Boolean(set || puzzle.finale);
   return puzzle;
 });
+// Het mooiste beeld van elke puzzel, voor het startscherm en voor de vraag van morgen: per puzzel het nummer van de vraag.
+export const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1, 12:2, 13:2, 14:2, 15:2, 16:2, 17:2, 18:1,
+  19:0, 20:2, 21:2, 22:1, 23:2, 24:1, 25:1, 26:2, 27:0, 28:2, 29:1, 30:0 };
+
 // Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
 export const picture = (id, i) => asset(`pics/${id}-${i}.webp`);
 // Haalt de 3D-code en modellen op. Het resultaat zet de beelden van deze puzzel op een canvas.
@@ -53,28 +67,3 @@ export async function loadScenes(puzzle) {
   return (canvas, setColour) => scenes(puzzle, canvas, setColour, models?.default);
 }
 export const byNumber = (list, number) => list.find(p => p.id === Number(number));
-
-// Zowel de bibliotheek als 'Volgende puzzel' gebruikt de gekozen selectie.
-export function selection(list, {filter, q}, played) {
-  const term = (q || '').toLocaleLowerCase().trim().replace(/^#/, '');
-  const number = /^\d+$/.test(term) ? Number(term) : null;
-  return list.filter(p => {
-    if (filter === 'world' && !p.hasWorld) return false;
-    if (filter === 'unplayed' && played?.has(String(p.id))) return false;
-    if (filter && !['world','unplayed'].includes(filter) && p.level !== filter) return false;
-    if (number !== null) return p.id === number;
-    return !term || p.items.some(it => (it.name + ' ' + it.q).toLocaleLowerCase().includes(term));
-  });
-}
-export const levelName = level => ({
-  easy: t('Makkelijk', 'Easy'),
-  intermediate: t('Gemiddeld', 'Medium'),
-  hard: t('Moeilijk', 'Hard'),
-  'extremely-hard': t('Extreem', 'Extreme'),
-})[level];
-export async function collection(mode) {
-  if (mode === 'connection') return (await import('./bank/connection.js')).default.map(unpack);
-  if (mode === 'chain') return (await import('./bank/chain.js')).default.map(unpack);
-  if (mode === 'race' || mode === 'live') return (await import('./bank/race.js')).default.map(unpack);
-  return library;
-}

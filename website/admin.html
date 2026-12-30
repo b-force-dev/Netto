@@ -1,558 +1,90 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Alleen eigen scripts, en Supabase in één vaste versie met controlegetal. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://bqatnnouxkjdzvvhqbly.supabase.co; base-uri 'self'; form-action 'none'">
   <title>Netto Admin</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="css/admin.css?v=3">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="data/netto_translations_en.js?v=61"></script>
-  <script src="js/i18n.js?v=89"></script>
-  <script src="js/daily-photos.js?v=5"></script>
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/admin.css?v=4">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha256-TsO36HseQcOxHmL/OloGa7jzXMGKnwbql+A+1YlSt4I=" crossorigin="anonymous"></script>
 </head>
 <body>
   <main class="admin-shell">
     <section id="authView" class="panel auth-panel" hidden>
-      <p class="eyebrow">NETTO / ADMIN</p>
-      <h1>Admin login</h1>
-      <p class="muted-dark">Log in met je Supabase-account. Alleen een account dat in <code>admin_users</code> staat krijgt toegang.</p>
-      <form id="loginForm">
+      <h1>Netto Admin</h1>
+      <form id="loginForm" hidden>
         <label for="email">E-mailadres</label>
         <input id="email" type="email" autocomplete="username" required>
         <label for="password">Wachtwoord</label>
         <input id="password" type="password" autocomplete="current-password" required>
         <button type="submit">Inloggen</button>
+        <button id="forgotButton" class="link-button" type="button">Wachtwoord vergeten?</button>
       </form>
-      <button id="forgotButton" class="link-button" type="button">Wachtwoord vergeten?</button>
       <form id="forgotForm" hidden>
-        <label for="resetEmail">E-mailadres voor reset</label>
+        <p class="muted-dark">Je krijgt een mail met een link om een nieuw wachtwoord te kiezen.</p>
+        <label for="resetEmail">E-mailadres</label>
         <input id="resetEmail" type="email" autocomplete="email" required>
-        <button type="submit">Resetlink sturen</button>
+        <button type="submit">Mail sturen</button>
+        <button class="link-button" type="button" data-back>Terug</button>
       </form>
-      <form id="newPasswordForm" hidden>
-        <h2>Nieuw wachtwoord</h2>
-        <div id="currentPasswordRow" hidden>
+      <form id="codeForm" hidden>
+        <p class="muted-dark">Vul de code van 6 cijfers uit je authenticator-app in.</p>
+        <label for="code">Code</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required>
+        <button type="submit">Doorgaan</button>
+        <button class="link-button" type="button" data-logout>Uitloggen</button>
+      </form>
+      <form id="passwordForm" hidden>
+        <div id="currentRow">
           <label for="currentPassword">Huidig wachtwoord</label>
           <input id="currentPassword" type="password" autocomplete="current-password">
         </div>
-        <label for="newPassword">Nieuw wachtwoord</label>
-        <input id="newPassword" type="password" minlength="8" autocomplete="new-password" required>
-        <label for="confirmPassword">Herhaal wachtwoord</label>
-        <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
+        <label for="newPassword">Nieuw wachtwoord (minstens 12 tekens)</label>
+        <input id="newPassword" type="password" minlength="12" autocomplete="new-password" required>
+        <label for="confirmPassword">Herhaal nieuw wachtwoord</label>
+        <input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required>
         <button type="submit">Opslaan</button>
-        <button id="cancelPassword" class="link-button" type="button" hidden>Annuleren</button>
+        <button id="cancelPassword" class="link-button" type="button">Annuleren</button>
       </form>
       <p id="authMessage" class="message" role="alert"></p>
     </section>
 
-    <section id="dashboardView">
+    <section id="dashboardView" hidden>
       <header class="dashboard-header">
-        <div><p class="eyebrow">NETTO / ADMIN</p><h1>Dashboard</h1><p id="identity"></p></div>
-        <div class="dashboard-actions"><a class="secondary-link" href="keuren.html">Vragenbank →</a> <button id="changePasswordButton" class="secondary" type="button">Wachtwoord wijzigen</button> <button id="logoutButton" class="secondary" type="button">Uitloggen</button></div>
+        <div><h1>Netto Admin</h1><p id="identity"></p></div>
+        <div class="dashboard-actions">
+          <a class="secondary-link" href="keuren.html">Vragenbank</a>
+          <a class="secondary-link" href="./">Naar de site</a>
+          <button class="secondary" type="button" data-logout>Uitloggen</button>
+        </div>
       </header>
-      <p id="dashboardMessage" class="message" role="alert"></p>
-      <section class="metric-grid">
-        <article class="metric"><span>Spelers (geen telling)</span><strong id="userCount">—</strong></article>
-        <article class="metric"><span>Inzendingen</span><strong id="reviewCount">—</strong></article>
-        <article class="metric"><span>Dailies gepland tot</span><strong id="plannedThrough">—</strong></article>
-      </section>
-
-      <section class="panel" id="composerPanel">
-        <h2>Volgende daily samenstellen</h2>
-        <p class="muted-dark" id="composerIntro">Laden…</p>
-
-        <div class="composer-grid">
-          <div>
-            <div class="composer-tabs" id="composerTabs">
-              <button type="button" class="composer-tab is-active" data-source="library">Ongebruikte puzzels</button>
-              <button type="button" class="composer-tab" data-source="submissions">Inzendingen van spelers</button>
-            </div>
-            <div id="composerList" class="composer-list"><p class="muted-dark">Laden…</p></div>
-          </div>
-
-          <aside class="composer-side">
-            <h3>Inplannen</h3>
-            <label for="composerDate">Datum</label>
-            <input type="date" id="composerDate">
-
-            <label for="composerPhoto">Foto</label>
-            <select id="composerPhoto"><option value="">Geen foto</option></select>
-            <img id="composerPhotoPreview" class="composer-photo-preview" alt="" hidden>
-
-            <label for="composerAlt">Alt-tekst</label>
-            <input type="text" id="composerAlt" placeholder="Wat zie je op de foto?">
-
-            <label for="composerCredit">Bronvermelding</label>
-            <input type="text" id="composerCredit" placeholder="Foto: maker, licentie">
-
-            <label for="composerSource">Bron-URL</label>
-            <input type="url" id="composerSource" placeholder="https://commons.wikimedia.org/wiki/File:…">
-
-            <div class="composer-preview" id="composerPreview">
-              <p class="muted-dark">Kies eerst een puzzel.</p>
-            </div>
-
-            <button type="button" id="composerSchedule" disabled>Plan deze daily in</button>
-            <p class="message" id="composerMessage" role="alert"></p>
-          </aside>
+      <section class="panel" id="security">
+        <h2>Beveiliging</h2>
+        <p id="twoStepState" class="muted-dark"></p>
+        <div class="security-actions">
+          <button id="twoStepStart" type="button" hidden>Inloggen in twee stappen aanzetten</button>
+          <button id="changePassword" type="button">Wachtwoord wijzigen</button>
         </div>
-
-        <h3 class="composer-subhead">Al ingepland</h3>
-        <div id="composerScheduled" class="composer-scheduled"><p class="muted-dark">Laden…</p></div>
+        <form id="twoStepForm" hidden>
+          <ol>
+            <li>Open een authenticator-app op je telefoon, bijvoorbeeld Google Authenticator.</li>
+            <li>Scan deze code. <img id="qr" alt="QR-code voor je authenticator-app" width="200" height="200"></li>
+            <li>Bewaar deze sleutel op een veilige plek, voor als je je telefoon kwijtraakt: <code id="secret"></code></li>
+            <li><label for="firstCode">Vul de code van 6 cijfers uit de app in.</label>
+              <input id="firstCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required></li>
+          </ol>
+          <button type="submit">Aanzetten</button>
+        </form>
+        <p id="securityMessage" class="message" role="alert"></p>
       </section>
-
-      <section class="panel" id="dailyPracticePanel">
-        <h2>Geplande Dailies spelen</h2>
-        <p class="muted-dark">Alleen voor admins. Je kunt ook toekomstige Dailies oefenen. Dit telt niet mee voor scores, streaks of het klassement.</p>
-        <button type="button" id="dailyPracticeReload" class="secondary">Planning vernieuwen</button>
-        <p id="dailyPracticeMessage" class="message" role="status"></p>
-        <label for="dailyPracticeSelect">Kies een Daily</label>
-        <select id="dailyPracticeSelect" disabled></select>
-        <div id="dailyPracticeGame"></div>
-      </section>
-
-      <section class="panel" id="reviewPanel">
-        <h2>Vraag- &amp; puzzel-review</h2>
-        <p class="muted-dark">Inzendingen van spelers. Accepteren of weigeren stuurt automatisch een melding naar de speler. Fouten in de berekening zie je direct.</p>
-        <div class="review-filter" id="reviewFilter">
-          <button type="button" class="review-filter-btn is-active" data-status="nieuw">Nieuw</button>
-          <button type="button" class="review-filter-btn" data-status="geaccepteerd">Geaccepteerd</button>
-          <button type="button" class="review-filter-btn" data-status="geweigerd">Geweigerd</button>
-        </div>
-        <div id="reviewList" class="review-list"><p class="muted-dark">Laden…</p></div>
-      </section>
-
-      <section class="panel"><h2>Status</h2><p class="muted-dark">Het huidige toegangsbeleid laat alleen de eigen profielrij zien; daarom toont dit dashboard geen misleidend spelersaantal. Dit dashboard leest alleen overige gegevens waarvoor jouw Supabase-rechten toegang geven.</p></section>
+      <section class="panel" id="usagePanel"></section>
     </section>
   </main>
-<script src="js/usage-admin.js?v=1"></script>
-<script src="js/admin-daily-practice.js?v=1"></script>
-<script>
-(() => {
-  const SUPABASE_URL = 'https://bqatnnouxkjdzvvhqbly.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxYXRubm91eGtqZHp2dmhxYmx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc4MzMwMDAsImV4cCI6MjEwMzQwOTAwMH0.KtjxuC3gyixJjQqKpwPd1b7wzg0VPbm-_EgeUc9iZAI';
-  const $ = id => document.getElementById(id);
-  // Vastleggen vóór createClient: Supabase haalt deze gegevens zelf uit het adres.
-  const linkParams = new URLSearchParams(window.location.hash.slice(1));
-  let isRecovery = linkParams.get('type') === 'recovery' && linkParams.has('access_token');
-  const linkExpired = linkParams.has('error_code');
-  const client = SUPABASE_ANON_KEY.startsWith('eyJ') ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-  const setMessage = (id, text, error = false) => { const el = $(id); el.textContent = text || ''; el.classList.toggle('error', error); };
-  const showAuth = () => { $('authView').hidden = false; $('dashboardView').hidden = true; };
-  const showDashboard = () => { $('authView').hidden = true; $('dashboardView').hidden = false; };
-
-  let currentReviewStatus = 'nieuw';
-
-  async function requireAdmin(user) {
-    if (!client) return;
-    const { data, error } = await client.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
-    if (error) throw new Error('Admincontrole mislukt: ' + error.message);
-    if (!data) throw new Error('Dit account staat niet in admin_users.');
-  }
-  async function tableCount(table) {
-    const { count, error } = await client.from(table).select('*', { count: 'exact', head: true });
-    return error ? null : count;
-  }
-
-  // ===== Review: inzendingen laden, renderen en beoordelen =====
-  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  const currentLocale = () => window.NettoI18n?.locale() === 'nl' ? 'nl-NL' : 'en-GB';
-  const fmt = n => (n === null || n === undefined) ? '?' : Number(n).toLocaleString(currentLocale());
-
-  function submissionCalc(row) {
-    if (row.type === 'puzzel') {
-      const op = row.operator || '×';
-      const expected = op === '×' ? row.a1 * row.a2 : op === '÷' ? row.a1 / row.a2 : op === '+' ? row.a1 + row.a2 : row.a1 - row.a2;
-      const exact = Number.isInteger(expected) && Math.abs(expected - Number(row.a3)) < 1e-9;
-      return { text: `${fmt(row.a1)} ${op} ${fmt(row.a2)} = ${fmt(row.a3)}`, exact, expected: fmt(expected) };
-    }
-    return { text: null, exact: true, expected: null };
-  }
-
-  function renderSubmission(row) {
-    const calc = submissionCalc(row);
-    const date = row.created_at ? new Date(row.created_at).toLocaleString(currentLocale(), { dateStyle: 'short', timeStyle: 'short' }) : '';
-    const isNieuw = row.status === 'nieuw';
-    const calcHtml = calc.text
-      ? `<span class="review-calc ${calc.exact ? 'ok' : 'bad'}">${esc(calc.text)}${calc.exact ? ' ✓' : ` ✗ (moet ${calc.expected} zijn)`}</span>`
-      : '<span class="review-calc none">losse vraag · antwoord ' + (row.a1 !== null && row.a1 !== undefined ? esc(fmt(row.a1)) : 'onbekend') + '</span>';
-    const answerHtml = row.type !== 'puzzel' && (row.a1 === null || row.a1 === undefined)
-      ? '<p class="review-warning">⚠ Antwoord ontbreekt — zoek het zelf uit voor acceptatie.</p>'
-      : '';
-    // Id's zijn uuid's, dus niet in een inline onclick interpoleren; dat levert
-    // ongeldige JS op. Via data-attributen en één listener op de lijst.
-    const actions = isNieuw
-      ? `<div class="review-actions">
-           <button type="button" class="review-btn accept" data-id="${esc(row.id)}" data-status="geaccepteerd">✓ Accepteren</button>
-           <button type="button" class="review-btn deny" data-id="${esc(row.id)}" data-status="geweigerd">✕ Weigeren</button>
-         </div>`
-      : `<div class="review-actions"><span class="review-status ${row.status === 'geaccepteerd' ? 'acc' : 'den'}">${row.status}</span></div>`;
-    return `<article class="review-card">
-      <div class="review-head">
-        <span class="review-type">${row.type === 'puzzel' ? '🧩 Puzzel' : '❓ Vraag'}</span>
-        <span class="review-meta">${esc(row.username || 'anoniem')} · ${date}</span>
-      </div>
-      <ol class="review-questions">
-        <li><b>${esc(row.q1)}</b>${row.a1 !== null && row.a1 !== undefined ? ` — <b>${esc(fmt(row.a1))}</b>` : ''}</li>
-        ${row.q2 ? `<li><b>${esc(row.q2)}</b> — <b>${esc(fmt(row.a2))}</b></li>` : ''}
-        ${row.q3 ? `<li><b>${esc(row.q3)}</b> — <b>${esc(fmt(row.a3))}</b></li>` : ''}
-      </ol>
-      ${calcHtml}
-      ${answerHtml}
-      ${row.note ? `<p class="review-note">💬 ${esc(row.note)}</p>` : ''}
-      ${actions}
-    </article>`;
-  }
-
-  async function loadSubmissions() {
-    const list = $('reviewList');
-    if (!client) { list.innerHTML = '<p class="muted-dark">Supabase-key ontbreekt in admin.html.</p>'; return; }
-    try {
-      let query = client.from('question_submissions').select('*').order('created_at', { ascending: false }).limit(100);
-      if (currentReviewStatus) query = query.eq('status', currentReviewStatus);
-      const { data, error } = await query;
-      if (error) throw error;
-      if (!data || !data.length) { list.innerHTML = `<p class="muted-dark">Geen ${currentReviewStatus}-inzendingen.</p>`; return; }
-      list.innerHTML = data.map(renderSubmission).join('');
-    } catch (err) {
-      list.innerHTML = `<p class="muted-dark">Kon niet laden: ${esc(err.message)}. Draai eerst sectie 3–5 van supabase/schema.sql.</p>`;
-    }
-  }
-
-  async function reviewSubmission(id, status) {
-    if (!client) return;
-    const verb = status === 'geaccepteerd' ? 'accepteren' : 'weigeren';
-    // Id's zijn uuid's; alleen het begin tonen houdt de melding leesbaar.
-    const kort = String(id).slice(0, 8);
-    if (!confirm(`Inzending ${kort}… ${verb}? De speler krijgt hier automatisch een melding van.`)) return;
-    const { error } = await client.rpc('admin_review_submission', { p_id: id, p_status: status });
-    setMessage('dashboardMessage', error ? 'Fout: ' + error.message : `Inzending ${kort}… ${status}. Speler is op de hoogte gebracht.`, !!error);
-    if (!error) await loadSubmissions();
-  }
-  $('reviewList').addEventListener('click', event => {
-    const btn = event.target.closest('.review-btn[data-id]');
-    if (btn) reviewSubmission(btn.dataset.id, btn.dataset.status);
-  });
-
-  $('reviewFilter').addEventListener('click', event => {
-    const btn = event.target.closest('.review-filter-btn');
-    if (!btn) return;
-    currentReviewStatus = btn.dataset.status;
-    document.querySelectorAll('.review-filter-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-    loadSubmissions();
-  });
-
-  // ===== Volgende daily samenstellen =====
-  // Bron kan een ongebruikte library-puzzel zijn of een geaccepteerde
-  // inzending. Beide worden naar dezelfde vorm gebracht, zodat de rest van het
-  // scherm niet hoeft te weten waar het vandaan kwam.
-  let composerSource = 'library';
-  let composerPick = null;
-  let composerUsedLibraryIds = new Set();
-  let composerTakenDates = new Set();
-
-  const OPERATORS = { '×': (a, b) => a * b, '÷': (a, b) => a / b, '+': (a, b) => a + b, '−': (a, b) => a - b };
-
-  function calcCheck(pick) {
-    const fn = OPERATORS[pick.operator];
-    if (!fn || [pick.a1, pick.a2, pick.a3].some(v => v === null || v === undefined)) {
-      return { ok: false, expected: null, unknown: true };
-    }
-    const expected = fn(Number(pick.a1), Number(pick.a2));
-    return { ok: Math.abs(expected - Number(pick.a3)) < 1e-9, expected, unknown: false };
-  }
-
-  function normalizeLibrary(row) {
-    return {
-      key: 'library:' + row.id, origin: 'library',
-      label: `Puzzel #${row.puzzle_number ?? '?'} · ${row.difficulty || 'onbekend'}`,
-      operator: row.operator || '×',
-      q1: row.q1_label, a1: row.q1_answer,
-      q2: row.q2_label, a2: row.q2_answer,
-      q3: row.q3_label, a3: row.q3_answer,
-      source_library_id: String(row.id), source_submission_id: null,
-    };
-  }
-
-  function normalizeSubmission(row) {
-    return {
-      key: 'submission:' + row.id, origin: 'submission',
-      label: `Inzending #${row.id} · ${row.username || 'anoniem'}`,
-      operator: row.operator || '×',
-      q1: row.q1, a1: row.a1, q2: row.q2, a2: row.a2, q3: row.q3, a3: row.a3,
-      source_library_id: null, source_submission_id: row.id,
-    };
-  }
-
-  function nextFreeDate() {
-    const date = new Date();
-    for (let i = 0; i < 400; i++) {
-      const iso = date.toISOString().slice(0, 10);
-      if (!composerTakenDates.has(iso)) return iso;
-      date.setDate(date.getDate() + 1);
-    }
-    return new Date().toISOString().slice(0, 10);
-  }
-
-  function renderComposerPreview() {
-    const box = $('composerPreview');
-    if (!composerPick) { box.innerHTML = '<p class="muted-dark">Kies eerst een puzzel.</p>'; $('composerSchedule').disabled = true; return; }
-    const check = calcCheck(composerPick);
-    const sum = `${fmt(composerPick.a1)} ${composerPick.operator} ${fmt(composerPick.a2)} = ${fmt(composerPick.a3)}`;
-    const verdict = check.unknown
-      ? '<span class="review-calc none">antwoorden onvolledig</span>'
-      : `<span class="review-calc ${check.ok ? 'ok' : 'bad'}">${esc(sum)}${check.ok ? ' ✓' : ` ✗ (moet ${fmt(check.expected)} zijn)`}</span>`;
-    box.innerHTML = `<p class="composer-preview-label">${esc(composerPick.label)}</p>
-      <ol class="review-questions">
-        <li>${esc(composerPick.q1)} — <b>${esc(fmt(composerPick.a1))}</b></li>
-        <li>${esc(composerPick.q2)} — <b>${esc(fmt(composerPick.a2))}</b></li>
-        <li>${esc(composerPick.q3)} — <b>${esc(fmt(composerPick.a3))}</b></li>
-      </ol>${verdict}`;
-    // Een puzzel waarvan de som niet klopt, mag er niet in.
-    $('composerSchedule').disabled = !check.ok;
-  }
-
-  function renderComposerList(rows, emptyText) {
-    const list = $('composerList');
-    if (!rows.length) { list.innerHTML = `<p class="muted-dark">${esc(emptyText)}</p>`; return; }
-    list.innerHTML = rows.map(pick => {
-      const check = calcCheck(pick);
-      const active = composerPick && composerPick.key === pick.key;
-      return `<button type="button" class="composer-card${active ? ' is-active' : ''}" data-key="${esc(pick.key)}">
-        <span class="composer-card-head">${esc(pick.label)}${check.ok ? '' : ' <em>som klopt niet</em>'}</span>
-        <span class="composer-card-q">${esc(pick.q1)}</span>
-        <span class="composer-card-sum">${esc(fmt(pick.a1))} ${esc(pick.operator)} ${esc(fmt(pick.a2))} = ${esc(fmt(pick.a3))}</span>
-      </button>`;
-    }).join('');
-  }
-
-  async function loadComposerSource() {
-    const list = $('composerList');
-    list.innerHTML = '<p class="muted-dark">Laden…</p>';
-    try {
-      if (composerSource === 'library') {
-        const { data, error } = await client.from('library_puzzles')
-          .select('id, puzzle_number, difficulty, operator, q1_label, q1_answer, q2_label, q2_answer, q3_label, q3_answer')
-          .order('puzzle_number').limit(400);
-        if (error) throw error;
-        const unused = (data || []).filter(row => !composerUsedLibraryIds.has(String(row.id)));
-        composerRows = unused.map(normalizeLibrary);
-        renderComposerList(composerRows, 'Alle library-puzzels zijn al als daily gebruikt.');
-      } else {
-        const { data, error } = await client.from('question_submissions')
-          .select('*').eq('status', 'geaccepteerd').order('created_at', { ascending: false }).limit(200);
-        if (error) throw error;
-        const puzzles = (data || []).filter(row => row.type === 'puzzel');
-        const losseVragen = (data || []).length - puzzles.length;
-        composerRows = puzzles.map(normalizeSubmission);
-        renderComposerList(composerRows, 'Nog geen geaccepteerde puzzel-inzendingen.');
-        if (losseVragen) {
-          $('composerList').insertAdjacentHTML('beforeend',
-            `<p class="muted-dark composer-hint">${losseVragen} geaccepteerde losse ${losseVragen === 1 ? 'vraag' : 'vragen'} niet getoond: een daily heeft drie vragen nodig die samen een kloppende som vormen.</p>`);
-        }
-      }
-    } catch (err) {
-      list.innerHTML = `<p class="muted-dark">Kon niet laden: ${esc(err.message)}</p>`;
-    }
-  }
-
-  let composerRows = [];
-
-  async function loadComposer() {
-    if (!client) { $('composerIntro').textContent = 'Supabase-key ontbreekt in admin.html.'; return; }
-    try {
-      const { data, error } = await client.rpc('netto_admin_daily_schedule');
-      if (error) throw error;
-      composerUsedLibraryIds = new Set((data || []).map(r => r.source_library_id).filter(Boolean).map(String));
-      composerTakenDates = new Set((data || []).map(r => r.scheduled_date).filter(Boolean));
-      // Tel alleen vrij te geven dagen, vanaf vandaag in de publicatietijdzone.
-      // Een verre einddatum of ongedateerde reserve mag een gat niet verbergen.
-      const vandaag = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'
-      }).format(new Date());
-      const datums = [...new Set((data || [])
-        .filter(r => r.status === 'scheduled' && r.scheduled_date >= vandaag)
-        .map(r => r.scheduled_date))].sort();
-      const laatste = datums[datums.length - 1];
-      const geplandeDatums = new Set(datums);
-      let dagenOver = 0;
-      const cursor = new Date(vandaag + 'T00:00:00Z');
-      while (geplandeDatums.has(cursor.toISOString().slice(0, 10))) {
-        dagenOver++;
-        cursor.setUTCDate(cursor.getUTCDate() + 1);
-      }
-      const waarschuwing = dagenOver < 14
-        ? ` ⚠ Nog ${dagenOver} aaneengesloten Daily-dag(en) vanaf vandaag. Eerste ontbrekende dag: ${cursor.toISOString().slice(0, 10)}. Vul de planning aan tot minstens 14 dagen.`
-        : '';
-      $('plannedThrough').textContent = laatste || '—';
-      $('composerIntro').textContent =
-        `${(data || []).length} dailies in de database, ingepland tot ${laatste || '—'}. `
-        + `Eerstvolgende vrije datum: ${nextFreeDate()}.${waarschuwing}`;
-      $('composerIntro').classList.toggle('composer-waarschuwing', dagenOver < 14);
-      $('composerDate').value = nextFreeDate();
-      renderScheduled(data || []);
-      await loadComposerSource();
-    } catch (err) {
-      $('plannedThrough').textContent = '—';
-      $('composerIntro').textContent = `Kon de planning niet laden: ${err.message}`;
-      $('composerList').innerHTML = '';
-      $('composerScheduled').innerHTML = '';
-    }
-  }
-
-  function renderScheduled(rows) {
-    const upcoming = rows.filter(r => r.scheduled_date).slice(0, 12);
-    $('composerScheduled').innerHTML = upcoming.length
-      ? upcoming.map(r => `<div class="composer-scheduled-row"><b>${esc(r.scheduled_date)}</b><span>${esc(r.status || '')}</span><span>${esc(String(r.question_1 || '').slice(0, 70))}</span></div>`).join('')
-      : '<p class="muted-dark">Nog niets ingepland.</p>';
-  }
-
-  function fillPhotoOptions() {
-    const select = $('composerPhoto');
-    const photos = window.NETTO_DAILY_PHOTOS || [];
-    const dir = window.NETTO_DAILY_PHOTO_DIR || 'fotos/assets/';
-    // De lijst bevat sinds de bronvermelding objecten in plaats van bestandsnamen.
-    select.innerHTML = '<option value="">Geen foto</option>' +
-      photos.map(p => `<option value="${esc(dir + p.file)}" data-credit="${esc(p.credit || '')}" data-source="${esc(p.source || '')}">${esc((p.credit || p.file).split(' · ')[0])}</option>`).join('');
-  }
-
-  async function scheduleDaily() {
-    if (!composerPick) return;
-    const date = $('composerDate').value;
-    if (!date) { setMessage('composerMessage', 'Kies een datum.', true); return; }
-    if (composerTakenDates.has(date)) { setMessage('composerMessage', `Er staat al een daily op ${date}.`, true); return; }
-    if (!confirm(`"${composerPick.label}" inplannen op ${date}?`)) return;
-
-    const payload = {
-      question_1: composerPick.q1, question_2: composerPick.q2, question_3: composerPick.q3,
-      true_answer_1: composerPick.a1, true_answer_2: composerPick.a2, true_answer_3: composerPick.a3,
-      operator: composerPick.operator, scheduled_date: date, status: 'scheduled',
-      image_path: $('composerPhoto').value || null,
-      image_alt: $('composerAlt').value || null,
-      image_credit: $('composerCredit').value || null,
-      image_source_url: $('composerSource').value || null,
-      source_library_id: composerPick.source_library_id,
-      source_submission_id: composerPick.source_submission_id,
-    };
-    const { error } = await client.from('puzzles').insert(payload);
-    if (error) { setMessage('composerMessage', 'Fout: ' + error.message, true); return; }
-    setMessage('composerMessage', `Ingepland op ${date}.`);
-    composerPick = null;
-    renderComposerPreview();
-    await loadComposer();
-  }
-
-  function initComposer() {
-    fillPhotoOptions();
-    $('composerTabs').addEventListener('click', event => {
-      const btn = event.target.closest('.composer-tab');
-      if (!btn) return;
-      composerSource = btn.dataset.source;
-      document.querySelectorAll('.composer-tab').forEach(b => b.classList.toggle('is-active', b === btn));
-      loadComposerSource();
-    });
-    $('composerList').addEventListener('click', event => {
-      const card = event.target.closest('.composer-card');
-      if (!card) return;
-      composerPick = composerRows.find(p => p.key === card.dataset.key) || null;
-      document.querySelectorAll('.composer-card').forEach(c => c.classList.toggle('is-active', c === card));
-      renderComposerPreview();
-    });
-    $('composerPhoto').addEventListener('change', event => {
-      const preview = $('composerPhotoPreview');
-      preview.hidden = !event.target.value;
-      if (event.target.value) preview.src = event.target.value;
-      // Bronvermelding meteen overnemen uit de catalogus: bij CC BY en CC BY-SA
-      // is naamsvermelding verplicht, dus dat veld mag niet leeg blijven omdat
-      // iemand vergat het te typen. Handmatig aanpassen kan nog steeds.
-      const option = event.target.selectedOptions[0];
-      if (option && option.dataset.credit) {
-        $('composerCredit').value = option.dataset.credit;
-        $('composerSource').value = option.dataset.source || '';
-      }
-    });
-    $('composerSchedule').addEventListener('click', scheduleDaily);
-  }
-
-  async function loadDashboard(user) {
-    await requireAdmin(user);
-    showDashboard(); $('identity').textContent = user.email || user.id;
-    window.NettoUsageAdmin.load(client);
-    window.NettoAdminDailyPractice.init(client);
-    if (!client) { ['userCount','reviewCount','plannedThrough'].forEach(id => $(id).textContent = '—'); return; }
-    const reviews = await tableCount('question_submissions');
-    $('userCount').textContent = '—';
-    $('reviewCount').textContent = reviews ?? '—';
-    loadSubmissions();
-    initComposer();
-    loadComposer();
-  }
-
-  $('loginForm').addEventListener('submit', async event => {
-    event.preventDefault(); setMessage('authMessage','');
-    const { data, error } = await client.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
-    if (error) { setMessage('authMessage', error.message, true); return; }
-    try { await loadDashboard(data.user); } catch (err) { await client.auth.signOut(); setMessage('authMessage', err.message, true); }
-  });
-  $('forgotButton').addEventListener('click', () => { $('forgotForm').hidden = !$('forgotForm').hidden; $('resetEmail').value = $('email').value; });
-  $('forgotForm').addEventListener('submit', async event => {
-    event.preventDefault(); setMessage('authMessage','');
-    const { error } = await client.auth.resetPasswordForEmail($('resetEmail').value.trim(), { redirectTo: window.location.href.split('#')[0] });
-    setMessage('authMessage', error ? error.message : 'Resetlink verstuurd. Controleer je e-mail.');
-  });
-  // Hetzelfde formulier voor de link uit de mail en voor de knop in het dashboard.
-  // Alleen bij die knop wordt het huidige wachtwoord gevraagd.
-  function showPasswordForm(askCurrent) {
-    showAuth(); setMessage('authMessage','');
-    $('newPasswordForm').reset();
-    ['loginForm','forgotButton','forgotForm'].forEach(id => $(id).hidden = true);
-    $('currentPasswordRow').hidden = !askCurrent; $('currentPassword').required = askCurrent;
-    $('cancelPassword').hidden = !askCurrent;
-    $('newPasswordForm').hidden = false;
-  }
-  function closePasswordForm() {
-    $('newPasswordForm').reset(); $('newPasswordForm').hidden = true;
-    $('loginForm').hidden = false; $('forgotButton').hidden = false;
-  }
-  $('changePasswordButton').addEventListener('click', () => showPasswordForm(true));
-  $('cancelPassword').addEventListener('click', () => { closePasswordForm(); setMessage('authMessage',''); showDashboard(); });
-  $('newPasswordForm').addEventListener('submit', async event => {
-    event.preventDefault(); setMessage('authMessage','');
-    if ($('newPassword').value !== $('confirmPassword').value) { setMessage('authMessage','De wachtwoorden komen niet overeen.',true); return; }
-    const button = event.submitter; if (button) button.disabled = true;
-    try {
-      if (!$('currentPasswordRow').hidden) {
-        const { data } = await client.auth.getSession();
-        if (!data.session) throw new Error('Je bent uitgelogd. Log eerst opnieuw in.');
-        const { error } = await client.auth.signInWithPassword({ email: data.session.user.email, password: $('currentPassword').value });
-        if (error) throw new Error(error.code === 'invalid_credentials' ? 'Je huidige wachtwoord klopt niet.' : error.message);
-      }
-      const { error } = await client.auth.updateUser({ password: $('newPassword').value });
-      if (error) throw error;
-      isRecovery = false;
-      // Overal uitloggen: wie het oude wachtwoord gebruikte, is er dan ook uit.
-      const { error: signOutError } = await client.auth.signOut();
-      closePasswordForm();
-      if (signOutError) setMessage('authMessage','Wachtwoord gewijzigd, maar uitloggen op andere apparaten is mislukt.',true);
-      else setMessage('authMessage','Wachtwoord gewijzigd. Log opnieuw in.');
-    } catch (err) { setMessage('authMessage',err.message,true); }
-    finally { if (button) button.disabled = false; }
-  });
-  $('logoutButton').addEventListener('click', async () => { await client.auth.signOut(); showAuth(); setMessage('authMessage','Uitgelogd.'); });
-  client?.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') { isRecovery = true; showPasswordForm(false); } });
-  client?.auth.getSession().then(async ({ data }) => {
-    if (linkExpired) history.replaceState(null, '', window.location.pathname + window.location.search);
-    // De link uit de mail logt meteen in; toon dan eerst het wachtwoordformulier.
-    if (isRecovery && data.session) { showPasswordForm(false); return; }
-    if (!data.session) {
-      showAuth();
-      if (isRecovery || linkExpired) { $('forgotForm').hidden = false; setMessage('authMessage','Deze resetlink is verlopen of al gebruikt. Vraag een nieuwe aan.',true); }
-      return;
-    }
-    try { await loadDashboard(data.session.user); } catch (err) { await client.auth.signOut(); showAuth(); setMessage('authMessage', err.message, true); }
-  });
-})();
-</script>
+  <script src="js/usage-admin.js?v=2"></script>
+  <script src="js/admin.js?v=2"></script>
 </body>
 </html>

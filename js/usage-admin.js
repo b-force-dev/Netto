@@ -1,19 +1,13 @@
 // Receives the existing authenticated admin client; never creates another session.
 window.NettoUsageAdmin = {
   async load(client) {
-    let section = document.getElementById('usagePanel');
-    if (!section) {
-      section = document.createElement('section');
-      section.id = 'usagePanel';
-      section.className = 'panel';
-      document.getElementById('composerPanel').before(section);
-    }
+    const section = document.getElementById('usagePanel');
     section.replaceChildren();
     const heading = document.createElement('h2');
     heading.textContent = 'Bezoekers';
     const note = document.createElement('p');
     note.className = 'muted-dark';
-    note.textContent = 'Laatste 30 dagen (Londense daggrens). Uniek per browsercode, geen personen. D1/D7: terug op exact dag 1/7 na eerste bezoek; — betekent nog niet meetbaar. Starts/finishes zijn spelacties; delen telt deelpogingen. DNT/GPC en lokale bezoeken ontbreken.';
+    note.textContent = 'Laatste 30 dagen, dag volgens Londen. Eén browser telt als één bezoeker. D1 en D7: hoeveel nieuwe bezoekers na precies 1 of 7 dagen terugkwamen; een streepje betekent nog niet te meten. Wie meten uitzet in de browser, telt niet mee.';
     section.append(heading, note);
     try {
       const { data, error } = await client.rpc('netto_admin_usage');

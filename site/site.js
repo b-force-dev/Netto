@@ -1,8 +1,8 @@
 import { href, icon, params, setupPage } from './ui.js';
 import { NL, t } from './taal.js';
-import { settings } from './store.js';
-import { dateKey, dailyId, isDate } from './rules.js';
-import { byNumber, collection } from './catalog.js';
+import { read, settings } from './store.js';
+import { dateKey, dailyId, firstDay, isDate } from './rules.js';
+import { byNumber, library } from './catalog.js';
 
 document.documentElement.lang = NL ? 'nl' : 'en';
 document.documentElement.dataset.motion = settings().motion ? 'on' : 'off';
@@ -28,24 +28,17 @@ const home = async () => (await import('./home.js')).home();
 
 async function route() {
   const page = params.get('page');
-  if (params.has('p') || params.has('daily')) {
-    const day = params.has('daily') ? params.get('daily') || dateKey() : null;
-    const mode = day ? 'daily' : params.get('mode') || 'library';
-    if (!['library', 'daily', 'connection', 'chain'].includes(mode)) return home();
-    if (mode === 'daily' && (!isDate(day) || day > dateKey())) return home();
-    const list = await collection(mode);
-    const puzzle = byNumber(list, day ? dailyId(day) : params.get('p'));
-    if (!puzzle) return home();
+  // Een vraag van een vriend (?ask=) opent meteen die Daily.
+  const ask = params.get('ask')?.split('.')[2];
+  if (params.has('daily') || ask) {
+    const day = params.get('daily') || ask || dateKey();
+    if (!isDate(day) || day > dateKey() || day < firstDay && !read('result.daily.' + day)) return home();
     const { play } = await import('./game.js');
-    return play({ mode, key:day || puzzle.id, list, puzzle, review:params.get('review') === '1' });
+    return play(day, byNumber(library, dailyId(day)));
   }
-  if (['library','connection','chain'].includes(page)) {
-    const { libraryPage } = await import('./library.js');
-    return libraryPage(page);
-  }
+  if (page === 'leaderboard') return (await import('./board.js')).showBoard();
   if (['calendar','stats'].includes(page)) return (await import('./stats.js')).showProgress(page);
-  if (['how','settings','about','submit'].includes(page)) return (await import('./pages.js')).showPage(page);
-  if (['race','live'].includes(page)) return (await import('./match.js')).matchPage(page);
+  if (['how','settings','about'].includes(page)) return (await import('./pages.js')).showPage(page);
   return home();
 }
 

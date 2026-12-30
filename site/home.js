@@ -1,40 +1,43 @@
 import { t } from './taal.js';
-import { dateKey } from './rules.js';
-import { read, results, settings } from './store.js';
-import { byNumber, library, loadScenes } from './catalog.js';
+import { dailyId, dateKey, firstDay, isDate } from './rules.js';
+import { read, settings } from './store.js';
+import { byNumber, covers, library, loadScenes } from './catalog.js';
 import { worldColours } from './puzzles.js';
 import { asset } from './address.js';
-import { href, icon, names, dateText, setupPage } from './ui.js';
+import { resend } from './others.js';
+import { href, icon, names, dateText, params, setupPage } from './ui.js';
 
-// Het vliegtuig op de rivier staat altijd op het startscherm, met hier en daar een rekenteken.
-const cover = { puzzle:11, at:1 };
+// Een uitdaging van een vriend: ?vs=<score>.<dag>. Een dag die hier nog niet begonnen is, telt niet.
+function challenge(today) {
+  const [, score, day] = /^(\d{1,3})\.([\d-]{10})$/.exec(params.get('vs')) || [];
+  return score >= 1 && score <= 100 && isDate(day) && day >= firstDay && day <= today ? { score:Number(score), day } : null;
+}
 
 export function home() {
   const page = setupPage('');
   const today = dateKey();
-  const result = read('result.daily.' + today);
-  const started = read('draft.daily.' + today);
+  const friend = challenge(today), day = friend?.day || today;
+  const result = read('result.daily.' + day);
+  const started = read('draft.daily.' + day);
   const cta = result ? t('Bekijk je score', 'View your score') : started ? t('Speel verder', 'Continue') : t('Speel', 'Play');
-  const played = results('library').length;
-  const games = [
-    ['library', names.library, played ? played + '/' + library.length : ''],
-    ['connection', t('Verbanden', 'Connections')], ['race', names.race], ['chain', names.chain],
-  ];
+  const puzzle = byNumber(library, dailyId(day)), at = covers[puzzle.id];
   document.body.insertAdjacentHTML('afterbegin', `<div class="day" aria-hidden="true">
-    <picture><source media="(max-width:859px)" srcset="${asset('pics/cover-tall.webp')}">
-    <img src="${asset('pics/cover.webp')}" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div></div>`);
+    <picture><source media="(max-width:859px)" srcset="${asset(`pics/cover-${puzzle.id}-tall.webp`)}">
+    <img src="${asset(`pics/cover-${puzzle.id}.webp`)}" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div></div>`);
   page.innerHTML = `
     <section class="intro-day">
       <a class="day-link" href="${href('calendar')}" title="${names.calendar}">
-        <span>${dateText(today, { weekday: 'long', month: 'long', day: 'numeric' })}</span>${icon('next')}</a>
+        <span>${dateText(day, { weekday: 'long', month: 'long', day: 'numeric' })}</span>${icon('next')}</a>
       <h1>${t('De Daily', 'The Daily')}</h1>
-      <a class="play" href="${href('', { daily: today })}">
+      <p>${friend ? t(`Je vriend haalde ${friend.score} van de 100. Kun jij dat ${friend.score < 100 ? 'beter' : 'ook'}?`,
+        `Your friend scored ${friend.score} out of 100. Can you ${friend.score < 100 ? 'beat' : 'match'} that?`)
+        : t('Schat drie getallen die samen één som vormen.', 'Guess three numbers that make one sum.')}</p>
+      <div class="start"><a class="play" href="${href('', { daily: day, vs: friend?.score })}">
         ${icon(result ? 'check' : 'play')}${cta}${result ? '<b>' + result.score + '/100</b>' : ''}</a>
-    </section>
-    <nav class="games" aria-label="${t('Meer spelen', 'More ways to play')}">
-      ${games.map(([mode, name, note]) => `<a href="${href(mode)}">${name}${note ? `<small>${note}</small>` : ''}${icon('arrow')}</a>`).join('')}
-    </nav>`;
-  showDay(document.querySelector('.day'));
+        <a class="how-link" href="${href('how', { vs:friend && params.get('vs') })}">${names.how}</a></div>
+    </section>`;
+  resend();
+  showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.
   const checkDate = () => { if (!document.hidden && dateKey() !== today) location.reload(); };
   document.addEventListener('visibilitychange', checkDate);
@@ -42,11 +45,12 @@ export function home() {
 }
 
 // Eerst een foto van het beeld, daarna hetzelfde beeld in 3D.
-async function showDay(box) {
-  const photo = box.querySelector('img'), canvas = box.querySelector('canvas'), puzzle = byNumber(library, cover.puzzle), item = puzzle.items[cover.at];
+async function showDay(box, puzzle, item) {
+  const photo = box.querySelector('img'), canvas = box.querySelector('canvas');
   const setColour = colour => {
     document.body.dataset.world = colour;
-    document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+    const tint = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+    document.querySelector('meta[name=theme-color]').content = document.documentElement.style.background = tint;
   };
   setColour(item.palette || worldColours[item.world]);
   if (!settings().worlds) return;

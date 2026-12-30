@@ -13,7 +13,7 @@ function wedge(front, back, y0, y1, z0, z1) {
   return new THREE.ExtrudeGeometry(s, { depth:y1 - y0, bevelEnabled:false }).rotateX(-Math.PI / 2).translate(0, y0, 0);
 }
 
-const house = () => bake((g, { group, mesh, box, ball, rod, disc, ring, curve }) => {
+const house = signs => bake((g, { group, mesh, box, ball, rod, disc, ring, curve, sign }) => {
   mesh(g, wedge(.5, WIDE, 0, HIGH, 0, -DEEP), STONE);
   // Plint, tussenlijst en daklijst lopen om het huis heen.
   for (const [y0, y1, out, color] of [[0, .1, .022, SHADE], [1, 1.035, .02, LIGHT], [HIGH - .07, HIGH, .035, LIGHT], [HIGH, HIGH + .035, .065, SHADE]]) {
@@ -42,6 +42,8 @@ const house = () => bake((g, { group, mesh, box, ball, rod, disc, ring, curve })
   for (const s of [-1, 1]) for (const [y, h] of [[.55, .3], [.2, .24]]) {
     box(d, '#a52d27', s * .073, y, .071, .112, h, .012, .004);
     box(d, '#e35a48', s * .073, y, .078, .082, h - .035, .012, .005);
+    // Op het startscherm is in elk deurpaneel een rekenteken gesneden.
+    if (signs) sign(d, '#a52d27', h > .25 ? s < 0 ? '+' : '×' : s < 0 ? '÷' : '−', s * .073, y, .085, .062, .008);
   }
   shine(box(d, GLOW, 0, .815, .056, .3, .085, .02), .7);
   for (const x of [-.05, .05]) box(d, LIGHT, x, .815, .068, .012, .09, .014);
@@ -154,12 +156,12 @@ const bicycle = () => bake((g, { ring, rod, disc, ball, box, curve, group }) => 
   ball(basket, '#7a4a20', 0, 11.5, 0, 12, 2, 15);
 });
 
-export function street(root, kit) {
+export function street(root, kit, item) {
   const view = { width:7.6, height:7.6, dir:[3, 4, 10], look:[0, 0, 0], halo:'#ffc87c' };
   const all = kit.group(root), frame = framing(all, view.dir, 7.2, 7.1), walk = follow(), skin = matte();
   const base = kit.group(all), home = kit.group(all);
   for (const [r, y, h, color] of [[1, -.055, .05, '#0c2f63'], [.985, -.02, .03, '#2b62ad']]) kit.disc(base, color, 0, y, 0, r, h, r * .995, 80);
-  kit.mesh(home, house(), skin);
+  kit.mesh(home, house(item.signs), skin);
   kit.mesh(home, cobbles(), skin);
   const box = kit.mesh(home, flowers(), skin, 0, 1.095, .1), lamp = kit.mesh(home, lantern(), skin, -.3, .955, .125);
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map:halo(), color:'#ffc45e', opacity:.75, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false }));

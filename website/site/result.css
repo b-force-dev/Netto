@@ -1,162 +1,214 @@
-/* Na het onthullen blijven de wereld en de som naast elkaar staan. */
+/* De uitslag: je score, de som met de echte antwoorden en de drie beelden. Een tik op een getal opent die vraag. */
+[data-phase=done] { background:var(--blue) }
+[data-phase=done] :is(header,#board) { --bg:var(--blue); --fg:#fff; --soft:var(--light); --key:var(--tile) }
 [data-phase=done] #board {
-  --hot:var(--yellow); --hotink:var(--ink); --fg:#fff; --soft:#c7d4ee; --key:#243056;
-  color:var(--fg); background:linear-gradient(148deg,#161f45,#0b1231);
-  grid-template-columns:minmax(0,1fr); column-gap:0; grid-auto-columns:0;
-  row-gap:19px; padding:21px 16px max(18px,env(safe-area-inset-bottom));
-  border:1px solid #ffffff20; border-width:1px 0 0; border-radius:24px 24px 0 0;
+  color:var(--fg); grid-template-columns:minmax(0,1fr); row-gap:18px;
+  padding:0 var(--end) max(16px,env(safe-area-inset-bottom)) var(--side);
 }
-[data-phase=done] #board::before { display:none }
-[data-phase=done] #say {
-  grid-area:1/1; display:flex; align-items:center; justify-content:space-between;
-  color:white; font-size:15px; font-weight:600; line-height:1.2; text-align:right;
-}
-[data-phase=done] #say b { color:var(--yellow); font:700 45px/1 var(--text); letter-spacing:-.055em; white-space:nowrap }
-[data-phase=done] #say b small { color:#b6c4e6; font-size:20px; letter-spacing:-.045em }
-.result-streak { display:flex; gap:5px; align-items:center; font-variant-numeric:tabular-nums }
-.result-streak .icon { width:24px; height:24px }
+[data-phase=done]:has(#tomorrow) #board { padding-bottom:16px }
+[data-phase=done] #ask>button { display:none }
+[data-phase=done] #say { grid-area:1/1; display:flex; justify-content:space-between; align-items:flex-end; gap:14px; font-size:15px; font-weight:600; line-height:1.35 }
+[data-phase=done] #say>b { font:400 clamp(62px,min(19vw,10svh),84px)/.86 var(--head); letter-spacing:-.04em; margin-left:-.03em; white-space:nowrap }
+[data-phase=done] #say>b small { font:700 .3em/1 var(--text); letter-spacing:-.02em; color:var(--soft) }
+[data-phase=done] #say i { font-style:normal; font-variant-numeric:tabular-nums }
+#others { display:grid; justify-items:end; text-align:right; padding-bottom:2px; white-space:nowrap }
+#others b { font-weight:700; font-size:1.2em }
 
-[data-phase=done] #sum { grid-area:2/1; gap:6px; grid-template-columns:repeat(2,minmax(0,1fr) 17px) minmax(0,1fr) }
-[data-phase=done][data-mode=chain] #sum { grid-template-columns:repeat(3,minmax(0,1fr) 14px) minmax(0,1fr); gap:4px }
-[data-phase=done] #sum .op { margin:0; color:#d5def4; font-size:22px; align-self:center; height:auto }
-[data-phase=done] #sum .tile {
-  position:relative; gap:6px; padding:15px 4px; border:1px solid #ffffff1c; border-radius:15px;
-  background:#ffffff0b; color:white; box-shadow:none; align-items:center; justify-content:center;
-}
-[data-phase=done] #sum .tile.on {
-  color:white; border-color:#ffd84ac4; background:#ffdf6212; box-shadow:inset 0 0 0 1px #ffda4a40;
-}
-[data-phase=done] #sum .tile:focus-visible { outline:2px solid #fff; outline-offset:3px }
-[data-phase=done] .answer-name, [data-phase=done] .lab, .difference {
-  max-width:100%; overflow-wrap:anywhere; text-wrap:balance; white-space:normal;
-  line-height:1.2; font-size:12px; font-weight:600; letter-spacing:-.015em; color:var(--soft);
-}
-[data-phase=done] .answer-name { color:white }
+[data-phase=done] #sum { grid-area:2/1; margin:0 }
+[data-phase=done] #sum .tile { --on:var(--blue); justify-content:flex-start; gap:2px; padding:11px 4px 12px }
+[data-phase=done] #sum .tile:focus-visible { outline:3px solid #fff; outline-offset:3px }
+[data-phase=done] :is(.answer-name,.lab) { max-width:100%; font-size:13px; font-weight:600; line-height:1.25; white-space:normal; overflow-wrap:anywhere; text-wrap:balance }
+[data-phase=done] .lab { color:var(--soft) }
+[data-phase=done] .tile.on .lab { color:inherit; opacity:.78 }
 [data-phase=done] .lab::first-letter { text-transform:uppercase }
-[data-phase=done] .difference {
-  color:#ffe28c; font-weight:700; padding-top:9px; margin-top:3px; width:86%;
-  border-top:1px solid #ffffff20;
-}
-[data-phase=done] .exact { color:var(--green) }
-[data-phase=done] .row { padding:0; margin:1px 0 }
-[data-phase=done] output.num {
-  height:auto; font:700 min(38px,var(--s))/1.08 var(--text); letter-spacing:-.045em;
-}
-[data-phase=done] .on output.num { color:var(--yellow) }
-[data-phase=done] #ask p {
-  grid-area:3/1; padding:0 2px; color:var(--soft); font:500 15px/1.42 var(--text); text-align:left;
-  min-height:62px; max-height:24svh; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin;
-  text-wrap:pretty; overflow-wrap:anywhere;
-}
-[data-phase=done] #ask strong { font-weight:700; color:#fff }
-[data-phase=done] #ask a { color:#aecbff; font-weight:600; display:inline-block; text-underline-offset:2px }
-[data-phase=done] #ask a:hover { color:var(--yellow) }
-.f { display:none }
-.f.on { display:block }
-#daily-next {
-  grid-area:4/1; display:flex; gap:7px; align-items:center;
-  font-weight:500; color:var(--soft); font-size:14px; padding:15px 2px 0; border-top:1px solid #ffffff20;
-}
-#daily-next .icon { width:17px; height:17px }
-#daily-next a { color:var(--yellow); font-weight:700; text-decoration:none }
-#daily-next a .icon { margin-left:6px }
-#daily-next #countdown { margin-left:auto; font-weight:700; font-variant-numeric:tabular-nums; color:white }
-[data-phase=done] #foot { grid-area:4/1; gap:12px }
-[data-phase=done][data-mode=daily] #foot { grid-row:5 }
-[data-phase=done] #foot button {
-  display:flex; align-items:center; justify-content:center; gap:8px;
-  font-size:16px; padding:9px 7px; min-height:49px; line-height:1.12; border-radius:13px;
-}
-[data-phase=done] #foot #copy { font-size:15px; background:#ffffff10; border:1px solid #ffffff24 }
-#copy .icon { width:18px; height:18px }
-[data-phase=done] #foot button:hover { filter:brightness(1.09) }
+[data-phase=done] output.num { height:auto; padding:2px 0; font:400 min(34px,var(--s))/38px var(--head) }
 
-@media (min-width:860px) {
-  [data-phase=done] { --result-width:clamp(480px,46vw,640px) }
-  [data-phase=done] header { width:var(--result-width); color:white; --soft:#c8d6ed; --hot:var(--yellow); --key:#ffffff14 }
-  [data-phase=done] #picture { left:var(--result-width) }
-  [data-phase=done] #board {
-    width:var(--result-width); padding:74px 28px 24px; grid-template-rows:auto auto minmax(0,1fr) auto;
-    border-radius:0; border-width:0 1px 0 0; row-gap:18px;
-  }
-  [data-phase=done][data-mode=daily] #board { grid-template-rows:auto auto minmax(0,1fr) auto auto }
-  [data-phase=done] #say b { font-size:58px }
-  [data-phase=done] #say b small { font-size:25px }
-  [data-phase=done] #say { font-size:17px }
-  [data-phase=done] #sum { gap:9px; grid-template-columns:repeat(2,minmax(0,1fr) 21px) minmax(0,1fr) }
-  [data-phase=done] #sum .tile { padding:17px 5px; gap:7px }
-  [data-phase=done] #sum .op { font-size:25px }
-  [data-phase=done] output.num { font-size:min(44px,var(--s)) }
-  [data-phase=done] .answer-name, [data-phase=done] .lab, .difference { font-size:15px }
-  [data-phase=done] #ask p { max-height:100%; min-height:0; align-self:start; font-size:16px; line-height:1.46 }
-  [data-phase=done] .f { display:block; padding:2px 6px 2px 15px; border-left:2px solid #ffffff20 }
-  [data-phase=done] .f + .f { margin-top:15px }
-  [data-phase=done]:has(.tile.on) .f.on { border-color:var(--hot) }
-  #daily-next { font-size:16px }
-  [data-phase=done] #foot button { font-size:17px; min-height:52px }
+/* De gekozen vraag: een wit blad onder het getal. */
+[data-phase=done]:not(.open) #ask p { grid-area:3/1; display:grid; align-content:end; gap:5px; padding:0; letter-spacing:0; font:500 15px/1.3 var(--text) }
+[data-phase=done]:not(.open) #ask p:not(:has(.graph)) { display:none }
+[data-phase=done].open #ask p {
+  --gap:28px; --third:calc((100% - 2 * var(--gap)) / 3); grid-area:3/1; position:relative; align-self:start; display:grid; gap:12px; margin-top:-2px; padding:17px 18px 18px; border-radius:22px;
+  color:var(--blue); background:#fff; font:500 15px/1.42 var(--text); letter-spacing:0; text-wrap:pretty; hyphens:manual;
 }
-@media(min-width:860px) and (max-height:635px) {
-  [data-phase=done] #board { padding-block:68px 18px; row-gap:15px }
-  [data-phase=done] #sum .tile { padding:11px 4px; gap:4px }
-  [data-phase=done] .difference { margin-top:2px; padding-top:6px }
-  [data-phase=done] #ask p { font-size:15px; line-height:1.34 }
-  [data-phase=done] #say b { font-size:46px }
-  [data-phase=done] #ask .f + .f { margin-top:11px }
-  #daily-next { padding-top:11px }
+[data-phase=done].open #ask p::before {
+  content:''; position:absolute; top:-9px; left:calc(var(--third) * (var(--at) + .5) + var(--gap) * var(--at)); width:22px; height:10px; transform:translateX(-50%);
+  background:#fff; clip-path:polygon(50% 0,100% 100%,0 100%);
 }
-@media(min-width:860px) and (min-height:720px) {
-  [data-phase=done] #board { padding:92px 40px 38px; row-gap:24px }
-  [data-phase=done] #ask p { font-size:17px }
-}
-@media(max-width:859px) {
-  [data-phase=done] #board { padding-inline:max(16px,calc((100vw - 460px)/2)) }
-  [data-phase=done] #ask strong { display:block; margin-bottom:5px }
-  [data-phase=done] #sum .row { min-height:32px; display:grid; place-items:center }
-  [data-phase=done] #sum .lab { padding:0 }
-  [data-phase=done][data-mode=chain] #sum .lab { font-size:11px }
-  [data-phase=done][data-mode=chain] #sum .answer-name { font-size:11px }
-  [data-phase=done] #sum .op { font-size:20px }
-  [data-phase=done] #say { font-size:14px }
-  [data-phase=done] #foot #copy { font-size:14px; gap:5px }
-}
-@media(max-width:859px) and (max-height:700px) {
-  [data-phase=done] #board { row-gap:13px; padding-block:14px max(11px,env(safe-area-inset-bottom)); border-radius:19px 19px 0 0 }
-  [data-phase=done] #say b { font-size:38px }
-  [data-phase=done] #ask p { font-size:14px; min-height:58px }
-  [data-phase=done] #sum .tile { padding:10px 3px; gap:4px }
-  [data-phase=done] .difference { padding-top:6px; margin-top:2px; width:95% }
-  [data-phase=done] #sum .row { min-height:28px }
-  #daily-next { padding:10px 1px 0 }
-  [data-phase=done] #foot button { min-height:46px; font-size:15px }
-}
-@media(max-width:859px) and (max-height:500px) {
-  [data-phase=done] { overflow:auto }
-  [data-phase=done] #board { row-gap:6px }
-  [data-phase=done] #ask p { min-height:0; max-height:16svh }
-  [data-phase=done] #say b { font-size:31px }
-}
-@media (max-width:380px) {
-  [data-phase=done] #foot #copy { font-size:13px }
-  [data-phase=done] .answer-name, [data-phase=done] .lab, .difference { font-size:11.5px }
-  [data-phase=done] #sum { gap:5px; grid-template-columns:repeat(2,minmax(0,1fr) 16px) minmax(0,1fr) }
-}
+#ask p>strong { font-size:18px; line-height:1.25; font-weight:700; text-wrap:balance }
+.bars { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:5px 12px; align-items:center; font-size:14px; font-weight:600; line-height:1.3; color:#4a6b9c }
+.bars i { height:10px; width:max(6px,calc(100% * var(--n))); border-radius:5px; background:#a9c3e6 }
+.bars b { text-align:right; font-variant-numeric:tabular-nums }
+.bars .real { color:var(--blue); font-weight:700 }
+.bars i.real { background:var(--blue) }
+#ask .fact a { color:inherit; font-weight:700; white-space:nowrap; text-decoration-color:#12489180; text-decoration-thickness:1px; text-underline-offset:3px }
 
-/* Tijdens het onthullen: onder het antwoord hoeveel je ernaast zat. */
-[data-phase=reveal] #say small { display:block; font-size:.78em; font-weight:600; color:var(--soft); animation:rise .35s both }
+[data-phase=done] #foot { grid-area:4/1 }
+[data-phase=done] #foot button { display:flex; align-items:center; justify-content:center; min-height:56px; padding:8px 12px; font-size:18px }
+#ask .friend { min-height:50px; border-radius:50px; background:var(--blue); color:#fff; font-size:17px; font-weight:700; position:sticky; bottom:0; box-shadow:0 0 0 12px #fff }
+
+/* Alle spelers: per tiental een balk. */
+.graph { display:grid; grid-template-columns:repeat(10,1fr); gap:5px; align-items:end; height:var(--tall,74px); padding-top:20px }
+.graph i { position:relative; height:max(5px,calc(100% * var(--n))); border-radius:6px; background:#ffffff33; transform-origin:bottom; animation:grow .5s ease-out both }
+.graph .me { background:#fff }
+.graph .me::before { content:attr(data-you); position:absolute; left:50%; bottom:calc(100% + 2px); transform:translateX(-50%); color:#fff; font:700 14px/1.2 var(--text); white-space:nowrap }
+.scale { display:flex; justify-content:space-between; font-size:13px; font-weight:600; color:var(--soft) }
+@keyframes grow { from { transform:scaleY(.1); opacity:0 } }
+
+/* De eerste vraag van morgen */
+#tomorrow { position:relative; z-index:3; color:#fff; font-weight:600 }
+#tomorrow h2 { margin:0; font:400 19px/1.14 var(--head); letter-spacing:-.03em; text-wrap:balance }
+#tomorrow p { font-size:14.5px; line-height:1.3; color:var(--light) }
+#tomorrow .when { display:flex; align-items:center; gap:9px; color:#fff }
+#tomorrow .when span { display:flex; align-items:center; gap:5px; color:var(--light); font-variant-numeric:tabular-nums }
+#tomorrow .when i { font-style:normal }
+#tomorrow .when .icon { width:15px; height:15px }
+#tomorrow label { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; border-radius:20px; background:#fff; color:var(--bg,var(--blue)); font-size:13px; line-height:1.3; text-align:center; cursor:text }
+#tomorrow input { width:100%; padding:0; border:0; background:none; outline:0; text-align:center; font:400 36px/1.12 var(--head); letter-spacing:-.03em; font-variant-numeric:tabular-nums }
+#tomorrow input:is([data-len="4"],[data-len="5"]) { font-size:24px; line-height:40px }
+#tomorrow input:is([data-len="6"],[data-len="7"],[data-len="8"],[data-len="9"]) { font-size:14px; line-height:40px }
+#tomorrow input::placeholder { color:inherit; opacity:.5 }
+#tomorrow label:focus-within { box-shadow:0 0 0 3px var(--bg),0 0 0 6px #fff }
+#tomorrow :is(.scene,canvas) { overflow:hidden }
+#tomorrow canvas { display:block; width:100%; height:100%; opacity:0; transition:opacity .4s }
+#tomorrow canvas.ready { opacity:1 }
+#tomorrow.new { background:none; padding:0 }
+#tomorrow.new a { display:flex; align-items:center; justify-content:center; gap:10px; min-height:58px; border-radius:58px; background:var(--tile); color:#fff; font-size:18px; font-weight:700; text-decoration:none }
+
+/* Het binnenkomen van de uitslag */
 [data-phase=reveal] .whole .tile { animation:beat .5s both }
 [data-phase=reveal] .whole .tile:nth-of-type(2) { animation-delay:.1s }
 [data-phase=reveal] .whole .tile:nth-of-type(3) { animation-delay:.2s }
-[data-phase=done] #say i { font-style:normal }
-.fresh[data-phase=done] :is(.f, .difference, #daily-next) { animation:rise .45s both }
-.fresh[data-phase=done] .f:nth-child(2) { animation-delay:.12s }
-.fresh[data-phase=done] .f:nth-child(3) { animation-delay:.24s }
+.playing[data-phase=done] :is(#sum,#foot) { animation:none }
+.playing[data-phase=done] #ask p { animation:rise .25s both }
+.fresh[data-phase=done] :is(#say>*,#tomorrow) { animation:rise .45s both }
+#others span { animation:veil .5s both }
 @keyframes rise { from { opacity:0; transform:translateY(8px) } }
-@keyframes beat { 45% { transform:scale(1.07) } }
+@keyframes beat { 45% { transform:scale(1.05) } }
 
 /* De som in beeld: de tekens staan op de grens tussen twee dingen. */
 #signs b {
   position:absolute; left:0; top:0; width:52px; height:52px; border-radius:50%; display:grid; place-items:center;
-  background:#fff; color:var(--ink); font:700 32px/1 var(--text); box-shadow:0 3px 14px #0005; pointer-events:none;
+  background:#fff; color:var(--blue); font:700 32px/1 var(--text); box-shadow:0 3px 14px #0003; pointer-events:none;
 }
 [data-phase=done] #view { cursor:pointer }
-@media (max-width:859px) { #signs b { width:34px; height:34px; font-size:22px } }
+/* Zonder 3D: de hele foto in beeld, ook als er weinig hoogte is. */
+[data-phase=done] #picture { grid-template:100% / 100% }
+
+@media(max-width:859px) {
+  #signs b { width:34px; height:34px; font-size:22px }
+  #tomorrow:not(.open,.new) { display:grid; grid-template-columns:1fr 92px; align-items:center; gap:12px; margin:0 var(--end) max(16px,env(safe-area-inset-bottom)) var(--side); padding:13px 13px 13px 17px; border-radius:24px; background:var(--tile) }
+  #tomorrow.new { margin:0 var(--end) max(16px,env(safe-area-inset-bottom)) var(--side) }
+  #tomorrow:not(.open) :is(.scene,.guess button,.keep) { display:none }
+  #tomorrow:not(.open) .words { display:grid; gap:6px }
+  #tomorrow:not(.open) label { min-height:82px }
+  #tomorrow .opener { position:absolute; inset:0; border-radius:24px; background:none }
+  /* Met een vraag open is er geen plek voor morgen. */
+  .open[data-phase=done] #tomorrow { display:none }
+  .open[data-phase=done] #board { padding-bottom:max(16px,env(safe-area-inset-bottom)) }
+  /* Een eigen scherm: het beeld van morgen groeit mee met je getal. */
+  #tomorrow.open { position:fixed; inset:0; z-index:6; display:grid; grid-template-rows:minmax(0,1fr) auto auto auto; gap:16px; padding:env(safe-area-inset-top) 20px max(20px,env(safe-area-inset-bottom)); background:var(--bg) }
+  #tomorrow.open .scene { margin:0 -20px; min-height:0 }
+  #tomorrow.open .scene img { display:block; width:100%; height:100%; object-fit:contain }
+  #tomorrow.open .words { display:grid; gap:9px }
+  #tomorrow.open h2 { font-size:27px }
+  #tomorrow.open p { font-size:16px }
+  #tomorrow.open .when { justify-content:space-between }
+  #tomorrow.open .opener { display:none }
+  #tomorrow .guess { display:grid }
+  #tomorrow.open .guess { grid-template-columns:1fr 1.15fr 1fr; gap:10px; align-items:center }
+  #tomorrow.open .guess button { height:56px; border-radius:56px; background:#ffffff24; font-size:32px; line-height:1; touch-action:none; user-select:none; -webkit-user-select:none }
+  #tomorrow.open .guess button.down { background:#fff; color:var(--bg) }
+  #tomorrow.open label { padding:9px 0 12px; font-size:14px }
+  #tomorrow.open input:not([data-len="4"],[data-len="5"],[data-len="6"],[data-len="7"],[data-len="8"],[data-len="9"]) { font-size:46px }
+  #tomorrow .keep { min-height:58px; border-radius:58px; background:#fff; color:var(--bg); font-size:19px; font-weight:700 }
+}
+/* Kleine telefoon */
+@media(max-width:859px) and (max-height:710px) {
+  [data-phase=done] #board { row-gap:12px }
+  [data-phase=done]:has(#tomorrow) #board { padding-bottom:12px }
+  [data-phase=done] #say { font-size:14px }
+  [data-phase=done] #say>b { font-size:54px }
+  [data-phase=done] #sum .tile { padding:8px 3px 9px; gap:1px }
+  [data-phase=done] output.num { padding:0; font-size:min(30px,var(--s)) }
+  [data-phase=done].open #ask p { gap:8px; padding:13px 15px 14px; max-height:42svh; font-size:14px; line-height:1.36 }
+  [data-phase=done].open #ask p>strong { font-size:16px }
+  [data-phase=done] #foot button { min-height:48px; font-size:17px }
+  #tomorrow:not(.open,.new) { padding-block:9px; margin-bottom:max(12px,env(safe-area-inset-bottom)) }
+  #tomorrow:not(.open) .note { display:none }
+  #tomorrow:not(.open) h2 { font-size:17px }
+  #tomorrow:not(.open) label { min-height:66px }
+}
+@media(max-width:859px) and (max-height:500px) {
+  [data-phase=done] { overflow:auto }
+  [data-phase=done] #board { row-gap:6px }
+  [data-phase=done] #say>b { font-size:34px }
+}
+@media(max-width:380px) {
+  [data-phase=done] :is(.answer-name,.lab) { font-size:12px }
+  [data-phase=done] #say { font-size:13px; gap:8px }
+}
+
+@media(min-width:860px) {
+  [data-phase=done] { --main:clamp(420px,36vw,520px); --strip:clamp(150px,24vh,216px) }
+  [data-phase=done] #board { padding:clamp(65px,10.5vh,98px) var(--end) clamp(24px,5vh,45px) var(--side); row-gap:clamp(16px,3vh,28px); grid-template-rows:auto auto minmax(0,1fr) auto }
+  [data-phase=done] #ask p { align-self:stretch }
+  [data-phase=done]:has(#tomorrow) #board { padding-bottom:clamp(24px,5vh,45px) }
+  [data-phase=done] #say { font-size:19px; padding-top:clamp(0px,3.4vh - 10px,24px) }
+  [data-phase=done] #say>b { font-size:clamp(68px,13vh,124px) }
+  [data-phase=done] #sum .tile { padding:15px 5px 16px }
+  [data-phase=done] :is(.answer-name,.lab) { font-size:16px }
+  [data-phase=done] output.num { font-size:min(44px,var(--s)); line-height:48px }
+  [data-phase=done].open #ask p { --gap:32px; gap:16px; padding:22px 24px 23px; font-size:16.5px; max-height:100%; overflow:visible }
+  #ask p>strong { font-size:21px }
+  .bars { font-size:16px; gap:7px 14px }
+  /* Nog niets gekozen: de drie vragen met hun echte antwoord. */
+  [data-phase=done]:not(.open) #ask p { font-size:17px; --tall:clamp(110px,28vh,270px); gap:8px }
+  [data-phase=done]:not(.open) #ask p:not(:has(.graph)) { display:grid; align-self:start; gap:0; hyphens:manual }
+  .graph { gap:8px; padding-top:30px }
+  .graph i { border-radius:9px }
+  .graph .me::before { font-size:18px; bottom:calc(100% + 4px) }
+  .scale { font-size:16px }
+  #ask p button[data-i] { display:flex; justify-content:space-between; align-items:center; gap:22px; min-height:clamp(46px,8vh,70px); padding:8px 4px; border-top:1px solid #ffffff2e; background:none; color:var(--soft); text-align:left; text-wrap:pretty }
+  #ask p button[data-i]:first-child { border-top:0 }
+  #ask p button[data-i] b { flex:none; color:#fff; font-weight:700; font-variant-numeric:tabular-nums }
+  #ask p button[data-i]:hover { color:#fff }
+  .bars i { height:12px; border-radius:6px }
+  [data-phase=done] #foot button { min-height:62px; font-size:20px }
+
+  /* De beelden lopen onderaan over in de strook van morgen. */
+  [data-phase=done]:has(#tomorrow) #view { bottom:var(--strip) }
+  [data-phase=done]:has(#tomorrow) #stage::after { content:''; position:absolute; inset:auto 0 0; height:90px; background:linear-gradient(transparent,var(--blue)); pointer-events:none }
+  #tomorrow { position:absolute; left:calc(var(--panel) + 32px); right:0; bottom:0; height:var(--strip); display:grid; grid-template-columns:auto minmax(0,1fr) clamp(140px,14.5vw,215px); grid-template-areas:"guess words scene"; gap:24px; align-items:center; padding:0 0 clamp(14px,3vh,30px) }
+  #tomorrow .words { grid-area:words; display:grid; gap:9px }
+  #tomorrow h2 { font-size:clamp(21px,2vw,29px) }
+  #tomorrow p { font-size:17px }
+  #tomorrow .when .icon { width:17px; height:17px }
+  #tomorrow :is(.guess button,.keep,.opener) { display:none }
+  #tomorrow label { width:136px; height:clamp(104px,16.4vh,148px); border-radius:22px; font-size:17px }
+  #tomorrow input { font-size:58px }
+  #tomorrow input[data-len="3"] { font-size:48px }
+  #tomorrow input:is([data-len="4"],[data-len="5"]) { font-size:34px; line-height:62px }
+  #tomorrow input:is([data-len="6"],[data-len="7"],[data-len="8"],[data-len="9"]) { font-size:19px; line-height:62px }
+  #tomorrow .scene { grid-area:scene; align-self:stretch; margin-top:-26px; -webkit-mask:radial-gradient(closest-side,#000 72%,transparent); mask:radial-gradient(closest-side,#000 72%,transparent) }
+  #tomorrow .scene img { display:block; height:100%; margin:0 auto }
+  #tomorrow.new { display:block; right:var(--end) }
+}
+/* Smal scherm: geen plek voor het beeld van morgen naast de vraag. */
+@media(min-width:860px) and (max-width:1119px) {
+  #tomorrow { grid-template-columns:auto minmax(0,1fr); grid-template-areas:"guess words"; padding-right:24px }
+  #tomorrow .scene { display:none }
+}
+/* Lage laptop */
+@media(min-width:860px) and (max-height:760px) {
+  [data-phase=done] #board { row-gap:14px }
+  [data-phase=done] #say { padding-top:0; font-size:17px }
+  [data-phase=done] #say>b { font-size:66px }
+  [data-phase=done] #sum .tile { padding:8px 4px 9px; gap:1px }
+  [data-phase=done] output.num { padding:0; font-size:min(36px,var(--s)); line-height:40px }
+  [data-phase=done] :is(.answer-name,.lab) { font-size:14.5px }
+  [data-phase=done].open #ask p { gap:9px; padding:14px 20px 15px; font-size:15px; line-height:1.36 }
+  #ask p>strong { font-size:18px }
+  .bars { font-size:14.5px; gap:3px 12px }
+  [data-phase=done] #foot button { min-height:50px; font-size:18px }
+}
+#ask p>small { display:block; margin-bottom:8px; font:600 16px/1.3 var(--text); letter-spacing:0; color:var(--soft) }

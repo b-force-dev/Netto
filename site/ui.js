@@ -1,4 +1,4 @@
-import { NL, LOCALE, t } from './taal.js';
+import { LOCALE, t } from './taal.js';
 import { asDate, dateKey, secondsToMidnight } from './rules.js';
 import { dailyStreak } from './store.js';
 
@@ -10,7 +10,6 @@ export const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({
 })[c]);
 export function href(page = '', args = {}) {
   const url = new URLSearchParams();
-  if (params.has('lang')) url.set('lang', NL ? 'nl' : 'en');
   if (page) url.set('page', page);
   for (const [k, v] of Object.entries(args)) if (v != null && v !== '') url.set(k, v);
   return url.size ? './?' + url : './';
@@ -32,15 +31,12 @@ export function nextDaily(timer, onNewDay) {
   update();
 }
 export const names = {
-  library: t('Puzzels', 'Puzzles'), daily: 'Daily', connection: t('Zoek het verband', 'Find the connection'),
-  chain: t('Kettingen', 'Chains'), race: t('Puzzelrace', 'Puzzle Race'), live: t('Live rondes', 'Live Rounds'),
   stats: t('Statistieken', 'Statistics'), settings: t('Instellingen', 'Settings'), calendar: t('Daily-kalender', 'Daily calendar'),
-  how: t('Zo speel je', 'How to play'), about: t('Over Netto', 'About Netto'), submit: t('Vraag bedenken', 'Create a question'),
+  leaderboard: t('Ranglijst', 'Leaderboard'), how: t('Zo speel je', 'How to play'), about: t('Over Netto', 'About Netto'),
 };
 const paths = {
   menu: '<path d="M3 5.5h18M3 12h18M3 18.5h18"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
-  back: '<path d="M20 12H5m6-6-6 6 6 6"/>',
   next: '<path d="m9 6 6 6-6 6"/>', prev: '<path d="m15 6-6 6 6 6"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   play: '<path d="M6 4.8a1.6 1.6 0 0 1 2.4-1.4l12 7.2a1.63 1.63 0 0 1 0 2.8l-12 7.2A1.6 1.6 0 0 1 6 19.2Z" fill="currentColor" stroke="none"/>',
@@ -51,22 +47,13 @@ const paths = {
   flame: '<g stroke="none"><path fill="#ff8048" d="M12 1C13.5 7 4 8.5 4 15a8 8 0 1 0 16 0c0-3.4-1.5-6.1-3.8-8.6.1 2.1-.1 3.4-1.4 4.4C15 7 14.8 3 12 1Z"/><path fill="#ffdd4b" d="M12 11c0 3-4 3.7-4 7a4 4 0 1 0 8 0c0-2.8-1.7-5-4-7Z"/></g>',
   check: '<path d="m4 12 5 5L20 6"/>',
   exit: '<path d="m6 6 12 12M6 18 18 6"/>',
-  search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
-  shuffle: '<path d="M3 6h2c5.5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2.4 0 4-2.3 5-4m4-5c1.2-2 2.2-3 4-3h3m-3-3 3 3-3 3"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  motion: '<path d="M3 7h8m-9 5h6m-5 5h8M14 5l7 7-7 7"/>',
-  globe: '<circle cx="12" cy="12" r="9.5"/><path d="M3 12h18M12 2.5a15 15 0 0 1 0 19 15 15 0 0 1 0-19Z"/>',
-  cube: '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/>',
-  link: '<path d="M10 14c-2-2-2-4 0-6l4-4a4.25 4.25 0 0 1 6 6l-2 2m-8 8a4.25 4.25 0 0 1-6-6l2-2m8-2c2 2 2 4 0 6l-4 4"/>',
-  swap: '<path d="M3 8h17l-4-4M21 16H4l4 4"/>',
   home: '<path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3z"/>',
   copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/>',
   pen: '<path d="m4 16 12-12a2.83 2.83 0 1 1 4 4L8 20l-5 1Z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/>',
+  calculator: '<rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 12h.1m3.35 0h.1m3.35 0h.1M8.5 16.8h.1m3.35 0h.1m3.35 0h.1"/>',
   trophy: '<path d="M7 3h10v6a5 5 0 1 1-10 0zM7 5H3c0 4 1 7 5 7m9-7h4c0 4-1 7-5 7m-4 2v6m-5 1h10"/>',
-  person: '<circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-  people: '<circle cx="9" cy="7" r="4"/><path d="M2 21a7 7 0 0 1 14 0m0-17a4 4 0 0 1 0 7m1 4c3 0 5 3 5 6"/>',
-  star: '<path d="m12 2 3.15 6.4 7.06 1.03-5.1 4.99 1.2 7.03L12 18.13l-6.31 3.32 1.2-7.03-5.1-4.99L8.85 8.4Z" fill="currentColor" stroke="none"/>',
 };
 export const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
 
@@ -76,9 +63,9 @@ export function header(page) {
     `<a class="tool ${id} ${extra}" href="${href(id)}" aria-label="${label}" title="${label}" ${page === id ? 'aria-current="page"' : ''}>${content}</a>`;
   return `<header class="topbar"><a class="wordmark" href="${href()}" aria-label="Netto · Home">Netto</a>
     <nav aria-label="${t('Snel naar', 'Shortcuts')}">
-    ${tool('how', names.how, icon('how') + '<span>' + names.how + '</span>')}
+    ${page ? tool('how', names.how, icon('how') + '<span>' + names.how + '</span>') : ''}
     ${tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), icon('flame') + days, 'streak')}
-    ${tool('stats')}${tool('settings')}</nav></header>`;
+    ${tool('leaderboard', names.leaderboard, icon('trophy'))}${tool('stats')}</nav></header>`;
 }
 function menuContent(page) {
   const entry = (id, glyph, label = names[id]) => {
@@ -92,17 +79,13 @@ function menuContent(page) {
     </div>
     <nav aria-label="${t('Hoofdmenu','Main menu')}">
       ${entry('', 'home', 'Home')}
-      ${entry('daily', 'play', t('Daily van vandaag', 'Today’s Daily'))}
-      ${entry('calendar', 'calendar')}${entry('stats', 'stats')}
-      <h2>${t('Spelen', 'Play')}</h2>
-      ${entry('library', 'cube')}${entry('connection', 'link')}${entry('chain', 'swap')}
-      ${entry('race','clock')}
+      ${entry('daily', 'play', t('De Daily', 'The Daily'))}
+      ${entry('calendar', 'calendar')}${entry('leaderboard', 'trophy')}${entry('stats', 'stats')}
       <h2>${t('Meer', 'More')}</h2>
       ${entry('how','how')}${entry('settings','settings')}${entry('about','info')}
     </nav>`;
 }
 
-// Ook op een speelbord gaat terug naar de bovenliggende pagina van de lopende ronde.
 export function navigation(page, backLink) {
   const menu = t('Menu openen','Open menu'), back = t('Terug','Back');
   $('header').insertAdjacentHTML('afterbegin', `<div class="nav-keys">
@@ -134,10 +117,10 @@ export const action = (url, label, glyph = 'arrow', cls = 'primary') =>
   `<a class="action ${cls}" href="${url}">${label}${icon(glyph)}</a>`;
 export const title = (heading, right = '') =>
   `<div class="page-heading"><h1>${heading}</h1>${right}</div>`;
-export function setupPage(page, titleText = names[page], backLink = page ? href(page === 'chain' ? 'connection' : '') : null) {
+export function setupPage(page, titleText = names[page], backLink = page ? href() : null) {
   document.title = titleText ? titleText + ' · Netto' : 'Netto';
   for (const attr of ['world','phase','mode']) delete document.body.dataset[attr];
-  document.querySelector('meta[name=theme-color]').content = '#0a1031';
+  document.querySelector('meta[name=theme-color]').content = '#124891';
   document.body.className = 'portal';
   document.body.dataset.page = page || 'home';
   document.body.innerHTML = `<div class="shell">${header(page)}<main id="content"></main></div>

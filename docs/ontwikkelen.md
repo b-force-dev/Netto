@@ -2,31 +2,36 @@
 
 De [README](../README.md) laat het spel zien. Hier staat hoe het in elkaar zit.
 
-## Twee sites in één repo
+## Wat staat waar
 
 | Adres | Bestanden | Wat |
 |---|---|---|
-| `/` | `index.html` + `site/` | Het spel: Daily, puzzels, verbanden, kettingen, race |
-| `/classic.html` | `classic.html` + `css/`, `js/`, `data/` | Netto Classic: accounts, ranglijst, live rondes, vragen insturen |
-| `/admin.html`, `/stats.html`, `/keuren.html` | idem | Beheer |
+| `/` | `index.html` + `site/` | Het spel: elke dag één Daily, met kalender, statistieken en ranglijst |
+| `/admin.html` | `js/admin.js`, `js/usage-admin.js`, `css/admin.css` | Inloggen, beveiliging en bezoekersmeting |
+| `/keuren.html` | `js/keuren.js`, `js/keuren-inbox.js`, `css/keuren.css` | De Vragenbank |
 
-Oude links (`?screen=live`, `?join=…`, de link in een wachtwoordmail) gaan vanzelf naar Classic.
+Netto Classic is dicht sinds december 2026. Oude links openen de startpagina (`tools/bouw_routes.py`), en de link
+uit een wachtwoordmail gaat naar `admin.html`. De oude bestanden in `js/`, `css/` en `data/` gaan niet meer online;
+de generatoren en tests gebruiken er nog een paar. `classic.html` staat in de git-geschiedenis.
 
-## De nieuwe site (`site/`)
+## Het spel (`site/`)
 
 Gewone ES-modules, geen bouwstap. three.js staat in `site/vendor/`.
 
 - `site.js` — kiest de pagina; `address.js` — leest het adres; `ui.js` — kop, menu, iconen;
-- `home.js`, `library.js`, `stats.js`, `pages.js`, `match.js` — de pagina's;
+- `home.js`, `stats.js` (kalender en statistieken), `pages.js` — de pagina's;
 - `game.js` — het speelbord: vraag voor vraag, som kloppend maken, onthulling, uitslag;
-- `rules.js` — som, score en datums, gedeeld door alle spelvormen;
-- `puzzles.js` — de 18 puzzels met hun 3D-scènes; `bank/` — de overige puzzels;
+- `rules.js` — som, score, datums en de volgorde van de Dailies;
+- `others.js` — vergelijken met andere spelers en de ranglijst (server: `supabase/daily_compare.sql`);
+- `board.js` — de pagina met de ranglijst;
+- `bank/library.js` — alle puzzels; `puzzles.js` — de tekst en scènes van puzzel 1, 5 en 13;
 - `worlds.js` — het 3D-toneel; `scenes.js` — puzzel 1, 5 en 13; `mini/` — alle andere;
-- `pics/` — foto's van de 3D-scènes voor de homepage en de bibliotheek;
-- `taal.js` — Engels en Nederlands; `store.js` — localStorage; `live.js` — alleen online.
+- `pics/` — foto's van de 3D-scènes: `cover-N` voor de homepage, `N-i` voor wie 3D uitzet;
+- `taal.js` — het spel is Engels; de Nederlandse teksten staan uit; `store.js` — localStorage; `live.js` — alleen online.
 
-**De Daily** wordt in de browser gekozen: de 18 puzzels komen om de beurt langs en beginnen
-na 18 dagen opnieuw. De antwoorden staan dus in de broncode.
+**De Daily** wordt in de browser gekozen: vanaf 27 december 2026 (`firstDay`) komen de puzzels uit
+`dailyOrder` om de beurt langs. Is de lijst op, dan begint hij opnieuw. Zet nieuwe puzzels achteraan,
+dan blijven gespeelde dagen gelijk. De antwoorden staan dus in de broncode.
 
 **Score:** per vraag `kleinste / grootste` van gok en antwoord, gemiddeld over de drie vragen,
 keer 100. Alleen drie precies goede antwoorden geven 100.
@@ -36,9 +41,9 @@ keer 100. Alleen drie precies goede antwoorden geven 100.
 ```
 ├── index.html      ← het spel
 ├── site/           ← alles van het spel
-├── classic.html    ← Netto Classic
-├── css/ · js/ · data/   ← frontend en puzzeldata van Classic
-├── admin.html · stats.html · keuren.html
+├── admin.html · keuren.html   ← beheer
+├── css/ · js/      ← van het beheer, plus oude bestanden van Classic
+├── data/           ← puzzeldata voor de generatoren en tests
 ├── vragen/         ← vragenbank (xlsx) + reviewbladen
 ├── puzzels/        ← puzzelgeneratoren (maak_*.py) + hun xlsx-uitvoer
 ├── fotos/          ← Commons-foto's + de scripts eromheen
@@ -54,8 +59,6 @@ keer 100. Alleen drie precies goede antwoorden geven 100.
 python -m http.server 8765
 # open http://127.0.0.1:8765
 ```
-
-Op localhost staat het spel in het Nederlands, online in het Engels. Met `?lang=en` of `?lang=nl` kies je zelf.
 
 ## Testen
 
@@ -87,74 +90,33 @@ plaats van stilletjes een oude versie te publiceren.
 Eenmalig aanzetten: **Settings -> Pages -> Source: GitHub Actions**. Tot dat
 gebeurd is faalt de publiceerstap met "Pages is not enabled".
 
-### Repo op privé zetten
+### Eigen domein en repo op privé
 
-GitHub Pages publiceert een privérepo alleen op een betaald plan. Op het gratis
-plan geldt: repo op privé = site offline. Wil je allebei — broncode dicht, site
-open — dan zijn er twee wegen:
+GitHub Pages is niet bedoeld als gratis hosting voor een bedrijf, en publiceert een privérepo alleen op een betaald
+plan. Verhuis daarom eerst de site en zet pas daarna de repo dicht. De map `website/` is een gewone statische site
+en draait overal. Bouwstappen: `python3 tools/sync_website.py --check` en `python3 tools/bouw_routes.py`.
 
-1. **GitHub Pro** (~$4 per maand). Niets aan de opzet veranderen; de bestaande
-   workflow blijft werken.
-2. **Netlify, Vercel of Cloudflare Pages** (gratis). Die bouwen wel uit een
-   privérepo. Laat ze de map `website/` publiceren, met
-   `python3 tools/sync_website.py --check` als bouwstap. Een eerder voorbeeld
-   staat in de git-geschiedenis (`netlify.toml`, verwijderd in november 2026).
-
-Bij optie 2 verhuist de site van `b-force-dev.github.io/Netto/` naar de hoofdmap
-van het nieuwe adres. Alle paden in de frontend zijn relatief, dus dat werkt
-vanzelf, maar een paar plekken noemen het adres met naam:
-
-- `tools/seo.py` — het adres in `index.html` en in alle routepagina's
-- `js/core.js` — `GEPUBLICEERD`, waar een gedeelde score naar wijst als je
-  lokaal speelt
-
-En let op: privé zetten haalt niet weg wat al openbaar heeft gestaan. Wie de
-repo eerder kloonde, houdt die kopie.
-
-Bij een nieuw webadres hoort ook een ronde in Supabase: **Authentication ->
-URL Configuration**, het adres toevoegen bij *Redirect URLs* en desgewenst als
-*Site URL*. Zonder dat komt iedereen die zich aanmeldt of zijn wachtwoord
-vergeet op een dood linkje uit. De frontend stuurt zijn eigen adres mee
-(`eigenAdres()` in `js/core.js`), maar Supabase negeert een adres dat niet in
-die lijst staat.
-
-## Modules van Netto Classic
-
-Dit is de vorige site (`classic.html`), met accounts, de ranglijst, live rondes en het insturen van vragen.
-
-`js/app.js` is alleen de bootstrap. De spellogica is per verantwoordelijkheid verdeeld:
-
-- `js/core.js` — configuratie, dagelijkse puzzel, scoring, accounts en navigatie;
-- `js/puzzle-modes.js` — generieke puzzelweergave, Library en Breinkrakers;
-- `js/race.js` — solo-race, themasets en online 1v1;
-- `js/submissions.js` — vraag- en puzzelinsturingen;
-- `js/library.js` — kaarten, archief, modals en algemene pagina-acties;
-- `js/home.js` + `css/home.css` — de startpagina met het voorbeeld;
-- `js/tutorial.js` + `css/tutorial.css` — de oefenronde van 30 seconden;
-- `js/share.js` + `css/share.css` — delen van uitslagen (deelmenu, klembord);
-- `js/answer-reveal.js` + `css/answer-reveal.css` — de reveal en het resultaat;
-- `js/usage.js` — privacyvriendelijke bezoekersmeting (zie `docs/usage-measurement.md`);
-- `js/keyboard.js` — toetsenbordbediening (Enter, Esc);
-- `css/desktop.css` en `css/mobile.css` — verfijning per schermbreedte, als laatste geladen.
-
-De bestanden worden als gewone scripts in vaste volgorde geladen. Daardoor blijft de bestaande frontend zonder bundler werken.
+- Geef de nieuwe host bij het bouwen `NETTO_URL=https://<adres>/` mee. Alle titels, deelkaarten en de sitemap volgen dat adres.
+  Is de verhuizing klaar, zet het adres dan ook als standaard in `tools/seo.py`.
+- Scores en reeksen staan per adres in de browser. Verhuis dus voordat er veel spelers zijn.
+- **De Vragenbank leest de vragen van de openbare repo** (`js/keuren.js`, GitHub zonder inloggen). Met een privérepo
+  werkt hij niet meer, tot de vragen ergens anders vandaan komen.
+- Privé zetten haalt niet weg wat al openbaar heeft gestaan.
+- In Supabase: **Authentication -> URL Configuration**. Zet daar het nieuwe adres als *Site URL* en
+  `<adres>admin.html` bij *Redirect URLs*. Anders komt de wachtwoordmail op de verkeerde plek uit.
 
 ## Installeerbare app (PWA)
 
 Netto is te installeren op het beginscherm en onthoudt niets offline wat het
 niet hoort te onthouden.
 
-- `manifest.webmanifest` en `icons/` — naam, kleuren, snelkoppelingen (Daily, Race).
+- `manifest.webmanifest` en `icons/` — naam, kleuren, snelkoppeling (Daily).
   De iconen worden gemaakt uit `favicon.svg` met `python tools/maak_pwa_iconen.py`.
 - `sw.js` — service worker: HTML netwerk-eerst (offline: `offline.html`), Supabase
-  nooit aangeraakt, statische bestanden stale-while-revalidate. Alleen `VERSION`
-  ophogen als de logica verandert. Lokaal registreert hij niet, tenzij je `?sw=1`
-  achter het adres zet; `?sw=0` haalt hem en zijn caches weg (noodrem).
-- `js/pwa.js` + `css/pwa.css` — registratie, themakleur per thema, een
-  installatiehint en een agenda-herinnering (.ics of Google Agenda) onder het
-  Daily-resultaat. Geen web-push: daar is geen server voor.
+  nooit aangeraakt, `site/` netwerk-eerst, de rest stale-while-revalidate. Alleen `VERSION`
+  ophogen als de logica verandert. `site/live.js` registreert hem, alleen op de echte site.
 
-## Puzzelbanken van Classic opnieuw genereren
+## Oude puzzelbanken opnieuw genereren
 
 ```bash
 python puzzels/maak_unieke_puzzels.py --doel puzzels --schrijf   # library + daily
@@ -168,34 +130,30 @@ bewéért: het controleert onder meer of `a op b = c` echt uitkomt, of elke vraa
 maar in één puzzel staat en of geen puzzel twee vragen uit dezelfde kleurfamilie
 heeft. Draai hem na elke wijziging aan de puzzeldata.
 
-## Backend (Classic)
+## Server en beveiliging
 
-De nieuwe site heeft geen account nodig en bewaart alles in localStorage. Alleen de
-anonieme bezoekersmeting gaat naar Supabase (`site/live.js`).
+Spelen kan zonder account; de browser bewaart alles in localStorage. Supabase (`bqatnnouxkjdzvvhqbly`) doet drie dingen:
 
-Auth en score-sync draaien op Supabase (`bqatnnouxkjdzvvhqbly`). De anon key in
-`js/core.js` is een publieke client key.
+- de anonieme bezoekersmeting (`netto_track`);
+- vergelijken en de ranglijst (`supabase/daily_compare.sql`);
+- het beheer: alleen accounts in `admin_users`, gecontroleerd door `is_admin()` in elke functie.
 
-**Spelen kan zonder account.** De dagpuzzel, de puzzels, de catalogus, de
-breinkrakers en de solo-race werken uitgelogd; scores staan dan in localStorage.
-Een account is nodig voor het leaderboard, Live Rondes (zolang anonieme logins uit staan) en het
-insturen van vragen. Online raceduels werken ook als gast. Wie inlogt stuurt zijn lokaal gespeelde dagpuzzels alsnog
-op (`stuurLokaleScoresOp` in `js/core.js`), zodat die niet verloren gaan.
+De sleutel in `site/live.js` en `js/admin.js` is openbaar en hoort in de browser. Wat iemand ermee mag, staat in de
+database. `supabase/beveilig.sql` haalt de rechten weg die alleen Classic nodig had, en laat `is_admin()` om de
+tweede stap vragen zodra een admin die heeft aangezet.
 
-Accounts: e-mail + wachtwoord, minimaal 6 tekens, met wachtwoord-vergeten-flow
-en Nederlandse foutmeldingen.
+Instellingen in het dashboard van Supabase, onder **Authentication**:
 
-Twee instellingen in het Supabase-dashboard horen hierbij:
+- *Sign In / Providers*: nieuwe aanmeldingen uit;
+- *URL Configuration*: Site URL is het adres van de site, Redirect URLs bevat het adres van `admin.html`;
+- *Email*: wachtwoord minstens 12 tekens. De ingebouwde mail gaat alleen naar leden van de Supabase-organisatie,
+  hooguit 2 per uur. Voor andere adressen is een eigen SMTP-dienst nodig.
 
-- **Authentication -> Sign In / Providers -> Email**: *Confirm email* uit. Staat
-  hij aan, dan verstuurt elke registratie een mail, en de ingebouwde mailserver
-  van Supabase knijpt dat af tot een handvol per uur — daarna krijgt iedereen
-  een 429 in plaats van een account.
-- **Authentication -> Policies / Password**: minimale wachtwoordlengte 6, gelijk
-  aan wat de frontend controleert.
+Telefoon met de codes kwijt? Voer de bewaarde sleutel in een nieuwe authenticator-app in. Is die ook weg, verwijder dan
+de factor van dat account in het dashboard.
 
-Draai `supabase/leaderboard_controle.sql` om te zien of het scorebord alles heeft
-wat het nodig heeft; dat script eindigt met een rapport per onderdeel.
+Elke pagina heeft een Content-Security-Policy: alleen eigen scripts. `tools/seo.py` rekent de controlegetallen uit van
+de regels die in `index.html` zelf staan.
 
 ## Licentie
 

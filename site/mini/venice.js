@@ -185,7 +185,7 @@ function water(parent) {
   return m;
 }
 
-function gondola(parent,kit) {
+function gondola(parent,kit,signs) {
   const { group,box,rod,ball,disc,curve,solid,mesh }=kit;
   const boat=group(parent);
   const rings=[];
@@ -208,6 +208,11 @@ function gondola(parent,kit) {
   box(deck,'#ea4d56',-.6,.66,0,.14,.52,.52,.06);
   box(deck,'#d23a45',.75,.42,0,.36,.1,.46,.04);
   ball(deck,'#ffd36a',-.6,.95,.2,.05); ball(deck,'#ffd36a',-.6,.95,-.2,.05);
+  // Op het startscherm staan er gouden rekentekens op de romp, tussen de sierlijsten.
+  if (signs) for (const [x,mark] of [[-.3,'+'],[.28,'×'],[.86,'÷']]) {
+    const k=Math.abs(x/2.35), w=.36*Math.pow(1-k**2.6,.8)+.012, y=.98*k**3.4*(x>0?1.25:1), h=.42*(1-.55*k*k);
+    kit.sign(deck,'#e0b050',mark,x,y+h*.56,w*.81,.22,.02).rotation.x=Math.atan2(w*.4,h*.72);
+  }
   solid(deck);
   // De gondelier roeit met zijn hele lijf mee.
   const man=group(boat,-1.45,.5,0), body=group(man);
@@ -227,7 +232,7 @@ function gondola(parent,kit) {
   return { boat,man,oar };
 }
 
-export function venice(root,kit) {
+export function venice(root,kit,item) {
   mood(root,{sky:1.35,key:3.1,rim:1.1,skyColor:'#fff1dc',groundColor:'#3f9c9c',keyColor:'#ffe2b0',from:[-7,8,5]});
   const lagoon=kit.group(root,0,-1.7,0);
   const sea=water(lagoon);
@@ -251,7 +256,7 @@ export function venice(root,kit) {
     parts.push(part);
   };
   build(0,NEAR);
-  const boats=gondola(lagoon,kit);
+  const boats=gondola(lagoon,kit,item.signs);
   const poles=kit.group(lagoon);
   for (const [x,z,h] of [[-3.35,3,2.1],[-2.95,3.35,1.65],[3.5,2.9,1.85]]) {
     for (let i=0; i<9; i++) kit.disc(poles,i%2?'#fff6e6':'#2f6fd0',x,-.2+h*i/9+h/18,z,.075,h/9,.075,12);

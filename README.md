@@ -5,7 +5,7 @@ A daily guessing game about surprising numbers.</p>
 
 <p align="center"><a href="https://b-force-dev.github.io/Netto/"><b>▶ Play Netto</b></a></p>
 
-<p align="center"><a href="https://b-force-dev.github.io/Netto/"><img src="docs/images/home.webp" alt="The Netto homepage with The Daily and a plane on the river" width="840"></a></p>
+<p align="center"><a href="https://b-force-dev.github.io/Netto/"><img src="docs/images/home.webp" alt="The Netto homepage with The Daily and today's 3D picture" width="840"></a></p>
 
 ## How it works
 
@@ -33,19 +33,11 @@ At the end you see all three side by side, with the story and the source behind 
 
 <p align="center"><img src="docs/images/result.webp" alt="The result: three subjects shown as a sum" width="840"></p>
 
-## Ways to play
+## One puzzle a day
 
-| | |
-|---|---|
-| **Daily** | One puzzle a day, the same for everyone, with a streak |
-| **Puzzles** | 18 puzzles on three levels, all in 3D |
-| **Connections** | Three questions in a random order. Find the order and the sum that link them |
-| **Chains** | Four questions in one longer sum |
-| **Puzzle Race** | As many puzzles as you can before the clock runs out |
+Everyone gets the same Daily, and a new one arrives at midnight. Your calendar keeps your streak and the days you missed, and you can challenge a friend to beat your score.
 
-<p align="center"><img src="docs/images/library.webp" alt="The puzzle library" width="840"></p>
-
-No account, no ads, in English and Dutch. It works just as well on your phone:
+No account, no ads. It works just as well on your phone:
 
 <p align="center">
   <img src="docs/images/phone-home.webp" alt="Homepage on a phone" width="250">
@@ -53,13 +45,11 @@ No account, no ads, in English and Dutch. It works just as well on your phone:
   <img src="docs/images/phone-result.webp" alt="The result on a phone" width="250">
 </p>
 
-Looking for accounts, the leaderboard or live rounds? Those are in [Netto Classic](https://b-force-dev.github.io/Netto/classic.html).
-
 ## Run it yourself
 
 ```bash
 python -m http.server 8765
-# open http://127.0.0.1:8765/?lang=en
+# open http://127.0.0.1:8765/
 ```
 
 No build step: plain HTML, CSS and JavaScript with [three.js](https://threejs.org). How everything fits together is described in [docs/ontwikkelen.md](docs/ontwikkelen.md) (in Dutch).

@@ -14,7 +14,10 @@ hieronder aan, draai `python tools/seo.py --bron-bijwerken` en
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import json
+import os
 import re
 import sys
 from html import escape
@@ -23,14 +26,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------------------
-# Het enige adres van de site. Altijd met een slash aan het eind.
-SITE_URL = "https://b-force-dev.github.io/Netto/"
+# Het enige adres van de site. Een andere host kan bij het bouwen zijn eigen adres meegeven met NETTO_URL.
+SITE_URL = os.environ.get("NETTO_URL", "https://b-force-dev.github.io/Netto/").rstrip("/") + "/"
 # ---------------------------------------------------------------------------
 
+SERVER_URL = "https://bqatnnouxkjdzvvhqbly.supabase.co"  # het enige andere adres waar de site mee praat
 SITE_NAME = "Netto"
-SOCIAL_IMAGE = "og-image.png"          # 1200 x 630
-SOCIAL_IMAGE_ALT_EN = "Netto: three questions, one connection, a new puzzle every day."
-SOCIAL_IMAGE_ALT_NL = "Netto: drie vragen, één verband, elke dag een nieuwe puzzel."
+SOCIAL_IMAGE = "og-image.jpg"          # 1200 x 630
+SOCIAL_IMAGE_ALT_EN = "Netto: guess three numbers that make one sum. A new one every day."
+SOCIAL_IMAGE_ALT_NL = "Netto: schat drie getallen die samen één som vormen. Elke dag een nieuwe."
 
 HEAD_BEGIN = "<!-- seo:begin (gegenereerd door tools/seo.py, niet met de hand wijzigen) -->"
 HEAD_END = "<!-- seo:end -->"
@@ -42,33 +46,33 @@ NOSCRIPT_RE = re.compile(re.escape(NOSCRIPT_BEGIN) + r".*?" + re.escape(NOSCRIPT
 # Routes die in de sitemap komen: de blijvende pagina's, geen losse puzzels of datums.
 # Volgorde = volgorde in de sitemap. Elke route staat ook in PAGES hieronder.
 SITEMAP_ROUTES = (
-    "", "daily", "how-to-play", "puzzles", "connections", "race", "daily-archive", "about",
+    "", "daily", "how-to-play", "daily-archive", "about",
 )
 
 # Zoekwoorden staan in gewone zinnen, niet als lijstje: ze zijn bedoeld voor mensen.
 PAGES: dict[str, dict] = {
     "": {
-        "title": ("Netto – a daily estimation game and trivia puzzle",
-                  "Netto – dagelijks schatspel en quizpuzzel"),
+        "title": ("Netto – guess three numbers that make one sum",
+                  "Netto – schat drie getallen die samen één som vormen"),
         "description": (
-            "Netto is a free daily estimation game. Guess three facts, spot the connection between them and see how close you get. A new trivia puzzle every day.",
-            "Netto is een gratis dagelijks schatspel. Schat drie feiten, ontdek het verband ertussen en kijk hoe dichtbij je komt. Elke dag een nieuwe quizpuzzel.",
+            "A free daily guessing game. Three surprising questions, three numbers, and your answers have to make the sum work. One new puzzle every day.",
+            "Een gratis dagelijks schatspel. Drie verrassende vragen, drie getallen, en jouw antwoorden moeten samen de som kloppend maken. Elke dag een nieuwe.",
         ),
         "h1": "Netto: a daily estimation game",
         "body": [
-            "Every day Netto gives you three trivia questions that each have a number as their answer. The answers are linked by a simple calculation, such as 8 × 11 = 88. Estimate all three, use the connection as a clue and try to stay close to the real answers.",
-            "Play the Daily, catch up on earlier days or race the clock in the Puzzle Race.",
+            "Every day Netto asks three questions that each have a number as the answer. Together the three answers make one sum, such as 8 × 11 = 88. Guess all three, make your sum fit and see how close you were.",
+            "There is one new puzzle every day. Missed one? You can still play earlier days from the calendar.",
         ],
     },
     "daily": {
-        "title": ("Today's Daily – estimate three facts | Netto",
-                  "De Daily van vandaag – schat drie feiten | Netto"),
+        "title": ("Today's Netto – guess three numbers that make one sum",
+                  "De Netto van vandaag – schat drie getallen die samen één som vormen"),
         "description": (
-            "Play today's Netto Daily: estimate three facts, use the hidden connection between them and share your score. One new puzzle every day.",
-            "Speel de Netto Daily van vandaag: schat drie feiten, gebruik het verband ertussen en deel je score. Elke dag één nieuwe puzzel.",
+            "Today's Netto: three surprising questions and one sum that has to fit. One try. How close can you get?",
+            "De Netto van vandaag: drie verrassende vragen en één som die moet kloppen. Eén kans. Hoe dichtbij kom jij?",
         ),
         "h1": "Today's Daily",
-        "body": ["One new estimation puzzle every day: three questions, one connection. A new Daily appears at midnight."],
+        "body": ["Three questions, one sum, one try. A new Daily appears at midnight."],
     },
     "how-to-play": {
         "title": ("How to play Netto – rules of the daily estimation game",
@@ -81,87 +85,37 @@ PAGES: dict[str, dict] = {
         "body": [
             "Estimate three answers, make the sum fit and get as close as you can.",
             "1. Estimate all three answers. Enter your best estimate for each question. You do not need to know the exact answer.",
-            "2. Check the connection. The first two answers combine to make the third, for example 8 × 11 = 88. Use an answer you trust to check the other two.",
+            "2. Make the sum fit. The first two answers combine to make the third, for example 8 × 11 = 88. Use an answer you trust to check the other two.",
             "3. Submit once. An exact answer is worth 100. If you are twice too high or too low, it is worth 50. Your score is the average of all three.",
         ],
         "faq": [
             ("How do you play Netto?",
              "Every puzzle has three questions. Enter your best estimate for each one; you do not need to know the exact answer."),
-            ("What is the connection between the three answers?",
+            ("How do the three answers belong together?",
              "The first two answers combine to make the third, for example 8 × 11 = 88. Use an answer you trust to check the other two."),
             ("How is the score calculated?",
              "For each question the smaller number is divided by the larger one. An exact answer is worth 100, and an answer that is twice too high or too low is worth 50. Your score is the average of the three."),
         ],
     },
-    "puzzles": {
-        "title": ("Estimation puzzles with 3D pictures | Netto",
-                  "Schatpuzzels met 3D-beelden | Netto"),
-        "description": (
-            "Browse Netto's estimation puzzles. Every question comes with a 3D picture that moves along with your guess.",
-            "Blader door de schatpuzzels van Netto. Bij elke vraag hoort een 3D-beeld dat meebeweegt met je gok.",
-        ),
-        "h1": "Estimation puzzles",
-        "body": ["Pick a puzzle. Every question comes with a 3D picture that moves along with your guess."],
-    },
-    "connections": {
-        "title": ("Find the Connection – number chain puzzles | Netto",
-                  "Find the Connection – verbandpuzzels | Netto"),
-        "description": (
-            "Netto's Find the Connection puzzles: put three questions in the right order so that their answers connect through a sum or a product.",
-            "De Find the Connection-puzzels van Netto: zet drie vragen in de juiste volgorde, zodat de antwoorden samenhangen via een som of een product.",
-        ),
-        "h1": "Find the Connection",
-        "body": ["Rearrange three questions until their answers connect through a sum or a product."],
-    },
-    "race": {
-        "title": ("Puzzle Race – solve estimation puzzles against the clock | Netto",
-                  "Puzzelrace – los schatpuzzels op tegen de klok | Netto"),
-        "description": (
-            "Race the clock in Netto's Puzzle Race: solve as many estimation puzzles as you can before the time runs out.",
-            "Race tegen de klok in de Puzzelrace van Netto: los zoveel mogelijk schatpuzzels op voordat de tijd om is.",
-        ),
-        "h1": "Puzzle Race",
-        "body": ["Race the clock. Solve as many puzzles as you can before the time runs out."],
-    },
-    "live-rounds": {
-        "title": ("Live Rounds – multiplayer estimation game | Netto",
-                  "Live Rondes – schatspel voor meerdere spelers | Netto"),
-        "description": (
-            "Play Netto Live Rounds with friends: the same puzzle, the same clock, and whoever estimates closest wins. For 2 to 8 players.",
-            "Speel Live Rondes in Netto met vrienden: dezelfde puzzel, dezelfde klok, en wie het dichtst zit wint. Voor 2 tot 8 spelers.",
-        ),
-        "h1": "Live Rounds",
-        "body": ["The same puzzle, the same clock. Who estimates closest? For 2 to 8 players."],
-    },
     "daily-archive": {
-        "title": ("Daily Archive – replay past Netto puzzles",
-                  "Daily-archief – speel eerdere Netto-puzzels opnieuw"),
+        "title": ("Daily Archive – play past Netto puzzles",
+                  "Daily-archief – speel eerdere Netto-puzzels"),
         "description": (
-            "Missed a day? Replay every past Netto Daily puzzle from the archive and try to beat your earlier score.",
-            "Een dag gemist? Speel elke eerdere Netto Daily opnieuw vanuit het archief en probeer je eerdere score te verbeteren.",
+            "Missed a day? Play earlier Netto Daily puzzles from the calendar.",
+            "Een dag gemist? Speel eerdere Netto Dailies via de kalender.",
         ),
         "h1": "Daily Archive",
-        "body": ["Replay every past Daily puzzle."],
+        "body": ["Play the Dailies you missed."],
     },
     "leaderboard": {
         "title": ("Leaderboard – see how you rank | Netto",
                   "Ranglijst – zie hoe jij scoort | Netto"),
         "description": (
-            "See how you rank against other Netto players on the leaderboard.",
-            "Bekijk op de ranglijst hoe jij het doet ten opzichte van andere Netto-spelers.",
+            "Today's best scores and the longest streaks in Netto. Pick a name and join.",
+            "De beste scores van vandaag en de langste reeksen in Netto. Kies een naam en doe mee.",
         ),
         "h1": "Leaderboard",
-        "body": ["See how you rank against other Netto players."],
-    },
-    "submit-question": {
-        "title": ("Submit a trivia question | Netto",
-                  "Stuur een quizvraag in | Netto"),
-        "description": (
-            "Know a surprising fact with a number as its answer? Submit your own question to Netto; the best ones become part of the game.",
-            "Ken je een verrassend feit met een getal als antwoord? Stuur je eigen vraag in bij Netto; de beste komen terug in het spel.",
-        ),
-        "h1": "Submit a question",
-        "body": ["Know a surprising fact with a number as its answer? Submit your own question; the best ones make it into the game."],
+        "body": ["Today's best scores and the longest streaks."],
     },
     "about": {
         "title": ("About Netto – a game about estimating well",
@@ -173,7 +127,7 @@ PAGES: dict[str, dict] = {
         "h1": "A game about estimating well",
         "body": [
             "You do not need to know every fact. Netto rewards logic, a feel for proportions and a well-judged guess.",
-            "B-Force writes and checks the questions. Found something that could be sharper? Submit your own question; the best ones make it into the game.",
+            "B-Force writes and checks the questions. Every answer comes with its source.",
         ],
     },
 }
@@ -184,9 +138,6 @@ UTILITY_PAGES: dict[str, dict] = {
     "settings": {"title": ("Settings | Netto", "Instellingen | Netto"), "h1": "Settings"},
     "stats": {"title": ("Statistics | Netto", "Statistieken | Netto"), "h1": "Statistics"},
     "admin": {"title": ("Admin | Netto", "Beheer | Netto"), "h1": "Admin"},
-    "race/online": {"title": ("Online Puzzle Race | Netto", "Online puzzelrace | Netto"), "h1": "Online Puzzle Race"},
-    "photo-credits": {"title": ("Photo credits | Netto", "Fotoverantwoording | Netto"), "h1": "Photo credits"},
-    "openaec": {"title": ("Open AEC puzzle | Netto", "Open AEC-puzzel | Netto"), "h1": "Open AEC puzzle"},
 }
 
 
@@ -198,10 +149,6 @@ def page_url(route: str) -> str:
 def meta_for(route: str) -> dict:
     """Alle gegevens van één route: tekst, of hij geïndexeerd mag worden en welke JSON-LD erbij hoort."""
     home = PAGES[""]
-    if route == "classic" or route.startswith("classic/"):
-        # De vorige versie blijft bereikbaar, maar hoort niet in zoekresultaten.
-        page = {**home, "title": ("Netto Classic", "Netto Classic"), "h1": "Netto Classic", "body": [], "index": False}
-        return page
     if route in PAGES:
         page = dict(PAGES[route])
         page["index"] = True
@@ -213,13 +160,11 @@ def meta_for(route: str) -> dict:
         return page
     # Losse puzzels en datums: bruikbaar om te delen, maar dunne herhaling voor een zoekmachine.
     kind, _, key = route.partition("/")
-    parent = {"daily": "daily", "puzzles": "puzzles", "connections": "connections"}.get(kind)
+    parent = {"daily": "daily"}.get(kind)
     if not parent:
         raise KeyError(f"Geen zoekgegevens voor route '{route}'")
     labels = {
         "daily": (f"Netto Daily {key}", f"Netto Daily {key}"),
-        "puzzles": (f"Puzzle {key} | Netto", f"Puzzel {key} | Netto"),
-        "connections": (f"Find the Connection {key} | Netto", f"Find the Connection {key} | Netto"),
     }[kind]
     page = dict(PAGES[parent])
     page["title"] = labels
@@ -228,6 +173,25 @@ def meta_for(route: str) -> dict:
     page.pop("faq", None)
     page["index"] = False
     return page
+
+
+CSP_RE = re.compile(r'(<meta http-equiv="Content-Security-Policy" content=")[^"]*(">)')
+INLINE_SCRIPT_RE = re.compile(r'<script(?P<attrs>(?![^>]*\bsrc=)[^>]*)>(?P<code>.*?)</script>', re.S)
+
+
+def apply_csp(source: str) -> str:
+    """Alleen eigen scripts, plus de paar regels die in de pagina zelf staan (herkend aan hun controlegetal)."""
+    hashes = []
+    for match in INLINE_SCRIPT_RE.finditer(source):
+        if "application/ld+json" not in match["attrs"]:
+            code = match["code"].replace("\r\n", "\n").encode("utf-8")  # zo leest een browser het ook
+            hashes.append(f"'sha256-{base64.b64encode(hashlib.sha256(code).digest()).decode()}'")
+    policy = "; ".join((
+        "default-src 'self'", "script-src 'self' " + " ".join(hashes), "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob:", f"connect-src 'self' {SERVER_URL}", "object-src 'none'",
+        "base-uri 'self'", "form-action 'self'",
+    ))
+    return CSP_RE.sub(lambda m: m[1] + policy + m[2], source, count=1)
 
 
 def _attr(value: str) -> str:
@@ -249,7 +213,7 @@ def json_ld(route: str, page: dict) -> list[dict]:
             "url": SITE_URL,
             "name": SITE_NAME,
             "description": page["description"][0],
-            "inLanguage": ["en", "nl"],
+            "inLanguage": "en",
         })
         graph.append({
             "@type": "VideoGame",
@@ -263,7 +227,7 @@ def json_ld(route: str, page: dict) -> list[dict]:
             "gamePlatform": "Web browser",
             "operatingSystem": "Any",
             "playMode": "SinglePlayer",
-            "inLanguage": ["en", "nl"],
+            "inLanguage": "en",
             "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
             "publisher": {"@type": "Organization", "name": "B-Force"},
@@ -307,7 +271,6 @@ def head_block(route: str) -> str:
         '<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="{SITE_NAME}">',
         '<meta property="og:locale" content="en_US">',
-        '<meta property="og:locale:alternate" content="nl_NL">',
         f'<meta property="og:title" content="{_attr(title_en)}"{_data_nl(title_nl, title_en)}>',
         f'<meta property="og:description" content="{_attr(desc_en)}"{_data_nl(desc_nl, desc_en)}>',
         f'<meta property="og:url" content="{_attr(url)}">',
@@ -330,8 +293,7 @@ def head_block(route: str) -> str:
 
 
 NAV_LINKS = (
-    ("daily", "Today's Daily"), ("how-to-play", "How to play"), ("puzzles", "Puzzles"),
-    ("connections", "Find the Connection"), ("race", "Puzzle Race"),
+    ("daily", "Today's Daily"), ("how-to-play", "How to play"), ("daily-archive", "Earlier Dailies"),
     ("about", "About Netto"),
 )
 
@@ -359,7 +321,8 @@ def apply_seo(source: str, route: str) -> str:
     eol = "\r\n" if "\r\n" in source else "\n"
     # Een lambda voorkomt dat backslashes in de JSON als regex-verwijzing worden gelezen.
     source = HEAD_RE.sub(lambda _: head_block(route).replace("\n", eol), source, count=1)
-    return NOSCRIPT_RE.sub(lambda _: noscript_block(route).replace("\n", eol), source, count=1)
+    source = NOSCRIPT_RE.sub(lambda _: noscript_block(route).replace("\n", eol), source, count=1)
+    return apply_csp(source)
 
 
 def sitemap() -> str:
@@ -383,7 +346,6 @@ def not_found_page(source: str) -> str:
 # Bestanden in de project-root waarvan het seo-gedeelte met `--bron-bijwerken` wordt beheerd.
 SOURCE_FILES = {
     "index.html": lambda source: apply_seo(source, ""),
-    "classic.html": lambda source: apply_seo(source, "classic"),
     "404.html": not_found_page,
 }
 

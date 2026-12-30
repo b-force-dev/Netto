@@ -5,6 +5,41 @@ import { FetchFinale } from './sums.js';
 import { DialWorld, RelayFinale } from './time.js';
 import { fmt } from './taal.js';
 import { worldColours } from './puzzles.js';
+import { tools } from './mini/kit.js';
+
+// Kleine rekentekens in het voorwerp zelf. Alleen het startscherm vraagt erom (item.signs).
+const signs = {
+  // Concorde: een plus op het staartvlak en een maal op de romp, achter de neus. Ze vliegen mee met het voorste toestel.
+  fleet(world, { sign, group }) {
+    const jet = group(world.scene), update = world.update;
+    for (const s of [-1, 1]) {
+      sign(jet, '#8796bb', '+', s * .013, .235, -1.21, .17, .014).rotation.y = s * Math.PI / 2;
+      sign(jet, '#8796bb', '×', s * .096, .012, 1.16, .075, .012).rotation.y = s * Math.PI / 2;
+    }
+    jet.matrixAutoUpdate = false;
+    world.update = (...now) => {
+      update.apply(world, now);
+      world.guess.mesh(0).getMatrixAt(0, jet.matrix);
+      jet.matrixWorldNeedsUpdate = true;
+    };
+  },
+  // Stopwatch: een rode plus op de plek van een stip, en twee tekens in de wijzerplaat naast de 60.
+  'time-elephant'(world, { sign }) {
+    for (const [minute, mark, r, color] of [[50, '+', 3.71, '#d9503f'], [54.6, '×', 1.95, '#c9a765'], [5.4, '÷', 1.95, '#c9a765']]) {
+      const a = minute / 60 * Math.PI * 2;
+      sign(world.scene, color, mark, Math.sin(a) * r, .012, -Math.cos(a) * r, .28, .03).rotation.x = -Math.PI / 2;
+    }
+  },
+  // Maanraket: rode tekens rond de tweede trap, geschilderd zoals de letters eronder. Maten in meters.
+  tower(world, { sign, group }) {
+    const paint = group(world.rocket);
+    paint.scale.setScalar(1 / 110.6);
+    for (const [i, mark] of [...'+×÷='].entries()) {
+      const a = (i + .5) * Math.PI / 2;
+      sign(paint, '#cf3a31', mark, Math.sin(a) * 4.95, 55.5, Math.cos(a) * 4.95, 3.5, .5).rotation.y = a;
+    }
+  },
+};
 
 export function scenes(puzzle, canvas, setColour) {
   const stage = new Stage(canvas);
@@ -36,7 +71,8 @@ export function scenes(puzzle, canvas, setColour) {
     return world;
   }
   function look(item, n) {
-    const w = show(item.world);
+    const fresh = !made.has(item.world), w = show(item.world);
+    if (fresh && item.signs) signs[item.world]?.(w, tools());
     if (w.shownFor !== n) { w.set(n); w.shownFor = n; }
   }
 

@@ -26,7 +26,7 @@
 //       .then(() => self.registration.unregister())));
 // Lokaal zonder worker testen kan met ?sw=0 achter het adres.
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL_CACHE = `netto-shell-${VERSION}`;
 const ASSET_CACHE = `netto-assets-${VERSION}`;
 const OFFLINE_URL = new URL('offline.html', self.registration.scope).href;
@@ -113,7 +113,8 @@ async function assetNetworkFirst(event) {
     if (response.status === 200) event.waitUntil(cache.put(event.request, response.clone()));
     return response;
   } catch (error) {
-    const cached = await cache.match(event.request);
+    // Een oud script naast nieuwe gaat stuk. Alleen beeld en letters mogen uit de voorraad komen.
+    const cached = /\.(?:js|css)$/.test(new URL(event.request.url).pathname) ? null : await cache.match(event.request);
     if (cached) return cached;
     throw error;
   }
