@@ -87,7 +87,8 @@ function makeArt() {
 }
 function setColour(colour) {
   $('#view').dataset.world = document.body.dataset.world = colour;
-  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+  // De kop heeft bij de uitslag het blauw van de site; de balk van de telefoon volgt die.
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle($('header')).getPropertyValue('--bg').trim();
 }
 
 function controls(mode, key, list, puzzle) {
@@ -460,6 +461,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     if (phase !== 'reveal') return;
     clearTimeout(auto);
     updatePhase('done');
+    setColour(body.dataset.world);
     const { result, truth, guesses } = current;
     const verdict = connection ? result.found ? t('Verband gevonden', 'Connection found') : t('Ander verband', 'Different connection') : '';
     const praise = result.score === 100 ? t('Perfect', 'Perfect') : result.score >= 90 ? t('Bijna perfect', 'Nearly perfect')

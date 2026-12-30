@@ -1,236 +1,175 @@
-/* kleuren per wereld: de linkerkant (laptop) of onderkant (telefoon) heeft de kleur van de wereld */
-:root{--bg:#0c1156;--fg:#fff;--soft:#c3ccff;--hot:#FFD84A;--hotink:#14163B;--ink:#14163B;--muted:#4C519C;--yellow:#FFD84A;--key:rgba(255,255,255,.15);--head:'Archivo Black',system-ui,sans-serif;--text:'Space Grotesk',system-ui,sans-serif}
-[data-world=pups]{--bg:#ffd23f;--fg:#2b1606;--soft:#5d3506;--hot:#c9281a;--hotink:#fff;--key:rgba(90,45,0,.15)}
-[data-world=dogs]{--bg:#0f8285;--soft:#d3f3ee}[data-world=flight]{--bg:#8fd6ee;--fg:#10244a;--soft:#23406d;--hot:#c22a16;--hotink:#fff;--key:rgba(16,36,74,.14)}
+/* Het speelscherm: een vlak met de vraag en de som, en het 3D-beeld over de rest.
+   Iedere wereld heeft een eigen kleur. Alles wat je kunt indrukken is wit of een zachte tint daarvan, net als op het startscherm. */
+:root{--bg:#0c1156;--fg:#fff;--soft:#c3ccff;--ink:#14163B;--key:#ffffff24;--head:'Archivo Black',system-ui,sans-serif;--text:'Space Grotesk',system-ui,sans-serif}
+[data-world=pups]{--bg:#ffd23f;--fg:#2b1606;--soft:#5d3506;--key:rgba(90,45,0,.15)}
+[data-world=dogs]{--bg:#0f8285;--soft:#d3f3ee}[data-world=flight]{--bg:#8fd6ee;--fg:#10244a;--soft:#23406d;--key:rgba(16,36,74,.14)}
 [data-world=tower]{--bg:#1465a8;--soft:#e2f2ff}[data-world=stack]{--bg:#133a8c;--soft:#cfdcff}[data-world=tray]{--bg:#141a72}[data-world=zoo]{--bg:#5b35c8;--soft:#e4dcff}[data-world=dune]{--bg:#a83f24;--soft:#ffe3d6}[data-world=sky]{--bg:#1763c7;--soft:#dbe9ff}[data-world=lanes]{--bg:#3d2a9c;--soft:#ddd5ff}[data-world=relay]{--bg:#33208f;--soft:#ddd5ff}[data-world=jets]{--bg:#4a1a5e;--soft:#ffdfe0}
+[data-world=nebula]{--bg:#342498;--soft:#e6dcff}[data-world=teal]{--bg:#07686d;--soft:#cffaf3}[data-world=indigo]{--bg:#162173;--soft:#d5dcff}[data-world=marine]{--bg:#124891;--soft:#d8eaff}[data-world=orchid]{--bg:#5b237e;--soft:#f4d8ff}[data-world=sunset]{--bg:#932e41;--soft:#ffe6da}[data-world=altitude]{--bg:#1261ad;--soft:#d9ecff}[data-world=lagoon]{--bg:#075c78;--soft:#c8f7ff}[data-world=summit]{--bg:#384799;--soft:#dce7ff}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html,body{height:100%}body{margin:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative;color:var(--fg);font:500 16px/1.35 var(--text);background:var(--bg);transition:background-color .3s}
 button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation}p{margin:0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
-header{flex:none;display:flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 14px;z-index:3}
-#brand{font:400 21px/1 var(--head);color:var(--hot);text-decoration:none}
+header{flex:none;display:flex;align-items:center;gap:10px;z-index:3}
 
+/* ---------- maten: links dezelfde kantlijn als het startscherm, dus het menu blijft staan als je op Play drukt ---------- */
+.playing{--side:5vw;--end:5vw;height:var(--available-height,100dvh)}
+body.playing header{position:relative;height:calc(60px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--end) 0 var(--side);color:var(--fg);background:var(--bg);transition:background-color .3s}
+body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height:34px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+.playing #brand{font:400 27px/1 var(--head);letter-spacing:-.054em;color:inherit;text-decoration:none}
+#round-link{display:flex;align-items:center;min-height:40px;margin-left:auto;font-size:15px;font-weight:600;line-height:1.15;text-align:right}
 
-#view{flex:1;min-height:0;display:flex}#stage{position:relative;flex:1;overflow:hidden}#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* ---------- beeld ---------- */
+#view{flex:1;min-height:0;display:flex}#stage{position:relative;flex:1;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;animation:veil .45s ease-out}
+@keyframes veil{from{opacity:0}}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#fff}#view:is([data-world=pups],[data-world=flight]) #labels{color:var(--ink)}
 #labels span{position:absolute;left:0;top:0;font-weight:600;font-size:13px;line-height:1.15;text-align:center;white-space:nowrap;will-change:transform}#labels .tick{font-size:12px;opacity:.9}#view[data-world=tower] .tick{text-shadow:0 0 3px #14163bcc}#labels span:not(.tick):not(.pill){background:var(--ink);color:#fff;border-radius:7px;padding:3px 8px}#labels .pill{font-weight:700;font-size:14px;color:var(--ink);background:#fff;border-radius:7px;padding:2px 7px}
 #labels .dim{background:#ffffff40;color:#fff}[data-phase=done] #labels{display:none}
+/* Zonder 3D: een tekening op een rustige gloed. Zolang het 3D-beeld laadt, blijft de plek leeg. */
+#picture{position:absolute;inset:0;display:grid;place-items:center;container-type:size;background:radial-gradient(closest-side,#ffffff26,transparent)}
+.loading #picture{animation:veil .3s 1.5s both}
+.picture-star{display:none}
+.big-drawing{width:52cqmin;aspect-ratio:1;animation:arrive .24s ease-out}
+.big-drawing .drawing{width:100%;overflow:visible;filter:drop-shadow(0 3cqmin 0 #0b134c30);animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-1.6%) rotate(-3deg)}50%{transform:translateY(1.6%) rotate(2deg)}}
 
-/* het bord: vraag, eerdere sommen, de som van nu, min en plus, een knop. Effen achtergrond, dus nooit tekst over een plaatje */
-#board{flex:none;position:relative;z-index:2;background:var(--bg);transition:background-color .3s;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:8px 12px 12px}
-#board::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:26px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-#ask{display:contents}#ask p{grid-area:1/1/2/3;font-weight:700;font-size:22px;line-height:1.2;padding:4px 0 6px;text-align:center;text-wrap:balance}#ask a{color:inherit;white-space:nowrap}
-#say{grid-area:2/1/3/3;text-align:center;font-weight:600;font-size:16px;line-height:21px;min-height:21px;color:var(--soft);text-wrap:balance}
-:is([data-phase=play],[data-phase=choose],[data-phase=fix]) #say{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)} /* alleen voor de schermlezer */
-/* bij de antwoorden staat de tekst op de plek van de vraag; min en plus houden onzichtbaar hun ruimte, dus de som blijft staan */
-:is([data-phase=hint],[data-phase=reveal]) #ask p{display:none}:is([data-phase=hint],[data-phase=reveal]) #say{grid-row:1;align-self:center;font-weight:700;font-size:20px;line-height:25px;min-height:50px;display:grid;align-content:center;color:var(--fg)}:is([data-phase=choose],[data-phase=hint],[data-phase=reveal]) #ask button{visibility:hidden}
-#sum{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:4px}#sum{grid-area:4/1/5/3;color:var(--ink)}
-#ask button{grid-row:5;height:48px;border-radius:13px;background:var(--key);color:var(--fg);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}#ask button:disabled{opacity:.4;cursor:default}#ask svg{width:22px;pointer-events:none}#ask button.down{background:var(--hot);color:var(--hotink)}
-#foot{grid-area:6/1/7/3;display:flex;gap:8px}
-#go,#copy{flex:1;min-width:0;min-height:52px;padding:6px 10px;border-radius:14px;font-weight:700;font-size:18px}#go{background:var(--hot);color:var(--hotink)}#go:disabled{background:none;color:var(--soft);cursor:default}#go.soft{background:none;color:var(--fg);box-shadow:inset 0 0 0 2px var(--soft)}#go.gone{visibility:hidden}#copy{background:var(--key)}
+/* ---------- bord: de vraag, de som, min en plus, een knop ---------- */
+#board{flex:none;position:relative;z-index:2;background:var(--bg);transition:background-color .3s;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px var(--end) max(16px,env(safe-area-inset-bottom)) var(--side)}
+#board::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:56px;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 42%,transparent) 50%,var(--bg));pointer-events:none}
+.playing #ask p,.playing #sum,.playing #foot,#ask button{animation:arrive .32s ease-out backwards}
+#ask{display:contents}
+#ask p{grid-area:1/1/2/3;align-self:end;padding-bottom:8px;font:400 25px/1.12 var(--head);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 5 5}
+#ask p[data-size=medium]{font-size:21px}#ask p[data-size=long]{font-size:18px}
+#ask button{grid-row:5;height:50px;border-radius:50px;background:var(--key);color:var(--fg);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;transition:background-color .15s,color .15s}
+#ask button:disabled{opacity:.4;cursor:default}#ask svg{width:21px;pointer-events:none}
+#ask button.down{background:var(--fg);color:var(--bg)}
+#foot{grid-area:6/1/7/3;display:flex;gap:10px;min-width:0}
+#go,#copy{flex:1;min-width:0;min-height:58px;padding:8px 16px;border-radius:58px;font-weight:700;font-size:19px;line-height:1.12;transition:background-color .16s,color .16s,transform .16s}
+#go{background:var(--fg);color:var(--bg)}#go.soft,#copy{background:var(--key);color:var(--fg)}
+#go:disabled{background:none;color:var(--soft);cursor:default}
+#go:enabled:active{transform:scale(.985)}
 
-/* de som van nu */
-.op{align-self:start;margin-top:17px;height:26px;display:grid;place-items:center;color:var(--fg);font:700 26px/1 var(--text)}
-.tile{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:14px;background:var(--key);color:var(--fg);box-shadow:0 0 0 3px transparent;text-align:center;cursor:pointer;transition:background-color .2s}
-.tile.on{background:#fff;color:var(--ink);box-shadow:0 0 0 4px var(--hot)}:is(.fit,.bad) .tile{background:#fff;color:var(--ink)}
-.row{width:100%;padding:0 3px}.num{--s:37px;display:block;width:100%;min-width:0;height:52px;padding:0;border:0;border-radius:10px;background:none;text-align:center;font:400 var(--s)/52px var(--head);font-variant-numeric:tabular-nums}.num[data-len="3"]{--s:32px}.num[data-len="4"]{--s:25px}.num[data-len="5"]{--s:20px}
-input.num::placeholder{color:inherit;opacity:.65}.on input.num{box-shadow:inset 0 0 0 2px #858bcb}input.num:focus{outline:0;box-shadow:inset 0 0 0 3px var(--ink)}input.num:focus::placeholder{color:transparent}input.num::selection{background:#ffe48a;color:var(--ink)}
-.lab{font-weight:700;font-size:12.5px;line-height:15px;white-space:nowrap}.lab span{display:block;font-weight:500}
-[data-phase=reveal] .tile{background:#fff;color:var(--ink)}body .tile.tile.tile.lock{background:var(--yellow);color:var(--ink)}
-[data-world=pups] .tile.lock{box-shadow:0 0 0 3px var(--ink)}body:not([data-phase=done]) #board{user-select:none;-webkit-user-select:none}input.num{user-select:text;-webkit-user-select:text}
-/* kiezen welk antwoord je wilt zien */
-[data-phase=choose] .tile:not(.no){box-shadow:0 0 0 4px var(--hot);animation:kies 1.3s ease-in-out infinite}[data-phase=choose] .tile[data-i="1"]{animation-delay:.12s}[data-phase=choose] .tile[data-i="2"]{animation-delay:.24s}@keyframes kies{50%{transform:translateY(-5px)}}[data-phase=choose] .tile.no{opacity:.45;cursor:default}[data-phase=choose] input{pointer-events:none}.tile.lock.on{box-shadow:0 0 0 4px #fff}
-:is([data-world=pups],[data-world=flight]) .tile.lock.on{box-shadow:0 0 0 4px var(--ink)}
-.num.new{animation:pop .45s}@keyframes pop{from{transform:scale(1.35)}}
-/* klopt de som? de tekens tussen de vakken worden groen of rood, en = wordt een doorgestreepte = */
-:is(.fit,.bad) .op{margin:14px -5px 0;height:38px;color:#fff;box-shadow:0 -2px #fff,0 2px #fff}.fit .op{background:#0a7a55}.bad .op{background:#d3202a}.bad .op.eq{font-size:0}.bad .op.eq::after{content:'≠';font-size:26px;line-height:1;transform:translateY(-.13em)}
+/* De som. Het vakje dat je invult is wit; staat alles erin, dan is de hele som wit met groene of rode cijfers. */
+#sum{grid-area:4/1/5/3;display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr;gap:4px;align-items:center}
+.tile{--on:var(--bg);position:relative;z-index:1;align-self:stretch;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 4px 10px;border-radius:20px;background:var(--key);color:var(--fg);text-align:center;cursor:pointer;transition:background-color .18s,color .18s,box-shadow .18s}
+:is([data-world=pups],[data-world=flight]) .tile{--on:var(--fg)}
+.tile.on,.tile.lock,:is(.fit,.bad,.whole) .tile{background:#fff;color:var(--on)}
+:is(.fit,.bad) .tile.on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--fg)}
+.row{width:100%;padding:0 2px}
+.num{--s:37px;display:block;width:100%;min-width:0;height:50px;padding:0;border:0;border-radius:10px;background:none;text-align:center;font:400 var(--s)/50px var(--head);letter-spacing:-.03em;font-variant-numeric:tabular-nums;transition:color .18s}
+.num[data-len="3"]{--s:32px}.num[data-len="4"]{--s:25px}.num[data-len="5"]{--s:20px}.num[data-len="6"]{--s:17px}.num:is([data-len="7"],[data-len="8"],[data-len="9"]){--s:13px}
+input.num::placeholder{color:inherit;opacity:.5}input.num:focus{outline:0}input.num:focus::placeholder{color:transparent}input.num::selection{background:color-mix(in srgb,var(--on) 14%,transparent)}
+.fit .num{color:#08754f}.bad .num{color:#cf1f2c}
+.lab{font-weight:600;font-size:14px;line-height:18px;white-space:nowrap}.lab i{font-style:normal}.lab span{display:block}
+.calm[data-phase=play] .lab i,:is([data-mode=connection],[data-mode=race],[data-mode=live],[data-mode=chain]) .lab span:empty{display:none}
+.op{display:grid;place-items:center;height:32px;margin:0 -6px;font:700 25px/1 var(--text);border-radius:50%;transition:background-color .18s}
+:is(.fit,.bad) .op{position:relative;z-index:2;background:#fff;box-shadow:0 0 0 3px var(--bg)}
+.fit .op{color:#08754f}.bad .op{color:#cf1f2c}
+.bad .op.eq{font-size:0}.bad .op.eq::after{content:'≠';font-size:25px;line-height:1;transform:translateY(-.12em)}
+body:not([data-phase=done]) #board{user-select:none;-webkit-user-select:none}input.num{user-select:text;-webkit-user-select:text}
 
-@media (max-width:859px) and (max-height:700px){#board{gap:6px;padding:4px 10px 9px}#ask p{font-size:18px;padding:0 0 3px}.num{height:44px;line-height:44px;--s:30px}.num[data-len="3"]{--s:28px}.op{margin-top:14px}:is(.fit,.bad) .op{margin-top:10px}#ask button{height:42px}#go,#copy{min-height:46px}.tile{padding:5px 3px}}
-@media (max-width:380px){.lab{font-size:11.5px}}
+/* Alleen voor de schermlezer; tijdens de onthulling staat deze tekst op de plek van de vraag. */
+[data-phase=play] #say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-phase=reveal] #ask p{display:none}[data-phase=reveal] #ask button{visibility:hidden}
+[data-phase=reveal] #say{grid-area:1/1/2/3;align-self:end;min-height:64px;padding-bottom:8px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font:400 25px/1.12 var(--head);letter-spacing:-.025em;text-wrap:balance}
+[data-phase=reveal] #say small{font:600 17px/1.25 var(--text);letter-spacing:0;color:var(--soft);animation:rise .35s both}
+[data-phase=reveal] .lab{font-size:13px;line-height:17px}[data-phase=reveal] .lab span{opacity:.8}
+.num.new{animation:pop .45s}@keyframes pop{from{transform:scale(1.3)}}
 
-/* laptop: de wereld over het hele scherm, het bord links. De som staat vast; de vraag en je eerdere sommen staan erboven */
+/* Zoek het verband: volgorde en teken kiezen */
+#connect{grid-area:3/1/4/3;display:flex;gap:6px}
+#connect button{min-height:42px;flex:1;padding:0;display:flex;gap:3px;align-items:center;justify-content:center;font-size:21px;font-weight:700;border-radius:14px;background:var(--key);transition:background-color .16s,color .16s}
+#connect button[data-swap]{flex:1.6;font-size:15px}#connect .icon{width:17px}
+#connect button[aria-pressed=true]{color:var(--bg);background:var(--fg)}
+/* Kettingen: vier vakjes, met een boog over de eerste twee */
+[data-mode=chain] #sum{grid-template-columns:repeat(3,minmax(0,1fr) 15px) minmax(0,1fr);position:relative;gap:3px;margin-top:10px}
+[data-mode=chain] #sum::before{content:'';position:absolute;left:12px;width:calc(50% - 33px);bottom:calc(100% + 4px);height:8px;border:2.5px solid;border-bottom:0;border-radius:9px 9px 0 0;opacity:.5}
+[data-mode=chain] .op{height:26px;margin-inline:-5px;font-size:20px}
+[data-mode=chain] .bad .op.eq::after{font-size:20px}[data-mode=chain] .bad .op.eq{font-size:0}
+[data-mode=chain] .tile{padding-inline:1px;border-radius:17px}
+[data-mode=chain] .lab{font-size:11.5px}
+[data-mode=chain] .num{--s:28px}[data-mode=chain] .num[data-len="3"]{--s:24px}[data-mode=chain] .num[data-len="4"]{--s:19px}[data-mode=chain] .num[data-len="5"]{--s:16px}[data-mode=chain] .num[data-len="6"]{--s:13px}
+
+@media (hover:hover){
+  [data-phase=play] .tile:not(.on):hover{box-shadow:0 0 0 2px var(--fg)}
+  :is(#ask,#connect) button:not(.down,[aria-pressed=true]):hover,#go.soft:hover,#copy:hover{background:color-mix(in srgb,var(--fg) 24%,transparent)}
+  #go:enabled:hover{transform:translateY(-2px)}
+}
+
+/* ---------- telefoon ---------- */
+@media (min-width:600px) and (max-width:859px){#board{--side:calc((100vw - 540px)/2);--end:var(--side)}}
+@media (max-width:859px) and (max-height:710px){
+  body.playing header{height:calc(52px + env(safe-area-inset-top))}
+  #board{gap:8px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  #ask p,[data-phase=reveal] #say{font-size:21px;padding-bottom:4px}#ask p[data-size=medium]{font-size:18px}#ask p[data-size=long]{font-size:16px}
+  .num{height:42px;line-height:42px;--s:31px}.num[data-len="3"]{--s:28px}.tile{padding-block:6px 8px;border-radius:18px}
+  #ask button{height:44px}#go,#copy{min-height:50px;font-size:18px}
+}
+@media (max-width:380px){
+  #round-link{font-size:13px}.lab{font-size:13px}[data-phase=reveal] .lab{font-size:12px}.num[data-len="5"]{--s:18px}
+  [data-mode=chain] .lab{font-size:10.5px;letter-spacing:-.02em}
+  [data-mode=chain] .num{--s:25px}[data-mode=chain] .num[data-len="3"]{--s:21px}[data-mode=chain] .num[data-len="4"]{--s:17px}[data-mode=chain] .num[data-len="5"]{--s:14px}[data-mode=chain] .num[data-len="6"]{--s:12px}
+}
+/* Toetsenbord open of een heel laag scherm: alles compact, de vraag en de som blijven in beeld */
+@media (max-width:859px) and (max-height:490px){
+  body.playing header{height:39px;padding-top:0}
+  #board{gap:5px;padding-block:4px}#board::before{height:12px}
+  [data-phase=play] #ask p,[data-phase=play] #ask p[data-size]{font-size:16px;padding-bottom:2px}
+  #ask button,#connect button{height:38px;min-height:38px}#go,#copy{min-height:42px;font-size:16px}
+  .num{height:34px;line-height:34px}.tile{padding-block:3px 5px}
+}
+@media (max-width:859px) and (max-height:350px){.playing{overflow:auto}.playing #board{margin-block:auto}[data-phase=play] #ask p,[data-phase=play] #ask p[data-size]{font-size:15px}}
+@media (max-width:859px){
+  .playing[data-keyboard]{overflow:auto}
+  body.playing[data-keyboard] header{height:calc(38px + env(safe-area-inset-top))}
+  [data-keyboard] #board{gap:5px;padding-block:4px}
+  [data-keyboard] #ask p,[data-keyboard] #ask p[data-size]{font-size:17px;padding-bottom:2px}
+  [data-keyboard] #ask button,[data-keyboard] #connect button{min-height:38px;height:38px}
+  [data-keyboard] #go{min-height:42px;font-size:16px}[data-keyboard] #end-match{height:36px}
+  [data-keyboard] .num{height:36px;line-height:36px}[data-keyboard] .tile{padding-block:3px 5px}
+  [data-keyboard=short] #ask p,[data-keyboard=short] #ask p[data-size]{font-size:15px}
+}
+
+/* ---------- laptop: het beeld over het hele scherm, het bord links ---------- */
 @media (min-width:860px){
-  #view{position:absolute;inset:0}header{position:absolute;left:0;top:0;width:480px;height:58px;padding:0 20px 0 28px}
-  #board{position:absolute;left:0;top:0;bottom:0;width:480px;padding:58px 28px 24px;gap:12px;grid-template-rows:1fr auto auto auto auto auto}
-  #board::before{left:100%;right:auto;top:0;bottom:0;width:70px;height:auto;background:linear-gradient(90deg,var(--bg),transparent)}
-  #ask p{align-self:center;font-size:34px;line-height:1.16;padding:0 0 6px}
-  #sum{grid-template-columns:1fr 26px 1fr 26px 1fr}
-  :is([data-phase=hint],[data-phase=reveal]) #say{font-size:26px;line-height:31px}
-  .num{--s:54px;height:72px;line-height:72px}.num[data-len="3"]{--s:43px}.num[data-len="4"]{--s:32px}.num[data-len="5"]{--s:25px}.op{margin-top:30px;font-size:32px}.lab{font-size:13.5px;line-height:17px}:is(.fit,.bad) .op{height:46px;margin-top:20px}.bad .op.eq::after{font-size:32px}
-  #go,#copy{min-height:54px}
+  .playing{--side:clamp(40px,max(5vw,(100vw - 1248px)/2),120px);--end:32px;--main:clamp(366px,31vw,450px);--panel:calc(var(--side) + var(--main) + var(--end))}
+  #view{position:absolute;inset:0}
+  body.playing header{position:absolute;left:0;top:0;width:var(--panel);height:clamp(65px,10.5vh,98px);background:none}body.playing header::after{display:none}
+  .playing .nav-keys{margin-right:6px}.playing .nav-keys .nav-key{width:42px;height:42px;border-radius:12px}
+  .playing #brand{font-size:32px}#round-link{font-size:16px}
+  #board{position:absolute;left:0;top:0;bottom:0;width:var(--panel);padding-block:clamp(65px,10.5vh,98px) clamp(24px,9.5vh - 26px,84px);gap:12px;grid-template-rows:1fr auto auto auto auto auto}
+  #board::before{left:100%;right:auto;top:0;bottom:0;width:min(130px,9vw);height:auto;background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 74%,transparent) 26%,color-mix(in srgb,var(--bg) 26%,transparent) 62%,transparent)}
+  #picture{left:var(--panel)}
+  #ask p,[data-phase=reveal] #say{font-size:clamp(28px,min(2.7vw,4.8vh),40px);line-height:1.08;letter-spacing:-.03em;padding-bottom:18px}
+  #ask p[data-size=medium]{font-size:clamp(24px,min(2.2vw,3.9vh),32px)}#ask p[data-size=long]{font-size:clamp(20px,min(1.8vw,3.2vh),26px)}
+  [data-phase=reveal] #say{gap:9px}[data-phase=reveal] #say small{font-size:20px}
+  #sum{grid-template-columns:1fr 24px 1fr 24px 1fr}
+  .tile{border-radius:22px;padding:10px 5px 13px}
+  .num{--s:50px;height:66px;line-height:66px}.num[data-len="3"]{--s:41px}.num[data-len="4"]{--s:31px}.num[data-len="5"]{--s:25px}.num[data-len="6"]{--s:21px}.num:is([data-len="7"],[data-len="8"],[data-len="9"]){--s:15px}
+  .lab{font-size:16px;line-height:20px}[data-phase=reveal] .lab{font-size:14.5px;line-height:19px}
+  .op{height:36px;font-size:29px}.bad .op.eq::after{font-size:29px}
+  #go,#copy{min-height:58px}
+  [data-mode=chain] #sum{grid-template-columns:repeat(3,minmax(0,1fr) 17px) minmax(0,1fr)}
+  [data-mode=chain] .op{height:28px}[data-mode=chain] .tile{border-radius:19px}[data-mode=chain] .lab{font-size:12.5px}
+  [data-mode=chain] .num{--s:37px}[data-mode=chain] .num[data-len="3"]{--s:30px}[data-mode=chain] .num[data-len="4"]{--s:23px}[data-mode=chain] .num[data-len="5"]{--s:19px}[data-mode=chain] .num[data-len="6"]{--s:16px}
 }
-@media (min-width:860px) and (min-height:720px){header{width:520px}#board{width:520px;padding:80px 40px 40px;gap:16px}#ask p{font-size:39px}.num{--s:62px;height:92px;line-height:92px}.num[data-len="3"]{--s:48px}.op{margin-top:40px}:is(.fit,.bad) .op{margin-top:30px}#ask button{height:56px}}
-@media (min-width:860px) and (max-height:719px){body:not([data-phase=done]):lang(nl) #ask p{font-size:30px}} /* Nederlandse vragen zijn langer */
+@media (min-width:860px) and (min-height:720px){
+  #board{gap:14px}#ask p,[data-phase=reveal] #say{padding-bottom:26px}
+  .num{--s:56px;height:84px;line-height:84px}.num[data-len="3"]{--s:46px}
+  #ask button{height:56px}#go,#copy{min-height:66px;font-size:21px}#connect button{min-height:48px}
+}
+
+/* ---------- race ---------- */
+#time-left{font-variant-numeric:tabular-nums;background:var(--key);padding:6px 12px;border-radius:12px;font-weight:700;font-size:16px}
+#time-left.urgent{color:var(--bg);background:var(--fg)}
+#end-match{display:grid;place-items:center;background:none;width:39px;height:41px;padding:0;flex:none}#end-match svg{width:22px}
+.end-dialog{color:#fff;background:var(--field);border:0;border-radius:24px;padding:25px;width:min(380px,93%);box-shadow:0 16px 70px #0004}
+.end-dialog::backdrop{background:#04204ab8}
+.end-dialog h2{margin:0;font:400 25px/1.1 var(--head);letter-spacing:-.03em}
+.end-dialog p{margin:12px 0 22px;color:var(--light)}
+.end-dialog form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.end-dialog :is(h2,p){grid-column:1/-1}.end-dialog h2+p{margin-top:0}
+.end-dialog button{min-height:50px;padding:0 16px;font-weight:700;background:var(--tile);border-radius:50px}
+.end-dialog button:last-child{background:#fff;color:var(--blue)}
+@media (max-width:415px){body.playing:is([data-mode=race],[data-mode=live]) header{gap:4px;--end:8px}#time-left{font-size:15px;padding:5px 9px}#end-match{width:38px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* De terugknop blijft buiten het vraagvlak. */
-.playing { height:var(--available-height,100dvh) }
-.playing header { padding-top:env(safe-area-inset-top); height:calc(46px + env(safe-area-inset-top)) }
-#round-link {
-  display:flex; align-items:center; gap:5px; font-size:14px; font-weight:700; color:var(--soft);
-  text-decoration:none; min-height:40px; margin-left:auto; max-width:65%; line-height:1.15; text-align:right;
-}
-#board { padding-bottom:max(12px,env(safe-area-inset-bottom)) }
-#connect { grid-area:3/1/4/3; display:flex; gap:6px; justify-content:space-between; padding-bottom:4px }
-#connect button {
-  min-height:42px; flex:1; padding:0; display:flex; gap:3px; align-items:center; justify-content:center;
-  font-size:21px; border-radius:11px; background:var(--key); font-weight:700;
-}
-#connect button[data-swap] { flex:1.6; font-size:14px }
-#connect .icon { width:17px }
-#connect button[aria-pressed=true] { color:var(--hotink); background:var(--hot) }
-:is([data-mode=connection],[data-mode=race],[data-mode=live],[data-mode=chain]) .lab span:empty { display:none }
-:is([data-mode=connection],[data-mode=race],[data-mode=live],[data-mode=chain])[data-phase=play] .lab { padding:2px 0 }
-[data-mode=chain] #sum { grid-template-columns:repeat(3,minmax(0,1fr) 19px) minmax(0,1fr); position:relative; gap:3px }
-[data-mode=chain] #sum::before {
-  content:""; position:absolute; border-top:3px solid currentColor; border-left:3px solid currentColor; border-right:3px solid currentColor;
-  border-radius:6px 6px 0 0; height:4px; left:0; width:calc(50% - 17px); bottom:calc(100% + 6px); color:var(--soft);
-}
-[data-mode=chain] .op { font-size:22px }
-[data-mode=chain]:not([data-phase=play]) #sum { margin-top:12px }
-[data-mode=chain] .lab { font-size:11px }
-[data-mode=chain] .tile { padding-inline:1px }
-[data-mode=chain] .num { --s:29px }
-.num[data-len="6"] { --s:17px }
-.num:is([data-len="7"],[data-len="8"],[data-len="9"]) { --s:13px }
-[data-mode=chain] .num[data-len="4"] { --s:21px }
-[data-mode=chain] .num[data-len="5"] { --s:17px }
-[data-mode=chain] .num[data-len="6"] { --s:14px }
-[data-mode=chain] #ask p { padding-bottom:15px }
-.playing #foot { min-width:0 }
-[data-phase=play] #ask p { overflow-wrap:anywhere; hyphens:auto }
-[data-phase=play] #ask p[data-size=long] { font-size:17px }
-[data-world=nebula] { --bg:#342498; --soft:#e6dcff }
-[data-world=teal] { --bg:#07686d; --soft:#cffaf3 }
-[data-world=indigo] { --bg:#162173; --soft:#d5dcff }
-[data-world=marine] { --bg:#124891; --soft:#d8eaff }
-[data-world=orchid] { --bg:#5b237e; --soft:#f4d8ff }
-[data-world=sunset] { --bg:#932e41; --soft:#ffe6da }
-[data-world=altitude] { --bg:#1261ad; --soft:#d9ecff }
-[data-world=lagoon] { --bg:#075c78; --soft:#c8f7ff }
-[data-world=summit] { --bg:#384799; --soft:#dce7ff }
-#picture {
-  position:absolute; inset:0; display:grid; place-items:center; isolation:isolate; container-type:size;
-  background:radial-gradient(closest-side, #ffffff1a, transparent);
-}
-#picture::before, #picture::after {
-  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
-  background:radial-gradient(circle at 22% 64%,#fff 1px, transparent 1.5px) 0 0/90px 89px,
-    radial-gradient(circle at 58% 17%,#fff 1.4px,transparent 1.8px) 0 0/138px 105px;
-  mask-image:radial-gradient(closest-side,#0000 40%,#000 85%,#0000);
-}
-#picture::after { transform:rotate(22deg); opacity:.2 }
-.picture-star {
-  width:78cqmin; aspect-ratio:1; position:absolute; border-radius:50%; border:1.5px dashed #ffffff47;
-  box-shadow:inset 0 0 0 5cqmin #ffffff07,inset 0 0 0 11cqmin #ffffff09;
-}
-.picture-star::before, .picture-star::after {
-  content:""; position:absolute; width:5cqmin; height:5cqmin; top:17%; left:6%;
-  background:var(--hot); clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
-}
-.picture-star::after { left:86%; top:75%; background:#fff }
-.big-drawing { width:48cqmin; aspect-ratio:1; animation:arrive .24s ease-out; position:relative }
-.big-drawing .drawing { width:100%; overflow:visible; filter:drop-shadow(0 3cqmin 0 #0b134c30); animation:bob 5s ease-in-out infinite }
-@keyframes bob { 0%,100% { transform:translateY(-1.6%) rotate(-3deg) } 50% { transform:translateY(1.6%) rotate(2deg) } }
-@media(min-width:860px) {
-  .playing header { height:58px }
-  .playing #board { padding-bottom:24px }
-  #picture { left:480px }
-  [data-phase=play] #ask p[data-size=medium] { font-size:27px }
-  [data-phase=play] #ask p[data-size=long] { font-size:23px }
-  [data-mode=connection][data-phase=play] #ask p { font-size:25px }
-  [data-mode=connection][data-phase=play] #ask p[data-size=long] { font-size:21px }
-  [data-mode=chain] .num { --s:40px }
-  [data-mode=chain] .num[data-len="4"] { --s:26px }
-  [data-mode=chain] .num[data-len="5"] { --s:21px }
-  [data-mode=chain] .num[data-len="6"] { --s:17px }
-  [data-mode=chain] .lab { font-size:12px }
-  .num:is([data-len="7"],[data-len="8"],[data-len="9"]) { --s:16px }
-}
-@media(min-width:860px) and (min-height:720px) {
-  #picture { left:520px }
-  .playing #board { padding-bottom:40px }
-  [data-mode=connection][data-phase=play] #ask p { font-size:32px }
-}
-@media(max-width:859px) {
-}
-@media(max-width:380px) {
-  #round-link { font-size:12px }
-  .num[data-len="5"] { --s:18px }
-  [data-mode=chain] .num[data-len="3"] { --s:22px }
-  [data-mode=chain] .num[data-len="4"] { --s:18px }
-  [data-mode=chain] .num[data-len="5"] { --s:15px }
-  [data-mode=chain] .num[data-len="6"] { --s:12px }
-  [data-mode=chain] #sum { grid-template-columns:repeat(3,minmax(0,1fr) 16px) minmax(0,1fr) }
-}
-@media(max-width:859px) and (max-height:490px) {
-  .playing header { height:35px; padding-top:0 }
-  .playing #board { padding-block:4px; gap:5px }
-  [data-phase=play] #ask p, [data-phase=play] #ask p[data-size=long] { font-size:16px }
-  #ask button, #connect button { height:38px; min-height:38px }
-  #go,#copy { min-height:40px; font-size:16px }
-  .num { height:36px; line-height:36px }
-  .tile { padding-block:3px }
-  #connect { padding:0 }
-  .op { margin-top:8px }
-  :is(.fit,.bad) .op { margin-top:2px }
-  #board::before { height:8px }
-}
-@media(max-width:859px) and (max-height:350px) {
-  .playing { overflow:auto }
-  .playing #view { min-height:0 }
-  .playing #board { margin-block:auto }
-  [data-phase=play] #ask p { font-size:15px }
-}
-@media(max-width:859px) {
-  .playing[data-keyboard] { overflow:auto }
-  .playing[data-keyboard] header { height:calc(38px + env(safe-area-inset-top)) }
-  [data-keyboard] #board { gap:5px; padding-block:4px }
-  [data-keyboard] #ask p, [data-keyboard] #ask p[data-size=long] { font-size:16px }
-  [data-keyboard] #ask button, [data-keyboard] #connect button { min-height:38px; height:38px }
-  [data-keyboard] #go { min-height:42px; font-size:16px }
-  [data-keyboard] .num { height:36px; line-height:36px }
-  [data-keyboard] .tile { padding-block:3px }
-  [data-keyboard] .op { margin-top:8px }
-  [data-keyboard] :is(.fit,.bad) .op { margin-top:2px }
-  [data-keyboard=short] #connect { padding:0 }
-  [data-keyboard=short] #ask p { font-size:15px }
-}
-
-/* De klok is het enige extra gegeven tijdens de race. */
-#time-left { font-variant-numeric:tabular-nums; background:var(--key); padding:5px 10px; border-radius:10px; font-weight:700; font-size:16px }
-#time-left.urgent { color:var(--ink); background:var(--hot) }
-#end-match { display:grid; place-items:center; background:none; width:39px; height:41px; flex:none }
-#end-match svg { width:22px }
-.end-dialog { color:#fff; background:#18206c; border:1px solid #5662be; border-radius:22px; padding:24px; width:min(365px,94%); text-align:center }
-.end-dialog::backdrop { background:#070b43b0 }
-.end-dialog h2 { margin:0; font-size:23px }
-.end-dialog p { margin:13px 0 22px; color:#ced9ff }
-.end-dialog button { min-height:43px; padding:0 16px; font-weight:700; background:#444f9c; border-radius:12px; margin-inline:4px }
-.end-dialog button:last-child { background:var(--yellow); color:var(--ink) }
-@media(max-width:415px) {
-  .playing:is([data-mode=race],[data-mode=live]) header { gap:3px; padding-inline:10px 3px }
-  #time-left { font-size:15px; padding:4px 8px }
-  #end-match { width:38px }
-}
-
-/* Tijdens het spelen onder elk vakje altijd de eenheid. */
-.lab i { font-style:normal }
-.calm[data-phase=play] .lab i { display:none }
-.calm[data-phase=play] .lab span { font-weight:700 }
-
-/* Rustiger en beter leesbaar bord: duidelijke vakjes, grotere eenheden en knoppen die reageren. */
-.calm[data-phase=play] .tile { box-shadow:inset 0 0 0 1.5px #ffffff2e }
-.calm[data-phase=play] .tile.on { box-shadow:0 0 0 4px var(--hot),0 12px 26px #0003 }
-.calm[data-phase=play] .lab { font-size:14px; line-height:18px }
-.calm[data-phase=play] #go:not(:disabled):not(.soft) { box-shadow:0 8px 20px #0002, inset 0 1px #ffffff70 }
-.calm[data-phase=play] #go:disabled { background:var(--key); opacity:.85 }
-@media (hover:hover) {
-  .calm[data-phase=play] .tile:not(.on):hover { box-shadow:inset 0 0 0 2px var(--fg) }
-  [data-phase=play] #ask button:hover { filter:brightness(1.18) }
-  #go:not(:disabled):hover { filter:brightness(1.06) }
-}
-@media (min-width:860px) {
-  .calm[data-phase=play] .lab { font-size:16px; line-height:20px }
-  .calm[data-phase=play] .tile { padding-bottom:9px }
-}
