@@ -80,7 +80,9 @@
   }
 
   async function leave(text = '', error = false) {
-    await auth.signOut();
+    // Zonder verbinding blijft de sessie anders gewoon staan; wis haar dan in elk geval hier.
+    if ((await auth.signOut()).error) await auth.signOut({ scope:'local' });
+    recovery = false;
     showForm('loginForm', text, error);
   }
   async function dashboard() {
@@ -128,8 +130,9 @@
   $('changePassword').onclick = passwordForm;
   handle('cancelPassword', 'click', 'authMessage', dashboard);
   async function savePassword(password) {
-    await ask(auth.updateUser({ password }));
-    recovery = false;
+    try { await ask(auth.updateUser({ password })); }
+    // Na de code staat het codescherm er nog: terug naar het formulier, met de melding erbij.
+    catch (error) { passwordForm(); throw error; }
     // signOut werkt op alle apparaten: wie het oude wachtwoord had, is er dan ook uit.
     await leave('Je wachtwoord is gewijzigd. Log opnieuw in.');
   }

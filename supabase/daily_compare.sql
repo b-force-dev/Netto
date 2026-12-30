@@ -19,11 +19,24 @@ create index if not exists daily_results_player on netto_private.daily_results (
 create index if not exists daily_results_created on netto_private.daily_results (created_at);
 alter table netto_private.daily_results enable row level security;
 revoke all on netto_private.daily_results from anon, authenticated;
+-- Hoeveel nieuwe uitslagen één internetadres dit uur stuurde. Het adres staat er onleesbaar in en verdwijnt na dat uur.
+create table if not exists netto_private.daily_senders (
+  hour timestamptz not null,
+  sender text not null,
+  results integer not null,
+  primary key (hour, sender)
+);
+alter table netto_private.daily_senders enable row level security;
+revoke all on netto_private.daily_senders from anon, authenticated;
 
 create or replace function public.netto_daily_compare(
   p_day date, p_player uuid, p_puzzle integer, p_g1 integer, p_g2 integer, p_g3 integer, p_score integer, p_offset integer
 ) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare mine smallint;
+declare
+  mine smallint;
+  headers jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
+  this_hour timestamptz := date_trunc('hour', now());
+  sent integer;
 begin
   -- Een dag begint ergens op aarde al eerder of later dan hier.
   if p_day is null or p_player is null or p_day < date '2026-12-27' or p_day > (now() at time zone 'utc')::date + 1
@@ -34,12 +47,21 @@ begin
     or num_nulls(p_puzzle, p_g1, p_g2, p_g3, p_score, p_offset) > 0 then
     raise exception 'Invalid result.' using errcode = '22023';
   end if;
+  -- Rem per internetadres. Ruim genoeg voor een hele school achter één adres.
+  if not exists (select 1 from netto_private.daily_results where day = p_day and player = p_player) then
+    delete from netto_private.daily_senders where hour < this_hour;
+    insert into netto_private.daily_senders as s (hour, sender, results)
+      values (this_hour, md5(this_hour::text || coalesce(headers ->> 'cf-connecting-ip', headers ->> 'x-forwarded-for', '')), 1)
+      on conflict (hour, sender) do update set results = s.results + 1
+      returning results into sent;
+    if sent > 300 then return null; end if;
+  end if;
   -- Alleen de eerste uitslag telt.
   insert into netto_private.daily_results(day, player, puzzle, g1, g2, g3, score, on_time)
     select p_day, p_player, p_puzzle, p_g1, p_g2, p_g3, p_score,
       (now() at time zone 'utc' + make_interval(mins => p_offset))::date = p_day
-    -- Rem tegen iemand die de lijst volstuurt met verzonnen spelers.
-    where (select count(*) from (select from netto_private.daily_results where created_at > now() - interval '1 hour' limit 5000) recent) < 5000
+    -- En een rem voor iedereen samen, zodat de database nooit volloopt.
+    where (select count(*) from (select from netto_private.daily_results where created_at > now() - interval '1 hour' limit 20000) recent) < 20000
     on conflict do nothing;
   select score into mine from netto_private.daily_results where day = p_day and player = p_player;
   if mine is null then return null; end if;
