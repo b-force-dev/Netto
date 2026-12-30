@@ -2,12 +2,9 @@ import { $, href, icon, names, dateText, esc, copy, navigation, params, nextDail
 import { t, fmt, tr } from './taal.js';
 import { fits, target, score, limit, valid, squares, shuffled, ops, dateKey } from './rules.js';
 import { read, record, results, write, settings, dailyStreak } from './store.js';
-import { drawing } from './art.js';
 import { worldColours } from './puzzles.js';
-import { loadScenes, selection } from './catalog.js';
+import { loadScenes, picture, selection } from './catalog.js';
 
-const artColours = ['nebula', 'teal', 'indigo', 'marine', 'orchid', 'sunset'];
-const paintKey = (item, i) => item.palette || worldColours[item.world] || artColours[(item.art.length + i * 2) % artColours.length];
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
 const minus = plus.replace('M12 4v16', '');
 const gameScreen = $('#game-screen').content;
@@ -71,7 +68,8 @@ function setup(mode, label, backLink) {
   $('#ask button:first-child').innerHTML = minus;
   $('#ask button:last-child').innerHTML = plus;
 }
-function makeArt() {
+// Zonder 3D: een foto van het onderwerp of, als die er niet is, het rekenteken van de som.
+function makeArt(puzzle, signAt) {
   let shown;
   const container = $('#picture');
   container.hidden = false;
@@ -79,10 +77,11 @@ function makeArt() {
   $('#labels').hidden = true;
   document.body.classList.remove('story');
   return (item, i) => {
-    if (shown === item) return;
-    shown = item;
-    setColour(paintKey(item, i));
-    container.innerHTML = `<div class="picture-star"></div><div class="big-drawing">${drawing(item.art)}</div>`;
+    const next = puzzle.hasWorld ? picture(puzzle.id, puzzle.items.indexOf(item)) : signAt(i);
+    if (shown === next) return;
+    shown = next;
+    setColour(item.palette || worldColours[item.world] || 'marine');
+    container.innerHTML = puzzle.hasWorld ? `<img src="${next}" alt="">` : `<span class="big-sign">${next}</span>`;
   };
 }
 function setColour(colour) {
@@ -161,7 +160,6 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   if (timed) timed.mounted();
   const options = settings();
   // De vraag is meteen speelbaar. Alleen het beeld wacht op de 3D-modellen.
-  let scene, illustrate = makeArt();
 
   const active = saved || draft;
   let order = indices.slice(), deal;
@@ -184,6 +182,10 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   const calm = !timed && !connection && count === 3;
   body.classList.toggle('calm', calm);
   const equation = () => ({ op, op2:puzzle.op2 });
+  const sign = i => i === count - 1 ? '=' : i === 1 ? op || '?' : puzzle.op2;
+  // Bij een verband is het teken zelf de vraag; daar blijft het gekozen teken staan.
+  const draw = () => makeArt(puzzle, i => connection ? sign(1) : sign(i || 1));
+  let scene, illustrate = draw();
   const items = () => order.map(i => puzzle.items[i]);
   const answers = () => items().map(it => it.truth);
   const input = i => tiles[i].querySelector('input');
@@ -248,7 +250,6 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
     save();
   }
   function build() {
-    const sign = i => i === count - 1 ? '=' : i === 1 ? op || '?' : puzzle.op2;
     $('#sum').innerHTML = items().map((it, i) =>
       (i ? `<div class="op ${i === count - 1 ? 'eq' : ''}">${sign(i)}</div>` : '') +
       `<section class="tile" data-i="${i}"><p id="q${i}" hidden>${esc(it.q)}</p>
@@ -527,7 +528,7 @@ export async function play({ mode, key, list, puzzle, review = false, timed = nu
   const fallback = () => {
     if (!canvas.isConnected) return;
     scene = null;
-    illustrate = makeArt();
+    illustrate = draw();
     if (phase === 'reveal') finish();
     else look();
   };

@@ -2,16 +2,8 @@ import { $, setupPage, action, href, names, icon, params, esc } from './ui.js';
 import { t } from './taal.js';
 import { collection, levelName, selection, picture } from './catalog.js';
 import { gameLink } from './game.js';
-import { drawing } from './art.js';
 import { results, read } from './store.js';
 import { shuffled } from './rules.js';
-
-export function equationArt(p, hidden = false) {
-  return `<span class="mini-equation" aria-hidden="true">${p.items.map((it, i) => {
-    const sign = hidden ? '·' : i === p.items.length - 1 ? '=' : i === 1 ? p.op : p.op2;
-    return (i ? '<b>' + sign + '</b>' : '') + '<span>' + drawing(it.art) + '</span>';
-  }).join('')}</span>`;
-}
 
 const photos = p => `<span class="photos" aria-hidden="true">${p.items.map((it, i) =>
   `<img src="${picture(p.id, i)}" alt="" width="390" height="520" loading="lazy" decoding="async">`).join('')}

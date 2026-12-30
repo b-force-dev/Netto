@@ -193,7 +193,7 @@ function run(state) {
     expire = null;
     const last = index+1 === state.queue.length;
     const timed = {
-      label:live ? 'Demo · '+(index+1)+'/'+state.rounds : (demo ? 'Demo' : 'Solo')+' · '+state.points+' p',
+      label:live ? 'Demo · '+(index+1)+'/'+state.rounds : (demo ? 'Demo · ' : '')+state.points+' p',
       back:route(), draft:state.draft, saved:state.pending && state.entries.at(-1),
       action:last ? t('Eindstand','Final score') : live ? t('Volgende ronde','Next round') : t('Volgende','Next'),
       save(draft) { state.draft = draft; persist(); },

@@ -160,13 +160,6 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
   background:var(--tile); white-space:nowrap; transition:background .16s;
 }
 .filters button[aria-pressed=true] { color:var(--blue); background:#fff }
-.mini-equation { display:flex; align-items:center; gap:5px; justify-content:space-between }
-.mini-equation>span {
-  display:grid; place-items:center; flex:1; min-width:0; border-radius:25%; aspect-ratio:1;
-  background:#0d3a79;
-}
-.mini-equation b { font-size:20px; font-weight:700 }
-.mini-equation .drawing { width:70%; display:block }
 .empty { grid-column:1/-1; text-align:center; padding:40px 10px; font-size:18px; line-height:1.45 }
 .empty p { margin:0 auto 15px; max-width:45ch }
 
@@ -245,8 +238,6 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
   .page-actions .action.primary { margin-bottom:4px }
   .page-actions .action .icon { width:18px; height:18px }
   .filters button { font-size:13px; padding:9px 10px; min-height:39px; border-radius:11px }
-  .mini-equation { gap:3px }
-  .mini-equation b { font-size:15px }
 
   .overview-top { display:block; margin:10px 0 22px }
   .overview h1 { font-size:clamp(38px,12.4vw,54px) }
