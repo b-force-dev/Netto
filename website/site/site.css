@@ -1,13 +1,20 @@
 /* Alle pagina's delen het blauw, de letters en de zachte vlakken van het startscherm. */
 :root { color-scheme:dark; --blue:#124891; --light:#cfe1fa; --line:#ffffff2b; --tile:#ffffff1c; --tile-on:#ffffff33; --field:#0d3875; --green:#8df2d0 }
+/* Tijdens het laden staan de vormen van de pagina al op hun plek. index.html kiest welke; de maten komen van de pagina zelf. */
 body:has(#opening) { --bg:var(--blue); transition:none }
-#opening {
-  display:grid; height:100dvh; align-content:center; justify-items:center; gap:14px; color:#fff;
-  font:400 36px/1 var(--head); letter-spacing:-.05em; background:var(--blue);
-}
-#opening span { width:104px; height:3px; border-radius:3px; overflow:hidden; background:#ffffff21 }
-#opening span::after { content:""; display:block; width:45%; height:100%; background:#fff; animation:loading 1s ease-in-out infinite alternate }
-@keyframes loading { to { transform:translateX(125%) } }
+#opening { display:contents }
+#opening i { font-style:normal; color:transparent!important; background:var(--tile)!important; }
+#opening :is(h1,p,.day-link,.how-link)>i { display:inline-block; border-radius:.3em; transform:scaleY(.62) }
+#opening :is(.nav-key,.tool) { border-radius:14px }
+#opening .play { border-radius:74px }
+#opening .stage .panel { align-self:stretch; min-height:min(60vh,420px); border-radius:24px }
+#opening button { opacity:1; background:var(--tile) }
+#opening :is(i,.tile,button) { animation:wait 1.1s ease-in-out infinite alternate }
+@keyframes wait { from { opacity:1 } to { opacity:.55 } }
+.playing #opening .shell, .portal #opening>:not(.shell),
+[data-page=home] #opening .nav-key+.nav-key, .portal:not([data-page=home]) #opening .intro-day, [data-page=home] #opening .page-heading,
+.portal:not([data-page=calendar],[data-page=leaderboard]) #opening .stage,
+:is([data-page=calendar],[data-page=leaderboard]) #opening .page-heading { display:none }
 html:has(.portal) { height:auto; min-height:100%; background:var(--blue) }
 .portal {
   height:auto; min-height:100vh; min-height:100dvh; overflow:visible; display:block;
@@ -380,7 +387,7 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
 }
 
 /* Ranglijst */
-.ranking { align-items:start; min-height:0; padding-top:clamp(12px,4vh,50px) }
+.ranking, [data-page=leaderboard] #opening .stage { align-items:start; min-height:0; padding-top:clamp(12px,4vh,50px) }
 .ranking .lead h1 { font-size:clamp(44px,5vw,70px) }
 #mine { width:100%; margin-top:clamp(18px,4svh,34px) }
 .ranking #mine .play { margin-top:0 }

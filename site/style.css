@@ -34,7 +34,7 @@ body.playing header::after{content:'';position:absolute;inset:100% 0 auto;height
 /* ---------- bord: de vraag, de som, min en plus, een knop ---------- */
 #board{flex:none;position:relative;z-index:2;background:var(--bg);transition:background-color .3s;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px var(--end) max(16px,env(safe-area-inset-bottom)) var(--side)}
 #board::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:56px;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 42%,transparent) 50%,var(--bg));pointer-events:none}
-.playing #ask p,.playing #sum,.playing #foot,#ask button{animation:arrive .32s ease-out backwards}
+.playing #ask p{animation:arrive .32s ease-out backwards}
 #ask{display:contents}
 #ask p{grid-area:1/1/2/3;align-self:end;padding-bottom:8px;font:400 25px/1.12 var(--head);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 5 5}
 #ask p[data-size=medium]{font-size:21px}#ask p[data-size=long]{font-size:18px}
