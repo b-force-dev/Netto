@@ -4,7 +4,8 @@ import { read, write } from './store.js';
 const enough = 20;
 export async function compare(day, result) {
   const call = window.nettoUsageClient?.ask;
-  if (!call) return null;
+  // Wie niet gevolgd wil worden, stuurt niets mee.
+  if (!call || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return null;
   let who = read('player');
   if (!who) write('player', who = crypto.randomUUID());
   try {
