@@ -96,7 +96,9 @@ GitHub Pages is niet bedoeld als gratis hosting voor een bedrijf, en publiceert 
 plan. Verhuis daarom eerst de site en zet pas daarna de repo dicht. De map `website/` is een gewone statische site
 en draait overal. Bouwstappen: `python3 tools/sync_website.py --check` en `python3 tools/bouw_routes.py`.
 
-- Nieuw adres: `SITE_URL` in `tools/seo.py`, daarna `python tools/seo.py --bron-bijwerken` en synchroniseren.
+- Geef de nieuwe host bij het bouwen `NETTO_URL=https://<adres>/` mee. Alle titels, deelkaarten en de sitemap volgen dat adres.
+  Is de verhuizing klaar, zet het adres dan ook als standaard in `tools/seo.py`.
+- Scores en reeksen staan per adres in de browser. Verhuis dus voordat er veel spelers zijn.
 - **De Vragenbank leest de vragen van de openbare repo** (`js/keuren.js`, GitHub zonder inloggen). Met een privérepo
   werkt hij niet meer, tot de vragen ergens anders vandaan komen.
 - Privé zetten haalt niet weg wat al openbaar heeft gestaan.

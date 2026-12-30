@@ -17,6 +17,7 @@ import argparse
 import base64
 import hashlib
 import json
+import os
 import re
 import sys
 from html import escape
@@ -25,8 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------------------
-# Het enige adres van de site. Altijd met een slash aan het eind.
-SITE_URL = "https://b-force-dev.github.io/Netto/"
+# Het enige adres van de site. Een andere host kan bij het bouwen zijn eigen adres meegeven met NETTO_URL.
+SITE_URL = os.environ.get("NETTO_URL", "https://b-force-dev.github.io/Netto/").rstrip("/") + "/"
 # ---------------------------------------------------------------------------
 
 SERVER_URL = "https://bqatnnouxkjdzvvhqbly.supabase.co"  # het enige andere adres waar de site mee praat

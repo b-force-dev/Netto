@@ -27,6 +27,7 @@ MIRROR_FILES = PAGES + (
     "sw.js",
     "offline.html",
     "apple-touch-icon.png",
+    "_headers",  # beveiligingsregels voor Cloudflare; GitHub Pages doet er niets mee
 )
 
 # Mappen waarvan de volledige inhoud mee moet.
