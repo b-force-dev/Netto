@@ -35,8 +35,10 @@ drop policy if exists "alleen admin leest inzendingen" on public.question_submis
 drop policy if exists "alleen admin keurt goed of af" on public.question_submissions;
 drop policy if exists "iedereen mag vragen insturen" on public.question_submissions;
 
--- 5. Nieuwe tabellen beginnen zonder rechten voor de browser.
+-- 5. Nieuwe tabellen en functies beginnen zonder rechten voor de browser. Wat de browser nodig heeft, krijgt een eigen grant.
 alter default privileges for role postgres in schema public revoke all on tables from anon, authenticated;
+alter default privileges for role postgres revoke execute on functions from public;
+alter default privileges for role postgres in schema public revoke execute on functions from anon, authenticated;
 
 -- 6. Gebruikscijfers: netto_track remt per bezoekersnummer, maar dat nummer kan iemand steeds nieuw verzinnen.
 --    Daarom ook een plafond voor iedereen samen. Daarboven telt die dag niets meer mee; spelen blijft gewoon werken.

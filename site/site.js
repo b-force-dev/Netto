@@ -28,8 +28,10 @@ const home = async () => (await import('./home.js')).home();
 
 async function route() {
   const page = params.get('page');
-  if (params.has('daily')) {
-    const day = params.get('daily') || dateKey();
+  // Een vraag van een vriend (?ask=) opent meteen die Daily.
+  const ask = params.get('ask')?.split('.')[2];
+  if (params.has('daily') || ask) {
+    const day = params.get('daily') || ask || dateKey();
     if (!isDate(day) || day > dateKey() || day < firstDay && !read('result.daily.' + day)) return home();
     const { play } = await import('./game.js');
     return play(day, byNumber(library, dailyId(day)));

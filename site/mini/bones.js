@@ -118,8 +118,9 @@ const pan=()=>bake((g,{ lathe,ring,rod,ball })=>{
   }
 });
 const weights=()=>bake((g,{ lathe,group })=>{
-  const one=(x,z,r,h,c)=>shine(lathe(group(g,x,0,z),c,[[0,0],[r,0],[r*1.02,h*.06],[r,h*.92],[r*.9,h],[r*.34,h*1.03],[r*.26,h*1.14],[r*.4,h*1.25],[r*.4,h*1.36],[r*.24,h*1.44],[0,h*1.46]],36),.7);
-  one(-.2,-.22,.5,1.1,'#c9913a'); one(.5,.02,.33,.74,BRASS); one(-.06,.58,.24,.52,'#e4b456'); one(-.6,.42,.165,.34,BRASS); one(.44,.6,.125,.25,'#e4b456');
+  const rim=q=>q<.84?Math.max(-.045,-.03+(q-.5)*.147):.02+(q-.84)*.354; // de schaal loopt naar de rand toe op
+  const one=(x,z,r,h,c)=>shine(lathe(group(g,x,rim(Math.hypot(x,z)+r)+.004,z),c,[[0,0],[r,0],[r*1.02,h*.06],[r,h*.92],[r*.9,h],[r*.34,h*1.03],[r*.26,h*1.14],[r*.4,h*1.25],[r*.4,h*1.36],[r*.24,h*1.44],[0,h*1.46]],36),.7);
+  one(-.25,-.28,.44,1,'#c9913a'); one(.47,-.02,.3,.74,BRASS); one(.06,.6,.24,.52,'#e4b456'); one(-.42,.6,.165,.34,BRASS); one(.44,.6,.125,.25,'#e4b456');
 });
 
 export function skeleton(root,kit) {
@@ -129,8 +130,8 @@ export function skeleton(root,kit) {
   const arm=kit.group(all,0,4.36,0); kit.mesh(arm,beam(),metal);
   const shape=pan(), left=kit.group(all), right=kit.group(all);
   kit.mesh(left,shape,metal); kit.mesh(right,shape,metal);
-  const load=kit.mesh(right,weights(),metal,0,-DROP-.035,0);
-  const sitter=kit.group(left,0,-DROP+.03,.2), skin=matte({ roughness:.62 });
+  const load=kit.mesh(right,weights(),metal,0,-DROP,0);
+  const sitter=kit.group(left,-.04,-DROP+.03,.46), skin=matte({ roughness:.62 });
   sitter.scale.setScalar(2.02); sitter.rotation.y=.12; kit.mesh(sitter,body(),skin);
   const head=kit.group(sitter,0,.86,.03); kit.mesh(head,skull(),skin,0,.045,.03).scale.setScalar(1.12);
   let want=0, tip=0, speed=0, over=0, first=true;
@@ -145,7 +146,7 @@ export function skeleton(root,kit) {
       arm.rotation.z=a;
       left.position.set(-Math.cos(a)*ARM,4.36-Math.sin(a)*ARM-.08,0); right.position.set(Math.cos(a)*ARM,4.36+Math.sin(a)*ARM-.08,0);
       left.rotation.z=.02*Math.sin(t*.8)-speed*.06; right.rotation.z=.02*Math.sin(t*.7+1)-speed*.06;
-      load.position.y+=(-DROP-.035+over*(.45+.12*Math.sin(t*2.4))-load.position.y)*glide(dt,6); load.rotation.z=over*.12*Math.sin(t*1.7+.6);
+      load.position.y+=(-DROP+over*(.15+.05*Math.sin(t*2.4))-load.position.y)*glide(dt,6); load.rotation.z=over*.03*Math.sin(t*1.7+.6);
       head.rotation.set(.1+.03*Math.sin(t*.7),-.08+.14*Math.sin(t*.43),.07+.025*Math.sin(t*.9),'YXZ');
     },
   };

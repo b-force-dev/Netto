@@ -154,7 +154,7 @@ const canoe=()=>{ const rings=Array.from({length:15},(_,i)=>{ const u=i/14*2-1, 
 const spots=[];
 for (let i=0; i<1500&&spots.length<240; i++) {
   const x=-2.35+5.5*((i*.7548777+.31)%1), v=((i*.5698403+.63)%1)*2-1, z=v*side(x)*.62;
-  if (spots.some(p=>Math.hypot(p.x-x,p.z-z)<.2)) continue;
+  if (Math.hypot(x+2.62,z+.35)<.45||spots.some(p=>Math.hypot(p.x-x,p.z-z)<.2)) continue;
   spots.push({ x,z,w:.2+1.0*Math.exp(-(((x-.55)/.62)**2))+.74*Math.exp(-(((x+1.65)/.42)**2))-.16*Math.abs(v),r:rnd(i) });
 }
 spots.sort((a,b)=>b.w-a.w);
@@ -218,7 +218,7 @@ export function manhattan(root,kit,item) {
       o.position.set(p.x,y,p.z); o.rotation.set(0,p.r*6,0); o.scale.set(plan.wide,Math.max(.001,p.n*plan.thick*k)+.05,plan.wide); o.updateMatrix(); piles.setMatrixAt(i,o.matrix); piles.setColorAt(i,tint.set(['#ffffff','#fff0d2','#ffe9c2'][i%3])); });
     piles.count=list.length; piles.instanceMatrix.needsUpdate=true; if (piles.instanceColor) piles.instanceColor.needsUpdate=true;
     if (plan) thick.value=plan.thick;
-    kinds.forEach((set,k)=>woods[k].update(set.length,(o,i)=>{ const p=set[i], hide=list.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<plan.wide+.07);
+    kinds.forEach((set,k)=>woods[k].update(set.length,(o,i)=>{ const p=set[i], hide=list.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<plan.wide+.3*p.s);
       o.position.set(p.x,p.y,p.z); o.rotation.y=p.i; o.scale.setScalar(hide?.001:p.s); return GREENS[k][p.i%GREENS[k].length]; }));
   }
   lay();

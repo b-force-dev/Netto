@@ -1,10 +1,11 @@
-import { $, href, icon, names, dateText, esc, copy, navigation, params, nextDaily } from './ui.js';
+import { $, href, names, dateText, esc, copy, navigation, params } from './ui.js';
 import { t, fmt, tr } from './taal.js';
-import { fits, target, score, limit, valid, squares, near, dateKey, shiftDay, firstDay } from './rules.js';
-import { read, record, write, settings, dailyStreak } from './store.js';
+import { fits, target, score, limit, valid, near, dateKey, shiftDay, firstDay } from './rules.js';
+import { read, record, write, settings } from './store.js';
 import { worldColours } from './puzzles.js';
 import { loadScenes, picture } from './catalog.js';
-import { compare, beaten, online } from './others.js';
+import { compare, beaten } from './others.js';
+import { amount, asked, dare, tomorrow } from './invite.js';
 import { calculator } from './calculator.js';
 
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
@@ -94,12 +95,6 @@ function difference(guess, truth) {
   return fmt(Math.abs(delta)) + (delta < 0 ? t(' te laag', ' too low') : t(' te hoog', ' too high'));
 }
 
-// Het midden is het echte antwoord, links is te laag en rechts te hoog. Meer dan twee keer ernaast is een volle helft.
-function gauge(guess, truth) {
-  const off = (guess < truth ? -1 : guess > truth ? 1 : 0) * Math.min(50, Math.max(7, 100 * (1 - near(guess, truth))));
-  return `<i class="gauge" aria-hidden="true" style="--from:${Math.min(0, off)}%;--size:${Math.abs(off)}%"></i>`;
-}
-
 // ?vs=89.2027-01-02: de score van een vriend, en de dag waarbij die hoort.
 function challenge(day) {
   const [, points, on = day] = /^(\d{1,3})(?:\.(\d{4}-\d{2}-\d{2}))?$/.exec(params.get('vs')) || [];
@@ -114,21 +109,27 @@ async function share(button, text) {
   catch (error) { if (!['AbortError', 'InvalidStateError'].includes(error.name)) copy(button, text); }
 }
 
-// De andere spelers staan op plekken die anders leeg zijn. Zo verschuift er niets als hun uitslag later binnenkomt.
-function showOthers(data, mine) {
-  const better = beaten(data), { bands, middle } = data;
-  const line = better ? t(`Beter dan ${better}% van de spelers`, `Better than ${better}% of players`)
-    : Number.isFinite(data.average) ? t(`Gemiddelde score: ${data.average}`, `Average score: ${data.average}`) : '';
-  const most = Array.isArray(bands) && bands.length === 10 ? Math.max(...bands) : 0;
-  const me = Math.min(9, Math.floor(mine / 10));
-  if (line || most) $('#say').insertAdjacentHTML('beforeend', `<span id="others"><span class="spread" aria-hidden="true">${most > 0
-    ? bands.map((n, i) => `<i ${i === me ? 'class="me"' : ''} style="height:${100 * n / most}%"></i>`).join('') : ''}</span>${line}</span>`);
-  document.querySelectorAll('.tile').forEach((tile, i) => {
-    if (!(middle?.[i] > 0)) return;
-    const text = t('Anderen: ', 'Others: ') + fmt(middle[i]);
-    tile.insertAdjacentHTML('beforeend', `<span class="middle">${text}</span>`);
-    tile.setAttribute('aria-label', tile.getAttribute('aria-label') + ' · ' + text);
-  });
+// De andere spelers komen soms later binnen. Hun plek is al vrij, dus er verschuift niets.
+function showOthers(data) {
+  const better = beaten(data), lines = [];
+  if (Number.isFinite(data.average)) lines.push(`${t('Gemiddelde score', 'Average score')} <b>${data.average}</b>`);
+  if (better) lines.push(t(`Beter dan ${better}% van de spelers`, `Better than ${better}% of players`));
+  $('#others').innerHTML = lines.map(line => `<span>${line}</span>`).join('');
+}
+
+// Hoeveel spelers er in elk tiental scoorden, met jouw balk erin.
+function graph(bands, mine) {
+  const most = Math.max(...bands), me = Math.min(9, Math.floor(mine / 10));
+  return `<span class="graph" role="img" aria-label="${t('Scores van alle spelers', 'Scores of all players')}">${bands.map((n, i) =>
+    `<i ${i === me ? `class="me" data-you="${t('Jij', 'You')}"` : ''} style="--n:${n / most}"></i>`).join('')}</span>
+    <span class="scale"><span>0</span><span>50</span><span>100</span></span>`;
+}
+
+// Je gok, het echte antwoord en die van anderen, op dezelfde schaal.
+function bars(rows) {
+  const most = Math.max(...rows.map(([, n]) => n));
+  return `<div class="bars">${rows.map(([name, n, cls = '']) =>
+    `<span class="${cls}">${name}</span><i class="${cls}" style="--n:${n / most}"></i><b class="${cls}">${fmt(n)}</b>`).join('')}</div>`;
 }
 
 function countUp(el, goal) {
@@ -141,19 +142,6 @@ function countUp(el, goal) {
     else say.ariaBusy = 'false';
   };
   step(start);
-}
-
-function showDailyProgress() {
-  const days = dailyStreak().current;
-  const streak = t(days === 1 ? '1 dag op rij' : days + ' dagen op rij', days + '-day streak');
-  if (days) $('#say').insertAdjacentHTML('beforeend', `<span class="result-streak">${icon('flame')}${streak}</span>`);
-  $('#foot').insertAdjacentHTML('beforebegin', `<p id="daily-next">
-    ${icon('clock')}${t('Volgende Daily over', 'Next Daily in')} <span role="timer" id="countdown"></span>
-    ${online() ? `<a href="${href('leaderboard', { from:'daily' })}">${icon('trophy')}${names.leaderboard}</a>` : ''}
-  </p>`);
-  nextDaily($('#countdown'), () => {
-    $('#daily-next').innerHTML = `<a href="${gameLink(dateKey())}">${t('Speel de nieuwe Daily', 'Play the new Daily')}${icon('arrow')}</a>`;
-  });
 }
 
 // Het speelbord: vraag voor vraag, de som kloppend maken, één kans.
@@ -171,8 +159,9 @@ export async function play(key, puzzle) {
   const options = settings();
   const active = saved || read(draftKey);
   const values = [0, 1, 2].map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);
-  let at = [0, 1, 2].includes(active?.at) ? active.at : 0;
-  let phase, when, tiles = [], current, auto;
+  const friend = asked(key); // de vraag die een vriend stuurde
+  let at = [0, 1, 2].includes(active?.at) ? active.at : friend?.at ?? 0;
+  let phase, when, tiles = [], current, auto, chosen = -1, others;
   let scene, illustrate = makeArt(puzzle);
   const items = puzzle.items, truth = items.map(it => it.truth);
   const input = i => tiles[i].querySelector('input');
@@ -204,6 +193,7 @@ export async function play(key, puzzle) {
     highlight(i);
     const question = items[i].q;
     $('#ask p').textContent = question;
+    if (friend?.at === i) $('#ask p').insertAdjacentHTML('afterbegin', `<small>${esc(dare(items[i], friend.off, true))}</small>`);
     $('#ask p').dataset.size = question.length > 115 ? 'long' : question.length > 78 ? 'medium' : 'short';
     paint();
     if (changed && values.some(Boolean)) save();
@@ -255,11 +245,11 @@ export async function play(key, puzzle) {
         else if (!e.repeat && !$('#go').disabled && !(values.every(Boolean) && !fits(puzzle, values))) $('#go').click();
       });
       tile.addEventListener('click', e => {
-        if (phase === 'done') return facts(i);
+        if (phase === 'done') return choose(i);
         if (phase === 'play' && e.target !== field) field.focus({ preventScroll:true });
       });
       tile.addEventListener('keydown', e => {
-        if (phase === 'done' && ['Enter',' '].includes(e.key)) { e.preventDefault(); facts(i); }
+        if (phase === 'done' && ['Enter',' '].includes(e.key)) { e.preventDefault(); choose(i); }
       });
     });
   }
@@ -384,67 +374,82 @@ export async function play(key, puzzle) {
       auto = setTimeout(step, 450);
     }
   }
-  function facts(i) {
-    // Nog niets gekozen: alle drie even groot in beeld. Nog eens tikken zet dat terug.
-    const all = i < 0 || Boolean(scene?.together) && tiles[i].getAttribute('aria-pressed') === 'true';
-    highlight(Math.max(0, i));
+  // Zonder keuze zie je de hele som. Een tik op een getal opent die vraag, nog een tik sluit hem weer.
+  function choose(i) {
+    chosen = i === chosen ? -1 : i;
+    body.classList.toggle('open', chosen >= 0);
     tiles.forEach((tile, k) => {
-      // Op een telefoon of lage laptop past één uitleg tegelijk, dus daar is altijd te zien bij welk getal die hoort.
-      tile.classList.toggle('on', k === at && (!all || !matchMedia('(min-width:860px) and (min-height:880px)').matches));
-      tile.setAttribute('aria-pressed', k === i && !all);
+      tile.classList.toggle('on', k === chosen);
+      tile.setAttribute('aria-pressed', k === chosen);
     });
-    if (!scene) look();
-    else scene.together?.(current, all ? -1 : i);
-    const html = items.map((it, k) => {
-      const fact = it.src ? it.fact?.replace(/\s*\((Wikipedia|Guinness World Records|[\w-]+(\.[\w-]+)+)\)\s*$/, '') : it.fact; // de bron staat er al als link achter
-      const value = fmt(it.truth);
-      const what = it.is ? value + ' ' + it.is + '.' : it.fact && !it.lab ? it.q
-        : (sameUnit(it) ? '' : it.name + ' · ') + value + (it.lab ? ' ' + it.lab : '') + '.';
-      const source = it.src ? ` <a href="${esc(it.src)}" target="_blank" rel="noopener noreferrer">${tr('Source')}</a>` : '';
-      return `<span class="f${k === at ? ' on' : ''}"><strong>${esc(what)}</strong> ${esc(fact || it.q)}${source}</span>`;
-    });
-    $('#ask p').innerHTML = html.join('');
-    $('#ask p').scrollTop = all ? 0 : $('#ask .f.on').offsetTop - $('#ask p').offsetTop;
+    if (chosen >= 0) at = chosen;
+    if (scene?.together) scene.together(current, chosen);
+    else look();
+    detail();
+  }
+  function detail() {
+    const box = $('#ask p'), it = items[chosen];
+    if (!it) {
+      if (others) { box.innerHTML = graph(others.bands, current.result.score); return; }
+      // Nog geen andere spelers? Op een laptop staan hier dan de drie vragen zelf.
+      box.innerHTML = items.map((item, i) => `<button type="button" data-i="${i}">${esc(item.q)}<b>${amount(item, truth[i])}</b></button>`).join('');
+      return;
+    }
+    const fact = it.src ? it.fact?.replace(/\s*\((Wikipedia|Guinness World Records|[\w-]+(\.[\w-]+)+)\)\s*$/, '') : it.fact; // de bron staat er al als link achter
+    const source = it.src ? ` <a href="${esc(it.src)}" target="_blank" rel="noopener noreferrer">${tr('Source')}</a>` : '';
+    const guess = current.guesses[chosen], other = others?.middle?.[chosen];
+    box.style.setProperty('--at', chosen);
+    box.innerHTML = `<strong>${esc(it.q)}</strong>${bars([
+      [t('Antwoord', 'Answer'), truth[chosen], 'real'], ...guess ? [[t('Jij', 'You'), guess]] : [],
+      ...other > 0 ? [[t('Anderen', 'Others'), other]] : []])}<span class="fact">${esc(fact || '')}${source}</span>
+      <button type="button" class="friend">${t('Vraag het een vriend', 'Ask a friend')}</button>`;
+    box.scrollTop = 0;
+  }
+  // Een vriend krijgt een vraag, geen score.
+  function ask(button) {
+    const off = Math.abs(current.guesses[chosen] - truth[chosen]);
+    share(button, [items[chosen].q, dare(items[chosen], off), new URL('./', document.baseURI) + `?ask=${chosen + 1}.${off}.${key}`].join('\n'));
   }
   function finish() {
     if (phase !== 'reveal') return;
     clearTimeout(auto);
     updatePhase('done');
     setColour(body.dataset.world);
-    const { result, guesses } = current, friend = challenge(key);
+    const { result, guesses } = current, rival = challenge(key);
     const praise = result.score === 100 ? t('Perfect', 'Perfect') : result.score >= 90 ? t('Bijna perfect', 'Nearly perfect')
       : result.score >= 80 ? t('Heel dichtbij', 'Very close') : result.score >= 60 ? t('Goed geschat', 'Good guess')
         : result.score >= 40 ? t('Niet gek', 'Not bad') : t('Dat was een lastige', 'That was a tough one');
-    const summary = tr('# out of 100', result.score);
-    $('#say').innerHTML = `<b aria-label="${summary}"><i>${result.score}</i>${result.score < 100 ? '<small> / 100</small>' : ''}</b>
-      <span class="praise">${friend ? t(`Jij ${result.score}, je vriend ${friend}`, `You ${result.score}, your friend ${friend}`) : praise}</span>`;
+    $('#say').innerHTML = `<b aria-label="${tr('# out of 100', result.score)}"><i>${result.score}</i>${result.score < 100 ? '<small> / 100</small>' : ''}</b>
+      <span id="others"><span>${rival ? t(`Jij ${result.score}, je vriend ${rival}`, `You ${result.score}, your friend ${rival}`) : praise}</span></span>`;
     if (current.fresh) countUp($('#say i'), result.score);
     body.classList.toggle('fresh', Boolean(current.fresh));
-    showDailyProgress();
     tiles.forEach((tile, i) => {
       fix(i, truth[i]);
+      tile.classList.remove('on');
       tile.insertAdjacentHTML('afterbegin', `<b class="answer-name">${esc(items[i].name)}</b>`);
       tile.querySelector('.lab').textContent = tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
-      const error = guesses[i] ? difference(guesses[i], truth[i]) : '';
-      if (error) tile.querySelector('.lab').insertAdjacentHTML('beforebegin', gauge(guesses[i], truth[i])
-        + `<strong class="difference${guesses[i] === truth[i] ? ' exact' : ''}">${error}</strong>`);
       tile.tabIndex = 0;
       tile.setAttribute('role','button');
-      tile.setAttribute('aria-label', [items[i].q, fmt(truth[i]), tr('you: #', fmt(guesses[i])), error].filter(Boolean).join(' · '));
+      tile.setAttribute('aria-label', [items[i].q, fmt(truth[i]), tr('you: #', fmt(guesses[i])), guesses[i] ? difference(guesses[i], truth[i]) : ''].filter(Boolean).join(' · '));
     });
     document.querySelectorAll('#ask button').forEach(button => { button.hidden = true; });
-    const cp = $('#copy');
-    cp.hidden = false;
-    cp.textContent = t('Daag een vriend uit', 'Challenge a friend');
-    // Wie de uitslag van een ander ziet, moet meteen weten wat het is en waar het staat.
-    const site = new URL('./', document.baseURI);
-    const link = site + (result.score ? `?vs=${result.score}.${key}` : `?daily=${key}`);
-    cp.onclick = () => share(cp, [`Netto · ${label} · ${summary}`, squares(guesses, truth),
-      t('Schat drie getallen die samen één som vormen.', 'Guess three numbers that make one sum.'), link].join('\n'));
-    facts(-1);
-    go(!open ? t('Mijn Daily’s', 'My Dailies') : key === dateKey() ? t('Speel die van gisteren', 'Play yesterday’s')
-      : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
-    current.others.then(data => { if (data) showOthers(data, result.score); });
+    if (key === dateKey()) {
+      $('#foot').hidden = true;
+      tomorrow(key, hold);
+    } else go(!open ? t('Mijn Daily’s', 'My Dailies') : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
+    $('#ask p').onclick = e => { const button = e.target.closest('button');
+      if (button?.dataset.i) choose(+button.dataset.i);
+      else if (button) ask(button);
+    };
+    if (scene) scene.together?.(current, -1);
+    else look();
+    if (friend) choose(friend.at);
+    current.others.then(data => {
+      if (!$('#others')) return;
+      others = data;
+      if (data && !rival) showOthers(data);
+      detail();
+    });
   }
 
   let lastClick = -10000;
@@ -467,7 +472,7 @@ export async function play(key, puzzle) {
   if (!options.worlds) return;
   const canvas = $('#c'), view = $('#view');
   view.onclick = e => {
-    if (phase === 'done' && scene?.partAt) facts(scene.partAt(e.clientX));
+    if (phase === 'done' && scene?.partAt) choose(scene.partAt(e.clientX));
   };
   view.classList.add('loading');
   const fallback = () => {
@@ -489,8 +494,7 @@ export async function play(key, puzzle) {
     body.classList.toggle('story', Boolean(puzzle.finale));
     if (phase === 'done') {
       scene.skip(current);
-      // Op de telefoon of laptop kan er al een getal gekozen zijn voordat het beeld klaar was.
-      const chosen = tiles.findIndex(tile => tile.getAttribute('aria-pressed') === 'true');
+      // Er kan al een getal gekozen zijn voordat het beeld klaar was.
       if (chosen >= 0) scene.together?.(current, chosen);
     }
     else look();

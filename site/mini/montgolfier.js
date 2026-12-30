@@ -171,7 +171,7 @@ const ship=()=>bake((g,{ plate,rod,box })=>{
 const stage=()=>bake((g,{ box,disc,rod,plate,ball,curve })=>{
   disc(g,'#9a6231',0,.24,0,1.5,.48,1.5,8); disc(g,'#c98d4d',0,.49,0,1.56,.05,1.56,8);
   for (let i=0;i<8;i++) { const a=(i+.5)/8*tau, w=.6; for (let k=0;k<3;k++) { const q=(k-1)*.38; curve(g,GOLD,[[-.19,.44,0],[0,.24,.02],[.19,.44,0]],.022).applyMatrix4(new THREE.Matrix4().makeRotationY(a).multiply(new THREE.Matrix4().makeTranslation(q,0,1.42))); } const m=box(g,i%2?RED:'#2a63bf',Math.sin(a)*1.4,.25,Math.cos(a)*1.4,1.14,.44,.03); m.rotation.y=a; }
-  for (const s of [-1,1]) { rod(g,'#c98d4d',[s*2.15,0,-.7],[s*2.15,3.1,-.7],.045); ball(g,GOLD,s*2.15,3.14,-.7,.075); plate(g,s>0?RED:'#2a63bf',[[0,0],[-s*.62,-.16],[0,-.34]],.02,.004).position.set(s*2.15,3.0,-.7); }
+  for (const s of [-1,1]) { rod(g,'#c98d4d',[s*2.15,0,-.7],[s*2.15,3.1,-.7],.045); ball(g,GOLD,s*2.15,3.14,-.7,.075); plate(g,s>0?RED:'#2a63bf',[[0,0],[s*.62,-.16],[0,-.34]],.02,.004).position.set(s*2.15,3.0,-.7); }
   for (let i=0;i<3;i++) box(g,'#c98d4d',0,.08+i*.14,1.62-i*.12,.7,.05,.16);
 });
 // Alles lost aan de randen op in de lucht.

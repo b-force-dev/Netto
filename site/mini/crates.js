@@ -83,12 +83,12 @@ const crate=()=>bake((g,{ box,group })=>{
 // Vaste plekken rond het hoofd: van dichtbij naar ver en van laag naar hoog. Vooraan blijft het gezicht vrij.
 const slots=[];
 {
-  const STEP=.98;
+  const STEP=1;
   for (let i=-10; i<=10; i++) for (let j=-7; j<=5; j++) {
-    const x=i*STEP+(j%2)*.36, z=j*STEP+.1, d=Math.hypot(x/.96,(z+.2)/.95);
-    if (d<1.72||(z>.4&&Math.abs(x)<1.9+z*.24)) continue;
+    const u=i*STEP+(j%2)*.36, x=u+.1*Math.sign(u), z=j*STEP, d=Math.hypot(x/.96,(z+.2)/.95);
+    if (d<1.78||(z>.4&&Math.abs(x)<1.9+z*.24)) continue;
     const front=Math.max(0,z), tall=z>1.2?1:z>.2?2:z>-1.4?4:z>-3.4?6:7;
-    for (let k=0; k<tall; k++) slots.push({x:x+(rnd(i*31+j*7+k)-.5)*.12,y:k,z:z+(rnd(i*13+j*17+k)-.5)*.12,turn:(rnd(i*5+j*3+k*11)-.5)*.24,tone:Math.floor(rnd(i+j*9+k*5)*4),
+    for (let k=0; k<tall; k++) slots.push({x:x+(rnd(i*31+j*7+k)-.5)*.04,y:k,z:z+(rnd(i*13+j*17+k)-.5)*.04,turn:(rnd(i*5+j*3+k*11)-.5)*.1,tone:Math.floor(rnd(i+j*9+k*5)*4),
       cost:d+k*(.5+.3*rnd(i*3+j))+front*.55+rnd(i*7+j)*.5});
   }
   slots.sort((a,b)=>a.cost-b.cost);
@@ -116,7 +116,7 @@ export function crates(root,kit) {
   function lay() {
     const count=Math.ceil(now-1e-6);
     pile.update(count,(o,i)=>{ const s=slots[i], pop=Math.min(1,Math.max(.05,(now-i)*.3+(now===want?1:0)));
-      o.position.set(s.x,s.y*.93+(1-pop)*1.2,s.z); o.rotation.y=s.turn+(s.tone%2)*tau/4; o.scale.setScalar(.92*pop); return ['#ffffff','#f1ddc3','#fff1dc','#e2cbb0'][s.tone]; });
+      o.position.set(s.x,s.y*.905+(1-pop)*1.2,s.z); o.rotation.y=s.turn+(s.tone%2)*tau/4; o.scale.setScalar(.88*pop); return ['#ffffff','#f1ddc3','#fff1dc','#e2cbb0'][s.tone]; });
     const far=count?slots[count-1].far:0;
     shade.visible=count>0; shade.scale.set(Math.max(1.8,far*1.12),1,Math.max(1.8,far*.72)); shade.position.z=-.7;
   }

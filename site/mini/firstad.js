@@ -146,7 +146,7 @@ export function firstAd(root,kit,item) {
     notes.count=loose;
     for (let i=0; i<loose; i++) {
       const r=Math.floor(i/10), k=i%10, m=Math.min(10,loose-r*10), step=.47;
-      o.position.set((k-(m-1)/2)*step+(rnd(i)-.5)*.06,.08+.012*k+.01*r,first+r*dz+(rnd(i+50)-.5)*.07); o.rotation.set(.3+.05*rnd(i+3),(rnd(i+20)-.5)*.3-(k-(m-1)/2)*.035,.13+.04*rnd(i+8),'YXZ'); o.scale.setScalar(1); put(notes,i);
+      o.position.set((k-(m-1)/2)*step+(rnd(i)-.5)*.06,.16+.012*k+.01*r,first+r*dz+(rnd(i+50)-.5)*.07); o.rotation.set(.3+.05*rnd(i+3),(rnd(i+20)-.5)*.3-(k-(m-1)/2)*.035,.13+.04*rnd(i+8),'YXZ'); o.scale.setScalar(1); put(notes,i);
     }
     let x=2.15, y=0, z0=-1.2;
     packs.count=count;
