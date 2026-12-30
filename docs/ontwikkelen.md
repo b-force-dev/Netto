@@ -20,7 +20,8 @@ Gewone ES-modules, geen bouwstap. three.js staat in `site/vendor/`.
 - `home.js`, `stats.js` (kalender en statistieken), `pages.js` — de pagina's;
 - `game.js` — het speelbord: vraag voor vraag, som kloppend maken, onthulling, uitslag;
 - `rules.js` — som, score, datums en de volgorde van de Dailies;
-- `others.js` — vergelijken met andere spelers (server: `supabase/daily_compare.sql`);
+- `others.js` — vergelijken met andere spelers en de ranglijst (server: `supabase/daily_compare.sql`);
+- `board.js` — de pagina met de ranglijst;
 - `bank/library.js` — alle puzzels; `puzzles.js` — de tekst en scènes van puzzel 1, 5 en 13;
 - `worlds.js` — het 3D-toneel; `scenes.js` — puzzel 1, 5 en 13; `mini/` — alle andere;
 - `pics/` — foto's van de 3D-scènes: `cover-N` voor de homepage, `N-i` voor wie 3D uitzet;

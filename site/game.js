@@ -4,7 +4,7 @@ import { fits, target, score, limit, valid, squares, near, dateKey, shiftDay, fi
 import { read, record, write, settings, dailyStreak } from './store.js';
 import { worldColours } from './puzzles.js';
 import { loadScenes, picture } from './catalog.js';
-import { compare, beaten } from './others.js';
+import { compare, beaten, online } from './others.js';
 
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
 const minus = plus.replace('M12 4v16', '');
@@ -146,6 +146,7 @@ function showDailyProgress() {
   if (days) $('#say').insertAdjacentHTML('beforeend', `<span class="result-streak">${icon('flame')}${streak}</span>`);
   $('#foot').insertAdjacentHTML('beforebegin', `<p id="daily-next">
     ${icon('clock')}${t('Volgende Daily over', 'Next Daily in')} <span role="timer" id="countdown"></span>
+    ${online() ? `<a href="${href('leaderboard')}">${icon('trophy')}${names.leaderboard}</a>` : ''}
   </p>`);
   nextDaily($('#countdown'), () => {
     $('#daily-next').innerHTML = `<a href="${gameLink(dateKey())}">${t('Speel de nieuwe Daily', 'Play the new Daily')}${icon('arrow')}</a>`;
@@ -163,7 +164,7 @@ export async function play(key, puzzle) {
   const max = limit(puzzle);
   const body = document.body;
   const from = params.get('from');
-  setup(label, from === 'stats' ? href('stats') : from === 'calendar' ? href('calendar', { month:key.slice(0,7) }) : href());
+  setup(label, ['stats', 'leaderboard'].includes(from) ? href(from) : from === 'calendar' ? href('calendar', { month:key.slice(0,7) }) : href());
   const options = settings();
   const active = saved || read(draftKey);
   const values = [0, 1, 2].map(i => valid(active?.guesses?.[i], max) ? active.guesses[i] : 0);

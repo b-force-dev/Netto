@@ -32,7 +32,7 @@ export function nextDaily(timer, onNewDay) {
 }
 export const names = {
   stats: t('Statistieken', 'Statistics'), settings: t('Instellingen', 'Settings'), calendar: t('Daily-kalender', 'Daily calendar'),
-  how: t('Zo speel je', 'How to play'), about: t('Over Netto', 'About Netto'),
+  leaderboard: t('Ranglijst', 'Leaderboard'), how: t('Zo speel je', 'How to play'), about: t('Over Netto', 'About Netto'),
 };
 const paths = {
   menu: '<path d="M3 5.5h18M3 12h18M3 18.5h18"/>',
@@ -75,7 +75,7 @@ export function header(page) {
     <nav aria-label="${t('Snel naar', 'Shortcuts')}">
     ${page ? tool('how', names.how, icon('how') + '<span>' + names.how + '</span>') : ''}
     ${tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), icon('flame') + days, 'streak')}
-    ${tool('stats')}${tool('settings')}</nav></header>`;
+    ${tool('leaderboard', names.leaderboard, icon('trophy'))}${tool('stats')}</nav></header>`;
 }
 function menuContent(page) {
   const entry = (id, glyph, label = names[id]) => {
@@ -90,7 +90,7 @@ function menuContent(page) {
     <nav aria-label="${t('Hoofdmenu','Main menu')}">
       ${entry('', 'home', 'Home')}
       ${entry('daily', 'play', t('De Daily', 'The Daily'))}
-      ${entry('calendar', 'calendar')}${entry('stats', 'stats')}
+      ${entry('calendar', 'calendar')}${entry('leaderboard', 'trophy')}${entry('stats', 'stats')}
       <h2>${t('Meer', 'More')}</h2>
       ${entry('how','how')}${entry('settings','settings')}${entry('about','info')}
     </nav>`;

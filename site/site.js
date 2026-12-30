@@ -34,6 +34,7 @@ async function route() {
     const { play } = await import('./game.js');
     return play(day, byNumber(library, dailyId(day)));
   }
+  if (page === 'leaderboard') return (await import('./board.js')).showBoard();
   if (['calendar','stats'].includes(page)) return (await import('./stats.js')).showProgress(page);
   if (['how','settings','about'].includes(page)) return (await import('./pages.js')).showPage(page);
   return home();

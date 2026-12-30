@@ -56,12 +56,12 @@ def connection(puzzle: dict) -> bool:
 
 # Adressen van de site zelf, met de instelling die site/address.js uitleest.
 SITE_ROUTES = {
-    "daily": "daily=", "daily-archive": "page=calendar",
+    "daily": "daily=", "daily-archive": "page=calendar", "leaderboard": "page=leaderboard",
     "settings": "page=settings", "how-to-play": "page=how", "about": "page=about",
 }
 GONE = ("classic/puzzles", "classic/connections", "classic/race")
 # Onderdelen die alleen in Netto Classic bestaan. Oude links sturen door.
-MOVED = ("live-rounds", "race/online", "leaderboard", "submit-question", "photo-credits", "openaec")
+MOVED = ("live-rounds", "race/online", "submit-question", "photo-credits", "openaec")
 
 
 def site_routes() -> dict[str, str]:

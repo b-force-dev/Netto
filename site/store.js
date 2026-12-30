@@ -39,7 +39,8 @@ export const settings = () => ({
 });
 export const configure = change => write('options', { ...settings(), ...change });
 export function clearProgress() {
-  for (const k of keys()) if (k !== 'options') write(k, null);
+  // De plek op de ranglijst blijft. Daar kun je je naam zelf weghalen.
+  for (const k of keys()) if (!['options', 'player', 'name'].includes(k)) write(k, null);
 }
 export function record(mode, key, result) {
   const path = 'result.' + mode + '.' + key;

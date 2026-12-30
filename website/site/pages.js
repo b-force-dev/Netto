@@ -60,15 +60,15 @@ function preferences(page) {
     <p role="status" id="saved"></p>
     <section class="data-panel">
       <h2>${t('Op dit apparaat','On this device')}</h2>
-      <p>${t('Deze browser bewaart je scores, reeks en instellingen. Om je uitslag met andere spelers te vergelijken, sturen we je antwoorden en score zonder naam mee.',
-        'This browser stores your scores, streak and settings. To compare your result with other players, your answers and score are sent without your name.')}</p>
+      <p>${t('Deze browser bewaart je scores, reeks en instellingen. Om je uitslag met andere spelers te vergelijken, sturen we je antwoorden en score zonder naam mee. Op de ranglijst staat alleen wie daar zelf een naam invult.',
+        'This browser stores your scores, streak and settings. To compare your result with other players, your answers and score are sent without a name. You only appear on the leaderboard if you enter a name there.')}</p>
       <div class="page-actions">${action(href('stats'),names.stats,'arrow','quiet')}
       <button class="subtle danger" id="clear-data">${t('Voortgang wissen','Clear progress')}</button></div>
     </section>
     <dialog aria-labelledby="confirm-title"><form method="dialog">
       <h2 id="confirm-title">${t('Voortgang wissen?', 'Clear progress?')}</h2>
-      <p>${t('Je wist je scores, reeks, open spellen in deze browser. Je instellingen blijven bewaard.',
-        'This deletes your scores, streak and unfinished games in this browser. Your settings will be kept.')}</p>
+      <p>${t('Je wist je scores, reeks, open spellen in deze browser. Je instellingen en je naam op de ranglijst blijven bewaard.',
+        'This deletes your scores, streak and unfinished games in this browser. Your settings and leaderboard name will be kept.')}</p>
       <div class="page-actions"><button class="action quiet" value="cancel" autofocus>${t('Annuleren','Cancel')}</button>
       <button class="action remove" value="delete">${t('Wissen','Delete')}</button></div>
     </form></dialog>`;

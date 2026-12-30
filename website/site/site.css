@@ -377,3 +377,49 @@ input[role=switch]:checked::after { transform:translateX(22px); background:var(-
   .portal dialog { padding:19px }
   .portal dialog .action { font-size:16px; padding:10px 15px }
 }
+
+/* Ranglijst */
+.ranking { align-items:start; min-height:0; padding-top:clamp(12px,4vh,50px) }
+.ranking .lead h1 { font-size:clamp(44px,5vw,70px) }
+#mine { width:100%; margin-top:clamp(18px,4svh,34px) }
+.ranking #mine .play { margin-top:0 }
+.join { display:grid; gap:10px; max-width:440px }
+.join label { font-size:18px; font-weight:700 }
+.join div { display:flex; gap:10px }
+.join input { flex:1; min-width:0; height:54px; padding:0 18px; border:0; border-radius:16px; color:#fff; background:var(--field); font:600 19px/1 var(--text) }
+.join .action { min-height:54px }
+.join p { font-size:15px; font-weight:500; color:var(--light) }
+.join .wrong { color:#ffd0a8 }
+.join #leave { justify-self:start }
+.lead .me { display:flex; align-items:center; gap:12px; font:700 26px/1.2 var(--text) }
+.me+.play { margin-top:22px }
+.ranking .figures { margin-top:clamp(14px,3svh,28px) }
+.ranking .figures dd { font-size:clamp(34px,3.2vw,44px) }
+.tabs { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; margin-bottom:12px; border-radius:16px; background:var(--field) }
+.tabs button { min-height:44px; border-radius:12px; color:var(--light); font-size:17px; font-weight:700; transition:background .16s }
+.tabs [aria-pressed=true] { color:var(--blue); background:#fff }
+#ranks { min-height:min(420px,48svh) }
+#ranks ol { list-style:none; padding:0 }
+#ranks li { display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; min-height:46px; padding:0 14px 0 6px; border-top:1px solid var(--line); font-size:18px }
+#ranks li:first-child { border-top:0 }
+#ranks li span { text-align:center; font-weight:600; color:var(--light); font-variant-numeric:tabular-nums }
+#ranks li b { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:600 }
+#ranks li strong { font-variant-numeric:tabular-nums }
+#ranks .you { border-color:transparent; border-radius:12px; color:var(--blue); background:#fff }
+#ranks .you+li { border-color:transparent }
+#ranks .you :is(span,small) { color:inherit }
+#ranks [data-gap] { margin-top:14px }
+.nobody { padding:36px 6px; font-size:18px; text-align:center }
+@media(max-width:859px) {
+  .ranking { padding-top:0; row-gap:20px }
+  .ranking .lead h1 { font-size:clamp(36px,11.5vw,64px) }
+  #mine { margin-top:14px }
+  .join { max-width:none }
+  .ranking .figures { gap:22px; margin-top:4px }
+  .ranking .figures div { flex-direction:row-reverse; align-items:baseline; gap:7px }
+  .ranking .figures dd { font-size:23px }
+}
+@media(max-width:680px) {
+  .join input { font-size:17px; padding-inline:14px }
+  #ranks li { min-height:43px; font-size:16.5px }
+}
