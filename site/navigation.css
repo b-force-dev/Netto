@@ -76,8 +76,6 @@ html:has(#sidebar[open]) { overflow:hidden }
   .topbar { gap:8px }
   .topbar .nav-key { width:41px; height:41px }
   .portal:not([data-page=home]) .topbar .how { display:none }
-  .playing:is([data-mode=race],[data-mode=live]) #brand { display:none }
-  .playing:is([data-mode=race],[data-mode=live]) #round-link { margin-inline:auto; text-align:center }
 }
 @media(max-width:365px) {
   .portal .topbar .wordmark { font-size:24px; padding-right:0 }

@@ -1,6 +1,6 @@
 import { t } from './taal.js';
 import { dailyId, dateKey } from './rules.js';
-import { read, results, settings } from './store.js';
+import { read, settings } from './store.js';
 import { byNumber, library, loadScenes } from './catalog.js';
 import { worldColours } from './puzzles.js';
 import { asset } from './address.js';
@@ -16,11 +16,6 @@ export function home() {
   const started = read('draft.daily.' + today);
   const cta = result ? t('Bekijk je score', 'View your score') : started ? t('Speel verder', 'Continue') : t('Speel', 'Play');
   const puzzle = byNumber(library, dailyId(today)), at = covers[puzzle.id];
-  const played = results('library').length;
-  const games = [
-    ['library', names.library, played ? played + '/' + library.length : ''],
-    ['connection', t('Verbanden', 'Connections')], ['race', names.race], ['chain', names.chain],
-  ];
   document.body.insertAdjacentHTML('afterbegin', `<div class="day" aria-hidden="true">
     <picture><source media="(max-width:859px)" srcset="${asset(`pics/cover-${puzzle.id}-tall.webp`)}">
     <img src="${asset(`pics/cover-${puzzle.id}.webp`)}" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div></div>`);
@@ -31,10 +26,7 @@ export function home() {
       <h1>${t('De Daily', 'The Daily')}</h1>
       <a class="play" href="${href('', { daily: today })}">
         ${icon(result ? 'check' : 'play')}${cta}${result ? '<b>' + result.score + '/100</b>' : ''}</a>
-    </section>
-    <nav class="games" aria-label="${t('Meer spelen', 'More ways to play')}">
-      ${games.map(([mode, name, note]) => `<a href="${href(mode)}">${name}${note ? `<small>${note}</small>` : ''}${icon('arrow')}</a>`).join('')}
-    </nav>`;
+    </section>`;
   showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.
   const checkDate = () => { if (!document.hidden && dateKey() !== today) location.reload(); };

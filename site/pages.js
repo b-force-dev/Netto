@@ -1,7 +1,7 @@
-import { $, setupPage, title, action, href, names, icon, esc, copy } from './ui.js';
+import { $, setupPage, title, action, href, names, icon } from './ui.js';
 import { NL, t } from './taal.js';
 import { dateKey } from './rules.js';
-import { read, write, settings, configure, clearProgress, canSave } from './store.js';
+import { settings, configure, clearProgress, canSave } from './store.js';
 import { asset, classic } from './address.js';
 
 function how(page) {
@@ -31,11 +31,6 @@ function how(page) {
       <details><summary>${t('Wat telt voor mijn reeks?', 'What counts towards my streak?')}</summary>
       <p>${t('Maak de Daily af vóór middernacht op je eigen klok. Elke dag telt één keer, ongeacht je score. Eerdere dagen kun je nog spelen via de kalender.',
        'Finish the Daily before local midnight. Each day counts once, whatever your score. You can still play previous days in the calendar.')}</p></details>
-      <details><summary>${t('Hoe speel ik de andere spelvormen?', 'How do the other modes work?')}</summary>
-        <p>${t('Bij Zoek het verband verwissel je vragen en kies je zelf het rekenteken. Ook een omgekeerde som kan goed zijn. In Kettingen beantwoord je vier vragen en reken je van links naar rechts.',
-             'In Find the connection, swap questions and choose a sign. Inverse equations work too. Chains have four questions and are evaluated from left to right.')}</p>
-        <p>${t('In de Puzzelrace probeer je zo veel mogelijk punten te halen voor de tijd om is.',
-             'In Puzzle Race, score as many points as possible before time runs out.')}</p></details>
     </div>`;
   let n = 107;
   const buttons = page.querySelectorAll('.sample-tools button');
@@ -74,8 +69,8 @@ function preferences(page) {
     </section>
     <dialog aria-labelledby="confirm-title"><form method="dialog">
       <h2 id="confirm-title">${t('Voortgang wissen?', 'Clear progress?')}</h2>
-      <p>${t('Je wist je scores, reeks, open spellen en kladblok in deze browser. Je instellingen blijven bewaard.',
-        'This deletes your scores, streak, unfinished games and draft in this browser. Your settings will be kept.')}</p>
+      <p>${t('Je wist je scores, reeks, open spellen in deze browser. Je instellingen blijven bewaard.',
+        'This deletes your scores, streak and unfinished games in this browser. Your settings will be kept.')}</p>
       <div class="page-actions"><button class="action quiet" value="cancel" autofocus>${t('Annuleren','Cancel')}</button>
       <button class="action remove" value="delete">${t('Wissen','Delete')}</button></div>
     </form></dialog>`;
@@ -111,39 +106,6 @@ function about(page) {
     </section>`;
 }
 
-function submit(page) {
-  const draft = read('question', {});
-  page.innerHTML = title(names.submit) +
-    `<form id="idea" class="form">
-      <p>${t('Noem de eenheid in je vraag. Kies een positief geheel getal als antwoord.', 'Include the unit in your question. The answer must be a positive whole number.')}</p>
-      <label>${t('Vraag','Question')}<textarea required name="question" rows="2" maxlength="300">${esc(draft.question)}</textarea></label>
-      <div class="idea-fields"><label>${t('Antwoord','Answer')}<input type="text" name="answer" pattern="[1-9][0-9]{0,8}" required inputmode="numeric" maxlength="9" value="${esc(draft.answer)}"></label>
-      <label>${t('Bron','Source')}<input type="url" name="source" placeholder="https://" pattern="https?://.+" required maxlength="600" value="${esc(draft.source)}"></label></div>
-      <div class="page-actions">
-        <button class="action primary">${t('Kopieer vraag','Copy question')}${icon('copy')}</button>
-        <button class="subtle" type="button" id="clear-idea">${t('Leegmaken','Clear')}</button>
-      </div>
-      <small role="status" id="draft-status"></small>
-    </form>`;
-  const local = t('Je concept blijft in deze browser. Er wordt niets verstuurd.', 'Your draft stays in this browser. Nothing is sent.');
-  $('#draft-status').textContent = local;
-  const form = $('#idea');
-  form.oninput = () => {
-    write('question', Object.fromEntries(new FormData(form)));
-    $('#draft-status').textContent = canSave() ? t('Concept opgeslagen in deze browser.','Draft saved in this browser.') : local;
-  };
-  form.onsubmit = e => {
-    e.preventDefault();
-    copy(form.querySelector('button'), Array.from(new FormData(form).values()).join('\n'));
-  };
-  $('#clear-idea').onclick = () => {
-    for (const field of form.querySelectorAll('input,textarea')) field.value = '';
-    write('question', null);
-    $('#draft-status').textContent = local;
-    form.elements.question.focus();
-  };
-}
-
 export function showPage(page) {
-  ({ how, settings:preferences, submit, about })[page](setupPage(page));
+  ({ how, settings:preferences, about })[page](setupPage(page));
 }

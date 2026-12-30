@@ -32,10 +32,8 @@ export function nextDaily(timer, onNewDay) {
   update();
 }
 export const names = {
-  library: t('Puzzels', 'Puzzles'), daily: 'Daily', connection: t('Zoek het verband', 'Find the connection'),
-  chain: t('Kettingen', 'Chains'), race: t('Puzzelrace', 'Puzzle Race'), live: t('Live rondes', 'Live Rounds'),
   stats: t('Statistieken', 'Statistics'), settings: t('Instellingen', 'Settings'), calendar: t('Daily-kalender', 'Daily calendar'),
-  how: t('Zo speel je', 'How to play'), about: t('Over Netto', 'About Netto'), submit: t('Vraag bedenken', 'Create a question'),
+  how: t('Zo speel je', 'How to play'), about: t('Over Netto', 'About Netto'),
 };
 const paths = {
   menu: '<path d="M3 5.5h18M3 12h18M3 18.5h18"/>',
@@ -94,15 +92,11 @@ function menuContent(page) {
       ${entry('', 'home', 'Home')}
       ${entry('daily', 'play', t('De Daily', 'The Daily'))}
       ${entry('calendar', 'calendar')}${entry('stats', 'stats')}
-      <h2>${t('Spelen', 'Play')}</h2>
-      ${entry('library', 'cube')}${entry('connection', 'link')}${entry('race','clock')}
-      ${entry('chain', 'swap')}
       <h2>${t('Meer', 'More')}</h2>
       ${entry('how','how')}${entry('settings','settings')}${entry('about','info')}
     </nav>`;
 }
 
-// Ook op een speelbord gaat terug naar de bovenliggende pagina van de lopende ronde.
 export function navigation(page, backLink) {
   const menu = t('Menu openen','Open menu'), back = t('Terug','Back');
   $('header').insertAdjacentHTML('afterbegin', `<div class="nav-keys">
@@ -134,7 +128,7 @@ export const action = (url, label, glyph = 'arrow', cls = 'primary') =>
   `<a class="action ${cls}" href="${url}">${label}${icon(glyph)}</a>`;
 export const title = (heading, right = '') =>
   `<div class="page-heading"><h1>${heading}</h1>${right}</div>`;
-export function setupPage(page, titleText = names[page], backLink = page ? href(page === 'chain' ? 'connection' : '') : null) {
+export function setupPage(page, titleText = names[page], backLink = page ? href() : null) {
   document.title = titleText ? titleText + ' · Netto' : 'Netto';
   for (const attr of ['world','phase','mode']) delete document.body.dataset[attr];
   document.querySelector('meta[name=theme-color]').content = '#124891';

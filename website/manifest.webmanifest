@@ -24,13 +24,6 @@
       "description": "Play today's Daily",
       "url": "./?daily=&source=shortcut",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "Puzzle Race",
-      "short_name": "Race",
-      "description": "As many puzzles as you can before time runs out",
-      "url": "./?page=race&source=shortcut",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

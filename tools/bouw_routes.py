@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from datetime import date, timedelta
 from html import escape
@@ -57,25 +56,17 @@ def connection(puzzle: dict) -> bool:
 
 # Adressen van de site zelf, met de instelling die site/address.js uitleest.
 SITE_ROUTES = {
-    "daily": "daily=", "daily-archive": "page=calendar", "puzzles": "page=library",
-    "connections": "page=connection", "connections/chains": "page=chain", "race": "page=race",
+    "daily": "daily=", "daily-archive": "page=calendar",
     "settings": "page=settings", "how-to-play": "page=how", "about": "page=about",
 }
+GONE = ("classic/puzzles", "classic/connections", "classic/race")
 # Onderdelen die alleen in Netto Classic bestaan. Oude links sturen door.
 MOVED = ("live-rounds", "race/online", "leaderboard", "submit-question", "photo-credits", "openaec")
 
 
-def bank_numbers(name: str) -> list[int]:
-    source = (ROOT / f"site/bank/{name}.js").read_text(encoding="utf-8")
-    return sorted({int(n) for n in re.findall(r'(?:^|[{,\s])"?id"?\s*:\s*(\d+)', source)})
-
-
 def site_routes() -> dict[str, str]:
     items = dict(SITE_ROUTES)
-    for name, route, mode in (("library", "puzzles", ""), ("connection", "connections", "&mode=connection"), ("chain", "connections/chains", "&mode=chain")):
-        for number in bank_numbers(name):
-            items[f"{route}/{number}"] = f"p={number}{mode}"
-    day, last = date(2026, 12, 11), date.today() + timedelta(days=366)
+    day, last = date(2026, 12, 27), date.today() + timedelta(days=366)
     while day <= last:
         items[f"daily/{day.strftime('%y-%m-%d')}"] = f"daily={day.isoformat()}"
         day += timedelta(days=1)
@@ -106,14 +97,13 @@ def classic_routes(data: dict) -> dict[str, str]:
     return {"classic": "classic.html", **{f"classic/{route}": filename for route, filename in items.items()}}
 
 
-def moved_page(route: str) -> str:
-    base = "../" * (route.count("/") + 1)
-    target = f"{base}classic/{route}/"
+def moved_page(route: str, target: str) -> str:
+    target = "../" * (route.count("/") + 1) + target
     return (
-        f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<title>Netto Classic</title>\n'
+        f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<title>Netto</title>\n'
         f'<meta name="robots" content="noindex, follow">\n'
         f'<script>location.replace({json.dumps(target)} + location.search + location.hash)</script>\n'
-        f'</head>\n<body><a href="{target}">Netto Classic</a></body>\n</html>\n'
+        f'</head>\n<body><a href="{target}">Netto</a></body>\n</html>\n'
     )
 
 
@@ -153,7 +143,12 @@ def main() -> None:
     for route, setting in own.items():
         write(site / route / "index.html", make_entry(originals["index.html"], route, setting=setting))
     for route in MOVED:
-        write(site / route / "index.html", moved_page(route))
+        write(site / route / "index.html", moved_page(route, f"classic/{route}/"))
+    # Netto is sinds december 2026 alleen de Daily: oude links naar andere spelvormen openen de startpagina.
+    gone = [name.removeprefix("classic/") for name in entries if name.startswith(GONE)]
+    gone = [route for route in gone if route not in MOVED]
+    for route in gone:
+        write(site / route / "index.html", moved_page(route, ""))
     for route, filename in entries.items():
         write(site / route / "index.html", make_entry(originals[filename], route, filename))
     # De startpagina krijgt dezelfde gegenereerde kop als de andere routes.
@@ -165,7 +160,7 @@ def main() -> None:
     write(site / "robots.txt", seo.robots())
     if (site / "404.html").is_file():
         write(site / "404.html", seo.not_found_page(read(site / "404.html")))
-    print(f"{len(own) + len(MOVED) + len(entries)} routepagina's, sitemap.xml en robots.txt gemaakt in {site}")
+    print(f"{len(own) + len(MOVED) + len(gone) + len(entries)} routepagina's, sitemap.xml en robots.txt gemaakt in {site}")
 
 
 if __name__ == "__main__":

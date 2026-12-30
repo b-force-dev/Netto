@@ -50,7 +50,7 @@ export function results(mode) {
   const start = 'result.' + mode + '.';
   return keys().filter(k => k.startsWith(start)).map(k => ({
     ...read(k), key: k.slice(start.length),
-  })).filter(r => Number.isFinite(r.when) && (mode === 'race' || Number.isFinite(r.score)))
+  })).filter(r => Number.isFinite(r.when) && Number.isFinite(r.score))
     .sort((a, b) => b.when - a.when);
 }
 export const dailyDays = () => results('daily').filter(r => isDate(r.key) && r.key === dateKey(new Date(r.when))).map(r => r.key);

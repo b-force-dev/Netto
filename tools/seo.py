@@ -42,7 +42,7 @@ NOSCRIPT_RE = re.compile(re.escape(NOSCRIPT_BEGIN) + r".*?" + re.escape(NOSCRIPT
 # Routes die in de sitemap komen: de blijvende pagina's, geen losse puzzels of datums.
 # Volgorde = volgorde in de sitemap. Elke route staat ook in PAGES hieronder.
 SITEMAP_ROUTES = (
-    "", "daily", "how-to-play", "puzzles", "connections", "race", "daily-archive", "about",
+    "", "daily", "how-to-play", "daily-archive", "about",
 )
 
 # Zoekwoorden staan in gewone zinnen, niet als lijstje: ze zijn bedoeld voor mensen.
@@ -57,7 +57,7 @@ PAGES: dict[str, dict] = {
         "h1": "Netto: a daily estimation game",
         "body": [
             "Every day Netto gives you three trivia questions that each have a number as their answer. The answers are linked by a simple calculation, such as 8 × 11 = 88. Estimate all three, use the connection as a clue and try to stay close to the real answers.",
-            "Play the Daily, catch up on earlier days or race the clock in the Puzzle Race.",
+            "There is one new puzzle every day. Missed one? You can still play earlier days from the calendar.",
         ],
     },
     "daily": {
@@ -93,36 +93,6 @@ PAGES: dict[str, dict] = {
              "For each question the smaller number is divided by the larger one. An exact answer is worth 100, and an answer that is twice too high or too low is worth 50. Your score is the average of the three."),
         ],
     },
-    "puzzles": {
-        "title": ("Estimation puzzles with 3D pictures | Netto",
-                  "Schatpuzzels met 3D-beelden | Netto"),
-        "description": (
-            "Browse Netto's estimation puzzles. Every question comes with a 3D picture that moves along with your guess.",
-            "Blader door de schatpuzzels van Netto. Bij elke vraag hoort een 3D-beeld dat meebeweegt met je gok.",
-        ),
-        "h1": "Estimation puzzles",
-        "body": ["Pick a puzzle. Every question comes with a 3D picture that moves along with your guess."],
-    },
-    "connections": {
-        "title": ("Find the Connection – number chain puzzles | Netto",
-                  "Find the Connection – verbandpuzzels | Netto"),
-        "description": (
-            "Netto's Find the Connection puzzles: put three questions in the right order so that their answers connect through a sum or a product.",
-            "De Find the Connection-puzzels van Netto: zet drie vragen in de juiste volgorde, zodat de antwoorden samenhangen via een som of een product.",
-        ),
-        "h1": "Find the Connection",
-        "body": ["Rearrange three questions until their answers connect through a sum or a product."],
-    },
-    "race": {
-        "title": ("Puzzle Race – solve estimation puzzles against the clock | Netto",
-                  "Puzzelrace – los schatpuzzels op tegen de klok | Netto"),
-        "description": (
-            "Race the clock in Netto's Puzzle Race: solve as many estimation puzzles as you can before the time runs out.",
-            "Race tegen de klok in de Puzzelrace van Netto: los zoveel mogelijk schatpuzzels op voordat de tijd om is.",
-        ),
-        "h1": "Puzzle Race",
-        "body": ["Race the clock. Solve as many puzzles as you can before the time runs out."],
-    },
     "live-rounds": {
         "title": ("Live Rounds – multiplayer estimation game | Netto",
                   "Live Rondes – schatspel voor meerdere spelers | Netto"),
@@ -134,14 +104,14 @@ PAGES: dict[str, dict] = {
         "body": ["The same puzzle, the same clock. Who estimates closest? For 2 to 8 players."],
     },
     "daily-archive": {
-        "title": ("Daily Archive – replay past Netto puzzles",
-                  "Daily-archief – speel eerdere Netto-puzzels opnieuw"),
+        "title": ("Daily Archive – play past Netto puzzles",
+                  "Daily-archief – speel eerdere Netto-puzzels"),
         "description": (
-            "Missed a day? Replay every past Netto Daily puzzle from the archive and try to beat your earlier score.",
-            "Een dag gemist? Speel elke eerdere Netto Daily opnieuw vanuit het archief en probeer je eerdere score te verbeteren.",
+            "Missed a day? Play earlier Netto Daily puzzles from the calendar.",
+            "Een dag gemist? Speel eerdere Netto Dailies via de kalender.",
         ),
         "h1": "Daily Archive",
-        "body": ["Replay every past Daily puzzle."],
+        "body": ["Play the Dailies you missed."],
     },
     "leaderboard": {
         "title": ("Leaderboard – see how you rank | Netto",
@@ -173,7 +143,7 @@ PAGES: dict[str, dict] = {
         "h1": "A game about estimating well",
         "body": [
             "You do not need to know every fact. Netto rewards logic, a feel for proportions and a well-judged guess.",
-            "B-Force writes and checks the questions. Found something that could be sharper? Submit your own question; the best ones make it into the game.",
+            "B-Force writes and checks the questions. Every answer comes with its source.",
         ],
     },
 }
@@ -213,13 +183,11 @@ def meta_for(route: str) -> dict:
         return page
     # Losse puzzels en datums: bruikbaar om te delen, maar dunne herhaling voor een zoekmachine.
     kind, _, key = route.partition("/")
-    parent = {"daily": "daily", "puzzles": "puzzles", "connections": "connections"}.get(kind)
+    parent = {"daily": "daily"}.get(kind)
     if not parent:
         raise KeyError(f"Geen zoekgegevens voor route '{route}'")
     labels = {
         "daily": (f"Netto Daily {key}", f"Netto Daily {key}"),
-        "puzzles": (f"Puzzle {key} | Netto", f"Puzzel {key} | Netto"),
-        "connections": (f"Find the Connection {key} | Netto", f"Find the Connection {key} | Netto"),
     }[kind]
     page = dict(PAGES[parent])
     page["title"] = labels
@@ -330,8 +298,7 @@ def head_block(route: str) -> str:
 
 
 NAV_LINKS = (
-    ("daily", "Today's Daily"), ("how-to-play", "How to play"), ("puzzles", "Puzzles"),
-    ("connections", "Find the Connection"), ("race", "Puzzle Race"),
+    ("daily", "Today's Daily"), ("how-to-play", "How to play"), ("daily-archive", "Earlier Dailies"),
     ("about", "About Netto"),
 )
 

@@ -15,7 +15,6 @@ function unpack(p) {
     })),
   };
 }
-// Alleen de presentatie verschilt. Tekst, oplossingen en bron blijven die van de bibliotheek.
 const sets = {
   2: { palettes:['nebula','sunset','teal'], load:() => import('./mini/culture.js') },
   3: { palettes:['altitude','lagoon','summit'], load:() => import('./mini/journey.js') },
@@ -40,7 +39,6 @@ export const library = bank.map(entry => {
     puzzle.loadModels = set.load;
     puzzle.items.forEach((item,i) => { item.palette = set.palettes[i]; });
   }
-  puzzle.hasWorld = Boolean(set || puzzle.finale);
   return puzzle;
 });
 // Vaste foto van een onderwerp, zonder getal. Gemaakt uit het 3D-beeld zelf.
@@ -53,28 +51,3 @@ export async function loadScenes(puzzle) {
   return (canvas, setColour) => scenes(puzzle, canvas, setColour, models?.default);
 }
 export const byNumber = (list, number) => list.find(p => p.id === Number(number));
-
-// Zowel de bibliotheek als 'Volgende puzzel' gebruikt de gekozen selectie.
-export function selection(list, {filter, q}, played) {
-  const term = (q || '').toLocaleLowerCase().trim().replace(/^#/, '');
-  const number = /^\d+$/.test(term) ? Number(term) : null;
-  return list.filter(p => {
-    if (filter === 'world' && !p.hasWorld) return false;
-    if (filter === 'unplayed' && played?.has(String(p.id))) return false;
-    if (filter && !['world','unplayed'].includes(filter) && p.level !== filter) return false;
-    if (number !== null) return p.id === number;
-    return !term || p.items.some(it => (it.name + ' ' + it.q).toLocaleLowerCase().includes(term));
-  });
-}
-export const levelName = level => ({
-  easy: t('Makkelijk', 'Easy'),
-  intermediate: t('Gemiddeld', 'Medium'),
-  hard: t('Moeilijk', 'Hard'),
-  'extremely-hard': t('Extreem', 'Extreme'),
-})[level];
-export async function collection(mode) {
-  if (mode === 'connection') return (await import('./bank/connection.js')).default.map(unpack);
-  if (mode === 'chain') return (await import('./bank/chain.js')).default.map(unpack);
-  if (mode === 'race' || mode === 'live') return (await import('./bank/race.js')).default.map(unpack);
-  return library;
-}

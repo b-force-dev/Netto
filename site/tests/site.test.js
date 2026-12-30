@@ -3,54 +3,37 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { dailyId, shiftDay, isDate, streak, target, fits, limit, score, squares, racePoint, heat, secondsToMidnight } from '../rules.js';
-import { course, startMatch, addEntry, advance, themes } from '../course.js';
+import { dailyId, firstDay, shiftDay, isDate, streak, target, fits, limit, score, squares, heat, secondsToMidnight } from '../rules.js';
 import { PUZZLES } from '../puzzles.js';
 import { frameDogs } from '../framing.js';
 import library from '../bank/library.js';
-import connection from '../bank/connection.js';
-import race from '../bank/race.js';
-import chain from '../bank/chain.js';
 
-const all = [library.map(p => p.items ? p : PUZZLES.find(w => w.id === p.id)), connection, chain, race];
-test('Alle lokale reeksen volgen de nummers, vragen en antwoorden van de bron', () => {
+const puzzles = library.map(p => p.items ? p : PUZZLES.find(w => w.id === p.id));
+test('De puzzels volgen de nummers, vragen en antwoorden van de bron', () => {
   const context = { window:{} };
-  const names = ['frontend_puzzles','puzzels_definitief','breinkrakers','race_pool'];
-  for (const name of names) {
-    const file = new URL('../../data/netto_' + name + '.js', import.meta.url);
-    runInNewContext(readFileSync(file, 'utf8'), context);
+  for (const name of ['frontend_puzzles','puzzels_definitief']) {
+    runInNewContext(readFileSync(new URL('../../data/netto_' + name + '.js', import.meta.url), 'utf8'), context);
   }
-  const { NETTO_REBUILT_PUZZLES:p, NETTO_BREINKRAKERS, NETTO_RACE_POOL } = context.window;
-  const originals = [p.library,p.connection,NETTO_BREINKRAKERS,NETTO_RACE_POOL];
-  all.forEach((list,k) => {
-    const source = originals[k];
-    assert.equal(list.length,source.length);
-    assert.equal(new Set(list.map(p => p.id)).size,list.length);
-    for (const puzzle of list) {
-      const row = source.find(p => p.number === puzzle.id);
-      assert.ok(row);
-      assert.equal(puzzle.op,row.op1 ?? row.operator);
-      assert.equal(puzzle.op2,row.op2);
-      puzzle.items.forEach((item,i) => {
-        const q = 'q'+(i+1), field = row[q];
-        assert.equal(item.truth,field ? field.answer : row[q+'_answer']);
-        assert.ok(item.q);
-        if (!puzzle.finale) {
-          const label = row[q+'_label'];
-          const nl = field?.label || row[q+'_label_nl'] || p.connection_review[label]?.original || label;
-          assert.equal(item.q[0],nl);
-          assert.ok(item.q[1]);
-          if (k < 2) assert.equal(item.q[1],label);
-        }
-        if (item.src) assert.match(item.src,/^https?:\/\//);
-      });
-    }
-  });
+  const source = context.window.NETTO_REBUILT_PUZZLES.library;
+  assert.equal(puzzles.length,source.length);
+  assert.equal(new Set(puzzles.map(p => p.id)).size,puzzles.length);
+  for (const puzzle of puzzles) {
+    const row = source.find(p => p.number === puzzle.id);
+    assert.ok(row);
+    assert.equal(puzzle.op,row.op1 ?? row.operator);
+    puzzle.items.forEach((item,i) => {
+      const q = 'q'+(i+1), field = row[q], label = row[q+'_label'];
+      assert.equal(item.truth,field ? field.answer : row[q+'_answer']);
+      assert.ok(item.q);
+      if (!puzzle.finale) assert.deepEqual([...item.q],[field?.label || row[q+'_label_nl'] || label,label]);
+      if (item.src) assert.match(item.src,/^https?:\/\//);
+    });
+  }
   assert.deepEqual(PUZZLES.map(p=>p.id).sort((a,b)=>a-b), [1,5,13]);
 });
 
 test('Elk antwoord past in het bord en kan uit de andere antwoorden worden berekend', () => {
-  for (const puzzle of all.flat()) {
+  for (const puzzle of puzzles) {
     const answers = puzzle.items.map(it => it.truth);
     assert.ok(answers.every(n => Number.isInteger(n) && n > 0 && n <= limit(puzzle)));
     assert.ok(fits(puzzle,answers));
@@ -64,35 +47,31 @@ test('Elk antwoord past in het bord en kan uit de andere antwoorden worden berek
   }
 });
 
-test('Volgorde, inverse verbanden en kettingen worden exact beoordeeld', () => {
+test('De som wordt exact beoordeeld', () => {
   assert.equal(fits({op:'÷'},[30,10,3]),true);
   assert.equal(fits({op:'×'},[3,10,30]),true);
-  assert.equal(fits({op:'×'},[10,3,30]),true);
   assert.equal(fits({op:'×'},[30,10,3]),false);
-  assert.equal(fits({op:''},[30,10,3]),false);
   assert.equal(fits({op:'÷'},[5,2,2]),false);
-  assert.equal(fits({op:'+',op2:'×'},[2,2,5,20]),true);
-  assert.equal(fits({op:'+',op2:'×'},[2,2,5,12]),false);
   assert.equal(target({op:'−'},[44,0,20],1),24);
 });
 
-test('Bestaande score, kleurgrenzen en speling voor de race', () => {
+test('Score en kleurgrenzen', () => {
   assert.equal(score([50,28,22],[44,24,20]),88);
   assert.equal(score([1000,1,1001],[1001,1,1002]),99);
   assert.equal(heat(4,5),1);
   assert.equal(heat(5,4),1);
   assert.equal(heat(2,5),0);
   assert.equal(squares([40,24,16],[44,24,20]),'🟨🟩🟨');
-  assert.equal(racePoint([5,5,10],[4,4,8],1.25),true);
-  assert.equal(racePoint([5,5,10],[4,4,8],1),false);
 });
 
 test('De Daily roteert zonder herhaling en de kalender verwerkt maand- en jaargrenzen', () => {
   for (const start of ['2024-02-25','2026-03-20','2026-10-23','2026-12-27']) {
     const ids = library.map((_,i)=>dailyId(shiftDay(start,i))).sort((a,b)=>a-b);
     assert.deepEqual(ids,library.map(p=>p.id));
-    assert.equal(dailyId(start),dailyId(shiftDay(start,18)));
+    assert.equal(dailyId(start),dailyId(shiftDay(start,library.length)));
   }
+  // Al gespeelde dagen mogen niet veranderen als er puzzels bij komen.
+  assert.deepEqual([0,1,2,3,4,5].map(i => dailyId(shiftDay(firstDay,i))),[1,5,13,2,6,14]);
   assert.equal(isDate('2026-02-29'),false);
   assert.equal(isDate('2024-02-29'),true);
   assert.equal(isDate('2026-12-00'),false);
@@ -135,37 +114,5 @@ test('Het beeldkader houdt de honden in beeld als de laatste niet de buitenste i
         assert.ok(Math.abs(dy * cos - dz * sin) < depth * ty);
       }
     }
-  }
-});
-
-test('Thema’s leveren speelbare rondes zonder herhaling', () => {
-  for (const [theme,arts] of Object.entries(themes)) {
-    const queue = course(race,theme);
-    assert.ok(queue.length>0);
-    assert.equal(queue.length,new Set(queue).size);
-    for (const id of queue) {
-      const p = race.find(p=>p.id===id);
-      assert.ok(!arts.length || p.items.some(it=>arts.includes(it.art)));
-    }
-  }
-});
-
-test('Een ronde telt één keer. Een race behoudt zijn eindtijd en een live-ronde krijgt een nieuwe', () => {
-  for (const type of ['solo','duel','live']) {
-    const state = startMatch(race,{type,duration:30,tolerance:1,theme:'all',rounds:2},100);
-    const [first,second] = state.queue.map(id => race.find(p=>p.id===id));
-    const exact = puzzle => ({guesses:puzzle.items.map(it=>it.truth),score:100});
-    assert.equal(advance(state),false);
-    assert.equal(addEntry(state,second,exact(second)),false);
-    assert.equal(addEntry(state,first,exact(first)),true);
-    assert.equal(addEntry(state,first,exact(first)),false);
-    assert.equal(state.points,type==='live'?100:1);
-    assert.equal(advance(state,5000),true);
-    assert.equal(state.until,type==='live'?35000:30100);
-    assert.equal(addEntry(state,second,exact(second),true),true);
-    assert.equal(state.points,type==='live'?100:1);
-    assert.equal(state.run,0);
-    assert.equal(state.streak,1);
-    if(type==='live') assert.equal(advance(state),false);
   }
 });

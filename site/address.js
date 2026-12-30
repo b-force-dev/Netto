@@ -2,8 +2,8 @@
 const fixed = document.querySelector('meta[name=netto-route]')?.content || '';
 const asked = new URLSearchParams(location.search);
 // Snelkoppelingen en links van vóór december 2026 gebruikten ?screen=.
-const screens = { daily:'daily=', archive:'page=calendar', puzzles:'page=library', connection:'page=connection', brain:'page=chain', race:'page=race', how:'page=how', about:'page=about' };
-export const params = new URLSearchParams(['page', 'p', 'daily'].some(key => asked.has(key)) ? '' : screens[asked.get('screen')] || fixed);
+const screens = { daily:'daily=', archive:'page=calendar', how:'page=how', about:'page=about' };
+export const params = new URLSearchParams(['page', 'daily'].some(key => asked.has(key)) ? '' : screens[asked.get('screen')] || fixed);
 for (const [key, value] of asked) if (key !== 'screen') params.set(key, value);
 // Alles van deze site staat naast dit bestand, ook als de pagina zelf een map hoger staat.
 export const asset = path => new URL(path, import.meta.url).href;
