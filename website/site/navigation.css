@@ -2,50 +2,47 @@
 .nav-keys { display:flex; flex:none; gap:7px; align-items:center; margin-right:6px }
 .nav-keys .nav-key, #sidebar .nav-key {
   padding:0; display:grid; place-items:center; width:42px; height:42px; flex:none; border-radius:12px;
-  color:inherit; background:#ffffff0b; border:1px solid #ffffff24; text-decoration:none;
-  transition:background .15s, border-color .15s;
+  color:inherit; background:var(--tile); text-decoration:none; transition:background .15s;
 }
 .nav-key .icon { width:21px; height:21px }
 #nav-back .icon { width:24px; height:24px; stroke-width:2.4 }
 .playing header { gap:8px; padding-right:28px }
 .playing .nav-keys { margin-right:4px }
-.playing .nav-key { width:39px; height:39px; border-radius:11px; background:var(--key); border-color:transparent }
+.playing .nav-key { width:39px; height:39px; border-radius:11px; background:var(--key) }
 .playing #brand { letter-spacing:-.04em }
 html:has(#sidebar[open]) { overflow:hidden }
 #sidebar {
-  --fg:white; --hot:var(--yellow);
+  --fg:#fff; --hot:#fff;
   position:fixed; z-index:8; inset:0 auto 0 0; overflow:auto; overscroll-behavior:contain;
   margin:0; height:100dvh; width:306px; max-width:calc(100vw - 44px); max-height:none;
   padding:0 15px max(16px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));
-  border:0; border-right:1px solid #94a5f12c; border-radius:0; box-shadow:16px 0 64px #01051942;
-  color:#f8faff; background:#101839; text-align:left; scrollbar-width:thin; scrollbar-color:#43527d transparent;
+  border:0; border-radius:0; box-shadow:16px 0 64px #021a3f55;
+  color:#fff; background:#0f3d7e; text-align:left; scrollbar-width:thin; scrollbar-color:#ffffff40 transparent;
 }
 #sidebar[open] { animation:drawer-in .19s cubic-bezier(.15,.8,.25,1) }
-#sidebar::backdrop { background:#04071c9c; animation:veil-in .19s ease-out }
+#sidebar::backdrop { background:#04204a9c; animation:veil-in .19s ease-out }
 @keyframes drawer-in { from { transform:translateX(-100%) } }
 @keyframes veil-in { from { opacity:0 } }
 #sidebar .drawer-head {
   position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between;
-  padding:calc(14px + env(safe-area-inset-top)) 3px 13px 10px; background:#101839;
-  border-bottom:1px solid #ffffff14;
+  padding:calc(14px + env(safe-area-inset-top)) 3px 13px 10px; background:#0f3d7e;
 }
-#sidebar .drawer-head a { font:400 27px/1 var(--head); color:var(--yellow); letter-spacing:-.055em; text-decoration:none }
+#sidebar .drawer-head a { font:400 27px/1 var(--head); color:inherit; letter-spacing:-.055em; text-decoration:none }
 #sidebar nav { display:grid; gap:2px; padding-top:11px }
 #sidebar h2 {
-  margin:14px 0 3px; padding:0 13px; font:700 12px/1.6 var(--text);
-  color:#97a9d8; letter-spacing:.12em; text-transform:uppercase;
+  margin:14px 0 3px; padding:0 13px; font:700 14px/1.6 var(--text);
+  color:var(--light);
 }
 #sidebar nav a {
   display:flex; gap:13px; align-items:center; width:100%; min-height:44px; padding:5px 13px;
   border-radius:11px; text-decoration:none; color:inherit; font-size:16px; font-weight:600; scroll-margin-top:88px;
 }
-#sidebar nav .icon { width:20px; height:20px; color:#b6c8f0 }
-#sidebar nav a[aria-current] { background:#293360; color:var(--yellow) }
-#sidebar nav a[aria-current] .icon { color:inherit }
+#sidebar nav .icon { width:20px; height:20px }
+#sidebar nav a[aria-current] { background:var(--tile-on) }
 #sidebar small { margin-left:auto; color:#bdcbee; padding:2px 6px; border-radius:5px; background:#ffffff10; font-size:12px }
 @media(hover:hover) {
   .nav-keys .nav-key:hover, #sidebar .nav-key:hover, #sidebar nav a:not([aria-current]):hover {
-    background:#ffffff1a; border-color:#ffffff30;
+    background:var(--tile-on);
   }
 }
 @media(min-width:860px) and (min-height:720px) {
