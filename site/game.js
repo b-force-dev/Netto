@@ -1,9 +1,10 @@
 import { $, href, icon, names, dateText, esc, copy, navigation, params, nextDaily } from './ui.js';
 import { t, fmt, tr } from './taal.js';
-import { fits, target, score, limit, valid, squares, dateKey } from './rules.js';
+import { fits, target, score, limit, valid, squares, near, dateKey, shiftDay, firstDay } from './rules.js';
 import { read, record, write, settings, dailyStreak } from './store.js';
 import { worldColours } from './puzzles.js';
 import { loadScenes, picture } from './catalog.js';
+import { compare, beaten } from './others.js';
 
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>';
 const minus = plus.replace('M12 4v16', '');
@@ -92,6 +93,43 @@ function difference(guess, truth) {
   return fmt(Math.abs(delta)) + (delta < 0 ? t(' te laag', ' too low') : t(' te hoog', ' too high'));
 }
 
+// Het midden is het echte antwoord, links is te laag en rechts te hoog. Meer dan twee keer ernaast is een volle helft.
+function gauge(guess, truth) {
+  const off = (guess < truth ? -1 : guess > truth ? 1 : 0) * Math.min(50, Math.max(7, 100 * (1 - near(guess, truth))));
+  return `<i class="gauge" aria-hidden="true" style="--from:${Math.min(0, off)}%;--size:${Math.abs(off)}%"></i>`;
+}
+
+// ?vs=89.2027-01-02: de score van een vriend, en de dag waarbij die hoort.
+function challenge(day) {
+  const [, points, on = day] = /^(\d{1,3})(?:\.(\d{4}-\d{2}-\d{2}))?$/.exec(params.get('vs')) || [];
+  return points >= 1 && points <= 100 && on === day ? Number(points) : null;
+}
+
+// Mag alles tonen, behalve de antwoorden. Zonder deelmenu gaat de tekst naar het klembord.
+async function share(button, text) {
+  window.nettoTrack?.('share', { mode:'daily' });
+  if (!navigator.share) return copy(button, text);
+  try { await navigator.share({ text }); }
+  catch (error) { if (!['AbortError', 'InvalidStateError'].includes(error.name)) copy(button, text); }
+}
+
+// De andere spelers staan op plekken die anders leeg zijn. Zo verschuift er niets als hun uitslag later binnenkomt.
+function showOthers(data, mine) {
+  const better = beaten(data), { bands, middle } = data;
+  const line = better ? t(`Beter dan ${better}% van de spelers`, `Better than ${better}% of players`)
+    : Number.isFinite(data.average) ? t(`Gemiddelde score: ${data.average}`, `Average score: ${data.average}`) : '';
+  const most = Array.isArray(bands) && bands.length === 10 ? Math.max(...bands) : 0;
+  const me = Math.min(9, Math.floor(mine / 10));
+  if (line || most) $('#say').insertAdjacentHTML('beforeend', `<span id="others"><span class="spread" aria-hidden="true">${most > 0
+    ? bands.map((n, i) => `<i ${i === me ? 'class="me"' : ''} style="height:${100 * n / most}%"></i>`).join('') : ''}</span>${line}</span>`);
+  document.querySelectorAll('.tile').forEach((tile, i) => {
+    if (!(middle?.[i] > 0)) return;
+    const text = t('Anderen: ', 'Others: ') + fmt(middle[i]);
+    tile.insertAdjacentHTML('beforeend', `<span class="middle">${text}</span>`);
+    tile.setAttribute('aria-label', tile.getAttribute('aria-label') + ' · ' + text);
+  });
+}
+
 function countUp(el, goal) {
   const start = performance.now();
   const step = now => {
@@ -105,7 +143,7 @@ function countUp(el, goal) {
 function showDailyProgress() {
   const days = dailyStreak().current;
   const streak = t(days === 1 ? '1 dag op rij' : days + ' dagen op rij', days + '-day streak');
-  $('#say').insertAdjacentHTML('beforeend', `<span class="result-streak">${icon('flame')}${streak}</span>`);
+  if (days) $('#say').insertAdjacentHTML('beforeend', `<span class="result-streak">${icon('flame')}${streak}</span>`);
   $('#foot').insertAdjacentHTML('beforebegin', `<p id="daily-next">
     ${icon('clock')}${t('Volgende Daily over', 'Next Daily in')} <span role="timer" id="countdown"></span>
   </p>`);
@@ -259,7 +297,7 @@ export async function play(key, puzzle) {
   }
   function next() {
     if (performance.now() - when < 330) return;
-    if (phase === 'done') location.assign(href('calendar', { month:key.slice(0,7) }));
+    if (phase === 'done') location.assign(onward());
     else if (phase === 'reveal') {
       scene?.skip(current);
       finish();
@@ -279,6 +317,11 @@ export async function play(key, puzzle) {
     track('finish');
     reveal(result, false);
   }
+  // Eerst de Daily van een dag eerder, als die nog open staat. Anders de kalender.
+  const before = shiftDay(key, -1);
+  const open = before >= firstDay && !read('result.daily.' + before);
+  const onward = () => open ? gameLink(before, { from }) : href('calendar', { month:key.slice(0,7) });
+
   function reveal(result, instant) {
     updatePhase('reveal');
     document.activeElement?.blur();
@@ -290,7 +333,7 @@ export async function play(key, puzzle) {
       c.querySelector('.lab span').textContent = tr('you: #', fmt(values[i]));
     });
     current = {
-      result, items, op:puzzle.op, guesses:values.slice(), truth, say, done:finish,
+      result, others:compare(key, result), items, op:puzzle.op, guesses:values.slice(), truth, say, done:finish,
       on(i) { highlight(i); say(items[i].name); if (!scene) look(); },
       set: (i, n) => fix(i, n, n === truth[i]),
       land(i) {
@@ -327,8 +370,8 @@ export async function play(key, puzzle) {
     const all = i < 0 || Boolean(scene?.together) && tiles[i].getAttribute('aria-pressed') === 'true';
     highlight(Math.max(0, i));
     tiles.forEach((tile, k) => {
-      // Op een telefoon past één uitleg tegelijk, dus daar is altijd te zien bij welk getal die hoort.
-      tile.classList.toggle('on', k === at && (!all || !matchMedia('(min-width:860px)').matches));
+      // Op een telefoon of lage laptop past één uitleg tegelijk, dus daar is altijd te zien bij welk getal die hoort.
+      tile.classList.toggle('on', k === at && (!all || !matchMedia('(min-width:860px) and (min-height:880px)').matches));
       tile.setAttribute('aria-pressed', k === i && !all);
     });
     if (!scene) look();
@@ -349,12 +392,13 @@ export async function play(key, puzzle) {
     clearTimeout(auto);
     updatePhase('done');
     setColour(body.dataset.world);
-    const { result, guesses } = current;
+    const { result, guesses } = current, friend = challenge(key);
     const praise = result.score === 100 ? t('Perfect', 'Perfect') : result.score >= 90 ? t('Bijna perfect', 'Nearly perfect')
       : result.score >= 80 ? t('Heel dichtbij', 'Very close') : result.score >= 60 ? t('Goed geschat', 'Good guess')
         : result.score >= 40 ? t('Niet gek', 'Not bad') : t('Dat was een lastige', 'That was a tough one');
     const summary = tr('# out of 100', result.score);
-    $('#say').innerHTML = `<b aria-label="${summary}"><i>${result.score}</i><small> / 100</small></b><span>${praise}</span>`;
+    $('#say').innerHTML = `<b aria-label="${summary}"><i>${result.score}</i>${result.score < 100 ? '<small> / 100</small>' : ''}</b>
+      <span class="praise">${friend ? t(`Jij ${result.score}, je vriend ${friend}`, `You ${result.score}, your friend ${friend}`) : praise}</span>`;
     if (current.fresh) countUp($('#say i'), result.score);
     body.classList.toggle('fresh', Boolean(current.fresh));
     showDailyProgress();
@@ -363,12 +407,8 @@ export async function play(key, puzzle) {
       tile.insertAdjacentHTML('afterbegin', `<b class="answer-name">${esc(items[i].name)}</b>`);
       tile.querySelector('.lab').textContent = tr('you: #', guesses[i] ? fmt(guesses[i]) : '–');
       const error = guesses[i] ? difference(guesses[i], truth[i]) : '';
-      if (error) {
-        const detail = document.createElement('span');
-        detail.className = 'difference' + (guesses[i] === truth[i] ? ' exact' : '');
-        detail.textContent = error;
-        tile.append(detail);
-      }
+      if (error) tile.querySelector('.lab').insertAdjacentHTML('beforebegin', gauge(guesses[i], truth[i])
+        + `<strong class="difference${guesses[i] === truth[i] ? ' exact' : ''}">${error}</strong>`);
       tile.tabIndex = 0;
       tile.setAttribute('role','button');
       tile.setAttribute('aria-label', [items[i].q, fmt(truth[i]), tr('you: #', fmt(guesses[i])), error].filter(Boolean).join(' · '));
@@ -376,13 +416,16 @@ export async function play(key, puzzle) {
     document.querySelectorAll('#ask button').forEach(button => { button.hidden = true; });
     const cp = $('#copy');
     cp.hidden = false;
-    cp.innerHTML = icon('copy') + '<span>' + tr('Copy result') + '</span>';
-    cp.setAttribute('aria-label', tr('Copy result'));
+    cp.textContent = t('Daag een vriend uit', 'Challenge a friend');
     // Wie de uitslag van een ander ziet, moet meteen weten wat het is en waar het staat.
-    cp.onclick = () => copy(cp, [`Netto · ${label} · ${summary}`, squares(guesses, truth),
-      t('Schat drie getallen die samen één som vormen.', 'Guess three numbers that make one sum.'), new URL('./', document.baseURI)].join('\n'));
+    const site = new URL('./', document.baseURI);
+    const link = site + (result.score ? `?vs=${result.score}.${key}` : `?daily=${key}`);
+    cp.onclick = () => share(cp, [`Netto · ${label} · ${summary}`, squares(guesses, truth),
+      t('Schat drie getallen die samen één som vormen.', 'Guess three numbers that make one sum.'), link].join('\n'));
     facts(-1);
-    go(t('Mijn Daily’s', 'My Dailies'));
+    go(!open ? t('Mijn Daily’s', 'My Dailies') : key === dateKey() ? t('Speel die van gisteren', 'Play yesterday’s')
+      : t('Speel ', 'Play ') + dateText(before, { day:'numeric', month:'short' }), true, 'soft');
+    current.others.then(data => { if (data) showOthers(data, result.score); });
   }
 
   let lastClick = -10000;
