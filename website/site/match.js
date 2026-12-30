@@ -4,7 +4,6 @@ import { collection, byNumber } from './catalog.js';
 import { read, write, record, results } from './store.js';
 import { play } from './game.js';
 import { startMatch, addEntry, advance, demoRank, samplePlayers } from './course.js';
-import { badge } from './badges.js';
 
 const live = params.get('page') === 'live';
 const type = live ? 'live' : params.get('type') === 'duel' ? 'duel' : 'solo';
@@ -19,9 +18,8 @@ const themes = {
   all:t('Alles door elkaar','Mixed topics'), nature:t('Natuur','Nature'), science:t('Wetenschap en techniek','Science and technology'),
   culture:t('Cultuur en geschiedenis','Arts and history'), sport:t('Sport en spellen','Sports and games'),
 };
-const levelNames = [t('Precies goed','Exact'),t('Kleine marge','Close'),t('Ruimer','Roomy'),t('Dubbele','Double'),t('Driedubbele','Triple')];
 const tolerances = [1,1.25,1.5,2,3];
-const factor = n => n.toLocaleString(LOCALE,{minimumFractionDigits:2})+'×';
+const factor = n => n === 1 ? t('Precies','Exact') : n.toLocaleString(LOCALE)+'×';
 const saved = read(matchKey);
 const seconds = s => Math.max(0, Math.ceil((s.until - Date.now()) / 1000));
 let pool;
@@ -30,46 +28,53 @@ const summary = s => live
   ? s.rounds + (s.rounds === 1 ? t(' ronde · ', ' round · ') : t(' rondes · ', ' rounds · ')) + s.duration + t(' sec per ronde',' sec per round')
   : clock(s.duration) + ' · ' + factor(s.tolerance) + ' · ' + themes[s.theme];
 
-function optionsRow(key, choices, selected, suffix='') {
-  return `<div class="select-row">${choices.map(n => `
-    <label><input type="radio" name="${key}" value="${n}" ${n === selected ? 'checked':''}>
-      <span>${n}${suffix}</span></label>`).join('')}</div>`;
+function optionsRow(key, choices, selected, cls='') {
+  return `<div class="select-row ${cls}">${choices.map(([value,label]) => `
+    <label><input type="radio" name="${key}" value="${value}" ${value === selected ? 'checked':''}>
+      <span>${label}</span></label>`).join('')}</div>`;
+}
+const plain = (list, suffix='') => list.map(n => [n,n+suffix]);
+function fields(opted) {
+  if (live) return `
+    <fieldset><legend>${t('Tijd per ronde','Time per round')}</legend>${optionsRow('duration',plain([15,30,60,90],' s'),opted.duration)}</fieldset>
+    <fieldset><legend>${t('Aantal rondes','Rounds')}</legend>${optionsRow('rounds',plain([1,3,5,10]),opted.rounds)}</fieldset>
+    <fieldset><legend>${t('Voorbeeldspelers','Sample players')}</legend>${optionsRow('rivals',plain([1,2,3]),opted.rivals)}</fieldset>`;
+  return `
+    <fieldset><legend>${t('Speeltijd','Duration')}</legend>
+      ${optionsRow('duration',[1,3,5,10].map(n => [n,`<b>${n}</b> min`]),opted.duration/60,'minutes')}</fieldset>
+    <fieldset aria-describedby="margin-label"><legend>${t('Speling','Tolerance')}</legend>
+      ${optionsRow('margin',tolerances.map((n,i) => [i,i ? n.toLocaleString(LOCALE)+'×' : 'Exact']),Math.max(0,tolerances.indexOf(opted.tolerance)))}
+      <small id="margin-label" aria-live="polite"></small></fieldset>
+    <label>${t('Thema','Theme')}<select name="theme">${Object.entries(themes).map(([v,label]) =>
+      `<option value="${v}" ${v===opted.theme?'selected':''}>${label}</option>`).join('')}</select></label>`;
 }
 function setup(el) {
   const preferred = read('options.'+type,{});
   const opted = { ...sample, duration:live ? 60 : 180, tolerance:1.25, ...preferred };
   const draft = saved && !saved.finished;
-  const header = demo ? demoLabel : '';
-  el.innerHTML = title(names[page], header) +
-    `${draft ? `<div class="resume">${action(route({run:saved.id}), seconds(saved) || live ? t('Speel verder','Resume') : t('Naar de uitslag','View result'),'arrow','quiet')}</div>` : ''}
+  // Een race waarvan de klok nog loopt gaat voor een nieuwe.
+  const running = draft && (live || seconds(saved) > 0);
+  const resume = draft ? `<a class="${demo ? 'action quiet' : running ? 'play' : 'subtle'}" href="${route({run:saved.id})}">
+    ${running ? icon('play') + t('Speel verder','Resume') : t('Naar de uitslag','View result') + icon('next')}</a>` : '';
+  if (demo) el.innerHTML = title(names[page], demoLabel) + `
+    ${draft ? `<div class="resume">${resume}</div>` : ''}
     <div class="split match-layout">
-      <form class="panel form setup-form">
-        ${demo ? `<h2>${t('Maak een kamer','Create a room')}</h2>` : ''}
-        <fieldset><legend>${live ? t('Tijd per ronde','Time per round') : t('Speeltijd','Duration')}</legend>
-          ${live ? optionsRow('duration',[15,30,60,90],opted.duration,' s') : optionsRow('duration',[1,3,5,10],opted.duration/60,' min')}
-        </fieldset>
-        ${live ? `
-          <fieldset><legend>${t('Aantal rondes','Rounds')}</legend>${optionsRow('rounds',[1,3,5,10],opted.rounds)}</fieldset>
-          <fieldset><legend>${t('Voorbeeldspelers','Sample players')}</legend>${optionsRow('rivals',[1,2,3],opted.rivals)}</fieldset>
-        ` : `
-          <label class="tolerance">${t('Speling','Tolerance')}<output id="factor"></output>
-            <input name="margin" type="range" min="0" max="4" step="1" value="${Math.max(0,tolerances.indexOf(opted.tolerance))}">
-            <small id="margin-label"></small>
-          </label>
-          <label class="theme">${t('Thema','Theme')}<select name="theme">${Object.entries(themes).map(([v,label]) =>
-            `<option value="${v}" ${v===opted.theme?'selected':''}>${label}</option>`).join('')}</select></label>
-        `}
-        <button class="action primary">${demo ? t('Naar wachtkamer','Go to lobby') : t('Start race','Start race')}${icon(demo ? 'arrow' : 'play')}</button>
-      </form>
-      ${demo ? demoPanel() : `<section class="panel match-help">
-        ${badge('race')}
-        <h2>${t('Versla de klok','Beat the clock')}</h2>
-        <p>${t('Je krijgt een punt voor elke kloppende som binnen je gekozen speling. Na de onthulling ga je automatisch door.',
-              'Score a point for each equation within your chosen tolerance. The next puzzle starts automatically after the reveal.')}</p>
-        <div id="best"></div>
-        <a class="subtle" href="${href('stats',{mode:'race'})}">${icon('stats')}${t('Mijn races','My races')}${icon('next')}</a>
-      </section>`}
+      <form class="panel form setup-form"><h2>${t('Maak een kamer','Create a room')}</h2>${fields(opted)}
+        <button class="action primary">${t('Naar wachtkamer','Go to lobby')}${icon('arrow')}</button></form>
+      ${demoPanel()}
     </div>`;
+  else el.innerHTML = `
+    <form class="stage setup-form">
+      <div class="lead"><h1>${names.race}</h1>
+        <p>${t('Een punt voor elke som die klopt.','One point for every equation that fits.')}</p></div>
+      <div class="panel form">${fields(opted)}</div>
+      <div class="go">
+        ${running ? resume : ''}
+        <button class="${running ? 'action quiet' : 'play'}">${running ? '' : icon('play')}${running ? t('Nieuwe race','New race') : t('Start race','Start race')}</button>
+        ${running ? '' : resume}
+        <a class="subtle" id="best" href="${href('stats',{mode:'race'})}"></a>
+      </div>
+    </form>`;
   const form = $('.setup-form');
   function options() {
     const data = Object.fromEntries(new FormData(form));
@@ -81,14 +86,12 @@ function setup(el) {
   function refresh() {
     if (live) return;
     const s = options(), i = tolerances.indexOf(s.tolerance);
-    $('#factor').textContent = factor(s.tolerance);
     $('#margin-label').textContent = i === 0 ? t('Alle drie precies goed.','All three exactly right.') :
-      t('Gemiddeld mag je er een factor ','Average error factor up to ') + factor(s.tolerance) + t(' naast zitten.','.');
-    form.elements.margin.setAttribute('aria-valuetext',levelNames[i]+' · '+factor(s.tolerance));
+      t('Je mag er gemiddeld ','Average error up to ') + factor(s.tolerance) + t(' naast zitten.','.');
     if (demo) return;
-    const scores = results('race').filter(r => r.theme === s.theme && r.duration === s.duration && r.tolerance === s.tolerance);
-    $('#best').innerHTML = icon('trophy') + t('Persoonlijk record','Personal best') +
-      `<b>${scores.length ? Math.max(...scores.map(r=>r.points)) : '–'}</b>`;
+    const races = results('race'), scores = races.filter(r => r.theme === s.theme && r.duration === s.duration && r.tolerance === s.tolerance);
+    $('#best').hidden = !races.length;
+    $('#best').innerHTML = `${t('Persoonlijk record','Personal best')} <b>${scores.length ? Math.max(...scores.map(r=>r.points)) : '–'}</b>${icon('next')}`;
   }
   form.oninput = refresh;
   refresh();
@@ -113,7 +116,7 @@ function setup(el) {
 }
 function demoPanel() {
   return `<section class="panel demo-room">
-    ${demoLabel}<p>${t('Je speelt met voorbeeldspelers op dit apparaat. Er is geen online verbinding.', 'This demo uses sample players on your device. It does not connect to other players.')}</p>
+    <p>${t('Je speelt met voorbeeldspelers op dit apparaat. Er is geen online verbinding.', 'This demo uses sample players on your device. It does not connect to other players.')}</p>
     <h2>${t('Open voorbeeldkamer','Sample room')}</h2>
     <button id="join-open" class="room-row"><span><b>${sample.code}</b><small>${summary(sample)}</small></span>${icon('arrow')}</button>
     <form id="join" class="form"><label>${t('Kamercode','Room code')}<input name="code" placeholder="${sample.code}" autocomplete="off" maxlength="6" required></label>
@@ -124,7 +127,7 @@ function lobby(s) {
   const el = setupPage(page, names[page], route());
   window.scrollTo(0,0);
   el.innerHTML = title(t('Wachtkamer','Lobby'),demoLabel)+
-    `<div class="split"><section class="panel match-help">${badge(live ? 'live':'race')}
+    `<div class="split"><section class="panel match-help">
        <h2>${names[page]}</h2><p>${summary(s)}</p>
        <strong class="room-code">${s.code}</strong>
        <p>${t('Deze kamer werkt alleen als demo in deze browser.', 'This room works as a demo in this browser only.')}</p>
@@ -244,26 +247,27 @@ function showResult(s) {
   const review = s.entries.map((entry,i) => {
     const p = byNumber(pool,entry.id);
     if (!p) return '';
-    return `<details><summary>${live ? t('Ronde ','Round ')+ (i+1) : t('Puzzel #','Puzzle #')+p.id}
-      <b>${entry.expired ? t('Tijd om','Time’s up') : entry.score+'/100'}</b>
-      <span>${entry.point ? '+' + entry.point : '0'} p</span></summary>
-      ${p.items.map((it,j)=>`<div class="review-q"><p>${it.q}</p>
-        <strong>${fmt(it.truth)}</strong> · ${t('Jij','You')} ${entry.guesses[j] ? fmt(entry.guesses[j]) : '–'}
-        ${it.src ? ` <a href="${it.src}" rel="noopener noreferrer" target="_blank">${t('Bron','Source')}</a>` : ''}</div>`).join('')}
+    const point = entry.point ? '+' + entry.point : '0';
+    return `<details><summary><b>${live ? t('Ronde ','Round ')+ (i+1) : t('Puzzel ','Puzzle ')+p.id}</b>
+      <span>${entry.expired ? t('Tijd om','Time’s up') : entry.score+'/100'}</span>
+      ${live ? '' : `<span class="mark" role="img" aria-label="${point} p" title="${point} p">${entry.point ? icon('check') : '–'}</span>`}</summary>
+      ${p.items.map((it,j)=>`<div class="review-q"><p>${it.q}
+        ${it.src ? ` <a href="${it.src}" rel="noopener noreferrer" target="_blank">${t('Bron','Source')}</a>` : ''}</p>
+        <div><strong>${fmt(it.truth)}</strong><small>${t('Jij','You')} ${entry.guesses[j] ? fmt(entry.guesses[j]) : '–'}</small></div></div>`).join('')}
     </details>`;
   }).join('');
-  el.innerHTML = title(label,demo ? demoLabel : action(href('stats',{mode:'race'}),names.stats,'stats','quiet')) +
-    `<div class="split match-layout">
-      <section class="panel match-help">
-        ${badge(live ? 'live' : 'race')}
-        <h2>${s.points} ${s.points === 1 ? t('punt','point'):t('punten','points')}</h2>
-        <p>${summary(s)}</p>
-        ${rank || `<p>${t('Gespeeld','Played')} · ${s.entries.length} &nbsp; ${t('Beste reeks','Best run')} · ${s.streak}</p>`}
-        ${action(route(),t('Nog een keer','Play again'),'play')}
-        ${demo ? '' : `<button id="share-match" class="subtle">${icon('copy')}${t('Kopieer uitslag','Copy result')}</button>`}
+  el.innerHTML = `<div class="stage outcome">
+      <section class="lead">
+        ${demo ? demoLabel : ''}
+        <p>${label}</p>
+        <h1>${s.points} ${s.points === 1 ? t('punt','point'):t('punten','points')}</h1>
+        <p class="meta">${summary(s)}${demo || !s.streak ? '' : `<br>${t('Beste reeks','Best run')} ${s.streak}`}</p>
+        ${rank ? `<div class="ranking">${rank}</div>` : ''}
+        <a class="play" href="${route()}">${icon('play')}${t('Nog een keer','Play again')}</a>
+        ${demo ? '' : `<div class="links"><button id="share-match" class="subtle">${icon('copy')}${t('Kopieer uitslag','Copy result')}</button>
+          <a class="subtle" href="${href('stats',{mode:'race'})}">${t('Mijn races','My races')}${icon('next')}</a></div>`}
       </section>
-      <section class="panel review"><h2>${t('Je antwoorden','Your answers')}</h2>
-        ${review || `<p>${t('Je hebt geen som ingeleverd.','No equations submitted.')}</p>`}</section>
+      ${review ? `<section class="panel review"><h2>${t('Je antwoorden','Your answers')}</h2>${review}</section>` : ''}
     </div>`;
   if (!demo) $('#share-match').onclick = e => copy(e.currentTarget,`Netto · ${names.race}\n${summary(s)}\n${s.points}/${s.entries.length}`);
 }
