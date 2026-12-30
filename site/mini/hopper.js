@@ -47,54 +47,60 @@ function islander() {
     ...[-1,1].flatMap(s=>[[wing(.2,.5,.07,RED).translate(.13,.3,s*1.65),null,{gloss:.3}],[wing(.05,.28,.04,NAVY).translate(-1.24,.235,s*.6),null]])]);
 }
 
-/* Een laag eiland met akkers, een strandje en een graspiste. seed bepaalt de kustlijn. */
-function island(seed, rx, rz, strip) {
+const TOP=.252; // bovenkant van de landingsbaan
+/* Een laag eiland met akkers, een strandje en een landingsbaan langs de x-as. Alles wat omhoogsteekt staat buiten de spanwijdte, ook als het toestel omdraait. */
+function island(seed, rx, rz) {
   const rings=58, sides=150, pos=[], clr=[], idx=[], c=new THREE.Color(), d=new THREE.Color();
-  const shore=a=>.8+.34*(noise(Math.cos(a)*1.4+seed,Math.sin(a)*1.4+seed*2,3)-.4)+.1*(noise(Math.cos(a)*5+seed,Math.sin(a)*5,7)-.5);
-  const lane=(x,z)=>{ const u=x*Math.cos(strip)-z*Math.sin(strip), v=x*Math.sin(strip)+z*Math.cos(strip); return [u,v]; };
+  const shore=a=>.88+.2*(noise(Math.cos(a)*1.4+seed,Math.sin(a)*1.4+seed*2,3)-.4)+.08*(noise(Math.cos(a)*5+seed,Math.sin(a)*5,7)-.5);
+  const height=(x,z)=>{
+    const e=1-Math.hypot(x/rx,z/rz)/shore(Math.atan2(x/rx,z/rz)), flat=smooth(1.35,.85,Math.abs(z));
+    const y=-.12+.34*smooth(-.08,.13,e)+.34*smooth(.12,.7,e)*Math.max(0,noise(x*1.1+seed,2,z*1.1)-.22);
+    return y+(.235-y)*flat*smooth(.0,.12,e);
+  };
   const FIELD=['#5fae4d','#74bd52','#4c9d4d','#8cc65a','#c9c65a','#69b356'];
   for (let i=0; i<=rings; i++) for (let j=0; j<sides; j++) {
-    const a=j/sides*tau, q=(i/rings)**.8*1.12, s=shore(a), x=Math.sin(a)*q*s*rx, z=Math.cos(a)*q*s*rz, e=1-q, [u,v]=lane(x,z);
-    const flat=smooth(.42,.2,Math.abs(v))*smooth(1.35,1.05,Math.abs(u));
-    let y=-.12+.34*smooth(-.08,.13,e)+.34*smooth(.12,.7,e)*Math.max(0,noise(x*1.1+seed,2,z*1.1)-.22);
-    y+=(.24-y)*flat*smooth(.0,.14,e);
-    pos.push(x,y,z);
-    const p=x*.8+z*.5+seed, k=z*.85-x*.45, cell=Math.floor(p/.42)*7+Math.floor(k/.5+.5*(Math.floor(p/.42)&1))*13;
+    const a=j/sides*tau, q=(i/rings)**.8*1.12, s=shore(a), x=Math.sin(a)*q*s*rx, z=Math.cos(a)*q*s*rz, e=1-q;
+    pos.push(x,height(x,z),z);
+    const p=x*.8+z*.5+seed, k=z*.85-x*.45, cell=Math.floor(p/.5)*7+Math.floor(k/.6+.5*(Math.floor(p/.5)&1))*13;
     c.set(FIELD[Math.floor(rnd(cell+seed)*6)]);
-    if (Math.abs(v)<.15&&Math.abs(u)<1.02) c.set('#d9cfae');
     d.set('#f2e2b4'); c.lerp(d,smooth(.085,.05,e)); d.set('#7e8a86'); c.lerp(d,.75*smooth(.13,.09,e)*smooth(.05,.08,e)*smooth(.45,.6,noise(a*3+seed,1,1)));
     clr.push(c.r,c.g,c.b);
     if (i<rings) { const A=i*sides+j, B=i*sides+(j+1)%sides; idx.push(A,A+sides,B,B,A+sides,B+sides); }
   }
   const land=new THREE.BufferGeometry();
   land.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); land.setAttribute('color',new THREE.Float32BufferAttribute(clr,3)); land.setIndex(idx); land.computeVertexNormals();
-  return bake((g,{group,box,plate,rod,disc,ball})=>{
-    const field=group(g); field.rotation.y=strip;
-    for (let i=0; i<7; i++) box(field,'#fffdf2',-.84+i*.28,.246,0,.13,.008,.022);
+  return bake((g,{group,box,plate,rod,disc})=>{
+    // Verharde baan met middenstreep en drempels.
+    box(g,'#d9cfae',0,TOP-.062,0,3.5,.12,1.12,.02);
+    for (let i=0; i<9; i++) box(g,'#fffdf2',-1.12+i*.28,TOP-.003,0,.15,.004,.026);
+    for (const q of [-1,1]) for (let i=0; i<6; i++) box(g,'#fffdf2',q*1.56,TOP-.003,(i-2.5)*.16,.22,.004,.06);
     // Huisjes van witte kalk met een leien dak.
-    const house=(x,z,y,turn,w)=>{ const h=group(g,x,y,z); h.rotation.y=turn; box(h,'#fbf6ea',0,.07,0,w,.16,.15,.006);
+    const house=(x,z,turn,w)=>{ const h=group(g,x,height(x,z)-.01,z); h.rotation.y=turn; h.scale.setScalar(1.2); box(h,'#fbf6ea',0,.07,0,w,.16,.15,.006);
       const roof=plate(h,'#5b6573',[[-.1,0],[0,.095],[.1,0]],w+.03,.004); roof.rotation.y=Math.PI/2; roof.position.y=.15;
       for (const s of [-1,1]) box(h,'#fbf6ea',s*(w/2-.03),.24,0,.035,.07,.05); for (let i=-1; i<2; i++) box(h,'#35506b',i*w*.28,.08,.077,.035,.05,.006); };
-    if (seed<5) { house(-.35,.62,.2,.35,.32); house(.12,.78,.18,.1,.26); house(-.72,-.52,.27,-.3,.3); }
+    if (seed<5) { house(-.62,1.58,.12,.32); house(-.08,1.66,-.06,.26); house(.3,-1.58,.1,.3); }
     else {
-      house(.42,.6,.2,-.35,.32); house(-.1,.74,.2,.1,.26);
-      const t=group(g,.95,.18,-.35); disc(t,'#fbf6ea',0,.34,0,.095,.68,.065,20); disc(t,RED,0,.36,0,.09,.14,.078,20); disc(t,NAVY,0,.69,0,.09,.03,.09,20); shine(disc(t,'#ffe28a',0,.755,0,.05,.1,.05,14)); disc(t,RED,0,.84,0,.07,.07,.005,20);
+      house(-.5,1.58,.1,.32); house(.06,1.66,-.08,.26);
+      const t=group(g,.35,height(.35,-1.58)-.02,-1.58); t.scale.setScalar(1.2); disc(t,'#fbf6ea',0,.34,0,.095,.68,.065,20); disc(t,RED,0,.36,0,.09,.14,.078,20); disc(t,NAVY,0,.69,0,.09,.03,.09,20); shine(disc(t,'#ffe28a',0,.755,0,.05,.1,.05,14)); disc(t,RED,0,.84,0,.07,.07,.005,20);
     }
     // Windzak naast de baan.
-    const pole=group(field,.86,.24,.34); rod(pole,'#f4f4ee',[0,0,0],[0,.36,0],.01);
-    for (let i=0; i<4; i++) { const k=disc(pole,i%2?'#fff':'#f0702f',.03+i*.055,.34-i*.012,0,.036-.005*i,.056,.031-.005*i,12); k.rotation.z=-Math.PI/2-.2; }
+    const pole=group(g,.72,height(.72,1.5)-.01,1.5); rod(pole,'#f4f4ee',[0,0,0],[0,.4,0],.012);
+    for (let i=0; i<4; i++) { const k=disc(pole,i%2?'#fff':'#f0702f',.035+i*.065,.37-.014*i,0,.042-.006*i,.066,.036-.006*i,12); k.rotation.z=-Math.PI/2-.2; }
   },[[land,null]]);
 }
 
-const R=1.75;
+const LONG=2.4, WIDE=2.3, TURN=Math.atan2(.5,.84), DX=Math.cos(TURN), DZ=Math.sin(TURN);
+const GROUND=.74, STOP=.7, ROLL=1; // schaal op de baan, stopplek voorbij het midden, lengte van de aanloop
+const WHEELS=[[1.03,-.49,.025],[.12,-.495,.695]]; // laagste punt van neuswiel en hoofdwielen: x, y, halve breedte
 let shapes;
 export function hopper(root,kit) {
-  shapes ??= { jet:islander(), west:island(2.3,R,1.35,.12), east:island(8.1,R*.95,1.3,-.1),
+  shapes ??= { jet:islander(), west:island(2.3,LONG,WIDE), east:island(8.1,LONG,WIDE),
     blade:bake((g,{box})=>{ for (const s of [-1,1]) { const b=box(g,'#26344a',0,s*.135,0,.014,.25,.035,.006); b.rotation.y=s*.4; box(g,'#ffd45c',0,s*.25,0,.015,.03,.034,.005); } }) };
   const { group,mesh }=kit, all=group(root,0,-.8,0), swell=sea(all,{size:[60,44],at:[0,-5],deep:'#0b6285',clear:'#2fb7c6',shine:'#d6fbff',round:[9.5,9,-1.5]});
   all.children.at(-1).material.depthWrite=false; // de lichtkring schijnt zo zonder rand over het water
   const map=group(all), skin=matte({roughness:.8}), west=mesh(map,shapes.west,skin), east=mesh(map,shapes.east,skin);
-  const foam=[west,east].map(()=>blot(map,2.25,1.75,'#bff5f2',.6,.012));
+  west.rotation.y=east.rotation.y=-TURN;
+  const foam=[west,east].map(()=>blot(map,2.95,2.75,'#bff5f2',.6,.012));
   const plane=group(map); mesh(plane,shapes.jet,matte());
   const props=[-1,1].map(s=>mesh(plane,shapes.blade,matte(),.65,.215,s*.62));
   const disk=new THREE.MeshBasicMaterial({color:'#dff2ff',transparent:true,opacity:.2,depthWrite:false,side:THREE.DoubleSide});
@@ -103,29 +109,32 @@ export function hopper(root,kit) {
   let n=0, gap=1.2, p=.5, way=1, turned=0;
   // De eerste minuut klopt de vluchttijd echt; daarna loopt hij steeds langzamer op.
   const time=()=>Math.max(1,Math.min(n,60)+9*Math.log10(Math.max(1,n/60)));
+  // Rustig optrekken en uitrollen, daartussen een vaste snelheid.
+  const Q=.12, ease=p=>(p<Q?p*p/2/Q:p>1-Q?1-Q-(1-p)**2/2/Q:p-Q/2)/(1-Q);
   return {
     height:7.2,width:8,dir:[0,5.4,10],look:[0,0,0],halo:'#8ff0ff',
-    set(v) { if (!n!==!v) p=.5; n=v; },
+    set(v,real) { if (!n!==!v||real) { p=.5; turned=0; } n=v; },
     update(t,dt) {
       swell(t);
-      const goal=n?.35+2.3*Math.log10(1+n/3.6):1.2;
+      const goal=n?.1+2.8*Math.log10(1+n/3.6):1.2;
       gap+=(Math.min(13,goal)-gap)*glide(dt,5);
-      const half=R*.8+gap/2, scale=4.1/(half*.84+R*.95);
-      map.scale.setScalar(scale); map.position.set(-.3,0,.1);
-      const X=half*.84, Z=half*.5; west.position.set(-X,0,-Z); east.position.set(X,0,Z);
-      foam[0].position.set(-X,.012,-Z); foam[1].position.set(X,.012,Z);
+      const far=LONG*.96+gap/2, scale=3.8/(far*DX+LONG*.86);
+      map.scale.setScalar(scale); map.position.set(-.4,0,-.1);
+      west.position.set(-far*DX,0,-far*DZ); east.position.set(far*DX,0,far*DZ);
+      foam[0].position.set(-far*DX,.012,-far*DZ); foam[1].position.set(far*DX,.012,far*DZ);
       if (n&&dt) {
         if (p<1) p=Math.min(1,p+dt/time());
         else { turned+=dt/1.4; if (turned>=1) { turned=0; p=0; way=-way; } }
       }
-      const k=way>0?p:1-p, air=Math.sin(Math.PI*p), rise=Math.sin(Math.PI*smooth(0,1,p))**.8, big=Math.min(3,1.55/scale**.6);
-      const e=smooth(0,1,p)*.35+p*.65, side=way>0?e:1-e;
-      plane.position.set((side*2-1)*(X-.3*big),.24+.43*big+rise*(.75*big+.1*gap),(side*2-1)*Z);
-      plane.position.y+=.03*Math.sin(t*1.7)*air;
-      plane.rotation.set(.05*Math.sin(t*1.1)*air,way>0?-.55:Math.PI-.55,.2*(p<1?Math.cos(Math.PI*p):0)*air+.03,'YXZ');
-      if (turned) plane.rotation.y+=Math.PI*smooth(0,1,turned)*(way>0?-1:1);
+      // Afgelegde weg over de baan, het water en de volgende baan; de hoogte hangt alleen af van de afstand tot de banen.
+      const whole=2*(far+STOP), gone=ease(p)*whole, climb=Math.min(far+STOP-ROLL,3.4), top=1.4+.13*gap;
+      const up=x=>smooth(0,climb,Math.min(x,whole-x)-ROLL), lift=up(gone), s=way*(gone-whole/2);
+      const big=GROUND+(1.36/scale**.75-GROUND)*lift, nose=Math.atan((up(gone+.02)-up(gone-.02))/.04*top)*.45, roll=.05*Math.sin(t*1.1)*lift;
+      const low=Math.min(...WHEELS.map(([x,y,w])=>x*Math.sin(nose)+(y*Math.cos(roll)-w*Math.abs(Math.sin(roll)))*Math.cos(nose)));
+      plane.position.set(s*DX,TOP+top*lift-low*big+.03*Math.sin(t*1.7)*lift,s*DZ);
+      plane.rotation.set(roll,(way>0?-TURN:Math.PI-TURN)+(turned?Math.PI*smooth(0,1,turned)*(way>0?-1:1):0),nose,'YXZ');
       plane.scale.setScalar(big);
-      under.position.set(plane.position.x,Math.abs(plane.position.x)>X-1.2?.27:.03,plane.position.z); under.scale.set(1.25*big,1,.8*big); under.material.opacity=.5-.2*air;
+      under.position.set(plane.position.x,Math.abs(Math.abs(s)-far)<LONG*.8?TOP+.02:.03,plane.position.z); under.scale.set(1.25*big,1,.8*big); under.material.opacity=.5-.2*lift;
       props.forEach((b,i)=>{ b.rotation.x=t*31+i; });
     },
   };
