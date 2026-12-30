@@ -95,7 +95,7 @@ export function calmHeart(root,kit) {
       twin.scale.set(heart.scale.x,-heart.scale.y,heart.scale.z); twin.position.set(tremble,-3.4-y,0); twin.rotation.set(.07,heart.rotation.y,-heart.rotation.z);
       skin.emissiveIntensity=.3+.55*thump;
       for (const { g,x,z,d,i } of pads) {
-        const e=.12, lift=ring(d), tilt=(ring(d+e)-ring(d-e))*.45; g.position.y=-1.7+.12*lift+.01*Math.sin(t+i)+.05*wild*Math.sin(t*19+i*2);
+        const e=.12, lift=ring(d), tilt=(ring(d+e)-ring(d-e))*.45; g.position.y=-1.685+.12*lift+Math.abs(tilt)*g.scale.x+.01*Math.sin(t+i)+.05*wild*(1+Math.sin(t*19+i*2));
         g.rotation.set(-tilt*z/d,g.rotation.y,tilt*x/d);
       }
     },

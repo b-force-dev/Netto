@@ -120,12 +120,12 @@ export function whaleDive(root,kit,item) {
       const away=1/(1+7*k**1.7); top.position.set(-.35*k,1.9+1.75*k,-9*k); top.scale.setScalar(.35+.65*away); ship.scale.setScalar(.78*(.25+.75*away)); ship.rotation.set(.04*Math.sin(t*.9),-.35,.05*Math.sin(t*1.1)); ship.visible=k<.93;
       night.material.opacity=.86*deep;
       const [hemi,sun,back]=lamps; hemi.intensity=1.45-.95*deep; sun.intensity=3.1-2.15*deep; back.intensity=1.7+1.5*deep;
-      // Steil naar beneden, neus linksonder. Op de bodem prikt hij er net met zijn snavel in.
+      // Steil naar beneden, neus linksonder. Op de bodem hangt hij met zijn snavel net boven het zand.
       const pitch=.62+.32*smooth(0,.55,k)+.02*Math.sin(t*.6);
       beast.rotation.set(0,-1.08,0); swim.rotation.set(pitch,0,.08*Math.sin(t*.37)-.2);
       beast.position.set(.15+.12*Math.sin(t*.31),-.28+.1*Math.sin(t*.55)-.1*k,0); beast.scale.setScalar(1.17);
       tail.position.y=.12+.24*.93*Math.sin(t*1.7-1.42); tail.rotation.x=-.42*Math.cos(t*1.7-1.75);
-      floor.visible=bottom>.001; floor.position.set(0,-6.6+3.45*bottom,0);
+      floor.visible=bottom>.001; floor.position.set(0,-6.6+3.1*bottom,0);
       snow.update(Math.round(60+130*k),(o,i)=>{
         const y=((rnd(i+7)*9+fall*(.5+.7*rnd(i+2)))%9)-4.5; o.position.set((rnd(i+3)*2-1)*6+.12*Math.sin(t*.4+i),y,(rnd(i+11)*2-1)*3.2); o.scale.setScalar(.008+.017*rnd(i+1));
       });

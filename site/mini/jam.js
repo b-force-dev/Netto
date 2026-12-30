@@ -100,13 +100,19 @@ function road() {
 }
 const pine = () => bake((g,{disc})=>{ disc(g,'#5a3f44',0,.1,0,.045,.2,.04,8); for (let i=0; i<4; i++) { disc(g,'#2f5a5c',0,.3+i*.2,0,.3-.06*i,.3,.03,10); disc(g,'#eef1ff',0,.355+i*.2,0,.215-.045*i,.2,.022,10); } });
 
+// Een auto van boven gezien, met een randje lucht. In een bocht schuift hij door tot hij niemand meer raakt.
+const plot=(k,at,s,lane)=>{ const p=PATH[Math.min(PATH.length-1,Math.round(at))], off=lane*WIDE*.27*s; return { x:p.x+p.tz*off,z:p.z-p.tx*off,tx:p.tx,tz:p.tz,l:(CARS[k].long*.1725+.05)*s+STEP*.6,w:(CARS[k].wide*.1725+.025)*s }; };
+const apart=(a,b)=>[[a.tx,a.tz],[a.tz,-a.tx],[b.tx,b.tz],[b.tz,-b.tx]].some(([x,z])=>{ const r=q=>q.l*Math.abs(q.tx*x+q.tz*z)+q.w*Math.abs(q.tz*x-q.tx*z); return Math.abs((a.x-b.x)*x+(a.z-b.z)*z)>r(a)+r(b); });
+const taken=[];
 // Vaste plekken voor de auto's, bumper aan bumper. De file groeit aan de achterkant.
 function queue(side, from) {
   const list=[]; let at=from;
   while (at<PATH.length-6) {
     const k=Math.floor(rnd(list.length*3.7+side*9+2)*3), long=CARS[k].long*.345;
     const p=PATH[Math.floor(at)], half=long*p.s*.5/STEP, m=PATH[Math.min(PATH.length-1,Math.floor(at+half))];
-    list.push({ k,at:at+half,s:m.s });
+    const spot=plot(k,at+half,m.s,-side);
+    if (taken.some(o=>!apart(spot,o))) { at+=1; continue; }
+    taken.push(spot); list.push({ k,at:at+half,s:m.s });
     at+=(long*1.13+.06)*m.s/STEP;
   }
   return list;

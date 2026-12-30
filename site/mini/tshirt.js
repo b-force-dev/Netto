@@ -94,7 +94,7 @@ export function tShirt(root,kit) {
       const n=walk.step(dt), side=10*Math.cbrt(n||1), rim=side*1.07+1.2, thick=Math.max(.5,side*.017);
       wear.rotation.y=.12+.1*Math.sin(t*.55); wear.rotation.z=.012*Math.sin(t*.8);
       if (!n) { frame([[-36,54,74,170,-4,30]]); return; }
-      const x=58+side*.6, z=-side*.18;
+      const x=58+side*.68, z=-side*.18;
       tank.position.set(x,0,z);
       body.scale.set(side,side,side); back.scale.set(side*.995,side*.995,side*.995);
       const w=side/2+thick/2;

@@ -24,8 +24,8 @@ const stand=()=>bake((g,{ box,disc,rod,plate,ball,curve })=>{
   shine(disc(g,RED,0,6.7,-1.9,2.1,4.4,1.15),.7);
   shine(disc(g,BRASS,0,8.95,-1.9,1.5,.35),.8);
   rod(g,BRASS,[0,9,-1.9],[0,16.8,-1.9],.36);
-  curve(g,BRASS,Array.from({length:9},(_,i)=>{ const a=(i-4)*.12; return [Math.sin(a)*9.4,7.6+Math.cos(a)*9.4,-1.9]; }),.34);
-  for (let i=-4; i<=4; i++) { const a=i*.115; rod(g,i?DARK:PALE,[Math.sin(a)*9.1,7.6+Math.cos(a)*9.1,-1.5],[Math.sin(a)*9.75,7.6+Math.cos(a)*9.75,-1.5],i?.09:.17); }
+  curve(g,BRASS,Array.from({length:9},(_,i)=>{ const a=(i-4)*.06; return [Math.sin(a)*9.4,7.6+Math.cos(a)*9.4,-1.9]; }),.34);
+  for (let i=-4; i<=4; i++) { const a=i*.0575; rod(g,i?DARK:PALE,[Math.sin(a)*9.1,7.6+Math.cos(a)*9.1,-1.5],[Math.sin(a)*9.75,7.6+Math.cos(a)*9.75,-1.5],i?.09:.17); }
 });
 const beam=()=>bake((g,{ plate,disc,ball,rod })=>{
   const up=[], down=[];
@@ -120,7 +120,7 @@ export function phoneScale(root,kit) {
   const mobile=phone(pans[0],kit); mobile.position.set(.1,6.15+7.38,.4); mobile.rotation.set(-.07,.34,0,'YXZ');
   blot(pans[0],3.7,1.5,'#5a2f10',.6,6.24).position.z=.3;
   const pile=batch(pans[1],weight(),skin,MANY);
-  let spots=[], count=0, tilt=.27, speed=0, drop=0;
+  let spots=[], count=0, tilt=.155, speed=0, drop=0;
   return {
     height:7.0,width:8.1,dir:[.5,2.1,10],look:[0,-.05,0],halo:'#7fc4ff',
     set(n) {
@@ -128,7 +128,7 @@ export function phoneScale(root,kit) {
     },
     update(t,dt) {
       // Zonder gewichten hangt de telefoon laag. Met gewichten veert de balans naar het midden.
-      const goal=count?0:.27;
+      const goal=count?0:.155;
       if (dt) for (let i=0; i<3; i++) { const h=dt/3; speed+=((goal-tilt)*42-speed*4.6)*h; tilt+=speed*h; } else { tilt=goal; speed=0; }
       drop+=(0-drop)*glide(dt,9);
       lever.rotation.z=tilt;

@@ -118,8 +118,8 @@ export function sunflower(root,kit) {
   const lawn=kit.disc(yard,'#4f9a5a',-440,-9,-110,1,14,1,72); lawn.scale.set(740,1,560);
   kit.disc(yard,'#3f8650',-440,-24,-110,1,16,.985,72).scale.set(742,1,562);
   blot(yard,560,430,'#12301f',.5,.6).position.set(-620,-1,-240);
-  const guest=mesh(yard,shapes.gardener,skin,-88,0,46); guest.scale.setScalar(172); guest.rotation.y=.62;
-  blot(yard,42,34,'#12301f',.5,.8).position.set(-88,-1,46);
+  const guest=mesh(yard,shapes.gardener,skin,-94,0,96); guest.scale.setScalar(172); guest.rotation.y=.62;
+  blot(yard,42,34,'#12301f',.5,.8).position.set(-94,-1,96);
   const earth=kit.disc(plant,'#6a3d26',0,-1,0,1,5,.8,28);
   return {
     ...view,
