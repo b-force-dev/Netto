@@ -55,7 +55,7 @@ const latex=()=>new THREE.ShaderMaterial({
       col+=c*.55*pow(max(0.,dot(-N,sun)*.5+.5),3.)*(1.-f)*.6; // licht dat erdoorheen schijnt
       col=mix(col,vec3(.62,.82,1.)*(.35+.65*c),pow(f,2.6)*.55);
       col*=1.-.45*smoothstep(-.75,-1.1,y);
-      vec3 r=reflect(-E,N); vec2 q=r.xy/max(.2,r.z+.9); vec2 b=abs(q-vec2(-.40,.52))-vec2(.17,.21); float win=(1.-smoothstep(-.02,.05,max(b.x,b.y)))*(.25+.75*smoothstep(.012,.03,abs(q.x+.40)))*(.25+.75*smoothstep(.012,.03,abs(q.y-.52)));
+      vec3 r=reflect(-E,N); vec2 q=r.xy/max(.2,r.z+.9); vec2 b=mat2(.80,.60,-.60,.80)*(q-vec2(-.40,.52))/vec2(.30,.15); float win=1.-smoothstep(.35,1.15,length(b));
       col+=vec3(1.,.98,.94)*win*.8+vec3(1.)*pow(max(0.,dot(r,normalize(vec3(.6,-.35,.7)))),24.)*.16;
       gl_FragColor=vec4(col,1.); #include <colorspace_fragment>
     }`.replace('; #include',';\n#include') });
