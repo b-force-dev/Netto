@@ -97,13 +97,12 @@ export function henShapes({ coat='#f1e9da', edge=null, hackle=coat, hackleEdge=n
   }
   const shapes={ body:join(list),neck:top };
   if (headless) {
-    // De hals eindigt in een dicht, rond toefje veren.
-    const tuft=[], leaf=plume(.085,.16,hackle,{edge:hackleEdge,point:.3,bend:-.25});
-    const cap=new Clay(hackle,.05).ball([0,top.y+.04,top.z],[.135,.1,.13]);
-    tuft.push([cap.build({cell:.03,box:[-.2,.86,.2,.2,1.2,.62],shade:.3})]);
-    for (let r=0; r<5; r++) for (let i=0; i<13-r*2; i++) {
-      const a=(i+r*.5)/(13-r*2)*Math.PI*2, k=r/5, q=.13*Math.cos(k*1.5), out=V(Math.sin(a)*Math.cos(k*1.4),.15+k,Math.cos(a)*Math.cos(k*1.4));
-      tuft.push([lay(leaf,V(top.x+Math.sin(a)*q,top.y+.09*Math.sin(k*1.5)-.02,top.z+Math.cos(a)*q),out,V(Math.sin(a),-.6+.3*k,Math.cos(a)),.12,1-.1*k)]);
+    // De hals houdt gewoon op, met een pluizig kroontje van losse veren.
+    const tuft=[], leaf=plume(.075,.17,hackle,{edge:hackleEdge,point:.4,bend:.12});
+    tuft.push([new Clay(hackle,.05).ball([0,top.y-.03,top.z],[.105,.05,.1]).build({cell:.03,box:[-.2,.8,.2,.2,1.1,.62],shade:.3})]);
+    for (let r=0; r<4; r++) for (let i=0; i<12-r*3; i++) {
+      const a=(i+r*.5)/(12-r*3)*Math.PI*2, q=.1-.028*r, d=V(Math.sin(a),0,Math.cos(a)), out=1.05-.3*r;
+      tuft.push([lay(leaf,V(top.x+d.x*q,top.y-.02,top.z+d.z*q),V(-d.x,out,-d.z),V(d.x*out,1,d.z*out),0,1+.2*rnd(r*5+i)-.08*r)]);
     }
     shapes.tuft=join(tuft);
   } else shapes.head=henHead(hackle,neck);
