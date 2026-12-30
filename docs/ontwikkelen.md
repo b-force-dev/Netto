@@ -6,7 +6,7 @@ De [README](../README.md) laat het spel zien. Hier staat hoe het in elkaar zit.
 
 | Adres | Bestanden | Wat |
 |---|---|---|
-| `/` | `index.html` + `site/` | Het spel: Daily, puzzels, verbanden, kettingen, race |
+| `/` | `index.html` + `site/` | Het spel: elke dag één Daily, met kalender en statistieken |
 | `/classic.html` | `classic.html` + `css/`, `js/`, `data/` | Netto Classic: accounts, ranglijst, live rondes, vragen insturen |
 | `/admin.html`, `/stats.html`, `/keuren.html` | idem | Beheer |
 
@@ -17,16 +17,18 @@ Oude links (`?screen=live`, `?join=…`, de link in een wachtwoordmail) gaan van
 Gewone ES-modules, geen bouwstap. three.js staat in `site/vendor/`.
 
 - `site.js` — kiest de pagina; `address.js` — leest het adres; `ui.js` — kop, menu, iconen;
-- `home.js`, `library.js`, `stats.js`, `pages.js`, `match.js` — de pagina's;
+- `home.js`, `stats.js` (kalender en statistieken), `pages.js` — de pagina's;
 - `game.js` — het speelbord: vraag voor vraag, som kloppend maken, onthulling, uitslag;
-- `rules.js` — som, score en datums, gedeeld door alle spelvormen;
-- `puzzles.js` — de 18 puzzels met hun 3D-scènes; `bank/` — de overige puzzels;
+- `rules.js` — som, score, datums en de volgorde van de Dailies;
+- `others.js` — vergelijken met andere spelers (server: `supabase/daily_compare.sql`);
+- `bank/library.js` — alle puzzels; `puzzles.js` — de tekst en scènes van puzzel 1, 5 en 13;
 - `worlds.js` — het 3D-toneel; `scenes.js` — puzzel 1, 5 en 13; `mini/` — alle andere;
-- `pics/` — foto's van de 3D-scènes voor de homepage en de bibliotheek;
-- `taal.js` — Engels en Nederlands; `store.js` — localStorage; `live.js` — alleen online.
+- `pics/` — foto's van de 3D-scènes: `cover-N` voor de homepage, `N-i` voor wie 3D uitzet;
+- `taal.js` — het spel is Engels; de Nederlandse teksten staan uit; `store.js` — localStorage; `live.js` — alleen online.
 
-**De Daily** wordt in de browser gekozen: de 18 puzzels komen om de beurt langs en beginnen
-na 18 dagen opnieuw. De antwoorden staan dus in de broncode.
+**De Daily** wordt in de browser gekozen: vanaf 27 december 2026 (`firstDay`) komen de puzzels uit
+`dailyOrder` om de beurt langs. Is de lijst op, dan begint hij opnieuw. Zet nieuwe puzzels achteraan,
+dan blijven gespeelde dagen gelijk. De antwoorden staan dus in de broncode.
 
 **Score:** per vraag `kleinste / grootste` van gok en antwoord, gemiddeld over de drie vragen,
 keer 100. Alleen drie precies goede antwoorden geven 100.
@@ -54,8 +56,6 @@ keer 100. Alleen drie precies goede antwoorden geven 100.
 python -m http.server 8765
 # open http://127.0.0.1:8765
 ```
-
-Op localhost staat het spel in het Nederlands, online in het Engels. Met `?lang=en` of `?lang=nl` kies je zelf.
 
 ## Testen
 
