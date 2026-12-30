@@ -47,7 +47,8 @@ async function showDay(box, puzzle, item) {
   const photo = box.querySelector('img'), canvas = box.querySelector('canvas');
   const setColour = colour => {
     document.body.dataset.world = colour;
-    document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+    const tint = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+    document.querySelector('meta[name=theme-color]').content = document.documentElement.style.background = tint;
   };
   setColour(item.palette || worldColours[item.world]);
   if (!settings().worlds) return;
