@@ -59,8 +59,8 @@ export function matchBall() {
   return geometry;
 }
 
-function goal(parent,kit) {
-  const {group,box,rod,solid}=kit;
+function goal(parent,kit,signs) {
+  const {group,box,rod,solid,sign}=kit;
   const frame=group(parent,0,.033,-1.222), white='#fffdeb';
   const w=1.913,h=1.671;
   for(const side of [-w,w]){
@@ -74,7 +74,9 @@ function goal(parent,kit) {
   for(let i=0;i<2;i++){
     const flag=group(frame,(i?1:-1)*3.29,0,-.786);
     rod(flag,white,[0,0,0],[0,1.14,0],.024);
-    box(flag,i?'#f84d34':'#ffc436',i?-.198:.198,.964,0,.398,.303,.041,.018).rotation.y=.097;
+    const cloth=box(flag,i?'#f84d34':'#ffc436',i?-.198:.198,.964,0,.398,.303,.041,.018);
+    cloth.rotation.y=.097;
+    if(signs)sign(cloth,i?'#ffd9c9':'#a8641a',i?'−':'+',0,0,.02,.2,.014);
   }
   solid(frame);
   const net=group(frame);
@@ -127,7 +129,18 @@ function timepiece(root,kit) {
   };
 }
 
-export function fastestGoal(root,kit) {
+// Op het startscherm staat in elk donker vlak van de bal een rekenteken, als een opgedrukt merkje.
+function paintBall(ball,{sign}) {
+  const p=new THREE.IcosahedronGeometry(1,0).attributes.position, seen=new Set();
+  for(let i=0;i<p.count;i++){
+    const out=V().fromBufferAttribute(p,i), key=out.toArray().map(q=>q.toFixed(2)).join();
+    if(seen.has(key))continue;
+    sign(ball,'#8fa3cc','+×÷−'[seen.size%4],...out.toArray().map(q=>q*.985),.3,.05).quaternion.setFromUnitVectors(V(0,0,1),out);
+    seen.add(key);
+  }
+}
+
+export function fastestGoal(root,kit,item) {
   const {group,mesh,box,disc,rod,solid}=kit;
   const field=group(root), turf=group(field);
   box(turf,'#112445',0,-.314,0,7.286,.536,5.667,.236);
@@ -140,8 +153,9 @@ export function fastestGoal(root,kit) {
   for(const z of [-1.222,.621])box(turf,white,0,.023,z,4.805,.012,.046);
   disc(turf,white,0,.028,1.337,.089,.014);
   solid(turf);
-  const net=goal(field,kit);
+  const net=goal(field,kit,item.signs);
   const ball=mesh(field,matchBall(),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.48}));
+  if(item.signs)paintBall(ball,kit);
   const shadow=blot(field,.615,.512,'#142d1c',.67,.054);
   const clock=timepiece(field,kit);
   for(const x of [-2.797,2.797]){

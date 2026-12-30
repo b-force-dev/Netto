@@ -5,7 +5,17 @@ import { glowTexture } from '../models.js';
 import { blot, matte } from '../studio.js';
 import { glide, tamed } from './flow.js';
 
-function facade(parent,kit){
+// Op het startscherm vormen de verlichte ramen van de toren drie rekentekens. Het getal is de onderste rij.
+const SIGNS=[[12,'+'],[7,'×'],[2,'÷']];
+const SHAPES={'+':['.x.','xxx','.x.'],'×':['x.x','.x.','x.x'],'÷':['.x.','...','xxx','...','.x.']};
+function inSign(row,column){
+  for(const [from,mark] of SIGNS){
+    const shape=SHAPES[mark], y=row-from;
+    if(y>=-1&&y<=shape.length)return shape[shape.length-1-y]?.[column+1]==='x';
+  }
+}
+
+function facade(parent,kit,signs){
   const {group,box,rod,disc,solid}=kit;
   const stone='#9caaba',pale='#dbe4ec',steel='#5b7390',navy='#1b3f69',gold='#ffd97e';
   const base=group(parent);
@@ -22,7 +32,7 @@ function facade(parent,kit){
         const x=(j-(count-1)/2)*step;
         box(flank,steel,x,y+h*.494,depth/2+.011,step*.604,h-.113,.018);
         for(let l=0;l<Math.floor(h/.148);l++){
-          const lit=rnd(j*67+l*33+y)>.721;
+          const lit=(signs&&h>2?inSign(l,j-(count-1)/2):undefined)??rnd(j*67+l*33+y)>.721;
           box(flank,lit?gold:navy,x,y+.095+l*.143,depth/2+.029,step*.557,.086,.016);
         }
         if(j>0)box(flank,pale,x-step/2,y+h/2,depth/2+.031,step*.229,h-.076,.061);
@@ -54,10 +64,10 @@ const block = () => bake((g,{box})=>{
 
 const TIP=6.62, SIZE=.79, MAX=600;
 let shapes;
-export function storm(root,kit){
+export function storm(root,kit,item){
   shapes ??= { bolts:[0,1,2,3].map(bolt), block:block() };
   const {group,batch,ball,solid}=kit, city=group(root,0,-3.95,0), tower=group(city);
-  tower.scale.setScalar(SIZE); facade(tower,kit);
+  tower.scale.setScalar(SIZE); facade(tower,kit,item.signs);
   blot(city,2.6,1.9,'#0b1440',.6,.01);
   // Lage huizen eromheen geven maat en laten de toren alleen staan.
   batch(city,shapes.block,matte(),46).update(46,(o,i)=>{

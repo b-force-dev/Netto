@@ -88,13 +88,16 @@ function heap(parent,kit) {
   };
 }
 
-export function pizzas(root,kit) {
+export function pizzas(root,kit,item) {
+  const home=item.signs; // Op het startscherm schuin naast elkaar en van bovenaf.
   mood(root,{sky:1.5,key:3,rim:2.2,skyColor:'#fff0dc',groundColor:'#a04a3a'});
   const floor=kit.group(root,0,-2.2,0), dark=new THREE.Color('#7d2436'), light=new THREE.Color('#b5454f'), tone=new THREE.Color();
-  ground(floor,{rx:8.5,rz:6.5,fade:.6,color:(x,z)=>tone.copy(dark).lerp(light,noise(x*.8,1,z*.8))});
+  ground(floor,{rx:home?15:8.5,rz:home?13:6.5,fade:.6,color:(x,z)=>tone.copy(dark).lerp(light,noise(x*.8,1,z*.8))});
   const world=kit.group(floor), pile=kit.group(world,0,0,5), fill=heap(pile,kit);
   const pies=[-1,1].map((s,k)=>{
     const g=kit.group(world), pie=pizza(g,kit,k);
+    if (home) for (const [mark,color,x,z] of k?[['×','#4c8f3c',-.15,.35],['=','#c93a26',.45,-.6]]:[['+','#4c8f3c',.2,.3],['÷','#c93a26',-.55,-.45]])
+      kit.sign(pie,color,mark,x,.24,z,.5,.09).rotation.x=-Math.PI/2;
     g.scale.setScalar(10.6); pie.position.y=.24;
     return { g,pie,s };
   });
@@ -103,7 +106,7 @@ export function pizzas(root,kit) {
   const amount=follow(5);
   let first=true, fit=.1;
   return {
-    height:7.4,width:8.2,dir:[.5,4.9,10],look:[0,-1.05,0],halo:'#ffcf7e',
+    ...(home?{height:8,width:7.7,dir:[.5,11,9],look:[0,-2.2,0]}:{height:7.4,width:8.2,dir:[.5,4.9,10],look:[0,-1.05,0]}),halo:'#ffcf7e',
     set:n=>amount.set(n),
     update(t,dt) {
       const n=amount.step(dt), k=dt&&!first?1-Math.exp(-dt*7):1; first=false;
@@ -114,7 +117,7 @@ export function pizzas(root,kit) {
       world.scale.setScalar(fit);
       for (const { g,pie,s } of pies) {
         // De pizza's liggen op tafel tot de berg eronder komt en ze optilt.
-        const x=s*18.6, z=-9, d=Math.hypot(x,z-5), inside=r*r-d*d, h=inside>0?FLAT*Math.sqrt(inside):0;
+        const x=s*(home?14.5:18.6), z=home?s*13:-9, d=Math.hypot(x,z-5), inside=r*r-d*d, h=inside>0?FLAT*Math.sqrt(inside):0;
         const slope=inside>0?Math.min(.62,FLAT*d/Math.sqrt(inside)*.62)*Math.min(1,h/6):0;
         lean.set(x/d*slope,1,(z-5)/d*slope*.2+.18*Math.min(1,h/6)).normalize();
         goal.setFromUnitVectors(up,lean);

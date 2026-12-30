@@ -128,7 +128,7 @@ function balloons(root,kit) {
 }
 
 // Dwarsdoorsnede met twee krijtkusten, een varend schip en een trein onder de zee.
-function tunnel(root,kit) {
+function tunnel(root,kit,item) {
   const {group,box,ball,rod,plate,disc,clouds,solid}=kit;
   const world=group(root), track=group(world), banks=[], waves=[];
   const basalt='#394865', rock='#edc89b', white='#f9f4e4', water='#26bfe9';
@@ -155,6 +155,8 @@ function tunnel(root,kit) {
     box(coast,'#f8e6c6',0,.776,1.179,1.24,.099,.034,.012);
     box(coast,'#c89467',0,.279,1.179,1.24,.052,.034,.012);
     box(coast,'#60bd79',0,1.1,0,1.34,.19,2.4,.09);
+    // Op het startscherm staat in elke rotswand een rekenteken gehouwen.
+    if(item.signs)kit.sign(coast,'#c89467',sign<0?'+':'×',0,.527,1.19,.33,.03);
     // De twee oevers zijn ook in het klein uit elkaar te houden.
     if(sign<0){
       const tower=group(coast,-.09,1.174,.31);
@@ -197,6 +199,7 @@ function tunnel(root,kit) {
   box(boat,'#233c62',-.06,.54,.5,.89,.1,.02);
   box(boat,white,-.13,.77,.24,.68,.26,.45,.04);
   box(boat,'#ed4e38',-.64,.81,.19,.19,.34,.28,.026);
+  if(item.signs)kit.sign(boat,'#fff0dc','=',-.64,.85,.335,.15,.02);
   rod(boat,white,[.34,.59,.14],[.34,1.32,.14],.022);
   rod(boat,white,[.11,1.11,.14],[.52,1.11,.14],.022);
   solid(boat);

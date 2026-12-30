@@ -23,19 +23,22 @@ const letter = rich => {
   return g.rotateX(-Math.PI/2);
 };
 
-function hat() {
+function hat(signs) {
   const cloth='#2a2f7c', gold='#ffc93f';
   const cone=loft(Array.from({length:15},(_,i)=>{
     const q=i/14, y=.1+1.75*q-.32*q*q*q, r=.66*(1-q)**.86+.02+.035*Math.sin(q*15)*(1-q), x=.75*q*q*q, z=.12*Math.sin(q*3);
     return Array.from({length:26},(_,j)=>{ const a=-j/26*tau; return [x+Math.sin(a)*r,y,z+Math.cos(a)*r]; });
   }));
-  return bake((g,{lathe,ring,plate,group,ball})=>{
+  return bake((g,{lathe,ring,plate,group,ball,sign})=>{
     const brim=lathe(g,cloth,[[0,.02],[.5,0],[1.0,.03],[1.2,.13],[1.22,.17],[1.16,.17],[.95,.1],[.6,.12],[0,.14]],44); brim.rotation.z=.04;
     shine(lathe(g,gold,[[.66,.12],[.685,.15],[.65,.34],[.6,.34]],40),.6);
     const star=Array.from({length:10},(_,j)=>{ const r=j%2?.06:.15; return [Math.sin(j/10*tau)*r,Math.cos(j/10*tau)*r]; });
-    for (const [y,a,s] of [[.62,.35,1],[.95,-.45,.75],[.5,-.75,.7],[1.2,.55,.6],[.72,1.25,.8]]) {
+    // Op het startscherm zijn drie van de sterren als rekenteken geborduurd.
+    for (const [y,a,s,mark] of [[.62,.35,1,'+'],[.95,-.45,.75,'×'],[.5,-.75,.7,'÷'],[1.2,.55,.6],[.72,1.25,.8]]) {
       const r=.66*(1-(y-.1)/1.75)**.86+.05, x=.75*((y-.1)/1.75)**3, at=group(g,x+Math.sin(a)*r,y,Math.cos(a)*r);
-      at.rotation.set(-.36,a,0,'YXZ'); at.scale.setScalar(s); shine(plate(at,gold,star,.02,.008),.6);
+      at.rotation.set(-.36,a,0,'YXZ'); at.scale.setScalar(s);
+      // De punt van de hoed buigt; een teken ligt precies op de stof.
+      if (signs&&mark) { const q=(y-.1)/1.72; at.position.z+=.12*Math.sin(q*3)-.03; sign(at,gold,mark,0,0,0,.24/s**.5,.03); } else shine(plate(at,gold,star,.02,.008),.6);
     }
   },[[cone,cloth]]);
 }
@@ -79,7 +82,7 @@ function spot(i) {
 const layers=n=>Math.max(0,(n-near.length)/higher.length);
 
 let shapes;
-export function declines(root,kit) {
+export function declines(root,kit,item) {
   shapes ??= { letter:letter(true), sheet:letter(false), hat:hat(), desk:desk(), book:manuscript(), ink:ink(), quill:quill() };
   const {group,mesh,ball,lathe,batch,flat}=kit, skin=matte();
   const all=group(root,0,-1.05,0);
@@ -87,7 +90,7 @@ export function declines(root,kit) {
   const shade=blot(all,1.75,1.7,'#062a2c',.6,.03); shade.position.set(0,.03,-1.05);
   const book=group(all,0,.02,-1.12); book.rotation.y=.16;
   mesh(book,shapes.book,skin);
-  const top=group(book,.02,1.02,-.05); mesh(top,shapes.hat,matte({side:THREE.DoubleSide})); top.rotation.set(-.05,-.35,-.05); top.scale.setScalar(1.12);
+  const top=group(book,.02,1.02,-.05); mesh(top,item.signs?hat(true):shapes.hat,matte({side:THREE.DoubleSide})); top.rotation.set(-.05,-.35,-.05); top.scale.setScalar(1.12);
   const pot=group(all,1.62,.02,-1.75); mesh(pot,shapes.ink,skin);
   const pen=mesh(pot,shapes.quill,skin,.02,.5,0);
   const candle=group(all,-1.72,.02,-1.85);
