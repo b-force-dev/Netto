@@ -1,31 +1,42 @@
 import { t } from './taal.js';
-import { dailyId, dateKey } from './rules.js';
+import { dailyId, dateKey, firstDay, isDate } from './rules.js';
 import { read, settings } from './store.js';
 import { byNumber, library, loadScenes } from './catalog.js';
 import { worldColours } from './puzzles.js';
 import { asset } from './address.js';
-import { href, icon, names, dateText, setupPage } from './ui.js';
+import { href, icon, names, dateText, params, setupPage } from './ui.js';
 
 // Het startscherm toont elke dag het mooiste beeld uit de Daily: per puzzel het nummer van de vraag.
 const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1, 12:2, 13:2, 14:2, 15:2, 16:2, 17:0, 18:1 };
 
+// Een uitdaging van een vriend: ?vs=<score>.<dag>. Een dag die hier nog niet begonnen is, telt niet.
+function challenge(today) {
+  const [, score, day] = /^(\d{1,3})\.([\d-]{10})$/.exec(params.get('vs')) || [];
+  return score >= 1 && score <= 100 && isDate(day) && day >= firstDay && day <= today ? { score:Number(score), day } : null;
+}
+
 export function home() {
   const page = setupPage('');
   const today = dateKey();
-  const result = read('result.daily.' + today);
-  const started = read('draft.daily.' + today);
+  const friend = challenge(today), day = friend?.day || today;
+  const result = read('result.daily.' + day);
+  const started = read('draft.daily.' + day);
   const cta = result ? t('Bekijk je score', 'View your score') : started ? t('Speel verder', 'Continue') : t('Speel', 'Play');
-  const puzzle = byNumber(library, dailyId(today)), at = covers[puzzle.id];
+  const puzzle = byNumber(library, dailyId(day)), at = covers[puzzle.id];
   document.body.insertAdjacentHTML('afterbegin', `<div class="day" aria-hidden="true">
     <picture><source media="(max-width:859px)" srcset="${asset(`pics/cover-${puzzle.id}-tall.webp`)}">
     <img src="${asset(`pics/cover-${puzzle.id}.webp`)}" alt="" width="1600" height="750"></picture><canvas></canvas><div id="labels" hidden></div></div>`);
   page.innerHTML = `
     <section class="intro-day">
       <a class="day-link" href="${href('calendar')}" title="${names.calendar}">
-        <span>${dateText(today, { weekday: 'long', month: 'long', day: 'numeric' })}</span>${icon('next')}</a>
+        <span>${dateText(day, { weekday: 'long', month: 'long', day: 'numeric' })}</span>${icon('next')}</a>
       <h1>${t('De Daily', 'The Daily')}</h1>
-      <a class="play" href="${href('', { daily: today })}">
+      <p>${friend ? t(`Je vriend haalde ${friend.score} van de 100. Kun jij dat ${friend.score < 100 ? 'beter' : 'ook'}?`,
+        `Your friend scored ${friend.score} out of 100. Can you ${friend.score < 100 ? 'beat' : 'match'} that?`)
+        : t('Schat drie getallen die samen één som vormen.', 'Guess three numbers that make one sum.')}</p>
+      <div class="start"><a class="play" href="${href('', { daily: day, vs: friend?.score })}">
         ${icon(result ? 'check' : 'play')}${cta}${result ? '<b>' + result.score + '/100</b>' : ''}</a>
+        <a class="how-link" href="${href('how')}">${names.how}</a></div>
     </section>`;
   showDay(document.querySelector('.day'), puzzle, puzzle.items[at]);
   // Een open startscherm volgt de lokale daggrens ook na slaapstand.

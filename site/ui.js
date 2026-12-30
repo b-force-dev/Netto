@@ -74,7 +74,7 @@ export function header(page) {
     `<a class="tool ${id} ${extra}" href="${href(id)}" aria-label="${label}" title="${label}" ${page === id ? 'aria-current="page"' : ''}>${content}</a>`;
   return `<header class="topbar"><a class="wordmark" href="${href()}" aria-label="Netto · Home">Netto</a>
     <nav aria-label="${t('Snel naar', 'Shortcuts')}">
-    ${tool('how', names.how, icon('how') + '<span>' + names.how + '</span>')}
+    ${page ? tool('how', names.how, icon('how') + '<span>' + names.how + '</span>') : ''}
     ${tool('calendar', names.calendar + ' · ' + days + t(' op rij', ' in a row'), icon('flame') + days, 'streak')}
     ${tool('stats')}${tool('settings')}</nav></header>`;
 }

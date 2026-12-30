@@ -63,7 +63,8 @@ function preferences(page) {
     <p role="status" id="saved"></p>
     <section class="data-panel">
       <h2>${t('Op dit apparaat','On this device')}</h2>
-      <p>${t('Deze browser bewaart je scores, reeks en instellingen.', 'This browser stores your scores, streak and settings.')}</p>
+      <p>${t('Deze browser bewaart je scores, reeks en instellingen. Om je uitslag met andere spelers te vergelijken, sturen we je antwoorden en score zonder naam mee.',
+        'This browser stores your scores, streak and settings. To compare your result with other players, your answers and score are sent without your name.')}</p>
       <div class="page-actions">${action(href('stats'),names.stats,'arrow','quiet')}
       <button class="subtle danger" id="clear-data">${t('Voortgang wissen','Clear progress')}</button></div>
     </section>
@@ -95,8 +96,8 @@ function about(page) {
     <section class="about">
       <p>${t('Hoeveel maanden telt een jaar? Hoeveel vakjes heeft een boter-kaas-en-eierenbord? In Netto vormen drie antwoorden op zulke vragen samen één som.',
         'How many months are in a year? How many squares are on a tic-tac-toe board? In Netto, three answers like these form one equation.')}</p>
-      <p>${t('Elke nacht om twaalf uur verschijnt een nieuwe Daily. Na afloop zie je de bron bij elk antwoord. Je scores en reeks blijven in deze browser.',
-        'A new Daily arrives at midnight. After you play, you can check the source for each answer. Your scores and streak stay in this browser.')}</p>
+      <p>${t('Elke nacht om twaalf uur verschijnt een nieuwe Daily. Na afloop zie je de bron bij elk antwoord.',
+        'A new Daily arrives at midnight. After you play, you can check the source for each answer.')}</p>
       <div class="page-actions">${action(href('how'), names.how)}
         <a class="subtle" href="${classic()}">Netto Classic ${icon('arrow')}</a></div>
       <details><summary>${t('Makers en licenties','Credits and licenses')}</summary>

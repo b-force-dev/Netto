@@ -77,7 +77,10 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
 .day-link { display:inline-flex; align-items:center; gap:7px; min-height:44px; font-size:18px; font-weight:600 }
 .day-link .icon { width:17px; height:17px }
 .day-link span::first-letter { text-transform:uppercase }
-.intro-day h1 { font:400 clamp(60px,min(8vw,15.5svh),116px)/1 var(--head); letter-spacing:-.03em; margin:0 0 clamp(20px,4.2svh,40px) -.04em; white-space:nowrap }
+.intro-day h1 { font:400 clamp(60px,min(8vw,15.5svh),116px)/1 var(--head); letter-spacing:-.03em; margin:0 0 0 -.04em; white-space:nowrap }
+.intro-day p { margin:clamp(12px,2.2svh,20px) 0 clamp(20px,4svh,36px); font-size:clamp(20px,1.7vw,24px); font-weight:500; line-height:1.35; text-wrap:balance }
+.start { display:flex; align-items:center; gap:30px }
+.how-link { padding:12px 0; font-size:19px; font-weight:700; white-space:nowrap }
 .portal .play {
   display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:74px; padding:14px 52px 14px 45px; border-radius:74px;
   color:var(--bg); background:var(--fg); font-size:24px; font-weight:700; transition:transform .16s, color .3s;
@@ -89,6 +92,7 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
   .portal .action:enabled:hover, .portal a.action:hover { transform:translateY(-2px); filter:brightness(1.06) }
   .portal .subtle:hover { color:#fff }
   .play:hover { transform:translateY(-2px) }
+  .how-link:hover { text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1.5px }
 }
 .portal .action:active { transform:translateY(1px) scale(.99) }
 @media(min-width:901px) and (max-height:650px) {
@@ -122,6 +126,9 @@ body[data-page=home] { display:flex; flex-direction:column; overflow-x:clip }
   .intro-day { justify-content:flex-end; width:100%; padding:0 0 clamp(14px,3svh,28px) }
   .intro-day h1 { font-size:clamp(50px,min(17.4vw,10svh),104px) }
   .day-link { font-size:16px; min-height:38px }
+  .intro-day p { margin:8px 0 clamp(14px,2.4svh,22px); font-size:clamp(16px,4.7vw,20px) }
+  .start { flex-direction:column; gap:2px; width:100% }
+  .how-link { padding:10px 0; font-size:17px }
   .portal .play { width:100%; min-height:58px; padding-inline:16px; font-size:19px; white-space:nowrap }
 }
 @media(max-width:859px) and (max-height:710px) {
