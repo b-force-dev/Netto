@@ -127,7 +127,7 @@ export function owl(root,kit,item) {
 
   const prey=kit.group(root), stick=kit.mesh(prey,shapes.twig,plain), nib=kit.mesh(prey,shapes.mouse,plain,0,.05,0); nib.rotation.y=-2.05; stick.scale.setScalar(1.05);
   const patch=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({ map:glowTexture(),color:'#a79bff',transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending })); patch.position.y=.04; patch.scale.set(3.4,1,2.6); patch.renderOrder=1; prey.add(patch);
-  const path=new THREE.CatmullRomCurve3([V(1.5,0,1.7),V(2.05,0,.2),V(2.75,0,-3),V(3.6,0,-8),V(4.5,0,-14)]), idle=item.signs?.12:0, spot=V();
+  const path=new THREE.CatmullRomCurve3([V(1.5,0,1.7),V(2.05,0,.2),V(2.75,0,-3),V(3.6,0,-8),V(4.5,0,-14)]), idle=item.signs?.62:0, spot=V();
   let want=idle, now=idle, seen=item.signs?1:0, show=seen, first=true;
   return {
     height:6.3,width:5.3,dir:[.5,1.35,10],look:[0,-.15,0],halo:'#a08bff',

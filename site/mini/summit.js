@@ -97,7 +97,7 @@ export function everest(root,kit) {
   stamp();
   // Lucht: zachte gloed die meekleurt, zon, maan en sterren.
   const soft=(w,h,x,y,z,add)=>{ const m=new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTexture(),transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending })); m.position.set(x,y,z); m.scale.set(w,h,1); root.add(m); return m; };
-  const air=soft(62,46,1,1,-24), blaze=soft(40,15,2,-3.4,-22,true), glare=soft(15,15,0,0,-20,true), ball=kit.mesh(root,new THREE.CircleGeometry(1,48),kit.flat('#fff6d8')), moon=kit.mesh(root,new THREE.CircleGeometry(.95,48),new THREE.MeshBasicMaterial({ color:'#efe3b8',transparent:true }),-5.2,4.3,-19);
+  const air=soft(62,46,1,1,-24), blaze=soft(40,15,2,-3.4,-22,true), glare=soft(15,15,0,0,-20,true), bank=[[-5,-6.6],[5,-6.8],[0,-7.2],[0,-9]].map(([x,y])=>soft(24,8,x,y,4.8)), ball=kit.mesh(root,new THREE.CircleGeometry(1,48),kit.flat('#fff6d8')), moon=kit.mesh(root,new THREE.CircleGeometry(.95,48),new THREE.MeshBasicMaterial({ color:'#efe3b8',transparent:true }),-5.2,4.3,-19);
   const stars=kit.batch(root,new THREE.SphereGeometry(1,6,4),new THREE.MeshBasicMaterial({ color:'#ffffff',transparent:true }),130); stars.update(130,(o,i)=>{ o.position.set((rnd(i*3)-.5)*34,-1+12*rnd(i*5),-21); o.scale.setScalar(.025+.05*rnd(i*7)**3); });
   // Wolkenzee.
   const fluff=new THREE.MeshStandardMaterial({ roughness:1 }), PUFF=380, sea=kit.batch(root,new THREE.SphereGeometry(1,16,10),fluff,PUFF), roll=shift=>sea.update(PUFF,(o,i)=>{
@@ -117,6 +117,7 @@ export function everest(root,kit) {
       air.material.color.set('#4fa9ea').lerp(c1.set('#7d4a9a'),dusk).lerp(c1.set('#0b1450'),night); air.material.opacity=.55+.25*dusk+.15*night;
       blaze.material.color.set('#ff8a4a'); blaze.material.opacity=.95*dusk*(1-night); blaze.position.x=sx*.5;
       ball.position.set(sx,sy,-19.5); ball.scale.setScalar(.8+.5*dusk); ball.material.color.set('#fff6d8').lerp(c1.set('#ffb45c'),dusk); ball.visible=night<.98; glare.position.set(sx,sy,-20); glare.material.color.set('#fff0c0').lerp(c1.set('#ff9a4a'),dusk); glare.material.opacity=(.7-.25*dusk)*(1-night);
+      for (const b of bank) b.material.color.copy(fluff.color).multiplyScalar(.94); // wolkenbank voor de voet van de berg, te zien in een hoog beeld
       moon.material.opacity=stars.mesh.material.opacity=night; moon.visible=stars.mesh.visible=night>.01;
       camp.visible=now>.62; camp.scale.setScalar(Math.max(.01,.9*smooth(.62,.78,now))); hut.material.emissiveIntensity=.55*night*(1+.06*Math.sin(t*7));
       prints.mesh.count=26+Math.round(walk); prints.mesh.material.color.set('#7f9dd2').lerp(c1.set('#8a5f8e'),dusk).lerp(c1.set('#2c3a86'),night); roll(t*.09+now*7);
