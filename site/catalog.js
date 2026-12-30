@@ -31,6 +31,18 @@ const sets = {
   16: { palettes:['marine','lagoon','orchid'], load:() => import('./mini/heights.js') },
   17: { palettes:['nebula','marine','sunset'], load:() => import('./mini/family.js') },
   18: { palettes:['nebula','indigo','orchid'], load:() => import('./mini/nursery.js') },
+  19: { palettes:['sunset','lagoon','nebula'], load:() => import('./mini/eggs.js') },
+  20: { palettes:['indigo','sunset','marine'], load:() => import('./mini/storms.js') },
+  21: { palettes:['orchid','summit','teal'], load:() => import('./mini/survivors.js') },
+  22: { palettes:['lagoon','nebula','altitude'], load:() => import('./mini/speeds.js') },
+  23: { palettes:['marine','summit','orchid'], load:() => import('./mini/blooms.js') },
+  24: { palettes:['sunset','lagoon','indigo'], load:() => import('./mini/bargains.js') },
+  25: { palettes:['marine','sunset','teal'], load:() => import('./mini/stretch.js') },
+  26: { palettes:['nebula','altitude','summit'], load:() => import('./mini/titans.js') },
+  27: { palettes:['altitude','indigo','orchid'], load:() => import('./mini/aloft.js') },
+  28: { palettes:['sunset','orchid','marine'], load:() => import('./mini/sparks.js') },
+  29: { palettes:['indigo','lagoon','sunset'], load:() => import('./mini/days.js') },
+  30: { palettes:['nebula','altitude','teal'], load:() => import('./mini/night.js') },
 };
 export const library = bank.map(entry => {
   const puzzle = unpack(entry);

@@ -8,7 +8,8 @@ import { resend } from './others.js';
 import { href, icon, names, dateText, params, setupPage } from './ui.js';
 
 // Het startscherm toont elke dag het mooiste beeld uit de Daily: per puzzel het nummer van de vraag.
-const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1, 12:2, 13:2, 14:2, 15:2, 16:2, 17:2, 18:1 };
+const covers = { 1:2, 2:2, 3:1, 4:0, 5:0, 6:0, 7:2, 8:2, 9:1, 10:1, 11:1, 12:2, 13:2, 14:2, 15:2, 16:2, 17:2, 18:1,
+  19:0, 20:2, 21:2, 22:1, 23:2, 24:1, 25:1, 26:2, 27:0, 28:2, 29:1, 30:0 };
 
 // Een uitdaging van een vriend: ?vs=<score>.<dag>. Een dag die hier nog niet begonnen is, telt niet.
 function challenge(today) {
