@@ -251,14 +251,16 @@ function marble() {
 }
 const sculptor=()=>figure({coat:'#e8734a',trousers:'#3c4a7a',skin:'#c58a63',cell:.0155,style:'curls',hair:'#3a2522',turn:[-.1,-.9,0],
   arms:[[[.16,.7,.1],[.02,.78,.2]],[[-.2,.74,.08],[-.33,.84,.1]]]});
-function david(root,kit) {
-  const { group,mesh,box,rod,disc,solid }=kit;
+function david(root,kit,item) {
+  const { group,mesh,box,rod,disc,solid,sign }=kit;
   mood(root,{sky:1.25,key:3.3,rim:2.2,skyColor:'#ffeef8',groundColor:'#8a5aa0',keyColor:'#fff0d2',rimColor:'#c9a4ff',from:[-6,8,7]});
   const floor=group(root,0,-3.35,0), a=new THREE.Color('#7a3f9c'), b=new THREE.Color('#9b62b9'), tone=new THREE.Color();
   ground(floor,{rx:8,rz:5.5,fade:.6,color:(x,z)=>tone.copy(a).lerp(b,noise(x*.9,1,z*.9))});
   const world=group(floor), statue=group(world), geo=marble(), size=boxOf(geo).max.y;
   mesh(statue,geo,matte({roughness:.6})).scale.setScalar(1/size);
   statue.rotation.y=.12;
+  // Op het startscherm staan er twee rekentekens in de boomstronk gekerfd.
+  if (item.signs) for (const [mark,x,y] of [['+',-.126,.235],['×',-.127,.17]]) sign(statue,'#b0a498',mark,x,y,-.021,.028,.008).rotation.y=-.45;
   const plinth=group(world);
   disc(plinth,'#cfc3d8',0,-.02,0,.27,.04,.25,40); disc(plinth,'#a998ba',0,-.055,0,.3,.035,.3,40);
   solid(plinth);

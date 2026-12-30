@@ -69,10 +69,19 @@ const guest=()=>figure({
   arms:[[[.185,.84,.05],[.21,.98,.1]],[[-.2,.71,.06],[-.31,.77,.02]]],
 });
 
-function finger(root,kit) {
+// Op het startscherm: rekentekens in de sokkel gehouwen en een = op de tafel in haar hand.
+function carve(statue,{sign,group}) {
+  const s=6.1, front=y=>(.112-.029*(y-.11)/.3)*Math.SQRT1_2+.001;
+  for (const [mark,x] of [['+',-.034],['×',0],['÷',.034]]) sign(statue,'#a78a5c',mark,x*s,.245*s,front(.245)*s,.024*s,.02).rotation.x=-.068;
+  const tablet=group(statue,-.052*s,.722*s,.05*s); tablet.rotation.set(.15,.5,.2);
+  sign(tablet,'#74b9a0','=',.001*s,.003*s,.0045*s,.026*s,.02);
+}
+
+function finger(root,kit,item) {
   mood(root,{sky:1.45,key:2.7,rim:2.6,keyColor:'#fff0d6'});
   const statue=kit.group(root,0,-3.05,0);
   kit.mesh(statue,landmark('liberty'),matte()).scale.setScalar(6.1);
+  if (item.signs) carve(statue,kit);
   const scene=kit.group(root,0,-3.05,0), world=kit.group(scene);
   const shade=new THREE.Color('#6d3f92'), light=new THREE.Color('#9a62b8'), tone=new THREE.Color();
   ground(root,{rx:7.5,rz:5,fade:.85,color:(x,z)=>tone.copy(shade).lerp(light,noise(x*.7,1,z*.7))}).position.y=-3.35;

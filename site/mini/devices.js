@@ -193,8 +193,8 @@ function message(parent,kit){
   };
 }
 
-function phone(root,kit) {
-  const {group,box,disc,solid}=kit;
+function phone(root,kit,item) {
+  const {group,box,disc,solid,sign}=kit;
   const mobile=group(root),body=group(mobile);
   const ink='#192445',metal='#adbed1',dark='#131930';
   box(body,dark,0,0,-.083,3.561,6.519,1.146,.529);
@@ -207,7 +207,9 @@ function phone(root,kit) {
   for(const s of [-1,1]){
     const keys=box(body,ink,1.066*s,-.684,.694,.816,.522,.184,.146);
     keys.rotation.z=s*.094;
-    box(body,s<0?'#64eea1':'#ff5647',1.066*s,-.684,.793,.461,.089,.056,.031).rotation.z=s*.094;
+    // Op het startscherm staan er rekentekens op de toetsen: + en −, en onderaan × en ÷.
+    if(item.signs)sign(body,s<0?'#64eea1':'#ff5647',s<0?'+':'−',1.066*s,-.684,.793,.28,.056).rotation.z=s*.094;
+    else box(body,s<0?'#64eea1':'#ff5647',1.066*s,-.684,.793,.461,.089,.056,.031).rotation.z=s*.094;
   }
   for(const [color,r,z] of [[dark,.496,.741],[metal,.396,.828],[ink,.251,.896]])disc(body,color,0,-.672,z,r,.141).rotation.x=Math.PI/2;
   box(body,'#566886',0,-1.995,.636,3.036,1.921,.222,.174);
@@ -219,7 +221,7 @@ function phone(root,kit) {
     const {x,set}=screen(mobile,kit,.245,.242,u,v,.874,48,48);
     x.fillStyle='#dfe5ec';x.fillRect(0,0,48,48);
     x.fillStyle=dark;x.font='bold 41px Arial';x.textBaseline='middle';x.textAlign='center';
-    x.fillText('123456789*0#'[i],24,26);set();
+    x.fillText((item.signs?'123456789×0÷':'123456789*0#')[i],24,26);set();
   }
   solid(keypad);
   const image=group(mobile,0,0,.149);

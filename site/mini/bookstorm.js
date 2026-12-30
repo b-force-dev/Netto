@@ -46,8 +46,8 @@ function swarm(from,to) {
   });
 }
 
-function openBook(parent,kit) {
-  const { group,box,mesh,rod,solid }=kit, book=group(parent), parts=group(book);
+function openBook(parent,kit,signs) {
+  const { group,box,mesh,rod,solid,sign }=kit, book=group(parent), parts=group(book);
   for (const s of [-1,1]) {
     box(parts,'#a3263a',s*1.02,-.06,0,2.08,.1,2.6,.04);
     for (const z of [-1.1,1.1]) for (const x of [1.9]) box(parts,'#ffd564',s*x,-.05,z,.3,.13,.42,.05);
@@ -67,14 +67,19 @@ function openBook(parent,kit) {
     const flat=geo.toNonIndexed(); flat.computeVertexNormals();
     mesh(book,flat,new THREE.MeshStandardMaterial({color:'#f3e0b8',roughness:.8,side:THREE.DoubleSide,emissive:'#7a4a10',emissiveIntensity:.18}));
   }
+  // Op het startscherm staat op elke bladzijde een rekenteken, gedrukt als een grote beginletter.
+  if (signs) for (const [s,mark] of [[-1,'+'],[1,'×']]) {
+    const page=group(book,s*1.0,.345,-.35); page.rotation.z=-s*.13;
+    const ink=sign(page,'#c08a52',mark,0,0,0,.42,.008); ink.rotation.set(-Math.PI/2,0,s<0?.24:.04); ink.scale.y=1.4;
+  }
   return book;
 }
 
-export function firstPrint(root,kit) {
+export function firstPrint(root,kit,item) {
   mood(root,{sky:1.3,key:2.6,rim:2.6,groundColor:'#a0672f',from:[-5,8,8]});
   const floor=kit.group(root,0,-3.25,0), dark=new THREE.Color('#3a2a9e'), light=new THREE.Color('#5a44c4'), tone=new THREE.Color();
   ground(floor,{rx:8,rz:5.5,fade:.7,color:(x,z)=>tone.copy(dark).lerp(light,noise(x,2,z)).lerp(new THREE.Color('#e08a4a'),.5*Math.exp(-(x*x+z*z*1.6)/5))});
-  const book=openBook(kit.group(floor,0,.14,.2),kit);
+  const book=openBook(kit.group(floor,0,.14,.2),kit,item.signs);
   const lamp=new THREE.PointLight('#ffc46a',11,9,1.5);
   lamp.position.set(0,1.1,.3); floor.add(lamp);
   const shine=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),color:'#ffb84d',transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));
